@@ -1,22 +1,38 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: When installing xetex (in TeXLive) the font cache is not initialized properly
-Date: Fri, 09 Oct 2020 16:26:49 +0000
-Message-ID: <100086.c706278290@nixpkgs.nixlore.dev>
-In-Reply-To: <100086@nixpkgs.nixlore.dev>
-References: <100086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onnxconverter-common: init at 1.7.0
+Date: Fri, 09 Oct 2020 16:30:19 +0000
+Message-ID: <100093.rc502544722@nixpkgs.nixlore.dev>
+In-Reply-To: <100093.patch.1bb926141c48@nixpkgs.nixlore.dev>
+References: <100093@nixpkgs.nixlore.dev> <100093.patch.1bb926141c48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100086#issuecomment-706278290
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100093#discussion_r502544722
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is the code that makes the fontconfig file: https://www.tug.org/texlive//Contents/live/tlpkg/tlpostcode/xetex.pl
+> diff --git a/pkgs/development/python-modules/onnxconverter-common/default.nix b/pkgs/development/python-modules/onnxconverter-common/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [ protobuf numpy requests onnx ];
+> +  format = "wheel";
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    format = "wheel";
+> +    sha256 = "1mgfxvcii4h6d7z2zbr5979aajhdblayfpaakm0vv9ka313i0dvd";
+> +  };
 
-It looks like you need to add the directories in `$texdir/texmf-dist/fonts` to the font path list, `config.fonts.fonts` in NixOS:
-```Perl
-      for my $t (qw/opentype truetype type1/) {
-        print FONTSCONF "  <dir>$texdir/texmf-dist/fonts/$t</dir>\n";
-      }
+most common ordering of attrs
+```suggestion
+  format = "wheel";
+  
+  src = fetchPypi {
+    inherit pname version;
+    format = "wheel";
+    sha256 = "1mgfxvcii4h6d7z2zbr5979aajhdblayfpaakm0vv9ka313i0dvd";
+  };
+    
+  propagatedBuildInputs = [ protobuf numpy requests onnx ];
 ```
