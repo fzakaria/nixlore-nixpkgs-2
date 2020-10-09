@@ -1,17 +1,34 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kicad: add srcs parameter to allow configuring kicad versions
-Date: Fri, 09 Oct 2020 08:14:58 +0000
-Message-ID: <100066.c706040541@nixpkgs.nixlore.dev>
-In-Reply-To: <100066@nixpkgs.nixlore.dev>
-References: <100066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg.xorgserver: 1.20.8 -> 1.20.9
+Date: Fri, 09 Oct 2020 08:25:32 +0000
+Message-ID: <100068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100066#issuecomment-706040541
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100068
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthuszagh this change is somewhat simple enough so it's easy for me to press the button, but I think it would be nice if it was possible to use a different _fork_ of a library / kicad itself, not only a different revision.
+https://lists.x.org/archives/xorg-announce/2020-August/003059.html
 
-P.S the eval errors have nothing to do with you.
+Tested on running sway and with `nixos/tests/gnome3-xorg.nix`.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100068
+base-commit: 0c49f1896efdf7d058d7e5aabeec5ce6a84c89d7
