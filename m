@@ -1,31 +1,18 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] horizon-eda: init at 1.2.1
-Date: Fri, 09 Oct 2020 04:41:53 +0000
-Message-ID: <99964.rc502185840@nixpkgs.nixlore.dev>
-In-Reply-To: <99964.patch.6a4c1972a222@nixpkgs.nixlore.dev>
-References: <99964@nixpkgs.nixlore.dev> <99964.patch.6a4c1972a222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode.fhs: add buildFHSUserEnv wrapped version
+Date: Fri, 09 Oct 2020 04:54:12 +0000
+Message-ID: <99968.c705966942@nixpkgs.nixlore.dev>
+In-Reply-To: <99968@nixpkgs.nixlore.dev>
+References: <99968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99964#discussion_r502185840
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99968#issuecomment-705966942
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/horizon-eda/default.nix b/pkgs/applications/science/electronics/horizon-eda/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    opencascade
-> +    podofo
-> +    python3
-> +    sqlite
-> +    zeromq
-> +  ];
-> +
-> +  nativeBuildInputs = [ pkgconfig wrapGAppsHook ];
+Using the unwrapped version seems good enough for me since I already got my plugins working natively.
+It does seem desirable to have plugins working out of the box, though. That did cause me some trouble early on.
 
-```suggestion
-  nativeBuildInputs = [ boost.dev pkgconfig wrapGAppsHook ];
-```
-
-Only the boost headers are used, not the library. So we can avoid building it for the target platform. Useful when cross compiling. (The indirect dependency `freeimage` doesn't build for aarch64 so I couldn't try to build this package for aarch64)
+I wonder if it would be a good idea for discoverability if the unwrapped versions of vscode/vscodium were added to `all-packages`, so that they would show up on https://search.nixos.org/packages
