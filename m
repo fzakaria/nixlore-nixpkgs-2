@@ -1,15 +1,27 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdesktop: Needs libwebrtc for video calls (or crashes)
-Date: Fri, 09 Oct 2020 01:37:40 +0000
-Message-ID: <98994.c705916741@nixpkgs.nixlore.dev>
-In-Reply-To: <98994@nixpkgs.nixlore.dev>
-References: <98994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klipper: init at 0.8.0
+Date: Fri, 09 Oct 2020 05:30:31 +0000
+Message-ID: <98917.rc502197319@nixpkgs.nixlore.dev>
+In-Reply-To: <98917.rc501508989@nixpkgs.nixlore.dev>
+References: <98917@nixpkgs.nixlore.dev> <98917.rc501508989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98994#issuecomment-705916741
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98917#discussion_r502197319
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently cooking up something in https://github.com/NixOS/nixpkgs/pull/100062
+> diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  version = "0.8.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "KevinOConnor";
+> +    repo = "klipper";
+> +    rev = "v${version}";
+> +    sha256 = "1ijy2ij9yii5hms10914i614wkjpsy0k4rbgnm6l594gphivdfm7";
+> +  } + "/klippy";
+
+`sourceRoot`, I changed it :)
