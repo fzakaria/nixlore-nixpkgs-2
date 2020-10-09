@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: orca-3.36.5: 1 advisory [7.5]
-Date: Fri, 09 Oct 2020 13:13:55 +0000
-Message-ID: <99819.closed.1602249235@nixpkgs.nixlore.dev>
-In-Reply-To: <99819@nixpkgs.nixlore.dev>
-References: <99819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smos: init at 0.1.0
+Date: Fri, 09 Oct 2020 13:14:41 +0000
+Message-ID: <99713.c706173686@nixpkgs.nixlore.dev>
+In-Reply-To: <99713@nixpkgs.nixlore.dev>
+References: <99713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99819
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99713#issuecomment-706173686
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Oh wauw yeah, great job spotting that. I was working of a very old version.
