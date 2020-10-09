@@ -1,30 +1,23 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-remote: 1.0.0 -> 2.0.1
-Date: Fri, 09 Oct 2020 12:21:53 +0000
-Message-ID: <98983.c706149119@nixpkgs.nixlore.dev>
-In-Reply-To: <98983@nixpkgs.nixlore.dev>
-References: <98983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add ability to configure executable for redshift service
+Date: Fri, 09 Oct 2020 16:15:58 +0000
+Message-ID: <99019.rc502537258@nixpkgs.nixlore.dev>
+In-Reply-To: <99019.rc502305809@nixpkgs.nixlore.dev>
+References: <99019@nixpkgs.nixlore.dev> <99019.rc502305809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98983#issuecomment-706149119
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99019#discussion_r502537258
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now you can use the linux hash that ofborg gave us and pray that it
-works :)
+> diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
+> @@ -114,7 +123,7 @@ in {
+>        partOf = [ "graphical-session.target" ];
+>        serviceConfig = {
+>          ExecStart = ''
+> -          ${cfg.package}/bin/redshift \
+> +          ${cfg.package}${cfg.executable} \
 
-On Thu, Oct 8, 2020 at 11:16 PM Uri Baghin <notifications@github.com> wrote:
-
-> Yeah there must be some non-deterministic output in the dependencies. I'll
-> have to diff them.
->
-> —
-> You are receiving this because your review was requested.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/98983#issuecomment-705828244>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAYB5ZXD3NGLYUFNLNVBCPLSJYT4NANCNFSM4R37GNZQ>
-> .
->
+I think that if we do `default = "${cfg.package}/bin/redshift";` then that would maintain backwards compatibility?
