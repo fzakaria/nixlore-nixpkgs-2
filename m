@@ -1,47 +1,41 @@
 From: "Gabor Greif" <ggreif@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] simplify: cmake can derive libcxxabi location
-Date: Fri, 09 Oct 2020 12:59:56 +0000
-Message-ID: <100082.patch.e008c2dbbe2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] explicitly disable Darwin on ARM64 for now
+Date: Fri, 09 Oct 2020 12:59:57 +0000
+Message-ID: <100082.patch.08891bd53f7c@nixpkgs.nixlore.dev>
 In-Reply-To: <100082@nixpkgs.nixlore.dev>
 References: <100082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100082/commits/e008c2dbbe2cc12be317f04e78fd05c5ba8fa165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100082/commits/08891bd53f7c9a6ea44b03435bb1263002ea0e11
 X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+in order to avoid a failing test
 ---
- pkgs/development/compilers/llvm/11/libc++/default.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+ pkgs/development/compilers/llvm/11/compiler-rt.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/compilers/llvm/11/libc++/default.nix b/pkgs/development/compilers/llvm/11/libc++/default.nix
-index f3b31e04ae70..e6a940f76ecc 100644
---- a/pkgs/development/compilers/llvm/11/libc++/default.nix
-+++ b/pkgs/development/compilers/llvm/11/libc++/default.nix
-@@ -12,15 +12,11 @@ stdenv.mkDerivation {
-     mv libcxxabi-* libcxxabi
-     unpackFile ${llvm.src}
-     mv llvm-* llvm
--    export LIBCXXABI_INCLUDE_DIR="$PWD/libcxxabi/include"
-   '';
- 
-   patches = stdenv.lib.optional stdenv.hostPlatform.isMusl ../../libcxx-0001-musl-hacks.patch;
- 
--  preConfigure = ''
--    # Get headers from the cxxabi source so we can see private headers not installed by the cxxabi package
--    cmakeFlagsArray=($cmakeFlagsArray -DLIBCXX_CXX_ABI_INCLUDE_PATHS="$LIBCXXABI_INCLUDE_DIR")
--  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
-+  preConfigure = lib.optionalString stdenv.hostPlatform.isMusl ''
-     patchShebangs utils/cat_files.py
-   '';
-   nativeBuildInputs = [ cmake ]
-@@ -29,7 +25,6 @@ stdenv.mkDerivation {
-   buildInputs = [ libcxxabi ] ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
- 
-   cmakeFlags = [
--    "-DLIBCXX_LIBCXXABI_LIB_PATH=${libcxxabi}/lib"
-     "-DLIBCXX_LIBCPPABI_VERSION=2"
-     "-DLIBCXX_CXX_ABI=libcxxabi"
-   ] ++ stdenv.lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) "-DLIBCXX_HAS_MUSL_LIBC=1"
+diff --git a/pkgs/development/compilers/llvm/11/compiler-rt.nix b/pkgs/development/compilers/llvm/11/compiler-rt.nix
+index e0cb712fe613..43c55177432b 100644
+--- a/pkgs/development/compilers/llvm/11/compiler-rt.nix
++++ b/pkgs/development/compilers/llvm/11/compiler-rt.nix
+@@ -24,6 +24,8 @@ stdenv.mkDerivation rec {
+     "-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON"
+     "-DCMAKE_C_COMPILER_TARGET=${stdenv.hostPlatform.config}"
+     "-DCMAKE_ASM_COMPILER_TARGET=${stdenv.hostPlatform.config}"
++  ] ++ stdenv.lib.optionals (stdenv.isDarwin) [
++    "-DDARWIN_macosx_OVERRIDE_SDK_VERSION=ON"
+   ] ++ stdenv.lib.optionals (useLLVM || bareMetal || isMusl) [
+     "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
+     "-DCOMPILER_RT_BUILD_XRAY=OFF"
+@@ -60,6 +62,8 @@ stdenv.mkDerivation rec {
+     substituteInPlace cmake/builtin-config-ix.cmake \
+       --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
+   '' + stdenv.lib.optionalString stdenv.isDarwin ''
++    substituteInPlace cmake/builtin-config-ix.cmake \
++      --replace 'set(ARM64 arm64 arm64e)' 'set(ARM64)'
+     substituteInPlace cmake/config-ix.cmake \
+       --replace 'set(COMPILER_RT_HAS_TSAN TRUE)' 'set(COMPILER_RT_HAS_TSAN FALSE)'
+   '' + stdenv.lib.optionalString (useLLVM) ''
