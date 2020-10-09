@@ -1,40 +1,39 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xonsh: 0.9.22 -> 0.9.23
-Date: Fri, 09 Oct 2020 22:50:44 +0000
-Message-ID: <100114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xonsh: 0.9.22 -> 0.9.23
+Date: Fri, 09 Oct 2020 22:50:45 +0000
+Message-ID: <100114.patch.0b00bcec221f@nixpkgs.nixlore.dev>
+In-Reply-To: <100114@nixpkgs.nixlore.dev>
+References: <100114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100114/commits/0b00bcec221f9f8550bf92b0cb4989096c536ffa
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[upstream release](https://github.com/xonsh/xonsh/releases/tag/0.9.23)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-  - :heavy_check_mark: `result/bin/xonsh` works
-  - :heavy_check_mark: `result/bin/xonsh-cat` works
-  - :x: `result/bin/xon.sh` fails with
-    ```
-    result/bin/xon.sh: line 10: exec: python: not found
-    ```
-    (though that seems to be the case with the current version, too)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100114
-base-commit: 7d8c02e04f49365760378a032cf356f2223a6f26
+ pkgs/shells/xonsh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/xonsh/default.nix b/pkgs/shells/xonsh/default.nix
+index e775ab04dc1e..8ff2b4d270ee 100644
+--- a/pkgs/shells/xonsh/default.nix
++++ b/pkgs/shells/xonsh/default.nix
+@@ -8,14 +8,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "xonsh";
+-  version = "0.9.22";
++  version = "0.9.23";
+ 
+   # fetch from github because the pypi package ships incomplete tests
+   src = fetchFromGitHub {
+     owner  = "xonsh";
+     repo   = "xonsh";
+     rev    = version;
+-    sha256 = "04yd8y4lksmxbgl6v6bw1k32r8v5mia3sm8y9v39cgfzjbkvys1p";
++    sha256 = "1by13ryq9ldc9wln3fk5mm6zvjp4aim57ikw49v0dfmz8irnpglp";
+   };
+ 
+   LC_ALL = "en_US.UTF-8";
