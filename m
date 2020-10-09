@@ -1,43 +1,15 @@
-From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
+From: "jappeace" <jappeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.dash-to-dock: 2020-04-20 -> 69
-Date: Fri, 09 Oct 2020 21:59:01 +0000
-Message-ID: <100113.patch.8cee2ba640e5@nixpkgs.nixlore.dev>
-In-Reply-To: <100113@nixpkgs.nixlore.dev>
-References: <100113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cut-the-crap: 1.4.2 Mark unbroken
+Date: Fri, 09 Oct 2020 22:01:40 +0000
+Message-ID: <100107.c706417892@nixpkgs.nixlore.dev>
+In-Reply-To: <100107@nixpkgs.nixlore.dev>
+References: <100107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100113/commits/8cee2ba640e525815d35d3e6451371bfad3c2674
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100107#issuecomment-706417892
+X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version supports both 3.36 and 3.38.
----
- .../desktops/gnome-3/extensions/dash-to-dock/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/desktops/gnome-3/extensions/dash-to-dock/default.nix b/pkgs/desktops/gnome-3/extensions/dash-to-dock/default.nix
-index 1170b9c5b620..59d9319eb54a 100644
---- a/pkgs/desktops/gnome-3/extensions/dash-to-dock/default.nix
-+++ b/pkgs/desktops/gnome-3/extensions/dash-to-dock/default.nix
-@@ -5,15 +5,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  pname = "gnome-shell-dash-to-dock-unstable";
--  version = "2020-04-20";
-+  pname = "gnome-shell-dash-to-dock";
-+  version = "69";
- 
-   src = fetchFromGitHub {
-     owner = "micheleg";
-     repo = "dash-to-dock";
--    # rev = "extensions.gnome.org-v" + version;
--    rev = "1788f31b049b622f78d0e65c56bef76169022ca9";
--    sha256 = "1s8ychvs5l4mbjp8chc5nk62s4887q6vd3dj6spk4gimni2nayrk";
-+    rev = "extensions.gnome.org-v" + version;
-+    hash = "sha256-YuLtC7E8dK57JSuFdbDQe5Ml+KQfl9qSdrHdVhFaNiE=";
-   };
- 
-   nativeBuildInputs = [
+For version of  cut-the-crap 2 I need to add youtube-dl to the overrides, so I'll come back to this.
