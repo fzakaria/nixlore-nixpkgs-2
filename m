@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3 logout button doesn't show
+Subject: Re: [PATCH 0/1] nixos/display-managers: install sessionData.desktops
 Date: Fri, 09 Oct 2020 23:31:06 +0000
-Message-ID: <100108.closed.1602286266@nixpkgs.nixlore.dev>
-In-Reply-To: <100108@nixpkgs.nixlore.dev>
-References: <100108@nixpkgs.nixlore.dev>
+Message-ID: <100112.merged.1602286266@nixpkgs.nixlore.dev>
+In-Reply-To: <100112@nixpkgs.nixlore.dev>
+References: <100112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100112
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 7a2eccfab0bd71c34fbb068a174e09ff108a2758.
