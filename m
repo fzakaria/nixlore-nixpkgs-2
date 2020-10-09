@@ -1,33 +1,41 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] libwebrtc
-Date: Fri, 09 Oct 2020 00:40:23 +0000
-Message-ID: <100062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] tdesktop: enable libwebrtc
+Date: Fri, 09 Oct 2020 00:40:24 +0000
+Message-ID: <100062.patch.55c83a8e99dd@nixpkgs.nixlore.dev>
+In-Reply-To: <100062@nixpkgs.nixlore.dev>
+References: <100062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100062/commits/55c83a8e99dd91c587270595266853fa20e44e2c
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Make telegram calls work again
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100062
-base-commit: f174a84d33c66defc15e252422be6d6afaec2314
+ .../instant-messengers/telegram/tdesktop/default.nix           | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+index 7e932d74abc5..82d6b1272c1a 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+@@ -3,6 +3,7 @@
+ , qtbase, qtimageformats, gtk3, libsForQt5, enchant2, lz4, xxHash
+ , dee, ffmpeg, openalSoft, minizip, libopus, alsaLib, libpulseaudio, range-v3
+ , tl-expected, hunspell
++, libwebrtc
+ # TODO: Shouldn't be required:
+ , pcre, xorg, utillinux, libselinux, libsepol, epoxy, at-spi2-core, libXtst
+ , xdg_utils
+@@ -60,9 +61,9 @@ mkDerivation rec {
+     "-DDESKTOP_APP_USE_PACKAGED_GSL=OFF"
+     "-DTDESKTOP_DISABLE_REGISTER_CUSTOM_SCHEME=ON"
+     "-DTDESKTOP_USE_PACKAGED_TGVOIP=OFF"
+-    "-DDESKTOP_APP_DISABLE_WEBRTC_INTEGRATION=ON"
+     #"-DDESKTOP_APP_SPECIAL_TARGET=\"\"" # TODO: Error when set to "": Bad special target '""'
+     "-DTDESKTOP_LAUNCHER_BASENAME=telegramdesktop" # Note: This is the default
++    "-DDESKTOP_APP_WEBRTC_LOCATION=${libwebrtc}"
+   ];
+ 
+   # Note: The following packages could be packaged system-wide, but it's
