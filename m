@@ -1,32 +1,39 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.shortuuid: disable on Python 2
-Date: Sat, 10 Oct 2020 09:11:49 +0000
-Message-ID: <100134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.shortuuid: disable on Python 2
+Date: Sat, 10 Oct 2020 09:11:50 +0000
+Message-ID: <100134.patch.83ef8e4393bd@nixpkgs.nixlore.dev>
+In-Reply-To: <100134@nixpkgs.nixlore.dev>
+References: <100134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100134/commits/83ef8e4393bdddff43948f62b6c8c04a591c3f31
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Compatibility with Python 2 was dropped upstream for release 1.0.0.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Compatibility was dropped upstream for release 1.0.0.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100134
-base-commit: 497248a558b66f85e629ea2e35736e948f9e1379
+ pkgs/development/python-modules/shortuuid/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/shortuuid/default.nix b/pkgs/development/python-modules/shortuuid/default.nix
+index 4798bc4ff7e6..4fec2a3f04c0 100644
+--- a/pkgs/development/python-modules/shortuuid/default.nix
++++ b/pkgs/development/python-modules/shortuuid/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv
+ , buildPythonPackage
++, isPy3k
+ , fetchPypi
+ , pep8
+ }:
+@@ -8,6 +9,8 @@ buildPythonPackage rec {
+   pname = "shortuuid";
+   version = "1.0.1";
+ 
++  disabled = !isPy3k;
++
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "3c11d2007b915c43bee3e10625f068d8a349e04f0d81f08f5fa08507427ebf1f";
