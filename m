@@ -1,48 +1,30 @@
 From: "Wulfsta" <wulfstawulfsta@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] gmsh: add python api
-Date: Sat, 10 Oct 2020 09:12:15 +0000
-Message-ID: <100135.patch.adcbf6b2d305@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pygmsh: init at 7.0.1
+Date: Sat, 10 Oct 2020 09:12:16 +0000
+Message-ID: <100135.patch.cc6c34964367@nixpkgs.nixlore.dev>
 In-Reply-To: <100135@nixpkgs.nixlore.dev>
 References: <100135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100135/commits/adcbf6b2d305fb8c2ab6c514197857abd0898fd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100135/commits/cc6c34964367d04fbd9e7e9c4ef0cbfd48e32a35
 X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/gmsh/default.nix             |  4 +++
- .../python-modules/gmsh/add_setup.patch       |  9 +++++++
- .../python-modules/gmsh/default.nix           | 27 +++++++++++++++++++
- .../python-modules/gmsh/fix_paths.patch       | 12 +++++++++
+ .../pygmsh/add_empty_setup.patch              |  9 ++++++
+ .../python-modules/pygmsh/default.nix         | 30 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 5 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/gmsh/add_setup.patch
- create mode 100644 pkgs/development/python-modules/gmsh/default.nix
- create mode 100644 pkgs/development/python-modules/gmsh/fix_paths.patch
+ 3 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pygmsh/add_empty_setup.patch
+ create mode 100644 pkgs/development/python-modules/pygmsh/default.nix
 
-diff --git a/pkgs/applications/science/math/gmsh/default.nix b/pkgs/applications/science/math/gmsh/default.nix
-index db7e238e8ded..140c68355128 100644
---- a/pkgs/applications/science/math/gmsh/default.nix
-+++ b/pkgs/applications/science/math/gmsh/default.nix
-@@ -20,6 +20,10 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake gfortran ];
- 
-+  cmakeFlags = [
-+    "-DENABLE_BUILD_DYNAMIC=1"
-+  ];
-+
-   meta = {
-     description = "A three-dimensional finite element mesh generator";
-     homepage = "http://gmsh.info/";
-diff --git a/pkgs/development/python-modules/gmsh/add_setup.patch b/pkgs/development/python-modules/gmsh/add_setup.patch
+diff --git a/pkgs/development/python-modules/pygmsh/add_empty_setup.patch b/pkgs/development/python-modules/pygmsh/add_empty_setup.patch
 new file mode 100644
-index 000000000000..794c9ff5bc3d
+index 000000000000..967c3bcfeb16
 --- /dev/null
-+++ b/pkgs/development/python-modules/gmsh/add_setup.patch
++++ b/pkgs/development/python-modules/pygmsh/add_empty_setup.patch
 @@ -0,0 +1,9 @@
 +diff --git a/setup.py b/setup.py
 +new file mode 100644
@@ -52,68 +34,53 @@ index 000000000000..794c9ff5bc3d
 +@@ -0,0 +1,3 @@
 ++import setuptools
 ++
-++setuptools.setup( name='gmsh', py_modules=['gmsh'] )
-diff --git a/pkgs/development/python-modules/gmsh/default.nix b/pkgs/development/python-modules/gmsh/default.nix
+++setuptools.setup()
+diff --git a/pkgs/development/python-modules/pygmsh/default.nix b/pkgs/development/python-modules/pygmsh/default.nix
 new file mode 100644
-index 000000000000..cd883e6b1c13
+index 000000000000..759bab217c40
 --- /dev/null
-+++ b/pkgs/development/python-modules/gmsh/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv
-+, buildPythonPackage
-+, substituteAll
-+, pkgs
-+}:
++++ b/pkgs/development/python-modules/pygmsh/default.nix
+@@ -0,0 +1,30 @@
++{ lib, buildPythonPackage, fetchPypi, exdown, gmsh, meshio, numpy, pytest, importlib-metadata }:
 +
 +buildPythonPackage rec {
-+  pname = "gmsh";
-+  version = pkgs.gmsh.version;
-+  src = pkgs.gmsh.src;
-+  sourceRoot = "gmsh-${pkgs.gmsh.version}-source/api";
++  pname = "pygmsh";
++  version = "7.0.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0lm2m6y3lwkqna7vrg9mn32nsa3pc27x8m32qlmc3wq1wn216xj0";
++  };
++
++  propagatedBuildInputs = [ importlib-metadata exdown meshio numpy gmsh ];
 +
 +  patches = [
-+    ./add_setup.patch
-+    (substituteAll {
-+      src = ./fix_paths.patch;
-+      gmshdir = stdenv.lib.getLib pkgs.gmsh;
-+    })
++    ./add_empty_setup.patch
 +  ];
 +
-+  meta = {
-+    description = "Python API for Gmsh";
-+    homepage = pkgs.gmsh.meta.homepage;
-+    license = pkgs.gmsh.meta.license;
-+    maintainers = with stdenv.lib.maintainers; [ wulfsta ];
++  checkInputs = [ pytest ];
++
++  checkPhase = ''
++    pytest
++  '';
++
++  meta = with lib; {
++    description = "Python frontend for Gmsh";
++    homepage = "https://github.com/nschloe/pygmsh";
++    license = licenses.mit;
++    maintainers = [ maintainers.wulfsta ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/gmsh/fix_paths.patch b/pkgs/development/python-modules/gmsh/fix_paths.patch
-new file mode 100644
-index 000000000000..9f4348c9c759
---- /dev/null
-+++ b/pkgs/development/python-modules/gmsh/fix_paths.patch
-@@ -0,0 +1,12 @@
-+diff --exclude '*~' -ruN a/gmsh.py b/gmsh.py                                                         
-+--- a/gmsh.py
-++++ b/gmsh.py
-+@@ -25,7 +25,7 @@
-+ __version__ = GMSH_API_VERSION
-+ 
-+ oldsig = signal.signal(signal.SIGINT, signal.SIG_DFL)
-+-libdir = os.path.dirname(os.path.realpath(__file__))
-++libdir = "@gmshdir@/lib/"
-+ if platform.system() == "Windows":
-+     libpath = os.path.join(libdir, "gmsh-4.6.dll")
-+ elif platform.system() == "Darwin":
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9211bc7032ac..7fba5474191a 100644
+index 7fba5474191a..b9b7b8cd653e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2385,6 +2385,8 @@ in {
+@@ -4998,6 +4998,8 @@ in {
  
-   gmpy = callPackage ../development/python-modules/gmpy { };
+   pygments-markdown-lexer = callPackage ../development/python-modules/pygments-markdown-lexer { };
  
-+  gmsh = callPackage ../development/python-modules/gmsh { };
++  pygmsh = callPackage ../development/python-modules/pygmsh { };
 +
-   gmusicapi = callPackage ../development/python-modules/gmusicapi { };
+   pygmo = callPackage ../development/python-modules/pygmo { };
  
-   gnureadline = callPackage ../development/python-modules/gnureadline { };
+   pygobject2 = callPackage ../development/python-modules/pygobject { inherit (pkgs) pkgconfig; };
