@@ -1,15 +1,18 @@
-From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.nord: init at 0.3.0
-Date: Sat, 10 Oct 2020 02:09:21 +0000
-Message-ID: <98246.c706468940@nixpkgs.nixlore.dev>
-In-Reply-To: <98246@nixpkgs.nixlore.dev>
-References: <98246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sc-controller: fix missing icons (librsvg)
+Date: Sat, 10 Oct 2020 08:53:55 +0000
+Message-ID: <98116.c706514799@nixpkgs.nixlore.dev>
+In-Reply-To: <98116@nixpkgs.nixlore.dev>
+References: <98116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98246#issuecomment-706468940
-X-GitHub-Login: akshatagarwl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98116#issuecomment-706514799
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @hongchangwu. Can you tell me how do you test the tmux plugins that you add to nixpkgs. I am trying to add the dracula theme for tmux and it builds alright with the `nix-build -A pkg-attribute-name <path to your local nixpkgs folder>/default.nix` command but I am unable to figure out how to test it
+I run a bisect and it seems the bad commit was
+6c5983a291530f040deb97881e80cca373a5b29e.
+EDIT:
+Confirmed by reverting and rebuilding sc-controller. I'm not sure why that whould break svg support, though.
