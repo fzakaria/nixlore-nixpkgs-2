@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xmonad: put the correct xmonad binary in PATH
-Date: Sat, 10 Oct 2020 20:42:32 +0000
-Message-ID: <100141.c706608748@nixpkgs.nixlore.dev>
-In-Reply-To: <100141@nixpkgs.nixlore.dev>
-References: <100141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add the removal of Python 3.5 to the 20.09 release notes (#95765)
+Date: Sat, 10 Oct 2020 20:44:26 +0000
+Message-ID: <100097.merged.1602362666@nixpkgs.nixlore.dev>
+In-Reply-To: <100097@nixpkgs.nixlore.dev>
+References: <100097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100141#issuecomment-706608748
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100097
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I finally found a way to make the test work while staying close to the original version. It does test restarting as the original test did (at least I think that was the intention). Just have to be careful to avoid shelling out to `xmonad --restart` which will not work with `launch`..
+Merged into master as 2e087fe0d968d51ce61521b43a121a662c5a5edf.
