@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Document a workaround for using an FQDN as hostname
-Date: Sat, 10 Oct 2020 17:40:12 +0000
-Message-ID: <100151.c706585832@nixpkgs.nixlore.dev>
-In-Reply-To: <100151@nixpkgs.nixlore.dev>
-References: <100151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xmonad: put the correct xmonad binary in PATH
+Date: Sat, 10 Oct 2020 17:42:22 +0000
+Message-ID: <100141.c706586081@nixpkgs.nixlore.dev>
+In-Reply-To: <100141@nixpkgs.nixlore.dev>
+References: <100141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100151#issuecomment-706585832
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100141#issuecomment-706586081
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for the nixos manual, you need to specificy an architecture
-
-```
-nix-build nixos/release.nix -A manual.x86_64-linux
-```
+cc @Profpatsch (might be of interest to you?)
