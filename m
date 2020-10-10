@@ -1,17 +1,17 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangohud: init at 0.4.1
-Date: Sat, 10 Oct 2020 16:50:50 +0000
-Message-ID: <95225.r506111126@nixpkgs.nixlore.dev>
-In-Reply-To: <95225@nixpkgs.nixlore.dev>
-References: <95225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grex: init at 1.1.0
+Date: Sat, 10 Oct 2020 17:43:56 +0000
+Message-ID: <95316.c706586263@nixpkgs.nixlore.dev>
+In-Reply-To: <95316@nixpkgs.nixlore.dev>
+References: <95316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95225#pullrequestreview-506111126
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95316#issuecomment-706586263
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@colemickens Can you please integrate the suggestions?
 
-Reviewed-by: samuelgrf <samuelgrf@users.noreply.github.com>
+Edit: I have opened #100173 because the author did not answer in almost 2 months.
