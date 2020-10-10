@@ -1,68 +1,55 @@
-From: "Tristan Helmich" <fadenb@utzutzutz.net>
+From: "jeremypenner" <jeremypenner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graylog: 3.3.6 -> 3.3.7
-Date: Sat, 10 Oct 2020 19:44:43 +0000
-Message-ID: <100176.patch.4115906195e8@nixpkgs.nixlore.dev>
-In-Reply-To: <100176@nixpkgs.nixlore.dev>
-References: <100176@nixpkgs.nixlore.dev>
+Subject: nixos: After upgrading from 20.03 to 20.09, mysql no longer starts
+Date: Sat, 10 Oct 2020 19:55:33 +0000
+Message-ID: <100177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100176/commits/4115906195e87b0655402c05c1879b2f4f6549c7
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100177
+X-GitHub-Login: jeremypenner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps Graylog and integration plugins to version 3.3.7.
----
- pkgs/tools/misc/graylog/default.nix | 4 ++--
- pkgs/tools/misc/graylog/plugins.nix | 8 ++++----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+**Describe the bug**
+In nixpkgs 20.09:
+- `mysql-pre-start` tests for the existence of `/var/lib/mysql/mysql`; if it doesn't exist, it initializes mysql and creates `/var/lib/mysql/mysql_init`
+- `mysqld` is started
+- `mysql-post-start` tests for the existence of `/var/lib/mysql/mysql_init`; if it exists, it creates a new mysql superuser called `mysql` and deletes `/var/lib/mysql/mysql_init`.
+- after this, `mysql-post-start` attempts to create any users defined in `services.mysql.ensureUsers` using the `mysql` user
 
-diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
-index b610b517f8e3..98fb382e9c20 100644
---- a/pkgs/tools/misc/graylog/default.nix
-+++ b/pkgs/tools/misc/graylog/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "graylog";
--  version = "3.3.6";
-+  version = "3.3.7";
- 
-   src = fetchurl {
-     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
--    sha256 = "0yqs5zllaj7v4j9kzfkqxd4n9jdy2656pgai7v05a8wpri4b6sf5";
-+    sha256 = "198j1gfw4cw8pi7bzpijd61165a2n4nawp071yhfcyslviv1wmqr";
-   };
- 
-   dontBuild = true;
-diff --git a/pkgs/tools/misc/graylog/plugins.nix b/pkgs/tools/misc/graylog/plugins.nix
-index 60fea1eb541d..34bdb57bb6ed 100644
---- a/pkgs/tools/misc/graylog/plugins.nix
-+++ b/pkgs/tools/misc/graylog/plugins.nix
-@@ -64,10 +64,10 @@ in {
-   enterprise-integrations = glPlugin rec {
-     name = "graylog-enterprise-integrations-${version}";
-     pluginName = "graylog-plugin-enterprise-integrations";
--    version = "3.3.6";
-+    version = "3.3.7";
-     src = fetchurl {
-       url = "https://downloads.graylog.org/releases/graylog-enterprise-integrations/graylog-enterprise-integrations-plugins-${version}.tgz";
--      sha256 = "15sx53ikc49d7a7qlcac9jyx9amrcqqqpk8hwj5lc8iv7d1wnxf9";
-+      sha256 = "0m560wrkxdrfa9hrx3lii1vc4z9zp4gy6lgzi2i4igcfhs4drnlk";
-     };
-     installPhase = ''
-       mkdir -p $out/bin
-@@ -96,10 +96,10 @@ in {
-   integrations = glPlugin rec {
-     name = "graylog-integrations-${version}";
-     pluginName = "graylog-plugin-integrations";
--    version = "3.3.6";
-+    version = "3.3.7";
-     src = fetchurl {
-       url = "https://downloads.graylog.org/releases/graylog-integrations/graylog-integrations-plugins-${version}.tgz";
--      sha256 = "11cg0rn10sc1gzip88pm2yzyxighiaafw1vznr3ips307ia0c7hm";
-+      sha256 = "1w21ka34y2kdjjf4fd725han8b87vp6mpjnb7pyl2m4wy6srdlvr";
-     };
-     installPhase = ''
-       mkdir -p $out/bin
+In nixos 20.03, the `root` user is used for ensuring users and the `mysql` user is never created.
+
+This means that after upgrading in-place, `mysql-post-start` attempts to create users, but can't connect and fails. This failure causes the `mysql` service to fail and `mysqld` to shut down.
+
+This can be worked around by running `touch /var/lib/mysql/mysql_init` and restarting the service.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Enable mysql on NixOS 20.03, with users configured in `services.mysql.ensureUsers`
+2. Upgrade in place to NixOS 20.09
+
+**Expected behavior**
+`mysql` service starts cleanly.
+
+**Notify maintainers**
+@aanderse 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.69, NixOS, 20.09beta992.7badbf18c45 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-20.03.2141.8b071be7512"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/100177
