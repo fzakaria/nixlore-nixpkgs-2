@@ -1,49 +1,47 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] texlive.bin.core: avoid building lua{53,jit} libraries
-Date: Sat, 10 Oct 2020 03:19:50 +0000
-Message-ID: <100121.patch.69e0797b00dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] texlive.bin.mflua: init
+Date: Sat, 10 Oct 2020 03:19:51 +0000
+Message-ID: <100121.patch.b797fb24c488@nixpkgs.nixlore.dev>
 In-Reply-To: <100121@nixpkgs.nixlore.dev>
 References: <100121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100121/commits/69e0797b00dc519d05693465ffd17c31e3300d5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100121/commits/b797fb24c4885d7c6ad7ff85d366546925d3fbaa
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/tex/texlive/bin.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-index 83b5f1948902..0ca0867f44ce 100644
+index 0ca0867f44ce..85a3a8c43c42 100644
 --- a/pkgs/tools/typesetting/tex/texlive/bin.nix
 +++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
-@@ -136,7 +136,7 @@ core = stdenv.mkDerivation rec {
+@@ -206,7 +206,7 @@ core = stdenv.mkDerivation rec {
+ };
  
-   preConfigure = ''
-     rm -r libs/{cairo,freetype2,gd,gmp,graphite2,harfbuzz,icu,libpaper,libpng} \
--      libs/{mpfr,pixman,poppler,xpdf,zlib,zziplib}
-+      libs/{lua53,luajit,mpfr,pixman,poppler,xpdf,zlib,zziplib}
-     mkdir WorkDir
-     cd WorkDir
-   '';
-@@ -144,13 +144,13 @@ core = stdenv.mkDerivation rec {
  
-   configureFlags = common.configureFlags
-     ++ [ "--without-x" ] # disable xdvik and xpdfopen
--    ++ map (what: "--disable-${what}") ([
-+    ++ map (what: "--disable-${what}") [
-       "chktex"
-       "dvisvgm" "dvipng" # ghostscript dependency
--      "luatex" "luajittex" "mp" "pmp" "upmp" "mf" # cairo would bring in X and more
-+      "luatex" "luajittex"
-+      "mp" "pmp" "upmp" "mf" "mflua" "mfluajit" # cairo would bring in X and more
-       "xetex" "bibtexu" "bibtex8" "bibtex-x" "upmendex" # ICU isn't small
--    ] ++ stdenv.lib.optional (stdenv.hostPlatform.isPower && stdenv.hostPlatform.is64bit) "mfluajit")
--    ;
-+    ];
+-inherit (core-big) metafont metapost luatex xetex;
++inherit (core-big) metafont mflua metapost luatex xetex;
+ core-big = stdenv.mkDerivation { #TODO: upmendex
+   pname = "texlive-core-big.bin";
+   inherit version;
+@@ -254,13 +254,14 @@ core-big = stdenv.mkDerivation { #TODO: upmendex
  
-   enableParallelBuilding = true;
+   # now distribute stuff into outputs, roughly as upstream TL
+   # (uninteresting stuff remains in $out, typically duplicates from `core`)
+-  outputs = [ "out" "metafont" "metapost" "luatex" "xetex" ];
++  outputs = [ "out" "metafont" "mflua" "metapost" "luatex" "xetex" ];
+   postInstall = ''
+     for output in $outputs; do
+       mkdir -p "''${!output}/bin"
+     done
  
+     mv "$out/bin"/{inimf,mf,mf-nowin} "$metafont/bin/"
++    mv "$out/bin"/{mflua,mflua-nowin} "$mflua/bin/"
+     mv "$out/bin"/{*tomp,mfplain,*mpost} "$metapost/bin/"
+     mv "$out/bin"/{luatex,texlua*} "$luatex/bin/"
+     mv "$out/bin"/xetex "$xetex/bin/"
