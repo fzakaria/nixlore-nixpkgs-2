@@ -1,40 +1,33 @@
-From: "AlexGoico" <alexegoico@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] google-play-music-desktop-player: add imagemagick
-Date: Sat, 10 Oct 2020 23:38:58 +0000
-Message-ID: <100186.patch.cd0d9c425274@nixpkgs.nixlore.dev>
-In-Reply-To: <100186@nixpkgs.nixlore.dev>
-References: <100186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgmetrics: 1.9.3 -> 1.10.0
+Date: Sat, 10 Oct 2020 23:56:25 +0000
+Message-ID: <100187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100186/commits/cd0d9c425274c4a0441d6111ee8dcae12672866d
-X-GitHub-Login: AlexGoico
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100187
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add imagemagick for convert in previous commit
----
- .../audio/google-play-music-desktop-player/default.nix       | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/google-play-music-desktop-player/default.nix b/pkgs/applications/audio/google-play-music-desktop-player/default.nix
-index d947f29f48ea..cc173b1dc135 100644
---- a/pkgs/applications/audio/google-play-music-desktop-player/default.nix
-+++ b/pkgs/applications/audio/google-play-music-desktop-player/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, alsaLib, atk, at-spi2-atk, cairo, cups, dbus, dpkg, expat, fontconfig, freetype
--, fetchurl, GConf, gdk-pixbuf, glib, gtk2, gtk3, libpulseaudio, makeWrapper, nspr
--, nss, pango, udev, xorg
-+, fetchurl, GConf, gdk-pixbuf, glib, gtk2, gtk3, imagemagick, libpulseaudio, makeWrapper
-+, nspr, nss, pango, udev, xorg
- }:
- 
- let
-@@ -54,6 +54,7 @@ stdenv.mkDerivation {
- 
-   dontBuild = true;
-   buildInputs = [ dpkg makeWrapper ];
-+  nativeBuildInputs = [ imagemagick ];
- 
-   unpackPhase = ''
-     dpkg -x $src .
+###### Motivation for this change
+https://github.com/rapidloop/pgmetrics/releases/tag/v1.10.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100187
+base-commit: 2085a254251d722a739ba90a635b3d02d7dfb58d
