@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <michael@primeos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/networking: Add a read-only option for the FQDN
-Date: Sat, 10 Oct 2020 14:50:49 +0000
-Message-ID: <100155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/networking: Add a read-only option for the FQDN
+Date: Sat, 10 Oct 2020 14:50:50 +0000
+Message-ID: <100155.patch.971f0b45ef71@nixpkgs.nixlore.dev>
+In-Reply-To: <100155@nixpkgs.nixlore.dev>
+References: <100155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100155/commits/971f0b45ef7129073a6e996f1c63a1f2b470a7e0
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,26 +14,83 @@ Content-Transfer-Encoding: 8bit
 
 This is a convenience option that can be used to quickly obtain the
 configured FQDN.
-
-###### Motivation for this change
-
-See https://github.com/NixOS/nixpkgs/pull/76542#issuecomment-636407052. It might also help for things like https://github.com/NixOS/nixpkgs/issues/94011#issuecomment-687726083.
-We might want to mention this in the release notes a well but we should wait for #100151 then.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100155
-base-commit: 10a27d6d5296619de1a05538cd1d5b81b612b225
+ nixos/modules/tasks/network-interfaces.nix | 18 ++++++++++++++++++
+ nixos/tests/hostname.nix                   | 14 ++++++++++----
+ 2 files changed, 28 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index d369aab54571..63a704e31f46 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -394,6 +394,24 @@ in
+       '';
+     };
+ 
++    networking.fqdn = mkOption {
++      readOnly = true;
++      type = types.str;
++      default = if (cfg.hostName != "" && cfg.domain != null)
++        then "${cfg.hostName}.${cfg.domain}"
++        else throw ''
++          The FQDN is required but cannot be determined. Please make sure that
++          both networking.hostName and networking.domain are set properly.
++        '';
++      defaultText = literalExample ''''${networking.hostName}.''${networking.domain}'';
++      description = ''
++        The fully qualified domain name (FQDN) of this host. It is the result
++        of combining networking.hostName and networking.domain. Using this
++        option will result in an evaluation error if the hostname is empty or
++        no domain is specified.
++      '';
++    };
++
+     networking.hostId = mkOption {
+       default = null;
+       example = "4e98920d";
+diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
+index 3b87303d73e7..8a77afc21733 100644
+--- a/nixos/tests/hostname.nix
++++ b/nixos/tests/hostname.nix
+@@ -7,9 +7,12 @@ with import ../lib/testing-python.nix { inherit system pkgs; };
+ with pkgs.lib;
+ 
+ let
+-  makeHostNameTest = hostName: domain:
++  makeHostNameTest = hostName: domain: fqdnOrNull:
+     let
+       fqdn = hostName + (optionalString (domain != null) ".${domain}");
++      getStr = str: # maybeString2String
++        let res = builtins.tryEval str;
++        in if (res.success && res.value != null) then res.value else "null";
+     in
+       makeTest {
+         name = "hostname-${fqdn}";
+@@ -26,13 +29,16 @@ let
+           ];
+         };
+ 
+-        testScript = ''
++        testScript = { nodes, ... }: ''
+           start_all()
+ 
+           machine = ${hostName}
+ 
+           machine.wait_for_unit("network-online.target")
+ 
++          # Test if NixOS computes the correct FQDN (either a FQDN or an error/null):
++          assert "${getStr nodes.machine.config.networking.fqdn}" == "${getStr fqdnOrNull}"
++
+           # The FQDN, domain name, and hostname detection should work as expected:
+           assert "${fqdn}" == machine.succeed("hostname --fqdn").strip()
+           assert "${optionalString (domain != null) domain}" == machine.succeed("dnsdomainname").strip()
+@@ -60,7 +66,7 @@ let
+ 
+ in
+ {
+-  noExplicitDomain = makeHostNameTest "ahost" null;
++  noExplicitDomain = makeHostNameTest "ahost" null null;
+ 
+-  explicitDomain = makeHostNameTest "ahost" "adomain";
++  explicitDomain = makeHostNameTest "ahost" "adomain" "ahost.adomain";
+ }
