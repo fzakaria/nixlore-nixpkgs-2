@@ -1,36 +1,32 @@
-From: "matthuszagh" <matthuszagh@users.noreply.github.com>
+From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kicad: add srcs parameter to allow configuring kicad versions
-Date: Sat, 10 Oct 2020 18:29:46 +0000
-Message-ID: <100066.c706592029@nixpkgs.nixlore.dev>
-In-Reply-To: <100066@nixpkgs.nixlore.dev>
-References: <100066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tmuxPlugins.dracula: init at unstable-2020-10-08
+Date: Sat, 10 Oct 2020 18:30:18 +0000
+Message-ID: <100169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100066#issuecomment-706592029
-X-GitHub-Login: matthuszagh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100169
+X-GitHub-Login: akshatagarwl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar this now allows overriding with a full `fetchFromGitLab`, or whatever you want. Versions can also be overriden with `kicadVersion` or `libVersion`. For example, this is how I'm using it:
+###### Motivation for this change
+A dark theme for tmux
 
-```nix
-final: prev:
+###### Things done
 
-{
-  kicad-unstable = (prev.kicad-unstable.override {
-    srcs = {
-      kicadVersion = "2020-10-08";
-      kicad = prev.fetchFromGitLab {
-        group = "kicad";
-        owner = "code";
-        repo = "kicad";
-        rev = "fd22fe8e374ce71d57e9f683ba996651aa69fa4e";
-        sha256 = "sha256-F8qugru/jU3DgZSpQXQhRGNFSk0ybFRkpyWb7HAGBdc=";
-      };
-    };
-  });
-}
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Let me know what you think.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100169
+base-commit: 1b05fccf81b66b1b7fab90927b91059114dd50e4
