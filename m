@@ -1,38 +1,24 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "nova-nowiz" <nova-nowiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] golden-cheetah: 3.5-RC2X -> 3.5
-Date: Sat, 10 Oct 2020 14:51:29 +0000
-Message-ID: <100156.patch.43dc2712564b@nixpkgs.nixlore.dev>
-In-Reply-To: <100156@nixpkgs.nixlore.dev>
-References: <100156@nixpkgs.nixlore.dev>
+Subject: CoreCtrl
+Date: Sat, 10 Oct 2020 14:55:57 +0000
+Message-ID: <100157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100156/commits/43dc2712564b5514e31de8d7bdf6f7827f7ca60b
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100157
+X-GitHub-Login: nova-nowiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/golden-cheetah/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+CoreCtrl is a Free and Open Source GNU/Linux application that allows you to control with ease your computer hardware using application profiles. It aims to be flexible, comfortable and accessible to regular users.
 
-diff --git a/pkgs/applications/misc/golden-cheetah/default.nix b/pkgs/applications/misc/golden-cheetah/default.nix
-index 1673d4bd133b..c3161ed875a2 100644
---- a/pkgs/applications/misc/golden-cheetah/default.nix
-+++ b/pkgs/applications/misc/golden-cheetah/default.nix
-@@ -16,13 +16,13 @@ let
-   };
- in mkDerivation rec {
-   pname = "golden-cheetah";
--  version = "3.5-RC2X";
-+  version = "3.5";
- 
-   src = fetchFromGitHub {
-     owner = "GoldenCheetah";
-     repo = "GoldenCheetah";
-     rev = "V${version}";
--    sha256 = "1d85700gjbcw2badwz225rjdr954ai89900vp8sal04sk79wbr6g";
-+    sha256 = "1lyd0b2s3s9c2ppj7l4hf3s4gfzscaaam2pbiaby714bi9nr0ka7";
-   };
- 
-   buildInputs = [
+**Metadata**
+
+* homepage URL: https://gitlab.com/corectrl/corectrl/
+* source URL: https://gitlab.com/corectrl/corectrl/
+* license: gpl3
+* platforms: unix, linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/100157
