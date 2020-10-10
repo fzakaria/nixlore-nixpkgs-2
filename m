@@ -1,15 +1,15 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 92: claws-mail-3.17.6: 1 advisory [7.5]
-Date: Sat, 10 Oct 2020 09:23:25 +0000
-Message-ID: <96772.closed.1602321805@nixpkgs.nixlore.dev>
-In-Reply-To: <96772@nixpkgs.nixlore.dev>
-References: <96772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] f3d: init at 1.0.1
+Date: Sat, 10 Oct 2020 13:23:49 +0000
+Message-ID: <96934.merged.1602336229@nixpkgs.nixlore.dev>
+In-Reply-To: <96934@nixpkgs.nixlore.dev>
+References: <96934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96772
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96934
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 69b0cf22d9623f2ddc7db39454114a87cd38fc48.
