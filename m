@@ -1,53 +1,35 @@
-From: =?utf-8?q?Samuel_Gr=C3=A4fenstein?= <git@samuelgrf.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pcsx2: build with LTO
-Date: Sat, 10 Oct 2020 16:29:18 +0000
-Message-ID: <100162.patch.f21ced0bb5cb@nixpkgs.nixlore.dev>
-In-Reply-To: <100162@nixpkgs.nixlore.dev>
-References: <100162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [20.03] chromium: 85.0.4183.121 -> 86.0.4240.75
+Date: Sat, 10 Oct 2020 16:35:45 +0000
+Message-ID: <100163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100162/commits/f21ced0bb5cb480a90385964b0db116f77b13dc4
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100163
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/pcsx2/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/emulators/pcsx2/default.nix b/pkgs/misc/emulators/pcsx2/default.nix
-index 1f947def7d38..a08ee4f057f7 100644
---- a/pkgs/misc/emulators/pcsx2/default.nix
-+++ b/pkgs/misc/emulators/pcsx2/default.nix
-@@ -1,6 +1,6 @@
--{ alsaLib, cmake, fetchFromGitHub, gettext, glib, gtk3, harfbuzz, libaio
--, libpcap, libpng, libxml2, makeWrapper, perl, pkgconfig, portaudio, SDL2
--, soundtouch, stdenv, udev, wrapGAppsHook, wxGTK, zlib
-+{ alsaLib, cmake, fetchFromGitHub, gcc-unwrapped, gettext, glib, gtk3, harfbuzz
-+, libaio, libpcap, libpng, libxml2, makeWrapper, perl, pkgconfig, portaudio
-+, SDL2, soundtouch, stdenv, udev, wrapGAppsHook, wxGTK, zlib
- }:
- 
- stdenv.mkDerivation {
-@@ -25,12 +25,20 @@ stdenv.mkDerivation {
-     "-DPACKAGE_MODE=TRUE"
-     "-DPLUGIN_DIR=${placeholder "out"}/lib/pcsx2"
-     "-DREBUILD_SHADER=TRUE"
-+    "-DUSE_LTO=TRUE"
-     "-DwxWidgets_CONFIG_EXECUTABLE=${wxGTK}/bin/wx-config"
-     "-DwxWidgets_INCLUDE_DIRS=${wxGTK}/include"
-     "-DwxWidgets_LIBRARIES=${wxGTK}/lib"
-     "-DXDG_STD=TRUE"
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace cmake/BuildParameters.cmake \
-+      --replace /usr/bin/gcc-ar ${gcc-unwrapped}/bin/gcc-ar \
-+      --replace /usr/bin/gcc-nm ${gcc-unwrapped}/bin/gcc-nm \
-+      --replace /usr/bin/gcc-ranlib ${gcc-unwrapped}/bin/gcc-ranlib
-+  '';
-+
-   postFixup = ''
-     wrapProgram $out/bin/PCSX2 \
-       --set __GL_THREADED_OPTIMIZATIONS 1
+Backport of #99975.
+
+cc @Frostman for testing.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100163
+base-commit: d74573d8ae6f02ef0ac1299c862d1b762ba0aad1
