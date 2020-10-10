@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Add matrix corporal
-Date: Fri, 09 Oct 2020 22:45:49 +0000
-Message-ID: <93777.c706432630@nixpkgs.nixlore.dev>
-In-Reply-To: <93777@nixpkgs.nixlore.dev>
-References: <93777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doas: add enablePAM option
+Date: Sat, 10 Oct 2020 09:41:36 +0000
+Message-ID: <94040.c706521003@nixpkgs.nixlore.dev>
+In-Reply-To: <94040@nixpkgs.nixlore.dev>
+References: <94040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93777#issuecomment-706432630
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94040#issuecomment-706521003
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries about pinging even when not ready for review yet btw, I'd love to review once it's ready and am glad @aanderse pinged me :)
+Ofborg seems unhappy, but I don't understand why: `attribute 'providerSourceAddress' missing`. What should I do about it?
