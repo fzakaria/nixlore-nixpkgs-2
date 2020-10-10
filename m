@@ -1,96 +1,53 @@
-From: "Michael Weiss" <michael@primeos.dev>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/networking: Add a read-only option for the FQDN
-Date: Sat, 10 Oct 2020 14:50:50 +0000
-Message-ID: <100155.patch.971f0b45ef71@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/smokeping: Add a PoC for using networking.fqdn
+Date: Sat, 10 Oct 2020 14:50:51 +0000
+Message-ID: <100155.patch.87fb5d381f13@nixpkgs.nixlore.dev>
 In-Reply-To: <100155@nixpkgs.nixlore.dev>
 References: <100155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100155/commits/971f0b45ef7129073a6e996f1c63a1f2b470a7e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100155/commits/87fb5d381f13f2e7cce281d8f494cd1fb44ba5b5
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a convenience option that can be used to quickly obtain the
-configured FQDN.
 ---
- nixos/modules/tasks/network-interfaces.nix | 18 ++++++++++++++++++
- nixos/tests/hostname.nix                   | 14 ++++++++++----
- 2 files changed, 28 insertions(+), 4 deletions(-)
+ nixos/modules/services/networking/smokeping.nix | 4 +++-
+ nixos/tests/smokeping.nix                       | 1 +
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index d369aab54571..63a704e31f46 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -394,6 +394,24 @@ in
-       '';
-     };
- 
-+    networking.fqdn = mkOption {
-+      readOnly = true;
-+      type = types.str;
-+      default = if (cfg.hostName != "" && cfg.domain != null)
-+        then "${cfg.hostName}.${cfg.domain}"
-+        else throw ''
-+          The FQDN is required but cannot be determined. Please make sure that
-+          both networking.hostName and networking.domain are set properly.
-+        '';
-+      defaultText = literalExample ''''${networking.hostName}.''${networking.domain}'';
-+      description = ''
-+        The fully qualified domain name (FQDN) of this host. It is the result
-+        of combining networking.hostName and networking.domain. Using this
-+        option will result in an evaluation error if the hostname is empty or
-+        no domain is specified.
-+      '';
-+    };
-+
-     networking.hostId = mkOption {
-       default = null;
-       example = "4e98920d";
-diff --git a/nixos/tests/hostname.nix b/nixos/tests/hostname.nix
-index 3b87303d73e7..8a77afc21733 100644
---- a/nixos/tests/hostname.nix
-+++ b/nixos/tests/hostname.nix
-@@ -7,9 +7,12 @@ with import ../lib/testing-python.nix { inherit system pkgs; };
- with pkgs.lib;
- 
- let
--  makeHostNameTest = hostName: domain:
-+  makeHostNameTest = hostName: domain: fqdnOrNull:
-     let
-       fqdn = hostName + (optionalString (domain != null) ".${domain}");
-+      getStr = str: # maybeString2String
-+        let res = builtins.tryEval str;
-+        in if (res.success && res.value != null) then res.value else "null";
-     in
-       makeTest {
-         name = "hostname-${fqdn}";
-@@ -26,13 +29,16 @@ let
-           ];
-         };
- 
--        testScript = ''
-+        testScript = { nodes, ... }: ''
-           start_all()
- 
-           machine = ${hostName}
- 
-           machine.wait_for_unit("network-online.target")
- 
-+          # Test if NixOS computes the correct FQDN (either a FQDN or an error/null):
-+          assert "${getStr nodes.machine.config.networking.fqdn}" == "${getStr fqdnOrNull}"
-+
-           # The FQDN, domain name, and hostname detection should work as expected:
-           assert "${fqdn}" == machine.succeed("hostname --fqdn").strip()
-           assert "${optionalString (domain != null) domain}" == machine.succeed("dnsdomainname").strip()
-@@ -60,7 +66,7 @@ let
- 
- in
- {
--  noExplicitDomain = makeHostNameTest "ahost" null;
-+  noExplicitDomain = makeHostNameTest "ahost" null null;
- 
--  explicitDomain = makeHostNameTest "ahost" "adomain";
-+  explicitDomain = makeHostNameTest "ahost" "adomain" "ahost.adomain";
- }
+diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
+index 37ee2a803890..35506e0395a2 100644
+--- a/nixos/modules/services/networking/smokeping.nix
++++ b/nixos/modules/services/networking/smokeping.nix
+@@ -124,7 +124,8 @@ in
+       };
+       hostName = mkOption {
+         type = types.str;
+-        default = config.networking.hostName;
++        default = config.networking.fqdn;
++        defaultText = "\${config.networking.fqdn}";
+         example = "somewhere.example.com";
+         description = "DNS name for the urls generated in the cgi.";
+       };
+@@ -156,6 +157,7 @@ in
+       ownerEmail = mkOption {
+         type = types.str;
+         default = "no-reply@${cfg.hostName}";
++        defaultText = "no-reply@\${hostName}";
+         example = "no-reply@yourdomain.com";
+         description = "Email contact for owner";
+       };
+diff --git a/nixos/tests/smokeping.nix b/nixos/tests/smokeping.nix
+index 4f8f0fcc9fe2..77a980153ad2 100644
+--- a/nixos/tests/smokeping.nix
++++ b/nixos/tests/smokeping.nix
+@@ -8,6 +8,7 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+     sm =
+       { ... }:
+       {
++        networking.domain = "example.com"; # FQDN: sm.example.com
+         services.smokeping = {
+           enable = true;
+           port = 8081;
