@@ -1,39 +1,17 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jeremypenner" <jeremypenner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgmetrics: 1.9.3 -> 1.10.0
-Date: Sat, 10 Oct 2020 23:56:26 +0000
-Message-ID: <100187.patch.bbfa7c4acacb@nixpkgs.nixlore.dev>
-In-Reply-To: <100187@nixpkgs.nixlore.dev>
-References: <100187@nixpkgs.nixlore.dev>
+Subject: Re: nixos: After upgrading from 20.03 to 20.09, mysql no longer starts
+Date: Sat, 10 Oct 2020 23:58:03 +0000
+Message-ID: <100177.c706627605@nixpkgs.nixlore.dev>
+In-Reply-To: <100177@nixpkgs.nixlore.dev>
+References: <100177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100187/commits/bbfa7c4acacbf814c52afdb7a7ff63166483875a
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100177#issuecomment-706627605
+X-GitHub-Login: jeremypenner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rapidloop/pgmetrics/releases/tag/v1.10.0
----
- pkgs/tools/misc/pgmetrics/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+To be perfectly honest, this is the first time I have done a NixOS upgrade and I didn't think to look for release notes. I will know better where to look for answers next time. (I actually had a lot of trouble finding the manual at all, since https://nixos.org/manual/nixos/stable/ still points at 20.03 and https://nixos.org/manual/nixos/unstable/ points at 21.03. I'm not 100% certain why I assumed 20.09 was fully released - possibly just because it showed up in https://search.nixos.org/ ? Looking stuff up from that site is how I do the vast majority of my work with NixOS.)
 
-diff --git a/pkgs/tools/misc/pgmetrics/default.nix b/pkgs/tools/misc/pgmetrics/default.nix
-index 726c9526224f..600aa3d07d27 100644
---- a/pkgs/tools/misc/pgmetrics/default.nix
-+++ b/pkgs/tools/misc/pgmetrics/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "pgmetrics";
--  version = "1.9.3";
-+  version = "1.10.0";
- 
-   src = fetchFromGitHub {
-     owner  = "rapidloop";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "1g0kdvc93ij155r3g7cd9f5p1x33vdi9p40403waanq5wiavjnzq";
-+    sha256 = "1256mcac75nlr1c7pzsgqmjq026m6qxh9dlldndvl1s08bk7pxr9";
-   };
- 
-   vendorSha256 = "16x33fmh4q993rw0jr65337yimska4fwgyyw3kmq84q0x28a3zg5";
+If I'd come across that message I think it would have been clear to me that I should roll back my system and perform that step. The rest of the upgrade experience was very helpful, with multiple warnings pointing out deprecated options and updated ways of doing things, so perhaps that lulled me into a false sense of security that there'd be some warning about this as well. (Of course now that I understand what the problem is, I understand that it's not really possible to validate it as part of the nix build process.)
