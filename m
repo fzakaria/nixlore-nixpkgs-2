@@ -1,15 +1,15 @@
-From: "yihuang" <yihuang@users.noreply.github.com>
+From: "trepetti" <trepetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: check go.sum is up-to-date
-Date: Sat, 10 Oct 2020 14:21:29 +0000
-Message-ID: <100013.closed.1602339689@nixpkgs.nixlore.dev>
-In-Reply-To: <100013@nixpkgs.nixlore.dev>
-References: <100013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fujprog: 4.6 -> 4.8
+Date: Sat, 10 Oct 2020 15:06:51 +0000
+Message-ID: <99995.c706563485@nixpkgs.nixlore.dev>
+In-Reply-To: <99995@nixpkgs.nixlore.dev>
+References: <99995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100013
-X-GitHub-Login: yihuang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99995#issuecomment-706563485
+X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg eval
