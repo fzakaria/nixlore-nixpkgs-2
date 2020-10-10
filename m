@@ -1,63 +1,81 @@
 From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixosTests.xmonad: don't rely on xmonad being "vanilla" after restart
-Date: Sat, 10 Oct 2020 12:00:46 +0000
-Message-ID: <100141.patch.0a42b8cac625@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/xmonad: improve module docs
+Date: Sat, 10 Oct 2020 12:00:47 +0000
+Message-ID: <100141.patch.206c668d7f28@nixpkgs.nixlore.dev>
 In-Reply-To: <100141@nixpkgs.nixlore.dev>
 References: <100141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100141/commits/0a42b8cac625f995b962b3aa991da8a5c9d3f64a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100141/commits/206c668d7f289a105f6759e4eaaf052e094fc416
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The old (slightly broken) behavior of the xmonad module was to put the vanilla xmonad binary into PATH. This was changed to put the users xmonad into PATH instead.
-
-But since the config for the xmonad test uses `launch` (to avoid xmonads self-recompilation logic), it now can't handle the `--restart` flag anymore. So instead use a key binding for restarting, and let xmonad spawn a new xterm on restart.
-
-The key binding has to be explicitly added because the default binding
-will shell out to `xmonad --restart` and therefore not work with the `launch` entrypoint.
 ---
- nixos/tests/xmonad.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ .../services/x11/window-managers/xmonad.nix   | 47 +++++++++++++++----
+ 1 file changed, 39 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/tests/xmonad.nix b/nixos/tests/xmonad.nix
-index 56baae8b9d3c..308dbca154fd 100644
---- a/nixos/tests/xmonad.nix
-+++ b/nixos/tests/xmonad.nix
-@@ -14,9 +14,16 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-       extraPackages = with pkgs.haskellPackages; haskellPackages: [ xmobar ];
-       config = ''
-         import XMonad
-+        import XMonad.Operations (restart)
-         import XMonad.Util.EZConfig
--        main = launch $ def `additionalKeysP` myKeys
--        myKeys = [ ("M-C-x", spawn "xterm") ]
-+        import XMonad.Util.SessionStart
+diff --git a/nixos/modules/services/x11/window-managers/xmonad.nix b/nixos/modules/services/x11/window-managers/xmonad.nix
+index 1ec26ccb3106..2eea9ee644d2 100644
+--- a/nixos/modules/services/x11/window-managers/xmonad.nix
++++ b/nixos/modules/services/x11/window-managers/xmonad.nix
+@@ -65,19 +65,50 @@ in
+         default = null;
+         type = with lib.types; nullOr (either path str);
+         description = ''
+-          Configuration from which XMonad gets compiled. If no value
+-          is specified, the xmonad config from $HOME/.xmonad is taken.
+-          If you use xmonad --recompile, $HOME/.xmonad will be taken as
+-          the configuration, but on the next restart of display-manager
+-          this config will be reapplied.
++          Configuration from which XMonad gets compiled. If no value is
++          specified, a vanilla xmonad binary is put in PATH, which will
++          attempt to recompile and exec your xmonad config from $HOME/.xmonad.
++          This setup is then analogous to other (non-NixOS) linux distributions.
 +
-+        main = launch $ def { startupHook = startup } `additionalKeysP` myKeys
++          If you do set this option, you likely want to use "launch" as your
++          entry point for xmonad (as in the example), to avoid xmonads
++          recompilation logic on startup. Doing so will render the default
++          "mod+q" restart key binding dysfunctional though, because that attempts
++          to call your binary with the "--restart" command line option, unless
++          you implement that yourself. You way mant to bind "mod+q" to
++          <literal>(restart "xmonad" True)</literal> instead, which will just restart
++          xmonad from PATH. This allows e.g. switching to the new xmonad binary,
++          after rebuilding your system with nixos-rebuild.
 +
-+        startup = isSessionStart >>= \sessInit ->
-+          if sessInit then setSessionStarted else spawn "xterm"
++          If you actually want to run xmonad with a config specified here, but
++          also be able to recompile and restart it from a copy of that source in
++          $HOME/.xmonad on the fly, you will have to implement that yourself
++          using something like "compileRestart" from the example.
++          This should allow you to switch at will between the local xmonad and
++          the one NixOS puts in your PATH.
+         '';
+         example = ''
+           import XMonad
++          import XMonad.Util.EZConfig (additionalKeys)
++          import Text.Printf (printf)
++          import System.Posix.Process (executeFile)
++          import System.Info (arch,os)
++          import System.Environment (getArgs)
++          import System.FilePath ((</>))
 +
-+        myKeys = [ ("M-C-x", spawn "xterm"), ("M-q", restart "xmonad" True) ]
-       '';
-     };
-   };
-@@ -30,12 +37,11 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-     machine.send_key("alt-ctrl-x")
-     machine.wait_for_window("${user.name}.*machine")
-     machine.sleep(1)
--    machine.screenshot("terminal")
--    machine.wait_until_succeeds("xmonad --restart")
-+    machine.screenshot("terminal1")
-+    machine.send_key("alt-q")
-     machine.sleep(3)
--    machine.send_key("alt-shift-ret")
-     machine.wait_for_window("${user.name}.*machine")
-     machine.sleep(1)
--    machine.screenshot("terminal")
-+    machine.screenshot("terminal2")
-   '';
- })
++          compiledConfig = printf "xmonad-%s-%s" arch os
++
++          compileRestart = whenX (recompile True) . catchIO $ do
++              dir  <- getXMonadDataDir
++              args <- getArgs
++              executeFile (dir </> compiledConfig) False args Nothing
+ 
+           main = launch defaultConfig
+-                 { modMask = mod4Mask -- Use Super instead of Alt
+-                 , terminal = "urxvt"
+-                 }
++              { modMask = mod4Mask -- Use Super instead of Alt
++              , terminal = "urxvt" }
++              `additionalKeys`
++              [ ( (mod4Mask,xK_r), compileRestart )
++              , ( (mod4Mask,xK_q), restart "xmonad" True ) ]
+         '';
+       };
+ 
