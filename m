@@ -1,36 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] [20.09] python3Packages.dask: limit processes on tests, fix downstream
-Date: Sat, 10 Oct 2020 18:01:06 +0000
-Message-ID: <100167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] python3Packages.datashader: ignore flakey dask tests
+Date: Sat, 10 Oct 2020 18:01:07 +0000
+Message-ID: <100167.patch.a6ca599a8311@nixpkgs.nixlore.dev>
+In-Reply-To: <100167@nixpkgs.nixlore.dev>
+References: <100167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100167/commits/a6ca599a8311aabbfcc01cd19b412eb1fdf3bad6
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-backport #99575
-
-includes some build fixes, but also makes some package much faster to review (specifically tensorly)
-
-also backported #95824 to fix tensorflow_2 build
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit c65c94d08b78da1cbb5bf962ecfc278c994fd65e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100167
-base-commit: fd341a576e1b82e4d6db7f9a36b9373a870bffce
+ pkgs/development/python-modules/datashader/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/datashader/default.nix b/pkgs/development/python-modules/datashader/default.nix
+index d1e2eb3b24a5..233aac688abd 100644
+--- a/pkgs/development/python-modules/datashader/default.nix
++++ b/pkgs/development/python-modules/datashader/default.nix
+@@ -74,8 +74,9 @@ buildPythonPackage rec {
+       --replace "'numba >=0.37.0,<0.49'" "'numba'"
+   '';
+ 
++  # dask doesn't do well with large core counts
+   checkPhase = ''
+-    pytest -n $NIX_BUILD_CORES datashader
++    pytest -n $NIX_BUILD_CORES datashader -k 'not dask.array'
+   '';
+ 
+   meta = with lib; {
