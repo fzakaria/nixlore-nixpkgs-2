@@ -1,19 +1,24 @@
-From: "birlorg" <birlorg@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: QA ISO images
-Date: Sat, 10 Oct 2020 21:28:12 +0000
-Message-ID: <99648.c706613958@nixpkgs.nixlore.dev>
-In-Reply-To: <99648@nixpkgs.nixlore.dev>
-References: <99648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Unbreak haskellPackages.hpack-dhall
+Date: Sat, 10 Oct 2020 22:25:45 +0000
+Message-ID: <99926.rc502838807@nixpkgs.nixlore.dev>
+In-Reply-To: <99926.patch.8c5302f58d73@nixpkgs.nixlore.dev>
+References: <99926@nixpkgs.nixlore.dev> <99926.patch.8c5302f58d73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99648#issuecomment-706613958
-X-GitHub-Login: birlorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99926#discussion_r502838807
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just did a successful installation today from USB using the Plasma5 ISO(https://channels.nixos.org/nixos-20.09/latest-nixos-plasma5-x86_64-linux.iso)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1471,6 +1476,9 @@ self: super: {
+>      url = "https://github.com/jaspervdj/stylish-haskell/commit/9550aa1cd177aa6fe271d075177109d66a79e67f.patch";
+>      sha256 = "1ffnbd2s4fx0ylnnlcyyag119yxb32p5r20b38l39lsa0jwv229f";
+>    });
+> +
+> +  # The test suite attempts to read `/etc/resolv.conf`, which doesn't work in the sandbox.
+> +  domain-auth = dontCheck super.domain-auth;
 
-Worked fine used `dd` from a macOS machine to write the ISO to a USB stick, didn't have any trouble finding the root FS.
-
-Thanks everyone for your work so I could have happy installs!
+This override belongs in the configuration-nix.nix
