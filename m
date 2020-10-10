@@ -1,37 +1,49 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-install: pass through impure flag
-Date: Sat, 10 Oct 2020 09:16:12 +0000
-Message-ID: <100136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-install: pass through impure flag
+Date: Sat, 10 Oct 2020 09:16:13 +0000
+Message-ID: <100136.patch.bb61cce82abc@nixpkgs.nixlore.dev>
+In-Reply-To: <100136@nixpkgs.nixlore.dev>
+References: <100136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100136/commits/bb61cce82abc6f692548d6831960e455766c898c
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-resolve https://github.com/NixOS/nixpkgs/issues/99114
-
-Its especially important because https://github.com/NixOS/nix/issues/4081 is preventing ~~building~~ installing of flake based systems without `--impure` at the time of writing.
-
-
-###### Things done
-
-* Built the `nixos manpages` 
- 
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100136
-base-commit: 497248a558b66f85e629ea2e35736e948f9e1379
+ nixos/doc/manual/man-nixos-install.xml         | 6 ++++++
+ nixos/modules/installer/tools/nixos-install.sh | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/man-nixos-install.xml b/nixos/doc/manual/man-nixos-install.xml
+index b205e2309687..12d015971999 100644
+--- a/nixos/doc/manual/man-nixos-install.xml
++++ b/nixos/doc/manual/man-nixos-install.xml
+@@ -49,6 +49,12 @@
+     <option>--flake</option> <replaceable>flake-uri</replaceable>
+    </arg>
+ 
++   <arg>
++    <group choice='req'>
++     <arg choice='plain'><option>--impure</option></arg>
++    </group>
++   </arg>
++
+    <arg>
+      <arg choice='plain'>
+        <option>--channel</option>
+diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+index 90555f145803..9279f11b4f32 100644
+--- a/nixos/modules/installer/tools/nixos-install.sh
++++ b/nixos/modules/installer/tools/nixos-install.sh
+@@ -64,7 +64,7 @@ while [ "$#" -gt 0 ]; do
+         --no-bootloader)
+             noBootLoader=1
+             ;;
+-        --show-trace)
++        --show-trace|--impure)
+             extraBuildFlags+=("$i")
+             ;;
+         --help)
