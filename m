@@ -1,91 +1,112 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3packages.sip: 4.19.24 -> 5.5.0.dev2010041444
-Date: Sat, 10 Oct 2020 07:36:21 +0000
-Message-ID: <100129.patch.b80cc24ba963@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] WIP: python3Packages.pyqt5: adapt for new sip
+Date: Sat, 10 Oct 2020 07:36:22 +0000
+Message-ID: <100129.patch.c3b0a25401c9@nixpkgs.nixlore.dev>
 In-Reply-To: <100129@nixpkgs.nixlore.dev>
 References: <100129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100129/commits/b80cc24ba9630a0a92b24a8b36ea96bd16774532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100129/commits/c3b0a25401c95974d7276eb401d7a54522fb4ccc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sip/default.nix            | 51 +++++++++----------
- 1 file changed, 24 insertions(+), 27 deletions(-)
+ pkgs/development/python-modules/pyqt/5.x.nix | 76 ++++++++------------
+ 1 file changed, 29 insertions(+), 47 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sip/default.nix b/pkgs/development/python-modules/sip/default.nix
-index 0027c1c0ba5f..67735526ea64 100644
---- a/pkgs/development/python-modules/sip/default.nix
-+++ b/pkgs/development/python-modules/sip/default.nix
-@@ -1,44 +1,41 @@
--{ lib, fetchurl, buildPythonPackage, python, isPyPy, sip-module ? "sip" }:
-+{ lib
-+, fetchurl
-+, buildPythonPackage
-+, isPyPy
-+, packaging
-+, toml
-+, pythonOlder
-+, python
-+}:
+diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
+index 5b971c48d785..726785ff0782 100644
+--- a/pkgs/development/python-modules/pyqt/5.x.nix
++++ b/pkgs/development/python-modules/pyqt/5.x.nix
+@@ -13,20 +13,7 @@
  
- buildPythonPackage rec {
--  pname = sip-module;
--  version = "4.19.24";
--  format = "other";
-+  pname = "sip";
-+  # Latest stable. No idea why they call it "dev".
-+  version = "5.5.0.dev2010041444";
+ let
  
--  disabled = isPyPy;
-+  disabled = pythonOlder "3.5" || isPyPy;
+-  inherit (pythonPackages) buildPythonPackage python isPy3k dbus-python enum34;
+-
+-  sip = (pythonPackages.sip.override { sip-module = "PyQt5.sip"; }).overridePythonAttrs(oldAttrs: {
+-    # If we install sip in another folder, then we need to create a __init__.py as well
+-    # if we want to be able to import it with Python 2.
+-    # Python 3 could rely on it being an implicit namespace package, however,
+-    # PyQt5 we made an explicit namespace package so sip should be as well.
+-    postInstall = ''
+-      cat << EOF > $out/${python.sitePackages}/PyQt5/__init__.py
+-      from pkgutil import extend_path
+-      __path__ = extend_path(__path__, __name__)
+-      EOF
+-    '';
+-  });
++  inherit (pythonPackages) buildPythonPackage python isPy3k dbus-python enum34 sip;
  
-   src = fetchurl {
--    url = "https://www.riverbankcomputing.com/static/Downloads/sip/${version}/sip-${version}.tar.gz";
--    sha256 = "1ra15vb5i9gkg2vdvh16cq9x2mmzw1yi3xphxs8q34q1pf83gkgd";
-+    url = "https://www.riverbankcomputing.com/static/Downloads/sip/sip-${version}.tar.gz";
-+    sha256 = "sha256-MNUzjRIuVVTZmRzjCAQwvcSZtlyfJ6W+ZacHfBv9c7g=";
-   };
+ in buildPythonPackage rec {
+   pname = "PyQt5";
+@@ -103,39 +90,34 @@ in buildPythonPackage rec {
+     runHook postConfigure
+   '';
  
--  configurePhase = ''
--    ${python.executable} ./configure.py \
--      --sip-module ${sip-module} \
--      -d $out/${python.sitePackages} \
--      -b $out/bin -e $out/include
+-  postInstall = ''
+-    ln -s ${sip}/${python.sitePackages}/PyQt5/sip.* $out/${python.sitePackages}/PyQt5/
+-    for i in $out/bin/*; do
+-      wrapProgram $i --prefix PYTHONPATH : "$PYTHONPATH"
+-    done
+-
+-    # Let's make it a namespace package
+-    cat << EOF > $out/${python.sitePackages}/PyQt5/__init__.py
+-    from pkgutil import extend_path
+-    __path__ = extend_path(__path__, __name__)
+-    EOF
 -  '';
-+  propagatedBuildInputs = [
-+    packaging
-+    toml
-+  ];
- 
--  enableParallelBuilding = true;
-+  pythonImportsCheck = [
-+    "sipbuild"
-+  ];
- 
+-
 -  installCheckPhase = let
 -    modules = [
--      sip-module
--      "sipconfig"
--    ];
+-      "PyQt5"
+-      "PyQt5.QtCore"
+-      "PyQt5.QtQml"
+-      "PyQt5.QtWidgets"
+-      "PyQt5.QtGui"
+-    ]
+-    ++ lib.optional withWebSockets "PyQt5.QtWebSockets"
+-    ++ lib.optional withWebKit "PyQt5.QtWebKit"
+-    ++ lib.optional withMultimedia "PyQt5.QtMultimedia"
+-    ++ lib.optional withConnectivity "PyQt5.QtConnectivity"
+-    ;
 -    imports = lib.concatMapStrings (module: "import ${module};") modules;
 -  in ''
 -    echo "Checking whether modules can be imported..."
--    PYTHONPATH=$out/${python.sitePackages}:$PYTHONPATH ${python.interpreter} -c "${imports}"
+-    ${python.interpreter} -c "${imports}"
 -  '';
 -
 -  doCheck = true;
-+  # No tests in archive
++  # postInstall = ''
++  #   ln -s ${sip}/${python.sitePackages}/PyQt5/sip.* $out/${python.sitePackages}/PyQt5/
++  #   for i in $out/bin/*; do
++  #     wrapProgram $i --prefix PYTHONPATH : "$PYTHONPATH"
++  #   done
++
++  #   # Let's make it a namespace package
++  #   cat << EOF > $out/${python.sitePackages}/PyQt5/__init__.py
++  #   from pkgutil import extend_path
++  #   __path__ = extend_path(__path__, __name__)
++  #   EOF
++  # '';
++
++  pythonImportsCheck = [
++    "PyQt5"
++    "PyQt5.QtCore"
++    "PyQt5.QtQml"
++    "PyQt5.QtWidgets"
++    "PyQt5.QtGui"
++  ]
++  ++ lib.optional withWebSockets "PyQt5.QtWebSockets"
++  ++ lib.optional withWebKit "PyQt5.QtWebKit"
++  ++ lib.optional withMultimedia "PyQt5.QtMultimedia"
++  ++ lib.optional withConnectivity "PyQt5.QtConnectivity"
++  ;
++  
++  # No tests
 +  doCheck = false;
  
-   meta = with lib; {
-     description = "Creates C++ bindings for Python modules";
-     homepage    = "http://www.riverbankcomputing.co.uk/";
-     license     = licenses.gpl2Plus;
-     maintainers = with maintainers; [ lovek323 sander ];
--    platforms   = platforms.all;
-   };
- }
+   enableParallelBuilding = true;
+ 
