@@ -1,31 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miranda: init at 2.066
-Date: Sat, 10 Oct 2020 17:58:37 +0000
-Message-ID: <100085.c706588049@nixpkgs.nixlore.dev>
-In-Reply-To: <100085@nixpkgs.nixlore.dev>
-References: <100085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] [20.09] python3Packages.dask: limit processes on tests, fix downstream
+Date: Sat, 10 Oct 2020 18:01:06 +0000
+Message-ID: <100167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100085#issuecomment-706588049
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100167
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at https://github.com/jtojnar/miranda/blob/daf8abb8f30ec1cca21698e3fc355578b9f7c571/data.c#L578-L580, the `.x` file contains:
+###### Motivation for this change
+backport #99575
 
-|     Field      |   Size  |    Comment     |
-|----------------|---------|----------------|
-| word size      | 1       |                |
-| format version | 1       | currently 83   |
-| file name      | varying | NUL-terminated |
-| mtime          | 4       |                |
-| …              | …       | …              |
+includes some build fixes, but also makes some package much faster to review (specifically tensorly)
 
-Sizes are in bytes, numeric fields seem to use little-endian here.
+also backported #95824 to fix tensorflow_2 build
 
-From diffoscope output, we can see that it is the mtime of the `.m` modules, which is another source of non-determinism. For example `stdenv.x` has `mtime` field = `00b2f35d`16,LE = `1576251904`10 = `Fri Dec 13 15:45:04 2019`, which matches the mtime of `stdenv.m` file.
+###### Things done
 
-When pointing `src` to a directory (either locally extracted or one produced by `fetchzip`) the data will be taken from Nix store, where all files have `Jan  1  1970` (UNIX time `1`) for `mtime`. When unpacking the tarball in `unpackPhase`, the original `mtime` will remain and end up in the `.x` file.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I would expect the reason `mira` tries to re-generate the `.x` files at runtime is because once the `.m` files end up in the Nix store, they will have `1` for mtime and `mira` will detect a mismatch between the `.x` files and try to regenerate them.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100167
+base-commit: fd341a576e1b82e4d6db7f9a36b9373a870bffce
