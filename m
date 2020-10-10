@@ -1,34 +1,83 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.perfplot: 0.5.0 -> 0.8.4, fix build by packaging new dependencies
-Date: Sat, 10 Oct 2020 18:29:22 +0000
-Message-ID: <100168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.dufte: init at 0.2.9
+Date: Sat, 10 Oct 2020 18:29:23 +0000
+Message-ID: <100168.patch.b5b8839e0a4a@nixpkgs.nixlore.dev>
+In-Reply-To: <100168@nixpkgs.nixlore.dev>
+References: <100168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100168/commits/b5b8839e0a4ade7e10f783405cd634a9107911ef
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
-
-Add new python packages `dufte` and `rich` to satisfy `perfplot` 0.8.4's dependencies.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100168
-base-commit: c774e42a2b18b7ac8bc76340fd877d698bfea815
+ .../python-modules/dufte/default.nix          | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dufte/default.nix
+
+diff --git a/pkgs/development/python-modules/dufte/default.nix b/pkgs/development/python-modules/dufte/default.nix
+new file mode 100644
+index 000000000000..8fe202592359
+--- /dev/null
++++ b/pkgs/development/python-modules/dufte/default.nix
+@@ -0,0 +1,44 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, isPy3k
++, pythonOlder
++, importlib-metadata
++, matplotlib
++, numpy
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "dufte";
++  version = "0.2.9";
++  disabled = !isPy3k;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0nkaczipbsm8c14j9svxry2wigmn5iharibb6b8g062sjaph8x17";
++  };
++  format = "pyproject";
++
++  propagatedBuildInputs = [
++    matplotlib
++    numpy
++  ] ++ stdenv.lib.optionals (pythonOlder "3.8") [
++    importlib-metadata
++  ];
++
++  preCheck = ''
++    export HOME=$TMPDIR
++    mkdir -p $HOME/.matplotlib
++    echo "backend: ps" > $HOME/.matplotlib/matplotlibrc
++  '';
++  checkInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [ "dufte" ];
++
++  meta = with stdenv.lib; {
++    description = "Clean matplotlib plots";
++    homepage = "https://github.com/nschloe/dufte";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ ris ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c334f9ab1a3b..59b7c2be0935 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1815,6 +1815,8 @@ in {
+ 
+   duecredit = callPackage ../development/python-modules/duecredit { };
+ 
++  dufte = callPackage ../development/python-modules/dufte { };
++
+   dugong = callPackage ../development/python-modules/dugong { };
+ 
+   dulwich = if isPy3k then
