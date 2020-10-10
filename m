@@ -1,74 +1,33 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon: 28.13.0 -> 28.14.2
-Date: Sat, 10 Oct 2020 23:33:00 +0000
-Message-ID: <100184.patch.806e74c6edb4@nixpkgs.nixlore.dev>
-In-Reply-To: <100184@nixpkgs.nixlore.dev>
-References: <100184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.delta: 0.4.3 -> 0.4.4
+Date: Sat, 10 Oct 2020 23:38:10 +0000
+Message-ID: <100185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100184/commits/806e74c6edb40bf724dc87e13dd3efd1f12a721b
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100185
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 559cf217d6a9074c5d93ec23c5234da349b2322f)
----
- .../networking/browsers/palemoon/default.nix     | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+https://github.com/dandavison/delta/releases/tag/0.4.4
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index 9f2eda4c3baf..8bfbf98b1983 100644
---- a/pkgs/applications/networking/browsers/palemoon/default.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/default.nix
-@@ -2,7 +2,7 @@
- , pkgconfig, autoconf213, alsaLib, bzip2, cairo
- , dbus, dbus-glib, ffmpeg_3, file, fontconfig, freetype
- , gnome2, gnum4, gtk2, hunspell, libevent, libjpeg
--, libnotify, libstartup_notification, makeWrapper
-+, libnotify, libstartup_notification, wrapGAppsHook
- , libGLU, libGL, perl, python2, libpulseaudio
- , unzip, xorg, wget, which, yasm, zip, zlib
- 
-@@ -16,13 +16,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "palemoon";
--  version = "28.13.0";
-+  version = "28.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "MoonchildProductions";
-     repo = "Pale-Moon";
-     rev = "${version}_Release";
--    sha256 = "1lza6239kb32wnwd9cwddn11npg1qx7p69l7qy63h9c59w29iypa";
-+    sha256 = "1qz2sqc8rcg5z5kncabgmpl6v4i6wrs9dlgmna69255qrmsshwgm";
-     fetchSubmodules = true;
-   };
- 
-@@ -42,7 +42,7 @@ in stdenv.mkDerivation rec {
-   '';
- 
-   nativeBuildInputs = [
--    desktop-file-utils file gnum4 makeWrapper perl pkgconfig python2 wget which
-+    desktop-file-utils file gnum4 perl pkgconfig python2 wget which wrapGAppsHook
-   ];
- 
-   buildInputs = [
-@@ -126,9 +126,15 @@ in stdenv.mkDerivation rec {
-       size=$n"x"$n
-       install -Dm644 $src/palemoon/branding/official/$iconname.png $out/share/icons/hicolor/$size/apps/palemoon.png
-     done
-+  '';
-+
-+  dontWrapGApps = true;
- 
--    wrapProgram $out/lib/palemoon-${version}/palemoon \
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-       --prefix LD_LIBRARY_PATH : "${libPath}"
-+    )
-+    wrapGApp $out/lib/palemoon-${version}/palemoon
-   '';
- 
-   meta = with lib; {
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100185
+base-commit: 2085a254251d722a739ba90a635b3d02d7dfb58d
