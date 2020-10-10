@@ -1,94 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.ansible: init at 2.10.0
-Date: Sat, 10 Oct 2020 14:04:12 +0000
-Message-ID: <100147.patch.6f14ff8cd49f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ansible: default to ansible_2_10
+Date: Sat, 10 Oct 2020 14:04:13 +0000
+Message-ID: <100147.patch.3530dc205edb@nixpkgs.nixlore.dev>
 In-Reply-To: <100147@nixpkgs.nixlore.dev>
 References: <100147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100147/commits/6f14ff8cd49f0c9d8719c1698cb718d366b290ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100147/commits/3530dc205edb91ea71ce0d012f13c7e43d47d6df
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 2.10 this package holds the collections. The engine has moved to
-the ansible-base package.
 ---
- .../python-modules/ansible/default.nix        | 55 ++++---------------
- 1 file changed, 12 insertions(+), 43 deletions(-)
+ pkgs/tools/admin/ansible/default.nix | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible/default.nix b/pkgs/development/python-modules/ansible/default.nix
-index 245375c26be0..a77fe5079448 100644
---- a/pkgs/development/python-modules/ansible/default.nix
-+++ b/pkgs/development/python-modules/ansible/default.nix
-@@ -1,57 +1,26 @@
- { lib
--, fetchFromGitHub
- , buildPythonPackage
--, pycrypto
--, paramiko
--, jinja2
--, pyyaml
--, httplib2
--, six
--, netaddr
--, dnspython
--, jmespath
--, dopy
--, ncclient
--, windowsSupport ? false
--, pywinrm
-+, fetchPypi
-+, ansible-base
- }:
+diff --git a/pkgs/tools/admin/ansible/default.nix b/pkgs/tools/admin/ansible/default.nix
+index 58b2852baca3..c4cb897c6865 100644
+--- a/pkgs/tools/admin/ansible/default.nix
++++ b/pkgs/tools/admin/ansible/default.nix
+@@ -5,22 +5,19 @@ rec {
  
- buildPythonPackage rec {
-   pname = "ansible";
--  version = "2.9.12";
-+  version = "2.10.0";
+   # The python module stays at v2.9.x until the related package set has caught up. Therefore v2.10 gets an override
+   # for now.
+-  ansible_2_10 = python3Packages.toPythonApplication (python3Packages.ansible.overridePythonAttrs (old: rec {
++  ansible_2_10 = python3Packages.toPythonApplication python3Packages.ansible-base;
++
++  ansible_2_9 = python3Packages.toPythonApplication (python3Packages.ansible-base.overridePythonAttrs (old: rec {
+     pname = "ansible";
+-    version = "2.10.0";
++    version = "2.9.14";
  
--  src = fetchFromGitHub {
--    owner = "ansible";
--    repo = "ansible";
--    rev = "v${version}";
--    sha256 = "0c794k0cyl54807sh9in0l942ah6g6wlz5kf3qvy5lhd581zlgyb";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0ink65zi7ghxy14rxwc2g7ck7flj799zx769aihf811zmiiddb9s";
-   };
+-    # TODO: migrate to fetchurl, when release becomes available on releases.ansible.com
+-    src = fetchFromGitHub {
+-      owner = pname;
+-      repo = pname;
+-      rev = "v${version}";
+-      sha256 = "0k9rs5ajx0chaq0xr1cj4x7fr5n8kd4y856miss6k01iv2m7yx42";
++    src = fetchurl {
++      url = "https://releases.ansible.com/ansible/${pname}-${version}.tar.gz";
++      sha256 = "1dbgzj5m6wx0jdjqbsz8n58jirlbjylfy94izngdvjgh10z1irzg";
+     };
+   }));
  
--  prePatch = ''
--    # ansible-connection is wrapped, so make sure it's not passed
--    # through the python interpreter.
--    sed -i "s/\[python, /[/" lib/ansible/executor/task_executor.py
--  '';
+-  ansible_2_9 = python3Packages.toPythonApplication python3Packages.ansible;
 -
--  postInstall = ''
--    for m in docs/man/man1/*; do
--      install -vD $m -t $out/share/man/man1
--    done
--  '';
--
-   propagatedBuildInputs = [
--    pycrypto paramiko jinja2 pyyaml httplib2
--    six netaddr dnspython jmespath dopy ncclient
--  ] ++ lib.optional windowsSupport pywinrm;
--
--  # dificult to test
--  doCheck = false;
-+    ansible-base
-+  ];
+-  ansible_2_8 = python3Packages.toPythonApplication (python3Packages.ansible.overridePythonAttrs (old: rec {
++  ansible_2_8 = python3Packages.toPythonApplication (python3Packages.ansible-base.overridePythonAttrs (old: rec {
+     pname = "ansible";
+     version = "2.8.14";
  
-   meta = with lib; {
--    homepage = "http://www.ansible.com";
--    description = "Radically simple IT automation";
--    license = [ licenses.gpl3 ] ;
--    maintainers = with maintainers; [ joamaki costrouc hexa ];
--    platforms = platforms.linux ++ platforms.darwin;
-+    description = "Ansible collections";
-+    homepage = "https://pypi.org/project/ansible/";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ hexa ];
-   };
- }
