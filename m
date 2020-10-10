@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add the removal of Python 3.5 to the 20.09 release notes (#95765)
-Date: Sat, 10 Oct 2020 20:45:25 +0000
-Message-ID: <100097.c706609147@nixpkgs.nixlore.dev>
-In-Reply-To: <100097@nixpkgs.nixlore.dev>
-References: <100097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xmonad: put the correct xmonad binary in PATH
+Date: Sat, 10 Oct 2020 20:46:12 +0000
+Message-ID: <100141.c706609262@nixpkgs.nixlore.dev>
+In-Reply-To: <100141@nixpkgs.nixlore.dev>
+References: <100141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100097#issuecomment-706609147
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100141#issuecomment-706609262
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported in 63c77357334b1c8c097889efe17d46feb383e653
+(fixed a type in the commit message)
