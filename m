@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graylog: 3.3.6 -> 3.3.7
-Date: Sat, 10 Oct 2020 21:03:30 +0000
-Message-ID: <100176.merged.1602363810@nixpkgs.nixlore.dev>
-In-Reply-To: <100176@nixpkgs.nixlore.dev>
-References: <100176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kicad: add srcs parameter to allow configuring kicad versions
+Date: Sat, 10 Oct 2020 21:04:51 +0000
+Message-ID: <100066.rc502832179@nixpkgs.nixlore.dev>
+In-Reply-To: <100066.patch.f2cb2c447d1b@nixpkgs.nixlore.dev>
+References: <100066@nixpkgs.nixlore.dev> <100066.patch.f2cb2c447d1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100176
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100066#discussion_r502832179
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e2acbf75062fd8fa4af54732b8192369cff2998.
+> diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
+> @@ -21,11 +21,14 @@
+> [...]
+> -, versions ? { }
+> +, kicadSrc
+> +, kicadVersion
+> +, i18nSrc
+> +, i18nVersion
+>  , oceSupport ? false
+>  , opencascade
+>  , withOCCT ? true
+
+Using `*Support` variables and `with*` together is misleading, but it's an API that's already exposed. It could be deprecated rather nicely with an assertion as well (`lib.assertions.assertMsg` I think is good).
