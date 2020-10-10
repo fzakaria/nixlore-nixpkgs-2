@@ -1,27 +1,33 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miranda: init at 2.066
-Date: Sat, 10 Oct 2020 01:51:48 +0000
-Message-ID: <100085.rc502731059@nixpkgs.nixlore.dev>
-In-Reply-To: <100085.rc502666970@nixpkgs.nixlore.dev>
-References: <100085@nixpkgs.nixlore.dev> <100085.rc502666970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.cpupower-gui: init at 1.0.0
+Date: Sat, 10 Oct 2020 02:00:48 +0000
+Message-ID: <100120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100085#discussion_r502731059
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/miranda/default.nix b/pkgs/development/compilers/miranda/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  '';
-> +
-> +  makeFlags = [ "CFLAGS=-O2" ];
-> +
-> +  buildFlags = [ "cleanup" "all" ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
+###### Motivation for this change
 
-Doing so results in the build failing with http://ix.io/2Age
+This is round 2 of #94676 now including the necessary dbus / polkit modules for use as regular user.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100120
+base-commit: 4ecfa58c97863796f407b823049bcf1bd1866aac
