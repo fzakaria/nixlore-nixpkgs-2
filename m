@@ -1,35 +1,35 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] texlive: 2019 -> 2020
-Date: Sat, 10 Oct 2020 03:19:54 +0000
-Message-ID: <100121.patch.10438ba4faae@nixpkgs.nixlore.dev>
-In-Reply-To: <100121@nixpkgs.nixlore.dev>
-References: <100121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xdot: add to top-level
+Date: Sat, 10 Oct 2020 03:20:43 +0000
+Message-ID: <100122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100121/commits/10438ba4faae395de29364c4ed87db045aab489c
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100122
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also change default package version from texlive year to a
-revision. The problem with using texlive year is that it will change
-on each of our update even if the package itself was not updated. The
-texlive SVN revision number should not change unless the package is
-updated. This will allow to share more store paths between different
-texlive versions.
+###### Motivation for this change
+
+This adds the `xdot` tool to the top-level.
+
+`xdot` seems to be a relatively widely-used package (based on my google searches for `graphviz` visualizations), but I imagine most users don't necessarily need to be aware that it is in `python3Packages.xdot`.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/typesetting/tex/texlive/bin.nix    |  110 +-
- .../tools/typesetting/tex/texlive/default.nix |   35 +-
- .../typesetting/tex/texlive/fixedHashes.nix   | 5508 ++++++-----
- pkgs/tools/typesetting/tex/texlive/pkgs.nix   | 8585 +++++++++--------
- 4 files changed, 7657 insertions(+), 6581 deletions(-)
-
-[nixlore: this patch is 1464464 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-diff --git a/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix b/pkgs/tools/typesetting/tex/texlive/fixedHashes.nix
-diff --git a/pkgs/tools/typesetting/tex/texlive/pkgs.nix b/pkgs/tools/typesetting/tex/texlive/pkgs.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/10438ba4faae395de29364c4ed87db045aab489c.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/100122
+base-commit: 8d3a7d922261d1f6570a543457ee09443a77397a
