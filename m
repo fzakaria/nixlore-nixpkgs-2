@@ -1,15 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfsUnstable: 2.0.0-rc2 -> 2.0.0-rc3
-Date: Sat, 10 Oct 2020 10:43:56 +0000
-Message-ID: <99361.c706528744@nixpkgs.nixlore.dev>
-In-Reply-To: <99361@nixpkgs.nixlore.dev>
-References: <99361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marwaita-pop_os: init at 0.9
+Date: Sat, 10 Oct 2020 13:48:21 +0000
+Message-ID: <99295.merged.1602337701@nixpkgs.nixlore.dev>
+In-Reply-To: <99295@nixpkgs.nixlore.dev>
+References: <99295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99361#issuecomment-706528744
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99295
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@clefru In the past, `zfs` and `zfsUnstable` were just the same when there were no release candidates out.  However, I expect there to be more beta updates in the future as OpenZFS wants to switch to a yearly release cycle.
+Merged into master as 0d5f50e48c1748f36f1902d97b0825180d5a9a0f.
