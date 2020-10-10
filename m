@@ -1,21 +1,17 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.18.8+k3s1 -> 1.19.2-k3s1
-Date: Sat, 10 Oct 2020 22:57:20 +0000
-Message-ID: <100150.r506131338@nixpkgs.nixlore.dev>
-In-Reply-To: <100150@nixpkgs.nixlore.dev>
-References: <100150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] python3Packages.fs: fix tests on darwin
+Date: Sat, 10 Oct 2020 23:01:31 +0000
+Message-ID: <100149.c706622989@nixpkgs.nixlore.dev>
+In-Reply-To: <100149@nixpkgs.nixlore.dev>
+References: <100149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100150#pullrequestreview-506131338
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100149#issuecomment-706622989
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+WFM macos 10.14, non-nixos linux x86_64.
 
-I verified that `nix-build ./nixos/tests/k3s.nix` passes with this change still too.
-
-Thanks for updating the package!
-
-Reviewed-by: euank <euank@users.noreply.github.com>
+I'm a bit hesitant to merge this because of all the rebuilds, but I don't know whether people are planning to make much use of `staging-20.09`.
