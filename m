@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: Data module imports
-Date: Fri, 09 Oct 2020 17:07:52 +0000
-Message-ID: <96641.merged.1602263272@nixpkgs.nixlore.dev>
-In-Reply-To: <96641@nixpkgs.nixlore.dev>
-References: <96641@nixpkgs.nixlore.dev>
+Subject: Re: GCC in pkgsCross.armhf-embedded does not build
+Date: Sat, 10 Oct 2020 09:07:29 +0000
+Message-ID: <96921.c706516534@nixpkgs.nixlore.dev>
+In-Reply-To: <96921@nixpkgs.nixlore.dev>
+References: <96921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96641
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96921#issuecomment-706516534
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8e4c8e612b05e00b7ead45d57547e4d24a3dc65.
+This currently breaks [QMK Firmware](https://qmk.fm/).
