@@ -1,15 +1,21 @@
-From: "BK1603" <BK1603@users.noreply.github.com>
+From: "cx405" <cx405@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Swap file created by the module not compatible with Linux 5.7
-Date: Sat, 10 Oct 2020 06:43:22 +0000
-Message-ID: <91986.c706498775@nixpkgs.nixlore.dev>
-In-Reply-To: <91986@nixpkgs.nixlore.dev>
-References: <91986@nixpkgs.nixlore.dev>
+Subject: Re: AnyDesk: Accept connection window is empty
+Date: Sat, 10 Oct 2020 13:14:16 +0000
+Message-ID: <91782.c706547577@nixpkgs.nixlore.dev>
+In-Reply-To: <91782@nixpkgs.nixlore.dev>
+References: <91782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91986#issuecomment-706498775
-X-GitHub-Login: BK1603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91782#issuecomment-706547577
+X-GitHub-Login: cx405
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made a PR [here](https://github.com/NixOS/nixpkgs/pull/99915). I'll tag you in there, you can take a look whenever you can find the time :)
+Can confirm the issue in 20.03.
+It didn't exist in 19.03. 
+It appears only after some use, the window then takes this state. Removing ~/.anydesk doesn't fix it. Rebooting or cold start doesn't fix it.
+
+I can't start anydesk via `anydesk --service`, it just returns without executing anything.
+
+Pinging for awareness to top latest package contributors: @r-ryantm  @jonringer
