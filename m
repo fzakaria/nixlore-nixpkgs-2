@@ -1,34 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Henri Menke" <henrimenke@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfsUnstable: 2.0.0-rc2 -> 2.0.0-rc3
-Date: Sat, 10 Oct 2020 03:25:43 +0000
-Message-ID: <100123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfsUnstable: 2.0.0-rc2 -> 2.0.0-rc3
+Date: Sat, 10 Oct 2020 03:25:44 +0000
+Message-ID: <100123.patch.e035599aa177@nixpkgs.nixlore.dev>
+In-Reply-To: <100123@nixpkgs.nixlore.dev>
+References: <100123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100123/commits/e035599aa177e078a2470035f502634060bf6db7
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 (cherry picked from commit 952b69868973e83ae1c9309dee562036a818162a)
-
-contains bug fixes, and the package is explicitly labeled "unstable"
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100123
-base-commit: bda8628b2b80e4d2dfb8c9dad324159f379217c0
+ pkgs/os-specific/linux/zfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 2597e313d528..7cd80fd9a085 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -207,9 +207,9 @@ in {
+     # incompatibleKernelVersion = "4.19";
+ 
+     # this package should point to a version / git revision compatible with the latest kernel release
+-    version = "2.0.0-rc2";
++    version = "2.0.0-rc3";
+ 
+-    sha256 = "0zzq2gjxhzh9agb3hd2xdjgdsmlpids0frhqws2mgml0q176fyxy";
++    sha256 = "00fljxs6vacfhzc13bgsrmq6p3agpzcq6waw4iv2m58dr90jhlcz";
+     isUnstable = true;
+   };
+ }
