@@ -1,15 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stella: 6.2.1 -> 6.3
-Date: Sat, 10 Oct 2020 13:47:35 +0000
-Message-ID: <100144.c706551787@nixpkgs.nixlore.dev>
-In-Reply-To: <100144@nixpkgs.nixlore.dev>
-References: <100144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.stable: 4.0.1.0 -> 4.0.2.0
+Date: Sat, 10 Oct 2020 13:51:05 +0000
+Message-ID: <100076.merged.1602337865@nixpkgs.nixlore.dev>
+In-Reply-To: <100076@nixpkgs.nixlore.dev>
+References: <100076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100144#issuecomment-706551787
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100076
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build stella
+Merged into master as b60f560e5189975b2b94416cafd33bf3e6787f94.
