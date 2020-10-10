@@ -1,33 +1,39 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgmetrics: 1.9.3 -> 1.10.0
-Date: Sat, 10 Oct 2020 23:56:25 +0000
-Message-ID: <100187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgmetrics: 1.9.3 -> 1.10.0
+Date: Sat, 10 Oct 2020 23:56:26 +0000
+Message-ID: <100187.patch.bbfa7c4acacb@nixpkgs.nixlore.dev>
+In-Reply-To: <100187@nixpkgs.nixlore.dev>
+References: <100187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100187/commits/bbfa7c4acacbf814c52afdb7a7ff63166483875a
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/rapidloop/pgmetrics/releases/tag/v1.10.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100187
-base-commit: 2085a254251d722a739ba90a635b3d02d7dfb58d
+ pkgs/tools/misc/pgmetrics/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/pgmetrics/default.nix b/pkgs/tools/misc/pgmetrics/default.nix
+index 726c9526224f..600aa3d07d27 100644
+--- a/pkgs/tools/misc/pgmetrics/default.nix
++++ b/pkgs/tools/misc/pgmetrics/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "pgmetrics";
+-  version = "1.9.3";
++  version = "1.10.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "rapidloop";
+     repo   = pname;
+     rev    = "v${version}";
+-    sha256 = "1g0kdvc93ij155r3g7cd9f5p1x33vdi9p40403waanq5wiavjnzq";
++    sha256 = "1256mcac75nlr1c7pzsgqmjq026m6qxh9dlldndvl1s08bk7pxr9";
+   };
+ 
+   vendorSha256 = "16x33fmh4q993rw0jr65337yimska4fwgyyw3kmq84q0x28a3zg5";
