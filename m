@@ -1,30 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kicad: add srcs parameter to allow configuring kicad versions
-Date: Sat, 10 Oct 2020 21:01:07 +0000
-Message-ID: <100066.rc502831885@nixpkgs.nixlore.dev>
-In-Reply-To: <100066.patch.f2cb2c447d1b@nixpkgs.nixlore.dev>
-References: <100066@nixpkgs.nixlore.dev> <100066.patch.f2cb2c447d1b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] python3Packages.fsspec: fix tests on linux
+Date: Sat, 10 Oct 2020 21:01:27 +0000
+Message-ID: <100153.c706610917@nixpkgs.nixlore.dev>
+In-Reply-To: <100153@nixpkgs.nixlore.dev>
+References: <100153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100066#discussion_r502831885
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100153#issuecomment-706610917
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
-> @@ -1,52 +1,165 @@
-> [...]
->    python = python3;
->    wxPython = python.pkgs.wxPython_4_0;
->  
->  in
->  stdenv.mkDerivation rec {
->  
-> -  passthru.libraries = callPackages ./libraries.nix versionConfig.libVersion;
-> +  passthru.libraries = callPackages ./libraries.nix { inherit libSrc libVersion; };
-
-```suggestion
-  # Common libraries, referenced during runtime, via the wrapper.
-  passthru.libraries = callPackages ./libraries.nix { inherit libSrc libVersion; };
-```
+WFM macos 10.14, non-nixos linux x86_64
