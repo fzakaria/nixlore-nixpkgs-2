@@ -1,38 +1,24 @@
-From: "1000101" <b1000101@pm.me>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stella: 6.2.1 -> 6.3
-Date: Sat, 10 Oct 2020 13:32:19 +0000
-Message-ID: <100144.patch.3033d22321f8@nixpkgs.nixlore.dev>
-In-Reply-To: <100144@nixpkgs.nixlore.dev>
-References: <100144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miranda: init at 2.066
+Date: Sat, 10 Oct 2020 13:37:06 +0000
+Message-ID: <100085.c706550557@nixpkgs.nixlore.dev>
+In-Reply-To: <100085@nixpkgs.nixlore.dev>
+References: <100085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100144/commits/3033d22321f864d9f52158227412b9451d436004
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100085#issuecomment-706550557
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/stella/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Permission error when running `mira` executable
 
-diff --git a/pkgs/misc/emulators/stella/default.nix b/pkgs/misc/emulators/stella/default.nix
-index 4976076e35c5..9a480d8fab41 100644
---- a/pkgs/misc/emulators/stella/default.nix
-+++ b/pkgs/misc/emulators/stella/default.nix
-@@ -4,13 +4,13 @@ with stdenv.lib;
- stdenv.mkDerivation rec {
- 
-   pname = "stella";
--  version = "6.2.1";
-+  version = "6.3";
- 
-   src = fetchFromGitHub {
-     owner = "stella-emu";
-     repo = "stella";
-     rev = version;
--    sha256 = "1yhszswwg217x8d2qlcasi9l97y1z6w1pgliys4p27zv5b1ygy7p";
-+    sha256 = "0a687qdd1qxdz2wzx557vgylv4c37cpypz2gr7p432rgymmzdcg6";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+```
+checking types in /nix/store/m177icpry4fmkcjmrdlapy163s33vwad-miranda-2.066/lib/miralib/stdenv.m
+WARNING: CANNOT WRITE TO /nix/store/m177icpry4fmkcjmrdlapy163s33vwad-miranda-2.066/lib/miralib/stdenv.x
+TO FIX THIS PROBLEM PLEASE GET SUPER-USER TO EXECUTE `mira'
+new file script.m
+for help type /h
+Miranda 
+```
