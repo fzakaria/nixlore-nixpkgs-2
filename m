@@ -1,15 +1,30 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/networking: Add a read-only option for the FQDN
-Date: Sat, 10 Oct 2020 20:56:34 +0000
-Message-ID: <100155.c706610442@nixpkgs.nixlore.dev>
-In-Reply-To: <100155@nixpkgs.nixlore.dev>
-References: <100155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kicad: add srcs parameter to allow configuring kicad versions
+Date: Sat, 10 Oct 2020 21:01:07 +0000
+Message-ID: <100066.rc502831885@nixpkgs.nixlore.dev>
+In-Reply-To: <100066.patch.f2cb2c447d1b@nixpkgs.nixlore.dev>
+References: <100066@nixpkgs.nixlore.dev> <100066.patch.f2cb2c447d1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100155#issuecomment-706610442
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100066#discussion_r502831885
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ooh, I like this. cc @jonringer I think we should for sure include this
+> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+> @@ -1,52 +1,165 @@
+> [...]
+>    python = python3;
+>    wxPython = python.pkgs.wxPython_4_0;
+>  
+>  in
+>  stdenv.mkDerivation rec {
+>  
+> -  passthru.libraries = callPackages ./libraries.nix versionConfig.libVersion;
+> +  passthru.libraries = callPackages ./libraries.nix { inherit libSrc libVersion; };
+
+```suggestion
+  # Common libraries, referenced during runtime, via the wrapper.
+  passthru.libraries = callPackages ./libraries.nix { inherit libSrc libVersion; };
+```
