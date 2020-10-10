@@ -1,72 +1,36 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.perfplot: 0.5.0 -> 0.8.4, fixing build
-Date: Sat, 10 Oct 2020 18:29:25 +0000
-Message-ID: <100168.patch.50d4da34dbeb@nixpkgs.nixlore.dev>
-In-Reply-To: <100168@nixpkgs.nixlore.dev>
-References: <100168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kicad: add srcs parameter to allow configuring kicad versions
+Date: Sat, 10 Oct 2020 18:29:46 +0000
+Message-ID: <100066.c706592029@nixpkgs.nixlore.dev>
+In-Reply-To: <100066@nixpkgs.nixlore.dev>
+References: <100066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100168/commits/50d4da34dbebc57a4b612358acce9a742cb3909d
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100066#issuecomment-706592029
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/perfplot/default.nix            | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+@doronbehar this now allows overriding with a full `fetchFromGitLab`, or whatever you want. Versions can also be overriden with `kicadVersion` or `libVersion`. For example, this is how I'm using it:
 
-diff --git a/pkgs/development/python-modules/perfplot/default.nix b/pkgs/development/python-modules/perfplot/default.nix
-index 229e994b41b2..371eff249c2d 100644
---- a/pkgs/development/python-modules/perfplot/default.nix
-+++ b/pkgs/development/python-modules/perfplot/default.nix
-@@ -1,30 +1,35 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, dufte
- , matplotlib
- , numpy
- , pipdate
- , tqdm
-+, rich
- , pytest
- , isPy27
- }:
- 
- buildPythonPackage rec {
-   pname = "perfplot";
--  version = "0.5.0";
-+  version = "0.8.4";
-   disabled = isPy27;
- 
-   src = fetchFromGitHub {
-     owner = "nschloe";
-     repo = "perfplot";
-     rev = "v${version}";
--    sha256 = "16aj5ryjic1k3qn8xhpw6crczvxcs691vs5kv4pvb1zdx69g1xbv";
-+    sha256 = "0avb0inx8qh8ss3j460v3z6mmn863hswa3bl19vkh475ndsjwmp0";
-   };
-+  format = "pyproject";
- 
-   propagatedBuildInputs = [
-+    dufte
-     matplotlib
-     numpy
-     pipdate
-+    rich
-     tqdm
-   ];
- 
-@@ -33,7 +38,10 @@ buildPythonPackage rec {
-   ];
- 
-   checkPhase = ''
--   HOME=$(mktemp -d) pytest test/perfplot_test.py
-+    export HOME=$TMPDIR
-+    mkdir -p $HOME/.matplotlib
-+    echo "backend: ps" > $HOME/.matplotlib/matplotlibrc
-+    pytest test/perfplot_test.py
-   '';
- 
-   meta = with lib; {
+```nix
+final: prev:
+
+{
+  kicad-unstable = (prev.kicad-unstable.override {
+    srcs = {
+      kicadVersion = "2020-10-08";
+      kicad = prev.fetchFromGitLab {
+        group = "kicad";
+        owner = "code";
+        repo = "kicad";
+        rev = "fd22fe8e374ce71d57e9f683ba996651aa69fa4e";
+        sha256 = "sha256-F8qugru/jU3DgZSpQXQhRGNFSk0ybFRkpyWb7HAGBdc=";
+      };
+    };
+  });
+}
+```
+
+Let me know what you think.
