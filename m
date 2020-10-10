@@ -1,34 +1,34 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] sleepyhead: fix build
-Date: Sat, 10 Oct 2020 19:29:50 +0000
-Message-ID: <100174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sleepyhead: fix build
+Date: Sat, 10 Oct 2020 19:29:51 +0000
+Message-ID: <100174.patch.1e47970133fd@nixpkgs.nixlore.dev>
+In-Reply-To: <100174@nixpkgs.nixlore.dev>
+References: <100174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100174/commits/1e47970133fda4d6013e5e38304dd9c0aeccb350
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
+switch back to qt 5.12
 
-Backport of  #99644
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit ae31bec12b41d3ae717e6b1179f9f0b59c118805)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100174
-base-commit: 9f16269774f29b1ba55cd24d10594f66edbf6bcc
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 987dc8448d99..15e50c8eacc0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6958,7 +6958,7 @@ in
+ 
+   sleuthkit = callPackage ../tools/system/sleuthkit {};
+ 
+-  sleepyhead = libsForQt514.callPackage ../applications/misc/sleepyhead {};
++  sleepyhead = libsForQt512.callPackage ../applications/misc/sleepyhead {};
+ 
+   slirp4netns = callPackage ../tools/networking/slirp4netns/default.nix { };
+ 
