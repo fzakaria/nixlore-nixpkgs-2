@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xmonad: put the correct xmonad binary in PATH
-Date: Sat, 10 Oct 2020 17:42:22 +0000
-Message-ID: <100141.c706586081@nixpkgs.nixlore.dev>
-In-Reply-To: <100141@nixpkgs.nixlore.dev>
-References: <100141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bison: 3.7.1 -> 3.7.2
+Date: Sat, 10 Oct 2020 17:44:26 +0000
+Message-ID: <100133.c706586312@nixpkgs.nixlore.dev>
+In-Reply-To: <100133@nixpkgs.nixlore.dev>
+References: <100133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100141#issuecomment-706586081
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100133#issuecomment-706586312
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Profpatsch (might be of interest to you?)
+can you rebase this on top of staging?
