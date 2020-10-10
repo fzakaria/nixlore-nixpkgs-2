@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fritzing: 0.9.3b -> 0.9.4
-Date: Sat, 10 Oct 2020 18:09:58 +0000
-Message-ID: <98381.r506116123@nixpkgs.nixlore.dev>
-In-Reply-To: <98381@nixpkgs.nixlore.dev>
-References: <98381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libavif: init at 0.8.1
+Date: Sat, 10 Oct 2020 22:04:31 +0000
+Message-ID: <98307.merged.1602367471@nixpkgs.nixlore.dev>
+In-Reply-To: <98307@nixpkgs.nixlore.dev>
+References: <98307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98381#pullrequestreview-506116123
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98307
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this looks to be correctly wrapped, however, I'm unable to open some qt plugins, so it fails to open:
-
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-98381-1]$ ./results/fritzing/bin/Fritzing
-qt.qpa.xcb: could not connect to display
-qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-
-Available platform plugins are: wayland-org.kde.kwin.qpa, wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite-glx, eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, xcb.
-
-Aborted (core dumped)
-````
+Merged into master as 2085a254251d722a739ba90a635b3d02d7dfb58d.
