@@ -1,19 +1,23 @@
-From: "philandstuff" <philandstuff@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_u2f: 1.0.8 -> 1.1.0
-Date: Sun, 11 Oct 2020 12:46:11 +0000
-Message-ID: <100046.r506176047@nixpkgs.nixlore.dev>
-In-Reply-To: <100046@nixpkgs.nixlore.dev>
-References: <100046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dracula-theme: 1.3.0 -> 2.0 and rename ant-dracula to dracula-theme
+Date: Sun, 11 Oct 2020 13:01:09 +0000
+Message-ID: <99704.rc502912776@nixpkgs.nixlore.dev>
+In-Reply-To: <99704.rc500075690@nixpkgs.nixlore.dev>
+References: <99704@nixpkgs.nixlore.dev> <99704.rc500075690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100046#pullrequestreview-506176047
-X-GitHub-Login: philandstuff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99704#discussion_r502912776
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18767,7 +18767,7 @@ in
+>  
+>    ant-bloody-theme = callPackage ../data/themes/ant-theme/ant-bloody.nix { };
+>  
+> -  ant-dracula-theme = callPackage ../data/themes/ant-theme/ant-dracula.nix { };
+> +  dracula-theme = callPackage ../data/themes/dracula-theme { };
 
-Thanks!
-
-Reviewed-by: philandstuff <philandstuff@users.noreply.github.com>
+I believe the alias should add an appropriate warning
