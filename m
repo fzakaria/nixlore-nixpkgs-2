@@ -1,47 +1,36 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stilo-themes: 3.36-2 -> 3.36-3
-Date: Sun, 11 Oct 2020 03:27:31 +0000
-Message-ID: <100201.patch.14258779e646@nixpkgs.nixlore.dev>
-In-Reply-To: <100201@nixpkgs.nixlore.dev>
-References: <100201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] halide: 2019.08.27 -> 10.0.0, enable on aarch64-linux
+Date: Sun, 11 Oct 2020 03:28:31 +0000
+Message-ID: <100202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100201/commits/14258779e6464e05d9e210d8e3553d5c7c8a1a69
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100202
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/stilo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Bumped version, cleaned up the derivation abit & ran it through `nixpkgs-fmt`. Needed it for another project on `aarch64-linux` and it successfully compiled on it, so I also enabled that platform in the meta section.
 
-diff --git a/pkgs/data/themes/stilo/default.nix b/pkgs/data/themes/stilo/default.nix
-index ecef868f2875..066d122d4414 100644
---- a/pkgs/data/themes/stilo/default.nix
-+++ b/pkgs/data/themes/stilo/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "stilo-themes";
--  version = "3.36-2";
-+  version = "3.36-3";
- 
-   src = fetchFromGitHub {
-     owner = "lassekongo83";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0w4il6rk1f8yjmdxpnzq6zll2jjqbyp9dckxhzxgs4zh8fy9pzvh";
-+    sha256 = "0haxzqxyfx3rc305w7f744fp2xb6j7yn28ldynnvmm47h7ga3as3";
-   };
- 
-   nativeBuildInputs = [ meson ninja sassc ];
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "Minimalistic GTK, gnome shell and Xfce themes";
-     homepage = "https://github.com/lassekongo83/stilo-themes";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Only;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.romildo ];
-   };
+I have no clue about that blas stuff so I tried not to touch it, the patch seemed redundant and the CMake build now has an install target.
+
+CC @ck3d
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions - aarch64 pmOS on my phone
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100202
+base-commit: 8cae8e54a144897c1e58d0f48c3f9bc6740e1dc1
