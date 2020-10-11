@@ -1,39 +1,15 @@
-From: =?utf-8?q?Philippe_H=C3=BCrlimann?= <p@hurlimann.org>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pystemd: 0.6.0 -> 0.8.0
-Date: Sun, 11 Oct 2020 17:34:03 +0000
-Message-ID: <100263.patch.ea34b5d333c9@nixpkgs.nixlore.dev>
-In-Reply-To: <100263@nixpkgs.nixlore.dev>
-References: <100263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] golden-cheetah: fix build, 3.5-RC2X -> 3.5
+Date: Sun, 11 Oct 2020 17:35:00 +0000
+Message-ID: <100156.merged.1602437700@nixpkgs.nixlore.dev>
+In-Reply-To: <100156@nixpkgs.nixlore.dev>
+References: <100156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100263/commits/ea34b5d333c9e42e4cccca8226f068e51ec657c8
-X-GitHub-Login: p-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100156
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pystemd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pystemd/default.nix b/pkgs/development/python-modules/pystemd/default.nix
-index 0164b393493d..1ff26ffa37ba 100644
---- a/pkgs/development/python-modules/pystemd/default.nix
-+++ b/pkgs/development/python-modules/pystemd/default.nix
-@@ -2,13 +2,13 @@
- 
- python.pkgs.buildPythonPackage rec {
-   pname = "pystemd";
--  version = "0.6.0";
-+  version = "0.8.0";
-   src = python.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "054a3ni71paqa1xa786840z3kjixcgyqdbscyq8nfxp3hwn0gz5i";
-+    sha256 = "0wlrid2xd73dmzl4m0jgg6cqmkx3qs9v9nikvwxd8a5b8chf9hna";
-   };
- 
--  disabled = !python.pkgs.isPy3k;
-+  disabled = python.pythonOlder "3.4";
- 
-   buildInputs = [ systemd ];
- 
+Merged into master as d6295a5628ea3b55fb0a9835f87b3ad23e85f3e1.
