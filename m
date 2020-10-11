@@ -1,26 +1,31 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/networking: Add a read-only option for the FQDN
-Date: Sun, 11 Oct 2020 11:12:36 +0000
-Message-ID: <100155.c706688474@nixpkgs.nixlore.dev>
-In-Reply-To: <100155@nixpkgs.nixlore.dev>
-References: <100155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pg_featureserv: init at 1.1.1
+Date: Sun, 11 Oct 2020 11:13:35 +0000
+Message-ID: <100226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100155#issuecomment-706688474
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100226
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> although this is convenient, I'm not sure this is great behavior. Mainly from it being nullable.
+###### Motivation for this change
+[pg_featureserv](https://github.com/CrunchyData/pg_featureserv) - lightweight RESTful Geospatial Feature Server for PostGIS in Go.
 
-Yeah, that was also my main concern. It's clearly not ideal as we don't have any nice null safety like e.g. Kotlin. So AFAIK any of the following can happen:
-- The user checks for `null` (would be the most safe but this isn't enforced and requires more code when using it)
-- The user gets the `cannot coerce null value to string` error and analyzing the trace might be a PITA
-- It's used as value or default value for another option that might be of the same type. This is probably the most dangerous case as the FQDN could be omitted without an error (though at least if the FQDN is really required the option shouldn't be nullable).
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-It's also important to note that `networking.fqdn` will be `null` with the default configuration due to `networking.domain`.
-
-> If you really needed an FQDN to be defined, wouldn't you rather want an error thrown at evalModules time?
-
-I guess this depends on the usage. E.g. some modules might optionally take an FQDN and either skip the configuration directive or provide a default value in case of `null` (but again this could also result in unexpected consequences). Personally I'm not really sure what's better.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100226
+base-commit: f838052d4f8c63db19e7b066c37dd0964ebc6d9b
