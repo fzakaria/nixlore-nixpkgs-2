@@ -1,38 +1,36 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "Daniel Schaefer" <daniel.schaefer@hpe.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] thunderbird: 78.2.2 -> 78.3.2
-Date: Sun, 11 Oct 2020 11:33:55 +0000
-Message-ID: <100228.patch.e46afe0f896a@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] hpmyroom: 12.0.0.0220 -> 12.1.1.0257
+Date: Sun, 11 Oct 2020 11:33:56 +0000
+Message-ID: <100228.patch.e007cf98eedf@nixpkgs.nixlore.dev>
 In-Reply-To: <100228@nixpkgs.nixlore.dev>
 References: <100228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100228/commits/e46afe0f896a4ba2e75dc169a11daca27cb0262e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100228/commits/e007cf98eedf2e1156c7c46dc94405f2d969b84c
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
+ pkgs/applications/networking/hpmyroom/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index 4abedec52318..dc2916eea876 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -70,13 +70,13 @@ assert waylandSupport -> gtk3Support == true;
- 
- stdenv.mkDerivation rec {
-   pname = "thunderbird";
--  version = "78.3.1";
-+  version = "78.3.2";
+diff --git a/pkgs/applications/networking/hpmyroom/default.nix b/pkgs/applications/networking/hpmyroom/default.nix
+index 59274f4105b2..63d0d0b2978b 100644
+--- a/pkgs/applications/networking/hpmyroom/default.nix
++++ b/pkgs/applications/networking/hpmyroom/default.nix
+@@ -4,11 +4,11 @@
+ }:
+ mkDerivation rec {
+   pname = "hpmyroom";
+-  version = "12.0.0.0220";
++  version = "12.1.1.0257";
  
    src = fetchurl {
-     url =
-       "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
-     sha512 =
--      "16b05e51776ba16503bc5fba02a6d0b5050a206e264a4707544354ad76af61902fd2dcf5d97b82b432dc69362ccd18543a0acccd80e06648e6c6f470886da450";
-+      "3c5b9400k3nrlabr2cvm5s3nz4ngy9qnz0j44mczh67v5xsmxi1hks8dx75s8sbbhnzmg0id4vlxfwd7i259p2xc039nkzkahmfn2wc";
+     url = "https://www.myroom.hpe.com/downloadfiles/${pname}-${version}.x86_64.rpm";
+-    sha256 = "0gajj2s6l7jj8520agrv2dyisg7hhacbwzqlsp9a0xdxr0v71jhr";
++    sha256 = "1xm41v324zq1x5awgb7fr238f7ml7vq6jrfh84358i5shgha1g2k";
    };
  
    nativeBuildInputs = [
