@@ -1,15 +1,33 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "JohnTitor" <JohnTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.stylish-haskell: unpin
-Date: Sun, 11 Oct 2020 12:10:55 +0000
-Message-ID: <100232.merged.1602418255@nixpkgs.nixlore.dev>
-In-Reply-To: <100232@nixpkgs.nixlore.dev>
-References: <100232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-xbuild: 0.6.0 -> 0.6.2
+Date: Sun, 11 Oct 2020 12:13:59 +0000
+Message-ID: <100233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100232
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100233
+X-GitHub-Login: JohnTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 08709ec6901ec0b3514fd23099352187274733df.
+###### Motivation for this change
+
+Updates `cargo-xbuild` to the latest release which removes the unnecessary dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100233
+base-commit: 8b33d575e49394d6e9a473d9410052ab82e87553
