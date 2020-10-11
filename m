@@ -1,17 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilem: init at 2.0
-Date: Sun, 11 Oct 2020 03:03:38 +0000
-Message-ID: <99572.r506139666@nixpkgs.nixlore.dev>
-In-Reply-To: <99572@nixpkgs.nixlore.dev>
-References: <99572@nixpkgs.nixlore.dev>
+Subject: Re: QA ISO images
+Date: Sun, 11 Oct 2020 03:17:51 +0000
+Message-ID: <99648.c706643365@nixpkgs.nixlore.dev>
+In-Reply-To: <99648@nixpkgs.nixlore.dev>
+References: <99648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99572#pullrequestreview-506139666
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99648#issuecomment-706643365
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-You'll wanna set `meta.platforms` to whatever platforms this package is supposed to be available on, and you might wanna run this through `nixpkgs-fmt`. Do you think/know if those libraries are used in any other projects? LGTM otherwise.
+I've thought to seed the configuration.nix from nixos-generate-config with the config for the desktop environment https://github.com/NixOS/nixpkgs/pull/100199. Probably should add that to requirements that the generated hardware and configuration.nix are all build-able and match the ISO environment as close as possible so the user can reproduce it easily.
