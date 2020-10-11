@@ -1,40 +1,55 @@
-From: =?utf-8?q?Philippe_H=C3=BCrlimann?= <p@hurlimann.org>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pystemd: 0.6.0 -> 0.8.0
-Date: Sun, 11 Oct 2020 19:05:25 +0000
-Message-ID: <100270.patch.1ffb9a53e842@nixpkgs.nixlore.dev>
-In-Reply-To: <100270@nixpkgs.nixlore.dev>
-References: <100270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update-python-libraries: make script updateScript friendly
+Date: Sun, 11 Oct 2020 19:07:22 +0000
+Message-ID: <100268.c706753278@nixpkgs.nixlore.dev>
+In-Reply-To: <100268@nixpkgs.nixlore.dev>
+References: <100268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100270/commits/1ffb9a53e8420c1ae99cd483c0d66fbf8fca35b9
-X-GitHub-Login: p-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100268#issuecomment-706753278
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ea34b5d333c9e42e4cccca8226f068e51ec657c8)
----
- pkgs/development/python-modules/pystemd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+tested this locally:
+```
+$ nix-shell maintainers/scripts/update.nix --argstr package python3Packages.monty
+these derivations will be built:
+  /nix/store/0jhzr1r3hzb8gy373c5y56dj5vzjaqvh-packages.json.drv
+building '/nix/store/0jhzr1r3hzb8gy373c5y56dj5vzjaqvh-packages.json.drv'...
 
-diff --git a/pkgs/development/python-modules/pystemd/default.nix b/pkgs/development/python-modules/pystemd/default.nix
-index 0164b393493d..1ff26ffa37ba 100644
---- a/pkgs/development/python-modules/pystemd/default.nix
-+++ b/pkgs/development/python-modules/pystemd/default.nix
-@@ -2,13 +2,13 @@
- 
- python.pkgs.buildPythonPackage rec {
-   pname = "pystemd";
--  version = "0.6.0";
-+  version = "0.8.0";
-   src = python.pkgs.fetchPypi {
-     inherit pname version;
--    sha256 = "054a3ni71paqa1xa786840z3kjixcgyqdbscyq8nfxp3hwn0gz5i";
-+    sha256 = "0wlrid2xd73dmzl4m0jgg6cqmkx3qs9v9nikvwxd8a5b8chf9hna";
+Going to be running update for following packages:
+ - python3.8-monty-3.0.2
+
+Press Enter key to continue...
+
+Running update for:
+ - python3.8-monty-3.0.2: UPDATING ...
+ - python3.8-monty-3.0.2: DONE.
+
+Packages updated!
+$ git diff pkgs/
+diff --git a/pkgs/development/python-modules/monty/default.nix b/pkgs/development/python-modules/monty/default.nix
+index 77448d0e15f..28713df212c 100644
+--- a/pkgs/development/python-modules/monty/default.nix
++++ b/pkgs/development/python-modules/monty/default.nix
+@@ -15,7 +15,7 @@
+
+ buildPythonPackage rec {
+   pname = "monty";
+-  version = "3.0.2";
++  version = "4.0.0";
+   disabled = isPy27; # uses type annotations
+
+   # No tests in Pypi
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "materialsvirtuallab";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1wxqxp0j7i6czdpr2r1imgmy3qbgn2l7d4za2h1lg3hllvx6jra1";
++    sha256 = "1zc610kg528wjdm5fr8ncqwi9h8c78020ad60rvjcdk4dpl52p1i";
    };
- 
--  disabled = !python.pkgs.isPy3k;
-+  disabled = python.pythonOlder "3.4";
- 
-   buildInputs = [ systemd ];
- 
+
+   checkInputs = [ lsof nose numpy msgpack coverage coveralls pymongo];
+```
