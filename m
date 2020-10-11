@@ -1,85 +1,47 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "Tristan Helmich (omniIT)" <tristan.helmich@omniit.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] skeu: init at 0.5.1
-Date: Sun, 11 Oct 2020 11:33:45 +0000
-Message-ID: <100228.patch.b08ef823649b@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] virt-manager-qt: Add patch to rename variables
+Date: Sun, 11 Oct 2020 11:33:46 +0000
+Message-ID: <100228.patch.643bdb404e6f@nixpkgs.nixlore.dev>
 In-Reply-To: <100228@nixpkgs.nixlore.dev>
 References: <100228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100228/commits/b08ef823649b4f1ee5c45b6eccfdf736a9c20a9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100228/commits/643bdb404e6fea932e4159ff5141894e7d30da10
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+KDE/krdc@56a0222b518d05c1816aba5a142ea616983ee9ef renamed some
+variables resulting in a build failure. The added patch renames the
+variables in virt-manager-qt accordingly.
 ---
- pkgs/data/themes/skeu/default.nix | 46 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/data/themes/skeu/default.nix
+ pkgs/applications/virtualization/virt-manager/qt.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/data/themes/skeu/default.nix b/pkgs/data/themes/skeu/default.nix
-new file mode 100644
-index 000000000000..1f2f869364ec
---- /dev/null
-+++ b/pkgs/data/themes/skeu/default.nix
-@@ -0,0 +1,46 @@
-+{ stdenv
-+, fetchFromGitHub
-+, gdk-pixbuf
-+, gtk-engine-murrine
-+, gtk_engines
-+, librsvg
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "skeu";
-+  version = "0.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "darkomarko42";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0lbl09p0h493ya978fh7cib68qlmxfxahmbj0mpa3b65ynxda645";
-+  };
-+
-+  buildInputs = [
-+    gdk-pixbuf
-+    gtk_engines
-+    librsvg
+diff --git a/pkgs/applications/virtualization/virt-manager/qt.nix b/pkgs/applications/virtualization/virt-manager/qt.nix
+index 7112a8b33e8d..45d1146f4300 100644
+--- a/pkgs/applications/virtualization/virt-manager/qt.nix
++++ b/pkgs/applications/virtualization/virt-manager/qt.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation, lib, fetchFromGitHub, cmake, pkgconfig
++{ mkDerivation, lib, fetchFromGitHub, fetchpatch, cmake, pkgconfig
+ , qtbase, qtmultimedia, qtsvg, qttools, krdc
+ , libvncserver, libvirt, pcre, pixman, qtermwidget, spice-gtk, spice-protocol
+ , libselinux, libsepol, utillinux
+@@ -20,6 +20,15 @@ mkDerivation rec {
+     "-DQTERMWIDGET_INCLUDE_DIRS=${qtermwidget}/include/qtermwidget5"
+   ];
+ 
++  patches = [
++    (fetchpatch {
++      # Maintainer note: Check whether this patch is still needed when a new version is released
++      name = "krdc-variable-name-changes.patch";
++      url = "https://github.com/fadenb/qt-virt-manager/commit/4640f5f64534ed7c8a1ecc6851f1c7503988de6d.patch";
++      sha256 = "1chl58nra1mj96n8jmnjbsyr6vlwkhn38afhwqsbr0bgyg23781v";
++    })
 +  ];
 +
-+  propagatedUserEnvPkgs = [
-+    gtk-engine-murrine
-+  ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share/themes
-+    cp -a Skeu* $out/share/themes
-+    runHook postInstall
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "GTK theme with skeuomorphism design";
-+    homepage = "https://www.pling.com/p/1363834/";
-+    license = licenses.gpl3Only;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.romildo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f3b4ebdcb940..8f41c7f90996 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19303,6 +19303,8 @@ in
- 
-   shades-of-gray-theme = callPackage ../data/themes/shades-of-gray { };
- 
-+  skeu = callPackage ../data/themes/skeu { };
-+
-   sweet = callPackage ../data/themes/sweet { };
- 
-   mime-types = callPackage ../data/misc/mime-types { };
+   buildInputs = [
+     qtbase qtmultimedia qtsvg krdc
+     libvirt libvncserver pcre pixman qtermwidget spice-gtk spice-protocol
