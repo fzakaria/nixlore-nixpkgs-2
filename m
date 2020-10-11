@@ -1,36 +1,35 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.cocotb: fix tests, 1.3.1 -> 1.3.2
-Date: Sun, 11 Oct 2020 19:10:33 +0000
-Message-ID: <100272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.cocotb: fix tests
+Date: Sun, 11 Oct 2020 19:10:34 +0000
+Message-ID: <100272.patch.7c8cdb0e1bb9@nixpkgs.nixlore.dev>
+In-Reply-To: <100272@nixpkgs.nixlore.dev>
+References: <100272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100272/commits/7c8cdb0e1bb9090bf9c29a59f5a789b5e9e42a74
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
-
-A bump to our icarus verilog (just "`verilog`" for some reason) broke an expected-failure test because of a fix contained in it. Disable those tests (using an ugly hack). Reported @ https://github.com/cocotb/cocotb/issues/2121.
-
-While we're at it, bump to 1.3.2.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100272
-base-commit: e2064ae54263bd3fbe2296ae54c87b6818dd1ac1
+ pkgs/development/python-modules/cocotb/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/cocotb/default.nix b/pkgs/development/python-modules/cocotb/default.nix
+index c0148effdf94..26fceb2e78f8 100644
+--- a/pkgs/development/python-modules/cocotb/default.nix
++++ b/pkgs/development/python-modules/cocotb/default.nix
+@@ -33,6 +33,12 @@ buildPythonPackage rec {
+   checkInputs = [ swig verilog ];
+ 
+   checkPhase = ''
++    # test expected failures actually pass because of a fix in our icarus version
++    # https://github.com/cocotb/cocotb/issues/1952
++    substituteInPlace tests/test_cases/test_discovery/test_discovery.py \
++      --replace 'def access_single_bit' $'def foo(x): pass\ndef foo' \
++      --replace 'def access_single_bit_assignment' $'def foo(x): pass\ndef foo'
++
+     export PATH=$out/bin:$PATH
+     make test
+   '';
