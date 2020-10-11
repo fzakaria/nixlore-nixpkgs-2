@@ -1,19 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spotify-unwrapped: 1.1.26.501.gbe11e53b-15 -> 1.1.42.622.gbd112320-37
-Date: Sun, 11 Oct 2020 19:07:16 +0000
-Message-ID: <99924.c706753263@nixpkgs.nixlore.dev>
-In-Reply-To: <99924@nixpkgs.nixlore.dev>
-References: <99924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_u2f: 1.0.8 -> 1.1.0
+Date: Sun, 11 Oct 2020 19:15:54 +0000
+Message-ID: <100046.merged.1602443754@nixpkgs.nixlore.dev>
+In-Reply-To: <100046@nixpkgs.nixlore.dev>
+References: <100046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99924#issuecomment-706753263
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100046
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error is apparently 
-```
-pkgs/servers/mediatomb/default.nix:1:1 called without required argument 'spidermonkey'
-```
-but I don't think this has anything to do with spotify?
+Merged into master as aba04eb8af12056bf9fb0c3c4f1c23541454fa75.
