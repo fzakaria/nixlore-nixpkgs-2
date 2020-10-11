@@ -1,21 +1,17 @@
-From: "copyread" <copyread@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 20.09 Release notes
-Date: Sun, 11 Oct 2020 15:10:34 +0000
-Message-ID: <95765.c706719212@nixpkgs.nixlore.dev>
-In-Reply-To: <95765@nixpkgs.nixlore.dev>
-References: <95765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cloud-init: 0.7.9 -> 20.2 (python3!)
+Date: Sun, 11 Oct 2020 22:21:12 +0000
+Message-ID: <95746.c706776552@nixpkgs.nixlore.dev>
+In-Reply-To: <95746@nixpkgs.nixlore.dev>
+References: <95746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95765#issuecomment-706719212
-X-GitHub-Login: copyread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95746#issuecomment-706776552
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Nvidia Optimus/Prime is fully usable now, might be worth adding.
-> 
-> Could you link the PR that did this? (and maybe ping the author as well)
+I was also quite busy spending time away from computers :laughing:
 
-https://github.com/NixOS/nixpkgs/pull/66601
-
-@eadwu
+Hope you're fine - let me know if you want to pick this up. I currently don't really have any strong ties with cloud-init, but felt like it'd be a waste to just ignore these commits.
