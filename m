@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: gnutls-3.6.14: 1 advisory [7.5]
-Date: Sun, 11 Oct 2020 13:51:01 +0000
-Message-ID: <99775.c706707792@nixpkgs.nixlore.dev>
-In-Reply-To: <99775@nixpkgs.nixlore.dev>
-References: <99775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions.freon: init at 40
+Date: Sun, 11 Oct 2020 14:08:14 +0000
+Message-ID: <99892.r506182905@nixpkgs.nixlore.dev>
+In-Reply-To: <99892@nixpkgs.nixlore.dev>
+References: <99892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99775#issuecomment-706707792
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99892#pullrequestreview-506182905
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in 2363e6eb9.  We've had slower `staging` processing currently, so it's just not in master yet.
+Approved.
+
+Nit: please add your maintainers entry in a separate commit (no need for separate PR, just split existing commit in two and put maintainers commit first).
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
