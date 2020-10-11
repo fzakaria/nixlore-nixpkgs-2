@@ -1,19 +1,15 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: use the same wxGTK version for KiCad and for wxPython
-Date: Sun, 11 Oct 2020 08:10:06 +0000
-Message-ID: <98634.c706667867@nixpkgs.nixlore.dev>
-In-Reply-To: <98634@nixpkgs.nixlore.dev>
-References: <98634@nixpkgs.nixlore.dev>
+Subject: Re: embree fails to build on macOS
+Date: Sun, 11 Oct 2020 10:32:35 +0000
+Message-ID: <99049.c706683758@nixpkgs.nixlore.dev>
+In-Reply-To: <99049@nixpkgs.nixlore.dev>
+References: <99049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98634#issuecomment-706667867
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99049#issuecomment-706683758
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why? wxPython should specify with which wxWidgets it wants to be compiled. That has nothing to do with KiCad. I'm just using the same (version of) wxwidgets for KiCad …
-
-sorry, i hadn't seen the latest change and assumed you were still passing wxWidgets into wxPython
-
-does this not lose the ability to use #98538?
+Fixed by #99728
