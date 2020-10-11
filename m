@@ -1,25 +1,21 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dracula-theme: 1.3.0 -> 2.0 and rename ant-dracula to dracula-theme
-Date: Sun, 11 Oct 2020 11:46:06 +0000
-Message-ID: <99704.rc502904723@nixpkgs.nixlore.dev>
-In-Reply-To: <99704.rc500075690@nixpkgs.nixlore.dev>
-References: <99704@nixpkgs.nixlore.dev> <99704.rc500075690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] enlightenment.efl: enable wayland client support
+Date: Sun, 11 Oct 2020 11:59:30 +0000
+Message-ID: <99556.c706694262@nixpkgs.nixlore.dev>
+In-Reply-To: <99556@nixpkgs.nixlore.dev>
+References: <99556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99704#discussion_r502904723
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99556#issuecomment-706694262
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18767,7 +18767,7 @@ in
->  
->    ant-bloody-theme = callPackage ../data/themes/ant-theme/ant-bloody.nix { };
->  
-> -  ant-dracula-theme = callPackage ../data/themes/ant-theme/ant-dracula.nix { };
-> +  dracula-theme = callPackage ../data/themes/dracula-theme { };
+@worldofpeace , thank you for reviewing and merging this PR.
 
-Yes, typically you will log a warning for at least a couple of months.
+> I'm half expecting some sort of change in the nixos module?
 
-Example: https://github.com/NixOS/nixpkgs/blob/8b33d575e49394d6e9a473d9410052ab82e87553/lib/debug.nix#L201
+Do you mean changes in the nixos module related to wayland?
+
+This PR does not enable running the Enlightenment DE on wayland yet. It just enables running EFL applications (like terminology) on any DE on wayland, like sway.
