@@ -1,31 +1,35 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvm_11: link to the llvm compiler-rt share directory from the wrapper
-Date: Sun, 11 Oct 2020 00:05:46 +0000
-Message-ID: <100190.patch.13e65481002f@nixpkgs.nixlore.dev>
-In-Reply-To: <100190@nixpkgs.nixlore.dev>
-References: <100190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] yle-dl: 2.31 -> 20200807
+Date: Sun, 11 Oct 2020 00:22:29 +0000
+Message-ID: <100191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100190/commits/13e65481002f56ab8f7e2c00a9be29212ed91a7d
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100191
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required for features such as `-fsanitize=cfi` that (by default) load the file `…/resource-root/share/cfi_blacklist.txt`.
----
- pkgs/development/compilers/llvm/11/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/llvm/11/default.nix b/pkgs/development/compilers/llvm/11/default.nix
-index dc75fe9f96e7..eb2349f0acd6 100644
---- a/pkgs/development/compilers/llvm/11/default.nix
-+++ b/pkgs/development/compilers/llvm/11/default.nix
-@@ -24,6 +24,7 @@ let
-       mkdir "$rsrc"
-       ln -s "${cc}/lib/clang/${release_version}/include" "$rsrc"
-       ln -s "${targetLlvmLibraries.compiler-rt.out}/lib" "$rsrc/lib"
-+      ln -s "${targetLlvmLibraries.compiler-rt.out}/share" "$rsrc/share"
-       echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
-     '' + stdenv.lib.optionalString (stdenv.targetPlatform.isLinux && tools.clang-unwrapped ? gcc && !(stdenv.targetPlatform.useLLVM or false)) ''
-       echo "--gcc-toolchain=${tools.clang-unwrapped.gcc}" >> $out/nix-support/cc-cflags
+https://r.ryantm.com/log/2020-10-09.log
+
+###### Things done
+
+Updated to latest version and fixed tests when enabled.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100191
+base-commit: 791b40e320a559ef9395cdbd9e6b84bdc69b137f
