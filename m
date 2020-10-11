@@ -1,33 +1,67 @@
-From: "dawidsowa" <dawidsowa@users.noreply.github.com>
+From: "Dawid Sowa" <dawid_sowa@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.recents: init at 2019-11-29
-Date: Sun, 11 Oct 2020 21:27:06 +0000
-Message-ID: <100278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.recents: init at 2019-11-29
+Date: Sun, 11 Oct 2020 21:27:07 +0000
+Message-ID: <100278.patch.45345e149eb8@nixpkgs.nixlore.dev>
+In-Reply-To: <100278@nixpkgs.nixlore.dev>
+References: <100278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100278/commits/45345e149eb8cbdf6b804640c3717657ec3f047e
 X-GitHub-Login: dawidsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [Recents](https://github.com/leonardo-bartoli/gnome-shell-extension-Recents) gnome extension.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100278
-base-commit: cddb921a90bd8888eaf88fb3920d3fab6c1895f5
+ .../gnome-3/extensions/recents/default.nix    | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/desktops/gnome-3/extensions/recents/default.nix
+
+diff --git a/pkgs/desktops/gnome-3/extensions/recents/default.nix b/pkgs/desktops/gnome-3/extensions/recents/default.nix
+new file mode 100644
+index 000000000000..ad7896eb72cc
+--- /dev/null
++++ b/pkgs/desktops/gnome-3/extensions/recents/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchFromGitHub, gnome3 }:
++
++stdenv.mkDerivation rec {
++  pname = "gnome-shell-extension-recents";
++  version = "2019-11-29";
++
++  src = fetchFromGitHub {
++    repo = "gnome-shell-extension-Recents";
++    owner = "leonardo-bartoli";
++    rev = "c9b9355ba20f45a3449dcca514957665ad9ae442";
++    sha256 = "0dlw67vllxamxgijciw021x7vls23jgriiyhyv38j4x99w6ba3xb";
++  };
++
++  uuid = "Recents@leonardo.bartoli.gmail.com";
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/gnome-shell/extensions
++    cp -r ./ $out/share/gnome-shell/extensions/${uuid}
++    runHook postInstall
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Adds an indicator to gnome shell panel to quickly navigate recent open files";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ dawidsowa ];
++    homepage = "https://github.com/leonardo-bartoli/gnome-shell-extension-Recents";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 567d4d08d21b..5393dfaabafd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25732,6 +25732,7 @@ in
+     no-title-bar = callPackage ../desktops/gnome-3/extensions/no-title-bar { };
+     paperwm = callPackage ../desktops/gnome-3/extensions/paperwm { };
+     pidgin-im-integration = callPackage ../desktops/gnome-3/extensions/pidgin-im-integration { };
++    recents = callPackage ../desktops/gnome-3/extensions/recents { };
+     remove-dropdown-arrows = callPackage ../desktops/gnome-3/extensions/remove-dropdown-arrows { };
+     sound-output-device-chooser = callPackage ../desktops/gnome-3/extensions/sound-output-device-chooser { };
+     system-monitor = callPackage ../desktops/gnome-3/extensions/system-monitor { };
