@@ -1,103 +1,32 @@
-From: "InLaw" <InLaw@users.noreply.github.com>
+From: "servalcatty" <servalcatty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python: rpy2 - warnings.warn('pandas >= 1.0 is not supported.') - ERROR rpy2/tests/ipython/test_ggplot.py - rpy2.rinterface_lib.embedded.RRunti...
-Date: Sun, 11 Oct 2020 16:47:33 +0000
-Message-ID: <100259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] v2ray: 4.28.2 -> 4.31.0 and clean up
+Date: Sun, 11 Oct 2020 16:48:16 +0000
+Message-ID: <100260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100259
-X-GitHub-Login: InLaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100260
+X-GitHub-Login: servalcatty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
-```
-============================= test session starts ==============================
-platform linux -- Python 3.7.9, pytest-5.4.3, py-1.9.0, pluggy-0.13.1
-rootdir: /build/rpy2-3.2.6
-collected 692 items / 1 error / 691 selected                                   
+###### Motivation for this change
+Bump version and clean up.
 
-==================================== ERRORS ====================================
-______________ ERROR collecting rpy2/tests/ipython/test_ggplot.py ______________
-rpy2/tests/ipython/test_ggplot.py:3: in <module>
-    import rpy2.robjects.lib.ggplot2
-rpy2/robjects/lib/ggplot2.py:57: in <module>
-    lazyeval = importr('lazyeval', on_conflict='warn')
-rpy2/robjects/packages.py:477: in importr
-    env = _get_namespace(rname)
-rpy2/rinterface_lib/conversion.py:40: in _
-    cdata = function(*args, **kwargs)
-rpy2/rinterface.py:789: in __call__
-    raise embedded.RRuntimeError(_rinterface._geterrmessage())
-E   rpy2.rinterface_lib.embedded.RRuntimeError: Error in loadNamespace(name) : there is no package called ‘lazyeval’
-E   Calls: <Anonymous> ... loadNamespace -> withRestarts -> withOneRestart -> doWithOneRestart
-------------------------------- Captured stderr --------------------------------
-R[write to console]: Error in loadNamespace(name) : there is no package called ‘lazyeval’
-Calls: <Anonymous> ... loadNamespace -> withRestarts -> withOneRestart -> doWithOneRestart
+###### Things done
 
-=============================== warnings summary ===============================
-rpy2/robjects/pandas2ri.py:14
-  /build/rpy2-3.2.6/rpy2/robjects/pandas2ri.py:14: FutureWarning: pandas.core.index is deprecated and will be removed in a future version.  The public classes are available in the top-level namespace.
-    from pandas.core.index import Index as PandasIndex
-
-rpy2/robjects/pandas2ri.py:34
-  /build/rpy2-3.2.6/rpy2/robjects/pandas2ri.py:34: UserWarning: pandas >= 1.0 is not supported.
-    warnings.warn('pandas >= 1.0 is not supported.')
-
--- Docs: https://docs.pytest.org/en/latest/warnings.html
-=========================== short test summary info ============================
-ERROR rpy2/tests/ipython/test_ggplot.py - rpy2.rinterface_lib.embedded.RRunti...
-!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-========================= 2 warnings, 1 error in 5.99s =========================
-builder for '/nix/store/sp2533fydvzb3hdz414rkv3j3wvc39ri-python3.7-rpy2-3.2.6.drv' failed with exit code 2
-cannot build derivation '/nix/store/p4kjkz23jj4p70wk5cmwq1576y26xkpq-python3-3.7.9-env.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/p4kjkz23jj4p70wk5cmwq1576y26xkpq-python3-3.7.9-env.drv' failed
-
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-```
-with import <nixpkgs> {};
-let
-  envPy = python37.withPackages ( ps: with ps; [
-    ipython 
-    jupyterlab
-    rpy2
-  ]
-  )
-  ;
-in mkShell {
-  buildInputs = [
-    (envPy)
-    black
-  ];
-}
-```
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-
-Install rpy2 with
-which R shows to path
-and import rpy2 gets imported
-
-**Notify maintainers**
-
-@joelmo
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.8.13, NixOS, 20.09beta992.7badbf18c45 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-20.09beta992.7badbf18c45"`
- - channels(user): `"nixos-20.09beta992.7badbf18c45"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 100260"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/100259
+GitHub: https://github.com/NixOS/nixpkgs/pull/100260
+base-commit: 760bb20e0d5bcca6e170928a7943830873a060c2
