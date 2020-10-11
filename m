@@ -1,37 +1,32 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hgsrht: 0.26.18 -> 0.26.19
-Date: Sun, 11 Oct 2020 13:58:06 +0000
-Message-ID: <100242.patch.22aa45868ffc@nixpkgs.nixlore.dev>
-In-Reply-To: <100242@nixpkgs.nixlore.dev>
-References: <100242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hubsrht: 0.10.6 -> 0.11.5
+Date: Sun, 11 Oct 2020 13:58:17 +0000
+Message-ID: <100243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100242/commits/22aa45868ffc4e41bc26f165819ab040ea8cdd29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100243
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/sourcehut/hg.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Package bumping.
 
-diff --git a/pkgs/applications/version-management/sourcehut/hg.nix b/pkgs/applications/version-management/sourcehut/hg.nix
-index 841cec581a57..73c9dfeb71e2 100644
---- a/pkgs/applications/version-management/sourcehut/hg.nix
-+++ b/pkgs/applications/version-management/sourcehut/hg.nix
-@@ -4,12 +4,12 @@
- 
- buildPythonPackage rec {
-   pname = "hgsrht";
--  version = "0.26.18";
-+  version = "0.26.19";
- 
-   src = fetchhg {
-     url = "https://hg.sr.ht/~sircmpwn/hg.sr.ht";
-     rev = version;
--    sha256 = "j+7yG6WdWoU0Uk6doz9GpKZsEGXy/n2smgU6c56/A+Q=";
-+    sha256 = "0dc0lgqq8zdaywbd50dlxypk1lv0nffvqr3889v10ycy45qcfymv";
-   };
- 
-   nativeBuildInputs = srht.nativeBuildInputs;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100243
+base-commit: 77143fc628c051b0cfea25d17895c8d87a12bf92
