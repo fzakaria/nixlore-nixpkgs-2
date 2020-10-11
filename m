@@ -1,21 +1,21 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] enlightenment.efl: enable wayland client support
-Date: Sun, 11 Oct 2020 11:59:30 +0000
-Message-ID: <99556.c706694262@nixpkgs.nixlore.dev>
-In-Reply-To: <99556@nixpkgs.nixlore.dev>
-References: <99556@nixpkgs.nixlore.dev>
+Subject: Re: QA ISO images
+Date: Sun, 11 Oct 2020 12:14:24 +0000
+Message-ID: <99648.c706695945@nixpkgs.nixlore.dev>
+In-Reply-To: <99648@nixpkgs.nixlore.dev>
+References: <99648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99556#issuecomment-706694262
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99648#issuecomment-706695945
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace , thank you for reviewing and merging this PR.
+> > like maybe it was for shell extensions
+> 
+> Yeah, IIRC that was the reasoning, but Software no longer provides shell extensions, so it's fairly useless without flatpak at the moment.
+> 
+> Perhaps a `services.flatpak.guiPackages` option makes sense, that way the gnome desktop could add `gnome-software` and other desktops could add their preferred options without any clashes. And people would get a flatpak gui automatically if they enabled flatpak.
 
-> I'm half expecting some sort of change in the nixos module?
-
-Do you mean changes in the nixos module related to wayland?
-
-This PR does not enable running the Enlightenment DE on wayland yet. It just enables running EFL applications (like terminology) on any DE on wayland, like sway.
+Sounds slick, that would mean Plasma Discover users could benefit from, and pantheon with appcenter and... I think that makes the point pretty clear :grin:
