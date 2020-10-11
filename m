@@ -1,49 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon: "Something has gone wrong." (cannot login)
-Date: Sun, 11 Oct 2020 22:37:22 +0000
-Message-ID: <100030.c706778354@nixpkgs.nixlore.dev>
-In-Reply-To: <100030@nixpkgs.nixlore.dev>
-References: <100030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvm{8,11}-ce: init at 20.2.0
+Date: Sun, 11 Oct 2020 22:48:01 +0000
+Message-ID: <99631.c706779542@nixpkgs.nixlore.dev>
+In-Reply-To: <99631@nixpkgs.nixlore.dev>
+References: <99631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100030#issuecomment-706778354
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99631#issuecomment-706779542
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The build fails.
-> 
-> ```
-> tar: chromium-86.0.4240.75/third_party/llvm/llvm/lib/Analysis/LazyBranchProbabilityInfo.cpp: Cannot open: No such file or directory
-> tar: chromium-86.0.4240.75/third_party/llvm/llvm/lib/Analysis: Cannot mkdir: No space left on device
-> tar: chromium-86.0.4240.75/third_party/llvm/llvm/lib/Analysis/CallPrinter.cpp: Cannot open: No such file or directory
-> potrace: build/svg-bw/1f34b.svg: No space left on device
-> tar: chromium-86.0.4240.75/third_party/llvm/llvm/lib/Analysis: Cannot mkdir: No space left on device
-> tar: chromium-86.0.4240.75/third_party/llvm/llvm/lib/Analysis/ObjCARCAnalysisUtils.cpp: Cannot open: No such file or directory
-> tar: chromium-86.0.4240.75/third_party/llvm/llvm/lib/Analysis: Cannot mkdir: No space left on device
-> tar: chromium-86.0.4240.75/third_party/llvm/llvm/lib/Analysis/LazyBlockFrequencyInfo.cpp: Cannot open: No such file or directory
-> tar: chromium-86.0.4240.75/third_party/llvm/llvm/lib/Analysis: Cannot mkdir: No space left on device
-> make: *** [Makefile:115: build/svg-bw/1f34b.svg] Error 2
-> tar: chromium-86.0.4240.75/third_party/llvm/llvm/lib/Analysis/TargetTransformInfo.cpp: Cannot open: No such file or directory
-> ```
-> 
-> Not sure where it needs space. Maybe in `/tmp`?
-> 
-> ```
-> [davidak@gaming:~]$ dfc
-> FILESYSTEM               (=) USED      FREE (-)  %USED AVAILABLE  TOTAL MOUNTED ON     
-> devtmpfs                 [--------------------]   0.0%      1.6G   1.6G /dev           
-> tmpfs                    [====----------------]  18.5%     12.8G  15.7G /dev/shm       
-> tmpfs                    [=-------------------]   0.1%      7.8G   7.8G /run           
-> tmpfs                    [=-------------------]   0.0%     15.7G  15.7G /run/wrappers  
-> +-4bc7-9155-6f030d661461 [===================-]  91.0%     40.4G 449.6G /              
-> +-4bc7-9155-6f030d661461 [===================-]  91.0%     40.4G 449.6G /nix/store     
-> tmpfs                    [--------------------]   0.0%      4.0M   4.0M /sys/fs/cgroup 
-> tmpfs                    [=-------------------]   0.0%     15.6G  15.7G /tmp           
-> tmpfs                    [=-------------------]   0.0%      3.1G   3.1G /run/user/1000
-> ```
-> 
-> **Update**: Yes, it's this issue again. #54707
+I was able to fix one error but I need to find out why the -fuse-ld flag is always paassed
 
-Really? I believe I based the branch off nixos-20.09 so it shouldn't need to build chromium.
+```
+env NIX_CFLAGS_LINK= NIX_CFLAGS= C_FLAGS= /nix/store/x9j3vxmad2zxi4q7hnn168j25j7wyhzz-graalvm11-ce-20.2.0/lib/llvm/bin/clang --graalvm-print-cmd test.c -o test
+GraalVM wrapper script for clang
+GraalVM version: 20.2.0
+running: /nix/store/x9j3vxmad2zxi4q7hnn168j25j7wyhzz-graalvm11-ce-20.2.0/lib/llvm/bin/clang -I/nix/store/x9j3vxmad2zxi4q7hnn168j25j7wyhzz-graalvm11-ce-20.2.0/languages/llvm/native/include -I/nix/store/x9j3vxmad2zxi4q7hnn168j25j7wyhzz-graalvm11-ce-20.2.0/languages/llvm/include -stdlib=libc++ -Wno-unused-command-line-argument -flto=full -g -O1 -L/nix/store/x9j3vxmad2zxi4q7hnn168j25j7wyhzz-graalvm11-ce-20.2.0/languages/llvm/native/lib -fuse-ld=/nix/store/x9j3vxmad2zxi4q7hnn168j25j7wyhzz-graalvm11-ce-20.2.0/lib/llvm/bin/ld.lld -Wl,--mllvm=-lto-embed-bitcode,--lto-O0 --graalvm-print-cmd test.c -o test
+```
+
+But it seems this could be a graalvm thing and not nix https://github.com/oracle/graal/blob/3cd4bda0868432f72cc33203db598ff88eedc558/sulong/projects/com.oracle.truffle.llvm.toolchain.launchers/src/com/oracle/truffle/llvm/toolchain/launchers/common/ClangLikeBase.java#L174-L180
+
+(help possibly needed):
+https://github.com/glittershark/nixpkgs/pull/1
