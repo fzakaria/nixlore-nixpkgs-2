@@ -1,55 +1,45 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] gp2c: 0.0.11pl3 -> 0.0.11pl4
-Date: Sun, 11 Oct 2020 01:05:21 +0000
-Message-ID: <100193.patch.69c14beb04f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] guile-reader: 0.6.2 -> 0.6.3
+Date: Sun, 11 Oct 2020 01:05:22 +0000
+Message-ID: <100193.patch.cb4562f41d49@nixpkgs.nixlore.dev>
 In-Reply-To: <100193@nixpkgs.nixlore.dev>
 References: <100193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100193/commits/69c14beb04f7f8046134ecc2136e015a47b9f8ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100193/commits/cb4562f41d4933f151e1511a751890c75f8b245e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/pari/gp2c.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ .../guile-modules/guile-reader/default.nix            | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/science/math/pari/gp2c.nix b/pkgs/applications/science/math/pari/gp2c.nix
-index 4fa63e8edabd..7726a0d789e9 100644
---- a/pkgs/applications/science/math/pari/gp2c.nix
-+++ b/pkgs/applications/science/math/pari/gp2c.nix
-@@ -1,14 +1,15 @@
--{ stdenv, fetchurl
--, pari, perl }:
-+{ stdenv
-+, pari
-+, fetchurl
-+, perl }:
- 
+diff --git a/pkgs/development/guile-modules/guile-reader/default.nix b/pkgs/development/guile-modules/guile-reader/default.nix
+index aee74c0ac4dc..392babc096a4 100644
+--- a/pkgs/development/guile-modules/guile-reader/default.nix
++++ b/pkgs/development/guile-modules/guile-reader/default.nix
+@@ -5,20 +5,13 @@ with stdenv.lib;
  stdenv.mkDerivation rec {
--
-   pname = "gp2c";
--  version = "0.0.11pl3";
-+  version = "0.0.11pl4";
+ 
+   pname = "guile-reader";
+-  version = "0.6.2";
++  version = "0.6.3";
  
    src = fetchurl {
-     url = "https://pari.math.u-bordeaux.fr/pub/pari/GP2C/${pname}-${version}.tar.gz";
--    sha256 = "0yymbrgyjw500hqgmkj5m4nmscd7c9rs9w2c96lxgrcyab8krhrm";
-+    sha256 = "sha256-QGocEXxTahB5fHhlWtHXgMEl6brQ34LNwScxHNuB1rI=";
+     url = "http://download.savannah.nongnu.org/releases/guile-reader/${pname}-${version}.tar.gz";
+-    sha256 = "0592s2s8ampqmqwilc4fvcild6rb9gy79di6vxv5kcdmv23abkgx";
++    sha256 = "sha256-OMK0ROrbuMDKt42QpE7D6/9CvUEMW4SpEBjO5+tk0rs=";
    };
  
-   buildInputs = [ pari perl ];
-@@ -19,9 +20,9 @@ stdenv.mkDerivation rec {
+-  patches = [
+-    (fetchpatch {
+-       name = "0001-fix-prototypes.patch";
+-       url = "https://aur.archlinux.org/cgit/aur.git/plain/reader_flag.patch?h=guile-reader&id=63ac0413a1aa65eb6a0db57bc16ef4481b70dc31";
+-       sha256 = "01ar34xgpxyli8v2bk4kj6876kyrxhxhfpv9v07lx36d254bzrjb";
+-     }) ];
+-
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ gperf guile guile-lib libffi ];
  
-   meta = with stdenv.lib; {
-     description =  "A compiler to translate GP scripts to PARI programs";
--    homepage    = "http://pari.math.u-bordeaux.fr/";
-+    homepage = "http://pari.math.u-bordeaux.fr/";
-     downloadPage = "http://pari.math.u-bordeaux.fr/download.html";
--    license     = licenses.gpl2Plus;
-+    license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ AndersonTorres ];
-   };
- }
