@@ -1,45 +1,62 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] guile-reader: 0.6.2 -> 0.6.3
-Date: Sun, 11 Oct 2020 01:05:22 +0000
-Message-ID: <100193.patch.cb4562f41d49@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] comic-neue: 2.5 -> 2.51
+Date: Sun, 11 Oct 2020 01:05:23 +0000
+Message-ID: <100193.patch.890d47fc3370@nixpkgs.nixlore.dev>
 In-Reply-To: <100193@nixpkgs.nixlore.dev>
 References: <100193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100193/commits/cb4562f41d4933f151e1511a751890c75f8b245e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100193/commits/890d47fc337069e3c391050fb1927df18a54b1bb
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../guile-modules/guile-reader/default.nix            | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/data/fonts/comic-neue/default.nix | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/guile-modules/guile-reader/default.nix b/pkgs/development/guile-modules/guile-reader/default.nix
-index aee74c0ac4dc..392babc096a4 100644
---- a/pkgs/development/guile-modules/guile-reader/default.nix
-+++ b/pkgs/development/guile-modules/guile-reader/default.nix
-@@ -5,20 +5,13 @@ with stdenv.lib;
+diff --git a/pkgs/data/fonts/comic-neue/default.nix b/pkgs/data/fonts/comic-neue/default.nix
+index d50e89743425..13a40b8c0a06 100644
+--- a/pkgs/data/fonts/comic-neue/default.nix
++++ b/pkgs/data/fonts/comic-neue/default.nix
+@@ -2,33 +2,26 @@
+ 
  stdenv.mkDerivation rec {
+   pname = "comic-neue";
+-  version = "2.5";
++  version = "2.51";
  
-   pname = "guile-reader";
--  version = "0.6.2";
-+  version = "0.6.3";
- 
-   src = fetchurl {
-     url = "http://download.savannah.nongnu.org/releases/guile-reader/${pname}-${version}.tar.gz";
--    sha256 = "0592s2s8ampqmqwilc4fvcild6rb9gy79di6vxv5kcdmv23abkgx";
-+    sha256 = "sha256-OMK0ROrbuMDKt42QpE7D6/9CvUEMW4SpEBjO5+tk0rs=";
+   src = fetchzip {
+     url = "http://comicneue.com/${pname}-${version}.zip";
+-    sha256 = "1kc0yyha6cc584vcl9z1cq1z6prgkxk93g75mr8gapfdrj25dp3q";
++    sha256 = "sha256-DjRZtFnJOtZnxhfpgU5ihZFAonRK608/BQztCAExIU0=";
+     stripRoot = false; # because it comes with a __MACOSX directory
    };
  
--  patches = [
--    (fetchpatch {
--       name = "0001-fix-prototypes.patch";
--       url = "https://aur.archlinux.org/cgit/aur.git/plain/reader_flag.patch?h=guile-reader&id=63ac0413a1aa65eb6a0db57bc16ef4481b70dc31";
--       sha256 = "01ar34xgpxyli8v2bk4kj6876kyrxhxhfpv9v07lx36d254bzrjb";
--     }) ];
--
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ gperf guile guile-lib libffi ];
+   phases = [ "unpackPhase" "installPhase" ];
  
+   installPhase = ''
+-    mkdir -pv $out/share/{doc/${pname}-${version},fonts/{opentype,truetype,EOT,WOFF,WOFF2}}
++    mkdir -pv $out/share/{doc/${pname}-${version},fonts/{opentype,truetype,WOFF,WOFF2}}
+     cp -v ${pname}-${version}/{FONTLOG,OFL-FAQ,OFL}.txt $out/share/doc/
++    cp -v ${pname}-${version}/Booklet-ComicNeue.pdf $out/share/doc/
+     cp -v ${pname}-${version}/OTF/ComicNeue-Angular/*.otf $out/share/fonts/opentype
+     cp -v ${pname}-${version}/OTF/ComicNeue/*.otf $out/share/fonts/opentype
+     cp -v ${pname}-${version}/TTF/ComicNeue-Angular/*.ttf $out/share/fonts/truetype
+     cp -v ${pname}-${version}/TTF/ComicNeue/*.ttf $out/share/fonts/truetype
+-    cp -v ${pname}-${version}/WebFonts/eot/ComicNeue-Angular/*.eot $out/share/fonts/EOT
+-    cp -v ${pname}-${version}/WebFonts/eot/ComicNeue/*.eot $out/share/fonts/EOT
+-    cp -v ${pname}-${version}/WebFonts/woff/ComicNeue-Angular/*.woff $out/share/fonts/WOFF
+-    cp -v ${pname}-${version}/WebFonts/woff/ComicNeue/*.woff $out/share/fonts/WOFF
+-    cp -v ${pname}-${version}/WebFonts/woff2/ComicNeue/*.woff2 $out/share/fonts/WOFF2
+-
+-    # Quick fix for conflicting names in upstream
+-    for i in ${pname}-${version}/WebFonts/woff2/ComicNeue-Angular/*.woff2; do
+-      cp -v $i $out/share/fonts/WOFF2/`basename $i|sed -e 's|ComicNeue|ComicNeue-Angular|'`
+-    done
++    cp -v ${pname}-${version}/WebFonts/*.woff $out/share/fonts/WOFF
++    cp -v ${pname}-${version}/WebFonts/*.woff2 $out/share/fonts/WOFF2
+   '';
+ 
+   meta = with stdenv.lib; {
