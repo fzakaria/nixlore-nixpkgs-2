@@ -1,15 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dracula-theme: 1.3.0 -> 2.0 and rename ant-dracula to dracula-theme
-Date: Sun, 11 Oct 2020 19:07:13 +0000
-Message-ID: <99704.merged.1602443233@nixpkgs.nixlore.dev>
-In-Reply-To: <99704@nixpkgs.nixlore.dev>
-References: <99704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spotify-unwrapped: 1.1.26.501.gbe11e53b-15 -> 1.1.42.622.gbd112320-37
+Date: Sun, 11 Oct 2020 19:07:16 +0000
+Message-ID: <99924.c706753263@nixpkgs.nixlore.dev>
+In-Reply-To: <99924@nixpkgs.nixlore.dev>
+References: <99924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99704
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99924#issuecomment-706753263
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2064ae54263bd3fbe2296ae54c87b6818dd1ac1.
+The error is apparently 
+```
+pkgs/servers/mediatomb/default.nix:1:1 called without required argument 'spidermonkey'
+```
+but I don't think this has anything to do with spotify?
