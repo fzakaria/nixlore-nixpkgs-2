@@ -1,19 +1,26 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/tools: add desktopConfiguration option (to seed configuration into configuration.nix)
-Date: Sun, 11 Oct 2020 03:53:30 +0000
-Message-ID: <100199.c706645798@nixpkgs.nixlore.dev>
-In-Reply-To: <100199@nixpkgs.nixlore.dev>
-References: <100199@nixpkgs.nixlore.dev>
+Subject: Re: Adjusting screen brightness in the elementary greeter does not work
+Date: Sun, 11 Oct 2020 03:54:51 +0000
+Message-ID: <100119.c706645882@nixpkgs.nixlore.dev>
+In-Reply-To: <100119@nixpkgs.nixlore.dev>
+References: <100119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100199#issuecomment-706645798
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100119#issuecomment-706645882
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just my 2¢, but I wouldn't block the release on this new feature. If it is deemed to be really desirable, I guess backporting this self-contained feature early in the release process wouldn't be an issue.
-> 
-> It's not like this was a regression, we've been generating the commented-out section for a good while, so going with it for just a bit longer isn't going to cause problems.
+> `users.users.lightdm.shell = pkgs.bash;`
 
-I'll take your advice as former RM :+1:
+Yes, this helped, indeed. I guess, this can be done not in pantheon, but in the lightdm’s own module then, as, I imagine, other GNOME-based DEs/greeters have the same issue.
+
+The log is still spammed with tens of:
+
+```
+Oct 10 23:51:44 kirXps pkexec[18722]: pam_unix(polkit-1:session): session opened for user root by (uid=78)
+Oct 10 23:51:44 kirXps pkexec[18722]: lightdm: Executing command [USER=root] [TTY=unknown] [CWD=/var/lib/lightdm] [COMMAND=/run/current-system/sw/bin/elementary-settings-daemon/gsd-backlight-helper /sys/devices/pci0000:00/0000:00:02.0/drm/card0/card0-eDP-1/intel_backlight 65587]
+```
+
+unfortunately, I’m wondering if there could be a way to silence these...
