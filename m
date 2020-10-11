@@ -1,17 +1,35 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todosrht: 0.61.11 -> 0.62.1
-Date: Sun, 11 Oct 2020 17:52:54 +0000
-Message-ID: <100248.c706741688@nixpkgs.nixlore.dev>
-In-Reply-To: <100248@nixpkgs.nixlore.dev>
-References: <100248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] foundationdb: fix build for current glibc version
+Date: Sun, 11 Oct 2020 17:53:21 +0000
+Message-ID: <100264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100248#issuecomment-706741688
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100264
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You should consider writing a script to update all of these packages, See https://nixos.org/manual/nixpkgs/unstable/#var-passthru-updateScript and: [ryantm/nixpkgs-update#205](https://github.com/ryantm/nixpkgs-update/pull/205) .
+Adapt one of the patches so that `foundationdb` can be built on current glibc versions.
 
-There is already an update script, AFAIK.
+###### Motivation for this change
+
+- ZHF: #97479
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100264
+base-commit: 74c405617fdc3e8c061a3e9fd070dbbe791ed347
