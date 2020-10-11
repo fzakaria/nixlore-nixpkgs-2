@@ -1,48 +1,38 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.cocotb: 1.3.1 -> 1.3.2
-Date: Sun, 11 Oct 2020 19:10:35 +0000
-Message-ID: <100272.patch.b1feb142da7d@nixpkgs.nixlore.dev>
-In-Reply-To: <100272@nixpkgs.nixlore.dev>
-References: <100272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todosrht: 0.61.11 -> 0.62.1
+Date: Sun, 11 Oct 2020 19:13:26 +0000
+Message-ID: <100248.r506208250@nixpkgs.nixlore.dev>
+In-Reply-To: <100248@nixpkgs.nixlore.dev>
+References: <100248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100272/commits/b1feb142da7d8aa6d071dca87f9b936400c1a02f
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100248#pullrequestreview-506208250
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-doesn't seem we can remove Makefile.inc fixup yet
----
- pkgs/development/python-modules/cocotb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/cocotb/default.nix b/pkgs/development/python-modules/cocotb/default.nix
-index 26fceb2e78f8..300376b8a642 100644
---- a/pkgs/development/python-modules/cocotb/default.nix
-+++ b/pkgs/development/python-modules/cocotb/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "cocotb";
--  version = "1.3.1";
-+  version = "1.3.2";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "118wp5sjsl99hj8pqw5n3v2lry9r949p2hv4l92p086q1n0axxk3";
-+    sha256 = "0akkxcj11543c0jn4zdw4a668lk0xg7pghs8mch3xjk8nn8wfblc";
-   };
- 
-   propagatedBuildInputs = [
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-       substituteInPlace $f --replace 'shell which' 'shell command -v'
-     done
- 
--    # This can probably be removed in the next update after 1.3.1
-+    # This can perhaps be removed in the next update after 1.3.2?
-     substituteInPlace cocotb/share/makefiles/Makefile.inc --replace "-Werror" ""
-   '';
- 
+```
+git fetch upstream master
+git reset --hard upstream/master # 8294af02845210169290240e6fd356f6b7ea3f11
+for branch in raito-srht-todo raito-srht-git raito-srht-paste raito-srht-meta raito-srht-man raito-srht-lists raito-srht-hub raito-srht-hg raito-srht-builds; do
+  git pull --no-edit https://github.com/RaitoBezarius/nixpkgs $branch
+done
+nix-build -A sourcehut --no-out-link
+
+/nix/store/ksgrcv6iqmp873jbgp1mdxma6xy9sl90-python3.8-buildsrht-0.63.4
+/nix/store/xq1y5b53c957fcb7gwgpm5474fiz7pjc-python3.8-dispatchsrht-0.14.9
+/nix/store/x6qrvwf200vbbc9k5kyc2cjmls9igmld-python3.8-gitsrht-0.61.10
+/nix/store/xy6h4s1gk9v9gssg5y3yimny1ikzcm5z-python3.8-hgsrht-0.26.19
+/nix/store/wwbhbh0y6bm7dchvwk6mq5lycn7b13wp-python3.8-hubsrht-0.11.5
+/nix/store/d2zjhn7l6karlcfk13j19cxpwqk55g8g-python3.8-listssrht-0.45.15
+/nix/store/gr0fsjc6wi8fjpnrflw0wql8v0xygpkp-python3.8-mansrht-0.15.4
+/nix/store/lkr4y0wgxlyibyxlqqm6s3piabcqy5a0-python3.8-metasrht-0.51.2
+/nix/store/kh72h6wid0bhhgkrg4xk4dxnispi1b25-python3.8-pastesrht-0.11.2
+/nix/store/z65l1jqvxa58zzwwa3bvglb6asj4y8cv-python3-3.8.5
+/nix/store/c2s1jnry70anmswvjfb2cf72019f31rb-python3.8-todosrht-0.62.1
+```
+
+Reviewed-by: eadwu <eadwu@users.noreply.github.com>
