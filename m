@@ -1,49 +1,35 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Redis: listen on localhost by default
-Date: Sun, 11 Oct 2020 01:12:50 +0000
-Message-ID: <100192.c706633913@nixpkgs.nixlore.dev>
-In-Reply-To: <100192@nixpkgs.nixlore.dev>
-References: <100192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redis service: Listen on localhost by default
+Date: Sun, 11 Oct 2020 01:21:19 +0000
+Message-ID: <100195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100192#issuecomment-706633913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100195
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Evindence that pretty much all other DB servers listen to `127.0.0.1` by default in NixOS:
+###### Motivation for this change
 
-## memcached
+Fixes #100192.
 
-https://github.com/NixOS/nixpkgs/blob/7badbf18c45b7490d893452beb8950d966327831/nixos/modules/services/databases/memcached.nix#L28-L31
+All other database servers in NixOS also use this safe-by-default setting.
 
-## postgresql
+###### Things done
 
-https://github.com/NixOS/nixpkgs/blob/7badbf18c45b7490d893452beb8950d966327831/nixos/modules/services/databases/postgresql.nix#L184-L192
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-## neo4j
-
-https://github.com/NixOS/nixpkgs/blob/7badbf18c45b7490d893452beb8950d966327831/nixos/modules/services/databases/neo4j.nix#L154-L156
-
-## couchdb
-
-https://github.com/NixOS/nixpkgs/blob/7badbf18c45b7490d893452beb8950d966327831/nixos/modules/services/databases/couchdb.nix#L108-L110
-
-## mongodb
-
-https://github.com/NixOS/nixpkgs/blob/7badbf18c45b7490d893452beb8950d966327831/nixos/modules/services/databases/mongodb.nix#L48-L51
-
-## influxdb
-
-https://github.com/NixOS/nixpkgs/blob/7badbf18c45b7490d893452beb8950d966327831/nixos/modules/services/databases/influxdb.nix#L10
-
-https://github.com/NixOS/nixpkgs/blob/7badbf18c45b7490d893452beb8950d966327831/nixos/modules/services/databases/influxdb.nix#L176
-
-## cassandra
-
-https://github.com/NixOS/nixpkgs/blob/7badbf18c45b7490d893452beb8950d966327831/nixos/modules/services/databases/influxdb.nix#L176
-
-## cockroachdb
-
-https://github.com/NixOS/nixpkgs/blob/7badbf18c45b7490d893452beb8950d966327831/nixos/modules/services/databases/cockroachdb.nix#L36-L41
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100195
+base-commit: c0f4be6652415416316fc7220b7c7ed16ee59c90
