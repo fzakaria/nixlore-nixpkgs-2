@@ -1,15 +1,33 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adjusting screen brightness in the elementary greeter does not work
-Date: Sun, 11 Oct 2020 03:33:28 +0000
-Message-ID: <100119.c706644356@nixpkgs.nixlore.dev>
-In-Reply-To: <100119@nixpkgs.nixlore.dev>
-References: <100119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zuki-themes: 3.36-3 -> 3.36-4
+Date: Sun, 11 Oct 2020 03:35:54 +0000
+Message-ID: <100204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100119#issuecomment-706644356
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100204
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That said, I am trying to figure out _what_ the `SHELL` variable is set to in the context of the greeter, but I am having trouble with that, since a) Vala is something completely new to me; b) looks like this is all handled by the GNOME Settings Daemon and the greeter just makes a DBus call to it, so I am having trouble figuring out how Polkit gets involved at all.
+###### Motivation for this change
+
+Update to version [3.36-4](https://github.com/lassekongo83/zuki-themes/releases/tag/v3.36-4)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100204
+base-commit: 8cae8e54a144897c1e58d0f48c3f9bc6740e1dc1
