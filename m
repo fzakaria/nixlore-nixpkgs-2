@@ -1,22 +1,16 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sc-controller: fix broken svg icons
-Date: Sun, 11 Oct 2020 17:03:21 +0000
-Message-ID: <100254.rc502940543@nixpkgs.nixlore.dev>
-In-Reply-To: <100254.rc502937959@nixpkgs.nixlore.dev>
-References: <100254@nixpkgs.nixlore.dev> <100254.rc502937959@nixpkgs.nixlore.dev>
+Subject: Re: Impossible (?) to customise DBus system config
+Date: Sun, 11 Oct 2020 17:03:32 +0000
+Message-ID: <100205.c706735345@nixpkgs.nixlore.dev>
+In-Reply-To: <100205@nixpkgs.nixlore.dev>
+References: <100205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100254#discussion_r502940543
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100205#issuecomment-706735345
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/drivers/sc-controller/default.nix b/pkgs/misc/drivers/sc-controller/default.nix
-> @@ -34,6 +35,7 @@ buildPythonApplication rec {
->  
->    preFixup = ''
->      gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "$LD_LIBRARY_PATH")
-> +    gappsWrapperArgs+=(--set GDK_PIXBUF_MODULE_FILE ${librsvg}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache)
-
-Looks like you're right: settings `strictDeps` is working.
+I’m sorry, maybe I didn’t make it clear. The problem I am talking about here is not some sort of DBus misconfiguration.
+Currently, as far as I can tell, it is just impossible to place any additional file into `/etc/dbus-1/` due to how this directory is created.
