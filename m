@@ -1,49 +1,33 @@
 From: "regadas" <regadas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SBT 1.4.0 fails on darwin
-Date: Sun, 11 Oct 2020 07:02:03 +0000
-Message-ID: <100211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbt: apply autoPatchelfHook only in Linux
+Date: Sun, 11 Oct 2020 07:05:22 +0000
+Message-ID: <100212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100212
 X-GitHub-Login: regadas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Installing the latest SBT is not possible.
-```
-stripping (with command strip and flags -S) in /nix/store/g3ai002g4a6zgjmk95544f2c9zyyrs66-sbt-1.4.0/bin
-patching script interpreter paths in /nix/store/g3ai002g4a6zgjmk95544f2c9zyyrs66-sbt-1.4.0
-/nix/store/g3ai002g4a6zgjmk95544f2c9zyyrs66-sbt-1.4.0/share/sbt/bin/sbt: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/smimdn17mp2ih6nfxwl78mswwdkmcm56-bash-4.4-p23/bin/bash"
-automatically fixing dependencies for ELF files
-/nix/store/55c00263gp878sbp5qzrjwl09ppljzqx-auto-patchelf-hook/nix-support/setup-hook: line 210: -l: command not found
-builder for '/nix/store/9dhah1mwz8x7iql5nqi485s1018nv1yh-sbt-1.4.0.drv' failed with exit code 127
-cannot build derivation '/nix/store/csp5mzzkca54c4m4izzvlnwy87rggk0c-home-manager-path.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/p0qx75n4nqa9rh4mrnqpqgxs5szqxyld-home-manager-generation.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/c93m9821pipbyd9584gl4msj5j3p9yh9-activation-regadas.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/005lvrzmnbj95kydl4m8bsga9gvx61wa-darwin-system-21.03pre245942.89281dd1dfe+darwin4.0000000.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/005lvrzmnbj95kydl4m8bsga9gvx61wa-darwin-system-21.03pre245942.89281dd1dfe+darwin4.0000000.drv' failed
-```
-**To Reproduce**
-```
-nix-env -f $NIXPKGS -iA sbt
-```
-**Expected behavior**
-Install is successful
+###### Motivation for this change
 
-**Notify maintainers**
+Fixes #100211
 
-**Metadata**
-```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 19.6.0, macOS 10.15.6`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.7`
- - channels(regadas): `"darwin, home-manager, nixpkgs-21.03pre245942.89281dd1dfe"`
- - nixpkgs: `/Users/regadas/.nix-defexpr/channels/nixpkgs`
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/100211
+GitHub: https://github.com/NixOS/nixpkgs/pull/100212
+base-commit: 62e614262ad4b9df3d40693350f516794e95ecda
