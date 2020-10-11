@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rtl88x2bu: 2020-05-19 -> 2020-08-20
-Date: Sun, 11 Oct 2020 01:30:16 +0000
-Message-ID: <99655.r506136519@nixpkgs.nixlore.dev>
+Date: Sun, 11 Oct 2020 01:50:30 +0000
+Message-ID: <99655.r506137205@nixpkgs.nixlore.dev>
 In-Reply-To: <99655@nixpkgs.nixlore.dev>
 References: <99655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99655#pullrequestreview-506136519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99655#pullrequestreview-506137205
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
