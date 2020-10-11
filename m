@@ -1,23 +1,17 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dracula-theme: 1.3.0 -> 2.0 and rename ant-dracula to dracula-theme
-Date: Sun, 11 Oct 2020 13:01:09 +0000
-Message-ID: <99704.rc502912776@nixpkgs.nixlore.dev>
-In-Reply-To: <99704.rc500075690@nixpkgs.nixlore.dev>
-References: <99704@nixpkgs.nixlore.dev> <99704.rc500075690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spotify-unwrapped: 1.1.26.501.gbe11e53b-15 -> 1.1.42.622.gbd112320-37
+Date: Sun, 11 Oct 2020 13:30:29 +0000
+Message-ID: <99924.c706705233@nixpkgs.nixlore.dev>
+In-Reply-To: <99924@nixpkgs.nixlore.dev>
+References: <99924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99704#discussion_r502912776
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99924#issuecomment-706705233
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18767,7 +18767,7 @@ in
->  
->    ant-bloody-theme = callPackage ../data/themes/ant-theme/ant-bloody.nix { };
->  
-> -  ant-dracula-theme = callPackage ../data/themes/ant-theme/ant-dracula.nix { };
-> +  dracula-theme = callPackage ../data/themes/dracula-theme { };
+> Am I using `nix-locate` correctly?
 
-I believe the alias should add an appropriate warning
+`nix-locate` searches for filenames, so you have to type the exact name of the file you're searching for (including the extension).
