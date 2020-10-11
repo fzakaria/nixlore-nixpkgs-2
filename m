@@ -1,12 +1,12 @@
 From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pastesrht: 0.11.1 -> 0.11.2
-Date: Sun, 11 Oct 2020 19:14:23 +0000
-Message-ID: <100247.r506208331@nixpkgs.nixlore.dev>
-In-Reply-To: <100247@nixpkgs.nixlore.dev>
-References: <100247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasrht: 0.50.2 -> 0.51.2
+Date: Sun, 11 Oct 2020 19:14:39 +0000
+Message-ID: <100246.r506208354@nixpkgs.nixlore.dev>
+In-Reply-To: <100246@nixpkgs.nixlore.dev>
+References: <100246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100247#pullrequestreview-506208331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100246#pullrequestreview-506208354
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
