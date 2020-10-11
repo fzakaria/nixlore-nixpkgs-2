@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "toraritte" <toraritte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 20.09 Feature freeze items
-Date: Sun, 11 Oct 2020 03:31:40 +0000
-Message-ID: <95475.c706644238@nixpkgs.nixlore.dev>
-In-Reply-To: <95475@nixpkgs.nixlore.dev>
-References: <95475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-new: Amend `upload-image.sh` and `boot-vm.sh`
+Date: Sun, 11 Oct 2020 04:00:44 +0000
+Message-ID: <95279.c706646297@nixpkgs.nixlore.dev>
+In-Reply-To: <95279@nixpkgs.nixlore.dev>
+References: <95279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95475#issuecomment-706644238
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95279#issuecomment-706646297
+X-GitHub-Login: toraritte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wanted to land this feature, even though I know it's dead last minute https://github.com/NixOS/nixpkgs/pull/100199
+Moved these changes to a [separate repo](https://github.com/society-for-the-blind/azure-new), but more importantly, there is already a [more modern implementation of this script using flakes](https://github.com/colemickens/flake-azure-demo/tree/dev/demo) (more info at IRC channel #nixos-azure with [logs](https://logs.nix.samueldr.com/nixos-azure/)).
