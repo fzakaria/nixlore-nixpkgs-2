@@ -1,31 +1,17 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] halide: enable on aarch64-linux
-Date: Sun, 11 Oct 2020 03:28:33 +0000
-Message-ID: <100202.patch.0a24ff069e4b@nixpkgs.nixlore.dev>
-In-Reply-To: <100202@nixpkgs.nixlore.dev>
-References: <100202@nixpkgs.nixlore.dev>
+Subject: Re: Adjusting screen brightness in the elementary greeter does not work
+Date: Sun, 11 Oct 2020 03:30:34 +0000
+Message-ID: <100119.c706644150@nixpkgs.nixlore.dev>
+In-Reply-To: <100119@nixpkgs.nixlore.dev>
+References: <100119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100202/commits/0a24ff069e4bbfbca84e03a23ae998660cdf251f
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100119#issuecomment-706644150
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/halide/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks for the link. I went through that discussion, and it looks like the problem in that case was that the they had zsh configured as the user’s shell, but it was not added to `/etc/shells` – this probably worked fine most of the time but Polkit would not allows anything to be done with the `SHELL` variable set to zsh, and it was set because the call was happening in the user’s session with the environment configured.
 
-diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
-index c3e1c2af1d4f..1ff821edf800 100644
---- a/pkgs/development/compilers/halide/default.nix
-+++ b/pkgs/development/compilers/halide/default.nix
-@@ -49,7 +49,7 @@ llvmPackages.stdenv.mkDerivation rec {
-     description = "C++ based language for image processing and computational photography";
-     homepage = "https://halide-lang.org";
-     license = licenses.mit;
--    platforms = [ "i686-linux" "x86_64-linux" ];
-+    platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" ];
-     maintainers = [ maintainers.ck3d ];
-   };
- }
+I’m not sure I understand how this can be related here, because I am talking about the greeter, where there is no user session yet. (My user has zsh configured as the shell indeed, but it is present in `/etc/shells`.)
