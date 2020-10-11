@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agda.section.md: Fix header and enumeration
-Date: Sun, 11 Oct 2020 11:29:59 +0000
-Message-ID: <98084.merged.1602415799@nixpkgs.nixlore.dev>
-In-Reply-To: <98084@nixpkgs.nixlore.dev>
-References: <98084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] GNOME 3.38
+Date: Sun, 11 Oct 2020 12:47:32 +0000
+Message-ID: <98316.c706699910@nixpkgs.nixlore.dev>
+In-Reply-To: <98316@nixpkgs.nixlore.dev>
+References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98084
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#issuecomment-706699910
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b33d575e49394d6e9a473d9410052ab82e87553.
+Squashed 84d74ae9c9cbed73274b8e4e00be14688ffc93fe..dac8a94b820 → 84d74ae9c9cbed73274b8e4e00be14688ffc93fe..0da72c9a55b.
