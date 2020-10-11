@@ -1,21 +1,33 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "dawidsowa" <dawidsowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/networking: Add a read-only option for the FQDN
-Date: Sun, 11 Oct 2020 20:59:59 +0000
-Message-ID: <100155.c706767435@nixpkgs.nixlore.dev>
-In-Reply-To: <100155@nixpkgs.nixlore.dev>
-References: <100155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.recents: init at 2019-11-29
+Date: Sun, 11 Oct 2020 21:27:06 +0000
+Message-ID: <100278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100155#issuecomment-706767435
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100278
+X-GitHub-Login: dawidsowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I defined a convenience `fqdn` attr like this PR in my system fork when I pulled in the original change so +1 on this change overall! I agree with @flokli's comment that since this is for convenience, I'd prefer use `fdqn` directly without checking in my own setup (where I know I always have a domain setup) - see my use cases below.
+###### Motivation for this change
 
-I also like @Infinisil's `throw "better error"` approach.
+Add [Recents](https://github.com/leonardo-bartoli/gnome-shell-extension-Recents) gnome extension.
 
-Since `networking.hostName` cannot be null, for modules which need to have different behavior if an fqdn does not exist, my 2c would be to prefer `if config.networking.domain == null then <fallback behavior> else config.networking.fqdn` - which is the same condition they would be checking today.
+###### Things done
 
-My main use case in my system configs is to to set up locations in a nginx vhost for the machine's own fqdn. I have many services that are reversed proxied to from various paths - e.g. prometheus exporters under `/prometheus`, caldav server on `/caldav`, git web server on `/git`. Another one is to let prometheus know what its external web URL is, which could also apply to other web applications. These all are generally "give me an easy reference to a DNS name that will resolve to the machine" where I prefer a hard error on lack of domain over having to check for null since a raw host name can't be resolved via DNS.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100278
+base-commit: cddb921a90bd8888eaf88fb3920d3fab6c1895f5
