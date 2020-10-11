@@ -1,27 +1,19 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "philandstuff" <philandstuff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dracula-theme: 1.3.0 -> 2.0 and rename ant-dracula to dracula-theme
-Date: Sun, 11 Oct 2020 12:17:36 +0000
-Message-ID: <99704.rc502908020@nixpkgs.nixlore.dev>
-In-Reply-To: <99704.rc502903894@nixpkgs.nixlore.dev>
-References: <99704@nixpkgs.nixlore.dev> <99704.rc502903894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_u2f: 1.0.8 -> 1.1.0
+Date: Sun, 11 Oct 2020 12:46:11 +0000
+Message-ID: <100046.r506176047@nixpkgs.nixlore.dev>
+In-Reply-To: <100046@nixpkgs.nixlore.dev>
+References: <100046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99704#discussion_r502908020
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100046#pullrequestreview-506176047
+X-GitHub-Login: philandstuff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/ant-theme/ant-dracula.nix b/pkgs/data/themes/ant-theme/ant-dracula.nix
-> @@ -1,34 +0,0 @@
-> [...]
-> -  src = fetchurl {
-> -    url = "https://github.com/EliverLara/${themeName}/releases/download/v${version}/${themeName}.tar";
-> -    sha256 = "00b8w69xapqy8kc7zqwlfz1xpld6hibbh35djvhcnd905gzzymkd";
-> -  };
-> -
-> -  propagatedUserEnvPkgs = [
-> -    gtk-engine-murrine
-> -  ];
+Approved.
 
-Sorry, I checked the source again. It uses this in gnome-terminal, which I don't use. I have added it back.
+Thanks!
+
+Reviewed-by: philandstuff <philandstuff@users.noreply.github.com>
