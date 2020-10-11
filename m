@@ -1,40 +1,40 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] phpPackages.phpstan: Move to separate directory
-Date: Sun, 11 Oct 2020 15:16:37 +0000
-Message-ID: <100252.patch.2defaa83c0c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] phpPackages.psalm: Move to separate directory
+Date: Sun, 11 Oct 2020 15:16:38 +0000
+Message-ID: <100252.patch.847381650823@nixpkgs.nixlore.dev>
 In-Reply-To: <100252@nixpkgs.nixlore.dev>
 References: <100252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100252/commits/2defaa83c0c39f88cbeaf40194f9192748e43f11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100252/commits/8473816508236f95d8e9ee72c0554d5ca3a4f613
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../php-packages/phpstan/default.nix          | 37 +++++++++++++++++++
- pkgs/top-level/php-packages.nix               | 34 +----------------
- 2 files changed, 38 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/development/php-packages/phpstan/default.nix
+ .../php-packages/psalm/default.nix            | 30 +++++++++++++++++++
+ pkgs/top-level/php-packages.nix               | 27 +----------------
+ 2 files changed, 31 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/development/php-packages/psalm/default.nix
 
-diff --git a/pkgs/development/php-packages/phpstan/default.nix b/pkgs/development/php-packages/phpstan/default.nix
+diff --git a/pkgs/development/php-packages/psalm/default.nix b/pkgs/development/php-packages/psalm/default.nix
 new file mode 100644
-index 000000000000..2e4b55a58f95
+index 000000000000..d36640e109b9
 --- /dev/null
-+++ b/pkgs/development/php-packages/phpstan/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/php-packages/psalm/default.nix
+@@ -0,0 +1,30 @@
 +{ mkDerivation, fetchurl, pkgs, lib, php }:
 +let
-+  pname = "phpstan";
-+  version = "0.12.48";
++  pname = "psalm";
++  version = "3.11.2";
 +in
 +mkDerivation {
 +  inherit pname version;
 +
-+  src = pkgs.fetchurl {
-+    url = "https://github.com/phpstan/phpstan/releases/download/${version}/phpstan.phar";
-+    sha256 = "170yzz23lyipyckv8y2x9masv5qdmbskwwlbfc8750xb3g2q7pzl";
++  src = fetchurl {
++    url = "https://github.com/vimeo/psalm/releases/download/${version}/psalm.phar";
++    sha256 = "1ani0907whqy2ycr01sjlvrmwps4dg5igim8z1qyv8grhwvw6gb0";
 +  };
 +
 +  phases = [ "installPhase" ];
@@ -42,40 +42,33 @@ index 000000000000..2e4b55a58f95
 +
 +  installPhase = ''
 +    mkdir -p $out/bin
-+    install -D $src $out/libexec/phpstan/phpstan.phar
-+    makeWrapper ${php}/bin/php $out/bin/phpstan \
-+      --add-flags "$out/libexec/phpstan/phpstan.phar"
++    install -D $src $out/libexec/psalm/psalm.phar
++    makeWrapper ${php}/bin/php $out/bin/psalm \
++      --add-flags "$out/libexec/psalm/psalm.phar"
 +  '';
 +
 +  meta = with pkgs.lib; {
-+    description = "PHP Static Analysis Tool";
-+    longDescription = ''
-+      PHPStan focuses on finding errors in your code without actually
-+      running it. It catches whole classes of bugs even before you write
-+      tests for the code. It moves PHP closer to compiled languages in the
-+      sense that the correctness of each line of the code can be checked
-+      before you run the actual line.
-+    '';
++    description = "A static analysis tool for finding errors in PHP applications";
 +    license = licenses.mit;
-+    homepage = "https://github.com/phpstan/phpstan";
++    homepage = "https://github.com/vimeo/psalm";
 +    maintainers = teams.php.members;
 +  };
 +}
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 226d5722a119..2767185dcc9d 100644
+index 2767185dcc9d..ad25468db540 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -49,39 +49,7 @@ in
+@@ -51,32 +51,7 @@ in
  
-     phpmd = callPackage ../development/php-packages/phpmd { };
+     phpstan = callPackage ../development/php-packages/phpstan { };
  
--    phpstan = mkDerivation rec {
--      version = "0.12.48";
--      pname = "phpstan";
+-    psalm = mkDerivation rec {
+-      version = "3.11.2";
+-      pname = "psalm";
 -
 -      src = pkgs.fetchurl {
--        url = "https://github.com/phpstan/phpstan/releases/download/${version}/phpstan.phar";
--        sha256 = "170yzz23lyipyckv8y2x9masv5qdmbskwwlbfc8750xb3g2q7pzl";
+-        url = "https://github.com/vimeo/psalm/releases/download/${version}/psalm.phar";
+-        sha256 = "1ani0907whqy2ycr01sjlvrmwps4dg5igim8z1qyv8grhwvw6gb0";
 -      };
 -
 -      phases = [ "installPhase" ];
@@ -83,26 +76,19 @@ index 226d5722a119..2767185dcc9d 100644
 -
 -      installPhase = ''
 -        mkdir -p $out/bin
--        install -D $src $out/libexec/phpstan/phpstan.phar
--        makeWrapper ${php}/bin/php $out/bin/phpstan \
--          --add-flags "$out/libexec/phpstan/phpstan.phar"
+-        install -D $src $out/libexec/psalm/psalm.phar
+-        makeWrapper ${php}/bin/php $out/bin/psalm \
+-          --add-flags "$out/libexec/psalm/psalm.phar"
 -      '';
 -
 -      meta = with pkgs.lib; {
--        description = "PHP Static Analysis Tool";
--        longDescription = ''
--          PHPStan focuses on finding errors in your code without actually
--          running it. It catches whole classes of bugs even before you write
--          tests for the code. It moves PHP closer to compiled languages in the
--          sense that the correctness of each line of the code can be checked
--          before you run the actual line.
--        '';
+-        description = "A static analysis tool for finding errors in PHP applications";
 -        license = licenses.mit;
--        homepage = "https://github.com/phpstan/phpstan";
+-        homepage = "https://github.com/vimeo/psalm";
 -        maintainers = teams.php.members;
 -      };
 -    };
-+    phpstan = callPackage ../development/php-packages/phpstan { };
++    psalm = callPackage ../development/php-packages/psalm { };
  
-     psalm = mkDerivation rec {
-       version = "3.11.2";
+     psysh = mkDerivation rec {
+       version = "0.10.3";
