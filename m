@@ -1,25 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis service: Listen on localhost by default
-Date: Sun, 11 Oct 2020 01:24:34 +0000
-Message-ID: <100195.rc502851652@nixpkgs.nixlore.dev>
-In-Reply-To: <100195.patch.169ab0b89f12@nixpkgs.nixlore.dev>
-References: <100195@nixpkgs.nixlore.dev> <100195.patch.169ab0b89f12@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/networking: Add a read-only option for the FQDN
+Date: Sun, 11 Oct 2020 01:35:27 +0000
+Message-ID: <100155.c706635692@nixpkgs.nixlore.dev>
+In-Reply-To: <100155@nixpkgs.nixlore.dev>
+References: <100155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100195#discussion_r502851652
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100155#issuecomment-706635692
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
-> @@ -87,9 +87,12 @@ in
->  
->        bind = mkOption {
->          type = with types; nullOr str;
-> -        default = null; # All interfaces
-> -        description = "The IP interface to bind to.";
-> -        example = "127.0.0.1";
-> +        default = "127.0.0.1"; # All interfaces
-
-That comments looks wrong now.
+Looks fine to me. Code that uses this can still check if it's null and throw an appropriate error then. Or it can not check for null and get a type error instead when it's used.
