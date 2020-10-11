@@ -1,44 +1,38 @@
-From: "Yuki Okushi" <huyuumi.dev@gmail.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-bindgen: 0.54.1 -> 0.55.1
-Date: Sun, 11 Oct 2020 11:37:01 +0000
-Message-ID: <100229.patch.4acb1e713848@nixpkgs.nixlore.dev>
-In-Reply-To: <100229@nixpkgs.nixlore.dev>
-References: <100229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] haskellPackages.stylish-haskell: unpin
+Date: Sun, 11 Oct 2020 11:40:57 +0000
+Message-ID: <100230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100229/commits/4acb1e713848c27c195143baa366586751413cc9
-X-GitHub-Login: JohnTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100230
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/bindgen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/rust/bindgen/default.nix b/pkgs/development/tools/rust/bindgen/default.nix
-index cc1bf1c74767..c2e67da1d6df 100644
---- a/pkgs/development/tools/rust/bindgen/default.nix
-+++ b/pkgs/development/tools/rust/bindgen/default.nix
-@@ -3,7 +3,7 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rust-bindgen";
--  version = "0.54.1";
-+  version = "0.55.1";
- 
-   RUSTFLAGS = "--cap-lints warn"; # probably OK to remove after update
- 
-@@ -11,10 +11,10 @@ rustPlatform.buildRustPackage rec {
-     owner = "rust-lang";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "116np72w6agsi94xa1bdn6h7sa9gd522h358zlixk9xrhrx7yfn3";
-+    sha256 = "0cbc78zrhda4adza88g05sy04chixqay2ylgdjgmf13h607hp3kn";
-   };
- 
--  cargoSha256 = "12a7bd2579jcnkss073v5w5w68fxwvhq6c6ndjy8vp78wg83qich";
-+  cargoSha256 = "1dv1ywdy701bnc2jv5jq0hnpal1snlizaj9w6k1wxyrp9szjd48w";
- 
-   libclang = llvmPackages.libclang.lib; #for substituteAll
- 
+The reason of the pinning was fixed by the 0.12 release, now 0.12.2 is released.
+
+Currently, Haskell Language Server Nix env development environment does not
+work, so it is essentially impossible to develop HLS under NixOS,
+HLS requirements of environment coerce on the stylish-haskell>=0.12
+and looks at haskellPackages.stylish-haskell.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100230
+base-commit: 8b33d575e49394d6e9a473d9410052ab82e87553
