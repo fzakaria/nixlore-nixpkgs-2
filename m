@@ -1,38 +1,58 @@
-From: "1000101" <b1000101@pm.me>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] stella: 6.2.1 -> 6.3 (#100144)
-Date: Sun, 11 Oct 2020 11:35:12 +0000
-Message-ID: <100228.patch.53c0d59ba527@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] pythonPackages.internetarchive: 1.9.4 -> 1.9.5 (#100142)
+Date: Sun, 11 Oct 2020 11:35:13 +0000
+Message-ID: <100228.patch.a4a1b25469d0@nixpkgs.nixlore.dev>
 In-Reply-To: <100228@nixpkgs.nixlore.dev>
 References: <100228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100228/commits/53c0d59ba527d823461343056d9603d4d6605548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100228/commits/a4a1b25469d080d77dc1b4d933d1132aaf188d6c
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/stella/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/internetarchive/default.nix  | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/misc/emulators/stella/default.nix b/pkgs/misc/emulators/stella/default.nix
-index 4976076e35c5..9a480d8fab41 100644
---- a/pkgs/misc/emulators/stella/default.nix
-+++ b/pkgs/misc/emulators/stella/default.nix
-@@ -4,13 +4,13 @@ with stdenv.lib;
- stdenv.mkDerivation rec {
+diff --git a/pkgs/development/python-modules/internetarchive/default.nix b/pkgs/development/python-modules/internetarchive/default.nix
+index ecf39000661e..2683f0f1afcf 100644
+--- a/pkgs/development/python-modules/internetarchive/default.nix
++++ b/pkgs/development/python-modules/internetarchive/default.nix
+@@ -1,5 +1,5 @@
+ { buildPythonPackage
+-, fetchFromGitHub
++, fetchPypi
+ , pytest
+ , six
+ , tqdm
+@@ -19,14 +19,11 @@
  
-   pname = "stella";
--  version = "6.2.1";
-+  version = "6.3";
- 
-   src = fetchFromGitHub {
-     owner = "stella-emu";
-     repo = "stella";
-     rev = version;
--    sha256 = "1yhszswwg217x8d2qlcasi9l97y1z6w1pgliys4p27zv5b1ygy7p";
-+    sha256 = "0a687qdd1qxdz2wzx557vgylv4c37cpypz2gr7p432rgymmzdcg6";
+ buildPythonPackage rec {
+   pname = "internetarchive";
+-  version = "1.9.4";
+-
+-  # Can't use pypi, data files for tests missing
+-  src = fetchFromGitHub {
+-    owner = "jjjake";
+-    repo = "internetarchive";
+-    rev = "v${version}";
+-    sha256 = "10xlblj21hanahsmw6lfggbrbpw08pdmvdgds1p58l8xd4fazli8";
++  version = "1.9.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "759053685c75e6e969d690043b82643c4016500abcbbc44e4daf52ec097a9a15";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
+   propagatedBuildInputs = [
+@@ -50,6 +47,8 @@ buildPythonPackage rec {
+     LC_ALL=en_US.utf-8 pytest tests
+   '';
+ 
++  pythonImportsCheck = [ "internetarchive" ];
++
+   meta = with lib; {
+     description = "A Python and Command-Line Interface to Archive.org";
+     homepage = "https://github.com/jjjake/internetarchive";
