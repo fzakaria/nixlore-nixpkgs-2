@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "AstroSnail" <AstroSnail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todosrht: 0.61.11 -> 0.62.1
-Date: Sun, 11 Oct 2020 17:20:31 +0000
-Message-ID: <100248.c706737654@nixpkgs.nixlore.dev>
-In-Reply-To: <100248@nixpkgs.nixlore.dev>
-References: <100248@nixpkgs.nixlore.dev>
+Subject: Re: Enabling NixOS autoUpgrade doesn't work
+Date: Sun, 11 Oct 2020 17:23:06 +0000
+Message-ID: <100261.c706737970@nixpkgs.nixlore.dev>
+In-Reply-To: <100261@nixpkgs.nixlore.dev>
+References: <100261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100248#issuecomment-706737654
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100261#issuecomment-706737970
+X-GitHub-Login: AstroSnail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should consider writing a script to update all of these packages, See https://nixos.org/manual/nixpkgs/unstable/#var-passthru-updateScript and: https://github.com/ryantm/nixpkgs-update/pull/205 .
+@edolstra (original creator of the module)
