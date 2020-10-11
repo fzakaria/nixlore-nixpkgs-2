@@ -1,23 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] oq: fix build
-Date: Sun, 11 Oct 2020 02:05:28 +0000
-Message-ID: <100179.r506137677@nixpkgs.nixlore.dev>
-In-Reply-To: <100179@nixpkgs.nixlore.dev>
-References: <100179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis service: Listen on localhost by default
+Date: Sun, 11 Oct 2020 02:05:59 +0000
+Message-ID: <100195.rc502854388@nixpkgs.nixlore.dev>
+In-Reply-To: <100195.rc502854044@nixpkgs.nixlore.dev>
+References: <100195@nixpkgs.nixlore.dev> <100195.rc502854044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100179#pullrequestreview-506137677
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100195#discussion_r502854388
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
+> @@ -87,9 +87,12 @@ in
+> [...]
+> -        description = "The IP interface to bind to.";
+> -        example = "127.0.0.1";
+> +        default = "127.0.0.1";
+> +        description = ''
+> +          The IP interface to bind to.
+> +          <literal>null</literal> means "all interfaces".
+> +        '';
+> +        example = "1.2.3.4";
 
-LGTM
-
-Result of nixpkgs-review pr 100179 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- oq
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Thanks, done.
