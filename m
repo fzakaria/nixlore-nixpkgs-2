@@ -1,53 +1,44 @@
 From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] lazpaint: 7.1.3 -> 7.1.4
-Date: Sun, 11 Oct 2020 11:34:42 +0000
-Message-ID: <100228.patch.3145c0e20dd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] rambox: 0.7.6 -> 0.7.7
+Date: Sun, 11 Oct 2020 11:34:43 +0000
+Message-ID: <100228.patch.86630c774d4d@nixpkgs.nixlore.dev>
 In-Reply-To: <100228@nixpkgs.nixlore.dev>
 References: <100228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100228/commits/3145c0e20dd7094fb6e3a86e86459a1ccbb861f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100228/commits/86630c774d4daa1ed3a7c9620516520ba39d76e0
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/lazpaint/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../networking/instant-messengers/rambox/default.nix        | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/lazpaint/default.nix b/pkgs/applications/graphics/lazpaint/default.nix
-index d8ea4924318e..3f8d507e9927 100644
---- a/pkgs/applications/graphics/lazpaint/default.nix
-+++ b/pkgs/applications/graphics/lazpaint/default.nix
-@@ -7,24 +7,24 @@ let
-   bgrabitmap = fetchFromGitHub {
-     owner = "bgrabitmap";
-     repo = "bgrabitmap";
--    rev = "v11.1";
--    sha256 = "0bcmiiwly4a7w8p3m5iskzvk8rz87qhc0gcijrdvwg87cafd88gz";
-+    rev = "v11.2.4";
-+    sha256 = "1zk88crfn07md16wg6af4i8nlx4ikkhxq9gfk49jirwimgwbf1md";
-   };
-   bgracontrols = fetchFromGitHub {
-     owner = "bgrabitmap";
-     repo = "bgracontrols";
--    rev = "v6.7.2";
--    sha256 = "0cwxzv0rl6crkf6f67mvga5cn5pyhr6ksm8cqhpxjiqi937dnyxx";
-+    rev = "v6.9";
-+    sha256 = "0hwjlqlwqs4fqxlgay84hccs1lm3c6i9nmq9sxzrip410mggnjyw";
-   };
+diff --git a/pkgs/applications/networking/instant-messengers/rambox/default.nix b/pkgs/applications/networking/instant-messengers/rambox/default.nix
+index a067259d1127..cc9fab4d3752 100644
+--- a/pkgs/applications/networking/instant-messengers/rambox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/rambox/default.nix
+@@ -3,18 +3,18 @@
+ }:
+ 
+ let
+-  version = "0.7.6";
++  version = "0.7.7";
  in stdenv.mkDerivation rec {
-   pname = "lazpaint";
--  version = "7.1.3";
-+  version = "7.1.4";
+   pname = "rambox";
+   inherit version;
+   src = {
+     x86_64-linux = fetchurl {
+       url = "https://github.com/ramboxapp/community-edition/releases/download/${version}/Rambox-${version}-linux-amd64.deb";
+-      sha256 = "1v9l5nfd25mq448457hg0mj5bzylh0krk411kbr73s7lbaaww1jl";
++      sha256 = "0bij4f1bkg94gc8pq7r6yfym5zcvwc2ymdnmnmh5m4h1pa1gk6x9";
+     };
+     i686-linux = fetchurl {
+       url = "https://github.com/ramboxapp/community-edition/releases/download/${version}/Rambox-${version}-linux-i386.deb";
+-      sha256 = "0zhn5hnpl6fpgshp1vwghq6f1hz3f7gds7rjnhky1352cb6cr89i";
++      sha256 = "1nhgqjha10jvyf9nsghvlkibg7byj8qz140639ygag9qlpd51rfs";
+     };
+   }.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
  
-   src = fetchFromGitHub {
-     owner = "bgrabitmap";
-     repo = "lazpaint";
-     rev = "v${version}";
--    sha256 = "1sfb5hmhzscz3nv4cmc192jimkg70l4z3q3yxkivhw1hwwsv9cbg";
-+    sha256 = "19b0wrjjyvz3g2d2gdsz8ihc1clda5v22yb597an8j9sblp9m0nf";
-   };
- 
-   nativeBuildInputs = [ lazarus fpc makeWrapper ];
