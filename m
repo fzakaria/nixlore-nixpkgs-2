@@ -1,40 +1,40 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] phpPackages.phpmd: Move to separate directory
-Date: Sun, 11 Oct 2020 15:16:36 +0000
-Message-ID: <100252.patch.b3f36d7cd776@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] phpPackages.phpstan: Move to separate directory
+Date: Sun, 11 Oct 2020 15:16:37 +0000
+Message-ID: <100252.patch.2defaa83c0c3@nixpkgs.nixlore.dev>
 In-Reply-To: <100252@nixpkgs.nixlore.dev>
 References: <100252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100252/commits/b3f36d7cd7765cc70aac7f28b05957f2c9ad9e92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100252/commits/2defaa83c0c39f88cbeaf40194f9192748e43f11
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../php-packages/phpmd/default.nix            | 31 +++++++++++++++++++
- pkgs/top-level/php-packages.nix               | 28 +----------------
- 2 files changed, 32 insertions(+), 27 deletions(-)
- create mode 100644 pkgs/development/php-packages/phpmd/default.nix
+ .../php-packages/phpstan/default.nix          | 37 +++++++++++++++++++
+ pkgs/top-level/php-packages.nix               | 34 +----------------
+ 2 files changed, 38 insertions(+), 33 deletions(-)
+ create mode 100644 pkgs/development/php-packages/phpstan/default.nix
 
-diff --git a/pkgs/development/php-packages/phpmd/default.nix b/pkgs/development/php-packages/phpmd/default.nix
+diff --git a/pkgs/development/php-packages/phpstan/default.nix b/pkgs/development/php-packages/phpstan/default.nix
 new file mode 100644
-index 000000000000..ffdb877d76ec
+index 000000000000..2e4b55a58f95
 --- /dev/null
-+++ b/pkgs/development/php-packages/phpmd/default.nix
-@@ -0,0 +1,31 @@
-+{ mkDerivation, fetchurl, pkgs, lib, php, isPhp74 }:
++++ b/pkgs/development/php-packages/phpstan/default.nix
+@@ -0,0 +1,37 @@
++{ mkDerivation, fetchurl, pkgs, lib, php }:
 +let
-+  pname = "phpmd";
-+  version = "2.8.2";
++  pname = "phpstan";
++  version = "0.12.48";
 +in
 +mkDerivation {
 +  inherit pname version;
 +
 +  src = pkgs.fetchurl {
-+    url = "https://github.com/phpmd/phpmd/releases/download/${version}/phpmd.phar";
-+    sha256 = "1i8qgzxniw5d8zjpypalm384y7qfczapfq70xmg129laq6xiqlqb";
++    url = "https://github.com/phpstan/phpstan/releases/download/${version}/phpstan.phar";
++    sha256 = "170yzz23lyipyckv8y2x9masv5qdmbskwwlbfc8750xb3g2q7pzl";
 +  };
 +
 +  phases = [ "installPhase" ];
@@ -42,55 +42,67 @@ index 000000000000..ffdb877d76ec
 +
 +  installPhase = ''
 +    mkdir -p $out/bin
-+    install -D $src $out/libexec/phpmd/phpmd.phar
-+    makeWrapper ${php}/bin/php $out/bin/phpmd \
-+      --add-flags "$out/libexec/phpmd/phpmd.phar"
++    install -D $src $out/libexec/phpstan/phpstan.phar
++    makeWrapper ${php}/bin/php $out/bin/phpstan \
++      --add-flags "$out/libexec/phpstan/phpstan.phar"
 +  '';
 +
 +  meta = with pkgs.lib; {
-+    description = "PHP code quality analyzer";
-+    license = licenses.bsd3;
-+    homepage = "https://phpmd.org/";
++    description = "PHP Static Analysis Tool";
++    longDescription = ''
++      PHPStan focuses on finding errors in your code without actually
++      running it. It catches whole classes of bugs even before you write
++      tests for the code. It moves PHP closer to compiled languages in the
++      sense that the correctness of each line of the code can be checked
++      before you run the actual line.
++    '';
++    license = licenses.mit;
++    homepage = "https://github.com/phpstan/phpstan";
 +    maintainers = teams.php.members;
-+    broken = !isPhp74;
 +  };
 +}
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index f70440519f5a..226d5722a119 100644
+index 226d5722a119..2767185dcc9d 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -47,33 +47,7 @@ in
+@@ -49,39 +49,7 @@ in
  
-     phpcs = callPackage ../development/php-packages/phpcs { };
+     phpmd = callPackage ../development/php-packages/phpmd { };
  
--    phpmd = mkDerivation rec {
--      version = "2.8.2";
--      pname = "phpmd";
+-    phpstan = mkDerivation rec {
+-      version = "0.12.48";
+-      pname = "phpstan";
 -
 -      src = pkgs.fetchurl {
--        url = "https://github.com/phpmd/phpmd/releases/download/${version}/phpmd.phar";
--        sha256 = "1i8qgzxniw5d8zjpypalm384y7qfczapfq70xmg129laq6xiqlqb";
+-        url = "https://github.com/phpstan/phpstan/releases/download/${version}/phpstan.phar";
+-        sha256 = "170yzz23lyipyckv8y2x9masv5qdmbskwwlbfc8750xb3g2q7pzl";
 -      };
 -
 -      phases = [ "installPhase" ];
--      buildInputs = [ pkgs.makeWrapper ];
+-      nativeBuildInputs = [ pkgs.makeWrapper ];
 -
 -      installPhase = ''
 -        mkdir -p $out/bin
--        install -D $src $out/libexec/phpmd/phpmd.phar
--        makeWrapper ${php}/bin/php $out/bin/phpmd \
--          --add-flags "$out/libexec/phpmd/phpmd.phar"
+-        install -D $src $out/libexec/phpstan/phpstan.phar
+-        makeWrapper ${php}/bin/php $out/bin/phpstan \
+-          --add-flags "$out/libexec/phpstan/phpstan.phar"
 -      '';
 -
 -      meta = with pkgs.lib; {
--        description = "PHP code quality analyzer";
--        license = licenses.bsd3;
--        homepage = "https://phpmd.org/";
+-        description = "PHP Static Analysis Tool";
+-        longDescription = ''
+-          PHPStan focuses on finding errors in your code without actually
+-          running it. It catches whole classes of bugs even before you write
+-          tests for the code. It moves PHP closer to compiled languages in the
+-          sense that the correctness of each line of the code can be checked
+-          before you run the actual line.
+-        '';
+-        license = licenses.mit;
+-        homepage = "https://github.com/phpstan/phpstan";
 -        maintainers = teams.php.members;
--        broken = !isPhp74;
 -      };
 -    };
-+    phpmd = callPackage ../development/php-packages/phpmd { };
++    phpstan = callPackage ../development/php-packages/phpstan { };
  
-     phpstan = mkDerivation rec {
-       version = "0.12.48";
+     psalm = mkDerivation rec {
+       version = "3.11.2";
