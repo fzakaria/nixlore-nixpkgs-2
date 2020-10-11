@@ -1,17 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: QA ISO images
-Date: Sun, 11 Oct 2020 10:59:40 +0000
-Message-ID: <99648.c706686877@nixpkgs.nixlore.dev>
+Date: Sun, 11 Oct 2020 11:35:17 +0000
+Message-ID: <99648.c706691174@nixpkgs.nixlore.dev>
 In-Reply-To: <99648@nixpkgs.nixlore.dev>
 References: <99648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99648#issuecomment-706686877
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99648#issuecomment-706691174
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> GNOME Software is not usable in the live environment and i think also in GNOME unless you activate Flatpak, so maybe don't have it by dafault in GNOME? People will review NixOS and say it's broken...
+> like maybe it was for shell extensions
 
-I think in the future we should document this. Though I can't help but feel there was some other reason we did this, like maybe it was for shell extensions and opening .flatpakref files cc @hedning @jtojnar
+Yeah, IIRC that was the reasoning, but Software no longer provides shell extensions, so it's fairly useless without flatpak at the moment.
+
+Perhaps a `services.flatpak.guiPackages` option makes sense, that way the gnome desktop could add `gnome-software` and other desktops could add their preferred options without any clashes. And people would get a flatpak gui automatically if they enabled flatpak.
