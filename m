@@ -1,24 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.django-anymail: 6.1.0 -> 8.1, fixing build
-Date: Sun, 11 Oct 2020 02:38:46 +0000
-Message-ID: <100105.r506138868@nixpkgs.nixlore.dev>
-In-Reply-To: <100105@nixpkgs.nixlore.dev>
-References: <100105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] harfbuzz: 2.7.1 -> 2.7.2
+Date: Sun, 11 Oct 2020 02:56:26 +0000
+Message-ID: <100198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100105#pullrequestreview-506138868
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100198
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+https://github.com/harfbuzz/harfbuzz/releases/tag/2.7.2
 
-LGTM
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result of nixpkgs-review pr 100105 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python37Packages.django-anymail
-- python38Packages.django-anymail
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100198
+base-commit: 1882368e8a3225f75f83efebc925ddc01b16d7d5
