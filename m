@@ -1,26 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adjusting screen brightness in the elementary greeter does not work
-Date: Sun, 11 Oct 2020 03:54:51 +0000
-Message-ID: <100119.c706645882@nixpkgs.nixlore.dev>
-In-Reply-To: <100119@nixpkgs.nixlore.dev>
-References: <100119@nixpkgs.nixlore.dev>
+Subject: Re: arduino: 'save as' dialog crashes with 'arduino: No GSettings schemas are installed on the system'
+Date: Sun, 11 Oct 2020 04:01:57 +0000
+Message-ID: <100137.c706646418@nixpkgs.nixlore.dev>
+In-Reply-To: <100137@nixpkgs.nixlore.dev>
+References: <100137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100119#issuecomment-706645882
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100137#issuecomment-706646418
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `users.users.lightdm.shell = pkgs.bash;`
-
-Yes, this helped, indeed. I guess, this can be done not in pantheon, but in the lightdm’s own module then, as, I imagine, other GNOME-based DEs/greeters have the same issue.
-
-The log is still spammed with tens of:
-
-```
-Oct 10 23:51:44 kirXps pkexec[18722]: pam_unix(polkit-1:session): session opened for user root by (uid=78)
-Oct 10 23:51:44 kirXps pkexec[18722]: lightdm: Executing command [USER=root] [TTY=unknown] [CWD=/var/lib/lightdm] [COMMAND=/run/current-system/sw/bin/elementary-settings-daemon/gsd-backlight-helper /sys/devices/pci0000:00/0000:00:02.0/drm/card0/card0-eDP-1/intel_backlight 65587]
-```
-
-unfortunately, I’m wondering if there could be a way to silence these...
+Please see the gnome section of the nixpkgs manual. There's an FAQ with that error message.
