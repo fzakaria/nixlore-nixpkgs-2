@@ -1,43 +1,65 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] pyhton3Packages.ibis-framework: fix tests for pandas 1.1
-Date: Sun, 11 Oct 2020 11:34:18 +0000
-Message-ID: <100228.patch.c9f7ef3f1267@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_042/100]_xdg-desktop-portal-gtk:_1.7.1_=E2=86=92_1.8.0?=
+Date: Sun, 11 Oct 2020 11:34:19 +0000
+Message-ID: <100228.patch.ddbd81867989@nixpkgs.nixlore.dev>
 In-Reply-To: <100228@nixpkgs.nixlore.dev>
 References: <100228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100228/commits/c9f7ef3f1267d221f70947ede32a17bcf297d7ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100228/commits/ddbd81867989c86144e78c49987993a45e2ee45b
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ibis-framework/default.nix          | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+https://github.com/flatpak/xdg-desktop-portal-gtk/releases/tag/1.8.0
 
-diff --git a/pkgs/development/python-modules/ibis-framework/default.nix b/pkgs/development/python-modules/ibis-framework/default.nix
-index 2381f52614e1..1627159e6fbd 100644
---- a/pkgs/development/python-modules/ibis-framework/default.nix
-+++ b/pkgs/development/python-modules/ibis-framework/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchPypi, isPy27, pythonAtLeast
-+{ lib, buildPythonPackage, fetchPypi, fetchpatch, isPy27, pythonAtLeast
- , graphviz
- , multipledispatch
- , numpy
-@@ -23,6 +23,14 @@ buildPythonPackage rec {
-     sha256 = "1my94a11jzg1hv6ln8wxklbqrg6z5l2l77vr89aq0829yyxacmv7";
+Also correct license and stop using pkg-config alias.
+---
+ .../libraries/xdg-desktop-portal-gtk/default.nix       | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix b/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
+index 90265d61c837..b7e589485534 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv
+ , fetchFromGitHub
+ , autoreconfHook
+-, pkgconfig
++, pkg-config
+ , libxml2
+ , xdg-desktop-portal
+ , gtk3
+@@ -13,19 +13,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xdg-desktop-portal-gtk";
+-  version = "1.7.1";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "flatpak";
+     repo = pname;
+     rev = version;
+-    sha256 = "183iha9dxmvprn99ymgz17jx1lyn1fj5jyj6ghxl716zn9mxmird";
++    sha256 = "0987fwsdgkcd3mh3scvg2kyg4ay1rr5w16js4pl3pavw9yhl9lbi";
    };
  
-+  patches = [
-+    # fix tests for pandas 1.1
-+    (fetchpatch {
-+      url = "https://github.com/ibis-project/ibis/commit/53ef3cefc4ae90d61f3612310cb36da2bcd11305.diff";
-+      sha256 = "1i5yjmqridjqpggiinsjaz5spcxca5bd48vy7a0mj4mm1b5flw2m";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [
-     multipledispatch
-     numpy
+   nativeBuildInputs = [
+     autoreconfHook
+     libxml2
+-    pkgconfig
++    pkg-config
+     wrapGAppsHook
+     xdg-desktop-portal
+   ];
+@@ -42,6 +42,6 @@ stdenv.mkDerivation rec {
+     description = "Desktop integration portals for sandboxed apps";
+     maintainers = with maintainers; [ jtojnar ];
+     platforms = platforms.linux;
+-    license = licenses.lgpl21;
++    license = licenses.lgpl2Plus;
+   };
+ }
