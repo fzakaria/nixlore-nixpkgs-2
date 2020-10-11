@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] powerdns: update configure flags
-Date: Sun, 11 Oct 2020 08:08:16 +0000
-Message-ID: <100061.r506154757@nixpkgs.nixlore.dev>
-In-Reply-To: <100061@nixpkgs.nixlore.dev>
-References: <100061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stretchly: 0.21.1 -> 1.2.0
+Date: Sun, 11 Oct 2020 08:11:26 +0000
+Message-ID: <100214.c706668009@nixpkgs.nixlore.dev>
+In-Reply-To: <100214@nixpkgs.nixlore.dev>
+References: <100214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100061#pullrequestreview-506154757
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100214#issuecomment-706668009
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+@GrahamcOfBorg build stretchly
