@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/networking: Add a read-only option for the FQDN
-Date: Sun, 11 Oct 2020 00:47:00 +0000
-Message-ID: <100155.c706631777@nixpkgs.nixlore.dev>
-In-Reply-To: <100155@nixpkgs.nixlore.dev>
-References: <100155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.delta: 0.4.3 -> 0.4.4
+Date: Sun, 11 Oct 2020 00:48:23 +0000
+Message-ID: <100185.merged.1602377303@nixpkgs.nixlore.dev>
+In-Reply-To: <100185@nixpkgs.nixlore.dev>
+References: <100185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100155#issuecomment-706631777
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100185
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-although this is convenient, I'm not sure this is great behavior. Mainly from it being nullable. 
-
-If you really needed an FQDN to be defined, wouldn't you rather want an error thrown at evalModules time?
+Merged into master as de60e0075aa9fa31409f4927b83236a89f4883e6.
