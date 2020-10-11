@@ -1,15 +1,31 @@
-From: "zeri42" <zeri42@users.noreply.github.com>
+From: "jnetod" <jnetod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zeroad/0ad crashes when starting
-Date: Sun, 11 Oct 2020 18:31:07 +0000
-Message-ID: <100256.c706747527@nixpkgs.nixlore.dev>
-In-Reply-To: <100256@nixpkgs.nixlore.dev>
-References: <100256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] textadept: 10.2 -> 10.8
+Date: Sun, 11 Oct 2020 18:32:31 +0000
+Message-ID: <100266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100256#issuecomment-706747527
-X-GitHub-Login: zeri42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100266
+X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I further tried forking the nixpkgs repo (as described in  https://nixos.wiki/wiki/Nixpkgs/Create_and_debug_packages) and adding the patch mentioned in https://trac.wildfiregames.com/ticket/4360 following the idea that it might be due my cpu (AMD Ryzen 5 3600) ... the error persists even with this patch.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100266
+base-commit: 8294af02845210169290240e6fd356f6b7ea3f11
