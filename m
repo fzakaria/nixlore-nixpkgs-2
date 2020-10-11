@@ -1,33 +1,38 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "Simonas Kazlauskas" <git@kazlauskas.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tracy: 0.7.1 -> 0.7.3
-Date: Sun, 11 Oct 2020 14:16:15 +0000
-Message-ID: <100250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tracy: 0.7.1 -> 0.7.3
+Date: Sun, 11 Oct 2020 14:16:16 +0000
+Message-ID: <100250.patch.4f6006ab6ab5@nixpkgs.nixlore.dev>
+In-Reply-To: <100250@nixpkgs.nixlore.dev>
+References: <100250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100250/commits/4f6006ab6ab555067f30dc10ac94b32069d140bc
 X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100250
-base-commit: 937c2597d941788cc282d3c2945e760cd3476610
+ pkgs/development/tools/tracy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/tracy/default.nix b/pkgs/development/tools/tracy/default.nix
+index 96f232304aaf..d0d2cbd79e21 100644
+--- a/pkgs/development/tools/tracy/default.nix
++++ b/pkgs/development/tools/tracy/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tracy";
+-  version = "0.7.1";
++  version = "0.7.3";
+ 
+   src = fetchFromGitHub {
+     owner = "wolfpld";
+     repo = "tracy";
+     rev = "v${version}";
+-    sha256 = "13zg3ijzhh7qkhgqff2ca23nd4gj7ac8jr0bp9w1gjf2cpgqkm40";
++    sha256 = "06xznk7nslw9km7hia2pfb5filjqalgx6cah48skxnah148svq2y";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
