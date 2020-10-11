@@ -1,38 +1,61 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] FormEncode: 1.3.1 -> 2.0.0
-Date: Sun, 11 Oct 2020 01:12:40 +0000
-Message-ID: <100194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] FormEncode: 1.3.1 -> 2.0.0
+Date: Sun, 11 Oct 2020 01:12:41 +0000
+Message-ID: <100194.patch.d6d6dd1a68c5@nixpkgs.nixlore.dev>
+In-Reply-To: <100194@nixpkgs.nixlore.dev>
+References: <100194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100194/commits/d6d6dd1a68c53f61775b149100983bc00f24b7c5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://r.ryantm.com/log/2020-10-09.log
-
-###### Things done
-
-No longer available for Python because pycountry is to new.
-```
-ERROR: Could not find a version that satisfies the requirement pycountry<19 (from versions: none)
-ERROR: No matching distribution found for pycountry<19
-```
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100194
-base-commit: bd49a29dbda05dcedb04f3e59bdd4ba566d597de
+ .../python-modules/FormEncode/default.nix     | 24 +++++++++++--------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/FormEncode/default.nix b/pkgs/development/python-modules/FormEncode/default.nix
+index f79e76b52c41..d91bef07d2ae 100644
+--- a/pkgs/development/python-modules/FormEncode/default.nix
++++ b/pkgs/development/python-modules/FormEncode/default.nix
+@@ -1,24 +1,28 @@
+-{ stdenv, buildPythonPackage, fetchPypi, dnspython, pycountry, nose }:
++{ stdenv, buildPythonPackage, fetchPypi, dnspython, pycountry, nose, setuptools_scm, six, isPy27 }:
+ 
+ buildPythonPackage rec {
+   pname = "FormEncode";
+-  version = "1.3.1";
++  version = "2.0.0";
++
++  disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1xm77h2mds2prlaz0z4nzkx13g61rx5c2v3vpgjq9d5ij8bzb8md";
++    sha256 = "049pm276140h30xgzwylhpii24xcln1qfdlfmbj69sqpfhlr5szj";
+   };
+ 
+-  buildInputs = [ dnspython pycountry nose ];
+-
+-  patchPhase = ''
+-    # dnspython3 has been superseded, see its PyPI page
+-    substituteInPlace setup.py --replace dnspython3 dnspython
++  postPatch = ''
++    sed -i 's/setuptools_scm_git_archive//' setup.py
++    sed -i 's/use_scm_version=.*,/version="${version}",/' setup.py
+   '';
+ 
++  nativeBuildInputs = [ setuptools_scm ];
++  propagatedBuildInputs = [ six ];
++
++  checkInputs = [ dnspython pycountry nose ];
++
+   preCheck = ''
+-    # two tests require dns resolving
+-    sed -i 's/test_cyrillic_email/noop/' formencode/tests/test_email.py
++    # requires dns resolving
+     sed -i 's/test_unicode_ascii_subgroup/noop/' formencode/tests/test_email.py
+   '';
+ 
