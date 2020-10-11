@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustCrate: fix target config environment variables on 32-bit ARM
-Date: Sun, 11 Oct 2020 20:46:30 +0000
-Message-ID: <99066.merged.1602449190@nixpkgs.nixlore.dev>
-In-Reply-To: <99066@nixpkgs.nixlore.dev>
-References: <99066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/borgbackup: Borgbackup retry
+Date: Sun, 11 Oct 2020 20:46:35 +0000
+Message-ID: <99196.c706765978@nixpkgs.nixlore.dev>
+In-Reply-To: <99196@nixpkgs.nixlore.dev>
+References: <99196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99066
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99196#issuecomment-706765978
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3d55bcc8174e13371f0bf7eb1974fc183481be7.
+Related: https://github.com/NixOS/nixpkgs/pull/85696
