@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grex: init at 1.1.0
-Date: Sat, 10 Oct 2020 17:43:56 +0000
-Message-ID: <95316.c706586263@nixpkgs.nixlore.dev>
-In-Reply-To: <95316@nixpkgs.nixlore.dev>
-References: <95316@nixpkgs.nixlore.dev>
+Subject: Re: 20.09 Feature freeze items
+Date: Sun, 11 Oct 2020 02:15:42 +0000
+Message-ID: <95475.c706638827@nixpkgs.nixlore.dev>
+In-Reply-To: <95475@nixpkgs.nixlore.dev>
+References: <95475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95316#issuecomment-706586263
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95475#issuecomment-706638827
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@colemickens Can you please integrate the suggestions?
+<s>In https://github.com/NixOS/nixpkgs/pull/100195 redis default bind is readjusted from wildcard to localhost, which corrects what to me seems like unexpected (no other distro does this) and insecure behaviour (no auth by default) and I'd be glad if we could get that into 20.09.</s>
 
-Edit: I have opened #100173 because the author did not answer in almost 2 months.
+Not as critical as I expected it to be, because redis defaults to protected mode when not bound to localhost and accessed without password.
