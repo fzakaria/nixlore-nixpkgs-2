@@ -1,15 +1,18 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Sharrisii" <Sharrisii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugs: fix build on darwin
-Date: Sun, 11 Oct 2020 09:35:46 +0000
-Message-ID: <100216.c706677383@nixpkgs.nixlore.dev>
-In-Reply-To: <100216@nixpkgs.nixlore.dev>
-References: <100216@nixpkgs.nixlore.dev>
+Subject: TAZ optional usb stick packages
+Date: Sun, 11 Oct 2020 09:45:37 +0000
+Message-ID: <100217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100216#issuecomment-706677383
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100217
+X-GitHub-Login: Sharrisii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm (package maintainer), any suggestions?
+In case the Nix community is interested:
+perhaps the TAZ_optional_usb_stick code can be used for nix (packaged somehow and made available for Nix). See https://github.com/Sharrisii
+Also read the TAZ repo readme (besides the TAZ optional usb stick readme) to read about how the whole thing works
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/100217
