@@ -1,43 +1,68 @@
 From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pantheon.elementary-settings-daemon: don't patch autostarts
-Date: Sun, 11 Oct 2020 10:35:51 +0000
-Message-ID: <100224.patch.d8d5afc207e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pantheon.elementary-session-settings: cleanup
+Date: Sun, 11 Oct 2020 10:35:52 +0000
+Message-ID: <100224.patch.9490ea11278e@nixpkgs.nixlore.dev>
 In-Reply-To: <100224@nixpkgs.nixlore.dev>
 References: <100224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100224/commits/d8d5afc207e44d8b802848bbf336380435666095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100224/commits/9490ea11278e36a3fc5616449d656410c7e2589a
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are now generated to be patched as a part of the elementary-session-settings
-build.
-
-(cherry picked from commit a4572eb18ebf4de6d99f217b5837e39693ac8826)
+(cherry picked from commit a48be6a7f270cdc44f5d1cb036403d468612dae1)
 ---
- .../services/elementary-settings-daemon/default.nix    | 10 ----------
- 1 file changed, 10 deletions(-)
+ .../elementary-session-settings/default.nix    | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-index e5aa31ca0fb3..724a07d25bfe 100644
---- a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-+++ b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-@@ -131,16 +131,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix b/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
+index 30547d487065..63e9fe3f6fa8 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-session-settings/default.nix
+@@ -62,11 +62,21 @@ let
    '';
  
-   postFixup = ''
--    for autostart in $(grep -rl "OnlyShowIn=GNOME;" $out/etc/xdg/autostart)
--    do
--      echo "Patching OnlyShowIn to Pantheon in: $autostart"
--      sed -i "s,OnlyShowIn=GNOME;,OnlyShowIn=Pantheon;," $autostart
--    done
--
--    # This breaks lightlocker https://github.com/elementary/session-settings/commit/b0e7a2867608c3a3916f9e4e21a68264a20e44f8
--    # TODO: shouldn't be neeed for the 5.1 greeter (awaiting release)
--    rm $out/etc/xdg/autostart/org.gnome.SettingsDaemon.ScreensaverProxy.desktop
--
-     # So the polkit policy can reference /run/current-system/sw/bin/elementary-settings-daemon/gsd-backlight-helper
-     mkdir -p $out/bin/elementary-settings-daemon
-     ln -s $out/libexec/gsd-backlight-helper $out/bin/elementary-settings-daemon/gsd-backlight-helper
+   executable = writeScript "pantheon" ''
+-    export XDG_CONFIG_DIRS=${elementary-settings-daemon}/etc/xdg:${elementary-default-settings}/etc:$XDG_CONFIG_DIRS
++    # gnome-session can find RequiredComponents for `pantheon` session (notably pantheon's patched g-s-d autostarts)
++    export XDG_CONFIG_DIRS=@out@/etc/xdg:$XDG_CONFIG_DIRS
++
++    # Make sure we use our gtk-3.0/settings.ini
++    export XDG_CONFIG_DIRS=${elementary-default-settings}/etc:$XDG_CONFIG_DIRS
++
++    # * gnome-session can find the `pantheon' session
++    # * use pantheon-mimeapps.list
+     export XDG_DATA_DIRS=@out@/share:$XDG_DATA_DIRS
++
++    # Start pantheon session. Keep in sync with upstream
+     exec ${gnome-session}/bin/gnome-session --builtin --session=pantheon "$@"
+   '';
+ 
++  # Absolute path patched version of the upstream xsession
+   xsession = writeText "pantheon.desktop" ''
+     [Desktop Entry]
+     Name=Pantheon
+@@ -115,15 +125,21 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postInstall = ''
++    # our mimeapps patched from upstream to exclude:
++    # * pantheon-mail -> geary
++    # * evince.desktop -> org.gnome.Evince.desktop
+     mkdir -p $out/share/applications
+     cp -av ${./pantheon-mimeapps.list} $out/share/applications/pantheon-mimeapps.list
+ 
++    # instantiates pantheon's dockitems
+     cp "${dockitemAutostart}" $out/etc/xdg/autostart/default-elementary-dockitems.desktop
+ 
++    # script `Exec` to start pantheon
+     mkdir -p $out/libexec
+     substitute ${executable} $out/libexec/pantheon --subst-var out
+     chmod +x $out/libexec/pantheon
+ 
++    # absolute path patched xsession
+     substitute ${xsession} $out/share/xsessions/pantheon.desktop --subst-var out
+   '';
+ 
