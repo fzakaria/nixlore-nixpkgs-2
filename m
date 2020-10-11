@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.delta: 0.4.3 -> 0.4.4
-Date: Sun, 11 Oct 2020 00:48:23 +0000
-Message-ID: <100185.merged.1602377303@nixpkgs.nixlore.dev>
-In-Reply-To: <100185@nixpkgs.nixlore.dev>
-References: <100185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/networking: Add a read-only option for the FQDN
+Date: Sun, 11 Oct 2020 00:51:40 +0000
+Message-ID: <100155.c706632121@nixpkgs.nixlore.dev>
+In-Reply-To: <100155@nixpkgs.nixlore.dev>
+References: <100155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100185
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100155#issuecomment-706632121
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de60e0075aa9fa31409f4927b83236a89f4883e6.
+I think we should be careful about what we expose, and I would like to hear back from some others: cc @Infinisil @grahamc
