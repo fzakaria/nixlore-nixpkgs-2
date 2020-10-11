@@ -1,12 +1,12 @@
 From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] listssrht: 0.45.9 -> 0.45.15
-Date: Sun, 11 Oct 2020 19:15:12 +0000
-Message-ID: <100244.r506208402@nixpkgs.nixlore.dev>
-In-Reply-To: <100244@nixpkgs.nixlore.dev>
-References: <100244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hubsrht: 0.10.6 -> 0.11.5
+Date: Sun, 11 Oct 2020 19:15:29 +0000
+Message-ID: <100243.r506208425@nixpkgs.nixlore.dev>
+In-Reply-To: <100243@nixpkgs.nixlore.dev>
+References: <100243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100244#pullrequestreview-506208402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100243#pullrequestreview-506208425
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
