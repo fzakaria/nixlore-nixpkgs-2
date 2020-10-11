@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kicad: add srcs parameter to allow configuring kicad versions
-Date: Sun, 11 Oct 2020 07:50:13 +0000
-Message-ID: <100066.r506152469@nixpkgs.nixlore.dev>
-In-Reply-To: <100066@nixpkgs.nixlore.dev>
-References: <100066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/tools: add desktopConfiguration option (to seed configuration into configuration.nix)
+Date: Sun, 11 Oct 2020 07:50:28 +0000
+Message-ID: <100199.rc502880080@nixpkgs.nixlore.dev>
+In-Reply-To: <100199.patch.99d511124620@nixpkgs.nixlore.dev>
+References: <100199@nixpkgs.nixlore.dev> <100199.patch.99d511124620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100066#pullrequestreview-506152469
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100199#discussion_r502880080
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not many more to go. The commit messages look good overall. Only commit https://github.com/NixOS/nixpkgs/commit/239d16c2c20971984f91f083cce5be6f373e5280 should mention the rename of the `*Support` arguments to `with*`.
+> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+> @@ -78,24 +78,42 @@ in
+> [...]
+> -      splice in the boot loader configuration.
+> -    '';
+> +    desktopConfiguration = mkOption {
+> +      internal = true;
+> +      type = types.str;
+> +      default = "";
+> +      description = ''
+> +        Text to preseed tho desktop configuration that <literal>nixos-generate-config</literal>
+
+tho?
