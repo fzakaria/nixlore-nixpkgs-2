@@ -1,32 +1,37 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] listssrht: 0.45.9 -> 0.45.15
-Date: Sun, 11 Oct 2020 13:58:29 +0000
-Message-ID: <100244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] listssrht: 0.45.9 -> 0.45.15
+Date: Sun, 11 Oct 2020 13:58:30 +0000
+Message-ID: <100244.patch.cb49394f283f@nixpkgs.nixlore.dev>
+In-Reply-To: <100244@nixpkgs.nixlore.dev>
+References: <100244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100244/commits/cb49394f283fd836c10e28be0a83d4971c2e1b9f
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Package bumping.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100244
-base-commit: 77143fc628c051b0cfea25d17895c8d87a12bf92
+ pkgs/applications/version-management/sourcehut/lists.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/sourcehut/lists.nix b/pkgs/applications/version-management/sourcehut/lists.nix
+index 7037688f92ef..880dc60f0b3a 100644
+--- a/pkgs/applications/version-management/sourcehut/lists.nix
++++ b/pkgs/applications/version-management/sourcehut/lists.nix
+@@ -4,12 +4,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "listssrht";
+-  version = "0.45.9";
++  version = "0.45.15";
+ 
+   src = fetchgit {
+     url = "https://git.sr.ht/~sircmpwn/lists.sr.ht";
+     rev = version;
+-    sha256 = "2Wb1hBx4GuRvVC0pD7gpE9dj5ketW/4ozxuVq2X5dDM=";
++    sha256 = "0f3yl5nf385j7mhcrmda7zk58i1y6fm00i479js90xxhjifmqkq6";
+   };
+ 
+   nativeBuildInputs = srht.nativeBuildInputs;
