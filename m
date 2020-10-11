@@ -1,44 +1,85 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] A bunch of updates
-Date: Sun, 11 Oct 2020 01:05:19 +0000
-Message-ID: <100193@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] pari: 2.11.3 -> 2.11.4
+Date: Sun, 11 Oct 2020 01:05:20 +0000
+Message-ID: <100193.patch.781753db45c0@nixpkgs.nixlore.dev>
+In-Reply-To: <100193@nixpkgs.nixlore.dev>
+References: <100193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100193/commits/781753db45c0f6f1ef2cf57000bbd792ba002811
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A big chunk of updates
-
-- 3mux: 0.3.0 -> 1.0.1
-- a2jmidid: 8 -> 9
-- stella: 6.2.1 -> 6.3
-- pari: 2.11.3 -> 2.11.4
-- gp2c: 0.0.11pl3 -> 0.0.11pl4
-- guile-reader: 0.6.2 -> 0.6.3
-- comic-neue: 2.5 -> 2.51
-- kid3: 3.8.3 -> 3.8.4
-- luakit: 2.2 -> 2.2.1
-- icewm: 1.7.0 -> 1.8.3
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100193
-base-commit: 49b4cd546c7674bf1864718e758b6dda44ed109c
+ .../science/math/pari/default.nix             | 34 +++++++------------
+ 1 file changed, 12 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/applications/science/math/pari/default.nix b/pkgs/applications/science/math/pari/default.nix
+index 8b5176c94f69..bd730a1eaaaa 100644
+--- a/pkgs/applications/science/math/pari/default.nix
++++ b/pkgs/applications/science/math/pari/default.nix
+@@ -1,6 +1,5 @@
+ { stdenv
+ , fetchurl
+-, fetchpatch
+ , gmp
+ , readline
+ , libX11
+@@ -13,22 +12,13 @@ assert withThread -> libpthreadstubs != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "pari";
+-  version = "2.11.3";
++  version = "2.11.4";
+ 
+   src = fetchurl {
+     url = "https://pari.math.u-bordeaux.fr/pub/pari/unix/${pname}-${version}.tar.gz";
+-    sha256 = "1jd65h2psrmba2dx7rkf5qidf9ka0cwbsg20pd18k45ggr30l467";
++    sha256 = "sha256-v8iPxPc1L0hA5uNSxy8DacvqikVAOxg0piafNwmXCxw=";
+   };
+ 
+-  patches = [
+-    # https://trac.sagemath.org/ticket/29313#comment:1
+-    (fetchpatch {
+-      name = "backport-bug-fix.patch";
+-      url = "https://git.archlinux.org/svntogit/community.git/plain/repos/community-x86_64/c7a1d35f.patch?h=packages/pari&id=27893d227290dc3821d68aa25877d9765c204dad";
+-      sha256 = "0vm0fwyzj66cr32imip6srksd47s2s2sjl1rb26ph8gpfi3nalii";
+-    })
+-  ];
+-
+   buildInputs = [
+     gmp
+     readline
+@@ -72,20 +62,20 @@ stdenv.mkDerivation rec {
+        Belabas with the help of many volunteer contributors.
+ 
+        - PARI is a C library, allowing fast computations.
+-       - gp is an easy-to-use interactive shell giving access to the
+-          PARI functions.
++       - gp is an easy-to-use interactive shell giving access to the PARI
++         functions.
+        - GP is the name of gp's scripting language.
+-       - gp2c, the GP-to-C compiler, combines the best of both worlds
+-          by compiling GP scripts to the C language and transparently loading
+-          the resulting functions into gp. (gp2c-compiled scripts will typically
+-          run 3 or 4 times faster.) gp2c currently only understands a subset
+-           of the GP language.
++       - gp2c, the GP-to-C compiler, combines the best of both worlds by
++         compiling GP scripts to the C language and transparently loading the
++         resulting functions into gp. (gp2c-compiled scripts will typically run
++         3 or 4 times faster.) gp2c currently only understands a subset of the
++         GP language.
+     '';
+-    homepage    = "http://pari.math.u-bordeaux.fr";
++    homepage = "http://pari.math.u-bordeaux.fr";
+     downloadPage = "http://pari.math.u-bordeaux.fr/download.html";
+-    license     = licenses.gpl2Plus;
++    license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ ertes raskin AndersonTorres timokau ];
+-    platforms   = platforms.linux ++ platforms.darwin;
++    platforms = platforms.linux ++ platforms.darwin;
+     updateWalker = true;
+   };
+ }
