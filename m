@@ -1,20 +1,18 @@
 From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitsrht: 0.60.7 -> 0.61.10
-Date: Sun, 11 Oct 2020 19:14:04 +0000
-Message-ID: <100241.r506208298@nixpkgs.nixlore.dev>
-In-Reply-To: <100241@nixpkgs.nixlore.dev>
-References: <100241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pastesrht: 0.11.1 -> 0.11.2
+Date: Sun, 11 Oct 2020 19:14:23 +0000
+Message-ID: <100247.r506208331@nixpkgs.nixlore.dev>
+In-Reply-To: <100247@nixpkgs.nixlore.dev>
+References: <100247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100241#pullrequestreview-506208298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100247#pullrequestreview-506208331
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
-
-Also verified Go hashes.
 
 ```
 git fetch upstream master
