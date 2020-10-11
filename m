@@ -1,12 +1,12 @@
 From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasrht: 0.50.2 -> 0.51.2
-Date: Sun, 11 Oct 2020 19:14:39 +0000
-Message-ID: <100246.r506208354@nixpkgs.nixlore.dev>
-In-Reply-To: <100246@nixpkgs.nixlore.dev>
-References: <100246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mansrht: 0.15.1 -> 0.15.4
+Date: Sun, 11 Oct 2020 19:14:54 +0000
+Message-ID: <100245.r506208378@nixpkgs.nixlore.dev>
+In-Reply-To: <100245@nixpkgs.nixlore.dev>
+References: <100245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100246#pullrequestreview-506208354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100245#pullrequestreview-506208378
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
