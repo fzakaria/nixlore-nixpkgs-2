@@ -1,33 +1,34 @@
-From: "regadas" <regadas@users.noreply.github.com>
+From: "regadas" <filiperegadas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbt: apply autoPatchelfHook only in Linux
-Date: Sun, 11 Oct 2020 07:05:22 +0000
-Message-ID: <100212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbt: apply autoPatchelfHook only in Linux
+Date: Sun, 11 Oct 2020 07:05:23 +0000
+Message-ID: <100212.patch.4add0567b550@nixpkgs.nixlore.dev>
+In-Reply-To: <100212@nixpkgs.nixlore.dev>
+References: <100212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100212/commits/4add0567b550f375a4aa8ef052056c52a799a6bf
 X-GitHub-Login: regadas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #100211
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100212
-base-commit: 62e614262ad4b9df3d40693350f516794e95ecda
+ pkgs/development/tools/build-managers/sbt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
+index 9e0df43af3fa..2ff15d68871a 100644
+--- a/pkgs/development/tools/build-managers/sbt/default.nix
++++ b/pkgs/development/tools/build-managers/sbt/default.nix
+@@ -14,9 +14,9 @@ stdenv.mkDerivation rec {
+     echo -java-home ${jre.home} >>conf/sbtopts
+   '';
+ 
+-  nativeBuildInputs = [ autoPatchelfHook ];
++  nativeBuildInputs = stdenv.lib.optionals stdenv.isLinux [ autoPatchelfHook ];
+ 
+-  buildInputs = [ zlib ];
++  buildInputs = stdenv.lib.optionals stdenv.isLinux [ zlib ];
+ 
+   installPhase = ''
+     mkdir -p $out/share/sbt $out/bin
