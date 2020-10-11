@@ -1,138 +1,70 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] oracleXE: remove
-Date: Sun, 11 Oct 2020 11:34:12 +0000
-Message-ID: <100228.patch.b1e627292cd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] ppsspp: 1.9.4 -> 1.10.3
+Date: Sun, 11 Oct 2020 11:34:13 +0000
+Message-ID: <100228.patch.c2ee2418854c@nixpkgs.nixlore.dev>
 In-Reply-To: <100228@nixpkgs.nixlore.dev>
 References: <100228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100228/commits/b1e627292cd00bc44ea7d3f3830c713a16ccb6f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100228/commits/c2ee2418854cc15f78cd2de83307f8e534de0b3f
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is heavily outdated and unmaintained. If someone decides to pick it
-up again, it can be reintroduced.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/99649.
 ---
- pkgs/servers/sql/oracle-xe/default.nix | 82 --------------------------
- pkgs/top-level/aliases.nix             |  1 +
- pkgs/top-level/all-packages.nix        |  2 -
- 3 files changed, 1 insertion(+), 84 deletions(-)
- delete mode 100644 pkgs/servers/sql/oracle-xe/default.nix
+ pkgs/misc/emulators/ppsspp/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/servers/sql/oracle-xe/default.nix b/pkgs/servers/sql/oracle-xe/default.nix
-deleted file mode 100644
-index b14b3d9f6ad4..000000000000
---- a/pkgs/servers/sql/oracle-xe/default.nix
-+++ /dev/null
-@@ -1,82 +0,0 @@
--{ stdenv, makeWrapper, requireFile, patchelf, rpmextract, libaio }:
--
--with stdenv.lib;
--
--stdenv.mkDerivation rec {
--  pname = "oracle-xe";
--  version = "11.2.0";
--
--  src = requireFile {
--    name = "${pname}-${version}-1.0.x86_64.rpm";
--    sha256 = "0s2jj2xn56v5ys6hxb7l7045hw9c1mm1lhj4p2fvqbs02kqchab6";
--
--    url = "http://www.oracle.com/technetwork/"
--        + "products/express-edition/downloads/";
--  };
--
--  buildInputs = [ makeWrapper ];
--
--  unpackCmd = ''
--    (mkdir -p "${pname}-${version}" && cd "${pname}-${version}" &&
--      ${rpmextract}/bin/rpmextract "$curSrc")
--  '';
--
--  buildPhase = let
--    libs = makeLibraryPath [ libaio ];
--  in ''
--    basedir="u01/app/oracle/product/${version}/xe"
--    cat > "$basedir/network/admin/listener.ora" <<SQL
--    # listener.ora Network Configuration File:
--
--    SID_LIST_LISTENER =
--      (SID_LIST =
--        (SID_DESC =
--          (SID_NAME = PLSExtProc)
--          (ORACLE_HOME = ''${out}/libexec/oracle)
--          (PROGRAM = extproc)
--        )
--      )
--
--    LISTENER =
--      (DESCRIPTION_LIST =
--        (DESCRIPTION =
--          (ADDRESS = (PROTOCOL = IPC)(KEY = EXTPROC_FOR_XE))
--          (ADDRESS = (PROTOCOL = TCP)(HOST = %hostname%)(PORT = %port%))
--        )
--      )
--
--    DEFAULT_SERVICE_LISTENER = (XE)
--    SQL
--
--    find u01 \
--      \( -name '*.sh' \
--      -o -path "$basedir/bin/*" \
--      \) -print -exec "${patchelf}/bin/patchelf" \
--           --interpreter "$(cat "$NIX_CC/nix-support/dynamic-linker")" \
--           --set-rpath "${libs}:$out/libexec/oracle/lib" \
--           --force-rpath '{}' \;
--  '';
--
--  dontStrip = true;
--  dontPatchELF = true;
--
--  installPhase = ''
--    mkdir -p "$out/libexec"
--    cp -r "u01/app/oracle/product/${version}/xe" "$out/libexec/oracle"
--
--    for i in "$out/libexec/oracle/bin"/*; do
--      makeWrapper "$i" "$out/bin/''${i##*/}" \
--        --set ORACLE_HOME "$out/libexec/oracle" \
--        --set ORACLE_SID XE \
--        --run "export NLS_LANG=\$($out/libexec/oracle/bin/nls_lang.sh)" \
--        --prefix PATH : "$out/libexec/oracle/bin"
--    done
--  '';
--
--  meta = {
--    description = "Oracle Database Express Edition";
--    homepage = "http://www.oracle.com/technetwork/products/express-edition/";
--    license = licenses.unfree;
--    platforms = [ "x86_64-linux" ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 5695f7d8f1e3..77e08730a1fd 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -555,6 +555,7 @@ mapAliases ({
-   source-han-serif-traditional-chinese = source-han-serif;
+diff --git a/pkgs/misc/emulators/ppsspp/default.nix b/pkgs/misc/emulators/ppsspp/default.nix
+index a15347715501..effc34accf2c 100644
+--- a/pkgs/misc/emulators/ppsspp/default.nix
++++ b/pkgs/misc/emulators/ppsspp/default.nix
+@@ -16,21 +16,19 @@
  
-   net_snmp = net-snmp; # added 2019-12-21
-+  oracleXE = throw "oracleXE has been removed, as it's heavily outdated and unmaintained."; # added 2020-10-09
-   spaceOrbit = space-orbit; # addewd 2016-05-23
-   speech_tools = speech-tools; # added 2018-04-25
-   speedtest_cli = speedtest-cli;  # added 2015-02-17
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 97b0a366867d..036af60297e2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16948,8 +16948,6 @@ in
+ mkDerivation rec {
+   pname = "ppsspp";
+-  version = "1.9.4";
++  version = "1.10.3";
  
-   openfire = callPackage ../servers/xmpp/openfire { };
+   src = fetchFromGitHub {
+     owner = "hrydgard";
+-    repo = "ppsspp";
++    repo = pname;
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    sha256 = "0ivi0dcfxwa4nz19amki80qacnjhqr42f0ihyby1scxafl3nq55c";
++    sha256 = "sha256-W41Poq5S+opkasIGYo13SQZWQF1HjfFnH7u9DW5HNA0=";
+   };
  
--  oracleXE = callPackage ../servers/sql/oracle-xe { };
--
-   softether_4_25 = callPackage ../servers/softether/4.25.nix { openssl = openssl_1_0_2; };
-   softether_4_29 = callPackage ../servers/softether/4.29.nix { };
-   softether = softether_4_29;
+   postPatch = ''
+-    substituteInPlace git-version.cmake \
+-      --replace unknown ${src.rev}
+-    substituteInPlace UI/NativeApp.cpp \
+-      --replace /usr/share $out/share
++    substituteInPlace git-version.cmake --replace unknown ${src.rev}
++    substituteInPlace UI/NativeApp.cpp --replace /usr/share $out/share
+   '';
+ 
+   nativeBuildInputs = [ cmake pkgconfig python3 ];
+@@ -52,6 +50,7 @@ mkDerivation rec {
+     "-DUSE_SYSTEM_LIBZIP=ON"
+     "-DUSE_SYSTEM_SNAPPY=ON"
+     "-DUSING_QT_UI=ON"
++    "-DHEADLESS=OFF"
+   ];
+ 
+   installPhase = ''
+@@ -61,9 +60,11 @@ mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "A PSP emulator for Android, Windows, Mac and Linux, written in C++";
++    description = "A HLE Playstation Portable emulator, written in C++";
+     homepage = "https://www.ppsspp.org/";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ AndersonTorres ];
++    platforms = platforms.linux;
+   };
+ }
++# TODO: add SDL headless port
