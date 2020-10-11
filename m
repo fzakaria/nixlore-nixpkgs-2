@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jnetod" <jnetod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-option coredump with std::bad_alloc
-Date: Sun, 11 Oct 2020 18:20:25 +0000
-Message-ID: <100081.c706745871@nixpkgs.nixlore.dev>
-In-Reply-To: <100081@nixpkgs.nixlore.dev>
-References: <100081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] textadept: 10.2 -> 10.8
+Date: Sun, 11 Oct 2020 18:22:43 +0000
+Message-ID: <100265.closed.1602440563@nixpkgs.nixlore.dev>
+In-Reply-To: <100265@nixpkgs.nixlore.dev>
+References: <100265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100081#issuecomment-706745871
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100265
+X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's more sever then that - it segfaults even when you run `nixos-option --help` if you are only curios - very not user friendly :)
-
-cc @chkno
+Closed without merging.
