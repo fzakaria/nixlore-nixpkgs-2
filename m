@@ -1,31 +1,17 @@
-From: "Gabor Greif" <gabor@dfinity.org>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/misc/vscode-extensions/update_installed_exts.sh
-Date: Sun, 11 Oct 2020 23:26:33 +0000
-Message-ID: <100282.patch.a3f09f0056b5@nixpkgs.nixlore.dev>
-In-Reply-To: <100282@nixpkgs.nixlore.dev>
-References: <100282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] A bunch of updates
+Date: Sun, 11 Oct 2020 23:29:32 +0000
+Message-ID: <100193.c706785188@nixpkgs.nixlore.dev>
+In-Reply-To: <100193@nixpkgs.nixlore.dev>
+References: <100193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100282/commits/a3f09f0056b54494798097c2315f606aaa4c9096
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100193#issuecomment-706785188
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/update_installed_exts.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+3mux 1.0.1 is a pre-release, not meant to be packaged yet. Some changes are upcoming that will significantly improve 3mux performance and reliability.
 
-diff --git a/pkgs/misc/vscode-extensions/update_installed_exts.sh b/pkgs/misc/vscode-extensions/update_installed_exts.sh
-index f5ac9abda9c3..659ed8da791e 100755
---- a/pkgs/misc/vscode-extensions/update_installed_exts.sh
-+++ b/pkgs/misc/vscode-extensions/update_installed_exts.sh
-@@ -44,7 +44,7 @@ function get_vsixpkg() {
- EOF
- }
- 
--# See if we can find our code binary somewhere.
-+# See if we can find our `code` binary somewhere.
- if [ $# -ne 0 ]; then
-     CODE=$1
- else
+In the future I'll avoid tagging pre-releases, since they seem to be picked up by a lot of package management machinery :-)
