@@ -1,32 +1,37 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] todosrht: 0.61.11 -> 0.62.1
-Date: Sun, 11 Oct 2020 13:59:19 +0000
-Message-ID: <100248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] todosrht: 0.61.11 -> 0.62.1
+Date: Sun, 11 Oct 2020 13:59:20 +0000
+Message-ID: <100248.patch.414f54c979b8@nixpkgs.nixlore.dev>
+In-Reply-To: <100248@nixpkgs.nixlore.dev>
+References: <100248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100248/commits/414f54c979b840e5e5d94474c6a916fc096b7e41
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Package bumping.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100248
-base-commit: 77143fc628c051b0cfea25d17895c8d87a12bf92
+ pkgs/applications/version-management/sourcehut/todo.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/sourcehut/todo.nix b/pkgs/applications/version-management/sourcehut/todo.nix
+index 7eaa6776560a..7528ae534fae 100644
+--- a/pkgs/applications/version-management/sourcehut/todo.nix
++++ b/pkgs/applications/version-management/sourcehut/todo.nix
+@@ -5,12 +5,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "todosrht";
+-  version = "0.61.11";
++  version = "0.62.1";
+ 
+   src = fetchgit {
+     url = "https://git.sr.ht/~sircmpwn/todo.sr.ht";
+     rev = version;
+-    sha256 = "lUM81FYlR6AXCtXZtYiB+1FD8E1aOX7qxbWUVc36lJM=";
++    sha256 = "17fsv2z37sjzqzpvx39nc36xln1ayivzjg309d2vmb94aaym4nz2";
+   };
+ 
+   nativeBuildInputs = srht.nativeBuildInputs;
