@@ -1,65 +1,35 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3Packages.batchgenerators: 0.20.0 -> 0.20.1
-Date: Sun, 11 Oct 2020 11:33:41 +0000
-Message-ID: <100228.patch.1f5f6424a7c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] partimage: fix build
+Date: Sun, 11 Oct 2020 11:33:42 +0000
+Message-ID: <100228.patch.5983c412d7c1@nixpkgs.nixlore.dev>
 In-Reply-To: <100228@nixpkgs.nixlore.dev>
 References: <100228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100228/commits/1f5f6424a7c5f69322df77e1414472e8d2a6ab6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100228/commits/5983c412d7c11a0691061ecee79860bd30c11c5c
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+the move to glibc 2.30 broke the build of this old package, fortunately
+debian have a patch to fix it
 ---
- .../python-modules/batchgenerators/default.nix        | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/tools/backup/partimage/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/batchgenerators/default.nix b/pkgs/development/python-modules/batchgenerators/default.nix
-index b0f3cdb6e119..16b8f317a223 100644
---- a/pkgs/development/python-modules/batchgenerators/default.nix
-+++ b/pkgs/development/python-modules/batchgenerators/default.nix
-@@ -3,7 +3,7 @@
- , isPy27
- , fetchFromGitHub
- , fetchpatch
--, pytest
-+, pytestCheckHook
- , unittest2
- , future
- , numpy
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "batchgenerators";
--  version = "0.20.0";
-+  version = "0.20.1";
- 
-   disabled = isPy27;
- 
-@@ -24,11 +24,12 @@ buildPythonPackage rec {
-     owner = "MIC-DKFZ";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0cc3i4wznqb7lk8n6jkprvkpsby6r7khkxqwn75k8f01mxgjfpvf";
-+    sha256 = "1f91yflv9rschyl5bnfn735hp1rxrzcxkx18aajmlzb067h0ip8m";
- 
-   };
- 
-   patches = [
-+    # lift Pillow bound; should be merged in next release
-     (fetchpatch {
-       url = "https://github.com/MIC-DKFZ/batchgenerators/pull/59.patch";
-       sha256 = "171b3dm40yn0wi91m9s2nq3j565s1w39jpdf1mvc03rn75i8vdp0";
-@@ -39,9 +40,7 @@ buildPythonPackage rec {
-     future numpy pillow scipy scikitlearn scikitimage threadpoolctl
+diff --git a/pkgs/tools/backup/partimage/default.nix b/pkgs/tools/backup/partimage/default.nix
+index 51a1a05fe6c5..cec19c399335 100644
+--- a/pkgs/tools/backup/partimage/default.nix
++++ b/pkgs/tools/backup/partimage/default.nix
+@@ -31,6 +31,10 @@ stdenv.mkDerivation {
+         + "partimage-0.6.9-openssl-1.1-compatibility.patch?id=3fe8e9910002b6523d995512a646b063565d0447";
+       sha256 = "1hs0krxrncxq1w36bhad02yk8yx71zcfs35cw87c82sl2sfwasjg";
+     })
++    (fetchpatch {
++      url = "https://sources.debian.org/data/main/p/partimage/0.6.9-8/debian/patches/04-fix-FTBFS-glic-2.28.patch";
++      sha256 = "0xid5636g58sxbhxnjmfjdy7y8rf3c77zmmpfbbqv4lv9jd2gmxm";
++    })
    ];
  
--  checkInputs = [ pytest unittest2 ];
--
--  checkPhase = "pytest tests";
-+  checkInputs = [ pytestCheckHook unittest2 ];
- 
    meta = {
-     description = "2D and 3D image data augmentation for deep learning";
