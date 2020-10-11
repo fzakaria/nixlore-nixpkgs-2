@@ -1,37 +1,39 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] knot-dns: 3.0.0 -> 3.0.1
-Date: Sun, 11 Oct 2020 11:34:53 +0000
-Message-ID: <100228.patch.497248a558b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] pythonPackages.shortuuid: disable on Python 2
+Date: Sun, 11 Oct 2020 11:34:54 +0000
+Message-ID: <100228.patch.83ef8e4393bd@nixpkgs.nixlore.dev>
 In-Reply-To: <100228@nixpkgs.nixlore.dev>
 References: <100228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100228/commits/497248a558b66f85e629ea2e35736e948f9e1379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100228/commits/83ef8e4393bdddff43948f62b6c8c04a591c3f31
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-dns/-/tags/v3.0.1
+Compatibility was dropped upstream for release 1.0.0.
 ---
- pkgs/servers/dns/knot-dns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/shortuuid/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index 3ebb31e20f24..ae7ac06e2c7f 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -7,11 +7,11 @@ let inherit (stdenv.lib) optional optionals; in
+diff --git a/pkgs/development/python-modules/shortuuid/default.nix b/pkgs/development/python-modules/shortuuid/default.nix
+index 4798bc4ff7e6..4fec2a3f04c0 100644
+--- a/pkgs/development/python-modules/shortuuid/default.nix
++++ b/pkgs/development/python-modules/shortuuid/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv
+ , buildPythonPackage
++, isPy3k
+ , fetchPypi
+ , pep8
+ }:
+@@ -8,6 +9,8 @@ buildPythonPackage rec {
+   pname = "shortuuid";
+   version = "1.0.1";
  
- stdenv.mkDerivation rec {
-   pname = "knot-dns";
--  version = "3.0.0";
-+  version = "3.0.1";
- 
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "f1c96aff6e873a2f9b1b8c2441d5a7801dd48d3abdb738a4d24b26c2a8fbe6c4";
-+    sha256 = "97af6724b04308f691392c80d75564ff8b246871f2f59c4f03cede3c4dd401bb";
-   };
- 
-   outputs = [ "bin" "out" "dev" ];
++  disabled = !isPy3k;
++
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "3c11d2007b915c43bee3e10625f068d8a349e04f0d81f08f5fa08507427ebf1f";
