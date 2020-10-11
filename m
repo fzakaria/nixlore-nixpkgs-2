@@ -1,28 +1,26 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshd service: Default to INFO logLevel (upstream default)
-Date: Sun, 11 Oct 2020 20:38:08 +0000
-Message-ID: <100255.rc502963011@nixpkgs.nixlore.dev>
-In-Reply-To: <100255.patch.a48fea4c5e53@nixpkgs.nixlore.dev>
-References: <100255@nixpkgs.nixlore.dev> <100255.patch.a48fea4c5e53@nixpkgs.nixlore.dev>
+Subject: Inaccurate "Manual configuration of HTTP-01 validation" documentation for NixOS 20.09
+Date: Sun, 11 Oct 2020 20:38:18 +0000
+Message-ID: <100276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100255#discussion_r502963011
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100276
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-> @@ -327,15 +327,12 @@ in
->  
->        logLevel = mkOption {
->          type = types.enum [ "QUIET" "FATAL" "ERROR" "INFO" "VERBOSE" "DEBUG" "DEBUG1" "DEBUG2" "DEBUG3" ];
-> -        default = "VERBOSE";
-> +        default = "INFO"; # upstream default
->          description = ''
->            Gives the verbosity level that is used when logging messages from sshd(8). The possible values are:
->            QUIET, FATAL, ERROR, INFO, VERBOSE, DEBUG, DEBUG1, DEBUG2, and DEBUG3. The default is VERBOSE. DEBUG and DEBUG1
+The NixOS manual says
 
-```suggestion
-          QUIET, FATAL, ERROR, INFO, VERBOSE, DEBUG, DEBUG1, DEBUG2, and DEBUG3. The default is INFO. DEBUG and DEBUG1
 ```
+# /var/lib/acme/.challenges must be writable by the ACME user
+# and readable by the Nginx user.
+# By default, this is the case.
+```
+
+https://nixos.org/manual/nixos/unstable/index.html#module-security-acme-configuring
+
+This no longer appears to be the default case in NixOS 20.09. I had to add the `nginx` user to the `acme` group.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/100276
