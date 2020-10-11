@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: embree fails to build on macOS
-Date: Sun, 11 Oct 2020 10:32:35 +0000
-Message-ID: <99049.closed.1602412355@nixpkgs.nixlore.dev>
-In-Reply-To: <99049@nixpkgs.nixlore.dev>
-References: <99049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polkadot: 0.2.17 -> 0.8.24
+Date: Sun, 11 Oct 2020 12:04:57 +0000
+Message-ID: <98785.c706694850@nixpkgs.nixlore.dev>
+In-Reply-To: <98785@nixpkgs.nixlore.dev>
+References: <98785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99049
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98785#issuecomment-706694850
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+ping
