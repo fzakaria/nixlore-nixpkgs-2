@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugs: fix build on darwin
-Date: Sun, 11 Oct 2020 18:57:05 +0000
-Message-ID: <100216.c706751620@nixpkgs.nixlore.dev>
-In-Reply-To: <100216@nixpkgs.nixlore.dev>
-References: <100216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshd service: Default to INFO logLevel (upstream default)
+Date: Sun, 11 Oct 2020 18:57:46 +0000
+Message-ID: <100255.c706751743@nixpkgs.nixlore.dev>
+In-Reply-To: <100255@nixpkgs.nixlore.dev>
+References: <100255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100216#issuecomment-706751620
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100255#issuecomment-706751743
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar could you help take a look as well?
+Also try adding to `fail2ban` service this variant  - `services.openssh.logLevel = mkDefault "VERBOSE";`
