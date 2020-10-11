@@ -1,41 +1,78 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "Nicolas Berbiche" <nicolas@normie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cagebreak: 1.4.2 -> 1.4.3
-Date: Sun, 11 Oct 2020 19:08:32 +0000
-Message-ID: <100271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cagebreak: use wayinfo for Wayland test
+Date: Sun, 11 Oct 2020 19:08:33 +0000
+Message-ID: <100271.patch.f103463d68a3@nixpkgs.nixlore.dev>
+In-Reply-To: <100271@nixpkgs.nixlore.dev>
+References: <100271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100271/commits/f103463d68a3286a8971a7c4f464b42a5963b6de
 X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-**Fixes**
-- **Issue 17**
-  Cagebreak up to and including version 1.4.2 might have a use-after-free on destroying unmapped views. view->workspace was set on view creation. If the output containing this view was subsequently destroyed, the workspace was freed, leading to a use-after-free when the view was destroyed.
-- **Issue 18**
-  Cagebreak up to and including release 1.4.2 does not handle the position of xwayland views adequately.
-- **Issue 19**
-  Cagebreak up to and including release 1.4.2 does not handle unmanaged views adequately.
-- **Issue 20**
-  Cagebreak up to and including release 1.4.2 does not handle damaging adequately, when scanning out views.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100271
-base-commit: 1cd65c4185a3cdeb3900e9c22c33e9bacc2f2e16
+ nixos/tests/cagebreak.nix | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
+
+diff --git a/nixos/tests/cagebreak.nix b/nixos/tests/cagebreak.nix
+index ecbb69646a93..e5f9a29fb18d 100644
+--- a/nixos/tests/cagebreak.nix
++++ b/nixos/tests/cagebreak.nix
+@@ -5,7 +5,6 @@ let
+     workspaces 1
+     escape C-t
+     bind t exec env DISPLAY=:0 ${pkgs.xterm}/bin/xterm -cm -pc
+-    bind a exec ${pkgs.alacritty}/bin/alacritty
+   '';
+ in
+ {
+@@ -20,7 +19,7 @@ in
+   in {
+     imports = [ ./common/user-account.nix ];
+ 
+-    environment.systemPackages = [ pkgs.cagebreak ];
++    environment.systemPackages = [ pkgs.cagebreak pkgs.wallutils ];
+     services.xserver = {
+       enable = true;
+       displayManager.autoLogin = {
+@@ -32,7 +31,7 @@ in
+       manage = "desktop";
+       name = "cagebreak";
+       start = ''
+-        export XDG_RUNTIME_DIR=/run/user/${toString alice.uid}
++        export XDG_RUNTIME_DIR="/run/user/${toString alice.uid}"
+         ${pkgs.cagebreak}/bin/cagebreak &
+         waitPID=$!
+       '';
+@@ -74,24 +73,20 @@ in
+ 
+   testScript = { nodes, ... }: let
+     user = nodes.machine.config.users.users.alice;
++    XDG_RUNTIME_DIR = "/run/user/${toString user.uid}";
+   in ''
+     start_all()
+     machine.wait_for_unit("multi-user.target")
+-    machine.wait_for_file("/run/user/${toString user.uid}/wayland-0")
++    machine.wait_for_file("${XDG_RUNTIME_DIR}/wayland-0")
+ 
+-    with subtest("ensure wayland works with alacritty"):
+-        machine.send_key("ctrl-t")
+-        machine.send_key("a")
+-        machine.wait_until_succeeds("pgrep alacritty")
+-        machine.wait_for_text("alice@machine")
+-        machine.screenshot("screen")
+-        machine.send_key("ctrl-d")
++    with subtest("ensure wayland works with wayinfo from wallutils"):
++        machine.succeed("env XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR} wayinfo")
+ 
+     with subtest("ensure xwayland works with xterm"):
+         machine.send_key("ctrl-t")
+         machine.send_key("t")
+         machine.wait_until_succeeds("pgrep xterm")
+-        machine.wait_for_text("alice@machine")
++        machine.wait_for_text("${user.name}@machine")
+         machine.screenshot("screen")
+         machine.send_key("ctrl-d")
+   '';
