@@ -1,55 +1,55 @@
 From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] foundationdb: fix "was not declared" build errors
-Date: Sun, 11 Oct 2020 17:53:23 +0000
-Message-ID: <100264.patch.4406883af179@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] foundationdb: fix build: use glibc's gettid()
+Date: Sun, 11 Oct 2020 17:53:24 +0000
+Message-ID: <100264.patch.450de176cf6c@nixpkgs.nixlore.dev>
 In-Reply-To: <100264@nixpkgs.nixlore.dev>
 References: <100264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100264/commits/4406883af179fc5962302b07ee6ce511f6f81d94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100264/commits/450de176cf6cedd7d331406cd3f4315b2fbf5d1b
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since glibc 2.28, `<sys/types.h>` no longer includes
-`<sys/sysmacros.h>`, which provides these macros,
-so we have to explicitly import the latter, too, to fix the following
-build problems:
+to avoid build error due to conflicting declaration:
 
-    flow/Platform.cpp: In function 'void getDiskStatistics(const string&, uint64_t&, uint64_t&, uint64_t&, uint64_t&, uint64_t&, uint64_t&)':
-    flow/Platform.cpp:626:56: error: 'gnu_dev_major' was not declared in this scope
-       if(majorId == (unsigned int) gnu_dev_major(buf.st_dev) && minorId == (unsigned int) gnu_dev_minor(buf.st_dev)) {
-                                                            ^
-    flow/Platform.cpp:626:111: error: 'gnu_dev_minor' was not declared in this scope
-       if(majorId == (unsigned int) gnu_dev_major(buf.st_dev) && minorId == (unsigned int) gnu_dev_minor(buf.st_dev)) {
-                                                                                                                   ^
+    flow/Profiler.actor.cpp: In function 'uint64_t gettid()':
+    flow/Profiler.actor.cpp:56:17: error: ambiguating new declaration of 'uint64_t gettid()'
+      FILE* f;
+                     ^
+    In file included from /nix/store/4wy9j24psf9ny4di3anjs7yk2fvfb0gq-glibc-2.31-dev/include/unistd.h:1170:0,
+                     from ./flow/Platform.h:49,
+                     from ./flow/flow.h:40,
+                     from flow/Profiler.actor.cpp:39:
+    /nix/store/4wy9j24psf9ny4di3anjs7yk2fvfb0gq-glibc-2.31-dev/include/bits/unistd_ext.h:34:16: note: old declaration '__pid_t gettid()'
+     extern __pid_t gettid (void) __THROW;
+                    ^~~~~~
 ---
- pkgs/servers/foundationdb/patches/gcc-fixes.patch | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/servers/foundationdb/patches/gcc-fixes.patch | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/servers/foundationdb/patches/gcc-fixes.patch b/pkgs/servers/foundationdb/patches/gcc-fixes.patch
-index 7de056447969..7e591dd55f5f 100644
+index 7e591dd55f5f..a5c77d463fb5 100644
 --- a/pkgs/servers/foundationdb/patches/gcc-fixes.patch
 +++ b/pkgs/servers/foundationdb/patches/gcc-fixes.patch
-@@ -67,10 +67,18 @@ index b485a8495..82541d439 100644
-  FlowKnobs const* FLOW_KNOBS = new FlowKnobs();
-  
- diff --git a/flow/Platform.cpp b/flow/Platform.cpp
--index 69dac889a..69b86d4ff 100644
-+index 69dac889a..62bda9edb 100644
- --- a/flow/Platform.cpp
- +++ b/flow/Platform.cpp
--@@ -623,7 +623,7 @@ void getDiskStatistics(std::string const& directory, uint64_t& currentIOs, uint6
-+@@ -40,6 +40,7 @@
-+ #include <algorithm>
+@@ -87,6 +87,19 @@ index 69dac889a..62bda9edb 100644
+  			std::string ignore;
+  			uint64_t rd_ios;	/* # of reads completed */
+  			//	    This is the total number of reads completed successfully.
++diff --git a/flow/Profiler.actor.cpp b/flow/Profiler.actor.cpp
++index 27af613e6..69f38c237 100644
++--- a/flow/Profiler.actor.cpp
+++++ b/flow/Profiler.actor.cpp
++@@ -35,8 +35,6 @@
 + 
-+ #include <sys/types.h>
-++#include <sys/sysmacros.h>
-+ #include <time.h>
-+ #include <sys/stat.h>
-+ #include <fcntl.h>
-+@@ -623,7 +624,7 @@ void getDiskStatistics(std::string const& directory, uint64_t& currentIOs, uint6
-  		unsigned int minorId;
-  		disk_stream >> majorId;
-  		disk_stream >> minorId;
++ extern volatile int profilingEnabled;
++ 
++-static uint64_t gettid() { return syscall(__NR_gettid); }
++-
++ struct SignalClosure {
++ 	void (* func)(int, siginfo_t*, void*, void*);
++ 	void *userdata;
+ diff --git a/flow/TDMetric.actor.h b/flow/TDMetric.actor.h
+ index 5421b83b5..711a96093 100755
+ --- a/flow/TDMetric.actor.h
