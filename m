@@ -1,32 +1,40 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildsrht: 0.62.6 -> 0.63.4
-Date: Sun, 11 Oct 2020 13:57:39 +0000
-Message-ID: <100240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildsrht: 0.62.6 -> 0.63.4
+Date: Sun, 11 Oct 2020 13:57:40 +0000
+Message-ID: <100240.patch.84c37c7a7cc8@nixpkgs.nixlore.dev>
+In-Reply-To: <100240@nixpkgs.nixlore.dev>
+References: <100240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100240/commits/84c37c7a7cc8e091505a0b9c01429c1f8bdd1842
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Package bumping.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100240
-base-commit: 77143fc628c051b0cfea25d17895c8d87a12bf92
+ pkgs/applications/version-management/sourcehut/builds.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/sourcehut/builds.nix b/pkgs/applications/version-management/sourcehut/builds.nix
+index 76103eba8af5..e5fc7c338604 100644
+--- a/pkgs/applications/version-management/sourcehut/builds.nix
++++ b/pkgs/applications/version-management/sourcehut/builds.nix
+@@ -4,7 +4,7 @@
+ , srht, redis, celery, pyyaml, markdown }:
+ 
+ let
+-  version = "0.62.6";
++  version = "0.63.4";
+ 
+   buildWorker = src: buildGoModule {
+     inherit src version;
+@@ -19,7 +19,7 @@ in buildPythonPackage rec {
+   src = fetchgit {
+     url = "https://git.sr.ht/~sircmpwn/builds.sr.ht";
+     rev = version;
+-    sha256 = "1vSUcqYyOitfGaSZVOj5vkmoiAvQbTHgiDVSV5qJLyQ=";
++    sha256 = "1w3rb685nqg2h0k3ag681svc400si9r1gy0sdim3wa2qh8glbqni";
+   };
+ 
+   nativeBuildInputs = srht.nativeBuildInputs;
