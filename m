@@ -1,37 +1,31 @@
 From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] sudo: add the nixosTest to passthru.tests
-Date: Sun, 11 Oct 2020 11:34:02 +0000
-Message-ID: <100228.patch.eb9bcfe300b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] sudo: add myself as secondary maintainer
+Date: Sun, 11 Oct 2020 11:34:03 +0000
+Message-ID: <100228.patch.fb1b32adc861@nixpkgs.nixlore.dev>
 In-Reply-To: <100228@nixpkgs.nixlore.dev>
 References: <100228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100228/commits/eb9bcfe300b3bfcc611f04ee85bbeeffddc8bfa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100228/commits/fb1b32adc861d28da63a2c7e0149b0348402418d
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/sudo/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/tools/security/sudo/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
-index 3cc9039a8f03..cf43b73eb7df 100644
+index cf43b73eb7df..8ba10f66396d 100644
 --- a/pkgs/tools/security/sudo/default.nix
 +++ b/pkgs/tools/security/sudo/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, coreutils, pam, groff, sssd
-+{ stdenv, fetchurl, coreutils, pam, groff, sssd, nixosTests
- , sendmailPath ? "/run/wrappers/bin/sendmail"
- , withInsults ? false
- , withSssd ? false
-@@ -61,6 +61,8 @@ stdenv.mkDerivation rec {
-     rm -f $out/share/doc/sudo/ChangeLog
-     '';
+@@ -78,7 +78,7 @@ stdenv.mkDerivation rec {
  
-+  passthru.tests = { inherit (nixosTests) sudo; };
-+
-   meta = {
-     description = "A command to run commands as root";
+     license = "https://www.sudo.ws/sudo/license.html";
  
+-    maintainers = [ stdenv.lib.maintainers.eelco ];
++    maintainers = with stdenv.lib.maintainers; [ eelco delroth ];
+ 
+     platforms = stdenv.lib.platforms.linux;
+   };
