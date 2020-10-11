@@ -1,38 +1,36 @@
-From: "Nicolas Berbiche" <nicolas@normie.dev>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cagebreak: 1.4.2 -> 1.4.3
-Date: Sun, 11 Oct 2020 19:08:34 +0000
-Message-ID: <100271.patch.b1296f401d54@nixpkgs.nixlore.dev>
-In-Reply-To: <100271@nixpkgs.nixlore.dev>
-References: <100271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.cocotb: fix tests, 1.3.1 -> 1.3.2
+Date: Sun, 11 Oct 2020 19:10:33 +0000
+Message-ID: <100272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100271/commits/b1296f401d541c525ff6d541bd73fefa9043a4a0
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100272
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/cagebreak/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+ZHF: #97479
 
-diff --git a/pkgs/applications/window-managers/cagebreak/default.nix b/pkgs/applications/window-managers/cagebreak/default.nix
-index 7be643a23571..7464fc1b749b 100644
---- a/pkgs/applications/window-managers/cagebreak/default.nix
-+++ b/pkgs/applications/window-managers/cagebreak/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cagebreak";
--  version = "1.4.2";
-+  version = "1.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "project-repo";
-     repo = "cagebreak";
-     rev = version;
--    hash = "sha256-+Ww1rsUR7qe/BixLPR8GiRc3C6QmpLzWpT2wym8b4/M=";
-+    hash = "sha256-iMoj++yjGK4hn3C675QntBYcsoBx0lEjjCM8fdvRJYo=";
-   };
- 
-   nativeBuildInputs = [ meson ninja pkg-config wayland scdoc makeWrapper ];
+A bump to our icarus verilog (just "`verilog`" for some reason) broke an expected-failure test because of a fix contained in it. Disable those tests (using an ugly hack). Reported @ https://github.com/cocotb/cocotb/issues/2121.
+
+While we're at it, bump to 1.3.2.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100272
+base-commit: e2064ae54263bd3fbe2296ae54c87b6818dd1ac1
