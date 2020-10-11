@@ -1,41 +1,39 @@
-From: "p-h" <p-h@users.noreply.github.com>
+From: =?utf-8?q?Philippe_H=C3=BCrlimann?= <p@hurlimann.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pystemd: 0.6.0 -> 0.8.0
-Date: Sun, 11 Oct 2020 17:34:02 +0000
-Message-ID: <100263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pystemd: 0.6.0 -> 0.8.0
+Date: Sun, 11 Oct 2020 17:34:03 +0000
+Message-ID: <100263.patch.ea34b5d333c9@nixpkgs.nixlore.dev>
+In-Reply-To: <100263@nixpkgs.nixlore.dev>
+References: <100263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100263/commits/ea34b5d333c9e42e4cccca8226f068e51ec657c8
 X-GitHub-Login: p-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is my first PR. Let me know if I made a mistake.
-
-ZHF: #97479
-
-###### Motivation for this change
-
-- pystemd is outdated
-- 0.6 doesn't work on python3.8+
-
-###### Things done
-
-- updated to new package version
-- set minimum python version to 3.4
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100263
-base-commit: 2cdd6d14559d4245ca122c5e05848ef903784e13
+ pkgs/development/python-modules/pystemd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pystemd/default.nix b/pkgs/development/python-modules/pystemd/default.nix
+index 0164b393493d..1ff26ffa37ba 100644
+--- a/pkgs/development/python-modules/pystemd/default.nix
++++ b/pkgs/development/python-modules/pystemd/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python.pkgs.buildPythonPackage rec {
+   pname = "pystemd";
+-  version = "0.6.0";
++  version = "0.8.0";
+   src = python.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "054a3ni71paqa1xa786840z3kjixcgyqdbscyq8nfxp3hwn0gz5i";
++    sha256 = "0wlrid2xd73dmzl4m0jgg6cqmkx3qs9v9nikvwxd8a5b8chf9hna";
+   };
+ 
+-  disabled = !python.pkgs.isPy3k;
++  disabled = python.pythonOlder "3.4";
+ 
+   buildInputs = [ systemd ];
+ 
