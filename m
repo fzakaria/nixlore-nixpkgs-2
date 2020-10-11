@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/tools: add desktopConfiguration option (to seed configuration into configuration.nix)
-Date: Sun, 11 Oct 2020 07:50:28 +0000
-Message-ID: <100199.rc502880080@nixpkgs.nixlore.dev>
-In-Reply-To: <100199.patch.99d511124620@nixpkgs.nixlore.dev>
-References: <100199@nixpkgs.nixlore.dev> <100199.patch.99d511124620@nixpkgs.nixlore.dev>
+Date: Sun, 11 Oct 2020 07:51:44 +0000
+Message-ID: <100199.rc502880192@nixpkgs.nixlore.dev>
+In-Reply-To: <100199.rc502880080@nixpkgs.nixlore.dev>
+References: <100199@nixpkgs.nixlore.dev> <100199.rc502880080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100199#discussion_r502880080
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100199#discussion_r502880192
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      description = ''
 > +        Text to preseed tho desktop configuration that <literal>nixos-generate-config</literal>
 
-tho?
+rite tho. will fix
