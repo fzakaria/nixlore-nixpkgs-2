@@ -1,23 +1,49 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amber-theme: 3.36-1 -> 3.36-2
-Date: Mon, 12 Oct 2020 17:10:20 +0000
-Message-ID: <100200.r506788943@nixpkgs.nixlore.dev>
-In-Reply-To: <100200@nixpkgs.nixlore.dev>
-References: <100200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.perfplot: 0.5.0 -> 0.8.4, fix build by packaging new dependencies
+Date: Mon, 12 Oct 2020 17:13:28 +0000
+Message-ID: <100168.rc503429357@nixpkgs.nixlore.dev>
+In-Reply-To: <100168.rc502854555@nixpkgs.nixlore.dev>
+References: <100168@nixpkgs.nixlore.dev> <100168.rc502854555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100200#pullrequestreview-506788943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100168#discussion_r503429357
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/dufte/default.nix b/pkgs/development/python-modules/dufte/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  };
+> +  format = "pyproject";
+> +
+> +  propagatedBuildInputs = [
+> +    importlib-metadata
+> +    matplotlib
+> +    numpy
+> +  ];
 
-LGTM
+a lot of them do
+```
+[10:13:08] jon@nixos ~/projects/nixpkgs/pkgs/development/python-modules (backport-python-dask)
+$ rg "then null"
+enum34/default.nix
+8:if pythonAtLeast "3.4" then null else buildPythonPackage rec {
 
-Result of nixpkgs-review pr 100200 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+ipaddress/default.nix
+8:if (pythonAtLeast "3.3") then null else buildPythonPackage rec {
 
-- amber-theme
+backports_shutil_get_terminal_size/default.nix
+8:if !(pythonOlder "3.3") then null else buildPythonPackage {
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+cffi/default.nix
+3:if isPyPy then null else buildPythonPackage rec {
+
+functools32/default.nix
+7:if isPy3k then null else buildPythonPackage rec {
+
+backports_lzma/default.nix
+10:if !(pythonOlder "3.3") then null else buildPythonPackage rec {
+```
+but it still causes failure for some https://github.com/NixOS/nixpkgs/pull/100017
