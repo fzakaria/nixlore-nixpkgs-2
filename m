@@ -1,15 +1,23 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnsdist: use upstream systemd unit
-Date: Mon, 12 Oct 2020 19:20:34 +0000
-Message-ID: <100060.merged.1602530434@nixpkgs.nixlore.dev>
-In-Reply-To: <100060@nixpkgs.nixlore.dev>
-References: <100060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bees: 0.6.2 -> 0.6.3
+Date: Mon, 12 Oct 2020 19:41:45 +0000
+Message-ID: <100257.rc503496074@nixpkgs.nixlore.dev>
+In-Reply-To: <100257.rc503336767@nixpkgs.nixlore.dev>
+References: <100257@nixpkgs.nixlore.dev> <100257.rc503336767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100060
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100257#discussion_r503496074
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b6fc07d15469c774873e75d9497a1bb00e97338.
+> diff --git a/pkgs/tools/filesystems/bees/default.nix b/pkgs/tools/filesystems/bees/default.nix
+> @@ -13,7 +13,7 @@ let
+>        owner = "Zygo";
+>        repo = "bees";
+>        rev = "v${version}";
+> -      inherit sha256;
+> +      inherit hash;
+
+Done, thanks.
