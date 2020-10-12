@@ -1,25 +1,21 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todosrht: 0.61.11 -> 0.62.1
-Date: Mon, 12 Oct 2020 08:18:29 +0000
-Message-ID: <100248.c706961024@nixpkgs.nixlore.dev>
-In-Reply-To: <100248@nixpkgs.nixlore.dev>
-References: <100248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sndio: use multiple outputs
+Date: Mon, 12 Oct 2020 08:26:46 +0000
+Message-ID: <100197.c706966017@nixpkgs.nixlore.dev>
+In-Reply-To: <100197@nixpkgs.nixlore.dev>
+References: <100197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100248#issuecomment-706961024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100197#issuecomment-706966017
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> +1 at what @eadwu says regarding `buildGoModule` and required manual intervention to capture the hashes.
+But sndio is only 460Kb. multiple outputs _can_ cause issues1, and in this case I'm afraid it doesn't worth the risk / benefit.
 
-Here's an ugly way to get vendorSha256 in a script:
-
-https://github.com/NixOS/nixpkgs/blob/62e614262ad4b9df3d40693350f516794e95ecda/pkgs/servers/gotify/update.sh#L32-L38
-
-Though I know it's possible to use `nix-prefetch --expr` somehow..
-
-> Ah, another reason was because `buildGoModule` was a fixed output derivation, which I didn't include into the update script by default, which would cause problems if not changed sometimes.
-
-`buildGoModule` will stay a fixed output derivation for a long time to my estimate, it shouldn't block your convenience.
+1: Consider for instance:
+```
+$ git grep 'fix_pkgconfig_includedir\.patch' pkgs/development/libraries/gstreamer/
+```
+Though there it's a different build system, but still. See discussion: https://discourse.nixos.org/t/could-weve-implemented-multi-output-packages-better/6597/
