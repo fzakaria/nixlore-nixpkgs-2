@@ -1,19 +1,21 @@
-From: "BK1603" <BK1603@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_5_7: added ext4 swap fix patch to the kernel
-Date: Mon, 12 Oct 2020 09:42:27 +0000
-Message-ID: <99915.c707009127@nixpkgs.nixlore.dev>
-In-Reply-To: <99915@nixpkgs.nixlore.dev>
-References: <99915@nixpkgs.nixlore.dev>
+Subject: Re: GitHub Actions to replace grahamofborg-eval
+Date: Mon, 12 Oct 2020 10:10:37 +0000
+Message-ID: <99722.c707024968@nixpkgs.nixlore.dev>
+In-Reply-To: <99722@nixpkgs.nixlore.dev>
+References: <99722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99915#issuecomment-707009127
-X-GitHub-Login: BK1603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99722#issuecomment-707024968
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There exists [this bug](https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1894910), but I don't know if the same patch would fix it.
+Looking at those graphs evaluations can take 15GB, while github actions runners have 7GB of memory.
 
-**EDIT:** I think this has been fixed in the kernel itself? [Here](https://code.launchpad.net/~raharper/curtin/+git/curtin/+merge/390491) is the merge request. Also I see no other reports for this bug. The 5.7 was reported a lot more times and at a lot of places, (say the arch forums apart from the ubuntu bugs and the kernel mailing list.)
+I see a couple of ways out though:
 
-**EDIT2:** Just updated to 5.8 and allocating a swapfile using `fallocate` and using it for swap works.
+- we could use swap since it's SSD
+- it's on github roadmap to be able to pick machine size
+- we could evaluate parts of nixpkgs/NixOS in different jobs
