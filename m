@@ -1,25 +1,21 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 94: vault-1.5.4: 1 advisory
-Date: Mon, 12 Oct 2020 09:07:06 +0000
-Message-ID: <100326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] A bunch of updates
+Date: Mon, 12 Oct 2020 09:11:13 +0000
+Message-ID: <100193.r506435734@nixpkgs.nixlore.dev>
+In-Reply-To: <100193@nixpkgs.nixlore.dev>
+References: <100193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100326
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100193#pullrequestreview-506435734
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=vault&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=vault+in%3Apath&type=Code)
+Approved.
 
-* [ ] [CVE-2015-5711](https://nvd.nist.gov/vuln/detail/CVE-2015-5711) (nixos-unstable)
+I personally would have left out the re-wrapping of documentation lines and I disagree that the `repo = pname` changes are an improvement, but there's no real consensus there and it's not important.
 
-Scanned versions: nixos-unstable: 420f89ceb26.
+Looks good to me. Thanks!
 
-Cc @lnl7
-Cc @offlinehacker
-Cc @pradeepchhetri
-Cc @rushmorem
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/100326
+Reviewed-by: timokau <timokau@users.noreply.github.com>
