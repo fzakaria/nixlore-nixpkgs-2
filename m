@@ -1,29 +1,24 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.cpupower-gui: init at 1.0.0
-Date: Mon, 12 Oct 2020 13:43:39 +0000
-Message-ID: <100120.rc503305651@nixpkgs.nixlore.dev>
-In-Reply-To: <100120.rc502991456@nixpkgs.nixlore.dev>
-References: <100120@nixpkgs.nixlore.dev> <100120.rc502991456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amfora: Add desktop file
+Date: Mon, 12 Oct 2020 13:44:35 +0000
+Message-ID: <100294.rc503306279@nixpkgs.nixlore.dev>
+In-Reply-To: <100294.patch.aff9d6fcc766@nixpkgs.nixlore.dev>
+References: <100294@nixpkgs.nixlore.dev> <100294.patch.aff9d6fcc766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120#discussion_r503305651
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100294#discussion_r503306279
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/cpupower/gui.nix b/pkgs/os-specific/linux/cpupower/gui.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    patchShebangs ./build-aux/meson/postinstall.py
-> +  '';
-> +
-> +  # Polkit rules aren't installed and we need them to authorize users via polkit
-> +  # we refer to this file in the corresponding nixos module
+> diff --git a/pkgs/applications/networking/browsers/amfora/default.nix b/pkgs/applications/networking/browsers/amfora/default.nix
+> @@ -13,6 +13,12 @@ buildGoModule rec {
+>  
+>    vendorSha256 = "10f3bh3r3jc1185r8r1ihg8rprdpl8qwg5b6wqwsda96ydkbpi2b";
+>  
 > +  postInstall = ''
-> +    mkdir ${placeholder "out"}/share/polkit-1/rules/
-> +    cp ../data/polkit/cpupower-gui.rules ${placeholder "out"}/share/polkit-1/rules
+> +    mkdir -p $out/share/applications
+> +    sed -i "s:amfora:$out/bin/amfora:" amfora.desktop
 
-Ah thanks! This explains why it was intermittently working.
-Today after a system reboot all seems to be working fine with the version in the pull request.
-@vagnum08 thanks for the update. Looking forward to 0.9.0.
+Why you need full path to amfora in `Exec`?
