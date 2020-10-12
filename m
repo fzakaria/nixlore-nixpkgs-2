@@ -1,27 +1,27 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: init at 0.11.0
-Date: Mon, 12 Oct 2020 23:01:10 +0000
-Message-ID: <99407.rc503576045@nixpkgs.nixlore.dev>
-In-Reply-To: <99407.patch.aa7a16a72f16@nixpkgs.nixlore.dev>
-References: <99407@nixpkgs.nixlore.dev> <99407.patch.aa7a16a72f16@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starboard: init at 0.4.0
+Date: Mon, 12 Oct 2020 23:05:03 +0000
+Message-ID: <99412.rc503577107@nixpkgs.nixlore.dev>
+In-Reply-To: <99412.patch.fa4c32628d84@nixpkgs.nixlore.dev>
+References: <99412@nixpkgs.nixlore.dev> <99412.patch.fa4c32628d84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99407#discussion_r503576045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99412#discussion_r503577107
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/applications/networking/cluster/starboard/default.nix b/pkgs/applications/networking/cluster/starboard/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
+> +    "-s"
+> +    "-w"
+> +    "-X main.version=v${version}"
+> +  ];
+> +
 > +  meta = with stdenv.lib; {
-> +    description = "A Simple and Comprehensive Vulnerability Scanner for Containers, Suitable for CI.";
+> +    description = "Kubernetes-native security tool kit.";
 > +    longDescription = ''
-> +      Trivy is a simple and comprehensive vulnerability scanner for containers and other artifacts.
-> +      A software vulnerability is a glitch, flaw, or weakness present in the software or in an Operating System.
-> +      Trivy detects vulnerabilities of OS packages (Alpine, RHEL, CentOS, etc.) and application dependencies (Bundler, Composer, npm, yarn, etc.).
-> +    '';
-> +    homepage = src.meta.homepage;
 
-What??
+Fit the longDescription within the 80 characters limit.
