@@ -1,22 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bees: 0.6.2 -> 0.6.3
-Date: Mon, 12 Oct 2020 19:53:32 +0000
-Message-ID: <100257.rc503501531@nixpkgs.nixlore.dev>
-In-Reply-To: <100257.patch.104322f04d31@nixpkgs.nixlore.dev>
-References: <100257@nixpkgs.nixlore.dev> <100257.patch.104322f04d31@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zegrapher: init at 3.1.1
+Date: Mon, 12 Oct 2020 19:54:36 +0000
+Message-ID: <100357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100257#discussion_r503501531
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100357
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/bees/default.nix b/pkgs/tools/filesystems/bees/default.nix
-> @@ -58,7 +55,7 @@ let
->  
->  in
->  
-> -runCommand "bees-service-${version}" {
+###### Motivation for this change
 
-Hm, I wonder what the point of this was. This would explain why it was outside of stdenv.mkDerivation.
+ZeGrapher is a graph plotter.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100357
+base-commit: 399a2ab9542d95623f4097b501f01523c04513b4
