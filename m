@@ -1,25 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sengaya" <sengaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] python3Packages.cocotb: fix tests, 1.3.1 -> 1.3.2
-Date: Mon, 12 Oct 2020 19:08:31 +0000
-Message-ID: <100353.r506854449@nixpkgs.nixlore.dev>
-In-Reply-To: <100353@nixpkgs.nixlore.dev>
-References: <100353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.rich: init at 8.0.0
+Date: Mon, 12 Oct 2020 19:09:26 +0000
+Message-ID: <100273.rc503482873@nixpkgs.nixlore.dev>
+In-Reply-To: <100273.rc503335413@nixpkgs.nixlore.dev>
+References: <100273@nixpkgs.nixlore.dev> <100273.rc503335413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100353#pullrequestreview-506854449
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100273#discussion_r503482873
+X-GitHub-Login: sengaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  postPatch = ''
+> +   sed -i 's/setuptools.setup(name="rich")/setuptools.setup(name="rich", packages=setuptools.find_packages())/g' setup.py
+> +  '';
+> +
+> +  propagatedBuildInputs = [ typing-extensions pygments recommonmark colorama ];
+> +
+> +  checkInputs = [ pytest pytestcov ];
 
-LGTM
-
-Result of nixpkgs-review pr 100353 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- python27Packages.cocotb
-- python37Packages.cocotb
-- python38Packages.cocotb
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Thanks for the feedback. This is the command called: [`pytest --cov-report term-missing --cov=rich tests/ -vv`](https://github.com/willmcgugan/rich/blob/master/Makefile#L2). I guess the `-vv` can be omitted as well? I'll update the PR.
