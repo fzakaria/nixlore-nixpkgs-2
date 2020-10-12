@@ -1,13 +1,13 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.cpupower-gui: init at 1.0.0
-Date: Mon, 12 Oct 2020 01:31:49 +0000
-Message-ID: <100120.rc502997203@nixpkgs.nixlore.dev>
+Date: Mon, 12 Oct 2020 01:33:19 +0000
+Message-ID: <100120.rc502997447@nixpkgs.nixlore.dev>
 In-Reply-To: <100120.rc502984530@nixpkgs.nixlore.dev>
 References: <100120@nixpkgs.nixlore.dev> <100120.rc502984530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120#discussion_r502997203
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120#discussion_r502997447
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +  config = mkIf cfg.enable {
 > +    environment.systemPackages = [ pkgs.linuxPackages.cpupower-gui ];
 
-I get `attribute 'linuxPackages' missing` with `config` instead of `pkgs`.
+oops, the option is:
+```
+boot.kernelPackages
+```
+so you want to reference
+```
+config.boot.kernelPackages.cpupower-gui
+```
