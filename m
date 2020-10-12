@@ -1,15 +1,19 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "SuprDewd" <SuprDewd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_tamarin-prover:_1.4.1_=E2=86=92_1.6.0?=
-Date: Mon, 12 Oct 2020 23:00:33 +0000
-Message-ID: <100148.c707386825@nixpkgs.nixlore.dev>
-In-Reply-To: <100148@nixpkgs.nixlore.dev>
-References: <100148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-play-music-desktop-player: copy icons
+Date: Mon, 12 Oct 2020 23:06:02 +0000
+Message-ID: <100186.r506967705@nixpkgs.nixlore.dev>
+In-Reply-To: <100186@nixpkgs.nixlore.dev>
+References: <100186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100148#issuecomment-707386825
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100186#pullrequestreview-506967705
+X-GitHub-Login: SuprDewd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Feel free to merge at your own leisure.
+Approved.
+
+LGTM
+
+Reviewed-by: SuprDewd <SuprDewd@users.noreply.github.com>
