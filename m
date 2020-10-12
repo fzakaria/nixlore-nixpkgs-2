@@ -1,27 +1,30 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.cpupower-gui: init at 1.0.0
-Date: Mon, 12 Oct 2020 03:28:48 +0000
-Message-ID: <100120.rc503020424@nixpkgs.nixlore.dev>
-In-Reply-To: <100120.rc503019743@nixpkgs.nixlore.dev>
-References: <100120@nixpkgs.nixlore.dev> <100120.rc503019743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.scrapy: 2.3.0 -> 2.4.0
+Date: Mon, 12 Oct 2020 03:33:55 +0000
+Message-ID: <100283.r506272340@nixpkgs.nixlore.dev>
+In-Reply-To: <100283@nixpkgs.nixlore.dev>
+References: <100283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120#discussion_r503020424
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100283#pullrequestreview-506272340
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/cpupower-gui.nix b/nixos/modules/services/desktops/cpupower-gui.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +      '';
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    environment.systemPackages = [ config.boot.kernelPackages.cpupower-gui ];
-> +    services.dbus.packages = [ pkgs.linuxPackages.cpupower-gui ];
-> +    systemd.packages = [ pkgs.linuxPackages.cpupower-gui ];
+Approved.
 
-sorry, done now
+LGTM
+
+Result of nixpkgs-review pr 100283 [1](https://github.com/Mic92/nixpkgs-review)  8 packages failed to build:
+
+- python37Packages.scrapy
+- python37Packages.scrapy-deltafetch
+- python37Packages.scrapy-fake-useragent
+- python37Packages.scrapy-splash
+- python38Packages.scrapy
+- python38Packages.scrapy-deltafetch
+- python38Packages.scrapy-fake-useragent
+- python38Packages.scrapy-splash
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
