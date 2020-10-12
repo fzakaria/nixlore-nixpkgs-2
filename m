@@ -1,19 +1,31 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] perlPackages.AppMusicChordPro: init at 0.977
-Date: Mon, 12 Oct 2020 14:09:10 +0000
-Message-ID: <100295.r506620077@nixpkgs.nixlore.dev>
-In-Reply-To: <100295@nixpkgs.nixlore.dev>
-References: <100295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gofer: init at 2.30b
+Date: Mon, 12 Oct 2020 14:09:42 +0000
+Message-ID: <100171.rc503322255@nixpkgs.nixlore.dev>
+In-Reply-To: <100171@nixpkgs.nixlore.dev>
+References: <100171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100295#pullrequestreview-506620077
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100171#discussion_r503322255
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/gofer/default.nix b/pkgs/development/compilers/gofer/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  makeFlags = [ "CFLAGS=-O2" ];
+> +
+> +  patchPhase = ''
+> +    substituteInPlace prelude.h --replace 'malloc.h' 'stdlib.h'
+> +  '';
+> +
+> +  installPhase = ''
 
-Hi @tdroxler and welcome to the NixOS project!
-
-`0.977` is available on CPAN, so please update to the latest version. I've added a few comments to this review.
+I would suggest:
+```nix
+  installPhase = ''
+    install -Dm755 gofc goferc -t $out/bin
+  '';
