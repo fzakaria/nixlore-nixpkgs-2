@@ -1,37 +1,79 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] JuliaMono font
-Date: Mon, 12 Oct 2020 09:53:24 +0000
-Message-ID: <100327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] JuliaMono font
+Date: Mon, 12 Oct 2020 09:53:25 +0000
+Message-ID: <100327.patch.3f545482c65b@nixpkgs.nixlore.dev>
+In-Reply-To: <100327@nixpkgs.nixlore.dev>
+References: <100327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100327/commits/3f545482c65be45066b07b876fef8739a33c6fba
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-JuliaMono is a monospace font that optimized for unicode and Julia but is just as useful in FP languages like Haskell, PureScript, and Agda as well as Dhall.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Additionally, I've subscribed to the release of the font via GitHub as well as via RSS.
-
-Fixes #100328
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100327
-base-commit: 3d99082818a43e7b85aeaafcc81a81ca58a0f0e5
+ maintainers/maintainer-list.nix       |  6 +++++
+ pkgs/data/fonts/juliamono/default.nix | 36 +++++++++++++++++++++++++++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/data/fonts/juliamono/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index dc92712e4503..7ee02e6f1fdc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8677,6 +8677,12 @@
+     githubId = 9853194;
+     name = "Philipp Bartsch";
+   };
++  toastal = {
++    email = "toastal+nix@protonmail.com";
++    github = "toastal";
++    githubId = 561087;
++    name = "toastal";
++  };
+   tobim = {
+     email = "nix@tobim.fastmail.fm";
+     github = "tobim";
+diff --git a/pkgs/data/fonts/juliamono/default.nix b/pkgs/data/fonts/juliamono/default.nix
+new file mode 100644
+index 000000000000..ad9a8a035013
+--- /dev/null
++++ b/pkgs/data/fonts/juliamono/default.nix
+@@ -0,0 +1,36 @@
++{ lib, fetchzip }:
++
++let
++  version = "0.019";
++
++in fetchzip rec {
++  name = "juliamono-${version}";
++
++  url = "https://github.com/cormullion/juliamono/releases/download/v${version}/JuliaMono.tar.gz";
++
++  postFetch = ''
++    mkdir -p $out/share/fonts/truetype
++    tar -xzvf $downloadedFile
++    install -m444 -Dt $out/share/fonts/truetype *.ttf
++  '';
++  sha256 = "1s21vjdyfbwki73sxw1bdiqs8y2s6xkra4hsgl3lz6r921z0rgh6";
++
++  meta = with lib; {
++    homepage = "https://juliamono.netlify.app/";
++    description = "monospaced font for scientific and technical computing";
++    longDescription = ''
++      JuliaMono is a monospaced typeface designed for programming in the Julia Programming Language and in other text editing environments that require a wide range of specialist and technical Unicode characters. It was intended as an experiment to be presented at the 2020 JuliaCon conference in Lisbon, Portugal (which of course didn’t happen).
++
++      JuliaMono is:
++
++      - free
++      - distributed with a liberal licence
++      - suitable for scientific and technical programming as well as for general purpose hacking
++      - easy to use, simple, friendly, and approachable
++    '';
++    license = licenses.ofl;
++    maintainers = with maintainers; [ toastal ];
++    platforms = platforms.all;
++  };
++}
++
