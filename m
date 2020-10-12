@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.paco:_4.0.0_=E2=86=92_4.0.2?=
-Date: Mon, 12 Oct 2020 07:41:46 +0000
-Message-ID: <99652.merged.1602488506@nixpkgs.nixlore.dev>
-In-Reply-To: <99652@nixpkgs.nixlore.dev>
-References: <99652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smos: init at 0.1.0
+Date: Mon, 12 Oct 2020 08:07:39 +0000
+Message-ID: <99713.c706954988@nixpkgs.nixlore.dev>
+In-Reply-To: <99713@nixpkgs.nixlore.dev>
+References: <99713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99652
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99713#issuecomment-706954988
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 423dd60f079d1aa6caa57694f120df3adc270520.
+Trying to get rid of this seemingly unrelated eval error.
