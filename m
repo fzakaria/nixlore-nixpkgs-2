@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "IslandUsurper" <IslandUsurper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/modules/security/rngd: Disable by default
-Date: Sun, 11 Oct 2020 18:50:33 +0000
-Message-ID: <96092.c706750506@nixpkgs.nixlore.dev>
-In-Reply-To: <96092@nixpkgs.nixlore.dev>
-References: <96092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lbry: init at 0.48.2
+Date: Mon, 12 Oct 2020 13:34:45 +0000
+Message-ID: <96368.c707123740@nixpkgs.nixlore.dev>
+In-Reply-To: <96368@nixpkgs.nixlore.dev>
+References: <96368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96092#issuecomment-706750506
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96368#issuecomment-707123740
+X-GitHub-Login: IslandUsurper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @worldofpeace, and sorry for going silent: I've been pretty sick the last month+, and the workstation I installed NixOS on decided to just die.  (I'm currently RMAing the motherboard.  >_>')
+Ooh, thanks for the tip. I haven't been looking at the pre-releases.
