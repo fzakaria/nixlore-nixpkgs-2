@@ -1,27 +1,17 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.perfplot: 0.5.0 -> 0.8.4, fix build by packaging new dependencies
-Date: Mon, 12 Oct 2020 13:26:33 +0000
-Message-ID: <100168.r506617617@nixpkgs.nixlore.dev>
-In-Reply-To: <100168@nixpkgs.nixlore.dev>
-References: <100168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openorienteering-mapper: 0.9.3 -> 0.9.4
+Date: Mon, 12 Oct 2020 13:27:11 +0000
+Message-ID: <100258.c707119608@nixpkgs.nixlore.dev>
+In-Reply-To: <100258@nixpkgs.nixlore.dev>
+References: <100258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100168#pullrequestreview-506617617
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100258#issuecomment-707119608
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>     * [x]  Commits LGTM, though I don't see where the darwin fix comes in.
 
-* [x] Diff LGTM
-* [x] Commits LGTM
-* [x] Builds via ``nix-review`` on linux-86_64:
-
-```
-https://github.com/NixOS/nixpkgs/pull/100168
-6 packages built:
-python37Packages.dufte python37Packages.perfplot python37Packages.rich python38Packages.dufte python38Packages.perfplot python38Packages.rich
-```
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+It was broken on darwin with libsForQt514, changing to libsForQt5 solves the problem.
