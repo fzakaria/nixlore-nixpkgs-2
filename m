@@ -1,34 +1,50 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] pythonPackages.wxPython: fix build on darwin
-Date: Mon, 12 Oct 2020 18:47:31 +0000
-Message-ID: <100355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.wxPython: fix build on darwin
+Date: Mon, 12 Oct 2020 18:47:32 +0000
+Message-ID: <100355.patch.5e2fbfdd08f4@nixpkgs.nixlore.dev>
+In-Reply-To: <100355@nixpkgs.nixlore.dev>
+References: <100355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100355/commits/5e2fbfdd08f4d6cc3c92bd27de4836c023790d7d
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
-
-Backport of #99586
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 49b4cd546c7674bf1864718e758b6dda44ed109c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100355
-base-commit: 538aa99275c384dda5d5e8623c65c3d46bead701
+ .../development/python-modules/wxPython/3.0.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/wxPython/3.0.nix b/pkgs/development/python-modules/wxPython/3.0.nix
+index 98461dfb4044..dc15c1c01bee 100644
+--- a/pkgs/development/python-modules/wxPython/3.0.nix
++++ b/pkgs/development/python-modules/wxPython/3.0.nix
+@@ -37,10 +37,25 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [ pkgconfig ]
+     ++ (lib.optionals (!stdenv.isDarwin) [ wxGTK libX11 ])
+-    ++ (lib.optionals stdenv.isDarwin [ wxmac darwin.apple_sdk.frameworks.Cocoa ]);
++    ++ (lib.optionals stdenv.isDarwin [ wxmac ]);
+ 
+   buildInputs = [ ]
+     ++ (lib.optionals (!stdenv.isDarwin) [  (wxGTK.gtk) ])
++    ++ (lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
++      ApplicationServices
++      AudioToolbox
++      CFNetwork
++      Carbon
++      Cocoa
++      CoreGraphics
++      CoreServices
++      CoreText
++      DiskArbitration
++      IOKit
++      ImageIO
++      OpenGL
++      Security
++    ]))
+     ++ (lib.optional openglSupport pyopengl);
+ 
+   preConfigure = ''
