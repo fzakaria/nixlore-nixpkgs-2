@@ -1,15 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "minsky-1" <minsky-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] portmod: init at 2.0_beta7
-Date: Mon, 12 Oct 2020 17:31:44 +0000
-Message-ID: <98093.c707251942@nixpkgs.nixlore.dev>
-In-Reply-To: <98093@nixpkgs.nixlore.dev>
-References: <98093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] tensorflow: Fix compilation with numpy 1.19.x
+Date: Mon, 12 Oct 2020 21:43:32 +0000
+Message-ID: <98373.c707361131@nixpkgs.nixlore.dev>
+In-Reply-To: <98373@nixpkgs.nixlore.dev>
+References: <98373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98093#issuecomment-707251942
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98373#issuecomment-707361131
+X-GitHub-Login: minsky-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's an editor config issue - https://github.com/NixOS/nixpkgs/pull/98093/checks?check_run_id=1165438542
+Does this solution imply to uninstall numpy.1.19.1.x ?
+Thanks for the reply...
