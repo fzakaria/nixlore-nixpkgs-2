@@ -1,24 +1,21 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agdarsec: init at 0.4.1
-Date: Mon, 12 Oct 2020 18:07:03 +0000
-Message-ID: <100351.c707269361@nixpkgs.nixlore.dev>
-In-Reply-To: <100351@nixpkgs.nixlore.dev>
-References: <100351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kicad: add srcs parameter to allow configuring kicad versions
+Date: Mon, 12 Oct 2020 18:09:47 +0000
+Message-ID: <100066.r506819653@nixpkgs.nixlore.dev>
+In-Reply-To: <100066@nixpkgs.nixlore.dev>
+References: <100066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100351#issuecomment-707269361
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100066#pullrequestreview-506819653
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexarice You're right!
+Changes requested.
 
-```
-$ ls /nix/store/vrr50yf58l2k36vw9clm43hfahn7msfh-standard-library-1.3/src/Data/List/Any.*
-/nix/store/vrr50yf58l2k36vw9clm43hfahn7msfh-standard-library-1.3/src/Data/List/Any.agda
-$ cat /nix/store/vrr50yf58l2k36vw9clm43hfahn7msfh-standard-library-1.3/Everything.agda | grep List.Any
--- Data.List.Any.Membership instantiated with propositional equality,
-```
+Also, to be nice to everyone else, we should add release notes to rl-2103.xml (ideally in seperate commit from this one).
 
-It seems the everything file is generated incorrectly.
+The commit message of this "rename options commit" should mention also the fact that the defaults are not needed in `base.nix`, although it doesn't affect users directly.
+
+1 last round I promise!
