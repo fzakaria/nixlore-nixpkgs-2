@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xmonad: put the correct xmonad binary in PATH
-Date: Mon, 12 Oct 2020 12:49:16 +0000
-Message-ID: <100141.c707099844@nixpkgs.nixlore.dev>
-In-Reply-To: <100141@nixpkgs.nixlore.dev>
-References: <100141@nixpkgs.nixlore.dev>
+Subject: Re: 20.09 getting warnings from mandb
+Date: Mon, 12 Oct 2020 12:51:38 +0000
+Message-ID: <100288.c707101007@nixpkgs.nixlore.dev>
+In-Reply-To: <100288@nixpkgs.nixlore.dev>
+References: <100288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100141#issuecomment-707099844
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100288#issuecomment-707101007
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(fixed up a remnant from some early experimentation in the `nixos` test)
+I see this as well.
