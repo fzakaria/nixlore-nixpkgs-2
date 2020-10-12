@@ -1,29 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.rich: init at 8.0.0
-Date: Mon, 12 Oct 2020 17:20:59 +0000
-Message-ID: <100273.rc503432833@nixpkgs.nixlore.dev>
-In-Reply-To: <100273.rc503335413@nixpkgs.nixlore.dev>
-References: <100273@nixpkgs.nixlore.dev> <100273.rc503335413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claws-mail{,-gtk3}: 3.17.7->3.17.8 and refactoring
+Date: Mon, 12 Oct 2020 17:26:49 +0000
+Message-ID: <100143.r506793277@nixpkgs.nixlore.dev>
+In-Reply-To: <100143@nixpkgs.nixlore.dev>
+References: <100143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100273#discussion_r503432833
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100143#pullrequestreview-506793277
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  postPatch = ''
-> +   sed -i 's/setuptools.setup(name="rich")/setuptools.setup(name="rich", packages=setuptools.find_packages())/g' setup.py
-> +  '';
-> +
-> +  propagatedBuildInputs = [ typing-extensions pygments recommonmark colorama ];
-> +
-> +  checkInputs = [ pytest pytestcov ];
+The pros use [`lib.strings.enableFeature`](https://nixos.org/manual/nixpkgs/unstable/#function-library-lib.strings.enableFeature), but it's not that suprt important :). Unless, you would want to go all the way, and do something similar to what mpd does:
 
-seeing as the test suite is invoked through "make test", it may be required there.
+https://github.com/NixOS/nixpkgs/blob/62e614262ad4b9df3d40693350f516794e95ecda/pkgs/servers/mpd/default.nix#L35-L89
 
-However, it would probably be best to look at the command that `make test` is running, and just run it without coverage plugins.
+And use the word after `--disable-` as the attribute name.
+
+All of this requires more Nix experience which is not mandatory, but is encouraged :). See another example:
+
+https://github.com/doronbehar/nixpkgs/blob/c4ffa921a7ff5ef25f2ab867562fc29d76c622ef/pkgs/applications/radio/gnuradio/default.nix#L50
