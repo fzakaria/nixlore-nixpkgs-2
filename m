@@ -1,33 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lounge-gtk-theme: 1.22 -> 1.24
-Date: Mon, 12 Oct 2020 15:02:26 +0000
-Message-ID: <100338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lounge-gtk-theme: 1.22 -> 1.24
+Date: Mon, 12 Oct 2020 15:02:27 +0000
+Message-ID: <100338.patch.8eb2086f251c@nixpkgs.nixlore.dev>
+In-Reply-To: <100338@nixpkgs.nixlore.dev>
+References: <100338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100338/commits/8eb2086f251cc3cb2554acd3ef36360e2163083e
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [1.24](https://github.com/monday15/lounge-gtk-theme/releases)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100338
-base-commit: 7db09ea70a39f153536bc651984765e626a2ca1b
+ pkgs/data/themes/lounge/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/themes/lounge/default.nix b/pkgs/data/themes/lounge/default.nix
+index cda1a4e7d0b1..a62ff72db6f6 100644
+--- a/pkgs/data/themes/lounge/default.nix
++++ b/pkgs/data/themes/lounge/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lounge-gtk-theme";
+-  version = "1.22";
++  version = "1.24";
+ 
+   src = fetchFromGitHub {
+     owner = "monday15";
+     repo = pname;
+     rev = version;
+-    sha256 = "1y1wkfsv2zrxqcqr53lmr9743mvzcy4swi5j6sxmk1aykx6ccs1p";
++    sha256 = "0ima0aa5j296xn4y0d1zj6vcdrdpnihqdidj7bncxzgbnli1vazs";
+   };
+ 
+   nativeBuildInputs = [ meson ninja sassc gtk3 ];
