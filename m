@@ -1,36 +1,39 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pdns-recursor: 4.3.3 -> 4.3.4
-Date: Mon, 12 Oct 2020 14:51:40 +0000
-Message-ID: <100337.patch.84f841989917@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pdns-recursor: add nixos test to passthru.tests
+Date: Mon, 12 Oct 2020 14:51:41 +0000
+Message-ID: <100337.patch.75dd806963c0@nixpkgs.nixlore.dev>
 In-Reply-To: <100337@nixpkgs.nixlore.dev>
 References: <100337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100337/commits/84f841989917a1e9f8c1cfe8a2bed2b808670afc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100337/commits/75dd806963c03c3a6bdf8e2aae23791bc8a7d405
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/dns/pdns-recursor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/dns/pdns-recursor/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
-index 051e619af4e4..7d54f44d53c9 100644
+index 7d54f44d53c9..56a2a29c1cd4 100644
 --- a/pkgs/servers/dns/pdns-recursor/default.nix
 +++ b/pkgs/servers/dns/pdns-recursor/default.nix
-@@ -8,11 +8,11 @@ with stdenv.lib;
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, boost
++{ stdenv, fetchurl, pkgconfig, boost, nixosTests
+ , openssl, systemd, lua, luajit, protobuf
+ , enableProtoBuf ? false
+ }:
+@@ -28,6 +28,10 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "pdns-recursor";
--  version = "4.3.3";
-+  version = "4.3.4";
+   enableParallelBuilding = true;
  
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-recursor-${version}.tar.bz2";
--    sha256 = "020mx8mh6zrixkhsc2p1c2ccl9zfypay988jjxbk6ql020flig0b";
-+    sha256 = "1l98hdnki95rnpasxj3swm89xc5s2j4zhlybyqa9z7hdhcsnkp9q";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
++  passthru.tests = {
++    nixos = nixosTests.pdns-recursor;
++  };
++
+   meta = {
+     description = "A recursive DNS server";
+     homepage = "https://www.powerdns.com/";
