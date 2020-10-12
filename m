@@ -1,15 +1,15 @@
 From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnsdist: use upstream systemd unit
-Date: Mon, 12 Oct 2020 16:06:52 +0000
-Message-ID: <100060.r506748317@nixpkgs.nixlore.dev>
-In-Reply-To: <100060@nixpkgs.nixlore.dev>
-References: <100060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdns-recursor: 4.3.3 -> 4.3.4
+Date: Mon, 12 Oct 2020 16:11:28 +0000
+Message-ID: <100337.c707212709@nixpkgs.nixlore.dev>
+In-Reply-To: <100337@nixpkgs.nixlore.dev>
+References: <100337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100060#pullrequestreview-506748317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100337#issuecomment-707212709
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I should have done this but can you add the NixOS test to `passthru` here as well? Thank you.
