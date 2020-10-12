@@ -1,27 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.cpupower-gui: init at 1.0.0
-Date: Mon, 12 Oct 2020 15:33:01 +0000
-Message-ID: <100120.rc503375370@nixpkgs.nixlore.dev>
-In-Reply-To: <100120@nixpkgs.nixlore.dev>
-References: <100120@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/25] php: move extension derivations to separate dirs
+Date: Mon, 12 Oct 2020 15:36:02 +0000
+Message-ID: <100341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120#discussion_r503375370
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100341
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/cpupower/gui.nix b/pkgs/os-specific/linux/cpupower/gui.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +    wrapPythonProgramsIn $out/lib "$out $propagatedBuildInputs"
-> +
-> +    # NOTE The following may not be necessary in version 0.9.0+
-> +    # Remove unused pkla file
-> +    rm ${placeholder "out"}/var/lib/polkit-1/localauthority/10-vendor.d/org.rnd2.cpupower-gui.pkla
-> +    # And empty directories
-> +    rmdir -p --ignore-fail-on-non-empty ${placeholder "out"}/var/lib/polkit-1/localauthority/10-vendor.d
-> +  '';
+###### Motivation for this change
+More cleaning up, also adding the new folder to the codeowners for the team
 
-throughout here you used `placeholder out` in the phases, and this really isn't needed in the phases and you can safely use `$out` in the particular expression
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100341
+base-commit: 7db09ea70a39f153536bc651984765e626a2ca1b
