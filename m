@@ -1,24 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.rich: init at 8.0.0
-Date: Mon, 12 Oct 2020 02:49:12 +0000
-Message-ID: <100273.rc503012269@nixpkgs.nixlore.dev>
-In-Reply-To: <100273.patch.d81c52bd167b@nixpkgs.nixlore.dev>
-References: <100273@nixpkgs.nixlore.dev> <100273.patch.d81c52bd167b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.scrapy: 2.3.0 -> 2.4.0
+Date: Mon, 12 Oct 2020 02:59:06 +0000
+Message-ID: <100283.rc503014342@nixpkgs.nixlore.dev>
+In-Reply-To: <100283.rc502996747@nixpkgs.nixlore.dev>
+References: <100283@nixpkgs.nixlore.dev> <100283.rc502996747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100273#discussion_r503012269
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100283#discussion_r503014342
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
-> @@ -0,0 +1,24 @@
-> +{ lib, buildPythonPackage, fetchPypi, isPy27, typing-extensions, pygments, recommonmark, colorama }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "rich";
-> +  version = "8.0.0";
-> +  disabled = isPy27;
+> diff --git a/pkgs/development/python-modules/scrapy/default.nix b/pkgs/development/python-modules/scrapy/default.nix
+> @@ -63,19 +62,28 @@ buildPythonPackage rec {
+> [...]
+>  
+> +  pytestFlagsArray = [
+> +    "--ignore=tests/test_proxy_connect.py"
+> +    "--ignore=tests/test_utils_display.py"
+> +    "--ignore=tests/test_command_check.py"
+> +    "--deselect=tests/test_feedexport.py::FTPFeedStorageTest"
+> +    "--deselect=tests/test_request_left.py::TestCatching::test_noconnect"
+> +    "--deselect=tests/test_crawl.py::CrawlTestCase::test_retry_dns_error"
 
-The difference is probably minimal, but `pythonOlder "3.6"` is probably more accurate? https://github.com/willmcgugan/rich/blob/master/pyproject.toml#L26
+Fixed, thanks!
