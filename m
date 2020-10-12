@@ -1,25 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "marcus7070" <marcus7070@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake.nix: allow inclusion of `nixpkgs` as `path:/.../`
-Date: Mon, 12 Oct 2020 22:26:56 +0000
-Message-ID: <100363.rc503564822@nixpkgs.nixlore.dev>
-In-Reply-To: <100363.rc503547355@nixpkgs.nixlore.dev>
-References: <100363@nixpkgs.nixlore.dev> <100363.rc503547355@nixpkgs.nixlore.dev>
+Subject: Re: cq-editor: update to Spyder 4 and Python 3.8
+Date: Mon, 12 Oct 2020 22:29:17 +0000
+Message-ID: <100126.c707376917@nixpkgs.nixlore.dev>
+In-Reply-To: <100126@nixpkgs.nixlore.dev>
+References: <100126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100363#discussion_r503564822
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100126#issuecomment-707376917
+X-GitHub-Login: marcus7070
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/flake.nix b/flake.nix
-> @@ -45,7 +45,7 @@
->                modules ++ [
->                  {
->                    system.nixos.versionSuffix =
-> -                    ".${final.substring 0 8 (self.lastModifiedDate or self.lastModified)}.${self.shortRev or "dirty"}";
-> +                    ".${final.substring 0 8 (self.lastModifiedDate or self.lastModified or "dirty")}.${self.shortRev or "dirty"}";
+> `spyder_3` was broken recently, if I am correct.
 
-It's just that I don't think `dirty` is the right term here. We use `dirty` for a lack of `shortRev` because, if the git workspace is indeed dirty, Nix won't get/set this attribute. However, if `lastModified` doesn't exist because it's a `path:/.../`, that doesn't necessarily mean it's dirty, does it?
-
-I, personally, would block on the choice of placeholder, whether it be `19691231` or `19700101` or `00000101` or something else.
+I see now. `/nix/store/r1pg69f8k3bnh8cf5si23b50brax67n6-python3.8-spyder-3.3.6/bin/spyder3` is indeed broken. I consider this a library and forgot that was even there. `cq-editor` doesn't use the executable. I've got a patch for `spyder_3`'s setup.py that removes it and the xdg desktop app stuff.
