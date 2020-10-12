@@ -1,32 +1,42 @@
-From: "tdroxler" <tdroxler@users.noreply.github.com>
+From: "Thomas Droxler" <thomas.droxler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] perlPackages.AppMusicChordPro: init at 0.977
-Date: Mon, 12 Oct 2020 08:52:59 +0000
-Message-ID: <100295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] perlPackages.AppPackager: init at 1.430.1
+Date: Mon, 12 Oct 2020 08:53:00 +0000
+Message-ID: <100295.patch.b77e30043e2e@nixpkgs.nixlore.dev>
+In-Reply-To: <100295@nixpkgs.nixlore.dev>
+References: <100295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100295/commits/b77e30043e2ef90359b6a32269ace848073f7c0d
 X-GitHub-Login: tdroxler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[ChordPro](https://www.chordpro.org/chordpro/index.html) was missing
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100295
-base-commit: f8d78b9f67bdd3b6b12dbe1b6a2377ec0eef8050
+ pkgs/top-level/perl-packages.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index c9b6f783649e..e8315d2d58db 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -597,6 +597,19 @@ let
+     };
+   };
+ 
++  AppPackager =  buildPerlPackage {
++    pname = "App-Packager";
++    version = "1.430.1";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/J/JV/JV/App-Packager-1.430.1.tar.gz";
++      sha256 = "57f4d014458387f9e2ed2dfd8615d1e2545b8a6504b10af22486578d8be374a3";
++    };
++    meta = {
++      description = "Abstraction for Packagers";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   Appperlbrew = buildPerlModule {
+     pname = "App-perlbrew";
+     version = "0.88";
