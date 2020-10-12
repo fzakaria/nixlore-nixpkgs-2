@@ -1,27 +1,25 @@
-From: "sengaya" <sengaya@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.rich: init at 8.0.0
-Date: Mon, 12 Oct 2020 09:04:51 +0000
-Message-ID: <100273.rc503147411@nixpkgs.nixlore.dev>
-In-Reply-To: <100273.rc503012146@nixpkgs.nixlore.dev>
-References: <100273@nixpkgs.nixlore.dev> <100273.rc503012146@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 94: vault-1.5.4: 1 advisory
+Date: Mon, 12 Oct 2020 09:07:06 +0000
+Message-ID: <100326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100273#discussion_r503147411
-X-GitHub-Login: sengaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100326
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "15yz7rcn5cjv233xcvka9vd573pwafl31s6z9ni54r8y4k926l0v";
-> +  };
-> +
-> +  propagatedBuildInputs = [ typing-extensions pygments recommonmark colorama ];
-> +
-> +  doCheck = false;
+[search](https://search.nix.gsc.io/?q=vault&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=vault+in%3Apath&type=Code)
 
-Switched to GitHub sources. I had to patch `setup.py` though, see 9651c26b434f047cc4b7d3764ae0591ceee2b902.
+* [ ] [CVE-2015-5711](https://nvd.nist.gov/vuln/detail/CVE-2015-5711) (nixos-unstable)
+
+Scanned versions: nixos-unstable: 420f89ceb26.
+
+Cc @lnl7
+Cc @offlinehacker
+Cc @pradeepchhetri
+Cc @rushmorem
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/100326
