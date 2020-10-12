@@ -1,17 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GitHub Actions to replace grahamofborg-eval
-Date: Mon, 12 Oct 2020 02:27:17 +0000
-Message-ID: <99722.c706819951@nixpkgs.nixlore.dev>
-In-Reply-To: <99722@nixpkgs.nixlore.dev>
-References: <99722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.wxPython: fix build on darwin
+Date: Mon, 12 Oct 2020 04:38:27 +0000
+Message-ID: <99586.r506287204@nixpkgs.nixlore.dev>
+In-Reply-To: <99586@nixpkgs.nixlore.dev>
+References: <99586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99722#issuecomment-706819951
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99586#pullrequestreview-506287204
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How much is a lot? :)
+Approved.
 
-Our spot evaluator are equipped with 120GB RAM: https://monitoring.nix.ci/d/000000002/ofborg?orgId=1&refresh=10s&fullscreen&panelId=2
+LGTM
+
+Result of nixpkgs-review pr 99586 [1](https://github.com/Mic92/nixpkgs-review)
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
