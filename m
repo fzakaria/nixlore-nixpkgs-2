@@ -1,37 +1,33 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SeTSeR" <SeTSeR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gofer: init at 2.30b
-Date: Mon, 12 Oct 2020 15:45:48 +0000
-Message-ID: <100171.c707198679@nixpkgs.nixlore.dev>
-In-Reply-To: <100171@nixpkgs.nixlore.dev>
-References: <100171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lazygit: 0.22.8 -> 0.23.2
+Date: Mon, 12 Oct 2020 15:46:26 +0000
+Message-ID: <100342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100171#issuecomment-707198679
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100342
+X-GitHub-Login: SeTSeR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not entirely sure how to go about doing this, but the `tar.gz` file that is downloaded has the following directory structure. Nix seems to `cd` into the `src` directory, but files such as `standard.prelude` need to be copied into `$out/lib` for the `goferc` executable to work.
+###### Motivation for this change
 
-```
-.
-├── [1.2K]  Readme
-├── [4.2K]  array.gs
-├── [ 29K]  cc.prelude
-├── [1.2K]  demos
-├── [1.1K]  docs
-├── [ 288]  docsrc
-├── [4.1K]  gofer.el
-├── [740K]  gofer230a.tar.gz
-├── [1.6K]  ioarray.gs
-├── [2.1K]  iomonad.gs
-├── [1.0K]  min.prelude
-├── [ 27K]  nofloat.prelude
-├── [ 192]  scripts
-├── [ 19K]  simple.prelude
-├── [1.3K]  src
-└── [ 27K]  standard.prelude
+Update lazygit to the latest version
 
- 862K used in 5 directories, 11 files
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100342
+base-commit: 7db09ea70a39f153536bc651984765e626a2ca1b
