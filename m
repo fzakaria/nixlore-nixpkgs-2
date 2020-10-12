@@ -1,30 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claws-mail{,-gtk3}: 3.17.7->3.17.8 and refactoring
-Date: Mon, 12 Oct 2020 17:19:38 +0000
-Message-ID: <100143.rc503432153@nixpkgs.nixlore.dev>
-In-Reply-To: <100143.patch.b82e926adcda@nixpkgs.nixlore.dev>
-References: <100143@nixpkgs.nixlore.dev> <100143.patch.b82e926adcda@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.rich: init at 8.0.0
+Date: Mon, 12 Oct 2020 17:20:59 +0000
+Message-ID: <100273.rc503432833@nixpkgs.nixlore.dev>
+In-Reply-To: <100273.rc503335413@nixpkgs.nixlore.dev>
+References: <100273@nixpkgs.nixlore.dev> <100273.rc503335413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100143#discussion_r503432153
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100273#discussion_r503432833
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/claws-mail/default.nix b/pkgs/applications/networking/mailreaders/claws-mail/default.nix
-> @@ -1,97 +1,171 @@
+> diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +    ++ optionals (!enablePluginPgp)
-> +      [ "--disable-pgpcore-plugin" "--disable-pgpmime-plugin" "--disable-pgpinline-plugin" ]
-> +    ++ optional  (!enablePluginRssyl) "--disable-rssyl-plugin"
-> +    ++ optional  (!enablePluginSmime) "--disable-smime-plugin"
-> +    ++ optional  (!enablePluginSpamassassin) "--disable-spamassassin-plugin"
-> +    ++ optional  (!enablePluginSpamReport) "--disable-spam_report-plugin"
-> +    ++ optional  (!enablePluginTnefParse) "--disable-tnef_parse-plugin"
-> +    ++ optional  (!enablePluginVcalendar) "--disable-vcalendar-plugin";
+> +
+> +  postPatch = ''
+> +   sed -i 's/setuptools.setup(name="rich")/setuptools.setup(name="rich", packages=setuptools.find_packages())/g' setup.py
+> +  '';
+> +
+> +  propagatedBuildInputs = [ typing-extensions pygments recommonmark colorama ];
+> +
+> +  checkInputs = [ pytest pytestcov ];
 
-```suggestion
-    ++ optional  (!enablePluginVcalendar) "--disable-vcalendar-plugin"
-  ;
-```
+seeing as the test suite is invoked through "make test", it may be required there.
+
+However, it would probably be best to look at the command that `make test` is running, and just run it without coverage plugins.
