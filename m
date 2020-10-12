@@ -1,33 +1,50 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "Pedro R. de Oliveira" <d.ol.rod@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] upwork: 5.3.3-883 -> 5.4.7.1
-Date: Mon, 12 Oct 2020 23:29:33 +0000
-Message-ID: <100369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] upwork: 5.3.3-883 -> 5.4.7.1
+Date: Mon, 12 Oct 2020 23:29:34 +0000
+Message-ID: <100369.patch.73825def0a5f@nixpkgs.nixlore.dev>
+In-Reply-To: <100369@nixpkgs.nixlore.dev>
+References: <100369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100369/commits/73825def0a5fcf8ee840bef4eefef929d15123d9
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updating Upwork to version 5.4.7.1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100369
-base-commit: 166bbe963bec6aeee395f5a368ae1104f39b2c04
+ pkgs/applications/misc/upwork/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/upwork/default.nix b/pkgs/applications/misc/upwork/default.nix
+index 3757c8ce3bb4..025ddd3725f0 100644
+--- a/pkgs/applications/misc/upwork/default.nix
++++ b/pkgs/applications/misc/upwork/default.nix
+@@ -6,16 +6,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "upwork";
+-  version = "5.3.3-883";
++  version = "5.4.7.1";
+ 
+   src = fetchurl {
+-    url = "https://updates-desktopapp.upwork.com/binaries/v5_3_3_883_1f817bc1fefd44e7/upwork_5.3.3.883_amd64.deb";
+-    sha256 = "072zns79w4h46bvbj23rvr8i12sf2l378ry0z3hchwcimkrph9wx";
++    url = "https://updates-desktopapp.upwork.com/binaries/v5_4_7_1_81f361962c74427d/${pname}_5.4.7.1_amd64.deb";
++    sha256 = "c443724d37bca942ca126b8b207846a5adb94a92ff9490370f2fe055feee347b";
+   };
+ 
+   dontWrapGApps = true;
+ 
+-  nativeBuildInputs = [ 
++  nativeBuildInputs = [
+     dpkg
+     wrapGAppsHook
+     autoPatchelfHook
+@@ -52,4 +52,4 @@ stdenv.mkDerivation rec {
+     license = licenses.unfree;
+     maintainers = with maintainers; [ zakkor ];
+   };
+-}
+\ No newline at end of file
++}
