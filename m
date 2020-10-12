@@ -1,23 +1,39 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claws-mail{,-gtk3}: 3.17.7->3.17.8 and refactoring
-Date: Mon, 12 Oct 2020 17:26:49 +0000
-Message-ID: <100143.r506793277@nixpkgs.nixlore.dev>
-In-Reply-To: <100143@nixpkgs.nixlore.dev>
-References: <100143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kicad: add srcs parameter to allow configuring kicad versions
+Date: Mon, 12 Oct 2020 17:37:27 +0000
+Message-ID: <100066.rc503440515@nixpkgs.nixlore.dev>
+In-Reply-To: <100066.rc502940603@nixpkgs.nixlore.dev>
+References: <100066@nixpkgs.nixlore.dev> <100066.rc502940603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100143#pullrequestreview-506793277
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100066#discussion_r503440515
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pros use [`lib.strings.enableFeature`](https://nixos.org/manual/nixpkgs/unstable/#function-library-lib.strings.enableFeature), but it's not that suprt important :). Unless, you would want to go all the way, and do something similar to what mpd does:
+> diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
+> @@ -41,18 +41,16 @@
+> [...]
+>  
+> -  # oce on aarch64 fails a test
+> -  withOCE = oceSupport && !stdenv.isAarch64;
+> -  withOCC = (withOCCT && !withOCE) || (oceSupport && stdenv.isAarch64);
+> -
+>    libraries = callPackages ./libraries.nix versionConfig.libVersion;
+>  
+> +  withOCC = assert (withOCCT && !withOCE) || (withOCE && stdenv.isAarch64); true;
 
-https://github.com/NixOS/nixpkgs/blob/62e614262ad4b9df3d40693350f516794e95ecda/pkgs/servers/mpd/default.nix#L35-L89
+I've taken this statement out and added an assertion to ensure occ and oce are not both enabled. Kicad doesn't actually impose this requirement on us; it simply uses occ if occ and oce are both requested:
 
-And use the word after `--disable-` as the attribute name.
+```
+option( KICAD_USE_OCE
+    "Build tools and plugins related to OpenCascade Community Edition (default ON)"
+    ON )
 
-All of this requires more Nix experience which is not mandatory, but is encouraged :). See another example:
+option( KICAD_USE_OCC
+    "Build tools and plugins related to OpenCascade Technology (overrides KICAD_USE_OCE, default OFF)"
+    OFF )
+```
 
-https://github.com/doronbehar/nixpkgs/blob/c4ffa921a7ff5ef25f2ab867562fc29d76c622ef/pkgs/applications/radio/gnuradio/default.nix#L50
+So, if you think it's better I can take out the assertion.
