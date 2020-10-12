@@ -1,34 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.cpupower-gui: init at 1.0.0
-Date: Mon, 12 Oct 2020 01:33:19 +0000
-Message-ID: <100120.rc502997447@nixpkgs.nixlore.dev>
-In-Reply-To: <100120.rc502984530@nixpkgs.nixlore.dev>
-References: <100120@nixpkgs.nixlore.dev> <100120.rc502984530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pg_tileserv: init at 1.0.3
+Date: Mon, 12 Oct 2020 01:34:06 +0000
+Message-ID: <100222.merged.1602466446@nixpkgs.nixlore.dev>
+In-Reply-To: <100222@nixpkgs.nixlore.dev>
+References: <100222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120#discussion_r502997447
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100222
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/cpupower-gui.nix b/nixos/modules/services/desktops/cpupower-gui.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +  options = {
-> +    services.cpupower-gui = {
-> +      enable = mkEnableOption "cpupower-gui";
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    environment.systemPackages = [ pkgs.linuxPackages.cpupower-gui ];
-
-oops, the option is:
-```
-boot.kernelPackages
-```
-so you want to reference
-```
-config.boot.kernelPackages.cpupower-gui
-```
+Merged into master as 5da31721c0e90e7aabca855d85adbd0834c5c811.
