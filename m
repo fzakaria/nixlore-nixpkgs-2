@@ -1,27 +1,31 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.cpupower-gui: init at 1.0.0
-Date: Mon, 12 Oct 2020 03:22:43 +0000
-Message-ID: <100120.rc503019217@nixpkgs.nixlore.dev>
-In-Reply-To: <100120.rc502991456@nixpkgs.nixlore.dev>
-References: <100120@nixpkgs.nixlore.dev> <100120.rc502991456@nixpkgs.nixlore.dev>
+Date: Mon, 12 Oct 2020 03:25:14 +0000
+Message-ID: <100120.rc503019743@nixpkgs.nixlore.dev>
+In-Reply-To: <100120.patch.05e0e96c3a8f@nixpkgs.nixlore.dev>
+References: <100120@nixpkgs.nixlore.dev> <100120.patch.05e0e96c3a8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120#discussion_r503019217
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120#discussion_r503019743
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/cpupower/gui.nix b/pkgs/os-specific/linux/cpupower/gui.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/nixos/modules/services/desktops/cpupower-gui.nix b/nixos/modules/services/desktops/cpupower-gui.nix
+> @@ -0,0 +1,23 @@
 > [...]
-> +    patchShebangs ./build-aux/meson/postinstall.py
-> +  '';
+> +      '';
+> +    };
+> +  };
 > +
-> +  # Polkit rules aren't installed and we need them to authorize users via polkit
-> +  # we refer to this file in the corresponding nixos module
-> +  postInstall = ''
-> +    mkdir ${placeholder "out"}/share/polkit-1/rules/
-> +    cp ../data/polkit/cpupower-gui.rules ${placeholder "out"}/share/polkit-1/rules
+> +  config = mkIf cfg.enable {
+> +    environment.systemPackages = [ config.boot.kernelPackages.cpupower-gui ];
+> +    services.dbus.packages = [ pkgs.linuxPackages.cpupower-gui ];
+> +    systemd.packages = [ pkgs.linuxPackages.cpupower-gui ];
 
-Actually, I spoke too soon. After removing the manual copy to `/etc` I started getting a dbus error. Turns out the `pkla` is still necessary.
+shoudl also be changed
+```suggestion
+    services.dbus.packages = [ config.boot.kernelPackages.cpupower-gui ];
+    systemd.packages = [ config.boot.kernelPackages.cpupower-gui ];
+```
