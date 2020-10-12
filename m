@@ -1,32 +1,36 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] powerdns: 4.2.1 -> 4.2.3
-Date: Mon, 12 Oct 2020 14:41:07 +0000
-Message-ID: <100335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] powerdns: 4.2.1 -> 4.2.3
+Date: Mon, 12 Oct 2020 14:41:08 +0000
+Message-ID: <100335.patch.85fa83bfb108@nixpkgs.nixlore.dev>
+In-Reply-To: <100335@nixpkgs.nixlore.dev>
+References: <100335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100335/commits/85fa83bfb1081c38c0666660c0d7f95ddb8a7e1b
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[CVE-2020-17482](https://doc.powerdns.com/authoritative/security-advisories/powerdns-advisory-2020-05.html)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100335
-base-commit: 3894b8929e493179c06e136c731cd5b1c7cf8cc7
+ pkgs/servers/dns/powerdns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dns/powerdns/default.nix b/pkgs/servers/dns/powerdns/default.nix
+index b1eae68b891b..54dbf3c9e73a 100644
+--- a/pkgs/servers/dns/powerdns/default.nix
++++ b/pkgs/servers/dns/powerdns/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "powerdns";
+-  version = "4.2.1";
++  version = "4.2.3";
+ 
+   src = fetchurl {
+     url = "https://downloads.powerdns.com/releases/pdns-${version}.tar.bz2";
+-    sha256 = "0a5al77rn4cd7v3g8c2q7627nf9b9g8dxg7yzz3b3jwgdfc1jl7n";
++    sha256 = "1vf03hssk9rfhvhzfc5ca2r4ly67wq0czr0ysvdrk8pnb0yk6yfi";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
