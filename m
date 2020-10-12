@@ -1,31 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.scrapy: 2.3.0 -> 2.4.0
-Date: Mon, 12 Oct 2020 01:29:05 +0000
-Message-ID: <100283.rc502996747@nixpkgs.nixlore.dev>
-In-Reply-To: <100283.patch.84c3e0abf4c8@nixpkgs.nixlore.dev>
-References: <100283@nixpkgs.nixlore.dev> <100283.patch.84c3e0abf4c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.cpupower-gui: init at 1.0.0
+Date: Mon, 12 Oct 2020 01:31:49 +0000
+Message-ID: <100120.rc502997203@nixpkgs.nixlore.dev>
+In-Reply-To: <100120.rc502984530@nixpkgs.nixlore.dev>
+References: <100120@nixpkgs.nixlore.dev> <100120.rc502984530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100283#discussion_r502996747
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120#discussion_r502997203
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scrapy/default.nix b/pkgs/development/python-modules/scrapy/default.nix
-> @@ -63,19 +62,28 @@ buildPythonPackage rec {
+> diff --git a/nixos/modules/services/desktops/cpupower-gui.nix b/nixos/modules/services/desktops/cpupower-gui.nix
+> @@ -0,0 +1,21 @@
 > [...]
->  
-> +  pytestFlagsArray = [
-> +    "--ignore=tests/test_proxy_connect.py"
-> +    "--ignore=tests/test_utils_display.py"
-> +    "--ignore=tests/test_command_check.py"
-> +    "--deselect=tests/test_feedexport.py::FTPFeedStorageTest"
-> +    "--deselect=tests/test_request_left.py::TestCatching::test_noconnect"
-> +    "--deselect=tests/test_crawl.py::CrawlTestCase::test_retry_dns_error"
+> +  options = {
+> +    services.cpupower-gui = {
+> +      enable = mkEnableOption "cpupower-gui";
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    environment.systemPackages = [ pkgs.linuxPackages.cpupower-gui ];
 
-for individual tests, you can do 
-```suggestion
-    disabledTests = [ "test_retry_dns_error" ];
-```
-easier to read than `--deselect={path}::{Module}::{method}`
+I get `attribute 'linuxPackages' missing` with `config` instead of `pkgs`.
