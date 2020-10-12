@@ -1,17 +1,32 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] xmonad: put the correct xmonad binary in PATH
-Date: Mon, 12 Oct 2020 11:58:29 +0000
-Message-ID: <100141.c707075920@nixpkgs.nixlore.dev>
-In-Reply-To: <100141@nixpkgs.nixlore.dev>
-References: <100141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] afew: 3.0.0 -> 3.0.1
+Date: Mon, 12 Oct 2020 12:36:13 +0000
+Message-ID: <100331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100141#issuecomment-707075920
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100331
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed some docs. Is there a known way to show inline code, in such a way that there is a visible difference to ordinary text in `man configuration.nix`? I tried ```` and it failed me :-/
+###### Motivation for this change
+Update afew to its latest release.
 
-Apart from that I think I am now happy with the state of this pr.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100331
+base-commit: e61c9d185d3e56e45a78cd7dd81385c38028a209
