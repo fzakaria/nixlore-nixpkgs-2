@@ -1,44 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.46.0 -> 1.47.0
-Date: Mon, 12 Oct 2020 15:42:19 +0000
-Message-ID: <100038.rc503380742@nixpkgs.nixlore.dev>
-In-Reply-To: <100038.patch.75ead1b43a0d@nixpkgs.nixlore.dev>
-References: <100038@nixpkgs.nixlore.dev> <100038.patch.75ead1b43a0d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] backport:netbeans: 12.0 -> 12.1 - fix CVE-2020-11986
+Date: Mon, 12 Oct 2020 15:48:19 +0000
+Message-ID: <99909.c707200063@nixpkgs.nixlore.dev>
+In-Reply-To: <99909@nixpkgs.nixlore.dev>
+References: <99909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100038#discussion_r503380742
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99909#issuecomment-707200063
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
-> @@ -46,6 +46,12 @@ rec {
-> [...]
-> +        # rustc bootstrap needs libz starting from 1.46
-> +        ''
-> +          ln -s ${zlib}/lib/libz.so.1 $out/lib/libz.so.1
-> +          ln -s ${zlib}/lib/libz.so $out/lib/libz.so
-> +        ''}
->          patchelf \
->            --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
->            "$out/bin/rustdoc"
-
-What you have now still introduces a blank line, however, I would do
-```suggestion
-        patchelf \
-          --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-          "$out/bin/rustc"
-      '' + optionalString (stdenv.lib.versionAtLeast version "1.46") 
-        # rustc bootstrap needs libz starting from 1.46
-        ''
-          ln -s ${zlib}/lib/libz.so.1 $out/lib/libz.so.1
-          ln -s ${zlib}/lib/libz.so $out/lib/libz.so
-        ''
-      + ''
-        patchelf \
-          --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-          "$out/bin/rustdoc"
-```
-
-and then parens around the all concatenated thing (which I cannot include in the suggestion, sadly).
+cc @jonringer 
+cc @worldofpeace
