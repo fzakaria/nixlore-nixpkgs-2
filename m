@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gnuradio: rewrite
-Date: Mon, 12 Oct 2020 08:37:54 +0000
-Message-ID: <99685.c706971949@nixpkgs.nixlore.dev>
-In-Reply-To: <99685@nixpkgs.nixlore.dev>
-References: <99685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] spotify-unwrapped: 1.1.26.501.gbe11e53b-15 -> 1.1.42.622.gbd112320-37
+Date: Mon, 12 Oct 2020 09:13:44 +0000
+Message-ID: <99924.r506437752@nixpkgs.nixlore.dev>
+In-Reply-To: <99924@nixpkgs.nixlore.dev>
+References: <99924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99685#issuecomment-706971949
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99924#pullrequestreview-506437752
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Thank you. I'll take the liberty to squash&merge to keep a working commit history.
+
+Reviewed-by: timokau <timokau@users.noreply.github.com>
