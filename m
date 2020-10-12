@@ -1,21 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.wxPython: fix build on darwin
-Date: Mon, 12 Oct 2020 04:38:27 +0000
-Message-ID: <99586.r506287204@nixpkgs.nixlore.dev>
-In-Reply-To: <99586@nixpkgs.nixlore.dev>
-References: <99586@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon: "Something has gone wrong." (cannot login)
+Date: Mon, 12 Oct 2020 05:16:38 +0000
+Message-ID: <100030.c706866743@nixpkgs.nixlore.dev>
+In-Reply-To: <100030@nixpkgs.nixlore.dev>
+References: <100030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99586#pullrequestreview-506287204
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100030#issuecomment-706866743
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I disabled chromium and was able to build. I rebootet and shutdown/start again about 5 times and had no issues logging in.
 
-LGTM
-
-Result of nixpkgs-review pr 99586 [1](https://github.com/Mic92/nixpkgs-review)
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Then i rolled back to write this in chromium and directly had the issue again. Login worked at the 4. try, but the dock was not launched... so the PR looks good :)
