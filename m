@@ -1,36 +1,50 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.cocotb: fix tests
-Date: Mon, 12 Oct 2020 18:27:23 +0000
-Message-ID: <100353.patch.300330309966@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.cocotb: 1.3.1 -> 1.3.2
+Date: Mon, 12 Oct 2020 18:27:24 +0000
+Message-ID: <100353.patch.276078a3d3cb@nixpkgs.nixlore.dev>
 In-Reply-To: <100353@nixpkgs.nixlore.dev>
 References: <100353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100353/commits/3003303099660decec83e99376021ebf523c654c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100353/commits/276078a3d3cbf701a26081db622a4c00a882a76e
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 78413483d3fc5928800aa3b68bfb38f913e52b2f)
+doesn't seem we can remove Makefile.inc fixup yet
+
+(cherry picked from commit 0b5d5d68289c1b9341c80b88d543b4699e9ec644)
 ---
- pkgs/development/python-modules/cocotb/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/cocotb/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/cocotb/default.nix b/pkgs/development/python-modules/cocotb/default.nix
-index c0148effdf94..26fceb2e78f8 100644
+index 26fceb2e78f8..300376b8a642 100644
 --- a/pkgs/development/python-modules/cocotb/default.nix
 +++ b/pkgs/development/python-modules/cocotb/default.nix
-@@ -33,6 +33,12 @@ buildPythonPackage rec {
-   checkInputs = [ swig verilog ];
+@@ -2,13 +2,13 @@
  
-   checkPhase = ''
-+    # test expected failures actually pass because of a fix in our icarus version
-+    # https://github.com/cocotb/cocotb/issues/1952
-+    substituteInPlace tests/test_cases/test_discovery/test_discovery.py \
-+      --replace 'def access_single_bit' $'def foo(x): pass\ndef foo' \
-+      --replace 'def access_single_bit_assignment' $'def foo(x): pass\ndef foo'
-+
-     export PATH=$out/bin:$PATH
-     make test
+ buildPythonPackage rec {
+   pname = "cocotb";
+-  version = "1.3.1";
++  version = "1.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "118wp5sjsl99hj8pqw5n3v2lry9r949p2hv4l92p086q1n0axxk3";
++    sha256 = "0akkxcj11543c0jn4zdw4a668lk0xg7pghs8mch3xjk8nn8wfblc";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+       substituteInPlace $f --replace 'shell which' 'shell command -v'
+     done
+ 
+-    # This can probably be removed in the next update after 1.3.1
++    # This can perhaps be removed in the next update after 1.3.2?
+     substituteInPlace cocotb/share/makefiles/Makefile.inc --replace "-Werror" ""
    '';
+ 
