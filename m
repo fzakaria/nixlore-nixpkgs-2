@@ -1,39 +1,34 @@
-From: "Sergey Makarov" <setser200018@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] foot: 1.4.4 -> 1.5.1
-Date: Mon, 12 Oct 2020 16:18:41 +0000
-Message-ID: <100345.patch.e1678bf1b635@nixpkgs.nixlore.dev>
-In-Reply-To: <100345@nixpkgs.nixlore.dev>
-References: <100345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 1.20.1 -> 1.21.0
+Date: Mon, 12 Oct 2020 16:25:49 +0000
+Message-ID: <100346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100345/commits/e1678bf1b6351c909fcf6aee41cafef02900ee42
-X-GitHub-Login: SeTSeR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100346
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: sternenseemann <git@lukasepple.de>
----
- pkgs/applications/misc/foot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/foot/default.nix b/pkgs/applications/misc/foot/default.nix
-index 02909ee1f2fc..3d95f7c5772d 100644
---- a/pkgs/applications/misc/foot/default.nix
-+++ b/pkgs/applications/misc/foot/default.nix
-@@ -5,12 +5,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "foot";
--  version = "1.4.4";
-+  version = "1.5.1";
- 
-   src = fetchgit {
-     url = "https://codeberg.org/dnkl/foot.git";
--    rev = "${version}";
--    sha256 = "1cr4sz075v18clh8nlvgyxlbvfkhbsg0qrqgnclip5rwa24ry1lg";
-+    rev = version;
-+    sha256 = "sha256-GAk2qkrgCNILJOeRcn1NT4t3w+R6WFTZ1goOhBEwKwc=";
-   };
- 
-   nativeBuildInputs = [
+###### Motivation for this change
+
+https://github.com/matrix-org/synapse/releases/tag/v1.21.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100346
+base-commit: d9d1273c0db9635b030f96f3102bc46522a2437d
