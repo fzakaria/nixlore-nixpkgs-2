@@ -1,15 +1,30 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] klipper: init at 0.8.0
-Date: Mon, 12 Oct 2020 22:20:25 +0000
-Message-ID: <98917.merged.1602541225@nixpkgs.nixlore.dev>
-In-Reply-To: <98917@nixpkgs.nixlore.dev>
-References: <98917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] confinement: fix assert for serviceConfig.ProtectSystem
+Date: Mon, 12 Oct 2020 23:37:39 +0000
+Message-ID: <99000.rc503585988@nixpkgs.nixlore.dev>
+In-Reply-To: <99000.rc502984688@nixpkgs.nixlore.dev>
+References: <99000@nixpkgs.nixlore.dev> <99000.rc502984688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98917
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99000#discussion_r503585988
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 399a2ab9542d95623f4097b501f01523c04513b4.
+> diff --git a/nixos/modules/security/systemd-confinement.nix b/nixos/modules/security/systemd-confinement.nix
+> @@ -160,7 +160,8 @@ in {
+>                + " the 'users.users' option instead as this combination is"
+>                + " currently not supported.";
+>      }
+> -    { assertion = !cfg.serviceConfig.ProtectSystem or false;
+> +    { assertion = ! cfg.serviceConfig ? ProtectSystem ||
+> +                  (lib.isBool cfg.serviceConfig.ProtectSystem && !cfg.serviceConfig.ProtectSystem);
+
+> For my culture, I read this as "if cfg.serviceConfig has ProtectSystem attribute then it also has to be equal to false", is that right?
+
+That's correct.
+
+> In that case why doesn't it fail with string comparison?
+
+The reason is that the `assignment` attribute is expected to be of type boolean, eg. if you do something like `if "foo" then ...` it will fail. However, since we're comparing two **different** types here, equality is *always* `false`, like eg. `"foo" == false`.
