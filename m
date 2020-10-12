@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zuki-themes: 3.36-3 -> 3.36-4
-Date: Mon, 12 Oct 2020 17:08:27 +0000
-Message-ID: <100204.r506787874@nixpkgs.nixlore.dev>
-In-Reply-To: <100204@nixpkgs.nixlore.dev>
-References: <100204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plano-theme: 3.36-1 -> 3.36-2
+Date: Mon, 12 Oct 2020 17:08:32 +0000
+Message-ID: <100203.r506787928@nixpkgs.nixlore.dev>
+In-Reply-To: <100203@nixpkgs.nixlore.dev>
+References: <100203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100204#pullrequestreview-506787874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100203#pullrequestreview-506787928
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 100204 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 100203 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- zuki-themes
+- plano-theme
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
