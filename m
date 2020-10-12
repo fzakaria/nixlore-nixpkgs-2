@@ -1,79 +1,15 @@
-From: "Antoine R. Dumont (@ardumont)" <antoine.romain.dumont@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mediatomb/gerbera: Add release note information for 21.03
-Date: Mon, 12 Oct 2020 17:06:19 +0000
-Message-ID: <100348.patch.45148899f471@nixpkgs.nixlore.dev>
-In-Reply-To: <100348@nixpkgs.nixlore.dev>
-References: <100348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todosrht: 0.61.11 -> 0.62.1
+Date: Mon, 12 Oct 2020 17:07:57 +0000
+Message-ID: <100248.c707240967@nixpkgs.nixlore.dev>
+In-Reply-To: <100248@nixpkgs.nixlore.dev>
+References: <100248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100348/commits/45148899f47117f065b79b20bdef0afe521daf37
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100248#issuecomment-707240967
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that it made into 2 entries, one about new options in the first section.
-Another in the breaking compatibility section due to the openFirewall option
-which changes the behavior.
----
- nixos/doc/manual/release-notes/rl-2105.xml | 40 ++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
-index ba42601096b2..d8975b8e819c 100644
---- a/nixos/doc/manual/release-notes/rl-2105.xml
-+++ b/nixos/doc/manual/release-notes/rl-2105.xml
-@@ -242,6 +242,24 @@
-       <literal>/var/lib/powerdns</literal> to <literal>/run/pdns</literal>.
-     </para>
-    </listitem>
-+   <listitem>
-+     <para>
-+       The <link linked="opt-services.mediatomb">mediatomb service</link> is
-+       now using by default the new and maintained fork
-+       <literal>gerbera</literal> package instead of the unmaintained
-+       <literal>mediatomb</literal> package. If you want to keep the old
-+       behavior, you must declare it with:
-+       <programlisting>
-+       services.mediatomb.package = pkgs.mediatomb;
-+       </programlisting>
-+       One new option <literal>openFirewall<literal> has been introduced which
-+       defaults to false. If you relied on the service declaration to add the
-+       firewall rules itself before, you should now declare it with:
-+       <programlisting>
-+       services.mediatomb.openFirewall = true;
-+       </programlisting>
-+     </para>
-+   </listitem>
-    <listitem>
-      <para>
-        xfsprogs was update from 4.19 to 5.11. It now enables reflink support by default on filesystem creation.
-@@ -707,6 +725,28 @@ environment.systemPackages = [
-      All services should use <xref linkend="opt-systemd.services._name_.startLimitIntervalSec" /> or <literal>StartLimitIntervalSec</literal> in <xref linkend="opt-systemd.services._name_.unitConfig" /> instead.
-     </para>
-    </listitem>
-+   <listItem>
-+     <para>
-+       The <link linked="opt-services.mediatomb">mediatomb service</link>
-+       declares new options. It also adapts existing options so the
-+       configuration generation is now lazy. The existing option
-+       <literal>customCfg</literal> (defaults to false), when enabled, stops
-+       the service configuration generation completely. It then expects the
-+       users to provide their own correct configuration at the right location
-+       (whereas the configuration was generated and not used at all before).
-+       The new option <literal>transcodingOption</literal> (defaults to no)
-+       allows a generated configuration. It makes the mediatomb service pulls
-+       the necessary runtime dependencies in the nix store (whereas it was
-+       generated with hardcoded values before). The new option
-+       <literal>mediaDirectories</literal> allows the users to declare autoscan
-+       media directories from their nixos configuration:
-+       <programlisting>
-+       services.mediatomb.mediaDirectories = [
-+         { path = "/var/lib/mediatomb/pictures"; recursive = false; hidden-files = false; }
-+         { path = "/var/lib/mediatomb/audio"; recursive = true; hidden-files = false; }
-+       ];
-+       </programlisting>
-+   </listItem>
-    <listitem>
-     <para>
-      The Unbound DNS resolver service (<literal>services.unbound</literal>) has been refactored to allow reloading, control sockets and to fix startup ordering issues.
+Take a look at the whole script, it puts zeros on all of it before running that command.
