@@ -1,12 +1,12 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amfora: Add desktop file
-Date: Mon, 12 Oct 2020 13:44:35 +0000
-Message-ID: <100294.rc503306279@nixpkgs.nixlore.dev>
+Date: Mon, 12 Oct 2020 13:45:51 +0000
+Message-ID: <100294.rc503307084@nixpkgs.nixlore.dev>
 In-Reply-To: <100294.patch.aff9d6fcc766@nixpkgs.nixlore.dev>
 References: <100294@nixpkgs.nixlore.dev> <100294.patch.aff9d6fcc766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100294#discussion_r503306279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100294#discussion_r503307084
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,5 +20,11 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    mkdir -p $out/share/applications
 > +    sed -i "s:amfora:$out/bin/amfora:" amfora.desktop
+> +    cp amfora.desktop $out/share/applications
 
-Why you need full path to amfora in `Exec`?
+I would suggest:
+```nix
+  postInstall = ''
+    install -Dm644 amfora.desktop -t $out/share/applications
+  '';
+```
