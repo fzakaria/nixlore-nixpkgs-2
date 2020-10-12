@@ -1,17 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon: "Something has gone wrong." (cannot login)
-Date: Mon, 12 Oct 2020 05:16:38 +0000
-Message-ID: <100030.c706866743@nixpkgs.nixlore.dev>
-In-Reply-To: <100030@nixpkgs.nixlore.dev>
-References: <100030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hostctl: init at 1.0.14
+Date: Mon, 12 Oct 2020 06:41:46 +0000
+Message-ID: <100048.r506329987@nixpkgs.nixlore.dev>
+In-Reply-To: <100048@nixpkgs.nixlore.dev>
+References: <100048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100030#issuecomment-706866743
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100048#pullrequestreview-506329987
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I disabled chromium and was able to build. I rebootet and shutdown/start again about 5 times and had no issues logging in.
+Changes requested.
 
-Then i rolled back to write this in chromium and directly had the issue again. Login worked at the 4. try, but the dock was not launched... so the PR looks good :)
+`init: hostctl at 1.0.14` commit message should be `hostctl: init at 1.0.14` instead (package name at beginning)
