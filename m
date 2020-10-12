@@ -1,15 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todosrht: 0.61.11 -> 0.62.1
-Date: Mon, 12 Oct 2020 17:07:57 +0000
-Message-ID: <100248.c707240967@nixpkgs.nixlore.dev>
-In-Reply-To: <100248@nixpkgs.nixlore.dev>
-References: <100248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zuki-themes: 3.36-3 -> 3.36-4
+Date: Mon, 12 Oct 2020 17:08:27 +0000
+Message-ID: <100204.r506787874@nixpkgs.nixlore.dev>
+In-Reply-To: <100204@nixpkgs.nixlore.dev>
+References: <100204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100248#issuecomment-707240967
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100204#pullrequestreview-506787874
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Take a look at the whole script, it puts zeros on all of it before running that command.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 100204 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- zuki-themes
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
