@@ -1,49 +1,36 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flake.nix: allow inclusion of `nixpkgs` as `path:/.../`
-Date: Mon, 12 Oct 2020 21:16:08 +0000
-Message-ID: <100363.patch.3743c42f2376@nixpkgs.nixlore.dev>
-In-Reply-To: <100363@nixpkgs.nixlore.dev>
-References: <100363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.09] foundationdb: fix build for current glibc version
+Date: Mon, 12 Oct 2020 21:17:42 +0000
+Message-ID: <100364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100363/commits/3743c42f23767dca657f1a5d3eb67945e373ff94
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100364
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When adding `nixpkgs` as flake-input using the `path`-fetcher, you
-currently get the following error since neither `lastModifiedDate` nor
-`lastModified` are stored in `flake.lock` for paths:
+Adapt one of the patches so that foundationdb can be built on current glibc versions.
 
-```
-error: --- EvalError --------------------------------------------------------------------------- nix-build
-at: (48:71) in file: /nix/store/147clg8svaxyj7pl80ra9kmmm72mdg94-source/flake.nix
+###### Motivation for this change
 
-    47|                   system.nixos.versionSuffix =
-    48|                     ".${final.substring 0 8 (self.lastModifiedDate or self.lastModified)}.${self.shortRev or "dirty"}";
-      |                                                                       ^
-    49|                   system.nixos.revision = final.mkIf (self ? rev) self.rev;
+- backport of #100264
+- ZHF: #97479
 
-attribute 'lastModified' missing
-```
+###### Things done
 
-This patch adds the fallback-value `19700101` to `versionSuffix` if none
-of `lastModified{,Date}` are set in the lockfile.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- flake.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/flake.nix b/flake.nix
-index 8440c460b16c..cf0185d3ad6a 100644
---- a/flake.nix
-+++ b/flake.nix
-@@ -45,7 +45,7 @@
-               modules ++ [
-                 {
-                   system.nixos.versionSuffix =
--                    ".${final.substring 0 8 (self.lastModifiedDate or self.lastModified)}.${self.shortRev or "dirty"}";
-+                    ".${final.substring 0 8 (self.lastModifiedDate or self.lastModified or "19700101")}.${self.shortRev or "dirty"}";
-                   system.nixos.revision = final.mkIf (self ? rev) self.rev;
- 
-                   system.build = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/100364
+base-commit: 6899c10886354487cb0dbebc7a7cad0af59d2934
