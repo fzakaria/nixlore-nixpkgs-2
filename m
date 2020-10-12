@@ -1,25 +1,22 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bees: 0.6.2 -> 0.6.3
-Date: Mon, 12 Oct 2020 19:42:52 +0000
-Message-ID: <100257.rc503496492@nixpkgs.nixlore.dev>
-In-Reply-To: <100257.rc502956761@nixpkgs.nixlore.dev>
-References: <100257@nixpkgs.nixlore.dev> <100257.rc502956761@nixpkgs.nixlore.dev>
+Date: Mon, 12 Oct 2020 19:53:32 +0000
+Message-ID: <100257.rc503501531@nixpkgs.nixlore.dev>
+In-Reply-To: <100257.patch.104322f04d31@nixpkgs.nixlore.dev>
+References: <100257@nixpkgs.nixlore.dev> <100257.patch.104322f04d31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100257#discussion_r503496492
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100257#discussion_r503501531
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/filesystems/bees/default.nix b/pkgs/tools/filesystems/bees/default.nix
-> @@ -2,8 +2,8 @@
+> @@ -58,7 +55,7 @@ let
 >  
->  let
+>  in
 >  
-> -  version = "0.6.2";
-> -  sha256 = "05niv9rivd3j3cwcx3n3vjr85wr0l5i76giq9n54d2vdwmn8qjib";
-> +  version = "0.6.3";
-> +  hash = "sha256-brEjr7lhmKDCIDeLq+XP+ZTxv1RvwoUlszMSEYygxv8=";
+> -runCommand "bees-service-${version}" {
 
-I added a second commit fixing this. I can squash the commits, if that's preferred.
+Hm, I wonder what the point of this was. This would explain why it was outside of stdenv.mkDerivation.
