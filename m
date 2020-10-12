@@ -1,17 +1,15 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [20.09] python3Packages.dask: limit processes on tests, fix downstream
-Date: Mon, 12 Oct 2020 12:38:04 +0000
-Message-ID: <100167.r506580608@nixpkgs.nixlore.dev>
-In-Reply-To: <100167@nixpkgs.nixlore.dev>
-References: <100167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsdist: update compile flags
+Date: Mon, 12 Oct 2020 12:42:34 +0000
+Message-ID: <100251.c707096528@nixpkgs.nixlore.dev>
+In-Reply-To: <100251@nixpkgs.nixlore.dev>
+References: <100251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100167#pullrequestreview-506580608
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100251#issuecomment-707096528
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Rakesh4G <Rakesh4G@users.noreply.github.com>
+I have never used this software so I'm unable to.
