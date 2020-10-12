@@ -1,19 +1,31 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsdist: update compile flags
-Date: Mon, 12 Oct 2020 10:51:32 +0000
-Message-ID: <100251.r506510307@nixpkgs.nixlore.dev>
-In-Reply-To: <100251@nixpkgs.nixlore.dev>
-References: <100251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcap: 2.27 -> 2.44
+Date: Mon, 12 Oct 2020 10:58:37 +0000
+Message-ID: <100329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100251#pullrequestreview-506510307
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100329
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Since I switched to a proper DNS setup, do you want to replace me as maintainer? I'm not using this in production anymore
+###### Things done
 
-Reviewed-by: dasJ <dasJ@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100329
+base-commit: 653b6ae58b89c3cb223244ad46f49fd8975c0ff0
