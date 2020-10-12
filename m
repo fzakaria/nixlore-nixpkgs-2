@@ -1,39 +1,33 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pdns-recursor: add nixos test to passthru.tests
-Date: Mon, 12 Oct 2020 14:51:41 +0000
-Message-ID: <100337.patch.75dd806963c0@nixpkgs.nixlore.dev>
-In-Reply-To: <100337@nixpkgs.nixlore.dev>
-References: <100337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lounge-gtk-theme: 1.22 -> 1.24
+Date: Mon, 12 Oct 2020 15:02:26 +0000
+Message-ID: <100338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100337/commits/75dd806963c03c3a6bdf8e2aae23791bc8a7d405
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100338
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/pdns-recursor/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
-index 7d54f44d53c9..56a2a29c1cd4 100644
---- a/pkgs/servers/dns/pdns-recursor/default.nix
-+++ b/pkgs/servers/dns/pdns-recursor/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, boost
-+{ stdenv, fetchurl, pkgconfig, boost, nixosTests
- , openssl, systemd, lua, luajit, protobuf
- , enableProtoBuf ? false
- }:
-@@ -28,6 +28,10 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  passthru.tests = {
-+    nixos = nixosTests.pdns-recursor;
-+  };
-+
-   meta = {
-     description = "A recursive DNS server";
-     homepage = "https://www.powerdns.com/";
+Update to version [1.24](https://github.com/monday15/lounge-gtk-theme/releases)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100338
+base-commit: 7db09ea70a39f153536bc651984765e626a2ca1b
