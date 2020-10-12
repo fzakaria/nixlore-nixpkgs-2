@@ -1,46 +1,46 @@
 From: "Sergey Makarov" <setser200018@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] fcft: 2.2.6 -> 2.3.1
-Date: Mon, 12 Oct 2020 16:18:39 +0000
-Message-ID: <100345.patch.99a6e1392910@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tllist: 1.0.2 -> 1.0.4
+Date: Mon, 12 Oct 2020 16:18:40 +0000
+Message-ID: <100345.patch.445e34a2681c@nixpkgs.nixlore.dev>
 In-Reply-To: <100345@nixpkgs.nixlore.dev>
 References: <100345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100345/commits/99a6e13929102b7bc0dd7da3e2624e1849cf4809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100345/commits/445e34a2681c7cacacdb779c52ede1a5928e47ba
 X-GitHub-Login: SeTSeR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/fcft/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/tllist/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/fcft/default.nix b/pkgs/development/libraries/fcft/default.nix
-index 0c5d2b334ac2..1ce09b63cbed 100644
---- a/pkgs/development/libraries/fcft/default.nix
-+++ b/pkgs/development/libraries/fcft/default.nix
-@@ -1,18 +1,18 @@
- { stdenv, lib, fetchgit, pkg-config, meson, ninja, scdoc
--,freetype, fontconfig, pixman, tllist, check }:
-+,freetype, fontconfig, harfbuzz, pixman, tllist, check }:
+diff --git a/pkgs/development/libraries/tllist/default.nix b/pkgs/development/libraries/tllist/default.nix
+index a17b3e415d51..9134ade0e187 100644
+--- a/pkgs/development/libraries/tllist/default.nix
++++ b/pkgs/development/libraries/tllist/default.nix
+@@ -2,18 +2,20 @@
  
  stdenv.mkDerivation rec {
-   pname = "fcft";
--  version = "2.2.6";
-+  version = "2.3.1";
+   pname = "tllist";
+-  version = "1.0.2";
++  version = "1.0.4";
  
    src = fetchgit {
-     url = "https://codeberg.org/dnkl/fcft.git";
+     url = "https://codeberg.org/dnkl/tllist.git";
 -    rev = "${version}";
--    sha256 = "06zywvvgrch9k4d07bir2sxddwsli2gzpvlvjfcwbrj3bw5x6j1b";
+-    sha256 = "095wly66z9n2r6h318rackgl4g1w9l1vj96367ngcw7rpva9yppl";
 +    rev = version;
-+    sha256 = "sha256-FD3KfaQbSEA1XdmS6YxH+c5fSsra9Ro/KKslb7Brv7U=";
++    sha256 = "sha256-+u8p/VmI61SGRhZHaJBwgcVNetNOrYzg2NVQehbfRqg=";
    };
  
-   nativeBuildInputs = [ pkg-config meson ninja scdoc ];
--  buildInputs = [ freetype fontconfig pixman tllist ];
-+  buildInputs = [ freetype fontconfig pixman tllist harfbuzz ];
-   checkInputs = [ check ];
+   nativeBuildInputs = [
+     meson ninja
+   ];
  
-   mesonFlags = [ "--buildtype=release" ];
++  doCheck = true;
++
+   meta = with lib; {
+     homepage = "https://codeberg.org/dnkl/tllist";
+     description = "C header file only implementation of a typed linked list";
