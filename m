@@ -1,38 +1,65 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sozu: 0.11.46 -> 0.11.50; fix Darwin build
-Date: Mon, 12 Oct 2020 05:01:25 +0000
-Message-ID: <100290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sozu: 0.11.46 -> 0.11.50; fix Darwin build
+Date: Mon, 12 Oct 2020 05:01:26 +0000
+Message-ID: <100290.patch.de694b3a14dc@nixpkgs.nixlore.dev>
+In-Reply-To: <100290@nixpkgs.nixlore.dev>
+References: <100290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100290/commits/de694b3a14dc9787c87cae53933fbf7ccb6eb463
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-build was broken on darwin
-
-###### Things done
-
-- I ran nixfmt, so formatting has changed a bit
-- As opposed to the last similar PR, I didn't alias Security from apple_sdk, so this PR should pass the build
-- upgraded sozu from 0.11.46 -> 0.11.50
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100290
-base-commit: 0444c91a3b289c4ea5de46eef2dbe98fe66f5c63
+ pkgs/servers/sozu/default.nix | 36 +++++++++++++++++++----------------
+ 1 file changed, 20 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/servers/sozu/default.nix b/pkgs/servers/sozu/default.nix
+index 1e8083587055..16561da7d297 100644
+--- a/pkgs/servers/sozu/default.nix
++++ b/pkgs/servers/sozu/default.nix
+@@ -1,22 +1,26 @@
+-{ stdenv, rustPlatform, fetchFromGitHub }:
++{ stdenv, rustPlatform, fetchFromGitHub, darwin }:
+ 
+ rustPlatform.buildRustPackage rec {
+-    pname = "sozu";
+-    version = "0.11.46";
++  pname = "sozu";
++  version = "0.11.50";
+ 
+-    src = fetchFromGitHub {
+-        owner = "sozu-proxy";
+-        repo = pname;
+-        rev = version;
+-        sha256 = "0anng5qvdx9plxs9qqr5wmjjz0gx5113jq28xwbxaaklvd4ni7cm";
+-    };
++  src = fetchFromGitHub {
++    owner = "sozu-proxy";
++    repo = pname;
++    rev = version;
++    sha256 = "1srg2b8vwc4vp07kg4fizqj1rbm9hvf6hj1mjdh6yvb9cpbw3jz7";
++  };
+ 
+-    cargoSha256 = "19c2s9h4jk9pff72wdqw384mvrf40d8x4sx7qysnpb4hayq2ijh3";
++  cargoSha256 = "5WOigCiQZQ5DaTd15vV8pUh8Xl3UIe9yLG1ptUtY+iA=";
+ 
+-    meta = with stdenv.lib; {
+-        description = "Open Source HTTP Reverse Proxy built in Rust for Immutable Infrastructures";
+-        homepage = "https://sozu.io";
+-        license = licenses.agpl3;
+-        maintainers = with maintainers; [ filalex77 ];
+-    };
++  buildInputs =
++    stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
++
++  meta = with stdenv.lib; {
++    description =
++      "Open Source HTTP Reverse Proxy built in Rust for Immutable Infrastructures";
++    homepage = "https://www.sozu.io";
++    license = licenses.agpl3;
++    maintainers = with maintainers; [ filalex77 ];
++  };
+ }
