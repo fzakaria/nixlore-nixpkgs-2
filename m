@@ -1,93 +1,74 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/25] phpExtensions.pinba: Move to separate directory
-Date: Mon, 12 Oct 2020 15:36:18 +0000
-Message-ID: <100341.patch.58c1014f5ad9@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/25] phpExtensions.protobuf: Move to separate directory
+Date: Mon, 12 Oct 2020 15:36:19 +0000
+Message-ID: <100341.patch.63e150560ba4@nixpkgs.nixlore.dev>
 In-Reply-To: <100341@nixpkgs.nixlore.dev>
 References: <100341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100341/commits/58c1014f5ad90c1834d77fd154b842dda1c81572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100341/commits/63e150560ba4eabe5d35f119a58d0a4b4685e05b
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../php-packages/pinba/default.nix            | 29 +++++++++++++++++++
- pkgs/top-level/php-packages.nix               | 27 +----------------
- 2 files changed, 30 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/development/php-packages/pinba/default.nix
+ .../php-packages/protobuf/default.nix         | 19 +++++++++++++++++++
+ pkgs/top-level/php-packages.nix               | 18 +-----------------
+ 2 files changed, 20 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/php-packages/protobuf/default.nix
 
-diff --git a/pkgs/development/php-packages/pinba/default.nix b/pkgs/development/php-packages/pinba/default.nix
+diff --git a/pkgs/development/php-packages/protobuf/default.nix b/pkgs/development/php-packages/protobuf/default.nix
 new file mode 100644
-index 000000000000..b7d478eb39f6
+index 000000000000..d577f8482831
 --- /dev/null
-+++ b/pkgs/development/php-packages/pinba/default.nix
-@@ -0,0 +1,29 @@
-+{ buildPecl, lib, fetchFromGitHub, isPhp73 }:
-+let
-+  pname = "pinba";
-+  version = if isPhp73 then "1.1.2-dev" else "1.1.1";
++++ b/pkgs/development/php-packages/protobuf/default.nix
+@@ -0,0 +1,19 @@
++{ buildPecl, lib, pcre' }:
 +
-+  src = fetchFromGitHub ({
-+    owner = "tony2001";
-+    repo = "pinba_extension";
-+  } // (if (isPhp73) then {
-+    rev = "edbc313f1b4fb8407bf7d5acf63fbb0359c7fb2e";
-+    sha256 = "02sljqm6griw8ccqavl23f7w1hp2zflcv24lpf00k6pyrn9cwx80";
-+  } else {
-+    rev = "RELEASE_1_1_1";
-+    sha256 = "1kdp7vav0y315695vhm3xifgsh6h6y6pny70xw3iai461n58khj5";
-+  }));
-+in
 +buildPecl {
-+  inherit pname version src;
++  pname = "protobuf";
++
++  version = "3.11.2";
++  sha256 = "0bhdykdyk58ywqj940zb7jyvrlgdr6hdb4s8kn79fz3p0i79l9hz";
++
++  buildInputs = [ pcre' ];
 +
 +  meta = with lib; {
-+    description = "PHP extension for Pinba";
-+    longDescription = ''
-+      Pinba is a MySQL storage engine that acts as a realtime monitoring and
-+      statistics server for PHP using MySQL as a read-only interface.
++    description = ''
++      Google's language-neutral, platform-neutral, extensible mechanism for serializing structured data.
 +    '';
-+    homepage = "http://pinba.org/";
++    license = licenses.bsd3;
++    homepage = "https://developers.google.com/protocol-buffers/";
 +    maintainers = teams.php.members;
 +  };
 +}
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 43d2c966a4ed..1f1c3b5c7365 100644
+index 1f1c3b5c7365..7cca6ae5a787 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -124,32 +124,7 @@ in
+@@ -126,23 +126,7 @@ in
  
-     php_excel = callPackage ../development/php-packages/php_excel { };
+     pinba = callPackage ../development/php-packages/pinba { };
  
--    pinba = let
--      version = if isPhp73 then "1.1.2-dev" else "1.1.1";
--      src = pkgs.fetchFromGitHub ({
--        owner = "tony2001";
--        repo = "pinba_extension";
--      } // (if (isPhp73) then {
--        rev = "edbc313f1b4fb8407bf7d5acf63fbb0359c7fb2e";
--        sha256 = "02sljqm6griw8ccqavl23f7w1hp2zflcv24lpf00k6pyrn9cwx80";
--      } else {
--        rev = "RELEASE_1_1_1";
--        sha256 = "1kdp7vav0y315695vhm3xifgsh6h6y6pny70xw3iai461n58khj5";
--      }));
--    in buildPecl {
--      pname = "pinba";
--      inherit version src;
+-    protobuf = buildPecl {
+-      version = "3.11.2";
+-      pname = "protobuf";
+-
+-      sha256 = "0bhdykdyk58ywqj940zb7jyvrlgdr6hdb4s8kn79fz3p0i79l9hz";
+-
+-      buildInputs = with pkgs; [ pcre' ];
 -
 -      meta = with pkgs.lib; {
--        description = "PHP extension for Pinba";
--        longDescription = ''
--          Pinba is a MySQL storage engine that acts as a realtime monitoring and
--          statistics server for PHP using MySQL as a read-only interface.
+-        description = ''
+-          Google's language-neutral, platform-neutral, extensible mechanism for serializing structured data.
 -        '';
--        homepage = "http://pinba.org/";
+-        license = licenses.bsd3;
+-        homepage = "https://developers.google.com/protocol-buffers/";
 -        maintainers = teams.php.members;
 -      };
 -    };
-+    pinba = callPackage ../development/php-packages/pinba { };
++    protobuf = callPackage ../development/php-packages/protobuf { };
  
-     protobuf = buildPecl {
-       version = "3.11.2";
+     pthreads = let
+       version = "3.2.0";
