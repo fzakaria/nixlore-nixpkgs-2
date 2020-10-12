@@ -1,60 +1,64 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/25] phpExtensions.pcov: Move to separate directory
-Date: Mon, 12 Oct 2020 15:36:15 +0000
-Message-ID: <100341.patch.98bc2f4da682@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/25] phpExtensions.pdo_sqlsrv: Move to separate directory
+Date: Mon, 12 Oct 2020 15:36:16 +0000
+Message-ID: <100341.patch.fd6db7224b07@nixpkgs.nixlore.dev>
 In-Reply-To: <100341@nixpkgs.nixlore.dev>
 References: <100341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100341/commits/98bc2f4da68237945c7152faa504f7b98a33b0a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100341/commits/fd6db7224b07e230c1354388c8c45a9d5e216905
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/pcov/default.nix | 12 ++++++++++++
- pkgs/top-level/php-packages.nix                | 11 +----------
- 2 files changed, 13 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/development/php-packages/pcov/default.nix
+ .../php-packages/pdo_sqlsrv/default.nix            | 14 ++++++++++++++
+ pkgs/top-level/php-packages.nix                    | 13 +------------
+ 2 files changed, 15 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/development/php-packages/pdo_sqlsrv/default.nix
 
-diff --git a/pkgs/development/php-packages/pcov/default.nix b/pkgs/development/php-packages/pcov/default.nix
+diff --git a/pkgs/development/php-packages/pdo_sqlsrv/default.nix b/pkgs/development/php-packages/pdo_sqlsrv/default.nix
 new file mode 100644
-index 000000000000..84fbc4f7a469
+index 000000000000..46da30248097
 --- /dev/null
-+++ b/pkgs/development/php-packages/pcov/default.nix
-@@ -0,0 +1,12 @@
-+{ buildPecl, lib, pcre' }:
++++ b/pkgs/development/php-packages/pdo_sqlsrv/default.nix
+@@ -0,0 +1,14 @@
++{ buildPecl, lib, pkgs, php }:
 +
 +buildPecl {
-+  pname = "pcov";
++  pname = "pdo_sqlsrv";
 +
-+  version = "1.0.6";
-+  sha256 = "1psfwscrc025z8mziq69pcx60k4fbkqa5g2ia8lplb94mmarj0v1";
++  version = "5.8.1";
++  sha256 = "06ba4x34fgs092qq9w62y2afsm1nyasqiprirk4951ax9v5vcir0";
 +
-+  buildInputs = [ pcre' ];
++  internalDeps = [ php.extensions.pdo ];
++
++  buildInputs = [ pkgs.unixODBC ] ++ pkgs.lib.optionals pkgs.stdenv.isDarwin [ pkgs.libiconv ];
 +
 +  meta.maintainers = lib.teams.php.members;
 +}
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 3b8efa0f27d0..7db70aa10542 100644
+index 7db70aa10542..ec8f61eb03af 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -88,16 +88,7 @@ in
+@@ -120,18 +120,7 @@ in
+       meta.maintainers = lib.teams.php.members;
+     };
  
-     oci8 = callPackage ../development/php-packages/oci8 { };
- 
--    pcov = buildPecl {
--      version = "1.0.6";
--      pname = "pcov";
+-    pdo_sqlsrv = buildPecl {
+-      version = "5.8.1";
+-      pname = "pdo_sqlsrv";
 -
--      sha256 = "1psfwscrc025z8mziq69pcx60k4fbkqa5g2ia8lplb94mmarj0v1";
+-      sha256 = "06ba4x34fgs092qq9w62y2afsm1nyasqiprirk4951ax9v5vcir0";
 -
--      buildInputs = [ pcre' ];
+-      internalDeps = [ php.extensions.pdo ];
+-
+-      buildInputs = [ pkgs.unixODBC ] ++ pkgs.lib.optionals pkgs.stdenv.isDarwin [ pkgs.libiconv ];
 -
 -      meta.maintainers = lib.teams.php.members;
 -    };
-+    pcov = callPackage ../development/php-packages/pcov { };
++    pdo_sqlsrv = callPackage ../development/php-packages/pdo_sqlsrv { };
  
-     pcs = buildPecl {
-       version = "1.3.3";
+     php_excel = buildPecl rec {
+       version = "1.0.2";
