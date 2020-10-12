@@ -1,32 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc: add nvidia prime changes
-Date: Mon, 12 Oct 2020 16:32:23 +0000
-Message-ID: <100347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc: add nvidia prime changes
+Date: Mon, 12 Oct 2020 16:32:24 +0000
+Message-ID: <100347.patch.907d9dc6c884@nixpkgs.nixlore.dev>
+In-Reply-To: <100347@nixpkgs.nixlore.dev>
+References: <100347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100347/commits/907d9dc6c8841f69cbeb1b4e00a1b302735653a0
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-related: #95765
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100347
-base-commit: d9d1273c0db9635b030f96f3102bc46522a2437d
+ nixos/doc/manual/release-notes/rl-2009.xml | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index 486e527776ef..d9ff51ae3df0 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -849,6 +849,13 @@ CREATE ROLE postgres LOGIN SUPERUSER;
+      functionally redundent.
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++     The <literal>hardware.nvidia.optimus_prime.enable</literal> service has been renamed to
++     <literal>hardware.nvidia.prime.sync.enable</literal> and has many new enhancements.
++     Related nvidia prime settings may have also changed.
++    </para>
++   </listitem>
+    <listitem>
+     <para>
+      The package <package>nextcloud17</package> has been removed and <package>nextcloud18</package> was marked as insecure
