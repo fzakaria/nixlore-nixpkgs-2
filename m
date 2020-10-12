@@ -1,27 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sozu: 0.11.46 -> 0.11.50; fix Darwin build
-Date: Mon, 12 Oct 2020 14:27:29 +0000
-Message-ID: <100290.rc503333822@nixpkgs.nixlore.dev>
-In-Reply-To: <100290.rc503312275@nixpkgs.nixlore.dev>
-References: <100290@nixpkgs.nixlore.dev> <100290.rc503312275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.15.0 -> 1.15.1
+Date: Mon, 12 Oct 2020 14:27:39 +0000
+Message-ID: <100280.c707154733@nixpkgs.nixlore.dev>
+In-Reply-To: <100280@nixpkgs.nixlore.dev>
+References: <100280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100290#discussion_r503333822
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100280#issuecomment-707154733
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sozu/default.nix b/pkgs/servers/sozu/default.nix
-> @@ -1,22 +1,26 @@
-> [...]
->  
-> -    meta = with stdenv.lib; {
-> -        description = "Open Source HTTP Reverse Proxy built in Rust for Immutable Infrastructures";
-> -        homepage = "https://sozu.io";
-> -        license = licenses.agpl3;
-> -        maintainers = with maintainers; [ filalex77 ];
-> -    };
-> +  buildInputs = stdenv.lib.optionals stdenv.isDarwin
+Result of `nixpkgs-review pr 100280` [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks, I didn't know.
+  1 package built:
+
+- gallery-dl
