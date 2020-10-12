@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsdist: update compile flags
-Date: Mon, 12 Oct 2020 12:43:15 +0000
-Message-ID: <100251.merged.1602506595@nixpkgs.nixlore.dev>
-In-Reply-To: <100251@nixpkgs.nixlore.dev>
-References: <100251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xmonad: put the correct xmonad binary in PATH
+Date: Mon, 12 Oct 2020 12:49:16 +0000
+Message-ID: <100141.c707099844@nixpkgs.nixlore.dev>
+In-Reply-To: <100141@nixpkgs.nixlore.dev>
+References: <100141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100251
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100141#issuecomment-707099844
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 176f45cd764205587c9dd3e8a689b31b62ba943a.
+(fixed up a remnant from some early experimentation in the `nixos` test)
