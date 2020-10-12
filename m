@@ -1,21 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "matthuszagh" <matthuszagh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] kicad: add srcs parameter to allow configuring kicad versions
-Date: Mon, 12 Oct 2020 18:09:47 +0000
-Message-ID: <100066.r506819653@nixpkgs.nixlore.dev>
-In-Reply-To: <100066@nixpkgs.nixlore.dev>
-References: <100066@nixpkgs.nixlore.dev>
+Date: Mon, 12 Oct 2020 18:18:38 +0000
+Message-ID: <100066.rc503461266@nixpkgs.nixlore.dev>
+In-Reply-To: <100066.rc503453822@nixpkgs.nixlore.dev>
+References: <100066@nixpkgs.nixlore.dev> <100066.rc503453822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100066#pullrequestreview-506819653
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100066#discussion_r503461266
+X-GitHub-Login: matthuszagh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+> @@ -28,7 +32,15 @@
+> [...]
+> +assert stdenv.lib.assertMsg (!ngspiceSupport)
+> +  "nspiceSupport is deprecated. Use withNgspice instead.";
+> +assert stdenv.lib.assertMsg (!oceSupport)
+> +  "oceSupport is deprecated. Use withOCE instead.";
+> +assert stdenv.lib.assertMsg (!scriptingSupport)
+> +  "scriptingSupport is deprecated. Use withScripting instead.";
+> +assert stdenv.lib.assertMsg (!withOCCT)
+> +  "withOCCT is deprecated. Use withOCC instead.";
 
-Also, to be nice to everyone else, we should add release notes to rl-2103.xml (ideally in seperate commit from this one).
+You mean take out these deprecation assertions? I'm happy to do that if you think it's better. If we leave them in, how long before I should come back and take them all out?
 
-The commit message of this "rename options commit" should mention also the fact that the defaults are not needed in `base.nix`, although it doesn't affect users directly.
-
-1 last round I promise!
+And don't worry about the many rounds of edits, better to get this right the first time than to have to come back and fix it later :)
