@@ -1,10 +1,12 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich" <fadenb@utzutzutz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.03] graylog: 3.3.7 -> 3.3.8
-Date: Mon, 12 Oct 2020 21:01:29 +0000
-Message-ID: <100361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graylog: 3.3.7 -> 3.3.8
+Date: Mon, 12 Oct 2020 21:01:30 +0000
+Message-ID: <100361.patch.5854ffb0364d@nixpkgs.nixlore.dev>
+In-Reply-To: <100361@nixpkgs.nixlore.dev>
+References: <100361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100361/commits/5854ffb0364de475d52f057aaf02b767f4c22a13
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,24 +15,56 @@ Content-Transfer-Encoding: 8bit
 Bumps Graylog and integration plugins to version 3.3.8.
 
 (cherry picked from commit 26c66d0f33e669812e431b3fce26ce9f4cc0085c)
-
-###### Motivation for this change
-Backport of #100360
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100361
-base-commit: 53c37f9d804a665609fcb11650bed835ecfe0bac
+ pkgs/tools/misc/graylog/default.nix | 4 ++--
+ pkgs/tools/misc/graylog/plugins.nix | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
+index 98fb382e9c20..e1575ae21274 100644
+--- a/pkgs/tools/misc/graylog/default.nix
++++ b/pkgs/tools/misc/graylog/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "graylog";
+-  version = "3.3.7";
++  version = "3.3.8";
+ 
+   src = fetchurl {
+     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
+-    sha256 = "198j1gfw4cw8pi7bzpijd61165a2n4nawp071yhfcyslviv1wmqr";
++    sha256 = "0y5c7sgdswh2p50plv78vkva0wwlyh2vh3qy3mymq48nqpzrbirp";
+   };
+ 
+   dontBuild = true;
+diff --git a/pkgs/tools/misc/graylog/plugins.nix b/pkgs/tools/misc/graylog/plugins.nix
+index 00da2d62a490..cc888358025b 100644
+--- a/pkgs/tools/misc/graylog/plugins.nix
++++ b/pkgs/tools/misc/graylog/plugins.nix
+@@ -64,10 +64,10 @@ in {
+   enterprise-integrations = glPlugin rec {
+     name = "graylog-enterprise-integrations-${version}";
+     pluginName = "graylog-plugin-enterprise-integrations";
+-    version = "3.3.7";
++    version = "3.3.8";
+     src = fetchurl {
+       url = "https://downloads.graylog.org/releases/graylog-enterprise-integrations/graylog-enterprise-integrations-plugins-${version}.tgz";
+-      sha256 = "0m560wrkxdrfa9hrx3lii1vc4z9zp4gy6lgzi2i4igcfhs4drnlk";
++      sha256 = "1567q2pwgcwxvaa0qmbhgvnr9f9v3w7vgvnv8kvfvjhxlvm78g1q";
+     };
+     installPhase = ''
+       mkdir -p $out/bin
+@@ -96,10 +96,10 @@ in {
+   integrations = glPlugin rec {
+     name = "graylog-integrations-${version}";
+     pluginName = "graylog-plugin-integrations";
+-    version = "3.3.7";
++    version = "3.3.8";
+     src = fetchurl {
+       url = "https://downloads.graylog.org/releases/graylog-integrations/graylog-integrations-plugins-${version}.tgz";
+-      sha256 = "1w21ka34y2kdjjf4fd725han8b87vp6mpjnb7pyl2m4wy6srdlvr";
++      sha256 = "00ax3r24inzicak0dd77737qpfas455w5vmj980yfsz40vwnqlr2";
+     };
+     installPhase = ''
+       mkdir -p $out/bin
