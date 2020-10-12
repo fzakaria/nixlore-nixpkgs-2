@@ -1,12 +1,12 @@
 From: "Thomas Droxler" <thomas.droxler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] perlPackages.AppPackager: init at 1.430.1
-Date: Mon, 12 Oct 2020 08:53:00 +0000
-Message-ID: <100295.patch.b77e30043e2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] perlPackages.FileLoadLines: init at 0.02
+Date: Mon, 12 Oct 2020 08:53:01 +0000
+Message-ID: <100295.patch.f6037690c176@nixpkgs.nixlore.dev>
 In-Reply-To: <100295@nixpkgs.nixlore.dev>
 References: <100295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100295/commits/b77e30043e2ef90359b6a32269ace848073f7c0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100295/commits/f6037690c176acafd4493e25c49c3df9d1523c94
 X-GitHub-Login: tdroxler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,26 +17,26 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c9b6f783649e..e8315d2d58db 100644
+index e8315d2d58db..4d963cc4a06c 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -597,6 +597,19 @@ let
-     };
+@@ -7815,6 +7815,19 @@ let
+     propagatedBuildInputs = [ HTTPDate ];
    };
  
-+  AppPackager =  buildPerlPackage {
-+    pname = "App-Packager";
-+    version = "1.430.1";
++  FileLoadLines = buildPerlPackage {
++    pname = "File-LoadLines";
++    version = "0.02";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/J/JV/JV/App-Packager-1.430.1.tar.gz";
-+      sha256 = "57f4d014458387f9e2ed2dfd8615d1e2545b8a6504b10af22486578d8be374a3";
++      url = "mirror://cpan/authors/id/J/JV/JV/File-LoadLines-0.02.tar.gz";
++      sha256 = "ab0c1c31cf7b694dd3c9a0707098f7483763d46b60799a7f496ea0588be46b7b";
 +    };
 +    meta = {
-+      description = "Abstraction for Packagers";
++      description = "Load lines from file";
 +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   Appperlbrew = buildPerlModule {
-     pname = "App-perlbrew";
-     version = "0.88";
+   FileMimeInfo = buildPerlPackage {
+     pname = "File-MimeInfo";
+     version = "0.29";
