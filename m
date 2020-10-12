@@ -1,33 +1,33 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: limesurvey-3.23.0+200813: 2 advisories [6.1]
-Date: Mon, 12 Oct 2020 18:29:46 +0000
-Message-ID: <99807.c707279529@nixpkgs.nixlore.dev>
-In-Reply-To: <99807@nixpkgs.nixlore.dev>
-References: <99807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fujprog: 4.6 -> 4.8
+Date: Mon, 12 Oct 2020 18:42:15 +0000
+Message-ID: <99995.rc503471323@nixpkgs.nixlore.dev>
+In-Reply-To: <99995.patch.6db853ec6f05@nixpkgs.nixlore.dev>
+References: <99995@nixpkgs.nixlore.dev> <99995.patch.6db853ec6f05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99807#issuecomment-707279529
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99995#discussion_r503471323
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, i tried to figure out what the situation is.
+> diff --git a/pkgs/development/tools/misc/fujprog/default.nix b/pkgs/development/tools/misc/fujprog/default.nix
+> @@ -25,13 +26,14 @@ stdenv.mkDerivation rec {
+>    buildInputs = [
+>      libftdi1
+>      libusb-compat-0_1
+> -  ];
+> +  ] ++ stdenv.lib.optionals stdenv.isDarwin IOKit;
 
-https://nvd.nist.gov/vuln/detail/CVE-2020-11456
+```suggestion
+  ] ++ stdenv.lib.optionals stdenv.isDarwin [ IOKit ];
+```
 
->LimeSurvey before 4.1.12+200324 has stored XSS
+Otherwise fails with
 
-So our 3.23.0+200813 is affected (?)
+```
+error: value is a set while a list was expected, at /Users/daniel/git/nixpkgs/pkgs/development/tools/misc/fujprog/default.nix:26:17
+```
 
-The issue is fixed in https://github.com/LimeSurvey/LimeSurvey/commit/04b118acce2a74306f365ef329cbe00efc399b26 and was released in any following 4.x release, **but not in their 3.x branch**
-
-the linked issue is not visible https://bugs.limesurvey.org/view.php?id=16019 and not mentioned in the 3.x release notes https://github.com/LimeSurvey/LimeSurvey/blob/939465405466ed8d7be30ff0494ed7f27b03a148/docs/release_notes.txt#L305
-
-it **is** in the 4.x release notes https://github.com/LimeSurvey/LimeSurvey/blob/ee7a208703983cdba73d06043693a71dd37d361d/docs/release_notes.txt#L495
-
-SO i guess when the issue would affect 3.x it would also be fixed in following releases (?) and i can just update to the latest 3.x release? (the branch is still maintained)
-
-and that case the NIST information is wrong
-
-this analysis already took me 36 minutes :(
+(Sorry for not spotting this earlier.)
