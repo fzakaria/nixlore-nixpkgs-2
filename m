@@ -1,33 +1,41 @@
-From: "srid" <srid@users.noreply.github.com>
+From: "Sridhar Ratnakumar" <srid@srid.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux: 5.9-rc8 -> 5.9
-Date: Mon, 12 Oct 2020 05:18:58 +0000
-Message-ID: <100292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux: 5.9-rc8 -> 5.9
+Date: Mon, 12 Oct 2020 05:18:59 +0000
+Message-ID: <100292.patch.bd0df8ec2101@nixpkgs.nixlore.dev>
+In-Reply-To: <100292@nixpkgs.nixlore.dev>
+References: <100292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100292/commits/bd0df8ec2101f28555a4327ba9e175f6bc4ef9ae
 X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://lwn.net/Articles/833996/
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100292
-base-commit: 49b4cd546c7674bf1864718e758b6dda44ed109c
+ pkgs/os-specific/linux/kernel/linux-testing.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
+index b056568b1663..4f10838d8065 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
+ 
+ buildLinux (args // rec {
+-  version = "5.9-rc8";
++  version = "5.9";
+   extraMeta.branch = "5.9";
+ 
+   # modDirVersion needs to be x.y.z, will always add .0
+@@ -11,7 +11,7 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
+-    sha256 = "0yhjanmrg0cjmdn7yq8nx0h7q3aq9cimqhn9k4nis1a976p8wpgw";
++    sha256 = "0z7mmbwghhd93rs7b51lw71zbny109bmvc0f6r475yjl2sc5g2r3";
+   };
+ 
+   # Should the testing kernels ever be built on Hydra?
