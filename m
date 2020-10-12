@@ -1,25 +1,27 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "sengaya" <sengaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 94: tor-0.4.4.5: 1 advisory [6.5]
-Date: Mon, 12 Oct 2020 09:02:57 +0000
-Message-ID: <100325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.rich: init at 8.0.0
+Date: Mon, 12 Oct 2020 09:04:51 +0000
+Message-ID: <100273.rc503147411@nixpkgs.nixlore.dev>
+In-Reply-To: <100273.rc503012146@nixpkgs.nixlore.dev>
+References: <100273@nixpkgs.nixlore.dev> <100273.rc503012146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100325
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100273#discussion_r503147411
+X-GitHub-Login: sengaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=tor&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=tor+in%3Apath&type=Code)
+> diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "15yz7rcn5cjv233xcvka9vd573pwafl31s6z9ni54r8y4k926l0v";
+> +  };
+> +
+> +  propagatedBuildInputs = [ typing-extensions pygments recommonmark colorama ];
+> +
+> +  doCheck = false;
 
-* [ ] [CVE-2017-16541](https://nvd.nist.gov/vuln/detail/CVE-2017-16541) CVSSv3=6.5 (nixos-unstable)
-
-Scanned versions: nixos-unstable: 420f89ceb26.
-
-Cc @doublec
-Cc @joachifm
-Cc @phreedom
-Cc @thoughtpolice
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/100325
+Switched to GitHub sources. I had to patch `setup.py` though, see 9651c26b434f047cc4b7d3764ae0591ceee2b902.
