@@ -1,31 +1,44 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcap: 2.27 -> 2.44
-Date: Mon, 12 Oct 2020 10:58:37 +0000
-Message-ID: <100329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcap: 2.27 -> 2.44
+Date: Mon, 12 Oct 2020 10:58:38 +0000
+Message-ID: <100329.patch.fea3c279e1cb@nixpkgs.nixlore.dev>
+In-Reply-To: <100329@nixpkgs.nixlore.dev>
+References: <100329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100329/commits/fea3c279e1cbe6a88716ca0d2361e36020ad575a
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100329
-base-commit: 653b6ae58b89c3cb223244ad46f49fd8975c0ff0
+ pkgs/os-specific/linux/libcap/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/libcap/default.nix b/pkgs/os-specific/linux/libcap/default.nix
+index 174f1be99dba..7931e35a8441 100644
+--- a/pkgs/os-specific/linux/libcap/default.nix
++++ b/pkgs/os-specific/linux/libcap/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libcap";
+-  version = "2.27";
++  version = "2.44";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/libs/security/linux-privs/libcap2/${pname}-${version}.tar.xz";
+-    sha256 = "0sj8kidl7qgf2qwxcbw1vadnlb30y4zvjzxswsmfdghq04npkhfs";
++    sha256 = "1qf80lifygbnxwvqjf8jz5j24n6fqqx4ixnkbf76xs2vrmcq664j";
+   };
+ 
+   outputs = [ "out" "dev" "lib" "man" "doc" "pam" ];
+@@ -54,6 +54,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "Library for working with POSIX capabilities";
++    homepage = "https://sites.google.com/site/fullycapable";
+     platforms = stdenv.lib.platforms.linux;
+     license = stdenv.lib.licenses.bsd3;
+   };
