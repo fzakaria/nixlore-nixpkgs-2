@@ -1,25 +1,29 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/tools: add desktopConfiguration option (to seed configuration into configuration.nix)
-Date: Mon, 12 Oct 2020 16:45:46 +0000
-Message-ID: <100199.rc503415452@nixpkgs.nixlore.dev>
-In-Reply-To: <100199.patch.99d511124620@nixpkgs.nixlore.dev>
-References: <100199@nixpkgs.nixlore.dev> <100199.patch.99d511124620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] foot: 1.4.4 -> 1.5.1
+Date: Mon, 12 Oct 2020 16:45:55 +0000
+Message-ID: <100345.rc503415530@nixpkgs.nixlore.dev>
+In-Reply-To: <100345.patch.445e34a2681c@nixpkgs.nixlore.dev>
+References: <100345@nixpkgs.nixlore.dev> <100345.patch.445e34a2681c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100199#discussion_r503415452
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100345#discussion_r503415530
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-> @@ -625,6 +625,10 @@ sub generateNetworkingDhcpConfig {
-> 
->          my $networkingDhcpConfig = generateNetworkingDhcpConfig();
-> 
-> +        my $desktopConfiguration = <<EOF;
+> diff --git a/pkgs/development/libraries/tllist/default.nix b/pkgs/development/libraries/tllist/default.nix
+> @@ -2,12 +2,12 @@
+> [...]
+>  stdenv.mkDerivation rec {
+>    pname = "tllist";
+> -  version = "1.0.2";
+> +  version = "1.0.4";
+>  
+>    src = fetchgit {
+>      url = "https://codeberg.org/dnkl/tllist.git";
+>      rev = "${version}";
 
 ```suggestion
-        (my $desktopConfiguration = <<EOF)=~s/^/  /gm;
+    rev = version;
 ```
-This will add two spaces to in front of each line
