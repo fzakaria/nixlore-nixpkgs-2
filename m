@@ -1,70 +1,15 @@
-From: "Tristan Helmich" <fadenb@utzutzutz.net>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graylog: 3.3.7 -> 3.3.8
-Date: Mon, 12 Oct 2020 21:01:32 +0000
-Message-ID: <100362.patch.f80720d9f8cd@nixpkgs.nixlore.dev>
-In-Reply-To: <100362@nixpkgs.nixlore.dev>
-References: <100362@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 94: terraform-0.13.4: 1 advisory [9.8]
+Date: Mon, 12 Oct 2020 21:11:15 +0000
+Message-ID: <100323.c707347777@nixpkgs.nixlore.dev>
+In-Reply-To: <100323@nixpkgs.nixlore.dev>
+References: <100323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100362/commits/f80720d9f8cdb014233ecf397d7a658b2a01a805
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100323#issuecomment-707347777
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps Graylog and integration plugins to version 3.3.8.
-
-(cherry picked from commit 26c66d0f33e669812e431b3fce26ce9f4cc0085c)
----
- pkgs/tools/misc/graylog/default.nix | 4 ++--
- pkgs/tools/misc/graylog/plugins.nix | 8 ++++----
- 2 files changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
-index 98fb382e9c20..e1575ae21274 100644
---- a/pkgs/tools/misc/graylog/default.nix
-+++ b/pkgs/tools/misc/graylog/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "graylog";
--  version = "3.3.7";
-+  version = "3.3.8";
- 
-   src = fetchurl {
-     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
--    sha256 = "198j1gfw4cw8pi7bzpijd61165a2n4nawp071yhfcyslviv1wmqr";
-+    sha256 = "0y5c7sgdswh2p50plv78vkva0wwlyh2vh3qy3mymq48nqpzrbirp";
-   };
- 
-   dontBuild = true;
-diff --git a/pkgs/tools/misc/graylog/plugins.nix b/pkgs/tools/misc/graylog/plugins.nix
-index 34bdb57bb6ed..0499011cd111 100644
---- a/pkgs/tools/misc/graylog/plugins.nix
-+++ b/pkgs/tools/misc/graylog/plugins.nix
-@@ -64,10 +64,10 @@ in {
-   enterprise-integrations = glPlugin rec {
-     name = "graylog-enterprise-integrations-${version}";
-     pluginName = "graylog-plugin-enterprise-integrations";
--    version = "3.3.7";
-+    version = "3.3.8";
-     src = fetchurl {
-       url = "https://downloads.graylog.org/releases/graylog-enterprise-integrations/graylog-enterprise-integrations-plugins-${version}.tgz";
--      sha256 = "0m560wrkxdrfa9hrx3lii1vc4z9zp4gy6lgzi2i4igcfhs4drnlk";
-+      sha256 = "1567q2pwgcwxvaa0qmbhgvnr9f9v3w7vgvnv8kvfvjhxlvm78g1q";
-     };
-     installPhase = ''
-       mkdir -p $out/bin
-@@ -96,10 +96,10 @@ in {
-   integrations = glPlugin rec {
-     name = "graylog-integrations-${version}";
-     pluginName = "graylog-plugin-integrations";
--    version = "3.3.7";
-+    version = "3.3.8";
-     src = fetchurl {
-       url = "https://downloads.graylog.org/releases/graylog-integrations/graylog-integrations-plugins-${version}.tgz";
--      sha256 = "1w21ka34y2kdjjf4fd725han8b87vp6mpjnb7pyl2m4wy6srdlvr";
-+      sha256 = "00ax3r24inzicak0dd77737qpfas455w5vmj980yfsz40vwnqlr2";
-     };
-     installPhase = ''
-       mkdir -p $out/bin
+Wasn't that already posted a while ago? It's the terraform-providers.aws that's insecure.
