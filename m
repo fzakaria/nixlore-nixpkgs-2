@@ -1,43 +1,33 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kicad: add srcs parameter to allow configuring kicad versions
-Date: Mon, 12 Oct 2020 18:04:04 +0000
-Message-ID: <100066.rc503453822@nixpkgs.nixlore.dev>
-In-Reply-To: <100066.patch.f2cb2c447d1b@nixpkgs.nixlore.dev>
-References: <100066@nixpkgs.nixlore.dev> <100066.patch.f2cb2c447d1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ginkgo: 1.14.1 -> 1.14.2
+Date: Mon, 12 Oct 2020 18:05:08 +0000
+Message-ID: <100352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100066#discussion_r503453822
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100352
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
-> @@ -28,7 +32,15 @@
-> [...]
-> +assert stdenv.lib.assertMsg (!ngspiceSupport)
-> +  "nspiceSupport is deprecated. Use withNgspice instead.";
-> +assert stdenv.lib.assertMsg (!oceSupport)
-> +  "oceSupport is deprecated. Use withOCE instead.";
-> +assert stdenv.lib.assertMsg (!scriptingSupport)
-> +  "scriptingSupport is deprecated. Use withScripting instead.";
-> +assert stdenv.lib.assertMsg (!withOCCT)
-> +  "withOCCT is deprecated. Use withOCC instead.";
 
-On a 2nd thought, now it hits me that we didn't have a deprecation period :laughing: . Personally I'm in favor of doing small incompatible changes like this without warning, but at least we should comply to the definition of the words we are using. So maybe (example):
+###### Motivation for this change
+Update ginkgo to the latest version.
 
-```
-Please use `withOCCT` instead of `withOCC`
-```
+###### Things done
 
-Or:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-`withOCCT` was renamed to `withOCC` for the sake of consistency with upstream cmake options
-```
-
-And:
-
-```
-`scriptingSupport` was renamed to `withScripting` for the sake of consistency with other kicad nix arguments.
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100352
+base-commit: 511f36333edc58e13df07c78f1232b5a535afcb2
