@@ -1,15 +1,25 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon: no wallpapers
-Date: Mon, 12 Oct 2020 22:23:06 +0000
-Message-ID: <100293.c707374888@nixpkgs.nixlore.dev>
-In-Reply-To: <100293@nixpkgs.nixlore.dev>
-References: <100293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flake.nix: allow inclusion of `nixpkgs` as `path:/.../`
+Date: Mon, 12 Oct 2020 22:26:56 +0000
+Message-ID: <100363.rc503564822@nixpkgs.nixlore.dev>
+In-Reply-To: <100363.rc503547355@nixpkgs.nixlore.dev>
+References: <100363@nixpkgs.nixlore.dev> <100363.rc503547355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100293#issuecomment-707374888
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100363#discussion_r503564822
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, if I revert https://github.com/NixOS/nixpkgs/commit/5100e4f250833d42dffd9c55e3fda82303b606fd it works. This is a regression within the plugin for something that *was* fixed but seems to have broken again. The situation is that, before that commit `/run/current-system/sw/share/backgrounds` is just a single folder with images. After it has a `nixos` folder in it. https://github.com/elementary/switchboard-plug-pantheon-shell/issues/157
+> diff --git a/flake.nix b/flake.nix
+> @@ -45,7 +45,7 @@
+>                modules ++ [
+>                  {
+>                    system.nixos.versionSuffix =
+> -                    ".${final.substring 0 8 (self.lastModifiedDate or self.lastModified)}.${self.shortRev or "dirty"}";
+> +                    ".${final.substring 0 8 (self.lastModifiedDate or self.lastModified or "dirty")}.${self.shortRev or "dirty"}";
+
+It's just that I don't think `dirty` is the right term here. We use `dirty` for a lack of `shortRev` because, if the git workspace is indeed dirty, Nix won't get/set this attribute. However, if `lastModified` doesn't exist because it's a `path:/.../`, that doesn't necessarily mean it's dirty, does it?
+
+I, personally, would block on the choice of placeholder, whether it be `19691231` or `19700101` or `00000101` or something else.
