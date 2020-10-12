@@ -1,12 +1,12 @@
 From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.cpupower-gui: init at 1.0.0
-Date: Mon, 12 Oct 2020 03:11:45 +0000
-Message-ID: <100120.rc503016968@nixpkgs.nixlore.dev>
+Date: Mon, 12 Oct 2020 03:22:43 +0000
+Message-ID: <100120.rc503019217@nixpkgs.nixlore.dev>
 In-Reply-To: <100120.rc502991456@nixpkgs.nixlore.dev>
 References: <100120@nixpkgs.nixlore.dev> <100120.rc502991456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120#discussion_r503016968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120#discussion_r503019217
 X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir ${placeholder "out"}/share/polkit-1/rules/
 > +    cp ../data/polkit/cpupower-gui.rules ${placeholder "out"}/share/polkit-1/rules
 
-You are right!. Fixing the typo also avoids the need for workarounds in the nixos module.
-The rules file still needs to be copied manually though, at least until fixed upstream.
-
-I also didn't have to specify `--datadir` as the default seems to do the right thing.
-Pull request now includes this correction..
+Actually, I spoke too soon. After removing the manual copy to `/etc` I started getting a dbus error. Turns out the `pkla` is still necessary.
