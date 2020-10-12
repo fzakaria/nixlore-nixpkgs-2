@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dupeguru: Fix build
-Date: Sun, 11 Oct 2020 23:42:55 +0000
-Message-ID: <99076.r506229798@nixpkgs.nixlore.dev>
-In-Reply-To: <99076@nixpkgs.nixlore.dev>
-References: <99076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] obs-studio: Add builtin support for browser source
+Date: Mon, 12 Oct 2020 13:23:23 +0000
+Message-ID: <99284.c707117611@nixpkgs.nixlore.dev>
+In-Reply-To: <99284@nixpkgs.nixlore.dev>
+References: <99284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99076#pullrequestreview-506229798
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99284#issuecomment-707117611
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-gui launches fine
-
-```
-https://github.com/NixOS/nixpkgs/pull/99076
-1 package built:
-dupeguru
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+What's needed for this to get merged?
