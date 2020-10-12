@@ -1,25 +1,32 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "tdroxler" <tdroxler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bees: 0.6.2 -> 0.6.3
-Date: Mon, 12 Oct 2020 08:27:59 +0000
-Message-ID: <100257.rc503123874@nixpkgs.nixlore.dev>
-In-Reply-To: <100257.rc502956761@nixpkgs.nixlore.dev>
-References: <100257@nixpkgs.nixlore.dev> <100257.rc502956761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] perlPackages.AppMusicChordPro: init at 0.977
+Date: Mon, 12 Oct 2020 08:52:59 +0000
+Message-ID: <100295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100257#discussion_r503123874
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100295
+X-GitHub-Login: tdroxler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/bees/default.nix b/pkgs/tools/filesystems/bees/default.nix
-> @@ -2,8 +2,8 @@
->  
->  let
->  
-> -  version = "0.6.2";
-> -  sha256 = "05niv9rivd3j3cwcx3n3vjr85wr0l5i76giq9n54d2vdwmn8qjib";
-> +  version = "0.6.3";
-> +  hash = "sha256-brEjr7lhmKDCIDeLq+XP+ZTxv1RvwoUlszMSEYygxv8=";
+###### Motivation for this change
 
-I guess it's to have the "moving parts" together and at the file (it was like this before). What's your recommendation/preference?
+[ChordPro](https://www.chordpro.org/chordpro/index.html) was missing
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100295
+base-commit: f8d78b9f67bdd3b6b12dbe1b6a2377ec0eef8050
