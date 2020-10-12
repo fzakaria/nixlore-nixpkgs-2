@@ -1,25 +1,15 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 94: mediawiki-1.34.0: 4 advisories [7.5]
-Date: Mon, 12 Oct 2020 09:02:31 +0000
-Message-ID: <100309@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 94: mediawiki-1.34.0: 4 advisories [7.5]
+Date: Mon, 12 Oct 2020 09:02:32 +0000
+Message-ID: <100309.c706985939@nixpkgs.nixlore.dev>
+In-Reply-To: <100309@nixpkgs.nixlore.dev>
+References: <100309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100309#issuecomment-706985939
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=mediawiki&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mediawiki+in%3Apath&type=Code)
-
-* [ ] [CVE-2020-25827](https://nvd.nist.gov/vuln/detail/CVE-2020-25827) CVSSv3=7.5 (nixos-20.03)
-* [ ] [CVE-2020-26121](https://nvd.nist.gov/vuln/detail/CVE-2020-26121) CVSSv3=7.5 (nixos-20.03)
-* [ ] [CVE-2020-25815](https://nvd.nist.gov/vuln/detail/CVE-2020-25815) CVSSv3=6.1 (nixos-20.03)
-* [ ] [CVE-2020-25828](https://nvd.nist.gov/vuln/detail/CVE-2020-25828) CVSSv3=6.1 (nixos-20.03)
-
-Scanned versions: nixos-20.03: eba1d0126b4.
-
-Cc @redvers
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/100309
+See also: #99810, #92873, #90881
