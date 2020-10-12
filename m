@@ -1,33 +1,75 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zegrapher: init at 3.1.1
-Date: Mon, 12 Oct 2020 19:54:36 +0000
-Message-ID: <100357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zegrapher: init at 3.1.1
+Date: Mon, 12 Oct 2020 19:54:37 +0000
+Message-ID: <100357.patch.1331d642e0af@nixpkgs.nixlore.dev>
+In-Reply-To: <100357@nixpkgs.nixlore.dev>
+References: <100357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100357/commits/1331d642e0af8b58a97ce752dc2dde630e1e2d00
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZeGrapher is a graph plotter.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100357
-base-commit: 399a2ab9542d95623f4097b501f01523c04513b4
+ .../science/math/zegrapher/default.nix        | 36 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/science/math/zegrapher/default.nix
+
+diff --git a/pkgs/applications/science/math/zegrapher/default.nix b/pkgs/applications/science/math/zegrapher/default.nix
+new file mode 100644
+index 000000000000..c9eb72cca433
+--- /dev/null
++++ b/pkgs/applications/science/math/zegrapher/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv
++, fetchFromGitHub
++, qmake
++, wrapQtAppsHook
++, boost }:
++
++stdenv.mkDerivation rec {
++  pname = "zegrapher";
++  version = "3.1.1";
++
++  src = fetchFromGitHub {
++    owner = "AdelKS";
++    repo = "ZeGrapher";
++    rev = "v${version}";
++    sha256 = "sha256-OSQXm0gDI1zM2MBM4iiY43dthJcAZJkprklolsNMEvk=";
++  };
++
++  nativeBuildInputs = [
++    qmake
++    wrapQtAppsHook
++  ];
++  buildInputs = [
++    boost
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://zegrapher.com/";
++    description = "An open source math plotter";
++    longDescription = ''
++      An open source, free and easy to use math plotter. It can plot functions,
++      sequences, parametric equations and data on the plane.
++    '';
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ AndersonTorres ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 78dd13023808..22cde0081421 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26330,6 +26330,8 @@ in
+     cmake = cmakeCurses;
+   });
+ 
++  zegrapher = libsForQt5.callPackage ../applications/science/math/zegrapher { };
++
+   ### SCIENCE/MEDICINE
+ 
+   aliza = callPackage ../applications/science/medicine/aliza { };
