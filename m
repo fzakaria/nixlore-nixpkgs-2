@@ -1,49 +1,33 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "pniedzwiedzinski" <pniedzwiedzinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pantheon: no wallpapers
-Date: Mon, 12 Oct 2020 05:31:06 +0000
-Message-ID: <100293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amfora: Add desktop file
+Date: Mon, 12 Oct 2020 06:42:36 +0000
+Message-ID: <100294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100293
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100294
+X-GitHub-Login: pniedzwiedzinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-![Screenshot from 2020-10-07 15-38-20](https://user-images.githubusercontent.com/91113/95708488-b77ed800-0c5c-11eb-929b-7cdd625a6c41.png)
+Add .desktop that contains mime type for gemini protocol
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. ...
-2. ...
-3. ...
+###### Things done
 
-**Expected behavior**
-have wallpapers like before. this is a regression
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-@worldofpeace 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.8.13, NixOS, 20.09beta992.7badbf18c45 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"home-manager-20.09, nixos-20.09beta992.7badbf18c45, nixos-hardware, nixos-unstable-21.03pre246062.420f89ceb26"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/100293
+GitHub: https://github.com/NixOS/nixpkgs/pull/100294
+base-commit: 359ac19b17085a6957b48d8e409ebc0e8f3b1daf
