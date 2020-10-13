@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] solc: 0.6.8 -> 0.7.1
-Date: Tue, 13 Oct 2020 10:32:10 +0000
-Message-ID: <97736.merged.1602585130@nixpkgs.nixlore.dev>
-In-Reply-To: <97736@nixpkgs.nixlore.dev>
-References: <97736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-passwordsafe: init at 3.99.2
+Date: Tue, 13 Oct 2020 10:56:39 +0000
+Message-ID: <98044.c707661856@nixpkgs.nixlore.dev>
+In-Reply-To: <98044@nixpkgs.nixlore.dev>
+References: <98044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97736
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98044#issuecomment-707661856
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as b3d764a1250f0084c09db46e39686851020ace61.
+If you could squash it into one commit I can merge :+1: I think this has been good for awhile
