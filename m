@@ -1,48 +1,34 @@
-From: "monoidal" <monoidal@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome3 logout button doesn't show
-Date: Tue, 13 Oct 2020 18:06:51 +0000
-Message-ID: <100108.c707916371@nixpkgs.nixlore.dev>
-In-Reply-To: <100108@nixpkgs.nixlore.dev>
-References: <100108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.09] python3Packages.perfplot: 0.5.0 -> 0.8.4, fix build by packaging new dependencies
+Date: Tue, 13 Oct 2020 18:08:02 +0000
+Message-ID: <100432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100108#issuecomment-707916371
-X-GitHub-Login: monoidal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100432
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get infinite recursion on commit d74573d8 on nixos-20.03 branch with `nixos-rebuild switch`:
+###### Motivation for this change
+ZHF: #97479
 
-```
-while evaluating the attribute 'system.activationScripts.script' at /home/g/nixpkgs/nixos/modules/system/activation/activation-script.nix:68:9:
-while evaluating 'textClosureMap' at /home/g/nixpkgs/lib/strings-with-deps.nix:70:35, called from /home/g/nixpkgs/nixos/modules/system/activation/activation-script.nix:89:18:
-while evaluating 'id' at /home/g/nixpkgs/lib/trivial.nix:14:5, called from undefined position:
-while evaluating the attribute 'text' at /home/g/nixpkgs/nixos/modules/system/activation/activation-script.nix:9:5:
-while evaluating the attribute 'text' at /home/g/nixpkgs/lib/strings-with-deps.nix:77:38:
-while evaluating the attribute 'sources' of the derivation 'etc' at /home/g/nixpkgs/nixos/modules/system/etc/etc.nix:12:5:
-while evaluating anonymous function at /home/g/nixpkgs/nixos/modules/system/etc/etc.nix:20:20, called from undefined position:
-while evaluating the attribute 'source' at undefined position:
-while evaluating anonymous function at /home/g/nixpkgs/lib/modules.nix:84:45, called from undefined position:
-while evaluating the attribute 'value' at /home/g/nixpkgs/lib/modules.nix:379:9:
-while evaluating the option `environment.etc.dbus-1.source':
-while evaluating the attribute 'mergedValue' at /home/g/nixpkgs/lib/modules.nix:411:5:
-while evaluating anonymous function at /home/g/nixpkgs/lib/modules.nix:413:22, called from /home/g/nixpkgs/lib/modules.nix:413:9:
-while evaluating 'check' at /home/g/nixpkgs/lib/types.nix:251:15, called from /home/g/nixpkgs/lib/modules.nix:414:14:
-while evaluating the attribute 'serviceDirectories' of the derivation 'dbus-1' at /home/g/nixpkgs/pkgs/build-support/trivial-builders.nix:7:14:
-while evaluating anonymous function at /home/g/nixpkgs/lib/types.nix:263:14, called from undefined position:
-while evaluating the attribute 'value' at /home/g/nixpkgs/lib/modules.nix:425:27:
-while evaluating anonymous function at /home/g/nixpkgs/lib/modules.nix:413:22, called from /home/g/nixpkgs/lib/modules.nix:413:9:
-while evaluating 'check' at /home/g/nixpkgs/lib/types.nix:251:15, called from /home/g/nixpkgs/lib/modules.nix:414:14:
-while evaluating the attribute 'passAsFile' of the derivation 'system-path' at /home/g/nixpkgs/pkgs/build-support/trivial-builders.nix:7:14:
-while evaluating the attribute 'buildCommand' of the derivation 'desktops' at /home/g/nixpkgs/pkgs/build-support/trivial-builders.nix:7:14:
-while evaluating 'concatMapStrings' at /home/g/nixpkgs/lib/strings.nix:31:25, called from /home/g/nixpkgs/nixos/modules/services/x11/display-managers/default.nix:124:9:
-while evaluating anonymous function at /home/g/nixpkgs/nixos/modules/services/x11/display-managers/default.nix:124:27, called from undefined position:
-while evaluating the attribute 'text' of the derivation 'mate-xsession' at /home/g/nixpkgs/pkgs/build-support/trivial-builders.nix:7:14:
-while evaluating the attribute 'text' of the derivation 'xsession' at /home/g/nixpkgs/pkgs/build-support/trivial-builders.nix:7:14:
-while evaluating the attribute 'start' at /home/g/nixpkgs/nixos/modules/services/x11/desktop-managers/default.nix:73:11:
-while evaluating the attribute 'start' at /home/g/nixpkgs/nixos/modules/services/x11/desktop-managers/mate.nix:50:7:
-infinite recursion encountered, at undefined position
-```
+Backport of  #100168
 
-The error disappears if I remove `services.xserver.desktopManager.mate.enable = true;` or use the previous commit.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100432
+base-commit: a8da27d4b0745879b3f6bc939088a65abd11276b
