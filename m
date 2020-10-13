@@ -1,33 +1,42 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "JesusMtnez" <jesusmartinez93@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] joplin-desktop: 1.1.4 -> 1.2.6
-Date: Tue, 13 Oct 2020 09:50:04 +0000
-Message-ID: <100400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] joplin-desktop: 1.1.4 -> 1.2.6
+Date: Tue, 13 Oct 2020 09:50:05 +0000
+Message-ID: <100400.patch.bb6c9fbb3c59@nixpkgs.nixlore.dev>
+In-Reply-To: <100400@nixpkgs.nixlore.dev>
+References: <100400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100400/commits/bb6c9fbb3c5945cf14c9c9610a6ab0007d7d3dda
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump joplin-desktop to 1.2.6
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100400
-base-commit: 6baf442a9e1336d46668fbb4564fa9dc9b5ae1c5
+ pkgs/applications/misc/joplin-desktop/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
+index 8d161b1d4e41..be103f3543a8 100644
+--- a/pkgs/applications/misc/joplin-desktop/default.nix
++++ b/pkgs/applications/misc/joplin-desktop/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   pname = "joplin-desktop";
+-  version = "1.1.4";
++  version = "1.2.6";
+   name = "${pname}-${version}";
+ 
+   inherit (stdenv.hostPlatform) system;
+@@ -16,8 +16,8 @@ let
+   src = fetchurl {
+     url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}.${suffix}";
+     sha256 = {
+-      x86_64-linux = "1jgmjwjl2y3nrywnwidpk6p31sypy3gjghmzzqkrgjpf77ccbssm";
+-      x86_64-darwin = "1v06k4qrk3n1ncgpmnqp4axmn7gvs3mgbvf8n6ldhgjhj3hq9day";
++      x86_64-linux = "14svzfhszb0pnsajbydsic0rdc64zp6csqjp6k2p2i20jf0c0im6";
++      x86_64-darwin = "1wdv8idnvn5567xdmsaa3f7skv48i9q6jqd4pgv8pz1zkhiqj0wi";
+     }.${system} or throwSystem;
+   };
+ 
