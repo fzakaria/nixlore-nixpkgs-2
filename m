@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xf86-video-{ati,amdgpu}: 19.0.1 -> 19.1.0
-Date: Tue, 13 Oct 2020 11:07:03 +0000
-Message-ID: <98974.merged.1602587223@nixpkgs.nixlore.dev>
-In-Reply-To: <98974@nixpkgs.nixlore.dev>
-References: <98974@nixpkgs.nixlore.dev>
+Subject: Re: Request: OpenJDK 15
+Date: Tue, 13 Oct 2020 11:33:28 +0000
+Message-ID: <98784.c707678869@nixpkgs.nixlore.dev>
+In-Reply-To: <98784@nixpkgs.nixlore.dev>
+References: <98784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98974
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98784#issuecomment-707678869
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1c5bd00abb8de3a07959395adc25c3dcc935a39.
+I started on adding openjdk15 in #100403 - it's usable but not complete. I have to move on to other tasks right now though, so feel free to take over.
