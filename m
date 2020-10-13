@@ -1,15 +1,21 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dwm: add option package
-Date: Tue, 13 Oct 2020 08:49:25 +0000
-Message-ID: <94185.c707593572@nixpkgs.nixlore.dev>
-In-Reply-To: <94185@nixpkgs.nixlore.dev>
-References: <94185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ft2-clone: add a test
+Date: Tue, 13 Oct 2020 09:45:12 +0000
+Message-ID: <94187.rc503815287@nixpkgs.nixlore.dev>
+In-Reply-To: <94187.rc503147993@nixpkgs.nixlore.dev>
+References: <94187@nixpkgs.nixlore.dev> <94187.rc503147993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94185#issuecomment-707593572
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94187#discussion_r503815287
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't this is pretty uncontroversial change? Many expressions define a `package` option and for `dwm`, it is arguably more needed than for any other program. Using an overlay feels like a hack, I would even say it breaks convention at this point: https://search.nixos.org/options?query=windowManager%20.package&from=0&size=30&sort=relevance&channel=unstable.
+> diff --git a/nixos/tests/ft2-clone.nix b/nixos/tests/ft2-clone.nix
+> @@ -0,0 +1,35 @@
+> +import ./make-test-python.nix ({ pkgs, ... }: {
+> +  name = "ft2-clone";
+> +  meta = with pkgs.lib.maintainers; {
+
+Yes, honestly I'm not sure why I did it this way
