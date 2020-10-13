@@ -1,41 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] remarshal: 0.10.0 -> 0.14.0
-Date: Tue, 13 Oct 2020 01:41:48 +0000
-Message-ID: <100372.patch.d2bddb3ccb1b@nixpkgs.nixlore.dev>
-In-Reply-To: <100372@nixpkgs.nixlore.dev>
-References: <100372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/tools: add desktopConfiguration option (to seed configuration into configuration.nix)
+Date: Tue, 13 Oct 2020 02:04:13 +0000
+Message-ID: <100199.rc503625063@nixpkgs.nixlore.dev>
+In-Reply-To: <100199.rc503615456@nixpkgs.nixlore.dev>
+References: <100199@nixpkgs.nixlore.dev> <100199.rc503615456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100372/commits/d2bddb3ccb1bb2173d06ac32a60f210b064825b7
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100199#discussion_r503625063
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/remarshal/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/tests/nixos-generate-config.nix b/nixos/tests/nixos-generate-config.nix
+> @@ -18,9 +26,17 @@ import ./make-test-python.nix ({ lib, ... } : {
+> [...]
+>      # Test of if the Perl variable $bootLoaderConfig is spliced correctly:
+>      machine.succeed(
+>          "grep 'boot\\.loader\\.grub\\.enable = true;' /etc/nixos/configuration.nix"
+>      )
+> +
+> +    # Test if the Perl variable $desktopConfiguration is spliced correctly
+> +    machine.succeed(
+> +        "grep 'services\\.xserver\\.desktopManager\\.gnome3\\.enable = true;' /etc/nixos/configuration.nix"
 
-diff --git a/pkgs/development/tools/remarshal/default.nix b/pkgs/development/tools/remarshal/default.nix
-index 141b70c689ce..d28ca286f086 100644
---- a/pkgs/development/tools/remarshal/default.nix
-+++ b/pkgs/development/tools/remarshal/default.nix
-@@ -2,15 +2,15 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "remarshal";
--  version = "0.10.0";
-+  version = "0.14.0";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "1prpczb8q996i5sf27vfmp0nv85zwsiajnf9jbjkhm0k21wfvmdd";
-+    sha256 = "16425aa1575a271dd3705d812b06276eeedc3ac557e7fd28e06822ad14cd0667";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
--    dateutil pytoml pyyaml
-+    pyyaml cbor2 dateutil tomlkit u-msgpack-python
-   ];
- 
-   meta = with stdenv.lib; {
+Sadly it seems not
+```
+machine: must succeed: nixos-option boot.loader.grub.enable
+machine # warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixos' does not exist, ignoring
+machine # warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+machine # terminate called after throwing an instance of 'nix::ThrownError'
+machine #   what():  file 'nixpkgs/nixos' was not found in the Nix search path (add it using $NIX_PATH or -I), at (string):1:9
+machine # [    7.913937] systemd[1]: Created slice system-systemd\x2dcoredump.slice.
+```
