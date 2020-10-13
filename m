@@ -1,122 +1,60 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/44] python3.pkgs.androguard: rewrite
-Date: Tue, 13 Oct 2020 16:59:46 +0000
-Message-ID: <100428.patch.9e49c8416e31@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/44] dupeguru: Don't override qt5 version.
+Date: Tue, 13 Oct 2020 16:59:47 +0000
+Message-ID: <100428.patch.8bcf0f2b290f@nixpkgs.nixlore.dev>
 In-Reply-To: <100428@nixpkgs.nixlore.dev>
 References: <100428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/9e49c8416e31422ad6d347adb5d4af62af43b0f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/8bcf0f2b290fd45fb7744f0bdca56f623c83df8f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add an optional withGui flag to turn off gui as most of the time it's
-not needed since this is a python library.
+Since Python's pyqt5 is using qt5.15, it should use the same version as
+well.
 
-Use a GitHub tarball to optionally enable tests, currently disabled by
-default, but next release' tests should pass (tested the beta release
-tag).
-
-Wrap qt apps properly, without double wrapping, if gui is enabled.
-
-(cherry picked from commit 36b7e89f199a81026caf98a1cabc4940d57cde9e)
+(cherry picked from commit 56d047f0b0a618e134d4a5d78268fa6e7aaf695d)
 ---
- .../python-modules/androguard/default.nix     | 70 +++++++++++++++++--
- 1 file changed, 63 insertions(+), 7 deletions(-)
+ pkgs/applications/misc/dupeguru/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix             | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/androguard/default.nix b/pkgs/development/python-modules/androguard/default.nix
-index c71227811111..ec19f4730a55 100644
---- a/pkgs/development/python-modules/androguard/default.nix
-+++ b/pkgs/development/python-modules/androguard/default.nix
-@@ -1,13 +1,44 @@
--{ lib, buildPythonPackage, fetchPypi, future, networkx, pygments, lxml, colorama, matplotlib,
--  asn1crypto, click, pydot, ipython, pyqt5, pyperclip }:
-+{ lib
-+, fetchpatch
-+, buildPythonPackage
-+, fetchFromGitHub
-+, future
-+, networkx
-+, pygments
-+, lxml
-+, colorama
-+, matplotlib
-+, asn1crypto
-+, click
-+, pydot
-+, ipython
-+, pyqt5
-+, pyperclip
-+, nose
-+, nose-timer
-+, mock
-+, python_magic
-+, codecov
-+, coverage
-+, qt5
-+# This is usually used as a library, and it'd be a shame to force the gui
-+# libraries to the closure if gui is not desired.
-+, withGui ? false
-+# Tests take a very long time, and currently fail, but next release' tests
-+# shouldn't fail
-+, doCheck ? false
-+}:
+diff --git a/pkgs/applications/misc/dupeguru/default.nix b/pkgs/applications/misc/dupeguru/default.nix
+index 0e7155f374d1..6bcc377d0f34 100644
+--- a/pkgs/applications/misc/dupeguru/default.nix
++++ b/pkgs/applications/misc/dupeguru/default.nix
+@@ -40,15 +40,15 @@ python3Packages.buildPythonApplication rec {
+   # Avoid double wrapping Python programs.
+   dontWrapQtApps = true;
  
- buildPythonPackage rec {
-   version = "3.3.5";
-   pname = "androguard";
++  # TODO: A bug in python wrapper
++  # see https://github.com/NixOS/nixpkgs/pull/75054#discussion_r357656916
+   preFixup = ''
+-    # TODO: A bug in python wrapper
+-    # see https://github.com/NixOS/nixpkgs/pull/75054#discussion_r357656916
+     makeWrapperArgs="''${qtWrapperArgs[@]}"
+   '';
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "f0655ca3a5add74c550951e79bd0bebbd1c5b239178393d30d8db0bd3202cda2";
-+  # No tests in pypi tarball
-+  src = fetchFromGitHub {
-+    repo = pname;
-+    owner = pname;
-+    rev = "v${version}";
-+    sha256 = "0zc8m1xnkmhz2v12ddn47q0c01p3sbna2v5npfxhcp88szswlr9y";
-   };
++  # Executable in $out/bin is a symlink to $out/share/dupeguru/run.py
++  # so wrapPythonPrograms hook does not handle it automatically.
+   postFixup = ''
+-    # Executable in $out/bin is a symlink to $out/share/dupeguru/run.py
+-    # so wrapPythonPrograms hook does not handle it automatically.
+     wrapPythonProgramsIn "$out/share/dupeguru" "$out $pythonPath"
+   '';
  
-   propagatedBuildInputs = [
-@@ -21,12 +52,37 @@ buildPythonPackage rec {
-     click
-     pydot
-     ipython
-+  ] ++ lib.optionals withGui [
-     pyqt5
-     pyperclip
-   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b19f079b4ff4..6ad331f05b30 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -276,7 +276,7 @@ in
  
--  # Tests are not shipped on PyPI.
--  doCheck = false;
-+  checkInputs = [
-+    pyqt5
-+    pyperclip
-+    nose
-+    nose-timer
-+    codecov
-+    coverage
-+    mock
-+    python_magic
-+  ];
-+  inherit doCheck;
-+
-+  nativeBuildInputs = lib.optionals withGui [ qt5.wrapQtAppsHook ];
-+
-+  # If it won't be verbose, you'll see nothing going on for a long time.
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    nosetests --verbosity=3
-+
-+    runHook postCheck
-+  '';
-+
-+  preFixup = lib.optionalString withGui ''
-+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-+  '';
+   dispad = callPackage ../tools/X11/dispad { };
  
-   meta = {
-     description = "Tool and python library to interact with Android Files";
+-  dupeguru = callPackage ../applications/misc/dupeguru { qt5 = qt514; };
++  dupeguru = callPackage ../applications/misc/dupeguru { };
+ 
+   dump1090 = callPackage ../applications/radio/dump1090 { };
+ 
