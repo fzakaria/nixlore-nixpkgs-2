@@ -1,16 +1,18 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytop: remove
-Date: Tue, 13 Oct 2020 23:07:22 +0000
-Message-ID: <100453.c708057056@nixpkgs.nixlore.dev>
-In-Reply-To: <100453@nixpkgs.nixlore.dev>
-References: <100453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add basic phpmyadmin implementation
+Date: Tue, 13 Oct 2020 23:34:18 +0000
+Message-ID: <100445.c708065494@nixpkgs.nixlore.dev>
+In-Reply-To: <100445@nixpkgs.nixlore.dev>
+References: <100445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100453#issuecomment-708057056
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100445#issuecomment-708065494
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+A couple initial thoughts without having given this a thorough review:
+- I'm always shocked to see new modules using `httpd` instead of `nginx` - what was your rationale here?
+- `phpmyadmin` security can be questionable and updates are **essential** to get out on time; what is your plan and commitment level to this package?
+- configuring `phpmyadmin` should usually be pretty customized so can your module adequately satisfy these needs while adding an advantage over the sysadmin installing/configuring `phpmyadmin` on their own without a module?
