@@ -1,57 +1,56 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ocamlPackages.ppx_driver: remove at 113.33.03
-Date: Tue, 13 Oct 2020 05:59:59 +0000
-Message-ID: <100380.patch.97b75cb72332@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ocamlPackages.ppx_fail: remove at 113.33.03
+Date: Tue, 13 Oct 2020 06:00:00 +0000
+Message-ID: <100380.patch.8bac72a9ab74@nixpkgs.nixlore.dev>
 In-Reply-To: <100380@nixpkgs.nixlore.dev>
 References: <100380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100380/commits/97b75cb72332214a27e74ed74aba585afa5ec503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100380/commits/8bac72a9ab74bf4915f494b68c711fc771930908
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/janestreet/ppx-driver.nix       | 15 ---------------
- pkgs/top-level/ocaml-packages.nix                 |  5 -----
- 2 files changed, 20 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/janestreet/ppx-driver.nix
+ .../ocaml-modules/janestreet/ppx-fail.nix          | 14 --------------
+ pkgs/top-level/ocaml-packages.nix                  |  5 -----
+ 2 files changed, 19 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/janestreet/ppx-fail.nix
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/ppx-driver.nix b/pkgs/development/ocaml-modules/janestreet/ppx-driver.nix
+diff --git a/pkgs/development/ocaml-modules/janestreet/ppx-fail.nix b/pkgs/development/ocaml-modules/janestreet/ppx-fail.nix
 deleted file mode 100644
-index b4fb9ec7602f..000000000000
---- a/pkgs/development/ocaml-modules/janestreet/ppx-driver.nix
+index 4f55a6c4eacb..000000000000
+--- a/pkgs/development/ocaml-modules/janestreet/ppx-fail.nix
 +++ /dev/null
-@@ -1,15 +0,0 @@
+@@ -1,14 +0,0 @@
 -{stdenv, buildOcamlJane,
-- ppx_core, ppx_optcomp}:
+- ppx_core, ppx_driver, ppx_here, ppx_tools}:
 -
 -buildOcamlJane {
--  name = "ppx_driver";
--  hash = "19cpfdn1n36vl5l9d6h7c61ffn0wmiipprn5by0354i5aywj8gpn";
--  propagatedBuildInputs =
--    [ ppx_core ppx_optcomp ];
+-  name = "ppx_fail";
+-  hash = "1ms5axpc0zg469zj4799nz3wwxi6rmmyvqj52dy03crmpj71s18l";
+-  propagatedBuildInputs = [ ppx_core ppx_driver ppx_here ppx_tools ];
 -
 -  meta = with stdenv.lib; {
--    description = "A driver is an executable created from a set of OCaml AST transformers linked together with a command line frontend";
+-    description = "Syntax extension that makes failwith include a position";
 -    maintainers = [ maintainers.maurer ];
 -    license = licenses.asl20;
 -  };
 -}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 546be24be0c2..089f01f838d3 100644
+index 089f01f838d3..ad3269e85607 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1055,11 +1055,6 @@ let
-       then janeStreet.ppx_optcomp
-       else callPackage ../development/ocaml-modules/janestreet/ppx-optcomp.nix {};
+@@ -1105,11 +1105,6 @@ let
+       then janeStreet.ppx_enumerate
+       else callPackage ../development/ocaml-modules/janestreet/ppx-enumerate.nix {};
  
--    ppx_driver =
+-    ppx_fail =
 -      if lib.versionOlder "4.03" ocaml.version
--      then janeStreet.ppx_driver
--      else callPackage ../development/ocaml-modules/janestreet/ppx-driver.nix {};
+-      then janeStreet.ppx_fail
+-      else callPackage ../development/ocaml-modules/janestreet/ppx-fail.nix {};
 -
-     ppx_type_conv =
+     ppx_fields_conv =
        if lib.versionOlder "4.03" ocaml.version
-       then janeStreet.ppx_type_conv
+       then janeStreet.ppx_fields_conv
