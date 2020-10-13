@@ -1,33 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caffeine-ng: add missing dependencies, fix bin paths
-Date: Tue, 13 Oct 2020 14:11:12 +0000
-Message-ID: <99667.rc503985043@nixpkgs.nixlore.dev>
-In-Reply-To: <99667.rc503983119@nixpkgs.nixlore.dev>
-References: <99667@nixpkgs.nixlore.dev> <99667.rc503983119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilem: init at 2.0
+Date: Tue, 13 Oct 2020 14:15:27 +0000
+Message-ID: <99572.c707768843@nixpkgs.nixlore.dev>
+In-Reply-To: <99572@nixpkgs.nixlore.dev>
+References: <99572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99667#discussion_r503985043
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99572#issuecomment-707768843
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/caffeine-ng/default.nix b/pkgs/tools/X11/caffeine-ng/default.nix
-> @@ -12,17 +12,24 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> -    setproctitle 
-> +    setproctitle
->    ];
->  
->    doCheck = false; # There are no tests.
->  
-> +  patchPhase = ''
-> +    substituteInPlace caffeine/inhibitors.py --replace 'os.system("xset' 'os.system("${xset}/bin/xset'
+I tested on `x86_64-darwin` and NixOS, it runs as expected when given a ROM (e.g. https://github.com/siraben/zkeme80).
 
-```suggestion
-    substituteInPlace caffeine/inhibitors.py \
-      --replace 'os.system("xset' 'os.system("${xset}/bin/xset' \
-      --replace 'os.system("xautolock' 'os.system("${xautolock}/bin/xautolock' \
-      --replace 'os.system("pgrep' 'os.system("${procps}/bin/pgrep' \
-      --replace 'os.system("xscreensaver-command' 'os.system("${xscreensaver}/bin/xscreensaver-command'
-```
+> IMO as it is seems acceptable to me too since they're fairly specific to the application, so I'll leave it up to you. 
+
+I think it's ready for merge then!
