@@ -1,25 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amfora: Add desktop file
-Date: Tue, 13 Oct 2020 23:37:41 +0000
-Message-ID: <100294.c708066503@nixpkgs.nixlore.dev>
-In-Reply-To: <100294@nixpkgs.nixlore.dev>
-References: <100294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python{2,3}Package.zope_filerepresentation: fix test
+Date: Tue, 13 Oct 2020 23:38:03 +0000
+Message-ID: <100454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100294#issuecomment-708066503
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100454
+X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
+Fix test
 
-This can be done without `git rebase -i` by doing:
-```
-git reset HEAD~1                    # move fix-up commits into unstaged
-git add -- pkgs/                    # move changes into staged
-git commit --amend --no-edit        # add changes to previous commit
-git push ... ... --force            # modify current PR branch
-```
+ZHF: #97479
+@NixOS/nixos-release-managers
 
-However, `git rebase -i` is a more powerful alternative, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100454
+base-commit: a1466db0422194d50ce236ab22871b2ef1c44cb9
