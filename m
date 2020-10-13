@@ -1,43 +1,52 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/44] qutebrowser: minor fixup regarding use of qt 514
-Date: Tue, 13 Oct 2020 16:59:37 +0000
-Message-ID: <100428.patch.856900112177@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/44] pythonPackages.pyqtwebengine: Apply qt5.14 patch only if needed
+Date: Tue, 13 Oct 2020 16:59:38 +0000
+Message-ID: <100428.patch.224f6752796a@nixpkgs.nixlore.dev>
 In-Reply-To: <100428@nixpkgs.nixlore.dev>
 References: <100428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/856900112177fcbf330afae50dab61c105ec6970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/224f6752796a1331fe4ff9741c838a359060ae8b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In https://github.com/NixOS/nixpkgs/commit/3fafb021256bc594cecd949b3edc5bc480fc721f
-the Qt version used by Qutebrowser was downgraded from 5.15 to 5.14.
-Let's be consistent by also setting qt514 and including a comment so one
-can trace why it is used.
+Since we now use qt5.15 in all python modules (defaulting to the same
+qt5 used in all-packages.nix), That patch is not required, but it will
+be needed if qt5.14 is used if pythonInterpreters is overridden, which
+is likely to happen like it happend to qutebrowser for instance. See:
+https://github.com/NixOS/nixpkgs/pull/99956/commits/2667af4062ef0710b486fbae3108e0141aecb0fc
 
-(Note that downgrade gave it the same Qt version as used by the Python
-packages set at the time, so in principle the override could be
-removed.)
-
-(cherry picked from commit 4bccbd9592fe3a824033f224a8b0c45785ba8768)
+(cherry picked from commit 15bfdf8e51e25cee54a8711f0a47bc32fd160bda)
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../development/python-modules/pyqtwebengine/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eb0d81404847..99c625f29ba9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22828,7 +22828,9 @@ in
-     pkgs_ = pkgs.extend(_: prev: {
-       pythonInterpreters = prev.pythonInterpreters.override(oldAttrs: {
-         pkgs = oldAttrs.pkgs.extend(_: _: {
--          inherit (pkgs) qt5 libsForQt514;
-+          # Use 5.14 https://github.com/NixOS/nixpkgs/commit/3fafb021256bc594cecd949b3edc5bc480fc721f
-+          qt5 = pkgs.qt514;
-+          libsForQt5 = pkgs.libsForQt514;
-         });
-       });
-     });
+diff --git a/pkgs/development/python-modules/pyqtwebengine/default.nix b/pkgs/development/python-modules/pyqtwebengine/default.nix
+index ff511103e553..51506598ca18 100644
+--- a/pkgs/development/python-modules/pyqtwebengine/default.nix
++++ b/pkgs/development/python-modules/pyqtwebengine/default.nix
+@@ -7,6 +7,10 @@ let
+ 
+   inherit (pythonPackages) buildPythonPackage python isPy3k pyqt5 enum34;
+   inherit (pyqt5) sip;
++  # source: https://www.riverbankcomputing.com/pipermail/pyqt/2020-June/042985.html
++  patches = lib.optional (lib.hasPrefix "5.14" pyqt5.version)
++    [ ./fix-build-with-qt-514.patch ]
++  ;
+ 
+ in buildPythonPackage rec {
+   pname = "PyQtWebEngine";
+@@ -18,10 +22,7 @@ in buildPythonPackage rec {
+     sha256 = "0xdzhl07x3mzfnr5cf4d640168vxi7fyl0fz1pvpbgs0irl14237";
+   };
+ 
+-  patches = [
+-    # source: https://www.riverbankcomputing.com/pipermail/pyqt/2020-June/042985.html
+-    ./fix-build-with-qt-514.patch
+-  ];
++  inherit patches;
+ 
+   outputs = [ "out" "dev" ];
+ 
