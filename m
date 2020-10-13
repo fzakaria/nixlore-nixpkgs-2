@@ -1,32 +1,33 @@
-From: "crazazy" <crazazy@users.noreply.github.com>
+From: "Erik Oosting" <erik99.oosting@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ut2004demo: fixed URL
-Date: Tue, 13 Oct 2020 15:33:03 +0000
-Message-ID: <100424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fixed URL for UT2004 demo
+Date: Tue, 13 Oct 2020 15:33:04 +0000
+Message-ID: <100424.patch.721bf9e07715@nixpkgs.nixlore.dev>
+In-Reply-To: <100424@nixpkgs.nixlore.dev>
+References: <100424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100424/commits/721bf9e0771544b217aca36f83baa6f1e9fe8837
 X-GitHub-Login: crazazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The current stated ftp host (vlaai.snt.utwente.nl) doesn't host files anymore. However, ftp.snt.utwente.nl does host the exact same file on the exact same path
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+vlaai.snt.utwente.nl does not exist anymore and has been replaced by
+ftp.snt.utwente.nl. Actually it has been this way for quite a while...
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100424
-base-commit: 1e95393052729e8d54ce9253d60f1546c713b54f
+ pkgs/games/ut2004/demo.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/ut2004/demo.nix b/pkgs/games/ut2004/demo.nix
+index cb7c0208f105..5b501022e2a6 100644
+--- a/pkgs/games/ut2004/demo.nix
++++ b/pkgs/games/ut2004/demo.nix
+@@ -11,7 +11,7 @@ in stdenv.mkDerivation rec {
+   version = "3334";
+ 
+   src = fetchurl {
+-    url = "http://vlaai.snt.utwente.nl/pub/games/UT2004/demo/UT2004-LNX-Demo${version}.run.gz";
++    url = "http://ftp.snt.utwente.nl/pub/games/UT2004/demo/UT2004-LNX-Demo${version}.run.gz";
+     sha256 = "0d5f84qz8l1rg16yzx2k4ikr46n9iwj68na1bqi87wrww7ck6jh7";
+   };
+ 
