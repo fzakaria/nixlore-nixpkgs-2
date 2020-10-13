@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: Use w3m instead of elinks, since elinks is insecure
-Date: Tue, 13 Oct 2020 12:08:48 +0000
-Message-ID: <99497.c707695060@nixpkgs.nixlore.dev>
-In-Reply-To: <99497@nixpkgs.nixlore.dev>
-References: <99497@nixpkgs.nixlore.dev>
+Subject: Re: Improve support for the rr debugger in nixos containers
+Date: Tue, 13 Oct 2020 20:19:57 +0000
+Message-ID: <99535.c707984978@nixpkgs.nixlore.dev>
+In-Reply-To: <99535@nixpkgs.nixlore.dev>
+References: <99535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99497#issuecomment-707695060
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99535#issuecomment-707984978
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-None that I can remember. I didn't mind this change since it apparently only relates to building the manual.
-
-Anyway, I can't find any package depending on elinks in `nixpkgs`.
+Systemd seems to have given the OK on implementing the necessary things (https://github.com/systemd/systemd/issues/17245 , as linked above), now I just need to find someone willing to implement it. It doesn't seem difficult (famous last words) but I'm not comfortable writing C.
