@@ -1,21 +1,29 @@
-From: "HugoReeves" <HugoReeves@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] croc: 8.3.1 -> 8.5.0
-Date: Tue, 13 Oct 2020 08:34:06 +0000
-Message-ID: <100368.r507195595@nixpkgs.nixlore.dev>
-In-Reply-To: <100368@nixpkgs.nixlore.dev>
-References: <100368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ostree: 2020.5 -> 2020.6
+Date: Tue, 13 Oct 2020 08:53:40 +0000
+Message-ID: <100394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100368#pullrequestreview-507195595
-X-GitHub-Login: HugoReeves
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100394
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Things done
 
-Builds and executes on MacOS. The output of `croc --verison` shows `croc version v8.4.0-224c44`
-However, this seems to be an upstream issue with version tagging and shouldn't cause any problems.
-LGTM
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: HugoReeves <HugoReeves@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100394
+base-commit: 6baf442a9e1336d46668fbb4564fa9dc9b5ae1c5
