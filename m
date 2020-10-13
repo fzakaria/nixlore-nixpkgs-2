@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] trivy: init at 0.11.0
-Date: Tue, 13 Oct 2020 00:18:03 +0000
-Message-ID: <99407.rc503599818@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2020 09:54:22 +0000
+Message-ID: <99407.rc503821118@nixpkgs.nixlore.dev>
 In-Reply-To: <99407.rc503575894@nixpkgs.nixlore.dev>
 References: <99407@nixpkgs.nixlore.dev> <99407.rc503575894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99407#discussion_r503599818
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99407#discussion_r503821118
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      A software vulnerability is a glitch, flaw, or weakness present in the software or in an Operating System.
 > +      Trivy detects vulnerabilities of OS packages (Alpine, RHEL, CentOS, etc.) and application dependencies (Bundler, Composer, npm, yarn, etc.).
 
-Hard limit. Cut it off at 80 exactly.
+Fixed.
+Is it worth changing this since the linux kernel has bumped from 80 to 100?
