@@ -1,35 +1,56 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/44] calibre-py{2,3}: Use libsForQt5 - same is used in python-packages.nix
-Date: Tue, 13 Oct 2020 16:59:40 +0000
-Message-ID: <100428.patch.be17f0385864@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/44] retext: Fix build by using default qt5.15.
+Date: Tue, 13 Oct 2020 16:59:41 +0000
+Message-ID: <100428.patch.f1cf9e1d6ff8@nixpkgs.nixlore.dev>
 In-Reply-To: <100428@nixpkgs.nixlore.dev>
 References: <100428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/be17f03858642663a7b96b6a232d598c51e9ebcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/f1cf9e1d6ff89860ba5936bebdd10124cb1a47a2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2d238fc6b0db021b2fef793419d7ad057bd0240c)
----
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bonus: Set `makeWrapperArgs` instead of calling `wrapQtApp` - to prevent
+double wrapping.
 
+(cherry picked from commit 198e025172ec7b96cce9057030b3b8fd3f061e45)
+---
+ pkgs/applications/editors/retext/default.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix              | 2 +-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/retext/default.nix b/pkgs/applications/editors/retext/default.nix
+index 7752313b2a7e..c32e83157561 100644
+--- a/pkgs/applications/editors/retext/default.nix
++++ b/pkgs/applications/editors/retext/default.nix
+@@ -46,11 +46,13 @@ in python.pkgs.buildPythonApplication {
+   propagatedBuildInputs = [ pythonEnv ];
+ 
+   postInstall = ''
+-    wrapQtApp "$out/bin/retext" \
+-      --set ASPELL_CONF "dict-dir ${buildEnv {
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++    makeWrapperArgs+=(
++      "--set" "ASPELL_CONF" "dict-dir ${buildEnv {
+         name = "aspell-all-dicts";
+         paths = map (path: "${path}/lib/aspell") enchantAspellDicts;
+       }}"
++    )
+   '';
+ 
+   meta = with stdenv.lib; {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d3c94d776233..a9a4c253cecc 100644
+index a9a4c253cecc..52ec6a66247c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19746,9 +19746,9 @@ in
+@@ -6557,7 +6557,7 @@ in
  
-   calculix = callPackage ../applications/science/math/calculix {};
+   reredirect = callPackage ../tools/misc/reredirect { };
  
--  calibre-py2 = libsForQt514.callPackage ../applications/misc/calibre { pythonPackages = python2Packages; };
-+  calibre-py2 = libsForQt5.callPackage ../applications/misc/calibre { pythonPackages = python2Packages; };
+-  retext = libsForQt514.callPackage ../applications/editors/retext { };
++  retext = libsForQt5.callPackage ../applications/editors/retext { };
  
--  calibre-py3 = libsForQt514.callPackage ../applications/misc/calibre { pythonPackages = python3Packages; };
-+  calibre-py3 = libsForQt5.callPackage ../applications/misc/calibre { pythonPackages = python3Packages; };
- 
-   calibre = calibre-py3;
+   richgo = callPackage ../development/tools/richgo {  };
  
