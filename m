@@ -1,19 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "HugoReeves" <HugoReeves@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Draft] Make python310Packages usable
-Date: Tue, 13 Oct 2020 08:18:10 +0000
-Message-ID: <100389.c707575713@nixpkgs.nixlore.dev>
-In-Reply-To: <100389@nixpkgs.nixlore.dev>
-References: <100389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 8.3.1 -> 8.5.0
+Date: Tue, 13 Oct 2020 08:34:06 +0000
+Message-ID: <100368.r507195595@nixpkgs.nixlore.dev>
+In-Reply-To: <100368@nixpkgs.nixlore.dev>
+References: <100368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100389#issuecomment-707575713
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100368#pullrequestreview-507195595
+X-GitHub-Login: HugoReeves
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh not sure how you want to tackle this, but it appears that with 3.10 they now have an underscore between the major and minor number of the number:
-```
-tags: [<cp3_10-cp3_10-manylinux2014_x86_64 @ 140737317495360>, <cp3_10-cp3_10-manylinux2010_x86_64 @ 140737317496192>, <cp3_10-cp3_10-manylinux1_x86_64 @ 140737317496640>, <cp3_10-cp3_10-linux_x86_64 @ 140737317496512>, <cp3_10-abi3-manylinux2014_x86_64 @ 140737317497536>, <cp3_10-abi3-manylinux2010_x86_64 @ 140737317497728>, <cp3_10-abi3-manylinux1_x86_64 @ 140737317497920>, <cp3_10-abi3-linux_x86_64 @ 140737317498112>, <cp3_10-none-manylinux2014_x86_64 @ 140737317498368>, <cp3_10-none-manylinux2010_x86_64 @ 140737317478272>, <cp3_10-none-manylinux1_x86_64 @ 140737317498688>, <cp3_10-none-linux_x86_64 @ 140737317498944>, <cp39-abi3-manylinux2014_x86_64 @ 140737317494848>, <cp39-abi3-manylinux2010_x86_64 @ 140737317499200>, <cp39-abi3-manylinux1_x86_64 @ 140737317499328>, <cp39-abi3-linux_x86_64 @ 140737317499520>, <cp38-abi3-manylinux2014_x86_64 @ 140737317499712>, <cp38-abi3-manylinux2010_x86_64 @ 140737317500032>, <cp38-abi3-manylinux1_x86_64 @ 140737317500160>, <cp38-abi3-linux_x86_64 @ 140737317500352>, <cp37-abi3-manylinux2014_x86_64 @ 140737317500544>, <cp37-abi3-manylinux2010_x86_64 @ 140737317500864>, <cp37-abi3-manylinux1_x86_64 @ 140737317500992>, <cp37-abi3-linux_x86_64 @ 140737317501184>, <cp36-abi3-manylinux2014_x86_64 @ 140737317501376>, <cp36-abi3-manylinux2010_x86_64 @ 140737317501696>, <cp36-abi3-manylinux1_x86_64 @ 140737317501824>, <cp36-abi3-linux_x86_64 @ 140737317502016>, <cp35-abi3-manylinux2014_x86_64 @ 140737317502208>, <cp35-abi3-manylinux2010_x86_64 @ 140737317502528>, <cp35-abi3-manylinux1_x86_64 @ 140737317502656>, <cp35-abi3-linux_x86_64 @ 140737317502848>, <cp34-abi3-manylinux2014_x86_64 @ 140737317476544>, <cp34-abi3-manylinux2010_x86_64 @ 140737317477376>, <cp34-abi3-manylinux1_x86_64 @ 140737317476672>, <cp34-abi3-linux_x86_64 @ 140737317475072>, <cp33-abi3-manylinux2014_x86_64 @ 140737317477248>, <cp33-abi3-manylinux2010_x86_64 @ 140737317475008>, <cp33-abi3-manylinux1_x86_64 @ 140737317474880>, <cp33-abi3-linux_x86_64 @ 140737317474688>, <cp32-abi3-manylinux2014_x86_64 @ 140737317475904>, <cp32-abi3-manylinux2010_x86_64 @ 140737317443904>, <cp32-abi3-manylinux1_x86_64 @ 140737317444608>, <cp32-abi3-linux_x86_64 @ 140737317445440>, <py3_10-none-manylinux2014_x86_64 @ 140737317443968>, <py3_10-none-manylinux2010_x86_64 @ 140737317444096>, <py3_10-none-manylinux1_x86_64 @ 140737317442624>, <py3_10-none-linux_x86_64 @ 140737317442432>, <py3-none-manylinux2014_x86_64 @ 140737317495232>, <py3-none-manylinux2010_x86_64 @ 140737317442048>, <py3-none-manylinux1_x86_64 @ 140737317441728>, <py3-none-linux_x86_64 @ 140737317940992>, <py39-none-manylinux2014_x86_64 @ 140737317442816>, <py39-none-manylinux2010_x86_64 @ 140737317915392>, <py39-none-manylinux1_x86_64 @ 140737317914368>, <py39-none-linux_x86_64 @ 140737317915328>, <py38-none-manylinux2014_x86_64 @ 140737317915712>, <py38-none-manylinux2010_x86_64 @ 140737317915072>, <py38-none-manylinux1_x86_64 @ 140737317913920>, <py38-none-linux_x86_64 @ 140737317913792>, <py37-none-manylinux2014_x86_64 @ 140737317914944>, <py37-none-manylinux2010_x86_64 @ 140737317913216>, <py37-none-manylinux1_x86_64 @ 140737317912640>, <py37-none-linux_x86_64 @ 140737317854656>, <py36-none-manylinux2014_x86_64 @ 140737317913344>, <py36-none-manylinux2010_x86_64 @ 140737317503680>, <py36-none-manylinux1_x86_64 @ 140737317503936>, <py36-none-linux_x86_64 @ 140737317504128>, <py35-none-manylinux2014_x86_64 @ 140737317503552>, <py35-none-manylinux2010_x86_64 @ 140737317504512>, <py35-none-manylinux1_x86_64 @ 140737317504768>, <py35-none-linux_x86_64 @ 140737317504960>, <py34-none-manylinux2014_x86_64 @ 140737317504384>, <py34-none-manylinux2010_x86_64 @ 140737317505344>, <py34-none-manylinux1_x86_64 @ 140737317505600>, <py34-none-linux_x86_64 @ 140737317505792>, <py33-none-manylinux2014_x86_64 @ 140737317505216>, <py33-none-manylinux2010_x86_64 @ 140737317506176>, <py33-none-manylinux1_x86_64 @ 140737317506432>, <py33-none-linux_x86_64 @ 140737317506624>, <py32-none-manylinux2014_x86_64 @ 140737317506048>, <py32-none-manylinux2010_x86_64 @ 140737317507136>, <py32-none-manylinux1_x86_64 @ 140737317507328>, <py32-none-linux_x86_64 @ 140737317507520>, <py31-none-manylinux2014_x86_64 @ 140737317506880>, <py31-none-manylinux2010_x86_64 @ 140737317507904>, <py31-none-manylinux1_x86_64 @ 140737317508160>, <py31-none-linux_x86_64 @ 140737317508352>, <py30-none-manylinux2014_x86_64 @ 140737317507776>, <py30-none-manylinux2010_x86_64 @ 140737317508736>, <py30-none-manylinux1_x86_64 @ 140737317508992>, <py30-none-linux_x86_64 @ 140737317509184>, <cp310-none-any @ 140737317509440>, <py3_10-none-any @ 140737317508608>, <py3-none-any @ 140737317509696>, <py39-none-any @ 140737317509952>, <py38-none-any @ 140737317510208>, <py37-none-any @ 140737317510464>, <py36-none-any @ 140737317510720>, <py35-none-any @ 140737317510976>, <py34-none-any @ 140737317515392>, <py33-none-any @ 140737317515648>, <py32-none-any @ 140737317515904>, <py31-none-any @ 140737317516160>, <py30-none-any @ 140737317516416>]
-ERROR: coverage-5.2.1-cp310-cp310-linux_x86_64.whl is not a supported wheel on this platform
-```
+Approved.
+
+Builds and executes on MacOS. The output of `croc --verison` shows `croc version v8.4.0-224c44`
+However, this seems to be an upstream issue with version tagging and shouldn't cause any problems.
+LGTM
+
+Reviewed-by: HugoReeves <HugoReeves@users.noreply.github.com>
