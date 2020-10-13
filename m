@@ -1,23 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pasystray: ayatana appindicators instead of libappindicator
-Date: Tue, 13 Oct 2020 13:39:51 +0000
-Message-ID: <100414.rc503960036@nixpkgs.nixlore.dev>
-In-Reply-To: <100414.patch.8d8cd8908b58@nixpkgs.nixlore.dev>
-References: <100414@nixpkgs.nixlore.dev> <100414.patch.8d8cd8908b58@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.09] pdns-recursor: 4.3.3 -> 4.3.5
+Date: Tue, 13 Oct 2020 13:50:43 +0000
+Message-ID: <100416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100414#discussion_r503960036
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100416
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/pasystray/default.nix b/pkgs/tools/audio/pasystray/default.nix
-> @@ -17,12 +17,17 @@ stdenv.mkDerivation rec {
->    patches = [
->      # https://github.com/christophgysin/pasystray/issues/90#issuecomment-306190701
->      ./fix-wayland.patch
-> +
-> +    (fetchpatch {
+###### Motivation for this change
 
-please comment that it allows us to replace `libappindicator` with `libayanata-appindicator`
+Backport: https://github.com/NixOS/nixpkgs/pull/100337, https://github.com/NixOS/nixpkgs/pull/100406
+
+Fixes: CVE-2020-25829
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100416
+base-commit: f7fe019d53e63b7f29d415496d696c003dfcfffb
