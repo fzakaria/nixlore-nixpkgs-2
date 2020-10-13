@@ -1,31 +1,31 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] arc-theme: fix license
-Date: Tue, 13 Oct 2020 12:35:43 +0000
-Message-ID: <100409.patch.71db2669e83d@nixpkgs.nixlore.dev>
-In-Reply-To: <100409@nixpkgs.nixlore.dev>
-References: <100409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imgur-screenshot: 1.7.4 -> 2.0.0
+Date: Tue, 13 Oct 2020 12:37:29 +0000
+Message-ID: <100410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100409/commits/71db2669e83dfb53bd1d77ba8404a1f1a9c249c3
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100410
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/arc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/themes/arc/default.nix b/pkgs/data/themes/arc/default.nix
-index 79812a217ffa..bbbfbe7fe5c6 100644
---- a/pkgs/data/themes/arc/default.nix
-+++ b/pkgs/data/themes/arc/default.nix
-@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "Flat theme with transparent elements for GTK 3, GTK 2 and Gnome Shell";
-     homepage = "https://github.com/jnsh/arc-theme";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Only;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ simonvandel romildo ];
-   };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100410
+base-commit: ff69f8b0bbe371033cb5c902bb02c1e0562bcadc
