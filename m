@@ -1,15 +1,31 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "pltanton" <pltanton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add a flag to services for wrapping them with rr
-Date: Tue, 13 Oct 2020 20:30:15 +0000
-Message-ID: <100443.c707991229@nixpkgs.nixlore.dev>
-In-Reply-To: <100443@nixpkgs.nixlore.dev>
-References: <100443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fido2luks: 0.2.3 -> 0.2.15
+Date: Tue, 13 Oct 2020 20:33:59 +0000
+Message-ID: <100418.c707993126@nixpkgs.nixlore.dev>
+In-Reply-To: <100418@nixpkgs.nixlore.dev>
+References: <100418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100443#issuecomment-707991229
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100418#issuecomment-707993126
+X-GitHub-Login: pltanton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if it might be a bit awkward needing to rebuild (or at least use extra-container) to enable or disable the recording wrapper, maybe another approach to include would be to generate both a wrapped and unwrapped service and then start the appropriate one with systemctl?
+I just find out, that init.rd script not works with fresh version properly.
+https://github.com/NixOS/nixpkgs/blob/420f89ceb267b461eed5d025b6c3c0e57703cc5c/nixos/modules/system/boot/luksroot.nix#L407
+
+It fails with 
+```
+[    2.585602] stage-1-init: Waiting for your FIDO2 device...
+[    2.586584] random: fido2luks: uninitialized urandom read (16 bytes read)
+[    2.587060] random: fido2luks: uninitialized urandom read (4 bytes read)
+[    2.587535] stage-1-init: IoError { cause: Os { code: 6, kind: Other, message: "No such device or address" } }
+[    2.587750] stage-1-init: No FIDO2 key found, falling back to normal open procedure
+```
+
+Also, if I pass `-i` flag the argument `--salt` is ignored. Actually I don't understand why we need an interactive mode here if we already read salt few lines before.
+
+@mmahut could you explain, please, why `-i` had been put here?
+
+UPD: Removing this options make token works like a charm. I also add it to commit.
