@@ -1,38 +1,32 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] trivy: 0.11.0 -> 0.12.0
-Date: Tue, 13 Oct 2020 14:30:54 +0000
-Message-ID: <100421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] trivy: only build cmd/trivy
+Date: Tue, 13 Oct 2020 14:30:55 +0000
+Message-ID: <100421.patch.96006098ef13@nixpkgs.nixlore.dev>
+In-Reply-To: <100421@nixpkgs.nixlore.dev>
+References: <100421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100421/commits/96006098ef13da65f7f47ac44ed774bc5b0854e5
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Remove misc `eol` binary
-Bump trivy to `0.12.0`
-
-###### Things done
-
-Set `subPackages` to only build `cmd/trivy`
-
-Updated version and shas
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS (x86_64)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Was also building misc/eol which is unneeded.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100421
-base-commit: 03927d7647a8f5adf3b9f4865d3101d2382f8886
+ pkgs/tools/admin/trivy/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
+index 80920c56bbec..7cef5eaf60c5 100644
+--- a/pkgs/tools/admin/trivy/default.nix
++++ b/pkgs/tools/admin/trivy/default.nix
+@@ -13,6 +13,8 @@ buildGoModule rec {
+ 
+   vendorSha256 = "1jmmx83c0qbqyppx0w8d9djz2j2i7dgibq9lb3vhdz78wc40zywy";
+ 
++  subPackages = [ "cmd/trivy" ];
++
+   buildFlagsArray = [
+     "-ldflags="
+     "-s"
