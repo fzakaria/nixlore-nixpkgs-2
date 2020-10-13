@@ -1,67 +1,34 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: io.elementary.camera when no camera is connected
-Date: Tue, 13 Oct 2020 20:37:51 +0000
-Message-ID: <100444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add basic phpmyadmin implementation
+Date: Tue, 13 Oct 2020 20:38:28 +0000
+Message-ID: <100445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100444
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100445
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-```
-[davidak@gaming:~]$ io.elementary.camera 
-Segmentation fault (core dumped)
-```
+###### Motivation for this change
+phpmyadmin is useful to quickly do database changes or backups / recoveries.
 
-```
-(gdb) bt
-#0  0x00000000004065ae in ___lambda13__gsource_func ()
-#1  0x00007fd83f5ae31e in g_main_context_dispatch () from /nix/store/20xzw51lk1amp13p7li35a5jdrjj8qp0-glib-2.64.5/lib/libglib-2.0.so.0
-#2  0x00007fd83f5ae6d0 in g_main_context_iterate.isra () from /nix/store/20xzw51lk1amp13p7li35a5jdrjj8qp0-glib-2.64.5/lib/libglib-2.0.so.0
-#3  0x00007fd83f5ae75f in g_main_context_iteration () from /nix/store/20xzw51lk1amp13p7li35a5jdrjj8qp0-glib-2.64.5/lib/libglib-2.0.so.0
-#4  0x00007fd83f9fba1d in g_application_run () from /nix/store/20xzw51lk1amp13p7li35a5jdrjj8qp0-glib-2.64.5/lib/libgio-2.0.so.0
-#5  0x0000000000405fc8 in camera_application_main ()
-#6  0x00007fd83eb43c7d in __libc_start_main () from /nix/store/9df65igwjmf2wbw0gbrrgair6piqjgmi-glibc-2.31/lib/libc.so.6
-#7  0x0000000000405c5a in _start ()
-```
+###### Things done
+Added phpmyadmin package.
+Added phpmyadmin module.
 
-i guess this is an upstream issue
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. ...
-2. ...
-3. ...
-
-**Expected behavior**
-programs should not crash
-show "no camera available"
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-@worldofpeace 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.8.13, NixOS, 20.09beta992.7badbf18c45 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"home-manager-20.09, nixos-20.09beta992.7badbf18c45, nixos-hardware, nixos-unstable-21.03pre246062.420f89ceb26"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/100444
+GitHub: https://github.com/NixOS/nixpkgs/pull/100445
+base-commit: 4f3f06d070f19dd992c306712f6c79a6aa24c5a3
