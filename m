@@ -1,35 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python{2,3}Package.apprise: fix missing dependencies
-Date: Tue, 13 Oct 2020 23:35:50 +0000
-Message-ID: <100446.rc504317432@nixpkgs.nixlore.dev>
-In-Reply-To: <100446.patch.af876357768d@nixpkgs.nixlore.dev>
-References: <100446@nixpkgs.nixlore.dev> <100446.patch.af876357768d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amfora: Add desktop file
+Date: Tue, 13 Oct 2020 23:37:41 +0000
+Message-ID: <100294.c708066503@nixpkgs.nixlore.dev>
+In-Reply-To: <100294@nixpkgs.nixlore.dev>
+References: <100294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100446#discussion_r504317432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100294#issuecomment-708066503
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gntp/default.nix b/pkgs/development/python-modules/gntp/default.nix
-> @@ -0,0 +1,18 @@
-> [...]
-> +  pname = "gntp";
-> +  version = "1.0.3";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1q6scs8lp84v0aph6b5c9jhv51rhq2vmzpdd38db92ybkq0g597l";
-> +  };
-> +
+Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
 
-There are no tests included. Please try to checkout from source and check if they have unit tests, and try to run them. Unit tests give a good indication that they package has a high degree of validity and correctness given the python package set.
-
-If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors. Please see [pythonImportsCheck documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck) for more information.
-
+This can be done without `git rebase -i` by doing:
+```
+git reset HEAD~1                    # move fix-up commits into unstaged
+git add -- pkgs/                    # move changes into staged
+git commit --amend --no-edit        # add changes to previous commit
+git push ... ... --force            # modify current PR branch
 ```
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-```
+However, `git rebase -i` is a more powerful alternative, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
