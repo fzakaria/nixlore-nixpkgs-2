@@ -1,51 +1,44 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/44] friture: Use qt5.15 just like pyqt5
-Date: Tue, 13 Oct 2020 16:59:51 +0000
-Message-ID: <100428.patch.df17b2db6bee@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/44] git-annex-metadata-gui: fix qt wrapping
+Date: Tue, 13 Oct 2020 16:59:52 +0000
+Message-ID: <100428.patch.0fcb1f759a73@nixpkgs.nixlore.dev>
 In-Reply-To: <100428@nixpkgs.nixlore.dev>
 References: <100428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/df17b2db6bee17c80dac7d69c777b0718c6fc0a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/0fcb1f759a73de666ccac6a7784583a27a1db1b0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't double wrap executables.
+Wrap application with wrapQtAppsHook and no double wrapping.
 
-(cherry picked from commit 62738d495cb7b6445e9959b56a9638b8dbdcdac2)
+(cherry picked from commit f4b8c8f1df3ad1a155dbb85b6ec4100d5b4d9527)
 ---
- pkgs/applications/audio/friture/default.nix | 5 ++---
- pkgs/top-level/all-packages.nix             | 2 +-
- 2 files changed, 3 insertions(+), 4 deletions(-)
+ .../git-and-tools/git-annex-metadata-gui/default.nix      | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/audio/friture/default.nix b/pkgs/applications/audio/friture/default.nix
-index b93ad14f55ee..e4bd79a08e31 100644
---- a/pkgs/applications/audio/friture/default.nix
-+++ b/pkgs/applications/audio/friture/default.nix
-@@ -32,9 +32,8 @@ in py.buildPythonApplication rec {
-     ./unlock_constraints.patch
-   ];
+diff --git a/pkgs/applications/version-management/git-and-tools/git-annex-metadata-gui/default.nix b/pkgs/applications/version-management/git-and-tools/git-annex-metadata-gui/default.nix
+index ad07a3dba3c8..cb0103df227a 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-annex-metadata-gui/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-annex-metadata-gui/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonApplication, fetchFromGitHub, pyqt5, git-annex-adapter }:
++{ stdenv, buildPythonApplication, fetchFromGitHub, pyqt5, qt5, git-annex-adapter }:
  
--  postFixup = ''
--    wrapQtApp $out/bin/friture
--    wrapQtApp $out/bin/.friture-wrapped
-+  preFixup = ''
-+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+ buildPythonApplication rec {
+   pname = "git-annex-metadata-gui";
+@@ -15,6 +15,12 @@ buildPythonApplication rec {
+     substituteInPlace setup.py --replace "'PyQt5', " ""
    '';
  
-   meta = with lib; {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6b7bc84b0bec..a9b9368db7aa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20641,7 +20641,7 @@ in
++  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
++
++  preFixup = ''
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++  '';
++
+   propagatedBuildInputs = [ pyqt5 git-annex-adapter ];
  
-   freerdpUnstable = freerdp;
- 
--  friture = libsForQt514.callPackage ../applications/audio/friture { };
-+  friture = libsForQt5.callPackage ../applications/audio/friture { };
- 
-   fte = callPackage ../applications/editors/fte { };
- 
+   meta = with stdenv.lib; {
