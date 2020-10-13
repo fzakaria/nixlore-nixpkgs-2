@@ -1,39 +1,41 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] open-policy-agent: 0.23.2 -> 0.24.0
-Date: Tue, 13 Oct 2020 22:05:16 +0000
-Message-ID: <100451.patch.e2743be9346c@nixpkgs.nixlore.dev>
-In-Reply-To: <100451@nixpkgs.nixlore.dev>
-References: <100451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] restic: 0.9.6 -> 0.10.0
+Date: Tue, 13 Oct 2020 22:09:42 +0000
+Message-ID: <100452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100451/commits/e2743be9346ca510b78f6cd7ed28f0965c389acb
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100452
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/open-policy-agent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+based on #98419
 
-diff --git a/pkgs/development/tools/open-policy-agent/default.nix b/pkgs/development/tools/open-policy-agent/default.nix
-index 50d80ef32f05..d6dbbcc493db 100644
---- a/pkgs/development/tools/open-policy-agent/default.nix
-+++ b/pkgs/development/tools/open-policy-agent/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoPackage rec {
-   pname = "open-policy-agent";
--  version = "0.23.2";
-+  version = "0.24.0";
- 
-   goPackagePath = "github.com/open-policy-agent/opa";
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "opa";
-     rev = "v${version}";
--    sha256 = "18hpanfrzg6xnq1g0yws6g0lw4y191pnrqphccv13j6kqk3k10ps";
-+    sha256 = "0fv2rq8a01hapcpgfqp71v113iyyzs5w1sam14h9clyr1vqrbcf2";
-   };
- 
-   subPackages = [ "." ];
+###### Motivation for this change
+
+###### Things done
+
+I removed the fuse tests with a patch since they were failing, probably because of the sandbox (permission denied).
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/nix/store/2b3f8kanpsg80j430lby4mq226pc0ryp-restic-0.9.6         101.9M
+/nix/store/0n82y3i34ypjj2i9csp3h0b1bqda7dn0-restic-0.10.0        104.5M
+
+1 package built:
+restic
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100452
+base-commit: a1466db0422194d50ce236ab22871b2ef1c44cb9
