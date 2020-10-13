@@ -1,28 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: init at 0.11.0
-Date: Tue, 13 Oct 2020 09:54:22 +0000
-Message-ID: <99407.rc503821118@nixpkgs.nixlore.dev>
-In-Reply-To: <99407.rc503575894@nixpkgs.nixlore.dev>
-References: <99407@nixpkgs.nixlore.dev> <99407.rc503575894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] folly: 2019.11.11.00 -> 2020.09.28.00, fix build
+Date: Tue, 13 Oct 2020 10:38:56 +0000
+Message-ID: <99133.c707652904@nixpkgs.nixlore.dev>
+In-Reply-To: <99133@nixpkgs.nixlore.dev>
+References: <99133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99407#discussion_r503821118
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99133#issuecomment-707652904
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A Simple and Comprehensive Vulnerability Scanner for Containers, Suitable for CI.";
-> +    longDescription = ''
-> +      Trivy is a simple and comprehensive vulnerability scanner for containers and other artifacts.
-> +      A software vulnerability is a glitch, flaw, or weakness present in the software or in an Operating System.
-> +      Trivy detects vulnerabilities of OS packages (Alpine, RHEL, CentOS, etc.) and application dependencies (Bundler, Composer, npm, yarn, etc.).
-
-Fixed.
-Is it worth changing this since the linux kernel has bumped from 80 to 100?
+bump :)
