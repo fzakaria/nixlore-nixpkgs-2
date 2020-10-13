@@ -1,23 +1,17 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam: add support for pam_gnupg
-Date: Tue, 13 Oct 2020 19:43:36 +0000
-Message-ID: <97726.c707967025@nixpkgs.nixlore.dev>
-In-Reply-To: <97726@nixpkgs.nixlore.dev>
-References: <97726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sc68: init at unstable-2020-05-18
+Date: Tue, 13 Oct 2020 20:48:13 +0000
+Message-ID: <98006.c708000288@nixpkgs.nixlore.dev>
+In-Reply-To: <98006@nixpkgs.nixlore.dev>
+References: <98006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97726#issuecomment-707967025
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98006#issuecomment-708000288
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you confirm that you have something like:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-❯ cat /etc/pam.d/login | grep gnupg                                                                                    
-auth optional /nix/store/qs5in5w7b0naw831qbwh9gn6x33iqwpi-pam_gnupg-0.1/lib/security/pam_gnupg.so store-only
-session optional /nix/store/qs5in5w7b0naw831qbwh9gn6x33iqwpi-pam_gnupg-0.1/lib/security/pam_gnupg.so no-autostart
-```
-
-Also, have you made sure that your login password and your GPG password are the same?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/335
