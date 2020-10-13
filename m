@@ -1,33 +1,34 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/mariadb: Fix when running without aliases
-Date: Tue, 13 Oct 2020 13:19:49 +0000
-Message-ID: <100413.patch.ba003ec930fd@nixpkgs.nixlore.dev>
-In-Reply-To: <100413@nixpkgs.nixlore.dev>
-References: <100413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pasystray: ayatana appindicators instead of libappindicator
+Date: Tue, 13 Oct 2020 13:20:56 +0000
+Message-ID: <100414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100413/commits/ba003ec930fd27d72bad0c125f186cf5563e0a79
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100414
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-DataDumper is an alias to `null` in top-level/perl-packages.nix since
-it's included as part of perl.
----
- pkgs/servers/sql/mariadb/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 3ba4e367312c..80f19719100a 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -15,7 +15,7 @@ let # in mariadb # spans the whole file
- 
- libExt = stdenv.hostPlatform.extensions.sharedLibrary;
- 
--mytopEnv = perl.withPackages (p: with p; [ DataDumper DBDmysql DBI TermReadKey ]);
-+mytopEnv = perl.withPackages (p: with p; [ DBDmysql DBI TermReadKey ]);
- 
- mariadb = server // {
-   inherit client; # MariaDB Client
+Applies the debian patch to build against libayatana-appindicator-gtk3
+instead of libappindicator-gtk3 (deprecated)
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100414
+base-commit: 546eb60a1041c5ac6228afcad1f98ea3354aafe6
