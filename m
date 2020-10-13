@@ -1,27 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unciv: init at 3.12.8
-Date: Mon, 12 Oct 2020 19:01:24 +0000
-Message-ID: <91123.rc503479571@nixpkgs.nixlore.dev>
-In-Reply-To: <91123.rc503450224@nixpkgs.nixlore.dev>
-References: <91123@nixpkgs.nixlore.dev> <91123.rc503450224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Restructure acme module
+Date: Tue, 13 Oct 2020 11:35:03 +0000
+Message-ID: <91121.rc503877994@nixpkgs.nixlore.dev>
+In-Reply-To: <91121.patch.34b5c5c1a408@nixpkgs.nixlore.dev>
+References: <91121@nixpkgs.nixlore.dev> <91121.patch.34b5c5c1a408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91123#discussion_r503479571
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#discussion_r503877994
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/unciv/default.nix b/pkgs/games/unciv/default.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+> @@ -1,11 +1,314 @@
 > [...]
-> +    mkdir -p $out/opt
-> +    cp ${src} $out/opt/Unciv.jar
+> +  # run by the acme user.
+> +  userMigrationService = {
+> +    description = "Fix owner and group of all ACME certificates";
 > +
-> +    ${desktopItem.buildCommand}
-> +
-> +    makeWrapper ${jre}/bin/java $out/bin/unciv \
-> +      --prefix LD_LIBRARY_PATH : ${envLibPath} \
-> +      --prefix PATH : ${stdenv.lib.makeBinPath [ jre ]} \
+> +    script = with builtins; concatStringsSep "\n" (mapAttrsToList (cert: data: ''
+> +      for fixpath in /var/lib/acme/${escapeShellArg cert} /var/lib/acme/.lego/${escapeShellArg cert}; do
+> +        if [ -d "$fixpath" ]; then
+> +          chmod -R 750 "$fixpath"
 
-If I get you right, you have a slight misunderstanding. Your current `makeWrapper` call generates a script at `$out/bin/unciv` that calls `${jre}/bin/java` with the env vars you specified.
+Note that this makes regular files (e.g. `/var/lib/acme/hydra.nixos.org/fullchain.pem`) executable, which is a bit ugly.
