@@ -1,60 +1,51 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/44] dupeguru: Don't override qt5 version.
-Date: Tue, 13 Oct 2020 16:59:47 +0000
-Message-ID: <100428.patch.8bcf0f2b290f@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/44] electrum-ltc: Use default qt5.15.
+Date: Tue, 13 Oct 2020 16:59:48 +0000
+Message-ID: <100428.patch.b8ba7b4510fb@nixpkgs.nixlore.dev>
 In-Reply-To: <100428@nixpkgs.nixlore.dev>
 References: <100428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/8bcf0f2b290fd45fb7744f0bdca56f623c83df8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/b8ba7b4510fb7ec6e5e8ff6d1e8a19fdbd3e0877
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since Python's pyqt5 is using qt5.15, it should use the same version as
-well.
+The same as used by pyqt5 (#99956).
 
-(cherry picked from commit 56d047f0b0a618e134d4a5d78268fa6e7aaf695d)
+Also: Fix double wrapping.
+(cherry picked from commit bc0113e2c2647419e0adf66e38263f9826b6ae94)
 ---
- pkgs/applications/misc/dupeguru/default.nix | 8 ++++----
- pkgs/top-level/all-packages.nix             | 2 +-
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/misc/electrum/ltc.nix | 4 ++--
+ pkgs/top-level/all-packages.nix         | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/dupeguru/default.nix b/pkgs/applications/misc/dupeguru/default.nix
-index 0e7155f374d1..6bcc377d0f34 100644
---- a/pkgs/applications/misc/dupeguru/default.nix
-+++ b/pkgs/applications/misc/dupeguru/default.nix
-@@ -40,15 +40,15 @@ python3Packages.buildPythonApplication rec {
-   # Avoid double wrapping Python programs.
-   dontWrapQtApps = true;
- 
-+  # TODO: A bug in python wrapper
-+  # see https://github.com/NixOS/nixpkgs/pull/75054#discussion_r357656916
-   preFixup = ''
--    # TODO: A bug in python wrapper
--    # see https://github.com/NixOS/nixpkgs/pull/75054#discussion_r357656916
-     makeWrapperArgs="''${qtWrapperArgs[@]}"
+diff --git a/pkgs/applications/misc/electrum/ltc.nix b/pkgs/applications/misc/electrum/ltc.nix
+index 4bcb66f48b92..2c6fb39fa433 100644
+--- a/pkgs/applications/misc/electrum/ltc.nix
++++ b/pkgs/applications/misc/electrum/ltc.nix
+@@ -36,8 +36,8 @@ python3Packages.buildPythonApplication rec {
+     sed -i '/Created: .*/d' gui/qt/icons_rc.py
    '';
  
-+  # Executable in $out/bin is a symlink to $out/share/dupeguru/run.py
-+  # so wrapPythonPrograms hook does not handle it automatically.
-   postFixup = ''
--    # Executable in $out/bin is a symlink to $out/share/dupeguru/run.py
--    # so wrapPythonPrograms hook does not handle it automatically.
-     wrapPythonProgramsIn "$out/share/dupeguru" "$out $pythonPath"
+-  postFixup = ''
+-    wrapQtApp $out/bin/electrum-ltc
++  preFixup = ''
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
    '';
  
+   checkPhase = ''
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b19f079b4ff4..6ad331f05b30 100644
+index 6ad331f05b30..fc534456f1f9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -276,7 +276,7 @@ in
+@@ -20126,7 +20126,7 @@ in
  
-   dispad = callPackage ../tools/X11/dispad { };
+   electrum-dash = callPackage ../applications/misc/electrum/dash.nix { };
  
--  dupeguru = callPackage ../applications/misc/dupeguru { qt5 = qt514; };
-+  dupeguru = callPackage ../applications/misc/dupeguru { };
+-  electrum-ltc = libsForQt514.callPackage ../applications/misc/electrum/ltc.nix { };
++  electrum-ltc = libsForQt5.callPackage ../applications/misc/electrum/ltc.nix { };
  
-   dump1090 = callPackage ../applications/radio/dump1090 { };
+   elementary-planner = callPackage ../applications/office/elementary-planner { };
  
