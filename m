@@ -1,22 +1,15 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mediatomb: Improve service + add gerbera support and tests
-Date: Mon, 12 Oct 2020 08:36:27 +0000
-Message-ID: <93450.c706971178@nixpkgs.nixlore.dev>
-In-Reply-To: <93450@nixpkgs.nixlore.dev>
-References: <93450@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 89: mediawiki-1.34.2: 1 advisory [6.1]
+Date: Tue, 13 Oct 2020 00:04:27 +0000
+Message-ID: <93263.c707406300@nixpkgs.nixlore.dev>
+In-Reply-To: <93263@nixpkgs.nixlore.dev>
+References: <93263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93450#issuecomment-706971178
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93263#issuecomment-707406300
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry for missing that in the review, I didn't check the filename. 
-
-Well, i did not realize I was targetting the wrong release, so my bad ;)
-
-> @ardumont if you want to re-add it, you can add it to the 21.03 release notes since it will be included in that release.
-
-ok, i'll have a look later in the day.
-Thanks.
+Resolved by https://github.com/NixOS/nixpkgs/pull/99490.
