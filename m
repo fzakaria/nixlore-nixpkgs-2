@@ -1,72 +1,19 @@
-From: "Claudio Bley" <cbley@exa-online.de>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman: Add patch for CVE-2020-14370
-Date: Tue, 13 Oct 2020 09:10:26 +0000
-Message-ID: <100396.patch.37092f948746@nixpkgs.nixlore.dev>
-In-Reply-To: <100396@nixpkgs.nixlore.dev>
-References: <100396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Draft] Make python310Packages usable
+Date: Tue, 13 Oct 2020 09:26:34 +0000
+Message-ID: <100389.c707615272@nixpkgs.nixlore.dev>
+In-Reply-To: <100389@nixpkgs.nixlore.dev>
+References: <100389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100396/commits/37092f948746b7a35748fc2f139d832efe0dc35d
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100389#issuecomment-707615272
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This backports the changes from upstream[1] to version 1.8.0.
+actually, this has been raised already:
+https://github.com/pypa/packaging/issues/308
+https://github.com/python/cpython/pull/20333
 
-Fixes #99829
-
-[1]: https://github.com/containers/podman/commit/a7e864e6e7de894d4edde4fff00e53dc6a0b5074.patch
----
- .../podman/CVE-2020-14370.patch               | 26 +++++++++++++++++++
- .../virtualization/podman/default.nix         |  4 +++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/applications/virtualization/podman/CVE-2020-14370.patch
-
-diff --git a/pkgs/applications/virtualization/podman/CVE-2020-14370.patch b/pkgs/applications/virtualization/podman/CVE-2020-14370.patch
-new file mode 100644
-index 000000000000..a8a735e9cd2b
---- /dev/null
-+++ b/pkgs/applications/virtualization/podman/CVE-2020-14370.patch
-@@ -0,0 +1,26 @@
-+diff --git a/cmd/podman/shared/create.go b/cmd/podman/shared/create.go
-+index 010c80373..562cc047b 100644
-+--- a/cmd/podman/shared/create.go
-++++ b/cmd/podman/shared/create.go
-+@@ -826,15 +826,17 @@ func CreateContainerFromCreateConfig(r *libpod.Runtime, createConfig *cc.CreateC
-+ 	return ctr, nil
-+ }
-+ 
-+-var defaultEnvVariables = map[string]string{
-+-	"PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-+-	"TERM": "xterm",
-++func defaultEnvVariables() map[string]string {
-++  return map[string]string {
-++	  "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-++	  "TERM": "xterm",
-++  }
-+ }
-+ 
-+ // EnvVariablesFromData gets sets the default environment variables
-+ // for containers, and reads the variables from the image data, if present.
-+ func EnvVariablesFromData(data *inspect.ImageData) map[string]string {
-+-	env := defaultEnvVariables
-++	env := defaultEnvVariables()
-+ 	if data != nil {
-+ 		for _, e := range data.Config.Env {
-+ 			split := strings.SplitN(e, "=", 2)
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index f4a810687812..cbc32a90f941 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -14,6 +14,10 @@ buildGoPackage rec {
-     sha256 = "1rbapks11xg0vgl9m322mijirx0wm6c4yav8aw2y41wsr7qd7db4";
-   };
- 
-+  patches = [
-+    ./CVE-2020-14370.patch
-+  ];
-+
-   goPackagePath = "github.com/containers/libpod";
- 
-   outputs = [ "bin" "out" "man" ];
+I took the patch from the pull request, filtered out all the windows specific items, and added it
