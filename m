@@ -1,15 +1,21 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 92: routinator-0.6.4: 1 advisory [6.8]
-Date: Mon, 12 Oct 2020 12:50:58 +0000
-Message-ID: <96819.closed.1602507058@nixpkgs.nixlore.dev>
-In-Reply-To: <96819@nixpkgs.nixlore.dev>
-References: <96819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Wordpress improvements
+Date: Tue, 13 Oct 2020 16:51:30 +0000
+Message-ID: <96910.rc504111170@nixpkgs.nixlore.dev>
+In-Reply-To: <96910.patch.5ef625bf391e@nixpkgs.nixlore.dev>
+References: <96910@nixpkgs.nixlore.dev> <96910.patch.5ef625bf391e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96819
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96910#discussion_r504111170
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/servers/web-apps/wordpress/wordpress-core.nix b/pkgs/servers/web-apps/wordpress/wordpress-core.nix
+> @@ -0,0 +1,12 @@
+> +{ stdenv, wordpress }:
+> +
+> +with stdenv.lib;
+
+What is this needed for?
