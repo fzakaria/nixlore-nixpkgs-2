@@ -1,33 +1,69 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "Jason Felice" <jason.m.felice@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rep: init at 0.2.1
-Date: Tue, 13 Oct 2020 20:58:34 +0000
-Message-ID: <100448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rep: init at 0.2.1
+Date: Tue, 13 Oct 2020 20:58:35 +0000
+Message-ID: <100448.patch.2c9ffab4e283@nixpkgs.nixlore.dev>
+In-Reply-To: <100448@nixpkgs.nixlore.dev>
+References: <100448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100448/commits/2c9ffab4e28345244c7a8440be1ae48651d7c859
 X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New package
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100448
-base-commit: 706fdae2861a1ea42cb9b1d36d4d503665d09b46
+ pkgs/development/tools/rep/default.nix | 30 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/tools/rep/default.nix
+
+diff --git a/pkgs/development/tools/rep/default.nix b/pkgs/development/tools/rep/default.nix
+new file mode 100644
+index 000000000000..d24056f1d02b
+--- /dev/null
++++ b/pkgs/development/tools/rep/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchFromGitHub, asciidoc-full }:
++
++stdenv.mkDerivation rec {
++  pname = "rep";
++  version = "0.2.1";
++
++  src = fetchFromGitHub {
++    owner = "eraserhd";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1p0dbaj7f4irzzw1m44x3b3j3jjij9i4rs83wkrpiamlq61077di";
++  };
++
++  nativeBuildInputs = [
++    asciidoc-full
++  ];
++
++  postPatch = ''
++    substituteInPlace rc/rep.kak --replace '$(rep' '$('"$out/bin/rep"
++  '';
++  makeFlags = [ "prefix=$(out)" ];
++
++  meta = with stdenv.lib; {
++    description = "Single-shot nREPL client";
++    homepage = "https://github.com/eraserhd/rep";
++    license = licenses.epl10;
++    platforms = platforms.all;
++    maintainers = [ maintainers.eraserhd ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 78dd13023808..ff631006db3c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6609,6 +6609,8 @@ in
+ 
+   redsocks = callPackage ../tools/networking/redsocks { };
+ 
++  rep = callPackage ../development/tools/rep { };
++
+   reredirect = callPackage ../tools/misc/reredirect { };
+ 
+   retext = libsForQt5.callPackage ../applications/editors/retext { };
