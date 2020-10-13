@@ -1,37 +1,42 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mtail: 3.0.0-rc36 -> 3.0.0-rc38
-Date: Tue, 13 Oct 2020 14:36:44 +0000
-Message-ID: <100422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mtail: 3.0.0-rc36 -> 3.0.0-rc38
+Date: Tue, 13 Oct 2020 14:36:45 +0000
+Message-ID: <100422.patch.559d6b895cda@nixpkgs.nixlore.dev>
+In-Reply-To: <100422@nixpkgs.nixlore.dev>
+References: <100422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100422/commits/559d6b895cdaf5198b13cd02d8530bad6c34d5c8
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/nix/store/b8si28z536mr66imcr419gip1zxc7ng3-mtail-3.0.0-rc36      46.2M
-/nix/store/7kdq7s7s86q0887h1s9iacpl41ldqqrv-mtail-3.0.0-rc38      46.2M
-
-1 package built:
-mtail
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100422
-base-commit: 03927d7647a8f5adf3b9f4865d3101d2382f8886
+ pkgs/servers/monitoring/mtail/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/mtail/default.nix b/pkgs/servers/monitoring/mtail/default.nix
+index 8bd222ddbebf..4c5da36f00e2 100644
+--- a/pkgs/servers/monitoring/mtail/default.nix
++++ b/pkgs/servers/monitoring/mtail/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "mtail";
+-  version = "3.0.0-rc36";
++  version = "3.0.0-rc38";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "mtail";
+     rev = "v${version}";
+-    sha256 = "1xdpjzcr143f7430wl9l6zzq9yhbkirr3fbfw60f10zpglrcx8a4";
++    sha256 = "0a9xwv8c4ivpyh1hm3nzssnqpr4c6br0qb27mz3sy6fp2p46c0ms";
+   };
+ 
+-  vendorSha256 = "02fnvy897cygmipc5snza556qihjwrp1lf9qi9f5dzarphd6d0pw";
++  vendorSha256 = "03hicp3h4jrq7ihirpcmgkk5siiny3w2wnwhibaf36j9xllmf57f";
+ 
+   doCheck = false;
+ 
