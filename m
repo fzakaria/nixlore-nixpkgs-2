@@ -1,17 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Draft] Make python310Packages usable
-Date: Tue, 13 Oct 2020 16:40:42 +0000
-Message-ID: <100389.c707867791@nixpkgs.nixlore.dev>
-In-Reply-To: <100389@nixpkgs.nixlore.dev>
-References: <100389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starboard: 0.4.0 -> 0.5.0
+Date: Tue, 13 Oct 2020 16:41:49 +0000
+Message-ID: <100426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100389#issuecomment-707867791
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100426
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like the python community doesn't have a standard way to package and install wheels with python3.10.
+###### Motivation for this change
 
-Seeing as the PR for fixing it at the interpreter level has been open for almost 6 months (and the PR has larger ramifications for people who rely on the behavior of `_python_version_nodot`); I'm guessing the wheel package will likely have to include `cp310` as a valid python-tag. Even though it is ambiguous `3.10` vs `31.0` vs `3.1.0`. However, (to play devil's advocate) that was true of previous versions as well `3.6` vs `36.`.
+Bump starboard to `0.5.0`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS (x86_64)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100426
+base-commit: 90321a7bb31f129ce6b0594fa5614c7a83c72528
