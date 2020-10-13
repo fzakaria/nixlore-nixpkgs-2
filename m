@@ -1,31 +1,38 @@
-From: "herrwiese" <herrwiese@users.noreply.github.com>
+From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bpytop: 1.0.25 -> 1.0.42
-Date: Tue, 13 Oct 2020 09:27:58 +0000
-Message-ID: <100397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bpytop: 1.0.25 -> 1.0.42
+Date: Tue, 13 Oct 2020 09:27:59 +0000
+Message-ID: <100397.patch.861d9d73416c@nixpkgs.nixlore.dev>
+In-Reply-To: <100397@nixpkgs.nixlore.dev>
+References: <100397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100397/commits/861d9d73416c3c76411cae9801d36721d4959338
 X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100397
-base-commit: 6baf442a9e1336d46668fbb4564fa9dc9b5ae1c5
+ pkgs/tools/system/bpytop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/bpytop/default.nix b/pkgs/tools/system/bpytop/default.nix
+index a4505360b5b1..677a24599451 100644
+--- a/pkgs/tools/system/bpytop/default.nix
++++ b/pkgs/tools/system/bpytop/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bpytop";
+-  version = "1.0.25";
++  version = "1.0.42";
+ 
+   src = fetchFromGitHub {
+     owner = "aristocratos";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0sxwrckv2j1283h888pyyxply2g93x6jn6cghqh207igmcg4iaj3";
++    sha256 = "04xbzczrd85icld7azvwzw785kmb2c2q22ly21pbi7d89wkys9kh";
+   };
+ 
+   buildInputs = [ makeWrapper ];
