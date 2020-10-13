@@ -1,15 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_3_0: init at 3.0.0-preview1
-Date: Tue, 13 Oct 2020 01:59:22 +0000
-Message-ID: <99609.closed.1602554362@nixpkgs.nixlore.dev>
-In-Reply-To: <99609@nixpkgs.nixlore.dev>
-References: <99609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.google_cloud_asset: fix build, 2.0.0 -> 2.1.0
+Date: Tue, 13 Oct 2020 04:09:54 +0000
+Message-ID: <100009.rc503655762@nixpkgs.nixlore.dev>
+In-Reply-To: <100009.rc501477946@nixpkgs.nixlore.dev>
+References: <100009@nixpkgs.nixlore.dev> <100009.rc501477946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99609
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100009#discussion_r503655762
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -2456,6 +2458,8 @@ in {
+>  
+>    google_cloud_monitoring = callPackage ../development/python-modules/google_cloud_monitoring { };
+>  
+> +  google_cloud_org_policy = callPackage ../development/python-modules/google_cloud_org_policy { };
+
+Fixed.
