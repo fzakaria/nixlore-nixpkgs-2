@@ -1,17 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: doHaddockInterfaces
-Date: Mon, 12 Oct 2020 06:19:43 +0000
-Message-ID: <91557.c706893936@nixpkgs.nixlore.dev>
-In-Reply-To: <91557@nixpkgs.nixlore.dev>
-References: <91557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Fix #91570 cassandra driver
+Date: Tue, 13 Oct 2020 19:11:33 +0000
+Message-ID: <91662.c707951217@nixpkgs.nixlore.dev>
+In-Reply-To: <91662@nixpkgs.nixlore.dev>
+References: <91662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91557#issuecomment-706893936
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91662#issuecomment-707951217
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How badly does this affect compile times?
-
-Haskell compile times are already bad, and Haskell compile times with Nix are already worse (frequent rebuilds, ×2 time for profiling builds, ineffective CPU utilization), it would be sad to see this get even worse.
+What's the status of this? Might we be able to get this merged for 20.09?
