@@ -1,35 +1,37 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.09] pdns-recursor: 4.3.3 -> 4.3.5
-Date: Tue, 13 Oct 2020 13:50:43 +0000
-Message-ID: <100416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pdns-recursor: 4.3.3 -> 4.3.4
+Date: Tue, 13 Oct 2020 13:50:44 +0000
+Message-ID: <100416.patch.b6f760c7731b@nixpkgs.nixlore.dev>
+In-Reply-To: <100416@nixpkgs.nixlore.dev>
+References: <100416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100416/commits/b6f760c7731b3a0551c911e5e9bd47d444dd8060
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport: https://github.com/NixOS/nixpkgs/pull/100337, https://github.com/NixOS/nixpkgs/pull/100406
-
-Fixes: CVE-2020-25829
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 84f841989917a1e9f8c1cfe8a2bed2b808670afc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100416
-base-commit: f7fe019d53e63b7f29d415496d696c003dfcfffb
+ pkgs/servers/dns/pdns-recursor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
+index 051e619af4e4..7d54f44d53c9 100644
+--- a/pkgs/servers/dns/pdns-recursor/default.nix
++++ b/pkgs/servers/dns/pdns-recursor/default.nix
+@@ -8,11 +8,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "pdns-recursor";
+-  version = "4.3.3";
++  version = "4.3.4";
+ 
+   src = fetchurl {
+     url = "https://downloads.powerdns.com/releases/pdns-recursor-${version}.tar.bz2";
+-    sha256 = "020mx8mh6zrixkhsc2p1c2ccl9zfypay988jjxbk6ql020flig0b";
++    sha256 = "1l98hdnki95rnpasxj3swm89xc5s2j4zhlybyqa9z7hdhcsnkp9q";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
