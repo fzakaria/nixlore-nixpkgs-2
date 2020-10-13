@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] apache-kafka: Fix, update and adjust JRE/JVM
-Date: Tue, 13 Oct 2020 05:33:00 +0000
-Message-ID: <98446.c707499326@nixpkgs.nixlore.dev>
-In-Reply-To: <98446@nixpkgs.nixlore.dev>
-References: <98446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] tensorflow: Fix compilation with numpy 1.19.x
+Date: Tue, 13 Oct 2020 06:28:18 +0000
+Message-ID: <98373.c707520152@nixpkgs.nixlore.dev>
+In-Reply-To: <98373@nixpkgs.nixlore.dev>
+References: <98373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98446#issuecomment-707499326
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98373#issuecomment-707520152
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Conflicts resolved. :slightly_smiling_face:
+No, this change should make tensorflow compatible with 1.19.x.
