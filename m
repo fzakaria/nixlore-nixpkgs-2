@@ -1,34 +1,47 @@
-From: "jfroche" <jfroche@users.noreply.github.com>
+From: =?utf-8?q?Jean-Fran=C3=A7ois_Roche?= <jfroche@affinitic.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python{2,3}Package.zope_filerepresentation: fix test
-Date: Tue, 13 Oct 2020 23:38:03 +0000
-Message-ID: <100454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zope_filerepresentation: fix test
+Date: Tue, 13 Oct 2020 23:38:04 +0000
+Message-ID: <100454.patch.c66f9aac3382@nixpkgs.nixlore.dev>
+In-Reply-To: <100454@nixpkgs.nixlore.dev>
+References: <100454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100454/commits/c66f9aac338226c69b66d00b1ae133577ca0dfbb
 X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix test
-
-ZHF: #97479
-@NixOS/nixos-release-managers
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100454
-base-commit: a1466db0422194d50ce236ab22871b2ef1c44cb9
+ .../python-modules/zope_filerepresentation/default.nix   | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zope_filerepresentation/default.nix b/pkgs/development/python-modules/zope_filerepresentation/default.nix
+index 82a981402ebe..635727a11734 100644
+--- a/pkgs/development/python-modules/zope_filerepresentation/default.nix
++++ b/pkgs/development/python-modules/zope_filerepresentation/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , zope_schema
++, zope_interface
+ }:
+ 
+ buildPythonPackage rec {
+@@ -10,10 +11,14 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "3fbca4730c871d8e37b9730763c42b69ba44117cf6d0848014495bb301cae2d6";
++    sha256 = "1mp2r80v6ns92j089l7ngh8l9fk95g2661vkp4vqw7c71irs9g1z";
+   };
+ 
+-  propagatedBuildInputs = [ zope_schema ];
++  propagatedBuildInputs = [ zope_interface zope_schema ];
++
++  checkPhase = ''
++    cd src/zope/filerepresentation && python -m unittest
++  '';
+ 
+   meta = with stdenv.lib; {
+     homepage = "https://zopefilerepresentation.readthedocs.io/";
