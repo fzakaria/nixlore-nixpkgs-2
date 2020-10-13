@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] josm: 17013 -> 17084
-Date: Tue, 13 Oct 2020 19:10:20 +0000
-Message-ID: <100437.closed.1602616220@nixpkgs.nixlore.dev>
-In-Reply-To: <100437@nixpkgs.nixlore.dev>
-References: <100437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xmonad: put the correct xmonad binary in PATH
+Date: Tue, 13 Oct 2020 19:15:09 +0000
+Message-ID: <100141.c707952995@nixpkgs.nixlore.dev>
+In-Reply-To: <100141@nixpkgs.nixlore.dev>
+References: <100141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100437
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100141#issuecomment-707952995
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I don’t change my config often enough to particularly care, but great to see it works now!
