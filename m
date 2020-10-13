@@ -1,34 +1,50 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "Nick Hu" <me@nickhu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pasystray: ayatana appindicators instead of libappindicator
-Date: Tue, 13 Oct 2020 13:20:56 +0000
-Message-ID: <100414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pasystray: ayatana appindicators instead of libappindicator
+Date: Tue, 13 Oct 2020 13:20:57 +0000
+Message-ID: <100414.patch.8d8cd8908b58@nixpkgs.nixlore.dev>
+In-Reply-To: <100414@nixpkgs.nixlore.dev>
+References: <100414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100414/commits/8d8cd8908b58cb7018220d20dd33bea7404fe843
 X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Applies the debian patch to build against libayatana-appindicator-gtk3
-instead of libappindicator-gtk3 (deprecated)
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100414
-base-commit: 546eb60a1041c5ac6228afcad1f98ea3354aafe6
+ pkgs/tools/audio/pasystray/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/audio/pasystray/default.nix b/pkgs/tools/audio/pasystray/default.nix
+index 8b0580ba98c4..d80f1af4182a 100644
+--- a/pkgs/tools/audio/pasystray/default.nix
++++ b/pkgs/tools/audio/pasystray/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, wrapGAppsHook
+-, gnome3, avahi, gtk3, libappindicator-gtk3, libnotify, libpulseaudio
++{ stdenv, fetchpatch, fetchFromGitHub, pkgconfig, autoreconfHook, wrapGAppsHook
++, gnome3, avahi, gtk3, libayatana-appindicator-gtk3, libnotify, libpulseaudio
+ , xlibsWrapper, gsettings-desktop-schemas
+ }:
+ 
+@@ -17,12 +17,18 @@ stdenv.mkDerivation rec {
+   patches = [
+     # https://github.com/christophgysin/pasystray/issues/90#issuecomment-306190701
+     ./fix-wayland.patch
++
++    # https://github.com/christophgysin/pasystray/issues/98
++    (fetchpatch {
++      url = "https://sources.debian.org/data/main/p/pasystray/0.7.1-1/debian/patches/0001-Build-against-ayatana-appindicator.patch";
++      sha256 = "0hijphrf52n2zfwdnrmxlp3a7iwznnkb79awvpzplz0ia2lqywpw";
++    })
+   ];
+ 
+   nativeBuildInputs = [ pkgconfig autoreconfHook wrapGAppsHook ];
+   buildInputs = [
+     gnome3.adwaita-icon-theme
+-    avahi gtk3 libappindicator-gtk3 libnotify libpulseaudio xlibsWrapper
++    avahi gtk3 libayatana-appindicator-gtk3 libnotify libpulseaudio xlibsWrapper
+     gsettings-desktop-schemas
+   ];
+ 
