@@ -1,19 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yle-dl: 2.31 -> 20200807
-Date: Tue, 13 Oct 2020 05:57:48 +0000
-Message-ID: <100191.c707507798@nixpkgs.nixlore.dev>
-In-Reply-To: <100191@nixpkgs.nixlore.dev>
-References: <100191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ocamlPackages.ppx_{core,driver,fail,type_conv}: remove at 113.33.03
+Date: Tue, 13 Oct 2020 05:59:57 +0000
+Message-ID: <100380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100191#issuecomment-707507798
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100380
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000 Please, update license to `licenses.gpl3Plus`, since `licenses.gpl3` is deprecated ([discourse.nixos.org/t/lib-licenses-gpl3-co-are-now-deprecated/8206/4](https://discourse.nixos.org/t/lib-licenses-gpl3-co-are-now-deprecated/8206/4)).
-> See [aajanki/yle-dl@`3100fa5`/setup.py#L56](https://github.com/aajanki/yle-dl/blob/3100fa5f4f82583d092e580930b84cd3214860f1/setup.py#L56):
-> ` 'License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)',`
+###### Motivation for this change
 
-@sikmir Changed that. Thanks for the notice.
+This is dead code: evaluation fails.
+
+cc maintainer @maurer 
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100380
+base-commit: 82e2fdea1e63e510606097721b73df82cfab9b10
