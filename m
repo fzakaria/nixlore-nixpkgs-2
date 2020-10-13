@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.20.1 -> 1.21.0
-Date: Tue, 13 Oct 2020 14:47:25 +0000
-Message-ID: <100346.merged.1602600445@nixpkgs.nixlore.dev>
-In-Reply-To: <100346@nixpkgs.nixlore.dev>
-References: <100346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pasystray: ayatana appindicators instead of libappindicator
+Date: Tue, 13 Oct 2020 15:06:56 +0000
+Message-ID: <100414.rc504029752@nixpkgs.nixlore.dev>
+In-Reply-To: <100414.rc503960036@nixpkgs.nixlore.dev>
+References: <100414@nixpkgs.nixlore.dev> <100414.rc503960036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100346
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100414#discussion_r504029752
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 546eb60a1041c5ac6228afcad1f98ea3354aafe6.
+> diff --git a/pkgs/tools/audio/pasystray/default.nix b/pkgs/tools/audio/pasystray/default.nix
+> @@ -17,12 +17,17 @@ stdenv.mkDerivation rec {
+>    patches = [
+>      # https://github.com/christophgysin/pasystray/issues/90#issuecomment-306190701
+>      ./fix-wayland.patch
+> +
+> +    (fetchpatch {
+
+Done!
