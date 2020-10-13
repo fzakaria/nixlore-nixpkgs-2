@@ -1,34 +1,39 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "mohe2015" <Moritz.Hedtke@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add basic phpmyadmin implementation
-Date: Tue, 13 Oct 2020 20:38:28 +0000
-Message-ID: <100445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Add mohe2015 as a maintainer
+Date: Tue, 13 Oct 2020 20:38:29 +0000
+Message-ID: <100445.patch.32aba413445c@nixpkgs.nixlore.dev>
+In-Reply-To: <100445@nixpkgs.nixlore.dev>
+References: <100445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100445/commits/32aba413445ca152bef96f876ddda01744a049aa
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-phpmyadmin is useful to quickly do database changes or backups / recoveries.
-
-###### Things done
-Added phpmyadmin package.
-Added phpmyadmin module.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100445
-base-commit: 4f3f06d070f19dd992c306712f6c79a6aa24c5a3
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b5c3fc2b4411..d86ba8b2e33d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5861,6 +5861,16 @@
+     githubId = 754512;
+     name = "Mogria";
+   };
++  mohe2015 = {
++    name = "Moritz Hedtke";
++    email = "Moritz.Hedtke@t-online.de";
++    github = "mohe2015";
++    githubId = 13287984;
++    keys = [{
++      longkeyid = "rsa4096/0x6794D45A488C2EDE";
++      fingerprint = "1248 D3E1 1D11 4A85 75C9  8934 6794 D45A 488C 2EDE";
++    }];
++  };
+   monsieurp = {
+     email = "monsieurp@gentoo.org";
+     github = "monsieurp";
