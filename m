@@ -1,24 +1,33 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 0.45.2 -> 0.46.0
-Date: Tue, 13 Oct 2020 14:05:24 +0000
-Message-ID: <100043.c707762300@nixpkgs.nixlore.dev>
-In-Reply-To: <100043@nixpkgs.nixlore.dev>
-References: <100043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caffeine-ng: add missing dependencies, fix bin paths
+Date: Tue, 13 Oct 2020 14:08:51 +0000
+Message-ID: <99667.rc503983119@nixpkgs.nixlore.dev>
+In-Reply-To: <99667.patch.35e0d351136e@nixpkgs.nixlore.dev>
+References: <99667@nixpkgs.nixlore.dev> <99667.patch.35e0d351136e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100043#issuecomment-707762300
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99667#discussion_r503983119
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there anything wrong with disabling this test?
+> diff --git a/pkgs/tools/X11/caffeine-ng/default.nix b/pkgs/tools/X11/caffeine-ng/default.nix
+> @@ -12,17 +12,24 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> -    setproctitle 
+> +    setproctitle
+>    ];
+>  
+>    doCheck = false; # There are no tests.
+>  
+> +  patchPhase = ''
+> +    substituteInPlace caffeine/inhibitors.py --replace 'os.system("xset' 'os.system("${xset}/bin/xset'
 
-Maybe we could but could you also run the tests directly on the upstream repo and fill an issue upstream?
-
-```sh
-git clone https://github.com/starship/starship.git
-cd starship
-nix-shell -p cargo
-cargo test
+```suggestion
+    substituteInPlace caffeine/inhibitors.py \
+      --replace 'os.system("xset"' 'os.system("${xset}/bin/xset"' \
+      --replace 'os.system("xautolock"' 'os.system("${xautolock}/bin/xautolock"' \
+      --replace 'os.system("pgrep"' 'os.system("${procps}/bin/pgrep"' \
+      --replace 'os.system("xscreensaver-command"' 'os.system("${xscreensaver}/bin/xscreensaver-command"'
 ```
