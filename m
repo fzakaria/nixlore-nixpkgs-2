@@ -1,27 +1,15 @@
-From: "justinlovinger" <justinlovinger@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayst: init at 2020-10-12
-Date: Tue, 13 Oct 2020 17:02:34 +0000
-Message-ID: <100374.rc504117820@nixpkgs.nixlore.dev>
-In-Reply-To: <100374.patch.31cd7cfbd166@nixpkgs.nixlore.dev>
-References: <100374@nixpkgs.nixlore.dev> <100374.patch.31cd7cfbd166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/44] 20.09: pythonPackages: use latest qt version instead of 5.14
+Date: Tue, 13 Oct 2020 17:09:12 +0000
+Message-ID: <100428.c707885117@nixpkgs.nixlore.dev>
+In-Reply-To: <100428@nixpkgs.nixlore.dev>
+References: <100428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100374#discussion_r504117820
-X-GitHub-Login: justinlovinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428#issuecomment-707885117
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/wayst/default.nix b/pkgs/applications/misc/wayst/default.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +, libxkbcommon
-> +, utf8proc
-> +, wayland
-> +
-> +, libnotify
-> +, xdg_utils
-> +, makeDesktopItem
-> +, nixosTests
-
-It doesn't look like `nixosTests` is used.
+Did you exclude any commits?
