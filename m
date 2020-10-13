@@ -1,58 +1,35 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xorg.libxcb: 1.13.1 -> 1.14
-Date: Tue, 13 Oct 2020 06:40:54 +0000
-Message-ID: <100385.patch.3a23e46d6eff@nixpkgs.nixlore.dev>
-In-Reply-To: <100385@nixpkgs.nixlore.dev>
-References: <100385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] julia-mono: 0.018 -> 0.022
+Date: Tue, 13 Oct 2020 06:45:00 +0000
+Message-ID: <100386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100385/commits/3a23e46d6eff3d94a88f377d184e9dc084a3b33c
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100386
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.x.org/archives/xorg-announce/2020-February/003039.html
----
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index ec3091093c07..70ee270baec0 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -1158,11 +1158,11 @@ lib.makeScope newScope (self: with self; {
-   }) {};
- 
-   libxcb = callPackage ({ stdenv, pkgconfig, fetchurl, libxslt, libpthreadstubs, libXau, xcbproto, libXdmcp, python }: stdenv.mkDerivation {
--    name = "libxcb-1.13.1";
-+    name = "libxcb-1.14";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = "https://xcb.freedesktop.org/dist/libxcb-1.13.1.tar.bz2";
--      sha256 = "1i27lvrcsygims1pddpl5c4qqs6z715lm12ax0n3vx0igapvg7x8";
-+      url = "mirror://xorg/individual/lib/libxcb-1.14.tar.xz";
-+      sha256 = "0d2chjgyn5lr9sfhacfvqgnj9l9faz11vn322a06jd6lk3dxcpm5";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     nativeBuildInputs = [ pkgconfig python ];
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 72d52b1c9b37..e7cda711a404 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -1,6 +1,5 @@
- https://invisible-mirror.net/archives/luit/luit-20190106.tgz
- https://xcb.freedesktop.org/dist/libpthread-stubs-0.4.tar.bz2
--https://xcb.freedesktop.org/dist/libxcb-1.13.1.tar.bz2
- https://xcb.freedesktop.org/dist/xcb-util-0.4.0.tar.bz2
- https://xcb.freedesktop.org/dist/xcb-util-cursor-0.1.3.tar.bz2
- https://xcb.freedesktop.org/dist/xcb-util-errors-1.0.tar.bz2
-@@ -180,6 +179,7 @@ mirror://xorg/individual/lib/libX11-1.6.8.tar.bz2
- mirror://xorg/individual/lib/libXau-1.0.9.tar.bz2
- mirror://xorg/individual/lib/libXaw-1.0.13.tar.bz2
- mirror://xorg/individual/lib/libXaw3d-1.6.3.tar.bz2
-+mirror://xorg/individual/lib/libxcb-1.14.tar.xz
- mirror://xorg/individual/lib/libXcomposite-0.4.5.tar.bz2
- mirror://xorg/individual/lib/libXcursor-1.2.0.tar.bz2
- mirror://xorg/individual/lib/libXdamage-1.1.5.tar.bz2
+Update to latest. _Also_ `mkdir -p` on the `truetype` folder as well.
+
+https://github.com/cormullion/juliamono/releases/tag/v0.021
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100386
+base-commit: 856cdf5c46cbf514b86493a1e41431b76bab6cc4
