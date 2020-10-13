@@ -1,44 +1,38 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/44] git-annex-metadata-gui: fix qt wrapping
-Date: Tue, 13 Oct 2020 16:59:52 +0000
-Message-ID: <100428.patch.0fcb1f759a73@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/44] freecad: Use libsForQt5 and not qt5.14
+Date: Tue, 13 Oct 2020 16:59:53 +0000
+Message-ID: <100428.patch.7f8c6469eed1@nixpkgs.nixlore.dev>
 In-Reply-To: <100428@nixpkgs.nixlore.dev>
 References: <100428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/0fcb1f759a73de666ccac6a7784583a27a1db1b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/7f8c6469eed1b377a4b54c89bdafcecd39fa3e63
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrap application with wrapQtAppsHook and no double wrapping.
+(#99956).
 
-(cherry picked from commit f4b8c8f1df3ad1a155dbb85b6ec4100d5b4d9527)
+(cherry picked from commit 244ef6c24b93197cd838462fd4987b40f9c3d3c1)
 ---
- .../git-and-tools/git-annex-metadata-gui/default.nix      | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-annex-metadata-gui/default.nix b/pkgs/applications/version-management/git-and-tools/git-annex-metadata-gui/default.nix
-index ad07a3dba3c8..cb0103df227a 100644
---- a/pkgs/applications/version-management/git-and-tools/git-annex-metadata-gui/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-annex-metadata-gui/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPythonApplication, fetchFromGitHub, pyqt5, git-annex-adapter }:
-+{ stdenv, buildPythonApplication, fetchFromGitHub, pyqt5, qt5, git-annex-adapter }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a9b9368db7aa..460b945ee118 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20612,10 +20612,10 @@ in
  
- buildPythonApplication rec {
-   pname = "git-annex-metadata-gui";
-@@ -15,6 +15,12 @@ buildPythonApplication rec {
-     substituteInPlace setup.py --replace "'PyQt5', " ""
-   '';
+   fractal = callPackage ../applications/networking/instant-messengers/fractal { };
  
-+  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
-+
-+  preFixup = ''
-+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-+  '';
-+
-   propagatedBuildInputs = [ pyqt5 git-annex-adapter ];
- 
-   meta = with stdenv.lib; {
+-  freecad = libsForQt514.callPackage ../applications/graphics/freecad {
++  freecad = libsForQt5.callPackage ../applications/graphics/freecad {
+     mpi = openmpi;
+   };
+-  freecadStable = libsForQt514.callPackage ../applications/graphics/freecad/stable.nix {
++  freecadStable = libsForQt5.callPackage ../applications/graphics/freecad/stable.nix {
+     mpi = openmpi;
+     opencascade-occt = opencascade-occt730;
+     python3Packages = python37Packages;
