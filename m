@@ -1,65 +1,38 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: php: PEAR.php cannot be found
-Date: Tue, 13 Oct 2020 19:54:05 +0000
-Message-ID: <100440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] mupdf: 1.17.0 -> 1.18.0, pymupdf: 1.17.6 -> 1.18.0, llpp 32 -> 33
+Date: Tue, 13 Oct 2020 19:54:20 +0000
+Message-ID: <100441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100440
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100441
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-On NixOS 20.09 and unstable, `PEAR.php` is not in the search path, even though it is installed with the php package.
-[Some software requires this](https://github.com/phpipam/phpipam/blob/9b8abfbd1244031ca62ddc7179e7900332bdc19e/functions/PEAR/Net/IPv4.php#L24)
+also drops the patch for shared libs (not needed any more)
 
-**To Reproduce**
-Steps to reproduce the behavior:
-[example from 20.09 system]
-```
-$ nix-shell -p php
-$ php -r 'assert (@include_once "PEAR.php") && print("OK\n");'
-Warning: assert(): assert(@include_once('PEAR.php')) failed in Command line code on line 1
-```
+fixes https://github.com/NixOS/nixpkgs/issues/90910
+fixes https://github.com/NixOS/nixpkgs/issues/100316 (unstable)
 
-**Expected behavior**
-[example from 20.03 system]
-```
-$ nix-shell -p php
-$ php -r 'assert (@include_once "PEAR.php") && print("OK\n");'
-OK
-```
+###### Motivation for this change
 
-**Additional context**
-Debugging with `strace` reveals that on 20.09, php is searching in `$PWD`, then `/lib/php/pear/`, which fails. On 20.03, it searches in `$PWD`, then `/nix/store/xhb7bwcx29xff2zzh7rkmrhsm7rh74z6-php-7.3.23/lib/php/`, which succeeds.
+Upstream release and security issues mentioned above.
 
-On 20.09 and unstable, php74 and php73 both fail.
-On 20.03, php73 (the default) works, but php74 fails, but I believe it fails for a different reason.
+###### Things done
 
-This line is new since release-20.03. At first glance, it seems as though `$(out)` is resolving to null here, but I'm not sure what to replace it with:
-https://github.com/NixOS/nixpkgs/blob/a07508c1d34138df95c6c81ac0e4aedb42914dc3/pkgs/development/interpreters/php/default.nix#L180
-
-**Notify maintainers**
- @aanderse @etu @globin @ma27 @talyz
-
-**Metadata**
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.70, NixOS, 20.09beta1057.0b8799ecaaf (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"sconfig, nixos-20.09beta1057.0b8799ecaaf"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-attribute:
-    php
-```
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "NIXPKGS_ALLOW_INSECURE=1 nixpkgs-review pr 100441"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/100440
+GitHub: https://github.com/NixOS/nixpkgs/pull/100441
+base-commit: 00ecee00bb2fffe675678d3e887310ab07d55c61
