@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] trivy: init at 0.11.0
-Date: Mon, 12 Oct 2020 23:25:43 +0000
-Message-ID: <99407.rc503582823@nixpkgs.nixlore.dev>
+Date: Tue, 13 Oct 2020 00:17:25 +0000
+Message-ID: <99407.rc503599638@nixpkgs.nixlore.dev>
 In-Reply-To: <99407.rc503576045@nixpkgs.nixlore.dev>
 References: <99407@nixpkgs.nixlore.dev> <99407.rc503576045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99407#discussion_r503582823
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99407#discussion_r503599638
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    '';
 > +    homepage = src.meta.homepage;
 
-Ive also seen someone doing this but with `inherit`
+No problem. I am just wondering about this strange property of `fetchFromGitHub`.
