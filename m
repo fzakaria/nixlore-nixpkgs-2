@@ -1,29 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/tools: add desktopConfiguration option (to seed configuration into configuration.nix)
-Date: Tue, 13 Oct 2020 02:06:46 +0000
-Message-ID: <100199.c707439230@nixpkgs.nixlore.dev>
-In-Reply-To: <100199@nixpkgs.nixlore.dev>
-References: <100199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-edit: fix Darwin build
+Date: Tue, 13 Oct 2020 02:10:45 +0000
+Message-ID: <100289.rc503626638@nixpkgs.nixlore.dev>
+In-Reply-To: <100289.rc503474533@nixpkgs.nixlore.dev>
+References: <100289@nixpkgs.nixlore.dev> <100289.rc503474533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100199#issuecomment-707439230
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100289#discussion_r503626638
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Do i understand it correctly that the behavior should be like
-> > ```
-> > 1. download GNOME ISO
-> > 
-> > 2. just install
-> > 
-> > 3. have GNOME desktop installed
-> > ```
-> > 
-> > 
-> > that sounds very intuitive
-> 
-> Precisely. The most basic user should have an aligned configuration for the image they have chosen to use
+> diff --git a/pkgs/tools/package-management/cargo-edit/default.nix b/pkgs/tools/package-management/cargo-edit/default.nix
+> @@ -15,15 +14,25 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +    description =
+> +      "A utility for managing cargo dependencies from the command line";
+>      homepage = "https://github.com/killercup/cargo-edit";
+> -    license = with licenses; [ asl20 /* or */ mit ];
+> +    license = with licenses; [
+> +      asl20 # or
+> +      mit
+> +    ];
 
-Though I will add that "2. just install" probably won't be a reality because they still have to configure a user manually.
+yes, I just ran the formatter.
