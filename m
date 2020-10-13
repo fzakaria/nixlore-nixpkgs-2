@@ -1,33 +1,33 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xtuner: init at 1.0
-Date: Tue, 13 Oct 2020 16:37:49 +0000
-Message-ID: <100405.rc504100069@nixpkgs.nixlore.dev>
-In-Reply-To: <100405.patch.e37ee61a68d1@nixpkgs.nixlore.dev>
-References: <100405@nixpkgs.nixlore.dev> <100405.patch.e37ee61a68d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ansifilter: 2.16 -> 2.17
+Date: Tue, 13 Oct 2020 16:39:26 +0000
+Message-ID: <100425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100405#discussion_r504100069
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100425
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/xtuner/default.nix b/pkgs/applications/audio/xtuner/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  makeFlags = [ "PREFIX=$(out)" ];
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://github.com/brummer10/XTuner";
-> +    description = "Tuner for Jack Audio Connection Kit";
-> +    license = licenses.gpl2;
+###### Motivation for this change
 
-gpl2 is deprecated. According to the newest GNU guidelines, the projects need to be more explicit in this sense.
+This change updates the package to the latest release.
 
-Please, verify if the upstream project uses "gpl2Only" (the license is not to be automatically upgraded) or "gpl2Plus" (the famous "or any posterior version"). You can search the source code or ask them directly.
+###### Things done
 
-[ Indeed they use the gpl2Plus version:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-https://github.com/brummer10/XTuner/blob/48a11b30f471b59adfd2a36cd13eb7eefde2545c/src/tuner.cc#L5 ]
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100425
+base-commit: 90321a7bb31f129ce6b0594fa5614c7a83c72528
