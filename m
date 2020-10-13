@@ -1,35 +1,58 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] julia-mono: 0.018 -> 0.022
-Date: Tue, 13 Oct 2020 06:45:00 +0000
-Message-ID: <100386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] v0.020
+Date: Tue, 13 Oct 2020 06:45:01 +0000
+Message-ID: <100386.patch.a2d27f164188@nixpkgs.nixlore.dev>
+In-Reply-To: <100386@nixpkgs.nixlore.dev>
+References: <100386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100386/commits/a2d27f16418887f96b8acf8dcfa54110e32c1867
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest. _Also_ `mkdir -p` on the `truetype` folder as well.
-
-https://github.com/cormullion/juliamono/releases/tag/v0.021
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100386
-base-commit: 856cdf5c46cbf514b86493a1e41431b76bab6cc4
+ maintainers/maintainer-list.nix        | 6 ++++++
+ pkgs/data/fonts/julia-mono/default.nix | 6 +++---
+ 2 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d11e0c0dba2b..23fe7f064f6e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8683,6 +8683,12 @@
+     githubId = 9853194;
+     name = "Philipp Bartsch";
+   };
++  toastal = {
++    email = "toastal+nix@protonmail.com";
++    github = "toastal";
++    githubId = 561087;
++    name = "toastal";
++  };
+   tobim = {
+     email = "nix@tobim.fastmail.fm";
+     github = "tobim";
+diff --git a/pkgs/data/fonts/julia-mono/default.nix b/pkgs/data/fonts/julia-mono/default.nix
+index c6bcdfd3b2ae..3b808b21a9f9 100644
+--- a/pkgs/data/fonts/julia-mono/default.nix
++++ b/pkgs/data/fonts/julia-mono/default.nix
+@@ -1,14 +1,14 @@
+ { lib, fetchzip }:
+ 
+ let
+-  version = "0.018";
++  version = "0.020";
+ in fetchzip {
+   name = "JuliaMono-${version}";
+   url = "https://github.com/cormullion/juliamono/releases/download/v${version}/JuliaMono.zip";
+-  sha256 = "0ss79a9gymbhih5pgjkg1mipmk0qsvqqwlkqcdm9fz87d7kfhby3";
++  sha256 = "001hf5jp0bvdhkqc774msnciipc36qj4zqqwznmj8cjan2y2jzvp";
+ 
+   postFetch = ''
+-    mkdir -p $out/share/fonts
++    mkdir -p $out/share/fonts/truetype
+     unzip -j $downloadedFile \*.ttf -d $out/share/fonts/truetype
+   '';
+ 
