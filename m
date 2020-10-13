@@ -1,35 +1,34 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox-esr: 78.3.0esr -> 78.3.1esr
-Date: Tue, 13 Oct 2020 13:19:37 +0000
-Message-ID: <100412.patch.560cc80818be@nixpkgs.nixlore.dev>
-In-Reply-To: <100412@nixpkgs.nixlore.dev>
-References: <100412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs/mariadb: Fix when running without aliases
+Date: Tue, 13 Oct 2020 13:19:48 +0000
+Message-ID: <100413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100412/commits/560cc80818be1897ac533b5a3babcd071499e226
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100413
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+DataDumper is an alias to `null` in top-level/perl-packages.nix since
+it's included as part of perl.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 7213443a5417..115588c226f4 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -36,10 +36,10 @@ rec {
- 
-   firefox-esr-78 = common rec {
-     pname = "firefox-esr";
--    ffversion = "78.3.0esr";
-+    ffversion = "78.3.1esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "3rg4rjmigir2wsvzdl5dkh74hahjv36yvd04rhq0rszw6xz9wyig64nxhkrpf416z6iy3y1qavk7x9j6j02sc2f545pd6cx8abjgqc9";
-+      sha512 = "10a7xfp396n81aj17fbl1b1jr8gbn5ild2ig5cfz6r5ff3wfbjs3x0iqrlwqnjfdqq2pw19k2yrv91iwymd8jwjj4p35xsfivgn0a0n";
-     };
- 
-     patches = [
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100413
+base-commit: 2c5bee7e93d7ff1cac72475b3e13fc5ebfee23bc
