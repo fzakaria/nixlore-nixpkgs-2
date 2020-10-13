@@ -1,15 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut2004demo: fixed URL
-Date: Tue, 13 Oct 2020 16:11:28 +0000
-Message-ID: <100424.merged.1602605488@nixpkgs.nixlore.dev>
-In-Reply-To: <100424@nixpkgs.nixlore.dev>
-References: <100424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/mariadb: Fix when running without aliases
+Date: Tue, 13 Oct 2020 16:14:46 +0000
+Message-ID: <100413.c707851970@nixpkgs.nixlore.dev>
+In-Reply-To: <100413@nixpkgs.nixlore.dev>
+References: <100413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100424
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100413#issuecomment-707851970
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90321a7bb31f129ce6b0594fa5614c7a83c72528.
+This only seems to be the case on release-20.09, but not on master:
+- https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/perl-packages.nix#L4439
+- https://github.com/NixOS/nixpkgs/blob/release-20.09/pkgs/top-level/perl-packages.nix#L22455
+
+Ah, staging hasn't been merged into master since then: https://github.com/NixOS/nixpkgs/blob/staging/pkgs/top-level/perl-packages.nix#L22909
