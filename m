@@ -1,52 +1,53 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/44] pythonPackages.pyqtwebengine: Apply qt5.14 patch only if needed
-Date: Tue, 13 Oct 2020 16:59:38 +0000
-Message-ID: <100428.patch.224f6752796a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/44] carla: 2.1.1 -> 2.2.0 and use the default qt515
+Date: Tue, 13 Oct 2020 16:59:39 +0000
+Message-ID: <100428.patch.bc4fd743f1d9@nixpkgs.nixlore.dev>
 In-Reply-To: <100428@nixpkgs.nixlore.dev>
 References: <100428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/224f6752796a1331fe4ff9741c838a359060ae8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/bc4fd743f1d99f8e1b337afe289849792dd8a322
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since we now use qt5.15 in all python modules (defaulting to the same
-qt5 used in all-packages.nix), That patch is not required, but it will
-be needed if qt5.14 is used if pythonInterpreters is overridden, which
-is likely to happen like it happend to qutebrowser for instance. See:
-https://github.com/NixOS/nixpkgs/pull/99956/commits/2667af4062ef0710b486fbae3108e0141aecb0fc
-
-(cherry picked from commit 15bfdf8e51e25cee54a8711f0a47bc32fd160bda)
+(cherry picked from commit 1561163203d429ef362d39da99987309333baef2)
 ---
- .../development/python-modules/pyqtwebengine/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/applications/audio/carla/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix           | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyqtwebengine/default.nix b/pkgs/development/python-modules/pyqtwebengine/default.nix
-index ff511103e553..51506598ca18 100644
---- a/pkgs/development/python-modules/pyqtwebengine/default.nix
-+++ b/pkgs/development/python-modules/pyqtwebengine/default.nix
-@@ -7,6 +7,10 @@ let
+diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
+index 110507616616..8a566c249917 100644
+--- a/pkgs/applications/audio/carla/default.nix
++++ b/pkgs/applications/audio/carla/default.nix
+@@ -15,13 +15,13 @@ assert withGtk3 -> gtk3 != null;
  
-   inherit (pythonPackages) buildPythonPackage python isPy3k pyqt5 enum34;
-   inherit (pyqt5) sip;
-+  # source: https://www.riverbankcomputing.com/pipermail/pyqt/2020-June/042985.html
-+  patches = lib.optional (lib.hasPrefix "5.14" pyqt5.version)
-+    [ ./fix-build-with-qt-514.patch ]
-+  ;
+ stdenv.mkDerivation rec {
+   pname = "carla";
+-  version = "2.1.1";
++  version = "2.2.0";
  
- in buildPythonPackage rec {
-   pname = "PyQtWebEngine";
-@@ -18,10 +22,7 @@ in buildPythonPackage rec {
-     sha256 = "0xdzhl07x3mzfnr5cf4d640168vxi7fyl0fz1pvpbgs0irl14237";
+   src = fetchFromGitHub {
+     owner = "falkTX";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0c3y4a6cgi4bv1mg57i3qn5ia6pqjqlaylvkapj6bmpsw71ig22g";
++    sha256 = "B4xoRuNEW4Lz9haP8fqxOTcysGTNEXFOq9UXqUJLSFw=";
    };
  
--  patches = [
--    # source: https://www.riverbankcomputing.com/pipermail/pyqt/2020-June/042985.html
--    ./fix-build-with-qt-514.patch
--  ];
-+  inherit patches;
+   nativeBuildInputs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 99c625f29ba9..d3c94d776233 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19765,7 +19765,7 @@ in
  
-   outputs = [ "out" "dev" ];
+   carddav-util = callPackage ../tools/networking/carddav-util { };
+ 
+-  carla = libsForQt514.callPackage ../applications/audio/carla { };
++  carla = libsForQt5.callPackage ../applications/audio/carla { };
+ 
+   castor = callPackage ../applications/networking/browsers/castor { };
  
