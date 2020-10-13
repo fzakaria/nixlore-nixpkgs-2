@@ -1,224 +1,115 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] mupdf: mark 1.17 as insecure but as still required as dependency
-Date: Tue, 13 Oct 2020 19:54:25 +0000
-Message-ID: <100441.patch.70e16bce7ab5@nixpkgs.nixlore.dev>
-In-Reply-To: <100441@nixpkgs.nixlore.dev>
-References: <100441@nixpkgs.nixlore.dev>
+Subject: Pantheon: screenshots of windows missing window decoration
+Date: Tue, 13 Oct 2020 19:56:53 +0000
+Message-ID: <100442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100441/commits/70e16bce7ab58829e710e75435f0112b88c75aeb
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100442
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/k2pdfopt/default.nix   |  4 +-
- pkgs/applications/misc/mupdf/1.17.nix         | 95 +++++++++++++++++++
- .../misc/mupdf/mupdf-1.14-shared_libs.patch   | 39 ++++++++
- pkgs/os-specific/linux/jfbview/default.nix    |  4 +-
- pkgs/top-level/all-packages.nix               |  1 +
- 5 files changed, 139 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/applications/misc/mupdf/1.17.nix
- create mode 100644 pkgs/applications/misc/mupdf/mupdf-1.14-shared_libs.patch
+**Describe the bug**
+this is an issue that exists for a long time. i'm not sure in which case it happens. let's collect situations
 
-diff --git a/pkgs/applications/misc/k2pdfopt/default.nix b/pkgs/applications/misc/k2pdfopt/default.nix
-index 75e467d4cdf8..be61a76190a2 100644
---- a/pkgs/applications/misc/k2pdfopt/default.nix
-+++ b/pkgs/applications/misc/k2pdfopt/default.nix
-@@ -2,7 +2,7 @@
- , cmake, pkgconfig, zlib, libpng, makeWrapper
- , enableGSL ? true, gsl
- , enableGhostScript ? true, ghostscript
--, enableMuPDF ? true, mupdf
-+, enableMuPDF ? true, mupdf_1_17
- , enableDJVU ? true, djvulibre
- , enableGOCR ? false, gocr # Disabled by default due to crashes
- , enableTesseract ? true, leptonica, tesseract4
-@@ -89,7 +89,7 @@ in stdenv.mkDerivation rec {
-         cp ${k2pdfopt_src}/mupdf_mod/pdf-* ./source/pdf/
-       '';
-     };
--    mupdf_modded = mupdf.overrideAttrs ({ patches ? [], ... }: {
-+    mupdf_modded = mupdf_1_17.overrideAttrs ({ patches ? [], ... }: {
-       patches = patches ++ [ mupdf_patch ];
-       # This function is missing in font.c, see font-win32.c
-       postPatch = ''
-diff --git a/pkgs/applications/misc/mupdf/1.17.nix b/pkgs/applications/misc/mupdf/1.17.nix
-new file mode 100644
-index 000000000000..c6243e5f1d6b
---- /dev/null
-+++ b/pkgs/applications/misc/mupdf/1.17.nix
-@@ -0,0 +1,95 @@
-+{ stdenv, lib, fetchurl, fetchpatch, pkgconfig, freetype, harfbuzz, openjpeg
-+, jbig2dec, libjpeg , darwin
-+, enableX11 ? true, libX11, libXext, libXi, libXrandr
-+, enableCurl ? true, curl, openssl
-+, enableGL ? true, freeglut, libGLU
-+}:
-+
-+let
-+
-+  # OpenJPEG version is hardcoded in package source
-+  openJpegVersion = with stdenv;
-+    lib.versions.majorMinor (lib.getVersion openjpeg);
-+
-+
-+in stdenv.mkDerivation rec {
-+  version = "1.17.0";
-+  pname = "mupdf";
-+
-+  src = fetchurl {
-+    url = "https://mupdf.com/downloads/archive/${pname}-${version}-source.tar.gz";
-+    sha256 = "13nl9nrcx2awz9l83mlv2psi1lmn3hdnfwxvwgwiwbxlkjl3zqq0";
-+  };
-+
-+  patches =
-+    # Use shared libraries to decrease size
-+    stdenv.lib.optional (!stdenv.isDarwin) ./mupdf-1.14-shared_libs.patch
-+    ++ stdenv.lib.optional stdenv.isDarwin ./darwin.patch
-+  ;
-+
-+  postPatch = ''
-+    sed -i "s/__OPENJPEG__VERSION__/${openJpegVersion}/" source/fitz/load-jpx.c
-+  '';
-+
-+  makeFlags = [ "prefix=$(out) USE_SYSTEM_LIBS=yes" ];
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ freetype harfbuzz openjpeg jbig2dec libjpeg freeglut libGLU ]
-+                ++ lib.optionals enableX11 [ libX11 libXext libXi libXrandr ]
-+                ++ lib.optionals enableCurl [ curl openssl ]
-+                ++ lib.optionals enableGL (
-+                  if stdenv.isDarwin then
-+                    with darwin.apple_sdk.frameworks; [ GLUT OpenGL ]
-+                  else
-+                    [ freeglut libGLU ])
-+                ;
-+  outputs = [ "bin" "dev" "out" "man" "doc" ];
-+
-+  preConfigure = ''
-+    # Don't remove mujs because upstream version is incompatible
-+    rm -rf thirdparty/{curl,freetype,glfw,harfbuzz,jbig2dec,libjpeg,openjpeg,zlib}
-+  '';
-+
-+  postInstall = ''
-+    mkdir -p "$out/lib/pkgconfig"
-+    cat >"$out/lib/pkgconfig/mupdf.pc" <<EOF
-+    prefix=$out
-+    libdir=$out/lib
-+    includedir=$out/include
-+
-+    Name: mupdf
-+    Description: Library for rendering PDF documents
-+    Version: ${version}
-+    Libs: -L$out/lib -lmupdf -lmupdf-third
-+    Cflags: -I$dev/include
-+    EOF
-+
-+    moveToOutput "bin" "$bin"
-+    ln -s "$bin/bin/mupdf-x11" "$bin/bin/mupdf"
-+    mkdir -p $bin/share/applications
-+    cat > $bin/share/applications/mupdf.desktop <<EOF
-+    [Desktop Entry]
-+    Type=Application
-+    Version=1.0
-+    Name=mupdf
-+    Comment=PDF viewer
-+    Exec=$bin/bin/mupdf-x11 %f
-+    Terminal=false
-+    MimeType=application/pdf;application/x-pdf;application/x-cbz;application/oxps;application/vnd.ms-xpsdocument;application/epub+zip
-+    EOF
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://mupdf.com";
-+    repositories.git = "git://git.ghostscript.com/mupdf.git";
-+    description = "Lightweight PDF, XPS, and E-book viewer and toolkit written in portable C";
-+    license = licenses.agpl3Plus;
-+    maintainers = with maintainers; [ vrthra fpletz ];
-+    platforms = platforms.unix;
-+    knownVulnerabilities = [
-+      "CVE-2020-26519: denial of service when parsing JBIG2"
-+      "CVE-2017-5991: NULL pointer dereference"
-+    ];
-+  };
-+}
-diff --git a/pkgs/applications/misc/mupdf/mupdf-1.14-shared_libs.patch b/pkgs/applications/misc/mupdf/mupdf-1.14-shared_libs.patch
-new file mode 100644
-index 000000000000..131a1bbbf6bd
---- /dev/null
-+++ b/pkgs/applications/misc/mupdf/mupdf-1.14-shared_libs.patch
-@@ -0,0 +1,39 @@
-+--- mupdf-1.14.0-source.orig/Makefile	2018-11-02 06:57:12.114012496 +0100
-++++ mupdf-1.14.0-source/Makefile	2018-11-02 09:57:10.067945307 +0100
-+@@ -20,7 +20,7 @@
-+ # Do not specify CFLAGS or LIBS on the make invocation line - specify
-+ # XCFLAGS or XLIBS instead. Make ignores any lines in the makefile that
-+ # set a variable that was set on the command line.
-+-CFLAGS += $(XCFLAGS) -Iinclude
-++CFLAGS += $(XCFLAGS) -Iinclude -fPIC
-+ LIBS += $(XLIBS) -lm
-+ 
-+ ifneq ($(threading),no)
-+@@ -190,17 +190,21 @@
-+ 
-+ # --- Library ---
-+ 
-+-MUPDF_LIB = $(OUT)/libmupdf.a
-+-THIRD_LIB = $(OUT)/libmupdf-third.a
-+-THREAD_LIB = $(OUT)/libmupdf-threads.a
-+-PKCS7_LIB = $(OUT)/libmupdf-pkcs7.a
-++MUPDF_LIB = $(OUT)/libmupdf.so
-++THIRD_LIB = $(OUT)/libmupdf-third.so
-++THREAD_LIB = $(OUT)/libmupdf-threads.so
-++PKCS7_LIB = $(OUT)/libmupdf-pkcs7.so
-+ 
-+-$(MUPDF_LIB) : $(MUPDF_OBJ)
-++$(MUPDF_LIB) : $(MUPDF_OBJ) $(THIRD_LIB) $(THREAD_LIB)
-++	$(LINK_CMD) $(THIRD_LIBS) -shared -Wl,-soname -Wl,libmupdf.so -Wl,--no-undefined
-+ $(THIRD_LIB) : $(THIRD_OBJ)
-++	$(LINK_CMD) -shared -Wl,-soname -Wl,libmupdf-third.so -Wl,--no-undefined
-+ $(THREAD_LIB) : $(THREAD_OBJ)
-++	$(LINK_CMD) -shared -Wl,-soname -Wl,libmupdf-threads.so -Wl,--no-undefined -lpthread
-+ $(PKCS7_LIB) : $(PKCS7_OBJ)
-++	$(LINK_CMD) -shared -Wl,-soname -Wl,libmupdf-pkcs7.so
-+ 
-+-INSTALL_LIBS := $(MUPDF_LIB) $(THIRD_LIB)
-++INSTALL_LIBS := $(MUPDF_LIB) $(THIRD_LIB) $(THREAD_LIB) $(PKCS7_LIB)
-+ 
-+ # --- Main tools and viewers ---
-+ 
-diff --git a/pkgs/os-specific/linux/jfbview/default.nix b/pkgs/os-specific/linux/jfbview/default.nix
-index f8e211fb289f..7984e2678070 100644
---- a/pkgs/os-specific/linux/jfbview/default.nix
-+++ b/pkgs/os-specific/linux/jfbview/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub
--, freetype, harfbuzz, jbig2dec, libjpeg, libX11, mupdf, ncurses, openjpeg
-+, freetype, harfbuzz, jbig2dec, libjpeg, libX11, mupdf_1_17, ncurses, openjpeg
- , openssl
- 
- , imageSupport ? true, imlib2 ? null }:
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
-   hardeningDisable = [ "format" ];
- 
-   buildInputs = [
--    freetype harfbuzz jbig2dec libjpeg libX11 mupdf ncurses openjpeg
-+    freetype harfbuzz jbig2dec libjpeg libX11 mupdf_1_17 ncurses openjpeg
-     openssl
-   ] ++ stdenv.lib.optionals imageSupport [
-     imlib2
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dd90a030fabe..0465b3e979a2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22488,6 +22488,7 @@ in
-   pdfsam-basic = callPackage ../applications/misc/pdfsam-basic { };
- 
-   mupdf = callPackage ../applications/misc/mupdf { };
-+  mupdf_1_17 = callPackage ../applications/misc/mupdf/1.17.nix { };
- 
-   mystem = callPackage ../applications/misc/mystem { };
- 
+### Screenshot has window decoration
+
+- Chromium
+- Steam
+- elementary Files
+- elementary Videos
+- elementary Music
+- elementary Calculator
+- elementary Terminal
+- Pantheon System Settings
+- Remmina
+- elementary Web
+- Gnumeric with cells selected
+- Mahjongg
+- Meld
+- Notes-Up
+- Gajim
+- Dino
+- Firefox
+- darktable
+- Fractal
+- GNOME Disks
+
+### window decoration missing
+
+- Atom (Electron 5.0.13)
+- KeePassXC (Qt 5.15.0)
+- Signal (Electron/8.3.4)
+- XTerm
+- Gimp
+- HexChat
+- Kdenlive (Qt 5.14.2, xcb windowing system)
+- Mumble (Qt 5.14.2.)
+- Audacity with file open (wxWidgets 3.0.4)
+
+### just black image (parts missing)
+
+- OBS
+- Gimp without image opened
+- Gnumeric without cells selected
+- Audacity without file opened
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. do screenshot with ALT + PRINT when a window is active
+
+**Expected behavior**
+all windows should have window decoration
+
+**Screenshots**
+![Screenshot from 2020-10-13 21-14-22](https://user-images.githubusercontent.com/91113/95905385-147fa880-0d99-11eb-820c-766c9413a9ca.png)
+
+![Screenshot from 2020-10-13 21-16-24](https://user-images.githubusercontent.com/91113/95905717-7f30e400-0d99-11eb-936b-18b8897a1a0d.png)
+
+
+should look like this
+
+![Screenshot from 2020-10-13 21-17-51](https://user-images.githubusercontent.com/91113/95905822-9bcd1c00-0d99-11eb-92f1-59d55d141e7a.png)
+
+OBS
+
+![Screenshot from 2020-10-13 21-25-02](https://user-images.githubusercontent.com/91113/95906735-ccfa1c00-0d9a-11eb-87bf-7fba7af78701.png)
+
+should look like this :smile: 
+![Screenshot from 2020-10-13 21-25-42](https://user-images.githubusercontent.com/91113/95906747-d1263980-0d9a-11eb-801d-5cb88874487d.png)
+
+Gnumeric without cells selected
+
+![Screenshot from 2020-10-13 21-36-35](https://user-images.githubusercontent.com/91113/95907770-5e1dc280-0d9c-11eb-9ed8-d84d8982cfd6.png)
+
+Audacity without file opened
+
+![Screenshot from 2020-10-13 21-46-59](https://user-images.githubusercontent.com/91113/95909007-18fa9000-0d9e-11eb-8fdc-7da831def3b5.png)
+
+
+**Additional context**
+
+
+**Notify maintainers**
+@worldofpeace 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.8.13, NixOS, 20.09beta992.7badbf18c45 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"home-manager-20.09, nixos-20.09beta992.7badbf18c45, nixos-hardware, nixos-unstable-21.03pre246062.420f89ceb26"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/100442
