@@ -1,15 +1,17 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] electrum: qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-Date: Tue, 13 Oct 2020 19:29:33 +0000
-Message-ID: <99982.c707960179@nixpkgs.nixlore.dev>
-In-Reply-To: <99982@nixpkgs.nixlore.dev>
-References: <99982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caffeine-ng: add missing dependencies, fix bin paths
+Date: Tue, 13 Oct 2020 20:19:37 +0000
+Message-ID: <99667.r507798058@nixpkgs.nixlore.dev>
+In-Reply-To: <99667@nixpkgs.nixlore.dev>
+References: <99667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99982#issuecomment-707960179
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99667#pullrequestreview-507798058
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had it pinned to 23370afcedc46f63ea0dc7328bcb1f40d78887bf
+Approved.
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
