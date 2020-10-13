@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "jorsn" <jorsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] draft: hunter: init at 1.3.5
-Date: Tue, 13 Oct 2020 14:28:54 +0000
-Message-ID: <99898.c707777543@nixpkgs.nixlore.dev>
-In-Reply-To: <99898@nixpkgs.nixlore.dev>
-References: <99898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/45] pythonPackages: use latest qt version instead of 5.14
+Date: Tue, 13 Oct 2020 14:52:31 +0000
+Message-ID: <99956.c707794758@nixpkgs.nixlore.dev>
+In-Reply-To: <99956@nixpkgs.nixlore.dev>
+References: <99956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99898#issuecomment-707777543
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99956#issuecomment-707794758
+X-GitHub-Login: jorsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the force-push: I accidentally added some commits to this branch.
+`NIX_PATH=nixpkgs=https://github.com/nixos/nixpkgs/archive/master.tar.gz nix-shell -p 'electrum' --run electrum` runs just fine for me, even with a `--pure` nix shell.
