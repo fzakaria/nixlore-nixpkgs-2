@@ -1,32 +1,54 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/44] webmacs: Use qt5.15, as pyqt5 in it (#99956)
-Date: Tue, 13 Oct 2020 17:00:07 +0000
-Message-ID: <100428.patch.383e605b2228@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/44] qscintilla: 2.11.2 -> 2.11.5, fix license
+Date: Tue, 13 Oct 2020 17:00:08 +0000
+Message-ID: <100428.patch.5bb95efb7f82@nixpkgs.nixlore.dev>
 In-Reply-To: <100428@nixpkgs.nixlore.dev>
 References: <100428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/383e605b2228328acf85ccce8f3cad05c6bb00e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/5bb95efb7f821818bac2af447e2eec08faecc569
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 179986f378ba6d145fe3bd4c1c011bab1537760b)
+(cherry picked from commit ae37cb36107f573dca458c3195637d4351d1aa61)
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/qscintilla/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0028567434a4..159a9eed55c8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23859,7 +23859,7 @@ in
+diff --git a/pkgs/development/libraries/qscintilla/default.nix b/pkgs/development/libraries/qscintilla/default.nix
+index abaeba51b451..19aebd715d6b 100644
+--- a/pkgs/development/libraries/qscintilla/default.nix
++++ b/pkgs/development/libraries/qscintilla/default.nix
+@@ -6,17 +6,17 @@
  
-   webcamoid = libsForQt514.callPackage ../applications/video/webcamoid { };
+ let
+   pname = "qscintilla-qt${if withQt5 then "5" else "4"}";
+-  version = "2.11.2";
++  version = "2.11.5";
  
--  webmacs = libsForQt514.callPackage ../applications/networking/browsers/webmacs {};
-+  webmacs = libsForQt5.callPackage ../applications/networking/browsers/webmacs {};
+ in stdenv.mkDerivation rec {
+   inherit pname version;
  
-   webtorrent_desktop = callPackage ../applications/video/webtorrent_desktop {};
+   src = fetchurl {
+-    url = "https://www.riverbankcomputing.com/static/Downloads/QScintilla/${version}/QScintilla_gpl-${version}.tar.gz";
+-    sha256 = "18glb2v07mwfz6p8qmwhzcaaczyc36x3gn9wx8ndm7q6d93xr6q2";
++    url = "https://www.riverbankcomputing.com/static/Downloads/QScintilla/${version}/QScintilla-${version}.tar.gz";
++    sha256 = "k2Hib9f7e1gZp+uSxcGIChjem9PtndLrAI5XOIaWcWs=";
+   };
  
+-  sourceRoot = "QScintilla_gpl-${version}/Qt4Qt5";
++  sourceRoot = "QScintilla-${version}/Qt4Qt5";
+ 
+   buildInputs = [ (if withQt5 then qtbase else qt4) ];
+ 
+@@ -63,7 +63,7 @@ in stdenv.mkDerivation rec {
+       background colours and multiple fonts.
+     '';
+     homepage = "https://www.riverbankcomputing.com/software/qscintilla/intro";
+-    license = with licenses; [ gpl2 gpl3 ]; # and commercial
++    license = with licenses; [ gpl3 ]; # and commercial
+     maintainers = with maintainers; [ peterhoeg ];
+     platforms = platforms.unix;
+   };
