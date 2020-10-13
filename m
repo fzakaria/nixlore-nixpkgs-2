@@ -1,31 +1,38 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/44] 20.09: pythonPackages: use latest qt version instead of 5.14
-Date: Tue, 13 Oct 2020 16:59:34 +0000
-Message-ID: <100428@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/44] python3.pkgs.pyqt5: 5.14.2 -> 5.15.1
+Date: Tue, 13 Oct 2020 16:59:35 +0000
+Message-ID: <100428.patch.dba7e99cc3ee@nixpkgs.nixlore.dev>
+In-Reply-To: <100428@nixpkgs.nixlore.dev>
+References: <100428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/dba7e99cc3ee77a6eab00a8402660db5ed7a2807
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 0331c39d4e5b7a285b7336bc7c206ab125d32bc3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100428
-base-commit: 07e16bcf98687a118d683d85a595c54e5b9e7b92
+ pkgs/development/python-modules/pyqt/5.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
+index ece9ad5b4a3f..5b971c48d785 100644
+--- a/pkgs/development/python-modules/pyqt/5.x.nix
++++ b/pkgs/development/python-modules/pyqt/5.x.nix
+@@ -30,12 +30,12 @@ let
+ 
+ in buildPythonPackage rec {
+   pname = "PyQt5";
+-  version = "5.14.2";
++  version = "5.15.1";
+   format = "other";
+ 
+   src = pythonPackages.fetchPypi {
+     inherit pname version;
+-    sha256 = "1c4y4qi1l540gd125ikj0al00k5pg65kmqaixcfbzslrsrphq8xx";
++    sha256 = "18grs2p698ihjgi8agksv6sajakciywyr29ihslqvl260a2np9yr";
+   };
+ 
+   outputs = [ "out" "dev" ];
