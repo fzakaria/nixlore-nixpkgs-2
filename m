@@ -1,19 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "herrwiese" <herrwiese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Draft] Make python310Packages usable
-Date: Tue, 13 Oct 2020 09:26:34 +0000
-Message-ID: <100389.c707615272@nixpkgs.nixlore.dev>
-In-Reply-To: <100389@nixpkgs.nixlore.dev>
-References: <100389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bpytop: 1.0.25 -> 1.0.42
+Date: Tue, 13 Oct 2020 09:27:58 +0000
+Message-ID: <100397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100389#issuecomment-707615272
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100397
+X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-actually, this has been raised already:
-https://github.com/pypa/packaging/issues/308
-https://github.com/python/cpython/pull/20333
+###### Motivation for this change
 
-I took the patch from the pull request, filtered out all the windows specific items, and added it
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100397
+base-commit: 6baf442a9e1336d46668fbb4564fa9dc9b5ae1c5
