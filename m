@@ -1,40 +1,38 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pdns-recursor: add nixos test to passthru.tests
-Date: Tue, 13 Oct 2020 13:50:45 +0000
-Message-ID: <100416.patch.c01475888702@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pdns-recursor: 4.3.4 -> 4.3.5
+Date: Tue, 13 Oct 2020 13:50:46 +0000
+Message-ID: <100416.patch.e0b9e6be4309@nixpkgs.nixlore.dev>
 In-Reply-To: <100416@nixpkgs.nixlore.dev>
 References: <100416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100416/commits/c0147588870288487c76feca26b59a6e301b936a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100416/commits/e0b9e6be4309f42dc1b77708e8c28f2e2f193e9e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 75dd806963c03c3a6bdf8e2aae23791bc8a7d405)
+Fixes: CVE-2020-25829
+(cherry picked from commit f931e3e55d09c9c588d2e387f35ee01b243a6773)
 ---
- pkgs/servers/dns/pdns-recursor/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/servers/dns/pdns-recursor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
-index 7d54f44d53c9..56a2a29c1cd4 100644
+index 56a2a29c1cd4..3e62d520be94 100644
 --- a/pkgs/servers/dns/pdns-recursor/default.nix
 +++ b/pkgs/servers/dns/pdns-recursor/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, boost
-+{ stdenv, fetchurl, pkgconfig, boost, nixosTests
- , openssl, systemd, lua, luajit, protobuf
- , enableProtoBuf ? false
- }:
-@@ -28,6 +28,10 @@ stdenv.mkDerivation rec {
+@@ -8,11 +8,11 @@ with stdenv.lib;
  
-   enableParallelBuilding = true;
+ stdenv.mkDerivation rec {
+   pname = "pdns-recursor";
+-  version = "4.3.4";
++  version = "4.3.5";
  
-+  passthru.tests = {
-+    nixos = nixosTests.pdns-recursor;
-+  };
-+
-   meta = {
-     description = "A recursive DNS server";
-     homepage = "https://www.powerdns.com/";
+   src = fetchurl {
+     url = "https://downloads.powerdns.com/releases/pdns-recursor-${version}.tar.bz2";
+-    sha256 = "1l98hdnki95rnpasxj3swm89xc5s2j4zhlybyqa9z7hdhcsnkp9q";
++    sha256 = "0mggqi4588mg6vpgplk9b4ak6msdf279lxkblv563l2vjiyfmfcc";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
