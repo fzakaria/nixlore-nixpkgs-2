@@ -1,38 +1,85 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pdns-recursor: 4.3.4 -> 4.3.5
-Date: Tue, 13 Oct 2020 13:50:46 +0000
-Message-ID: <100416.patch.e0b9e6be4309@nixpkgs.nixlore.dev>
-In-Reply-To: <100416@nixpkgs.nixlore.dev>
-References: <100416@nixpkgs.nixlore.dev>
+Subject: Unlocking ZFS volume in a non-interactive SSH session in `initrd` doesn't work
+Date: Tue, 13 Oct 2020 13:54:25 +0000
+Message-ID: <100417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100416/commits/e0b9e6be4309f42dc1b77708e8c28f2e2f193e9e
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100417
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2020-25829
-(cherry picked from commit f931e3e55d09c9c588d2e387f35ee01b243a6773)
----
- pkgs/servers/dns/pdns-recursor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
-index 56a2a29c1cd4..3e62d520be94 100644
---- a/pkgs/servers/dns/pdns-recursor/default.nix
-+++ b/pkgs/servers/dns/pdns-recursor/default.nix
-@@ -8,11 +8,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "pdns-recursor";
--  version = "4.3.4";
-+  version = "4.3.5";
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-recursor-${version}.tar.bz2";
--    sha256 = "1l98hdnki95rnpasxj3swm89xc5s2j4zhlybyqa9z7hdhcsnkp9q";
-+    sha256 = "0mggqi4588mg6vpgplk9b4ak6msdf279lxkblv563l2vjiyfmfcc";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+When trying to run `zfs load-key -a` non-interactively by connecting to the SSH daemon started in `initrd`, you currently get an error like this:
+
+```
+→ nixops ssh mymachine -t -o RequestTTY=yes -o UserKnownHostsFile=./initrd/.known_hosts -- zfs load-key -a
+zfs: error while loading shared libraries: libdl.so.2: cannot open shared object file: No such file or directory
+```
+
+It's possible to work around this by either running `zfs load-key -a` from an interactive SSH session or by running `(source /etc/profile; zfs load-key -a)` from `nixops ssh`.
+
+The reason for this is that in the non-interactive session the env-var `LD_LIBRARY_PATH` (which points to `/lib` of the `extra-utils` derivation) is missing and therefore no `.so`-files can be loaded from executables.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Deploy a config like this to a server with an encrypted ZFS volume that's supposed to be unlocked remotely from `initrd` with SSH:
+
+``` nix
+{
+  boot = {
+    supportedFilesystems = [ "zfs" ];
+    kernelPackages = pkgs.linuxPackages_latest;
+
+    initrd = {
+      availableKernelModules = [ "xhci_pci" "nvme" "usb_storage" "sd_mod" "virtio-pci" "igb" ];
+
+      network = {
+        enable = true;
+        ssh = {
+          enable = true;
+          port = 22;
+          authorizedKeys = [];
+        };
+      };
+    };
+  };
+  fileSystems."/" = {
+    device = "tank/safe/root";
+    fsType = "zfs";
+  };
+}
+```
+
+2. reboot the machine
+
+3. Try to decrypt the ZFS volume by running sth. like `ssh root@myserver -o UserKnownHostsFile -o RequestTTY=force -t -- '(zfs load-key -a; killall zfs)'`
+
+**Expected behavior**
+It should be possible to run commands such as `zfs load-key -a` in a non-interactive script without having to take care of the environment by yourself.
+
+**Notify maintainers**
+cc @emily @lopsided98 
+
+**Metadata**
+
+```
+[nix-shell:~]# nix-info
+system: "x86_64-linux", multi-user?: yes, version: nix-env (Nix) 3.0pre20200829_f156513, nixpkgs: /nix/store/4v5gwd9vq1mr11vd07wksljiwhwrlqks-8cgvfn2g8sj2jqnqwjsjnr2ikb8ahvjf-source
+
+[nix-shell:~]# nixos-version
+20.09.20201013.f7fe019 (Nightingale)
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: boot.initrd.network.ssh
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/100417
