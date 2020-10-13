@@ -1,35 +1,74 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] puddletag: fix wrapping
-Date: Tue, 13 Oct 2020 06:19:19 +0000
-Message-ID: <100383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] puddletag: fix wrapping
+Date: Tue, 13 Oct 2020 06:19:20 +0000
+Message-ID: <100383.patch.83b650b7d46b@nixpkgs.nixlore.dev>
+In-Reply-To: <100383@nixpkgs.nixlore.dev>
+References: <100383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100383/commits/83b650b7d46b56293ec771caca8c17599bf429cc
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes QT wrapping.
-
-Further to #99956.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100383
-base-commit: be2c00811b3fbb42b321ae497b9870b068fd4a79
+ pkgs/applications/audio/puddletag/default.nix | 13 +++++++++----
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/audio/puddletag/default.nix b/pkgs/applications/audio/puddletag/default.nix
+index 56fcdcc94cd2..55cde08fe871 100644
+--- a/pkgs/applications/audio/puddletag/default.nix
++++ b/pkgs/applications/audio/puddletag/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, python3Packages, chromaprint }:
++{ stdenv, fetchFromGitHub, python3Packages, wrapQtAppsHook, chromaprint }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "puddletag";
+@@ -13,6 +13,8 @@ python3Packages.buildPythonApplication rec {
+ 
+   sourceRoot = "source/source";
+ 
++  nativeBuildInputs = [ wrapQtAppsHook ];
++
+   propagatedBuildInputs = [ chromaprint ] ++ (with python3Packages; [
+     configobj
+     mutagen
+@@ -20,9 +22,13 @@ python3Packages.buildPythonApplication rec {
+     pyqt5
+   ]);
+ 
+-  doCheck = false;   # there are no tests
++  preFixup = ''
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++  '';
++
++  doCheck = false; # there are no tests
+ 
+-  dontStrip = true;  # we are not generating any binaries
++  dontStrip = true; # we are not generating any binaries
+ 
+   meta = with stdenv.lib; {
+     description = "An audio tag editor similar to the Windows program, Mp3tag";
+@@ -30,6 +36,5 @@ python3Packages.buildPythonApplication rec {
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ peterhoeg ];
+     platforms = platforms.linux;
+-    broken = true; # Needs Qt wrapping
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5a601ff55d54..ef9d5c960b84 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20728,7 +20728,7 @@ in
+ 
+   gradio = callPackage ../applications/audio/gradio { };
+ 
+-  puddletag = callPackage ../applications/audio/puddletag { };
++  puddletag = libsForQt5.callPackage ../applications/audio/puddletag { };
+ 
+   w_scan = callPackage ../applications/video/w_scan { };
+ 
