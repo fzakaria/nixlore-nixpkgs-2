@@ -1,42 +1,30 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/44] cadence: use qt 5.14 consistently
-Date: Tue, 13 Oct 2020 17:00:11 +0000
-Message-ID: <100428.patch.471a56f24bd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/44] dupeguru: mark as broken
+Date: Tue, 13 Oct 2020 17:00:12 +0000
+Message-ID: <100428.patch.bfb4a3ec5dd6@nixpkgs.nixlore.dev>
 In-Reply-To: <100428@nixpkgs.nixlore.dev>
 References: <100428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/471a56f24bd785eea40bea8162058bf6fe754d2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/bfb4a3ec5dd62da946938dcca8580d65a612297f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 64388b5b55c15debc89a48987c18d01b8c316df4)
+(cherry picked from commit b9af2d2259f265d70997177da618bccd630968bc)
 ---
- pkgs/top-level/all-packages.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/dupeguru/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3cd80d69d532..f28b2458f5f9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19562,7 +19562,17 @@ in
- 
-   bambootracker = libsForQt5.callPackage ../applications/audio/bambootracker { };
- 
--  cadence = libsForQt514.callPackage ../applications/audio/cadence { };
-+  cadence = let
-+    # Use Qt 5.14 consistently
-+    pkgs_ = pkgs.extend(_: prev: {
-+      pythonInterpreters = prev.pythonInterpreters.override(oldAttrs: {
-+        pkgs = oldAttrs.pkgs.extend(_: _: {
-+          qt5 = pkgs.qt514;
-+          libsForQt5 = pkgs.libsForQt514;
-+        });
-+      });
-+    });
-+  in pkgs_.libsForQt514.callPackage ../applications/audio/cadence { };
- 
-   cheesecutter = callPackage ../applications/audio/cheesecutter { };
- 
+diff --git a/pkgs/applications/misc/dupeguru/default.nix b/pkgs/applications/misc/dupeguru/default.nix
+index 6bcc377d0f34..3347567b88b4 100644
+--- a/pkgs/applications/misc/dupeguru/default.nix
++++ b/pkgs/applications/misc/dupeguru/default.nix
+@@ -58,5 +58,6 @@ python3Packages.buildPythonApplication rec {
+     license = licenses.bsd3;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.novoxudonoser ];
++    broken = true; # mv: cannot stat '_block.cpython-38m*.so': No such file or directory
+   };
+ }
