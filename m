@@ -1,73 +1,54 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.perfplot: 0.5.0 -> 0.8.4, fixing build
-Date: Tue, 13 Oct 2020 18:08:05 +0000
-Message-ID: <100432.patch.3e2c25e5ffd5@nixpkgs.nixlore.dev>
-In-Reply-To: <100432@nixpkgs.nixlore.dev>
-References: <100432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/containers: allow containers with long names to create private networks
+Date: Tue, 13 Oct 2020 18:11:55 +0000
+Message-ID: <100433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100432/commits/3e2c25e5ffd5d2a36f14886d9df97158a63e8fbc
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100433
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 50d4da34dbebc57a4b612358acce9a742cb3909d)
----
- .../python-modules/perfplot/default.nix            | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/perfplot/default.nix b/pkgs/development/python-modules/perfplot/default.nix
-index 229e994b41b2..371eff249c2d 100644
---- a/pkgs/development/python-modules/perfplot/default.nix
-+++ b/pkgs/development/python-modules/perfplot/default.nix
-@@ -1,30 +1,35 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, dufte
- , matplotlib
- , numpy
- , pipdate
- , tqdm
-+, rich
- , pytest
- , isPy27
- }:
- 
- buildPythonPackage rec {
-   pname = "perfplot";
--  version = "0.5.0";
-+  version = "0.8.4";
-   disabled = isPy27;
- 
-   src = fetchFromGitHub {
-     owner = "nschloe";
-     repo = "perfplot";
-     rev = "v${version}";
--    sha256 = "16aj5ryjic1k3qn8xhpw6crczvxcs691vs5kv4pvb1zdx69g1xbv";
-+    sha256 = "0avb0inx8qh8ss3j460v3z6mmn863hswa3bl19vkh475ndsjwmp0";
-   };
-+  format = "pyproject";
- 
-   propagatedBuildInputs = [
-+    dufte
-     matplotlib
-     numpy
-     pipdate
-+    rich
-     tqdm
-   ];
- 
-@@ -33,7 +38,10 @@ buildPythonPackage rec {
-   ];
- 
-   checkPhase = ''
--   HOME=$(mktemp -d) pytest test/perfplot_test.py
-+    export HOME=$TMPDIR
-+    mkdir -p $HOME/.matplotlib
-+    echo "backend: ps" > $HOME/.matplotlib/matplotlibrc
-+    pytest test/perfplot_test.py
-   '';
- 
-   meta = with lib; {
+Launching a container with a private network requires creating a
+dedicated networking interface for it; name of that interface is derived
+from the container name itself - e.g. a container named `foo` gets
+attached to an interface named `ve-foo`.
+
+An interface name can span up to IFNAMSIZ characters, which means that a
+container name must contain at most IFNAMSIZ - 3 - 1 = 11 characters;
+it's a limit that we validate using a build-time assertion.
+
+This limit has been upgraded with Linux 5.8, as it allows for an
+interface to contain a so-called altname, which can be much longer,
+while remaining treated as a first-class citizen.
+
+Since altnames have been supported natively by systemd for a while now,
+due diligence on our side ends with dropping the name-assertion on newer
+kernels.
+
+This merge request closes #38509.
+
+systemd/systemd#14467
+systemd/systemd#17220
+https://lwn.net/Articles/794289/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100433
+base-commit: 8e5a172d0c7c4aa0cced5ca90b2407e819b4e711
