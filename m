@@ -1,15 +1,32 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "crazazy" <crazazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirt-6.3.0 fails to build on macOS
-Date: Tue, 13 Oct 2020 15:32:10 +0000
-Message-ID: <100373.c707823429@nixpkgs.nixlore.dev>
-In-Reply-To: <100373@nixpkgs.nixlore.dev>
-References: <100373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ut2004demo: fixed URL
+Date: Tue, 13 Oct 2020 15:33:03 +0000
+Message-ID: <100424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100373#issuecomment-707823429
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100424
+X-GitHub-Login: crazazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #89166.
+###### Motivation for this change
+The current stated ftp host (vlaai.snt.utwente.nl) doesn't host files anymore. However, ftp.snt.utwente.nl does host the exact same file on the exact same path
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100424
+base-commit: 1e95393052729e8d54ce9253d60f1546c713b54f
