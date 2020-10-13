@@ -1,42 +1,57 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starboard: 0.4.0 -> 0.5.0
-Date: Tue, 13 Oct 2020 16:41:50 +0000
-Message-ID: <100426.patch.4317adce91f9@nixpkgs.nixlore.dev>
-In-Reply-To: <100426@nixpkgs.nixlore.dev>
-References: <100426@nixpkgs.nixlore.dev>
+Subject: Some more `qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.` errors
+Date: Tue, 13 Oct 2020 16:46:50 +0000
+Message-ID: <100427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100426/commits/4317adce91f9fc3638612dc22c06e316a9bc4d33
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100427
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/starboard/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/applications/networking/cluster/starboard/default.nix b/pkgs/applications/networking/cluster/starboard/default.nix
-index 78d25a4a9580..20861769d8c8 100644
---- a/pkgs/applications/networking/cluster/starboard/default.nix
-+++ b/pkgs/applications/networking/cluster/starboard/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "starboard";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0jvr8lf3wdg6svsfi3fdknqw543495gysznbqhl42w7d3r5krcyw";
-+    sha256 = "12vfxnny3giirdf1xhacy24dvy5zm7iil6h019s0l63876vingnc";
-   };
- 
--  vendorSha256 = "0p5svprhbnb7mfln1mhaq55w8xnj8v3sinwkysxjzh1g8p36mglp";
-+  vendorSha256 = "0hj7h58j0v98plrqfldq59d084j76aiy82mfm8zi0vcqg6gxf4pb";
- 
-   doCheck = false;
- 
+Some QT applications (I only tested Kile, but it's probably some more) are broken on latest master.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+```sh
+NIX_PATH=nixpkgs=https://github.com/nixos/nixpkgs/archive/90321a7bb31f129ce6b0594fa5614c7a83c72528.tar.gz nixGLIntel nix-shell -p 'kile' --pure --run kile
+```
+Error message:
+```
+qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+
+Available platform plugins are: wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite-glx, eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, xcb.
+```
+**Additional context**
+
+This is similar to #99937. Also some of the discussion in [#99956](https://github.com/NixOS/nixpkgs/pull/99956#issuecomment-707815553)
+
+**Notify maintainers**
+
+@FRidh
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.8.10-arch1-1, Arch Linux, noversion`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(user): `"home-manager, nixpkgs-21.03pre244772.502845c3e31"`
+ - nixpkgs: `~/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/100427
