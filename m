@@ -1,34 +1,33 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/44] qgis: consistently use qt 5.14
-Date: Tue, 13 Oct 2020 17:00:10 +0000
-Message-ID: <100428.patch.27252519208f@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/44] cadence: use qt 5.14 consistently
+Date: Tue, 13 Oct 2020 17:00:11 +0000
+Message-ID: <100428.patch.471a56f24bd7@nixpkgs.nixlore.dev>
 In-Reply-To: <100428@nixpkgs.nixlore.dev>
 References: <100428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/27252519208f2cd357c075972a3ce044ec8cab6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428/commits/471a56f24bd785eea40bea8162058bf6fe754d2e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 93111343dc30d9418008232ab970cbd33471346b)
+(cherry picked from commit 64388b5b55c15debc89a48987c18d01b8c316df4)
 ---
- pkgs/top-level/all-packages.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 159a9eed55c8..3cd80d69d532 100644
+index 3cd80d69d532..f28b2458f5f9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22704,7 +22704,18 @@ in
+@@ -19562,7 +19562,17 @@ in
  
-   qemu-utils = callPackage ../applications/virtualization/qemu/utils.nix {};
+   bambootracker = libsForQt5.callPackage ../applications/audio/bambootracker { };
  
--  qgis-unwrapped = libsForQt514.callPackage ../applications/gis/qgis/unwrapped.nix {
-+  # Our 3.10 LTS cannot use a newer Qt (5.15) version because it requires qtwebkit
-+  # and our qtwebkit fails to build with 5.15. 01bcfd3579219d60e5d07df309a000f96b2b658b
-+  qgis-unwrapped = let
+-  cadence = libsForQt514.callPackage ../applications/audio/cadence { };
++  cadence = let
++    # Use Qt 5.14 consistently
 +    pkgs_ = pkgs.extend(_: prev: {
 +      pythonInterpreters = prev.pythonInterpreters.override(oldAttrs: {
 +        pkgs = oldAttrs.pkgs.extend(_: _: {
@@ -37,7 +36,7 @@ index 159a9eed55c8..3cd80d69d532 100644
 +        });
 +      });
 +    });
-+  in pkgs_.libsForQt514.callPackage ../applications/gis/qgis/unwrapped.nix {
-       withGrass = false;
-   };
++  in pkgs_.libsForQt514.callPackage ../applications/audio/cadence { };
+ 
+   cheesecutter = callPackage ../applications/audio/cheesecutter { };
  
