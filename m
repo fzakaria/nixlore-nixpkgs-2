@@ -1,31 +1,53 @@
-From: "penguwin" <penguwin@users.noreply.github.com>
+From: "Nicolas Martin" <penguwin@penguwin.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duf: 0.3.1 -> 0.4.0
-Date: Tue, 13 Oct 2020 00:37:24 +0000
-Message-ID: <100370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duf: 0.3.1 -> 0.4.0
+Date: Tue, 13 Oct 2020 00:37:25 +0000
+Message-ID: <100370.patch.16ef162b13bb@nixpkgs.nixlore.dev>
+In-Reply-To: <100370@nixpkgs.nixlore.dev>
+References: <100370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100370/commits/16ef162b13bb6953c7b73b823990844ee60cd227
 X-GitHub-Login: penguwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100370
-base-commit: 1cd65c4185a3cdeb3900e9c22c33e9bacc2f2e16
+ pkgs/tools/misc/duf/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/duf/default.nix b/pkgs/tools/misc/duf/default.nix
+index e4bec95e13df..831d66c73c72 100644
+--- a/pkgs/tools/misc/duf/default.nix
++++ b/pkgs/tools/misc/duf/default.nix
+@@ -2,22 +2,26 @@
+ 
+ buildGoModule rec {
+   pname = "duf";
+-  version = "0.3.1";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "muesli";
+     repo = "duf";
+     rev = "v${version}";
+-    sha256 = "1y27cc818099drccqg57nq4kcgl2zmg6akxv2k1c8rkz932q718f";
++    sha256 = "093kir1zwpkl0jic4p1f032ir5k7kra94di2indzn0fa4j4r7a0i";
+   };
+ 
+-  vendorSha256 = "1jmj46yami37r2wmiprpwyljcmj7dir9mcccx5is1jbiai6sx79i";
++  dontStrip = true;
++
++  vendorSha256 = "1jqilfsirj7bkhzywimzf98w2b4s777phb06nsw6lr3bi6nnwzr1";
++
++  buildFlagsArray = [ "-ldflags=" "-X=main.Version=${version}" ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/muesli/duf/";
+     description = "Disk Usage/Free Utility";
+     license = licenses.mit;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ petabyteboy ];
++    maintainers = with maintainers; [ petabyteboy penguwin ];
+   };
+ }
