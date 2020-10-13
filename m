@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 89: mediawiki-1.34.2: 1 advisory [6.1]
-Date: Tue, 13 Oct 2020 00:04:28 +0000
-Message-ID: <93263.closed.1602547468@nixpkgs.nixlore.dev>
-In-Reply-To: <93263@nixpkgs.nixlore.dev>
-References: <93263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stretchly: 0.21.1 -> 1.0.0
+Date: Tue, 13 Oct 2020 11:31:54 +0000
+Message-ID: <93530.c707678145@nixpkgs.nixlore.dev>
+In-Reply-To: <93530@nixpkgs.nixlore.dev>
+References: <93530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93263
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93530#issuecomment-707678145
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Fixed in https://github.com/NixOS/nixpkgs/pull/100214
