@@ -1,31 +1,49 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "eyjhb" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imgur-screenshot: 1.7.4 -> 2.0.0
-Date: Tue, 13 Oct 2020 12:37:29 +0000
-Message-ID: <100410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imgur-screenshot: 1.7.4 -> 2.0.0
+Date: Tue, 13 Oct 2020 12:37:30 +0000
+Message-ID: <100410.patch.70f033e97beb@nixpkgs.nixlore.dev>
+In-Reply-To: <100410@nixpkgs.nixlore.dev>
+References: <100410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100410/commits/70f033e97beb2d3b254781f4e54cb9aaa396d842
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100410
-base-commit: ff69f8b0bbe371033cb5c902bb02c1e0562bcadc
+ pkgs/tools/graphics/imgur-screenshot/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/graphics/imgur-screenshot/default.nix b/pkgs/tools/graphics/imgur-screenshot/default.nix
+index c994ee02811e..1a211ebd857f 100644
+--- a/pkgs/tools/graphics/imgur-screenshot/default.nix
++++ b/pkgs/tools/graphics/imgur-screenshot/default.nix
+@@ -1,21 +1,21 @@
+-{ stdenv, fetchFromGitHub, makeWrapper, curl, gnugrep, libnotify, scrot, which, xclip }:
++{ stdenv, fetchFromGitHub, makeWrapper, curl, jq, gnugrep, libnotify, scrot, which, xclip }:
+ 
+-let deps = stdenv.lib.makeBinPath [ curl gnugrep libnotify scrot which xclip ];
++let deps = stdenv.lib.makeBinPath [ curl jq gnugrep libnotify scrot which xclip ];
+ in stdenv.mkDerivation rec {
+-  version = "1.7.4";
++  version = "2.0.0";
+   pname = "imgur-screenshot";
+ 
+   src = fetchFromGitHub {
+     owner = "jomo";
+     repo = "imgur-screenshot";
+     rev = "v${version}";
+-    sha256 = "1bhi9sk8v7szh2fj13qwvdwzy5dw2w4kml86sy1ns1rn0xin0cgr";
++    sha256 = "0fkhvfraijbrw806pgij41bn1hc3r7l7l3snkicmshxj83lmsd5k";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   installPhase = ''
+-    install -Dm755 imgur-screenshot.sh $out/bin/imgur-screenshot
++    install -Dm755 imgur-screenshot $out/bin/imgur-screenshot
+     wrapProgram $out/bin/imgur-screenshot --prefix PATH ':' ${deps}
+   '';
+ 
