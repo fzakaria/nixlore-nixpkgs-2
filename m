@@ -1,15 +1,23 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvmenu: init at unstable-2018-10-23
-Date: Wed, 14 Oct 2020 01:33:56 +0000
-Message-ID: <89309.closed.1602639236@nixpkgs.nixlore.dev>
-In-Reply-To: <89309@nixpkgs.nixlore.dev>
-References: <89309@nixpkgs.nixlore.dev>
+Subject: Re: Rust `wasm32-unknown-unknown` backend
+Date: Wed, 14 Oct 2020 02:46:51 +0000
+Message-ID: <89426.c708120910@nixpkgs.nixlore.dev>
+In-Reply-To: <89426@nixpkgs.nixlore.dev>
+References: <89426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89309
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89426#issuecomment-708120910
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@stephank how do you use wasm-pack currently? I have an error where `wasm-pack` cannot find directory.
+
+after  running `ldd $(type wasm-pack)`, I got the following error:
+```
+wasm-pack:
+ldd: ./wasm-pack: $No such file or directory
+is:
+ldd: ./is: $No such file or directory
+```
