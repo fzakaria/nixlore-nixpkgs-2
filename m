@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Octave 5.2.0 libtool build failure on Darwin
-Date: Wed, 14 Oct 2020 19:10:34 +0000
-Message-ID: <96977.closed.1602702634@nixpkgs.nixlore.dev>
-In-Reply-To: <96977@nixpkgs.nixlore.dev>
-References: <96977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmidinet: 0.6.2 -> 0.6.3
+Date: Wed, 14 Oct 2020 22:44:11 +0000
+Message-ID: <96579.c708699418@nixpkgs.nixlore.dev>
+In-Reply-To: <96579@nixpkgs.nixlore.dev>
+References: <96579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96977
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96579#issuecomment-708699418
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This PR has in effect been merged: https://github.com/NixOS/nixpkgs/commit/fcfd2a3d8860a374cb9f6acccc4822308900a799
