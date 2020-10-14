@@ -1,27 +1,33 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rep: init at 0.2.1
-Date: Wed, 14 Oct 2020 12:48:03 +0000
-Message-ID: <100448.rc504647944@nixpkgs.nixlore.dev>
-In-Reply-To: <100448.rc504465561@nixpkgs.nixlore.dev>
-References: <100448@nixpkgs.nixlore.dev> <100448.rc504465561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] thunderbird, thunderbird-bin: 78.3.1 -> 78.3.2
+Date: Wed, 14 Oct 2020 12:53:42 +0000
+Message-ID: <100493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100448#discussion_r504647944
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100493
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rep/default.nix b/pkgs/development/tools/rep/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "rep";
-> +  version = "0.2.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "eraserhd";
-> +    repo = "rep";
-> +    rev = "f71dfc3c99448827dd209f66ac20456a5d988506";
+###### Motivation for this change
 
-This was because of a nix-specific Makefile tweak committed after release, but I made a point release to clear it up.
+#100079 for 20.03.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100493
+base-commit: c1e3ea8c2b3e0887db728174f3d384cad12ee41f
