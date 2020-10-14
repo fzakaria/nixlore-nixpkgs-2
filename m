@@ -1,15 +1,19 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Fix #91570 cassandra driver
-Date: Wed, 14 Oct 2020 07:54:26 +0000
-Message-ID: <91662.c708228880@nixpkgs.nixlore.dev>
-In-Reply-To: <91662@nixpkgs.nixlore.dev>
-References: <91662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] make-desktopitem: refactoring, documentation and improvement
+Date: Wed, 14 Oct 2020 10:31:43 +0000
+Message-ID: <91790.c708314389@nixpkgs.nixlore.dev>
+In-Reply-To: <91790@nixpkgs.nixlore.dev>
+References: <91790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91662#issuecomment-708228880
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91790#issuecomment-708314389
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle The status is that noone has reviewed the latest changes, the test suite fails, noone could propose a fix yet, and I've lost motivation to work on it if noone is reviewing or helping. I should have converted to a draft, done now.
+> Wait, now that I think about it: With the true instead of "true" change we might actually be introducing type errors. We need to find them and fix them in affected packages.
+
+But why should it? We only only change the type of the default value, but the value itself still can be of *any* type.
+
+But yes, maybe some beefy machine should run `nixpkgs-review pr 91790` again to see if no packages broke in the meantime.
