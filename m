@@ -1,15 +1,15 @@
-From: "BK1603" <BK1603@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_5_7: added ext4 swap fix patch to the kernel
-Date: Wed, 14 Oct 2020 06:15:12 +0000
-Message-ID: <99915.c708182927@nixpkgs.nixlore.dev>
-In-Reply-To: <99915@nixpkgs.nixlore.dev>
-References: <99915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-slicer: 2.2.53.1 -> 2.2.54.0
+Date: Wed, 14 Oct 2020 06:34:34 +0000
+Message-ID: <99903.merged.1602657274@nixpkgs.nixlore.dev>
+In-Reply-To: <99903@nixpkgs.nixlore.dev>
+References: <99903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99915#issuecomment-708182927
-X-GitHub-Login: BK1603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99903
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I think it's safe to close this for now then. I am pretty sure this isn't relevant to 5.8, and in the worst case, even if it is, and we do get issues reported for that kernel version, I'll help with it again :)
+Merged into master as 359ac19b17085a6957b48d8e409ebc0e8f3b1daf.
