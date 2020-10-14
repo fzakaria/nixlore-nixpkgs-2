@@ -1,15 +1,15 @@
-From: "LeUlukai" <LeUlukai@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: updates
-Date: Wed, 14 Oct 2020 07:27:30 +0000
-Message-ID: <100087.c708216178@nixpkgs.nixlore.dev>
-In-Reply-To: <100087@nixpkgs.nixlore.dev>
-References: <100087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tremc: 0.9.1 -> 0.9.2
+Date: Wed, 14 Oct 2020 07:29:25 +0000
+Message-ID: <100479.c708217089@nixpkgs.nixlore.dev>
+In-Reply-To: <100479@nixpkgs.nixlore.dev>
+References: <100479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100087#issuecomment-708216178
-X-GitHub-Login: LeUlukai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100479#issuecomment-708217089
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CLion works fine.
+Done, thank you.
