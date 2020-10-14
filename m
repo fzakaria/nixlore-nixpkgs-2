@@ -1,36 +1,27 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox-esr: 78.3.0esr -> 78.3.1esr
-Date: Wed, 14 Oct 2020 00:30:49 +0000
-Message-ID: <100458.patch.9ce60fdcf2d9@nixpkgs.nixlore.dev>
-In-Reply-To: <100458@nixpkgs.nixlore.dev>
-References: <100458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python{2,3}Package.apprise: fix missing dependencies
+Date: Wed, 14 Oct 2020 00:34:51 +0000
+Message-ID: <100446.rc504333902@nixpkgs.nixlore.dev>
+In-Reply-To: <100446.rc504317432@nixpkgs.nixlore.dev>
+References: <100446@nixpkgs.nixlore.dev> <100446.rc504317432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100458/commits/9ce60fdcf2d903ceadd6198dae4789bf2605f63a
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100446#discussion_r504333902
+X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 560cc80818be1897ac533b5a3babcd071499e226)
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/gntp/default.nix b/pkgs/development/python-modules/gntp/default.nix
+> @@ -0,0 +1,18 @@
+> [...]
+> +  pname = "gntp";
+> +  version = "1.0.3";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1q6scs8lp84v0aph6b5c9jhv51rhq2vmzpdd38db92ybkq0g597l";
+> +  };
+> +
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 742c11492aca..5e255e158b46 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -35,10 +35,10 @@ rec {
- 
-   firefox-esr-78 = common rec {
-     pname = "firefox-esr";
--    ffversion = "78.3.0esr";
-+    ffversion = "78.3.1esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "3rg4rjmigir2wsvzdl5dkh74hahjv36yvd04rhq0rszw6xz9wyig64nxhkrpf416z6iy3y1qavk7x9j6j02sc2f545pd6cx8abjgqc9";
-+      sha512 = "10a7xfp396n81aj17fbl1b1jr8gbn5ild2ig5cfz6r5ff3wfbjs3x0iqrlwqnjfdqq2pw19k2yrv91iwymd8jwjj4p35xsfivgn0a0n";
-     };
- 
-     patches = [
+There might be manual tests but there are no testcase (iow not using a test framework).
