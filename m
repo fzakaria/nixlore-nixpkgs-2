@@ -1,10 +1,10 @@
 From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.09] firefox, firefox-bin: 81.0 -> 81.0.2, firefox-esr: 78.3.0esr -> 78.3.1esr
+Subject: [PATCH 0/3] [20.03] firefox, firefox-bin: 81.0 -> 81.0.2, firefox-esr: 78.3.0esr -> 78.3.1esr
 Date: Wed, 14 Oct 2020 00:30:46 +0000
-Message-ID: <100457@nixpkgs.nixlore.dev>
+Message-ID: <100458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100458
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,5 +29,5 @@ Content-Transfer-Encoding: 8bit
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100457
-base-commit: 1c6330175bbfbed025becccca69e4fe188cfcc66
+GitHub: https://github.com/NixOS/nixpkgs/pull/100458
+base-commit: 3a10a004bb5802d5f23c58886722e4239705e733
