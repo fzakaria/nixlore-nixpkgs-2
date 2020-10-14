@@ -1,17 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] GNOME 3.38
-Date: Wed, 14 Oct 2020 22:27:46 +0000
-Message-ID: <98316.c708693659@nixpkgs.nixlore.dev>
-In-Reply-To: <98316@nixpkgs.nixlore.dev>
-References: <98316@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_scrypt:_1.3.0_=E2=86=92_1.3.1,_build_library,_e?= =?utf-8?q?nable_tests?=
+Date: Wed, 14 Oct 2020 23:19:25 +0000
+Message-ID: <98059.r508836216@nixpkgs.nixlore.dev>
+In-Reply-To: <98059@nixpkgs.nixlore.dev>
+References: <98059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#issuecomment-708693659
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98059#pullrequestreview-508836216
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@srid You could run `nixos-rebuild -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/gnome-3.38.tar.gz …`. No need to wait for rebase unless you depend on [something that is on latest nixos-unstable and not here](https://github.com/NixOS/nixpkgs/compare/gnome-3.38...nixos-unstable).
+Approved.
 
-After we do rebase, the branch will not be usable for a while since this PR carries a glib update and the whole user-space will need rebuild. Even now, webkitgtk has not yet been built by Hydra so expect two to six hours of builds, depending on the beefiness of your machine.
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
