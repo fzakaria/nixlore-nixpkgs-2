@@ -1,19 +1,26 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminator: 1.92 -> 2.1.0
-Date: Wed, 14 Oct 2020 16:14:38 +0000
-Message-ID: <100472.c708507771@nixpkgs.nixlore.dev>
-In-Reply-To: <100472@nixpkgs.nixlore.dev>
-References: <100472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytop: remove
+Date: Wed, 14 Oct 2020 16:16:51 +0000
+Message-ID: <100453.rc504806305@nixpkgs.nixlore.dev>
+In-Reply-To: <100453.rc504363630@nixpkgs.nixlore.dev>
+References: <100453@nixpkgs.nixlore.dev> <100453.rc504363630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100472#issuecomment-708507771
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100453#discussion_r504806305
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did try under nix-shell, yes, but I ran into a bunch of different errors - presumably related to not applying `wrapGAppsHook` (correctly) - and at that point I started hoping for an easy answer from an external source.
+> diff --git a/pkgs/tools/system/gotop/default.nix b/pkgs/tools/system/gotop/default.nix
+> @@ -1,28 +0,0 @@
+> -{ stdenv, buildGoModule, fetchFromGitHub }:
+> -
+> -buildGoModule rec {
+> -  pname = "gotop";
+> -  version = "4.0.1";
+> -
+> -  src = fetchFromGitHub {
+> -    owner = "xxxserxxx";
 
-For clarity: I've been using the actual executable as a terminal and that is working fine so far, it's purely a test issue.
-
-I will take another look later, but any input from other reviewers is welcome.
+I should have checked first. Thanks
