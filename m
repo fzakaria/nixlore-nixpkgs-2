@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] googler: 4.2 -> 4.3.1
-Date: Wed, 14 Oct 2020 02:44:26 +0000
-Message-ID: <100438.merged.1602643466@nixpkgs.nixlore.dev>
-In-Reply-To: <100438@nixpkgs.nixlore.dev>
-References: <100438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopia: 0.7.2 -> 0.7.3
+Date: Wed, 14 Oct 2020 02:50:48 +0000
+Message-ID: <100430.c708122079@nixpkgs.nixlore.dev>
+In-Reply-To: <100430@nixpkgs.nixlore.dev>
+References: <100430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100438
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100430#issuecomment-708122079
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06b8934796ee938ec3bbcc9f49b5657fbdd1af0d.
+Thanks!
