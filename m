@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.49.3 -> 1.50.0
-Date: Wed, 14 Oct 2020 14:11:49 +0000
-Message-ID: <100117.merged.1602684709@nixpkgs.nixlore.dev>
-In-Reply-To: <100117@nixpkgs.nixlore.dev>
-References: <100117@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 94: terraform-0.13.4: 1 advisory [9.8]
+Date: Wed, 14 Oct 2020 14:15:39 +0000
+Message-ID: <100323.c708432709@nixpkgs.nixlore.dev>
+In-Reply-To: <100323@nixpkgs.nixlore.dev>
+References: <100323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100117
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100323#issuecomment-708432709
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 625a48c633bbbdc8a8e293be135684acb6681cc9.
+Yes. Already seen false positive in conjunction with a vulnix bug which causes it to reappear. Sorry for the noise.
