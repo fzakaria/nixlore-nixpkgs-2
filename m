@@ -1,34 +1,27 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cli11: fix license and platforms
-Date: Wed, 14 Oct 2020 07:06:29 +0000
-Message-ID: <100478.patch.a8dbeb26013a@nixpkgs.nixlore.dev>
-In-Reply-To: <100478@nixpkgs.nixlore.dev>
-References: <100478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sozu: 0.11.46 -> 0.11.50; fix Darwin build
+Date: Wed, 14 Oct 2020 07:17:54 +0000
+Message-ID: <100290.rc504453705@nixpkgs.nixlore.dev>
+In-Reply-To: <100290.rc504428314@nixpkgs.nixlore.dev>
+References: <100290@nixpkgs.nixlore.dev> <100290.rc504428314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100478/commits/a8dbeb26013afb7715ae4e46dda2c05a6bf520ee
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100290#discussion_r504453705
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/cli11/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/sozu/default.nix b/pkgs/servers/sozu/default.nix
+> @@ -1,22 +1,26 @@
+> [...]
+> -    };
+> +  buildInputs =
+> +    stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
+> +
+> +  meta = with stdenv.lib; {
+> +    description =
+> +      "Open Source HTTP Reverse Proxy built in Rust for Immutable Infrastructures";
+> +    homepage = "https://sozu.io";
 
-diff --git a/pkgs/development/tools/misc/cli11/default.nix b/pkgs/development/tools/misc/cli11/default.nix
-index 0d058ef1f881..5a4cb7669a7f 100644
---- a/pkgs/development/tools/misc/cli11/default.nix
-+++ b/pkgs/development/tools/misc/cli11/default.nix
-@@ -35,9 +35,9 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "CLI11 is a command line parser for C++11";
-     homepage = "https://github.com/CLIUtils/CLI11";
--    platforms = [ "x86_64-linux" ];
-+    platforms = platforms.unix;
-     maintainers = with maintainers; [ nand0p ];
--    license = licenses.unfreeRedistributable;
-+    license = licenses.bsd3;
-   };
- 
- }
+Thanks!
