@@ -1,17 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/containers: allow containers with long names to create private networks
-Date: Wed, 14 Oct 2020 21:11:09 +0000
-Message-ID: <100433.c708662323@nixpkgs.nixlore.dev>
-In-Reply-To: <100433@nixpkgs.nixlore.dev>
-References: <100433@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.fetchgit not deterministic when fetching submodules
+Date: Wed, 14 Oct 2020 21:14:33 +0000
+Message-ID: <100498.c708663852@nixpkgs.nixlore.dev>
+In-Reply-To: <100498@nixpkgs.nixlore.dev>
+References: <100498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100433#issuecomment-708662323
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100498#issuecomment-708663852
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As this only checks for the booted kernel (which can differ from the one currently running) how does this behave when switching to a new system with 5.8+ configured, but having booted an older kernel? Is there an error message printed by nspawn?
-
-Or are the links just named differently?
+Another option would be to remove the `.git/objects/info/packs` and `.git/objects/pack` files here:
+https://github.com/NixOS/nixpkgs/blob/d74573d8ae6f02ef0ac1299c862d1b762ba0aad1/pkgs/build-support/fetchgit/nix-prefetch-git#L244-L247
