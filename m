@@ -1,33 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sozu: 0.11.46 -> 0.11.50; fix Darwin build
-Date: Wed, 14 Oct 2020 06:21:52 +0000
-Message-ID: <100290.rc504428314@nixpkgs.nixlore.dev>
-In-Reply-To: <100290.patch.de694b3a14dc@nixpkgs.nixlore.dev>
-References: <100290@nixpkgs.nixlore.dev> <100290.patch.de694b3a14dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brotli: 1.0.7 -> 1.0.9
+Date: Wed, 14 Oct 2020 06:22:45 +0000
+Message-ID: <100436.c708186062@nixpkgs.nixlore.dev>
+In-Reply-To: <100436@nixpkgs.nixlore.dev>
+References: <100436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100290#discussion_r504428314
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100436#issuecomment-708186062
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sozu/default.nix b/pkgs/servers/sozu/default.nix
-> @@ -1,22 +1,26 @@
-> [...]
-> -    };
-> +  buildInputs =
-> +    stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
-> +
-> +  meta = with stdenv.lib; {
-> +    description =
-> +      "Open Source HTTP Reverse Proxy built in Rust for Immutable Infrastructures";
-> +    homepage = "https://sozu.io";
+Changed destination to `staging` due to the number of dependencies to rebuild.
 
-```suggestion
-    homepage = "https://www.sozu.io";
-```
-```sh
-$ curl https://sozu.io/
-curl: (7) Failed to connect to sozu.io port 443: Connection refused
-```
+Relevant commit for review is: a33f7a7
