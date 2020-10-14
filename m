@@ -1,27 +1,19 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riak-cs: delete
-Date: Wed, 14 Oct 2020 16:13:20 +0000
-Message-ID: <100495.rc504803925@nixpkgs.nixlore.dev>
-In-Reply-To: <100495.patch.63caecee7d9a@nixpkgs.nixlore.dev>
-References: <100495@nixpkgs.nixlore.dev> <100495.patch.63caecee7d9a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminator: 1.92 -> 2.1.0
+Date: Wed, 14 Oct 2020 16:14:38 +0000
+Message-ID: <100472.c708507771@nixpkgs.nixlore.dev>
+In-Reply-To: <100472@nixpkgs.nixlore.dev>
+References: <100472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100495#discussion_r504803925
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100472#issuecomment-708507771
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16913,15 +16913,9 @@ in
-> [...]
-> -  };
-> +  riak-cs = throw "riak-cs is not maintained anymore";
->  
-> -  stanchion = callPackage ../servers/nosql/riak-cs/stanchion.nix {
-> -    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
-> -    erlang = erlang_basho_R16B02;
-> -  };
-> +  stanchion = throw "Stanchion was part of riak-cs which is not maintained anymore";
+I did try under nix-shell, yes, but I ran into a bunch of different errors - presumably related to not applying `wrapGAppsHook` (correctly) - and at that point I started hoping for an easy answer from an external source.
 
-I think it's more common to move removed packages to `pkgs/top-level/aliases.nix`
+For clarity: I've been using the actual executable as a terminal and that is working fine so far, it's purely a test issue.
+
+I will take another look later, but any input from other reviewers is welcome.
