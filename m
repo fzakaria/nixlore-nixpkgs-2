@@ -1,111 +1,40 @@
-From: "piegames" <git@piegames.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: Fix broken desktop files and mark packages as broken
-Date: Wed, 14 Oct 2020 23:48:45 +0000
-Message-ID: <100532.patch.e14a3598962d@nixpkgs.nixlore.dev>
-In-Reply-To: <100532@nixpkgs.nixlore.dev>
-References: <100532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.flake8-future-import: fix build
+Date: Wed, 14 Oct 2020 23:52:25 +0000
+Message-ID: <100533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100532/commits/e14a3598962dbe5d7eac89d8f4759807f1847aa1
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100533
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes all packages that are failed `nixpkgs-review` in #91790.
-Packages that were broken prior to that PR were marked as broken.
-Packages that failed because of #75729 were fixed.
----
- pkgs/applications/misc/toggldesktop/default.nix   | 1 +
- pkgs/applications/networking/ostinato/default.nix | 1 +
- pkgs/applications/networking/termius/default.nix  | 1 +
- pkgs/applications/science/math/sage/sage.nix      | 1 +
- pkgs/games/frogatto/default.nix                   | 1 +
- pkgs/games/tdm/default.nix                        | 1 +
- pkgs/games/tome2/default.nix                      | 1 +
- 7 files changed, 7 insertions(+)
 
-diff --git a/pkgs/applications/misc/toggldesktop/default.nix b/pkgs/applications/misc/toggldesktop/default.nix
-index 410c17be803a..eb49853885b0 100644
---- a/pkgs/applications/misc/toggldesktop/default.nix
-+++ b/pkgs/applications/misc/toggldesktop/default.nix
-@@ -139,6 +139,7 @@ buildEnv {
-   paths = [ desktopItem toggldesktop-icons toggldesktop-wrapped ];
- 
-   meta = with lib; {
-+    broken = true; # libtoggl is broken
-     description = "Client for Toggl time tracking service";
-     homepage = "https://github.com/toggl/toggldesktop";
-     license = licenses.bsd3;
-diff --git a/pkgs/applications/networking/ostinato/default.nix b/pkgs/applications/networking/ostinato/default.nix
-index aa9d94ad5b6e..dd1a7481d463 100644
---- a/pkgs/applications/networking/ostinato/default.nix
-+++ b/pkgs/applications/networking/ostinato/default.nix
-@@ -39,6 +39,7 @@ stdenv.mkDerivation rec {
-       GenericName[it]=Generatore ed Analizzatore di pacchetti di rete
-       Comment[it]=Generatore ed Analizzatore di pacchetti di rete con interfaccia amichevole
-     '';
-+    fileValidation = false;
-   };
- 
-   postInstall = ''
-diff --git a/pkgs/applications/networking/termius/default.nix b/pkgs/applications/networking/termius/default.nix
-index 09b9bfa571b8..92f667a4362d 100644
---- a/pkgs/applications/networking/termius/default.nix
-+++ b/pkgs/applications/networking/termius/default.nix
-@@ -59,6 +59,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
-+    broken = true;
-     description = "A cross-platform SSH client with cloud data sync and more";
-     homepage = "https://termius.com/";
-     downloadPage = "https://termius.com/linux/";
-diff --git a/pkgs/applications/science/math/sage/sage.nix b/pkgs/applications/science/math/sage/sage.nix
-index 4fa8ae6270ba..e130d5f4cdcc 100644
---- a/pkgs/applications/science/math/sage/sage.nix
-+++ b/pkgs/applications/science/math/sage/sage.nix
-@@ -61,6 +61,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   meta = with stdenv.lib; {
-+    broken = true;
-     description = "Open Source Mathematics Software, free alternative to Magma, Maple, Mathematica, and Matlab";
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ timokau ];
-diff --git a/pkgs/games/frogatto/default.nix b/pkgs/games/frogatto/default.nix
-index efcff024a542..f6d4789c30b1 100644
---- a/pkgs/games/frogatto/default.nix
-+++ b/pkgs/games/frogatto/default.nix
-@@ -34,6 +34,7 @@ in buildEnv {
-   '';
- 
-   meta = with stdenv.lib; {
-+    broken = true;
-     homepage = "https://frogatto.com";
-     description = description;
-     license = with licenses; [ cc-by-30 unfree ];
-diff --git a/pkgs/games/tdm/default.nix b/pkgs/games/tdm/default.nix
-index 055ab9d38e8c..98b7ecdc4778 100644
---- a/pkgs/games/tdm/default.nix
-+++ b/pkgs/games/tdm/default.nix
-@@ -16,6 +16,7 @@ let
-     type = "Application";
-     categories = "Game;";
-     genericName = pname;
-+    fileValidation = false;
-   };
- in stdenv.mkDerivation {
-   name = "${pname}-${version}";
-diff --git a/pkgs/games/tome2/default.nix b/pkgs/games/tome2/default.nix
-index fa73697ab42a..1fc80b1764d5 100644
---- a/pkgs/games/tome2/default.nix
-+++ b/pkgs/games/tome2/default.nix
-@@ -14,6 +14,7 @@ let
-     type = "Application";
-     categories = "Game;RolePlaying;";
-     genericName = pname;
-+    fileValidation = false;
-   };
- 
- in stdenv.mkDerivation {
+###### Motivation for this change
+
+Breaks esphome which subsequently requires platformio, which in turn requires esphome.
+
+Was broken after python3.8 upgraded to 3.8.6 due to this change:
+
+> bpo-41314: Changed the release when from future import annotations becomes the default from 4.0 to 3.10 (following a change in PEP 563).
+
+Reported upstream in https://github.com/xZise/flake8-future-import/issues/24.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100533
+base-commit: ee813768c05344b29995b726553aa059f58603a0
