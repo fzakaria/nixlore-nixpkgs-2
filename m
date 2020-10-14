@@ -1,15 +1,38 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rm .github/workflows/pending-*
-Date: Wed, 14 Oct 2020 19:35:00 +0000
-Message-ID: <100269.c708616240@nixpkgs.nixlore.dev>
-In-Reply-To: <100269@nixpkgs.nixlore.dev>
-References: <100269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.optparse-applicative: Fix for compgen error
+Date: Wed, 14 Oct 2020 19:54:37 +0000
+Message-ID: <100515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100269#issuecomment-708616240
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100515
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Speaking of EditorConfig, I'd like to suggest that it'll be more strict, also regarding spaces vs tabs ([example](https://github.com/NixOS/nixpkgs/pull/98093#discussion_r504656603)). Also :+1: on whoever that decided it should notify users when this check fails.
+
+###### Motivation for this change
+
+Fix `optparse-applicative`'s call to bash when running in a nix-shell. Although `nix-shell` invokes `bashInteractive`, it has a non-interactive `bash` on `PATH` most of the time, because that's what `stdenv` uses. `optparse-applicative` can get a better bash via `$SHELL`, fixing the error:
+
+    [nix-shell]$ mycommand --file <TAB>bash: compgen: command not found
+    bash: compgen: command not found
+    bash: compgen: command not found
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100515
+base-commit: b3aed163d551a7c8829132022531f7526fa8a2ac
