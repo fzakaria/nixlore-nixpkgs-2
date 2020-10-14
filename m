@@ -1,27 +1,28 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xtuner: init at 1.0
-Date: Wed, 14 Oct 2020 09:16:04 +0000
-Message-ID: <100405.rc504526699@nixpkgs.nixlore.dev>
-In-Reply-To: <100405.rc504468530@nixpkgs.nixlore.dev>
-References: <100405@nixpkgs.nixlore.dev> <100405.rc504468530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] perlPackages.AppMusicChordPro: init at 0.977
+Date: Wed, 14 Oct 2020 09:22:28 +0000
+Message-ID: <100295.rc504530881@nixpkgs.nixlore.dev>
+In-Reply-To: <100295.patch.f37f5381b106@nixpkgs.nixlore.dev>
+References: <100295@nixpkgs.nixlore.dev> <100295.patch.f37f5381b106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100405#discussion_r504526699
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100295#discussion_r504530881
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/xtuner/default.nix b/pkgs/applications/audio/xtuner/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  makeFlags = [ "PREFIX=$(out)" ];
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://github.com/brummer10/XTuner";
-> +    description = "Tuner for Jack Audio Connection Kit";
-> +    license = licenses.gpl2;
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -597,6 +597,35 @@ let
+>      };
+>    };
+>  
+> +  AppMusicChordPro = buildPerlPackage {
+> +    pname = "App-Music-ChordPro";
+> +    version = "0.977";
+> +    src = fetchurl {
+> +      url = mirror://cpan/authors/id/J/JV/JV/App-Music-ChordPro-0.977.tar.gz;
 
-Thanks!
+```suggestion
+      url = "mirror://cpan/authors/id/J/JV/JV/App-Music-ChordPro-0.977.tar.gz";
+```
