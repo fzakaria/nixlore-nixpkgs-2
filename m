@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmidinet: 0.6.2 -> 0.6.3
-Date: Wed, 14 Oct 2020 22:44:12 +0000
-Message-ID: <96579.closed.1602715452@nixpkgs.nixlore.dev>
-In-Reply-To: <96579@nixpkgs.nixlore.dev>
-References: <96579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snooze: init at 0.4
+Date: Wed, 14 Oct 2020 23:55:33 +0000
+Message-ID: <96698.c708721033@nixpkgs.nixlore.dev>
+In-Reply-To: <96698@nixpkgs.nixlore.dev>
+References: <96698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96579
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96698#issuecomment-708721033
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ryantm Can you merge, please?
