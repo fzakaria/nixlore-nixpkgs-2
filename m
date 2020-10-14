@@ -1,15 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: 0.8.4 -> 0.8.5
-Date: Wed, 14 Oct 2020 18:58:52 +0000
-Message-ID: <99965.c708598158@nixpkgs.nixlore.dev>
-In-Reply-To: <99965@nixpkgs.nixlore.dev>
-References: <99965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Wed, 14 Oct 2020 19:10:32 +0000
+Message-ID: <99709.merged.1602702632@nixpkgs.nixlore.dev>
+In-Reply-To: <99709@nixpkgs.nixlore.dev>
+References: <99709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99965#issuecomment-708598158
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer Could you please take a look again?
+Merged into master as b3aed163d551a7c8829132022531f7526fa8a2ac.
