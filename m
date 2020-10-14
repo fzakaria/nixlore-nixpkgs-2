@@ -1,15 +1,15 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: helm-3.3.1: 4 advisories [4.7]
-Date: Wed, 14 Oct 2020 14:16:45 +0000
-Message-ID: <99786.closed.1602685005@nixpkgs.nixlore.dev>
-In-Reply-To: <99786@nixpkgs.nixlore.dev>
-References: <99786@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: unzip-6.0: 5 advisories [5.5]
+Date: Wed, 14 Oct 2020 14:17:23 +0000
+Message-ID: <99863.c708433841@nixpkgs.nixlore.dev>
+In-Reply-To: <99863@nixpkgs.nixlore.dev>
+References: <99863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99863#issuecomment-708433841
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+yeah, vulnix bug... it's fixed now
