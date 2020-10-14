@@ -1,15 +1,24 @@
 From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-flask: remove support for python 2.7
-Date: Wed, 14 Oct 2020 21:26:28 +0000
-Message-ID: <100525.c708669113@nixpkgs.nixlore.dev>
-In-Reply-To: <100525@nixpkgs.nixlore.dev>
-References: <100525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python{2,3}Package.apprise: fix missing dependencies
+Date: Wed, 14 Oct 2020 21:34:07 +0000
+Message-ID: <100446.rc504985186@nixpkgs.nixlore.dev>
+In-Reply-To: <100446.rc504331283@nixpkgs.nixlore.dev>
+References: <100446@nixpkgs.nixlore.dev> <100446.rc504331283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100525#issuecomment-708669113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100446#discussion_r504985186
 X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 100525` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/apprise/default.nix b/pkgs/development/python-modules/apprise/default.nix
+> @@ -15,7 +15,7 @@ buildPythonPackage rec {
+>    nativeBuildInputs = [ Babel ];
+>  
+>    propagatedBuildInputs = [
+> -    requests requests_oauthlib six click markdown pyyaml
+> +    requests requests_oauthlib six click markdown pyyaml gntp sleekxmpp
+>    ];
+
+ok no problem, should be fixed
