@@ -1,42 +1,33 @@
-From: "Nikita Uvarov" <uv.nikita@gmail.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.titlecase: fix missing dependencies
-Date: Wed, 14 Oct 2020 09:55:35 +0000
-Message-ID: <100483.patch.2a7b16387162@nixpkgs.nixlore.dev>
-In-Reply-To: <100483@nixpkgs.nixlore.dev>
-References: <100483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Lv2 plugins
+Date: Wed, 14 Oct 2020 09:57:05 +0000
+Message-ID: <100484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100483/commits/2a7b1638716268f87bf37e0e7aee22dc4f002246
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100484
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/titlecase/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/titlecase/default.nix b/pkgs/development/python-modules/titlecase/default.nix
-index c1de2454e4b4..acc8b9c56705 100644
---- a/pkgs/development/python-modules/titlecase/default.nix
-+++ b/pkgs/development/python-modules/titlecase/default.nix
-@@ -1,4 +1,4 @@
--{buildPythonPackage, lib, nose, fetchPypi}:
-+{ buildPythonPackage, lib, nose, fetchPypi, regex }:
- 
- buildPythonPackage rec {
-   pname = "titlecase";
-@@ -9,6 +9,8 @@ buildPythonPackage rec {
-     sha256 = "16e279edf085293bc9c44a68ce959c7d6cd5c653e6b5669a3a3640015cb63eb6";
-   };
- 
-+  propagatedBuildInputs = [ regex ];
-+
-   checkInputs = [ nose ];
- 
-   meta = {
-@@ -17,4 +19,3 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-   };
- }
--
+Update a few lv2 audio plugins.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100484
+base-commit: ffde8a8e1ed76caa1d213c3209dee7f75b57a20d
