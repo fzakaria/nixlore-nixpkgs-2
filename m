@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: After upgrading from 20.03 to 20.09, mysql no longer starts
-Date: Wed, 14 Oct 2020 15:59:38 +0000
-Message-ID: <100177.c708498880@nixpkgs.nixlore.dev>
-In-Reply-To: <100177@nixpkgs.nixlore.dev>
-References: <100177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rep: init at 0.2.1
+Date: Wed, 14 Oct 2020 16:12:12 +0000
+Message-ID: <100448.r508511548@nixpkgs.nixlore.dev>
+In-Reply-To: <100448@nixpkgs.nixlore.dev>
+References: <100448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100177#issuecomment-708498880
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100448#pullrequestreview-508511548
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
