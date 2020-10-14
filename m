@@ -1,31 +1,33 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] php: Update some third party packages and extensions
-Date: Wed, 14 Oct 2020 16:33:21 +0000
-Message-ID: <100507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] phpExtensions.rdkafka: 4.0.3 -> 4.0.4
+Date: Wed, 14 Oct 2020 16:33:22 +0000
+Message-ID: <100507.patch.5aaf8968ea89@nixpkgs.nixlore.dev>
+In-Reply-To: <100507@nixpkgs.nixlore.dev>
+References: <100507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100507/commits/5aaf8968ea89fb070c21166bff38dd2b41e6cf0b
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100507
-base-commit: 03ce325365c54841dcffacb7069dff408d04c14a
+ pkgs/development/php-packages/rdkafka/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/rdkafka/default.nix b/pkgs/development/php-packages/rdkafka/default.nix
+index f96b18007693..98944d3bab6c 100644
+--- a/pkgs/development/php-packages/rdkafka/default.nix
++++ b/pkgs/development/php-packages/rdkafka/default.nix
+@@ -3,8 +3,8 @@
+ buildPecl {
+   pname = "rdkafka";
+ 
+-  version = "4.0.3";
+-  sha256 = "1g00p911raxcc7n2w9pzadxaggw5c564md6hjvqfs9ip550y5x16";
++  version = "4.0.4";
++  sha256 = "18a8p43i2g93fv7qzvk2hk66z5iv0mk1rqn097x49bjigliv60mn";
+ 
+   buildInputs = [ pkgs.rdkafka pcre' ];
+ 
