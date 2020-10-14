@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nss: add option to use p11-kit
-Date: Wed, 14 Oct 2020 17:38:09 +0000
-Message-ID: <96763.c708554224@nixpkgs.nixlore.dev>
-In-Reply-To: <96763@nixpkgs.nixlore.dev>
-References: <96763@nixpkgs.nixlore.dev>
+Subject: Re: Octave 5.2.0 libtool build failure on Darwin
+Date: Wed, 14 Oct 2020 19:10:34 +0000
+Message-ID: <96977.closed.1602702634@nixpkgs.nixlore.dev>
+In-Reply-To: <96977@nixpkgs.nixlore.dev>
+References: <96977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96763#issuecomment-708554224
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96977
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No objections, but I also don't feel comfortable approving/merging this, because I don't feel like I know enough about nss and/or p11-kit.
+Closed.
