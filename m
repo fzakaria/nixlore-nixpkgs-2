@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stale bot: TL;DR
-Date: Wed, 14 Oct 2020 03:01:35 +0000
-Message-ID: <100462.c708125325@nixpkgs.nixlore.dev>
-In-Reply-To: <100462@nixpkgs.nixlore.dev>
-References: <100462@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon: screenshots are darker when selecting the area
+Date: Wed, 14 Oct 2020 03:06:11 +0000
+Message-ID: <100434.c708126726@nixpkgs.nixlore.dev>
+In-Reply-To: <100434@nixpkgs.nixlore.dev>
+References: <100434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100462#issuecomment-708125325
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100434#issuecomment-708126726
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This seems to be fixed after an update.
 
-https://discourse.nixos.org/t/how-many-people-are-paid-to-work-on-nix-nixpkgs/8307/85
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.8.14, NixOS, 20.09beta1057.0b8799ecaaf (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"home-manager-20.09, nixos-20.09beta1057.0b8799ecaaf, nixos-hardware, nixos-unstable-21.03pre246062.420f89ceb26"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
