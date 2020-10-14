@@ -1,15 +1,18 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_foot:_1.4.4_=E2=86=92_1.5.0,_fcft:_2.2.6_?= =?utf-8?q?=E2=86=92_2.3.1,_tllist:_1.0.2_=E2=86=92_1.0.4?=
-Date: Wed, 14 Oct 2020 08:50:13 +0000
-Message-ID: <98270.closed.1602665413@nixpkgs.nixlore.dev>
-In-Reply-To: <98270@nixpkgs.nixlore.dev>
-References: <98270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] GNOME 3.38
+Date: Wed, 14 Oct 2020 09:15:49 +0000
+Message-ID: <98316.c708273239@nixpkgs.nixlore.dev>
+In-Reply-To: <98316@nixpkgs.nixlore.dev>
+References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98270
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#issuecomment-708273239
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Other distros / users are encountering issues with g-c-c as well:
+
+- https://bbs.archlinux.org/viewtopic.php?id=259598
+- https://gitlab.gnome.org/GNOME/gnome-control-center/-/issues?label_name%5B%5D=1.+Crash
