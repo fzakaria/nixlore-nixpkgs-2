@@ -1,38 +1,33 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscode-extensions.ms-python.python: 2020.9.111407 -> 2020.9.114305
-Date: Wed, 14 Oct 2020 02:25:12 +0000
-Message-ID: <100465.patch.68b81403d886@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.WakaTime.vscode-wakatime: 4.0.8 -> 4.0.9
+Date: Wed, 14 Oct 2020 02:25:13 +0000
+Message-ID: <100465.patch.b55da6e0935b@nixpkgs.nixlore.dev>
 In-Reply-To: <100465@nixpkgs.nixlore.dev>
 References: <100465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100465/commits/68b81403d886c157edd0993d6b1a2f44114fed67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100465/commits/b55da6e0935b23997b0a378a1972c99416e6d5c1
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vscode-extensions/python/default.nix | 4 ++--
+ pkgs/misc/vscode-extensions/wakatime/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
-index 3a085b98a92c..1d86f82d278f 100644
---- a/pkgs/misc/vscode-extensions/python/default.nix
-+++ b/pkgs/misc/vscode-extensions/python/default.nix
-@@ -41,13 +41,13 @@ in vscode-utils.buildVscodeMarketplaceExtension rec {
-   mktplcRef = {
-     name = "python";
-     publisher = "ms-python";
--    version = "2020.9.111407";
-+    version = "2020.9.114305";
-   };
+diff --git a/pkgs/misc/vscode-extensions/wakatime/default.nix b/pkgs/misc/vscode-extensions/wakatime/default.nix
+index cec0448c346f..b1c7142c5917 100644
+--- a/pkgs/misc/vscode-extensions/wakatime/default.nix
++++ b/pkgs/misc/vscode-extensions/wakatime/default.nix
+@@ -8,8 +8,8 @@ in
+     mktplcRef = {
+       name = "vscode-wakatime";
+       publisher = "WakaTime";
+-      version = "4.0.8";
+-      sha256 = "1yma86x5g8fip388afgg20k3sxpkf8bfn98d3850jg6b3zjlw19r";
++      version = "4.0.9";
++      sha256 = "0sm2fr9zbk1759r52dpnz9r7xbvxladlpinlf2i0hyaa06bhp3b1";
+     };
  
-   vsix = fetchurl {
-     name = "${mktplcRef.publisher}-${mktplcRef.name}.zip";
-     url = "https://github.com/microsoft/vscode-python/releases/download/${mktplcRef.version}/ms-python-release.vsix";
--    sha256 = "0li68k0saj3v8w44jdmrkacf4jib4hkw0fca2rgv9cf18zswir1f";
-+    sha256 = "1vh0wvfvzszc58lw7dbl60knpm5l6rrsghfchhn5dvwyadx4a33h";
-   };
- 
-   buildInputs = [
+     postPatch = ''
