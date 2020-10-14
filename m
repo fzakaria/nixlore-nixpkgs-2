@@ -1,47 +1,19 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sentencepiece: 0.1.91 -> 0.1.93
-Date: Wed, 14 Oct 2020 08:16:25 +0000
-Message-ID: <100481.patch.72e85c222357@nixpkgs.nixlore.dev>
-In-Reply-To: <100481@nixpkgs.nixlore.dev>
-References: <100481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stale bot: TL;DR
+Date: Wed, 14 Oct 2020 08:26:36 +0000
+Message-ID: <100462.c708245740@nixpkgs.nixlore.dev>
+In-Reply-To: <100462@nixpkgs.nixlore.dev>
+References: <100462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100481/commits/72e85c222357c14024a679326ea5f3603a56f175
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100462#issuecomment-708245740
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
+> The current text is an imposition on the reader, reformulate to make it short, concise and useful.
 
-https://github.com/google/sentencepiece/releases/tag/v0.1.92
-https://github.com/google/sentencepiece/releases/tag/v0.1.93
+Doesn't this PR make the message left on issues *longer*? According to the diff it replaces ~164 words by ~313. In the interest of brevity it's probably best to leave out lines like "So it is my most undesired pleasure to be explicit about it:". Or advice like "5. As in all open source projects, though, by far your best option is to submit a Pull Request that addresses this issue" which is true but not super useful, since if the submitter had the ability to fix the issue, they probably would have done so already.
 
-The upstream release notes state that Python 2 is not supported
-anymore. However, this version still builds with Python 2 and tests
-pass without any issues. Therefore, this change does not disable
-Python 2 support yet.
----
- pkgs/development/libraries/sentencepiece/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/sentencepiece/default.nix b/pkgs/development/libraries/sentencepiece/default.nix
-index 412268654213..9b699035bf9f 100644
---- a/pkgs/development/libraries/sentencepiece/default.nix
-+++ b/pkgs/development/libraries/sentencepiece/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sentencepiece";
--  version = "0.1.91";
-+  version = "0.1.93";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1yg55h240iigjaii0k70mjb4sh3mgg54rp2sz8bx5glnsjwys5s3";
-+    sha256 = "0h9c1xs0sab23labh8m3ar6kvzfldv2id2f17icja61ihyw06nrd";
-   };
- 
-   nativeBuildInputs = [ cmake ] ++ lib.optional withGPerfTools gperftools;
+I'm not sure a "never-stale" label is a good idea. It just means that eventually we're going to need a bot to clean up the never-stale issues...
