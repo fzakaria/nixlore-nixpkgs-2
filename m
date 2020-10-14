@@ -1,19 +1,15 @@
-From: "tdroxler" <tdroxler@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] perlPackages.AppMusicChordPro: init at 0.977
-Date: Wed, 14 Oct 2020 05:28:45 +0000
-Message-ID: <100295.c708165878@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2020 05:30:30 +0000
+Message-ID: <100295.c708166413@nixpkgs.nixlore.dev>
 In-Reply-To: <100295@nixpkgs.nixlore.dev>
 References: <100295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100295#issuecomment-708165878
-X-GitHub-Login: tdroxler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100295#issuecomment-708166413
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @stigtsp thx for the review and the help.
-
-I fixed the comments and I already squashed/rebased so it's clean.
-
-Cheers
+Great, thx! Can you also change the commit/PR title from `perlPackages.ChordPro: init at 0.977` to `perlPackages.AppMusicChordPro: init at 0.977` so it matches the attribute?
