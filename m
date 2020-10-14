@@ -1,39 +1,33 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] thunderbird: 78.2.2 -> 78.3.2
+Subject: [PATCH 0/2] [20.09] thunderbird, thunderbird-bin: 78.3.1 -> 78.3.2
 Date: Wed, 14 Oct 2020 12:53:43 +0000
-Message-ID: <100493.patch.65153e9f1401@nixpkgs.nixlore.dev>
-In-Reply-To: <100493@nixpkgs.nixlore.dev>
-References: <100493@nixpkgs.nixlore.dev>
+Message-ID: <100494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100493/commits/65153e9f1401602997a97dfc177a2f8280469310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100494
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e46afe0f896a4ba2e75dc169a11daca27cb0262e)
----
- .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index c004583a7f2f..9b0762391556 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -73,13 +73,13 @@ assert waylandSupport -> gtk3Support == true;
- 
- stdenv.mkDerivation rec {
-   pname = "thunderbird";
--  version = "78.3.1";
-+  version = "78.3.2";
- 
-   src = fetchurl {
-     url =
-       "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
-     sha512 =
--      "16b05e51776ba16503bc5fba02a6d0b5050a206e264a4707544354ad76af61902fd2dcf5d97b82b432dc69362ccd18543a0acccd80e06648e6c6f470886da450";
-+      "3c5b9400k3nrlabr2cvm5s3nz4ngy9qnz0j44mczh67v5xsmxi1hks8dx75s8sbbhnzmg0id4vlxfwd7i259p2xc039nkzkahmfn2wc";
-   };
- 
-   nativeBuildInputs = [
+#100079 for 20.09.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100494
+base-commit: 0f778778c277f34cc756980b8fbdfa01b59c48ae
