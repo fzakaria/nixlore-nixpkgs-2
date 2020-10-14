@@ -2,11 +2,11 @@ From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
 Subject: [PATCH 2/3] firefox-bin: 81.0 -> 81.0.2
 Date: Wed, 14 Oct 2020 00:30:48 +0000
-Message-ID: <100457.patch.13b25d516c35@nixpkgs.nixlore.dev>
-In-Reply-To: <100457@nixpkgs.nixlore.dev>
-References: <100457@nixpkgs.nixlore.dev>
+Message-ID: <100458.patch.7c4257715555@nixpkgs.nixlore.dev>
+In-Reply-To: <100458@nixpkgs.nixlore.dev>
+References: <100458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100457/commits/13b25d516c35817a31aa74aeed489a95cd48125b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100458/commits/7c425771555524cb69e4c863b4ed0541b764a473
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
