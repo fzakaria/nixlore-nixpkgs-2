@@ -1,15 +1,16 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Wed, 14 Oct 2020 19:10:32 +0000
-Message-ID: <99709.merged.1602702632@nixpkgs.nixlore.dev>
-In-Reply-To: <99709@nixpkgs.nixlore.dev>
-References: <99709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_11: 11.0.0rc5 -> 11.0.0, enable on Darwin
+Date: Wed, 14 Oct 2020 19:28:43 +0000
+Message-ID: <99984.c708613310@nixpkgs.nixlore.dev>
+In-Reply-To: <99984@nixpkgs.nixlore.dev>
+References: <99984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99709
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99984#issuecomment-708613310
+X-GitHub-Login: DieGoldeneEnte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3aed163d551a7c8829132022531f7526fa8a2ac.
+@ggreif Why is the llvm source needed for libc++*? Is it to simulate the monorepo?
+Builds without problems on my machine :)
