@@ -1,16 +1,22 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.fetchgit not deterministic when fetching submodules
-Date: Wed, 14 Oct 2020 21:14:33 +0000
-Message-ID: <100498.c708663852@nixpkgs.nixlore.dev>
-In-Reply-To: <100498@nixpkgs.nixlore.dev>
-References: <100498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia: Preliminary nVidia/AMD PRIME and dynamic power management support
+Date: Wed, 14 Oct 2020 21:15:43 +0000
+Message-ID: <100519.rc504976544@nixpkgs.nixlore.dev>
+In-Reply-To: <100519.patch.44a7573032c8@nixpkgs.nixlore.dev>
+References: <100519@nixpkgs.nixlore.dev> <100519.patch.44a7573032c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100498#issuecomment-708663852
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100519#discussion_r504976544
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another option would be to remove the `.git/objects/info/packs` and `.git/objects/pack` files here:
-https://github.com/NixOS/nixpkgs/blob/d74573d8ae6f02ef0ac1299c862d1b762ba0aad1/pkgs/build-support/fetchgit/nix-prefetch-git#L244-L247
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+> @@ -63,6 +63,15 @@ in
+>        '';
+>      };
+>  
+> +    hardware.nvidia.powerManagement.finegrained = mkOption {
+
+RTD3 power management is experimental so I would probably not include it. Nor is it a pain to set up as probably editing Xorg configuration so it might be better to exclude it.
