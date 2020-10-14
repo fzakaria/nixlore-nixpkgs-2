@@ -1,46 +1,17 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starboard: 0.5.0 -> 0.6.0
-Date: Wed, 14 Oct 2020 21:10:12 +0000
-Message-ID: <100524.patch.bf422f5892e9@nixpkgs.nixlore.dev>
-In-Reply-To: <100524@nixpkgs.nixlore.dev>
-References: <100524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/containers: allow containers with long names to create private networks
+Date: Wed, 14 Oct 2020 21:11:09 +0000
+Message-ID: <100433.c708662323@nixpkgs.nixlore.dev>
+In-Reply-To: <100433@nixpkgs.nixlore.dev>
+References: <100433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100524/commits/bf422f5892e9f3dad6d55693652346850e2645a1
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100433#issuecomment-708662323
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also set subPackages to "cmd/starboard" as there is now also
-starboard-operator and starboard-scanner-aqua.
----
- .../applications/networking/cluster/starboard/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+As this only checks for the booted kernel (which can differ from the one currently running) how does this behave when switching to a new system with 5.8+ configured, but having booted an older kernel? Is there an error message printed by nspawn?
 
-diff --git a/pkgs/applications/networking/cluster/starboard/default.nix b/pkgs/applications/networking/cluster/starboard/default.nix
-index 20861769d8c8..bc42bf13666a 100644
---- a/pkgs/applications/networking/cluster/starboard/default.nix
-+++ b/pkgs/applications/networking/cluster/starboard/default.nix
-@@ -2,16 +2,18 @@
- 
- buildGoModule rec {
-   pname = "starboard";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "12vfxnny3giirdf1xhacy24dvy5zm7iil6h019s0l63876vingnc";
-+    sha256 = "00d3cnd3n6laa6rphw5w9xk8slpp4a603vzhixzg01sghq26gy22";
-   };
- 
--  vendorSha256 = "0hj7h58j0v98plrqfldq59d084j76aiy82mfm8zi0vcqg6gxf4pb";
-+  vendorSha256 = "0y816r75rp1a4rp7j0a8wzrfi2mdf4ji1vz2vaj5s7x9ik6rc13r";
-+
-+  subPackages = [ "cmd/starboard" ];
- 
-   doCheck = false;
- 
+Or are the links just named differently?
