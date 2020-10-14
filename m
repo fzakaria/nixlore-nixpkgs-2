@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/44] 20.09: pythonPackages: use latest qt version instead of 5.14
-Date: Wed, 14 Oct 2020 13:59:02 +0000
-Message-ID: <100428.c708422261@nixpkgs.nixlore.dev>
-In-Reply-To: <100428@nixpkgs.nixlore.dev>
-References: <100428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stale bot: TL;DR
+Date: Wed, 14 Oct 2020 14:11:04 +0000
+Message-ID: <100462.c708429819@nixpkgs.nixlore.dev>
+In-Reply-To: <100462@nixpkgs.nixlore.dev>
+References: <100462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100428#issuecomment-708422261
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100462#issuecomment-708429819
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something is of here with ofborg/actions. Everything succeeded, but it hasn't received the signal to pass the "Wait for ofborg" job.
+Another possibility is to put that information somewhere else (e.g. in the manual) and link to it from the comment. That way we don't have to duplicate a large body of text (which could get outdated) across hundreds of issues.
+
+Regarding "never-stale": yeah, it sounds fine if only maintainers can add that label.
