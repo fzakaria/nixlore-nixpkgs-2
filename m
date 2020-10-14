@@ -1,23 +1,36 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon: can't take screenshots in fullscreen games
-Date: Wed, 14 Oct 2020 03:33:22 +0000
-Message-ID: <100435.c708134715@nixpkgs.nixlore.dev>
-In-Reply-To: <100435@nixpkgs.nixlore.dev>
-References: <100435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] flashplayer: 32.0.0.433 -> 32.0.0.445 (Critical security fix)
+Date: Wed, 14 Oct 2020 03:34:16 +0000
+Message-ID: <100468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100435#issuecomment-708134715
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100468
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Youtube fullscreen is fixed after an update.
+(cherry picked from commit 52dcd5b211e434a7fa032e82ab09c6c73a980a3a)
+(removed ungoogled-chromium)
 
- - system: `"x86_64-linux"`
- - host os: `Linux 5.8.14, NixOS, 20.09beta1057.0b8799ecaaf (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"home-manager-20.09, nixos-20.09beta1057.0b8799ecaaf, nixos-hardware, nixos-unstable-21.03pre246062.420f89ceb26"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+###### Motivation for this change
+
+#100415 for 20.03.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100468
+base-commit: 3a10a004bb5802d5f23c58886722e4239705e733
