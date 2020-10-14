@@ -1,32 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.google_cloud_asset: fix build, 2.0.0 -> 2.1.0
-Date: Wed, 14 Oct 2020 01:48:51 +0000
-Message-ID: <100009.r507939280@nixpkgs.nixlore.dev>
-In-Reply-To: <100009@nixpkgs.nixlore.dev>
-References: <100009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-slicer: 2.2.53.1 -> 2.2.54.0
+Date: Wed, 14 Oct 2020 03:11:10 +0000
+Message-ID: <99903.r507963661@nixpkgs.nixlore.dev>
+In-Reply-To: <99903@nixpkgs.nixlore.dev>
+References: <99903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100009#pullrequestreview-507939280
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99903#pullrequestreview-507963661
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Works here, diff looks good
 
-Result of nixpkgs-review pr 100009 [1](https://github.com/Mic92/nixpkgs-review)  10 packages built:
-
-- python37Packages.google-cloud-access-context-manager
-- python37Packages.google-cloud-org-policy
-- python37Packages.google_cloud_asset
-- python37Packages.google_cloud_dataproc
-- python37Packages.libcst
-- python38Packages.google-cloud-access-context-manager
-- python38Packages.google-cloud-org-policy
-- python38Packages.google_cloud_asset
-- python38Packages.google_cloud_dataproc
-- python38Packages.libcst
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
