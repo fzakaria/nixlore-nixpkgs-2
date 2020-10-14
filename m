@@ -1,35 +1,48 @@
 From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tree-sitter: 0.16.9 -> 0.17.1
-Date: Wed, 14 Oct 2020 15:23:29 +0000
-Message-ID: <100504.patch.b7b62de54d7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tree-sitter.grammars.lua: init
+Date: Wed, 14 Oct 2020 15:23:30 +0000
+Message-ID: <100504.patch.29e5f73fa8eb@nixpkgs.nixlore.dev>
 In-Reply-To: <100504@nixpkgs.nixlore.dev>
 References: <100504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100504/commits/b7b62de54d7d747db98a7a858e9c57f2e0a14d73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100504/commits/29e5f73fa8eb6cda0306df484fd54ceffcc7296d
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/parsing/tree-sitter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../tools/parsing/tree-sitter/grammars/default.nix     |  1 +
+ .../parsing/tree-sitter/grammars/tree-sitter-lua.json  | 10 ++++++++++
+ 2 files changed, 11 insertions(+)
+ create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-lua.json
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-index 7f48a6ad97dc..63082f60ac2c 100644
---- a/pkgs/development/tools/parsing/tree-sitter/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
-@@ -11,9 +11,9 @@ let
-   # 1) change all these hashes
-   # 2) nix-build -A tree-sitter.updater.update-all-grammars
-   # 3) run the ./result script that is output by that (it updates ./grammars)
--  version = "0.16.9";
--  sha256 = "sha256-e5Ft+jEpExLgBBFmiswW0VFrsKume4gmUiOiF4ODhhQ=";
--  cargoSha256 = "sha256-XbPLQEvf4JX517ddpx18eweiPrztS5E/X2pejkqmlCU=";
-+  version = "0.17.1";
-+  sha256 = "sha256-k61actAEyao/Ea8aw9PCm252U+1I0d43MAYC68/lui4=";
-+  cargoSha256 = "sha256-Jp/Fl20ZZfaIdWinOOujNVH5JjJNtyUYHfyTrmeeoRg=";
- 
-   src = fetchFromGitHub {
-     owner = "tree-sitter";
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+index 5898997dd6ef..083dc61a96f8 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+@@ -8,6 +8,7 @@
+   javascript = (builtins.fromJSON (builtins.readFile ./tree-sitter-javascript.json));
+   jsdoc = (builtins.fromJSON (builtins.readFile ./tree-sitter-jsdoc.json));
+   json = (builtins.fromJSON (builtins.readFile ./tree-sitter-json.json));
++  lua = (builtins.fromJSON (builtins.readFile ./tree-sitter-lua.json));
+   php = (builtins.fromJSON (builtins.readFile ./tree-sitter-php.json));
+   python = (builtins.fromJSON (builtins.readFile ./tree-sitter-python.json));
+   ruby = (builtins.fromJSON (builtins.readFile ./tree-sitter-ruby.json));
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-lua.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-lua.json
+new file mode 100644
+index 000000000000..267d25a52a0b
+--- /dev/null
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-lua.json
+@@ -0,0 +1,10 @@
++{
++  "url": "https://github.com/nvim-treesitter/tree-sitter-lua",
++  "rev": "278b0ea1f1f3d86afc86faaca0cbbf6c01182a54",
++  "date": "2020-09-08T18:29:23+02:00",
++  "path": "/nix/store/xkaqsw030bf6zd6pivrzrg3d50j1ka1k-tree-sitter-lua",
++  "sha256": "0i8jdp0bbl02h58hfhpild4v3rvy8yk5r5l90navvfxw4ad4f6f3",
++  "fetchSubmodules": false,
++  "deepClone": false,
++  "leaveDotGit": false
++}
