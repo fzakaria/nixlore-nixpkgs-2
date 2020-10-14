@@ -1,33 +1,67 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "hyperfekt" <git@hyperfekt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-install: add passthrough --keep-going flag
-Date: Wed, 14 Oct 2020 20:47:28 +0000
-Message-ID: <100520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-install: pass through keep-going flag
+Date: Wed, 14 Oct 2020 20:47:29 +0000
+Message-ID: <100520.patch.1338647a8c9e@nixpkgs.nixlore.dev>
+In-Reply-To: <100520@nixpkgs.nixlore.dev>
+References: <100520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100520/commits/1338647a8c9e6ad2459f90b3c462d497544e96be
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Installs can take a long time and thus are frequently unattended. A small problem occurring should not waste all the time it is unobserved.
-Passing a built system to `nixos-install` is not an option because `nix-build`by default will download and build into the installer's store instead of the installee's.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100520
-base-commit: 76165535700f917ecb057092e0bbe0e1391ad2a3
+ nixos/doc/manual/man-nixos-install.xml         | 17 +++++++++++++++++
+ nixos/modules/installer/tools/nixos-install.sh |  2 +-
+ 2 files changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/man-nixos-install.xml b/nixos/doc/manual/man-nixos-install.xml
+index 12d015971999..91542d37cbd5 100644
+--- a/nixos/doc/manual/man-nixos-install.xml
++++ b/nixos/doc/manual/man-nixos-install.xml
+@@ -106,6 +106,12 @@
+     </arg>
+    </arg>
+ 
++   <arg>
++    <arg choice='plain'>
++     <option>--keep-going</option>
++    </arg>
++   </arg>
++
+    <arg>
+     <arg choice='plain'>
+      <option>--help</option>
+@@ -301,6 +307,17 @@
+      </para>
+     </listitem>
+    </varlistentry>
++   <varlistentry>
++    <term>
++     <option>--keep-going</option>
++    </term>
++    <listitem>
++     <para>
++      Causes Nix to continue building derivations as far as possible
++      in the face of failed builds.
++     </para>
++    </listitem>
++   </varlistentry>
+    <varlistentry>
+     <term>
+      <option>--help</option>
+diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+index 9279f11b4f32..9d49d4055e43 100644
+--- a/nixos/modules/installer/tools/nixos-install.sh
++++ b/nixos/modules/installer/tools/nixos-install.sh
+@@ -64,7 +64,7 @@ while [ "$#" -gt 0 ]; do
+         --no-bootloader)
+             noBootLoader=1
+             ;;
+-        --show-trace|--impure)
++        --show-trace|--impure|--keep-going)
+             extraBuildFlags+=("$i")
+             ;;
+         --help)
