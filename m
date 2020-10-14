@@ -1,41 +1,67 @@
-From: "ryanorendorff" <ryanorendorff@users.noreply.github.com>
+From: "Ryan Orendorff" <12442942+ryanorendorff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agda-packages: add functional-linear-algebra library at v0.1
-Date: Wed, 14 Oct 2020 02:36:13 +0000
-Message-ID: <100466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agda-packages: add fla library at v0.1
+Date: Wed, 14 Oct 2020 02:36:14 +0000
+Message-ID: <100466.patch.c78dc9cf5be4@nixpkgs.nixlore.dev>
+In-Reply-To: <100466@nixpkgs.nixlore.dev>
+References: <100466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100466/commits/c78dc9cf5be4fbabf57de65853c2a66305ccdb21
 X-GitHub-Login: ryanorendorff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Adds the functional-linear-algebra library to the agda package set.
-
-Tested using the following command from the root of the nixpkgs repo:
-```
-nix-build -E "with import ./. {}; pkgs.agda.withPackages (p: with p; [ functional-linear-algebra ])"
-```
-Addresses issue https://github.com/ryanorendorff/functional-linear-algebra/issues/16 from the `fla` repository.
-
-@turion Ready for your review!
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100466
-base-commit: 617b980961f4ec6572226a468d3b96d26fde3528
+ .../functional-linear-algebra/default.nix     | 26 +++++++++++++++++++
+ pkgs/top-level/agda-packages.nix              |  3 +++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/libraries/agda/functional-linear-algebra/default.nix
+
+diff --git a/pkgs/development/libraries/agda/functional-linear-algebra/default.nix b/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
+new file mode 100644
+index 000000000000..dbcdaac532ec
+--- /dev/null
++++ b/pkgs/development/libraries/agda/functional-linear-algebra/default.nix
+@@ -0,0 +1,26 @@
++{ fetchFromGitHub, lib, stdenv, mkDerivation, standard-library }:
++
++mkDerivation rec {
++  version = "0.1";
++  pname = "functional-linear-algebra";
++
++  buildInputs = [ standard-library ];
++
++  src = fetchFromGitHub {
++    repo = "functional-linear-algebra";
++    owner = "ryanorendorff";
++    rev = "v${version}";
++    sha256 = "09ri3jmgp9jjwi1mzv4c3w6rvcmyx6spa2qxpwlcn0f4bmfva6wm";
++  };
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/ryanorendorff/functional-linear-algebra";
++    description = ''
++      Formalizing linear algebra in Agda by representing matrices as functions
++      from one vector space to another.
++    '';
++    license = licenses.bsd3;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ ryanorendorff ];
++  };
++}
+diff --git a/pkgs/top-level/agda-packages.nix b/pkgs/top-level/agda-packages.nix
+index 3209aff94968..601ab6d42b9d 100644
+--- a/pkgs/top-level/agda-packages.nix
++++ b/pkgs/top-level/agda-packages.nix
+@@ -25,6 +25,9 @@ let
+ 
+     cubical = callPackage ../development/libraries/agda/cubical { };
+ 
++    functional-linear-algebra = callPackage
++      ../development/libraries/agda/functional-linear-algebra { };
++
+     generic = callPackage ../development/libraries/agda/generic { };
+   };
+ in mkAgdaPackages Agda
