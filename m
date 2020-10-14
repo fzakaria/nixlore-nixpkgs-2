@@ -1,35 +1,29 @@
-From: "jfroche" <jfroche@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-flask: remove support for python 2.7
-Date: Wed, 14 Oct 2020 23:06:08 +0000
-Message-ID: <100525.rc505050044@nixpkgs.nixlore.dev>
-In-Reply-To: <100525.rc504995970@nixpkgs.nixlore.dev>
-References: <100525@nixpkgs.nixlore.dev> <100525.rc504995970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia: Preliminary nVidia/AMD PRIME and dynamic power management support
+Date: Wed, 14 Oct 2020 23:08:14 +0000
+Message-ID: <100519.rc505051473@nixpkgs.nixlore.dev>
+In-Reply-To: <100519.rc504978356@nixpkgs.nixlore.dev>
+References: <100519@nixpkgs.nixlore.dev> <100519.rc504978356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100525#discussion_r505050044
-X-GitHub-Login: jfroche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100519#discussion_r505051473
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-flask/default.nix b/pkgs/development/python-modules/pytest-flask/default.nix
-> @@ -12,14 +12,16 @@ buildPythonPackage rec {
->    doCheck = false;
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+> @@ -214,14 +255,14 @@ in
+> [...]
+>      '' + optionalString offloadCfg.enable ''
+>        Option "AllowNVIDIAGPUScreens"
+>      '';
 >  
->    buildInputs = [
+>      services.xserver.displayManager.setupCommands = optionalString syncCfg.enable ''
+>        # Added by nvidia configuration module for Optimus/PRIME.
+> -      ${pkgs.xorg.xrandr}/bin/xrandr --setprovideroutputsource modesetting NVIDIA-0
+> +      ${pkgs.xorg.xrandr}/bin/xrandr --setprovideroutputsource ${igpuDriver} NVIDIA-0
 
-looks like they add pytest in the main dependencies:
-```
-Finished executing setuptoolsBuildPhase
-installing
-Executing pipInstallPhase
-/build/pytest-flask-1.0.0/dist /build/pytest-flask-1.0.0
-Processing ./pytest_flask-1.0.0-py3-none-any.whl
-Requirement already satisfied: Werkzeug>=0.7 in /nix/store/61pdl81yb47bz8bf62jfnbx31mbivivg-python3.8-Werkzeug-1.0.1/lib/python3.8/site-packages (from pytest-flask==1.0.0) (1.0.1)
-Requirement already satisfied: Flask in /nix/store/mmi6limfihgxszmz7kka24sbzhkdbz3n-python3.8-Flask-1.1.2/lib/python3.8/site-packages (from pytest-flask==1.0.0) (1.1.2)
-ERROR: Could not find a version that satisfies the requirement pytest>=5.2 (from pytest-flask==1.0.0) (from versions: none)
-ERROR: No matching distribution found for pytest>=5.2 (from pytest-flask==1.0.0)
-builder for '/nix/store/r7jjp5fn0b4lsg8wyw3vm90xjdh7l59q-python3.8-pytest-flask-1.0.0.drv' failed with exit code 1
-error: build of '/nix/store/r7jjp5fn0b4lsg8wyw3vm90xjdh7l59q-python3.8-pytest-flask-1.0.0.drv' failed
-```
-https://github.com/pytest-dev/pytest-flask/blob/master/requirements/main.txt
+The AMD config doesn't use the modesetting driver, and calling it that would be misleading.
+
+Granted, Sync doesn't work on my hardware at all. I have no way of testing this, so if you believe it should e unconditionally be "modesetting" I'll remove the change.
