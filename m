@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilem: init at 2.0
-Date: Tue, 13 Oct 2020 20:50:26 +0000
-Message-ID: <99572.c708001406@nixpkgs.nixlore.dev>
-In-Reply-To: <99572@nixpkgs.nixlore.dev>
-References: <99572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Unbreak haskellPackages.hpack-dhall
+Date: Wed, 14 Oct 2020 00:49:05 +0000
+Message-ID: <99926.c708087658@nixpkgs.nixlore.dev>
+In-Reply-To: <99926@nixpkgs.nixlore.dev>
+References: <99926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99572#issuecomment-708001406
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99926#issuecomment-708087658
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Beautiful!
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/246
+@GrahamcOfBorg build haskellPackages.hpack-dhall
+
+Ready to merge, when test passes.
