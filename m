@@ -1,33 +1,46 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Lv2 plugins
-Date: Wed, 14 Oct 2020 09:57:05 +0000
-Message-ID: <100484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] zam-plugins: 3.12 -> 3.13
+Date: Wed, 14 Oct 2020 09:57:06 +0000
+Message-ID: <100484.patch.7980473d7b37@nixpkgs.nixlore.dev>
+In-Reply-To: <100484@nixpkgs.nixlore.dev>
+References: <100484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100484/commits/7980473d7b376ab76c15a3aebc959d9516e695e6
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update a few lv2 audio plugins.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100484
-base-commit: ffde8a8e1ed76caa1d213c3209dee7f75b57a20d
+ pkgs/applications/audio/zam-plugins/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/audio/zam-plugins/default.nix b/pkgs/applications/audio/zam-plugins/default.nix
+index a34773513d93..edcc70f9912f 100644
+--- a/pkgs/applications/audio/zam-plugins/default.nix
++++ b/pkgs/applications/audio/zam-plugins/default.nix
+@@ -1,14 +1,15 @@
+-{ stdenv, fetchgit , boost, libX11, libGL, liblo, libjack2, ladspaH, lv2, pkgconfig, rubberband, libsndfile, fftwFloat, libsamplerate }:
++{ stdenv, fetchFromGitHub, boost, libX11, libGL, liblo, libjack2, ladspaH, lv2, pkgconfig, rubberband, libsndfile, fftwFloat, libsamplerate }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "zam-plugins";
+-  version = "3.12";
++  version = "3.13";
+ 
+-  src = fetchgit {
+-    url = "https://github.com/zamaudio/zam-plugins.git";
+-    deepClone = true;
+-    rev = "87fdee6e87dbee75c1088e2327ea59c1ab1522e4";
+-    sha256 = "0kz0xygff3ca1v9nqi0dvrzy9whbzqxrls5b7hydi808d795893n";
++  src = fetchFromGitHub {
++    owner = "zamaudio";
++    repo = pname;
++    rev = version;
++    sha256 = "02blg0iqich4vx5z1ahj6avkh83yqszdiq83p9jd5qwm0i4llqjq";
++    fetchSubmodules = true;
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
