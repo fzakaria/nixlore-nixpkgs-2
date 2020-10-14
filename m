@@ -1,19 +1,33 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "p-h" <p-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda-packages: add functional-linear-algebra library at v0.1
-Date: Wed, 14 Oct 2020 12:35:18 +0000
-Message-ID: <100466.rc504639755@nixpkgs.nixlore.dev>
-In-Reply-To: <100466@nixpkgs.nixlore.dev>
-References: <100466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.09] trigger: 0.6.6 -> 0.6.6.1
+Date: Wed, 14 Oct 2020 12:36:34 +0000
+Message-ID: <100492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100466#discussion_r504639755
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100492
+X-GitHub-Login: p-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/agda/fla/default.nix b/pkgs/development/libraries/agda/fla/default.nix
-> @@ -0,0 +1,14 @@
-> +fetchFromGitHub:
+(cherry picked from commit f85e2e1eeb442c0b0a8afb8e224f8a6a039b5664)
 
-Can you use a similar format to the other Agda libraries? Starting with `{ pkgs,` usually. You can then `inherit (pkgs) fetchFromGitHub` I believe.
+###### Motivation for this change
+backport of: #100449
+ZHF: #97479
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100492
+base-commit: a76fe1ec66a632c781d7e5ee196b96345e7d0dd4
