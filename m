@@ -1,19 +1,26 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "tdroxler" <tdroxler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] perlPackages.AppMusicChordPro: init at 0.977
-Date: Wed, 14 Oct 2020 09:26:59 +0000
-Message-ID: <100295.r508155992@nixpkgs.nixlore.dev>
-In-Reply-To: <100295@nixpkgs.nixlore.dev>
-References: <100295@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2020 09:35:00 +0000
+Message-ID: <100295.rc504538654@nixpkgs.nixlore.dev>
+In-Reply-To: <100295.rc504530881@nixpkgs.nixlore.dev>
+References: <100295@nixpkgs.nixlore.dev> <100295.rc504530881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100295#pullrequestreview-508155992
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100295#discussion_r504538654
+X-GitHub-Login: tdroxler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -597,6 +597,35 @@ let
+>      };
+>    };
+>  
+> +  AppMusicChordPro = buildPerlPackage {
+> +    pname = "App-Music-ChordPro";
+> +    version = "0.977";
+> +    src = fetchurl {
+> +      url = mirror://cpan/authors/id/J/JV/JV/App-Music-ChordPro-0.977.tar.gz;
 
-Found two more things:
-- url for `AppMusicChordPro` should be quoted
-- Breaks on Darwin due to: Wx not supporting the platform, and `bin/chordpro` needs `shortenPerlShebang`
+done
