@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] GNOME 3.38
-Date: Wed, 14 Oct 2020 02:43:35 +0000
-Message-ID: <98316.c708119971@nixpkgs.nixlore.dev>
-In-Reply-To: <98316@nixpkgs.nixlore.dev>
-References: <98316@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_foot:_1.4.4_=E2=86=92_1.5.0,_fcft:_2.2.6_?= =?utf-8?q?=E2=86=92_2.3.1,_tllist:_1.0.2_=E2=86=92_1.0.4?=
+Date: Wed, 14 Oct 2020 08:50:13 +0000
+Message-ID: <98270.c708258631@nixpkgs.nixlore.dev>
+In-Reply-To: <98270@nixpkgs.nixlore.dev>
+References: <98270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#issuecomment-708119971
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98270#issuecomment-708258631
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-before merging, please rebase onto staging, this is currently 12k+ rebuilds
+Closing since #100345 was merged.
