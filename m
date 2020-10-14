@@ -1,51 +1,32 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pantheon: screenshots selection is saved after an additional click
-Date: Wed, 14 Oct 2020 03:46:38 +0000
-Message-ID: <100470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] powerline-go: 1.17.0 -> 1.18.0
+Date: Wed, 14 Oct 2020 04:03:42 +0000
+Message-ID: <100471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100470
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100471
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+###### Motivation for this change
+Update `powerline-go` to the latest release.
 
-https://youtu.be/0Is0wlYuhSA
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. hit SHIFT + PRINT
-2. select area to screenshot
-3. click once or select new selection (this should not happen!!!!!)
-
-**Expected behavior**
-screenshot saved after selection
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-@worldofpeace 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.8.14, NixOS, 20.09beta1057.0b8799ecaaf (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"home-manager-20.09, nixos-20.09beta1057.0b8799ecaaf, nixos-hardware, nixos-unstable-21.03pre246062.420f89ceb26"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/100470
+GitHub: https://github.com/NixOS/nixpkgs/pull/100471
+base-commit: e24a4b950cea82b7c9ae6aaadaf272535d7bf63c
