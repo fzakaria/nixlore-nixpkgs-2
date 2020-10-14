@@ -1,55 +1,110 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "Svein Ove Aas" <svein@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nvidia: Preliminary nVidia/AMD PRIME and dynamic power management support
-Date: Wed, 14 Oct 2020 20:32:45 +0000
-Message-ID: <100519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nvidia: Add AMD APU option for Prime
+Date: Wed, 14 Oct 2020 20:32:46 +0000
+Message-ID: <100519.patch.1853758cf87e@nixpkgs.nixlore.dev>
+In-Reply-To: <100519@nixpkgs.nixlore.dev>
+References: <100519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100519/commits/1853758cf87e15813b238c7a674fd025f877c43e
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This permits nVidia PRIME to be used in AMD/nVidia configurations, such as on the Zephyrus G14. It also adds a flag for dynamic power management, which should (when fully baked) allow the nVidia dGPU to be fully powered off while unused.
-
-Caveats:
-
--  Most (non-Intel?) machine configurations are not supported by the Dynamic Power Management code yet. This includes the G14. Enabling it in fact increases power draw slightly. (The same configuration is hilariously buggy on Windows. nVidia appears to have made the safe choice in not permitting it on Linux.)
-
-- Including "nvidia" in xserver.videoDrivers is required, and should probably be done by default. This PR is only concerned with supporting the G14's hardware, but I think that would be a good idea. However:
-
-- videoDrivers isn't deduplicated, and each entry creates a separate Device section in xorg.conf. This means including "amdgpu" or "modesetting" in videoDrivers breaks PRIME in an unobvious fashion, permitting X11/Wayland to *appear* to work, but causing any invocation of the dGPU to throw GLX errors.
-
-- Some people may genuinely have multiple GPUs of the same brand, so unconditionally deduplicating them is no good either.
-
-This is all equally true for Intel-based PRIME, and has no bearing on the PR. Just food for thought.
-
-Tested on a Zephyrus G14.
-- With nVidia disabled: 6.5W power draw.
-- With nVidia enabled (via PRIME offloading): 12W power draw.
-
-This roughly matches Windows. (Insert rant on malfunctioning dynamic power management here. I'm sure it'll all be in order in a couple of months.)
-
-Not tested, because my hardware doesn't support it:
-- Sync mode.
-- Dynamic power management, beyond "Does it obviously break anything". It's marked 'experimental' for a reason...
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100519
-base-commit: 84420802f428daf5d322b7a45e3efc766a703a89
+ nixos/modules/hardware/video/nvidia.nix | 39 ++++++++++++++++++++-----
+ 1 file changed, 31 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index 2acb891f1a9a..0df82a85fdd9 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -96,6 +96,16 @@ in
+       '';
+     };
+ 
++    hardware.nvidia.prime.amdgpuBusId = mkOption {
++      type = types.str;
++      default = "";
++      example = "PCI:4:0:0";
++      description = ''
++        Bus ID of the AMD APU. You can find it using lspci; for example if lspci
++	shows the AMD APU at "04:00.0", set this option to "PCI:4:0:0".
++      '';
++    };
++
+     hardware.nvidia.prime.sync.enable = mkOption {
+       type = types.bool;
+       default = false;
+@@ -153,7 +163,10 @@ in
+     };
+   };
+ 
+-  config = mkIf enabled {
++  config = let
++      igpuDriver = if pCfg.intelBusId != "" then "modesetting" else "amdgpu";
++      igpuBusId = if pCfg.intelBusId != "" then pCfg.intelBusId else pCfg.amdgpuBusId;
++  in mkIf enabled {
+     assertions = [
+       {
+         assertion = with config.services.xserver.displayManager; gdm.nvidiaWayland -> cfg.modesetting.enable;
+@@ -161,7 +174,13 @@ in
+       }
+ 
+       {
+-        assertion = primeEnabled -> pCfg.nvidiaBusId != "" && pCfg.intelBusId != "";
++        assertion = primeEnabled -> pCfg.intelBusId == "" || pCfg.amdgpuBusId == "";
++        message = ''
++          You cannot configure both an Intel iGPU and an AMD APU. Pick the one corresponding to your processor.
++        '';
++      }
++      {
++        assertion = primeEnabled -> pCfg.nvidiaBusId != "" && (pCfg.intelBusId != "" || pCfg.amdgpuBusId != "");
+         message = ''
+           When NVIDIA PRIME is enabled, the GPU bus IDs must configured.
+         '';
+@@ -183,18 +202,22 @@ in
+     #   "nvidia" driver, in order to allow the X server to start without any outputs.
+     # - Add a separate Device section for the Intel GPU, using the "modesetting"
+     #   driver and with the configured BusID.
++    # - OR add a separate Device section for the AMD APU, using the "amdgpu"
++    #   driver and with the configures BusID.
+     # - Reference that Device section from the ServerLayout section as an inactive
+     #   device.
+     # - Configure the display manager to run specific `xrandr` commands which will
+-    #   configure/enable displays connected to the Intel GPU.
++    #   configure/enable displays connected to the Intel iGPU / AMD APU.
+ 
+     services.xserver.useGlamor = mkDefault offloadCfg.enable;
+ 
+-    services.xserver.drivers = optional primeEnabled {
+-      name = "modesetting";
++    services.xserver.drivers = let
++    in optional primeEnabled {
++      name = igpuDriver;
+       display = offloadCfg.enable;
++      modules = optional (igpuDriver == "amdgpu") [ pkgs.xorg.xf86videoamdgpu ];
+       deviceSection = ''
+-        BusID "${pCfg.intelBusId}"
++        BusID "${igpuBusId}"
+         ${optionalString syncCfg.enable ''Option "AccelMethod" "none"''}
+       '';
+     } ++ singleton {
+@@ -214,14 +237,14 @@ in
+     };
+ 
+     services.xserver.serverLayoutSection = optionalString syncCfg.enable ''
+-      Inactive "Device-modesetting[0]"
++      Inactive "Device-${igpuDriver}[0]"
+     '' + optionalString offloadCfg.enable ''
+       Option "AllowNVIDIAGPUScreens"
+     '';
+ 
+     services.xserver.displayManager.setupCommands = optionalString syncCfg.enable ''
+       # Added by nvidia configuration module for Optimus/PRIME.
+-      ${pkgs.xorg.xrandr}/bin/xrandr --setprovideroutputsource modesetting NVIDIA-0
++      ${pkgs.xorg.xrandr}/bin/xrandr --setprovideroutputsource ${igpuDriver} NVIDIA-0
+       ${pkgs.xorg.xrandr}/bin/xrandr --auto
+     '';
+ 
