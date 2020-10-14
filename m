@@ -1,27 +1,15 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_11: 11.0.0rc5 -> 11.0.0, enable on Darwin
-Date: Wed, 14 Oct 2020 18:53:38 +0000
-Message-ID: <99984.rc504900951@nixpkgs.nixlore.dev>
-In-Reply-To: <99984.rc504897659@nixpkgs.nixlore.dev>
-References: <99984@nixpkgs.nixlore.dev> <99984.rc504897659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: 0.8.4 -> 0.8.5
+Date: Wed, 14 Oct 2020 18:58:52 +0000
+Message-ID: <99965.c708598158@nixpkgs.nixlore.dev>
+In-Reply-To: <99965@nixpkgs.nixlore.dev>
+References: <99965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99984#discussion_r504900951
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99965#issuecomment-708598158
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/11/libc++/default.nix b/pkgs/development/compilers/llvm/11/libc++/default.nix
-> @@ -1,33 +1,36 @@
-> [...]
->  stdenv.mkDerivation {
->    pname = "libc++";
->    inherit version;
->  
-> -  src = fetch "libcxx" "1rlp8hx0nmqpx0gxq8hh9kqbkkzfpadx9chm47c38d4lahdksr1v";
-> +  src = fetch "libcxx" "0ylbkcd38zrrz9xmkq9na3d9s8d96hc286dwfwd73wi205lyc7kc";
-> +
-> +  setSourceRoot = ''
-
-Removed in ff2ca52.
+@jonringer Could you please take a look again?
