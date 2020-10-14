@@ -2,11 +2,11 @@ From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
 Subject: [PATCH 1/3] firefox: 81.0 -> 81.0.2
 Date: Wed, 14 Oct 2020 00:30:47 +0000
-Message-ID: <100457.patch.6be1f2aaca3b@nixpkgs.nixlore.dev>
-In-Reply-To: <100457@nixpkgs.nixlore.dev>
-References: <100457@nixpkgs.nixlore.dev>
+Message-ID: <100458.patch.e1c3cfecb863@nixpkgs.nixlore.dev>
+In-Reply-To: <100458@nixpkgs.nixlore.dev>
+References: <100458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100457/commits/6be1f2aaca3b9a093def2e309054f1612a197b32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100458/commits/e1c3cfecb8632fe92b99def4d79ba0ef1cbe4886
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index c0030d51de48..0e4ba0484f3b 100644
+index 5db5ff4eea0b..742c11492aca 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
 @@ -7,10 +7,10 @@ in
