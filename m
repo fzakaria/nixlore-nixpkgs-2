@@ -1,17 +1,38 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia: Preliminary nVidia/AMD PRIME and dynamic power management support
-Date: Wed, 14 Oct 2020 21:19:59 +0000
-Message-ID: <100519.r508736870@nixpkgs.nixlore.dev>
-In-Reply-To: <100519@nixpkgs.nixlore.dev>
-References: <100519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytest-flask: remove support for python 2.7
+Date: Wed, 14 Oct 2020 21:23:56 +0000
+Message-ID: <100525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100519#pullrequestreview-508736870
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100525
+X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+As stated in its changelog [1], python 2.7 is no longer supported.
 
-Skim
+[1] https://github.com/pytest-dev/pytest-flask/blob/master/docs/changelog.rst
+
+ZHF: #97479
+@NixOS/nixos-release-managers
+
+Fixes https://hydra.nixos.org/build/127652828
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100525
+base-commit: c83a3115482f454073fd46766fcadf0ec67d181c
