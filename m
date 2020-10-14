@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] foot: 1.4.4 -> 1.5.1
-Date: Wed, 14 Oct 2020 02:59:41 +0000
-Message-ID: <100345.r507960206@nixpkgs.nixlore.dev>
-In-Reply-To: <100345@nixpkgs.nixlore.dev>
-References: <100345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] upwork: 5.3.3-883 -> 5.4.7.1
+Date: Wed, 14 Oct 2020 03:01:19 +0000
+Message-ID: <100369.merged.1602644479@nixpkgs.nixlore.dev>
+In-Reply-To: <100369@nixpkgs.nixlore.dev>
+References: <100369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100345#pullrequestreview-507960206
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100369
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 100345 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- fcft
-- foot
-- fuzzel
-- tllist
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 25294350d57fbd9be0382e68a65b42efd918d3d9.
