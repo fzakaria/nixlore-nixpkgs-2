@@ -2,11 +2,11 @@ From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
 Subject: [PATCH 3/3] firefox-esr: 78.3.0esr -> 78.3.1esr
 Date: Wed, 14 Oct 2020 00:30:49 +0000
-Message-ID: <100457.patch.9ab4152b115d@nixpkgs.nixlore.dev>
-In-Reply-To: <100457@nixpkgs.nixlore.dev>
-References: <100457@nixpkgs.nixlore.dev>
+Message-ID: <100458.patch.9ce60fdcf2d9@nixpkgs.nixlore.dev>
+In-Reply-To: <100458@nixpkgs.nixlore.dev>
+References: <100458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100457/commits/9ab4152b115d4c1aeb4394cfff1d6ecdc0879737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100458/commits/9ce60fdcf2d903ceadd6198dae4789bf2605f63a
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 0e4ba0484f3b..147f6da44010 100644
+index 742c11492aca..5e255e158b46 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
 @@ -35,10 +35,10 @@ rec {
