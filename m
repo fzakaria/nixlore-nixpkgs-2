@@ -1,15 +1,15 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.umap-learn: 0.3.10 -> 0.4.5
-Date: Wed, 14 Oct 2020 11:53:49 +0000
-Message-ID: <100487.c708351660@nixpkgs.nixlore.dev>
-In-Reply-To: <100487@nixpkgs.nixlore.dev>
-References: <100487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell 0.20.0 -> 0.21.0
+Date: Wed, 14 Oct 2020 11:56:19 +0000
+Message-ID: <100488.merged.1602676579@nixpkgs.nixlore.dev>
+In-Reply-To: <100488@nixpkgs.nixlore.dev>
+References: <100488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100487#issuecomment-708351660
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100488
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good, added a couple of comments which explains why those tests are disabled.
+Merged into master as b6427eddf68380ca671d60e7633b219cb1dbc072.
