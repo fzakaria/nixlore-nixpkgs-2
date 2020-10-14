@@ -1,70 +1,55 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tautulli: 2.2.4 -> 2.6.1
-Date: Wed, 14 Oct 2020 20:25:20 +0000
-Message-ID: <100518.patch.7376de608bf3@nixpkgs.nixlore.dev>
-In-Reply-To: <100518@nixpkgs.nixlore.dev>
-References: <100518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nvidia: Preliminary nVidia/AMD PRIME and dynamic power management support
+Date: Wed, 14 Oct 2020 20:32:45 +0000
+Message-ID: <100519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100518/commits/7376de608bf3e2790561b806977d4f5f5107d8bc
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100519
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tautulli/default.nix | 14 +++++++-------
- pkgs/top-level/all-packages.nix   |  2 +-
- 2 files changed, 8 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/tautulli/default.nix b/pkgs/servers/tautulli/default.nix
-index 1fbf94beb18b..72dfbe2cee25 100644
---- a/pkgs/servers/tautulli/default.nix
-+++ b/pkgs/servers/tautulli/default.nix
-@@ -1,18 +1,18 @@
--{stdenv, fetchFromGitHub, python }:
-+{stdenv, fetchFromGitHub, python3 }:
- 
- stdenv.mkDerivation rec {
--  version = "2.2.4";
-+  version = "2.6.1";
-   pname = "Tautulli";
- 
--  pythonPath = [ python.pkgs.setuptools ];
--  buildInputs = [ python.pkgs.setuptools ];
--  nativeBuildInputs = [ python.pkgs.wrapPython ];
-+  pythonPath = [ python3.pkgs.setuptools ];
-+  buildInputs = [ python3.pkgs.setuptools ];
-+  nativeBuildInputs = [ python3.pkgs.wrapPython ];
- 
-   src = fetchFromGitHub {
-     owner = "Tautulli";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0yg7r7yscx6jbs1lnl9nbax3v9r6ppvhr4igdm3gbvd2803j8fs7";
-+    sha256 = "0zpvwcvc473c16zkfvddhsjvhqv17kz0l0a701m365s6xch5ayj0";
-   };
- 
-   buildPhase = ":";
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
- 
-     # Remove superfluous Python checks from main script;
-     # prepend shebang
--    echo "#!${python.interpreter}" > $out/Tautulli.py
-+    echo "#!${python3.interpreter}" > $out/Tautulli.py
-     tail -n +7 Tautulli.py >> $out/Tautulli.py
- 
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7e32adfa668b..15dd4c92fd41 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6512,7 +6512,7 @@ in
- 
-   tab = callPackage ../tools/text/tab { };
- 
--  tautulli = callPackage ../servers/tautulli { python = python2; };
-+  tautulli = callPackage ../servers/tautulli { };
- 
-   ploticus = callPackage ../tools/graphics/ploticus {
-     libpng = libpng12;
+This permits nVidia PRIME to be used in AMD/nVidia configurations, such as on the Zephyrus G14. It also adds a flag for dynamic power management, which should (when fully baked) allow the nVidia dGPU to be fully powered off while unused.
+
+Caveats:
+
+-  Most (non-Intel?) machine configurations are not supported by the Dynamic Power Management code yet. This includes the G14. Enabling it in fact increases power draw slightly. (The same configuration is hilariously buggy on Windows. nVidia appears to have made the safe choice in not permitting it on Linux.)
+
+- Including "nvidia" in xserver.videoDrivers is required, and should probably be done by default. This PR is only concerned with supporting the G14's hardware, but I think that would be a good idea. However:
+
+- videoDrivers isn't deduplicated, and each entry creates a separate Device section in xorg.conf. This means including "amdgpu" or "modesetting" in videoDrivers breaks PRIME in an unobvious fashion, permitting X11/Wayland to *appear* to work, but causing any invocation of the dGPU to throw GLX errors.
+
+- Some people may genuinely have multiple GPUs of the same brand, so unconditionally deduplicating them is no good either.
+
+This is all equally true for Intel-based PRIME, and has no bearing on the PR. Just food for thought.
+
+Tested on a Zephyrus G14.
+- With nVidia disabled: 6.5W power draw.
+- With nVidia enabled (via PRIME offloading): 12W power draw.
+
+This roughly matches Windows. (Insert rant on malfunctioning dynamic power management here. I'm sure it'll all be in order in a couple of months.)
+
+Not tested, because my hardware doesn't support it:
+- Sync mode.
+- Dynamic power management, beyond "Does it obviously break anything". It's marked 'experimental' for a reason...
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100519
+base-commit: 84420802f428daf5d322b7a45e3efc766a703a89
