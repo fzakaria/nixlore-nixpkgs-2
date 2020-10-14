@@ -1,26 +1,35 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python{2,3}Package.apprise: fix missing dependencies
-Date: Wed, 14 Oct 2020 00:24:54 +0000
-Message-ID: <100446.rc504331283@nixpkgs.nixlore.dev>
-In-Reply-To: <100446.patch.7dd73b3a4f05@nixpkgs.nixlore.dev>
-References: <100446@nixpkgs.nixlore.dev> <100446.patch.7dd73b3a4f05@nixpkgs.nixlore.dev>
+Date: Wed, 14 Oct 2020 00:26:37 +0000
+Message-ID: <100446.rc504331762@nixpkgs.nixlore.dev>
+In-Reply-To: <100446.rc504317432@nixpkgs.nixlore.dev>
+References: <100446@nixpkgs.nixlore.dev> <100446.rc504317432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100446#discussion_r504331283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100446#discussion_r504331762
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/apprise/default.nix b/pkgs/development/python-modules/apprise/default.nix
-> @@ -15,7 +15,7 @@ buildPythonPackage rec {
->    nativeBuildInputs = [ Babel ];
->  
->    propagatedBuildInputs = [
-> -    requests requests_oauthlib six click markdown pyyaml
-> +    requests requests_oauthlib six click markdown pyyaml gntp sleekxmpp
->    ];
+> diff --git a/pkgs/development/python-modules/gntp/default.nix b/pkgs/development/python-modules/gntp/default.nix
+> @@ -0,0 +1,18 @@
+> [...]
+> +  pname = "gntp";
+> +  version = "1.0.3";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1q6scs8lp84v0aph6b5c9jhv51rhq2vmzpdd38db92ybkq0g597l";
+> +  };
+> +
 
-the two new dependencies are only needed for testing https://github.com/caronc/apprise/blob/f6ce71c65d0c5abfa470978cd719d29e69b497ea/setup.py#L109
+there are tests: https://github.com/kfdm/gntp/tree/master/test
 
-please put them in `checkInputs`
+However, it looks like like you would need a growler instance running. I would just say something like:
+```
+  # requires a growler service to be running
+  doCheck = false;
+```
+
+to denote why tests were excluded
