@@ -1,10 +1,12 @@
-From: "jfroche" <jfroche@users.noreply.github.com>
+From: =?utf-8?q?Jean-Fran=C3=A7ois_Roche?= <jfroche@affinitic.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] devpi-server: fix tests
-Date: Wed, 14 Oct 2020 16:34:43 +0000
-Message-ID: <100508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] devpi-server: fix tests
+Date: Wed, 14 Oct 2020 16:34:44 +0000
+Message-ID: <100508.patch.44cb4c4baffe@nixpkgs.nixlore.dev>
+In-Reply-To: <100508@nixpkgs.nixlore.dev>
+References: <100508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100508/commits/44cb4c4baffecef562f2169db3dd106223101f90
 X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,26 +17,39 @@ to devpi master [1]. We point the package to this commit which should fix
 the failing tests on hydra.
 
 [1] https://github.com/devpi/devpi/pull/821
-
-ZHF: #97479
-cc @NixOS/nixos-release-managers
-
-Fix build https://hydra.nixos.org/build/127650244/nixlog/2
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100508
-base-commit: 03ce325365c54841dcffacb7069dff408d04c14a
+ pkgs/development/tools/devpi-server/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/devpi-server/default.nix b/pkgs/development/tools/devpi-server/default.nix
+index 4b5499b87bc2..53950d08f76b 100644
+--- a/pkgs/development/tools/devpi-server/default.nix
++++ b/pkgs/development/tools/devpi-server/default.nix
+@@ -1,18 +1,22 @@
+-{ stdenv, python3Packages, nginx }:
++{ stdenv, fetchFromGitHub, python3Packages, nginx }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "devpi-server";
+-  version = "5.5.0";
++  version = "6.0.0.dev0";
+ 
+-  src = python3Packages.fetchPypi {
+-    inherit pname version;
+-    sha256 = "0lily4a0k13bygx07x2f2q4nkwny0fj34hpac9i6mc70ysdn1hhi";
++  src = fetchFromGitHub {
++    owner = "devpi";
++    repo = "devpi";
++    rev = "68ee291ef29a93f6d921d4927aec8d13919b4a4c";
++    sha256 = "1ivd5dy9f2gq07w8n2gywa0n0d9wv8644l53ni9fz7i69jf8q2fm";
+   };
++  sourceRoot = "source/server";
+ 
+   propagatedBuildInputs = with python3Packages; [
+     py
+     appdirs
+     devpi-common
++    defusedxml
+     execnet
+     itsdangerous
+     repoze_lru
