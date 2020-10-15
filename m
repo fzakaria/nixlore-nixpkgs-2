@@ -1,10 +1,12 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zoom-us: add xdg_utils to PATH
-Date: Thu, 15 Oct 2020 07:48:42 +0000
-Message-ID: <100560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zoom-us: add xdg_utils to PATH
+Date: Thu, 15 Oct 2020 07:48:43 +0000
+Message-ID: <100560.patch.d4f987f8119d@nixpkgs.nixlore.dev>
+In-Reply-To: <100560@nixpkgs.nixlore.dev>
+References: <100560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100560/commits/d4f987f8119d7fcd3f7398c80fff230126a1617a
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 This allows Zoom to open a web browser other than Google Chrome,
 Firefox or Opera when xdg_utils is not installed.
-
-###### Motivation for this change
-
-It may help with https://discourse.nixos.org/t/no-sso-in-zoom-unless-firefox-is-installed/9453.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100560
-base-commit: a5aebef73b5c773a598d2748cf4819de24081bb4
+ .../networking/instant-messengers/zoom-us/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+index 3109db89ff37..2a5cf0647cb2 100644
+--- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+@@ -6,7 +6,7 @@
+ , qtquickcontrols2, qtscript, qtsvg , qttools, qtwayland, qtwebchannel
+ , qtwebengine
+ # Runtime
+-, coreutils, faac, pciutils, procps, utillinux
++, coreutils, faac, pciutils, procps, utillinux, xdg_utils
+ , pulseaudioSupport ? true, libpulseaudio ? null
+ }:
+ 
+@@ -103,7 +103,7 @@ in mkDerivation {
+   dontWrapQtApps = true;
+ 
+   qtWrapperArgs = [
+-    ''--prefix PATH : ${makeBinPath [ coreutils glib.dev pciutils procps qttools.dev utillinux ]}''
++    ''--prefix PATH : ${makeBinPath [ coreutils glib.dev pciutils procps qttools.dev utillinux xdg_utils ]}''
+     # --run "cd ${placeholder "out"}/share/zoom-us"
+     # ^^ unfortunately, breaks run arg into multiple array elements, due to
+     # some bad array propagation. We'll do that in bash below
