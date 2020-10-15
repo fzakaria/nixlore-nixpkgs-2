@@ -1,40 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.python-igraph: 0.8.2 -> 0.8.3
-Date: Thu, 15 Oct 2020 21:49:43 +0000
-Message-ID: <100648.patch.c7ba3da04f02@nixpkgs.nixlore.dev>
-In-Reply-To: <100648@nixpkgs.nixlore.dev>
-References: <100648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hdf4: 4.2.14 -> 4.2.15, fix build
+Date: Thu, 15 Oct 2020 21:56:45 +0000
+Message-ID: <100649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100648/commits/c7ba3da04f027a613ac1325c4cd6458f8cc72493
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100649
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-igraph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+noticed it was broken in #100647
 
-diff --git a/pkgs/development/python-modules/python-igraph/default.nix b/pkgs/development/python-modules/python-igraph/default.nix
-index d67ec59f3ac3..51d544eb5f81 100644
---- a/pkgs/development/python-modules/python-igraph/default.nix
-+++ b/pkgs/development/python-modules/python-igraph/default.nix
-@@ -4,7 +4,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-igraph";
--  version = "0.8.2";
-+  version = "0.8.3";
-   disabled = !isPy3k; # fails to build
- 
-   nativeBuildInputs = [ pkgconfig ];
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4601638d7d22eae7608cdf793efac75e6c039770ec4bd2cecf76378c84ce7d72";
-+    sha256 = "e1f27622eddeb2bd5fdcbadb41ef048e884790bb050f9627c086dc609d0f1236";
-   };
- 
-   # NB: We want to use our igraph, not vendored igraph, but even with
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100649
+base-commit: 5dcc786fb5b9fab6773e13deaaa413a4ca1ea4a0
