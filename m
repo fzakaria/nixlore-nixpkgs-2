@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mdlayher" <mdlayher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytop: remove
-Date: Thu, 15 Oct 2020 02:14:15 +0000
-Message-ID: <100453.merged.1602728055@nixpkgs.nixlore.dev>
-In-Reply-To: <100453@nixpkgs.nixlore.dev>
-References: <100453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_15: 1.15.2 -> 1.15.3
+Date: Thu, 15 Oct 2020 02:26:31 +0000
+Message-ID: <100526.r508893330@nixpkgs.nixlore.dev>
+In-Reply-To: <100526@nixpkgs.nixlore.dev>
+References: <100526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100453
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100526#pullrequestreview-508893330
+X-GitHub-Login: mdlayher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d497f8b36088a79cf2d06662d4ff299622bd9136.
+Approved.
+
+Reviewed-by: mdlayher <mdlayher@users.noreply.github.com>
