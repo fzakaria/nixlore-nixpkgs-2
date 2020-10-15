@@ -1,32 +1,39 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.authlib: 0.14.3 -> 0.15.1
-Date: Thu, 15 Oct 2020 16:23:39 +0000
-Message-ID: <100616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.authlib: 0.14.3 -> 0.15.1
+Date: Thu, 15 Oct 2020 16:23:40 +0000
+Message-ID: <100616.patch.fb59082ac5c5@nixpkgs.nixlore.dev>
+In-Reply-To: <100616@nixpkgs.nixlore.dev>
+References: <100616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100616/commits/fb59082ac5c52999d4eca68f58a6564f166ed990
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream release. Mentioned in https://github.com/matrix-org/synapse/releases/tag/v1.21.2
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100616
-base-commit: 3464ccf58dbf310ce293e871bd3fe46cbb4a7229
+ pkgs/development/python-modules/authlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/authlib/default.nix b/pkgs/development/python-modules/authlib/default.nix
+index bf82d106598e..94fc7215c340 100644
+--- a/pkgs/development/python-modules/authlib/default.nix
++++ b/pkgs/development/python-modules/authlib/default.nix
+@@ -8,14 +8,14 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "0.14.3";
++  version = "0.15.1";
+   pname = "authlib";
+ 
+   src = fetchFromGitHub {
+     owner = "lepture";
+     repo = "authlib";
+     rev = "v${version}";
+-    sha256 = "0ph97j94i40jj7nc5ya8pfq0ccx023zbqpcs5hrxmib53g64k5xy";
++    sha256 = "0jh4kdi5spzhmgvq3ffz2q467hjycz3wg97f7n53rffiwd86jrh5";
+   };
+ 
+   propagatedBuildInputs = [ cryptography requests ];
