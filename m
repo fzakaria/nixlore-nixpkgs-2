@@ -1,23 +1,26 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.optparse-applicative: Fix for compgen error
-Date: Thu, 15 Oct 2020 07:49:01 +0000
-Message-ID: <100515.c708968131@nixpkgs.nixlore.dev>
-In-Reply-To: <100515@nixpkgs.nixlore.dev>
-References: <100515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agda-packages: add functional-linear-algebra library at v0.1
+Date: Thu, 15 Oct 2020 07:50:49 +0000
+Message-ID: <100466.rc505289829@nixpkgs.nixlore.dev>
+In-Reply-To: <100466.patch.c78dc9cf5be4@nixpkgs.nixlore.dev>
+References: <100466@nixpkgs.nixlore.dev> <100466.patch.c78dc9cf5be4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100515#issuecomment-708968131
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100466#discussion_r505289829
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I discovered this while working on the new Hercules CI CLI which is isn't packaged yet.
-It turns out that not so many commands use `bashCompleter`, which is the offending function. For example, `stack` implements its own path completion.
-I did find `atsfmt` which is packaged but doesn't have
+> diff --git a/pkgs/top-level/agda-packages.nix b/pkgs/top-level/agda-packages.nix
+> @@ -25,6 +25,10 @@ let
+>  
+>      cubical = callPackage ../development/libraries/agda/cubical { };
+>  
+> +    functional-linear-algebra = callPackage
+> +      ../development/libraries/agda/functional-linear-algebra { };
+> +
+>      generic = callPackage ../development/libraries/agda/generic { };
+> +
 
-    PATH=$(nix-build --expr 'let pkgs = import ./. {}; in pkgs.haskell.lib.generateOptparseApplicativeCompletion "atsfmt" pkgs.haskellPackages.ats-format')/bin:$PATH
-    PATH=$(nix-build '<nixpkgs>' -A bash)/bin:$PATH
-    source <(atsfmt --bash-completion-script $(which atsfmt))
-
-I now realize that I didn't have to call `generateOptparseApplicativeCompletion` because that only affects `nix-env -i` and `environment.systemPackages` etc. Oh well.
+I guess that extra line is accidental :sweat_smile: can you remove it?
