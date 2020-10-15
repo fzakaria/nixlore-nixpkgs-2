@@ -1,10 +1,12 @@
-From: "griff" <griff@users.noreply.github.com>
+From: "Brian Olsen" <brian@maven-group.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kresd: Fix unsupported regex
-Date: Thu, 15 Oct 2020 12:48:23 +0000
-Message-ID: <100592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kresd: Fix unsupported regex
+Date: Thu, 15 Oct 2020 12:48:24 +0000
+Message-ID: <100592.patch.ab94ea66fae3@nixpkgs.nixlore.dev>
+In-Reply-To: <100592@nixpkgs.nixlore.dev>
+References: <100592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100592/commits/ab94ea66fae3aba48151f0e2243b2317378cd128
 X-GitHub-Login: griff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +16,20 @@ Regex supported by `builtins.match` differ on Linux and Darwin
 (see NixOS/Nix#1537) and the empty match group errors on Darwin.
 But simply removing it does not change the logic in the module in any
 way.
-
-###### Motivation for this change
-
-The kresd module can't at the moment be evaluated on Darwin due to NixOS/Nix#1537 since empty match groups aren't supported there.
-
-###### Things done
-
-Simply removed empty match group since all the rest of the logic works exactly the same with or without it.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100592
-base-commit: dfc7a833698bae2bd7f03291d51405a500eb2e89
+ nixos/modules/services/networking/kresd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/kresd.nix b/nixos/modules/services/networking/kresd.nix
+index ccb34163d5f3..bdadc5970e62 100644
+--- a/nixos/modules/services/networking/kresd.nix
++++ b/nixos/modules/services/networking/kresd.nix
+@@ -10,7 +10,7 @@ let
+   mkListen = kind: addr: let
+     al_v4 = builtins.match "([0-9.]\+):([0-9]\+)" addr;
+     al_v6 = builtins.match "\\[(.\+)]:([0-9]\+)" addr;
+-    al_portOnly = builtins.match "()([0-9]\+)" addr;
++    al_portOnly = builtins.match "([0-9]\+)" addr;
+     al = findFirst (a: a != null)
+       (throw "services.kresd.*: incorrect address specification '${addr}'")
+       [ al_v4 al_v6 al_portOnly ];
