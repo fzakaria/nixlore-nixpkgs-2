@@ -1,33 +1,31 @@
-From: "pickfire" <pickfire@users.noreply.github.com>
+From: "Ivan Tham" <pickfire@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gtk3: 3.24.21 -> 3.24.23
-Date: Thu, 15 Oct 2020 17:24:45 +0000
-Message-ID: <100621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gtk3: 3.24.21 -> 3.24.23
+Date: Thu, 15 Oct 2020 17:24:46 +0000
+Message-ID: <100621.patch.0908e816dd7b@nixpkgs.nixlore.dev>
+In-Reply-To: <100621@nixpkgs.nixlore.dev>
+References: <100621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100621/commits/0908e816dd7bd3ff988342486baa4cbe8c195f3c
 X-GitHub-Login: pickfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I got build errors when packaging lxsession, maybe it needs a newer gtk3? Still building on my side so I just send a patch first.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100621
-base-commit: 7ce8117238d72bc59feca8f2c6c1769081ef8a54
+ pkgs/development/libraries/gtk/3.x.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+index bf78d15d39c6..d49f2f3c96d7 100644
+--- a/pkgs/development/libraries/gtk/3.x.nix
++++ b/pkgs/development/libraries/gtk/3.x.nix
+@@ -48,7 +48,7 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "gtk+3";
+-  version = "3.24.21";
++  version = "3.24.23";
+ 
+   outputs = [ "out" "dev" ] ++ optional withGtkDoc "devdoc";
+   outputBin = "dev";
