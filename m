@@ -1,36 +1,62 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.Mojolicious: 8.58 -> 8.63
-Date: Thu, 15 Oct 2020 13:41:32 +0000
-Message-ID: <100599.patch.098d951e4d82@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Mojolicious: 8.58 -> 8.63
+Date: Thu, 15 Oct 2020 13:41:57 +0000
+Message-ID: <100599.c709333132@nixpkgs.nixlore.dev>
 In-Reply-To: <100599@nixpkgs.nixlore.dev>
 References: <100599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100599/commits/098d951e4d824eb66339442a2bb938a594e47413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100599#issuecomment-709333132
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c816d229d2fb..f719600c9e5a 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -13105,10 +13105,10 @@ let
- 
-   Mojolicious = buildPerlPackage {
-     pname = "Mojolicious";
--    version = "8.58";
-+    version = "8.63";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-8.58.tar.gz";
--      sha256 = "0543m2g1pjm06b0yr4cffw70ki76762ria65zvrjccc2zk69pwvy";
-+      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-8.63.tar.gz";
-+      sha256 = "1nw500wi6kdyawc2aq37lnx6zfkpby3sczflh5pjz623i8nw4b66";
-     };
-     meta = {
-       homepage = "https://mojolicious.org";
+  44 packages built:
+
+- abcde
+- convos
+- perl530Packages.JSONValidator
+- perl530Packages.LinkEmbedder
+- perl530Packages.Minion
+- perl530Packages.MinionBackendSQLite
+- perl530Packages.MinionBackendmysql
+- perl530Packages.MojoIOLoopForkCall
+- perl530Packages.MojoJWT
+- perl530Packages.MojoPg
+- perl530Packages.MojoRedis
+- perl530Packages.MojoSQLite
+- perl530Packages.Mojolicious
+- perl530Packages.MojoliciousPluginAssetPack
+- perl530Packages.MojoliciousPluginGravatar
+- perl530Packages.MojoliciousPluginMail
+- perl530Packages.MojoliciousPluginOpenAPI
+- perl530Packages.MojoliciousPluginStatus
+- perl530Packages.MojoliciousPluginTextExceptions
+- perl530Packages.MojoliciousPluginWebpack
+- perl530Packages.Mojomysql
+- perl530Packages.MusicBrainz
+- perl530Packages.OpenAPIClient
+- perl532Packages.JSONValidator
+- perl532Packages.LinkEmbedder
+- perl532Packages.Minion
+- perl532Packages.MinionBackendSQLite
+- perl532Packages.MinionBackendmysql
+- perl532Packages.MojoIOLoopForkCall
+- perl532Packages.MojoJWT
+- perl532Packages.MojoPg
+- perl532Packages.MojoRedis
+- perl532Packages.MojoSQLite
+- perl532Packages.Mojolicious
+- perl532Packages.MojoliciousPluginAssetPack
+- perl532Packages.MojoliciousPluginGravatar
+- perl532Packages.MojoliciousPluginMail
+- perl532Packages.MojoliciousPluginOpenAPI
+- perl532Packages.MojoliciousPluginStatus
+- perl532Packages.MojoliciousPluginTextExceptions
+- perl532Packages.MojoliciousPluginWebpack
+- perl532Packages.Mojomysql
+- perl532Packages.MusicBrainz
+- perl532Packages.OpenAPIClient
