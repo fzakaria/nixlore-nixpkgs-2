@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ldenefle" <ldenefle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.chalice: 1.18.1 -> 1.21.1
-Date: Thu, 15 Oct 2020 11:27:47 +0000
-Message-ID: <100581.patch.ac3c6459909b@nixpkgs.nixlore.dev>
-In-Reply-To: <100581@nixpkgs.nixlore.dev>
-References: <100581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitAndTools.git-chglog: init at 0.9.1
+Date: Thu, 15 Oct 2020 11:42:14 +0000
+Message-ID: <100582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100581/commits/ac3c6459909bfc2188f5bd31608d86f23a81d287
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100582
+X-GitHub-Login: ldenefle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/chalice/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/chalice/default.nix b/pkgs/development/python-modules/chalice/default.nix
-index fb2af329ea79..f586e92f9516 100644
---- a/pkgs/development/python-modules/chalice/default.nix
-+++ b/pkgs/development/python-modules/chalice/default.nix
-@@ -22,11 +22,11 @@
- 
- buildPythonPackage rec {
-   pname = "chalice";
--  version = "1.18.1";
-+  version = "1.21.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0zb4xk9b553pnfzh8s909cixfdplqnc3nda0fjwjrryi2nxjxd6a";
-+    sha256 = "562218c5d257607fba3440e0a1d09bdac81a11536c432ad2af1e2d46f1735df4";
-   };
- 
-   checkInputs = [ watchdog pytest hypothesis mock ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100582
+base-commit: b6b09ac7ae3c3fbe7dd3d45625abe2fd650af025
