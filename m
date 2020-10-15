@@ -1,33 +1,36 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.Mojolicious: 8.58 -> 8.63
-Date: Thu, 15 Oct 2020 13:41:31 +0000
-Message-ID: <100599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.Mojolicious: 8.58 -> 8.63
+Date: Thu, 15 Oct 2020 13:41:32 +0000
+Message-ID: <100599.patch.098d951e4d82@nixpkgs.nixlore.dev>
+In-Reply-To: <100599@nixpkgs.nixlore.dev>
+References: <100599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100599/commits/098d951e4d824eb66339442a2bb938a594e47413
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/mojolicious/mojo/blob/v8.63/Changes
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100599
-base-commit: 580aede978ba53316a86c4f48990b047b0e67335
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index c816d229d2fb..f719600c9e5a 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -13105,10 +13105,10 @@ let
+ 
+   Mojolicious = buildPerlPackage {
+     pname = "Mojolicious";
+-    version = "8.58";
++    version = "8.63";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-8.58.tar.gz";
+-      sha256 = "0543m2g1pjm06b0yr4cffw70ki76762ria65zvrjccc2zk69pwvy";
++      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-8.63.tar.gz";
++      sha256 = "1nw500wi6kdyawc2aq37lnx6zfkpby3sczflh5pjz623i8nw4b66";
+     };
+     meta = {
+       homepage = "https://mojolicious.org";
