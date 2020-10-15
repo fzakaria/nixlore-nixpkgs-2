@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doas: add enablePAM option
-Date: Thu, 15 Oct 2020 00:08:37 +0000
-Message-ID: <94040.merged.1602720517@nixpkgs.nixlore.dev>
-In-Reply-To: <94040@nixpkgs.nixlore.dev>
-References: <94040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update Vulkan, SPIR-V, glslang and shaderc
+Date: Thu, 15 Oct 2020 06:53:36 +0000
+Message-ID: <94049.merged.1602744816@nixpkgs.nixlore.dev>
+In-Reply-To: <94049@nixpkgs.nixlore.dev>
+References: <94049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94040
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94049
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3e4fc94913db095a2ced32efeed9017bb36551e.
+Merged into master as 0826f2efaed5c64d3c574f87dd4dcf978207f576.
