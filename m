@@ -1,40 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nbstripout: 0.3.7 -> 0.3.9
-Date: Thu, 15 Oct 2020 05:15:57 +0000
-Message-ID: <100550.patch.51ec347e456a@nixpkgs.nixlore.dev>
-In-Reply-To: <100550@nixpkgs.nixlore.dev>
-References: <100550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.09] python3Packages.google_cloud_asset: fix build, 2.0.0 -> 2.1.0
+Date: Thu, 15 Oct 2020 05:17:59 +0000
+Message-ID: <100546.r508943073@nixpkgs.nixlore.dev>
+In-Reply-To: <100546@nixpkgs.nixlore.dev>
+References: <100546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100550/commits/51ec347e456a62bc3b531330f94da0dc85aee4b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100546#pullrequestreview-508943073
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/nbstripout/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/version-management/nbstripout/default.nix b/pkgs/applications/version-management/nbstripout/default.nix
-index 07f9b442a74a..3bea6d893341 100644
---- a/pkgs/applications/version-management/nbstripout/default.nix
-+++ b/pkgs/applications/version-management/nbstripout/default.nix
-@@ -2,7 +2,7 @@
- 
- with python.pkgs;
- buildPythonApplication rec {
--  version = "0.3.7";
-+  version = "0.3.9";
-   pname = "nbstripout";
- 
-   # Mercurial should be added as a build input but because it's a Python
-@@ -14,7 +14,7 @@ buildPythonApplication rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "13w2zhw8vrfv6637bw5ygygj1dky55fvvncz11hq0abwkkzb3wb2";
-+    sha256 = "b46dddbf78b8b137176bc72729124e378242ef9ce93af63f6e0a8c4850c972e7";
-   };
- 
-   # for some reason, darwin uses /bin/sh echo native instead of echo binary, so
+LGTM
+
+Result of nixpkgs-review pr 100546 [1](https://github.com/Mic92/nixpkgs-review)  10 packages built:
+
+- python37Packages.google-cloud-access-context-manager
+- python37Packages.google-cloud-org-policy
+- python37Packages.google_cloud_asset
+- python37Packages.google_cloud_dataproc
+- python37Packages.libcst
+- python38Packages.google-cloud-access-context-manager
+- python38Packages.google-cloud-org-policy
+- python38Packages.google_cloud_asset
+- python38Packages.google_cloud_dataproc
+- python38Packages.libcst
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
