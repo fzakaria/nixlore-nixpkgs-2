@@ -1,27 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.datamodeldict: 0.9.6 -> 0.9.7
-Date: Thu, 15 Oct 2020 21:17:28 +0000
-Message-ID: <100643.r509816192@nixpkgs.nixlore.dev>
-In-Reply-To: <100643@nixpkgs.nixlore.dev>
-References: <100643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linux_zen: 5.8.13 -> 5.9.3
+Date: Thu, 15 Oct 2020 21:20:27 +0000
+Message-ID: <100645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100643#pullrequestreview-509816192
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100645
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+###### Things done
 
-Result of nixpkgs-review pr 100643 [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python27Packages.datamodeldict
-- python37Packages.atomman
-- python37Packages.datamodeldict
-- python38Packages.atomman
-- python38Packages.datamodeldict
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100645
+base-commit: 0fb9276e51d2293f663180c233771bd38ecee932
