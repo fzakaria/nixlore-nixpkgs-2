@@ -1,25 +1,32 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.vertica-python: 0.11.0 -> 1.0.0
-Date: Thu, 15 Oct 2020 21:28:47 +0000
-Message-ID: <100631.r509822775@nixpkgs.nixlore.dev>
-In-Reply-To: <100631@nixpkgs.nixlore.dev>
-References: <100631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pynacl: 1.3.0 -> 1.4.0
+Date: Thu, 15 Oct 2020 21:34:36 +0000
+Message-ID: <100646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100631#pullrequestreview-509822775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100646
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+ordinary bump
 
-LGTM
+###### Things done
 
-Result of nixpkgs-review pr 100631 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python27Packages.vertica-python
-- python37Packages.vertica-python
-- python38Packages.vertica-python
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100646
+base-commit: 5dcc786fb5b9fab6773e13deaaa413a4ca1ea4a0
