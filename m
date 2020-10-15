@@ -1,42 +1,31 @@
-From: "upkeep-bot" <foo@bar.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: 1.50.0 -> 1.50.1
-Date: Thu, 15 Oct 2020 00:23:04 +0000
-Message-ID: <100535.patch.294b11c77193@nixpkgs.nixlore.dev>
-In-Reply-To: <100535@nixpkgs.nixlore.dev>
-References: <100535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia: Preliminary nVidia/AMD PRIME and dynamic power management support
+Date: Thu, 15 Oct 2020 01:00:41 +0000
+Message-ID: <100519.rc505104270@nixpkgs.nixlore.dev>
+In-Reply-To: <100519.rc504977418@nixpkgs.nixlore.dev>
+References: <100519@nixpkgs.nixlore.dev> <100519.rc504977418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100535/commits/294b11c77193f7c31d62b94b7f4fb48b78c9072d
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100519#discussion_r505104270
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscode.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+> @@ -183,18 +219,22 @@ in
+> [...]
+>  
+> -    services.xserver.drivers = optional primeEnabled {
+> -      name = "modesetting";
+> +    services.xserver.drivers = let
+> +    in optional primeEnabled {
+> +      name = igpuDriver;
+>        display = offloadCfg.enable;
+> +      modules = optional (igpuDriver == "amdgpu") [ pkgs.xorg.xf86videoamdgpu ];
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index 6d87551a4538..528a0496d915 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -11,8 +11,8 @@ let
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "12nrv037an4f6h8hrbmysc0lk5wm492hywa7lp64n4d308zg5567";
--    x86_64-darwin = "1z22hn2ngx2x5l9h6zsblpyzr85lyjzv2ayplscbgaa9ff52l429";
-+    x86_64-linux = "0mpb4641icr3z89y2rlh5anli40p1f48sl5xagr7h3nb5c84k10x";
-+    x86_64-darwin = "1azmc79zf72007qc1xndp9wdkd078mvqgv35hf231q7kdi6wzxcp";
-   }.${system};
- in
-   callPackage ./generic.nix rec {
-@@ -21,7 +21,7 @@ in
- 
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.50.0";
-+    version = "1.50.1";
-     pname = "vscode";
- 
-     executableName = "code" + lib.optionalString isInsiders "-insiders";
+Oh, alright I guess, but that doesn't seem to stop anyone from adding "amdgpu" into `videoDrivers` which would end up breaking it still based off what I've understood, which is probably the way most people would start to avoid to get the display working first.
+
+If I've understood correctly, an assert to make sure `amdgpu` isn't in `videoDrivers` should be added if someone uses `PRIME`.
+
+It's not that Intel users can't choose the intel xf86video driver, but the docs explicitly state that it's for modesetting, so it probably wouldn't work anyway if they chose to use the old driver. Though the Arch wiki states AMD GPU's are supported based off the docs, the link doesn't seem to show any proof of that (unless amdgpu implements modesetting but as it's own driver in which case it would be implied).
