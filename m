@@ -1,32 +1,58 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pynacl: 1.3.0 -> 1.4.0
-Date: Thu, 15 Oct 2020 21:34:36 +0000
-Message-ID: <100646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pynacl: 1.3.0 -> 1.4.0
+Date: Thu, 15 Oct 2020 21:34:37 +0000
+Message-ID: <100646.patch.fb806765e33e@nixpkgs.nixlore.dev>
+In-Reply-To: <100646@nixpkgs.nixlore.dev>
+References: <100646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100646/commits/fb806765e33ef7a9ebbdb7d88081034542cb5087
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ordinary bump
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100646
-base-commit: 5dcc786fb5b9fab6773e13deaaa413a4ca1ea4a0
+ pkgs/development/python-modules/pynacl/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pynacl/default.nix b/pkgs/development/python-modules/pynacl/default.nix
+index 78fe9672a8b4..5ce85acc194e 100644
+--- a/pkgs/development/python-modules/pynacl/default.nix
++++ b/pkgs/development/python-modules/pynacl/default.nix
+@@ -10,12 +10,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "pynacl";
+-  version = "1.3.0";
++  version = "1.4.0";
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "PyNaCl";
+-    sha256 = "0c6100edd16fefd1557da078c7a31e7b7d7a52ce39fdca2bec29d4f7b6e7600c";
++    sha256 = "01b56hxrbif3hx8l6rwz5kljrgvlbj7shmmd2rjh0hn7974a5sal";
+   };
+ 
+   checkInputs = [ pytest hypothesis_4 ];
+@@ -24,20 +24,10 @@ buildPythonPackage rec {
+ 
+   SODIUM_INSTALL = "system";
+ 
+-  # fixed in next release 1.3.0+
+-  # https://github.com/pyca/pynacl/pull/480
+-  postPatch = ''
+-    substituteInPlace tests/test_bindings.py \
+-      --replace "average_size=128," ""
+-  '';
+-
+   checkPhase = ''
+     py.test
+   '';
+ 
+-  # https://github.com/pyca/pynacl/issues/550
+-  PYTEST_ADDOPTS = "-k 'not test_wrong_types'";
+-
+   meta = with stdenv.lib; {
+     maintainers = with maintainers; [ va1entin ];
+     description = "Python binding to the Networking and Cryptography (NaCl) library";
