@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vcstool: 0.2.9 -> 0.2.14
-Date: Thu, 15 Oct 2020 06:28:00 +0000
-Message-ID: <100556.patch.faa11aa23e57@nixpkgs.nixlore.dev>
-In-Reply-To: <100556@nixpkgs.nixlore.dev>
-References: <100556@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.pgocaml:_4.0_=E2=86=92_4.2.2?=
+Date: Thu, 15 Oct 2020 06:39:45 +0000
+Message-ID: <100557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100556/commits/faa11aa23e5773d1216a6dc620703b4be5feece7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100557
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/vcstool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/vcstool/default.nix b/pkgs/development/tools/vcstool/default.nix
-index 9657543e0c70..f86e2857feea 100644
---- a/pkgs/development/tools/vcstool/default.nix
-+++ b/pkgs/development/tools/vcstool/default.nix
-@@ -5,11 +5,11 @@ with python3Packages;
- 
- buildPythonApplication rec {
-   pname = "vcstool";
--  version = "0.2.9";
-+  version = "0.2.14";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1lb0j120sj76swi702ah6ryn770m1y7gh69237zxpyh897pn5paa";
-+    sha256 = "c51300f074ea9c5da162ed8f3bc354c3fd69564895fee90abf1e1bd525919f2b";
-   };
- 
-   propagatedBuildInputs = [ pyyaml setuptools ];
+Use dune 2.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- x ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100557
+base-commit: 6084c2e8749717c481a627ae76fc5871c2320ece
