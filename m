@@ -1,71 +1,33 @@
-From: "Zak B. Elep" <zakame@zakame.net>
+From: "trepetti" <trepetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] perlPackages.FutureAsyncAwait: init at 0.44
-Date: Thu, 15 Oct 2020 22:25:33 +0000
-Message-ID: <100652.patch.86e486a890f2@nixpkgs.nixlore.dev>
-In-Reply-To: <100652@nixpkgs.nixlore.dev>
-References: <100652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marker: init at 2020.04.04
+Date: Thu, 15 Oct 2020 22:29:04 +0000
+Message-ID: <100653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100652/commits/86e486a890f27ed752674040a4495fbaa2dcad4a
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100653
+X-GitHub-Login: trepetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dependencies:
-perlPackages.XSParseSublike: init at 0.10
----
- pkgs/top-level/perl-packages.nix | 33 ++++++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f719600c9e5a..666b2121d600 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -8300,6 +8300,23 @@ let
-     };
-   };
- 
-+  FutureAsyncAwait = buildPerlModule {
-+    pname = "Future-AsyncAwait";
-+    version = "0.44";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/P/PE/PEVANS/Future-AsyncAwait-0.44.tar.gz";
-+      sha256 = "131825164614ede6a49df4566e730c4cc22e3129796039b9360fa551701413fe";
-+    };
-+    buildInputs = [ TestRefcount ];
-+    propagatedBuildInputs = [ Future XSParseSublike ];
-+    perlPreHook = stdenv.lib.optionalString stdenv.isDarwin "export LD=$CC";
-+    meta = {
-+      description = "Deferred subroutine syntax for futures";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+      maintainers = [ maintainers.zakame ];
-+    };
-+  };
-+
-   GamesSolitaireVerify = buildPerlModule {
-     pname = "Games-Solitaire-Verify";
-     version = "0.2403";
-@@ -22848,6 +22865,22 @@ let
-     };
-   };
- 
-+  XSParseSublike = buildPerlModule {
-+    pname = "XS-Parse-Sublike";
-+    version = "0.10";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/P/PE/PEVANS/XS-Parse-Sublike-0.10.tar.gz";
-+      sha256 = "99a1bdda3ffa67514adb6aa189c902fa78dca41d778a42ae7079f604a045ac43";
-+    };
-+    buildInputs = [ TestFatal ];
-+    perlPreHook = stdenv.lib.optionalString stdenv.isDarwin "export LD=$CC";
-+    meta = {
-+      description = "XS functions to assist in parsing sub-like syntax";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+      maintainers = [ maintainers.zakame ];
-+    };
-+  };
-+
-   XXX = buildPerlPackage {
-     pname = "XXX";
-     version = "0.35";
+Add Marker, a GTK3-based markdown editor for Linux desktops.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100653
+base-commit: 066bf7dd5d1388deedef8b66095f766582c8fbcf
