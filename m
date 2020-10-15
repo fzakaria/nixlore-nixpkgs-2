@@ -1,15 +1,45 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-wide: rename nixos-rebuild to nixos-config
-Date: Thu, 15 Oct 2020 15:05:25 +0000
-Message-ID: <100578.c709388512@nixpkgs.nixlore.dev>
-In-Reply-To: <100578@nixpkgs.nixlore.dev>
-References: <100578@nixpkgs.nixlore.dev>
+Subject: Stripe CLI
+Date: Thu, 15 Oct 2020 15:07:15 +0000
+Message-ID: <100609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100578#issuecomment-709388512
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100609
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another argument is that it's important to keep backward-compatibility. What `slnos` did is great but they has less users so they don't have to worry about keeping back-compat as much as we do.
+**Project description**
+
+The Stripe CLI helps you build, test, and manage your Stripe integration right from the terminal.
+
+**Metadata**
+
+* homepage URL: https://stripe.com/docs/stripe-cli
+* source URL: https://github.com/stripe/stripe-cli/
+* license: Apache
+* platforms: unix, linux, darwin
+
+
+I already made this, and it seemed to be good enough for my purposes:
+
+```
+  stripeCli =
+    let
+      src = builtins.fetchurl {
+        url = "https://github.com/stripe/stripe-cli/releases/download/v1.5.3/stripe_1.5.3_linux_x86_64.tar.gz";
+        sha256 = "sha256:0hbiv043h00n4xhzs1hbvgn7z1v91mb8djbd51qmbm12ab9qdr6c";
+      };
+    in
+      pkgs.stdenv.mkDerivation {
+        name = "stripe-cli";
+        buildCommand = ''
+          mkdir -p $out/bin
+          tar xvzf ${src} --directory $out/bin
+        '';
+      };
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/100609
