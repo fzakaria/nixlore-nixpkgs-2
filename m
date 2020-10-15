@@ -1,38 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.enamlx: 0.4.1 -> 0.4.3
-Date: Thu, 15 Oct 2020 12:57:36 +0000
-Message-ID: <100596.patch.02c3e07e4d5d@nixpkgs.nixlore.dev>
-In-Reply-To: <100596@nixpkgs.nixlore.dev>
-References: <100596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-wide: rename nixos-rebuild to nixos-config
+Date: Thu, 15 Oct 2020 13:02:45 +0000
+Message-ID: <100578.c709309827@nixpkgs.nixlore.dev>
+In-Reply-To: <100578@nixpkgs.nixlore.dev>
+References: <100578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100596/commits/02c3e07e4d5dfaea70eb15dc3d673d95a1017afe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100578#issuecomment-709309827
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/enamlx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I don't see #54188 realistically being adopted. It's trying to reach for perfection and opens a lot of rabbit holes. There is a reason why it's been open for 1.5 years.
 
-diff --git a/pkgs/development/python-modules/enamlx/default.nix b/pkgs/development/python-modules/enamlx/default.nix
-index dbf54aac40ed..a9cfafa020e2 100644
---- a/pkgs/development/python-modules/enamlx/default.nix
-+++ b/pkgs/development/python-modules/enamlx/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "enamlx";
--  version = "0.4.1";
-+  version = "0.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "frmdstryr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0yh7bw9ibk758bym5w2wk7sifghf1hkxa8sd719q8nsz279cpfc0";
-+    sha256 = "1rlrx3cw6h1zl9svnqbzwdfy8469qa1y7w6576lbhdwpfhpipscy";
-   };
- 
-   propagatedBuildInputs = [
+`nixos-config` is essentially operating on the nixos configuration so semantically has a meaning. The system is being built from that configuration. What does `nixos-rebuild` mean?
+
+Another example is `nixos-config edit` which also makes more sense.
+
+What we could do in a future PR is introduce a `nixos` command dispatcher. This would allow to make all the commands more discoverable and introduce aliases. `nixos option`, `nixos version`, ... While still keeping backward-compatibility.
