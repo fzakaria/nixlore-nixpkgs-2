@@ -1,65 +1,161 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llvmPackages_10: cross-compilation support
-Date: Thu, 15 Oct 2020 09:53:52 +0000
-Message-ID: <100574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages_10: cross-compilation support
+Date: Thu, 15 Oct 2020 09:53:53 +0000
+Message-ID: <100574.patch.0fabc58f716a@nixpkgs.nixlore.dev>
+In-Reply-To: <100574@nixpkgs.nixlore.dev>
+References: <100574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100574/commits/0fabc58f716ad53e9c32f82b894aab5d0fcad37a
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-Cross compilation of clang 10. Ultimately to make bootstrap tools for platforms that use clang in their stdenv.
-
-Tested building on `x86_64-linux` with
-```
-nix-build \
-  --keep-going \
-  --argstr crossSystem aarch64-linux \
-  -A llvmPackages_10.llvm \
-  -A llvmPackages_10.lld \
-  -A llvmPackages_10.compiler-rt \
-  -A llvmPackages_10.libcxx \
-  -A llvmPackages_10.libcxxabi \
-  -A llvmPackages_10.clang-unwrapped \
-  -A pkgsCross.wasi32.hello
-```
-Note that presently I can't test the following due to a build cycle in gcc:
-```
-cycle detected in the references of '/nix/store/dkc8jicyd1pibg3hfgasbnvl6schw9da-gcc-debug-9.3.0-aarch64-unknown-linux-gnu-lib' from '/nix/store/nv8nb53m5ypywdgjh6b38pxi0klncgls-gcc-debug-9.3.0-aarch64-unknown-linux-gnu'
-```
-```sh
-nix-build \
-  --argstr crossSystem aarch64-linux \
-  -A llvmPackages_10.clang \
-  -A llvmPackages_10.libcxxClang
-```
-Note that while it's possible to build a wrapper, the wrapper uses the build platform's shell so I was unable to test it.
-
-Some interesting points:
- - `clang-tblgen` doesn't seem to have an install rule within clang, which suggests it's never meant to be installed. To export it without altering the interface I added a `tablegen` output.
- - `llvm-config` is installed by llvm to work a bit like `pkg-config` and help locate components of llvm. Installing the native version to a different output didn't work, since it assumes it's installed alongside llvm. I made up the name `llvm-config-native` to avoid a conflict, but I'm hoping there's a nicer way to do this. The two versions here are:
-    -  the installed version, which runs on the host platform, installed by cmake as `llvm-config`. This tool is probably never used when building with nixpkgs.
-    - the "NATIVE" version, which runs on the build platform, installed in `postInstall` as `llvm-config-native`. This is required for the `lld` and `clang` builds.
- - I don't see why `lld` would be required to build clang so I removed it. The build didn't fail, but I don't have a strong argument as for why it should or should not be included.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100574
-base-commit: 10fafe2125bab693fcbccd8f0cd480cee219b040
+ .../compilers/llvm/10/clang/default.nix         | 14 +++++++++++---
+ pkgs/development/compilers/llvm/10/default.nix  |  1 -
+ pkgs/development/compilers/llvm/10/lld.nix      |  6 ++++++
+ pkgs/development/compilers/llvm/10/llvm.nix     | 17 +++++++++++++++++
+ pkgs/top-level/all-packages.nix                 |  2 +-
+ 5 files changed, 35 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/10/clang/default.nix b/pkgs/development/compilers/llvm/10/clang/default.nix
+index fef7720d726d..d6820f7af028 100644
+--- a/pkgs/development/compilers/llvm/10/clang/default.nix
++++ b/pkgs/development/compilers/llvm/10/clang/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, fetch, cmake, libxml2, llvm, version, clang-tools-extra_src, python3, lld
++{ stdenv, fetch, cmake, libxml2, llvm, version, clang-tools-extra_src, python3
++, buildPackages
+ , fixDarwinDylibNames
+ , enableManpages ? false
+ }:
+@@ -18,7 +19,7 @@ let
+       mv clang-tools-extra-* $sourceRoot/tools/extra
+     '';
+ 
+-    nativeBuildInputs = [ cmake python3 lld ]
++    nativeBuildInputs = [ cmake python3 ]
+       ++ stdenv.lib.optional enableManpages python3.pkgs.sphinx
+       ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
+ 
+@@ -34,6 +35,10 @@ let
+       "-DSPHINX_OUTPUT_MAN=ON"
+       "-DSPHINX_OUTPUT_HTML=OFF"
+       "-DSPHINX_WARNINGS_AS_ERRORS=OFF"
++    ] ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++      "-DLLVM_CONFIG_PATH=${llvm}/bin/llvm-config-native"
++      "-DLLVM_TABLEGEN_EXE=${buildPackages.llvm_10}/bin/llvm-tblgen"
++      "-DCLANG_TABLEGEN=${buildPackages.llvmPackages_10.clang-unwrapped.tablegen}/bin/clang-tblgen"
+     ];
+ 
+     patches = [
+@@ -56,7 +61,7 @@ let
+         --replace "NOT HAVE_CXX_ATOMICS64_WITHOUT_LIB" FALSE
+     '';
+ 
+-    outputs = [ "out" "lib" "python" ];
++    outputs = [ "out" "lib" "python" "tablegen" ];
+ 
+     # Clang expects to find LLVMgold in its own prefix
+     postInstall = ''
+@@ -80,6 +85,9 @@ let
+       fi
+       mv $out/share/clang/*.py $python/share/clang
+       rm $out/bin/c-index-test
++
++      mkdir -p $tablegen/bin
++      cp bin/clang-tblgen $tablegen/bin
+     '';
+ 
+     enableParallelBuilding = true;
+diff --git a/pkgs/development/compilers/llvm/10/default.nix b/pkgs/development/compilers/llvm/10/default.nix
+index 3d2cb3544b9f..d473ea893f78 100644
+--- a/pkgs/development/compilers/llvm/10/default.nix
++++ b/pkgs/development/compilers/llvm/10/default.nix
+@@ -34,7 +34,6 @@ let
+     llvm = callPackage ./llvm.nix { };
+ 
+     clang-unwrapped = callPackage ./clang {
+-      inherit (tools) lld;
+       inherit clang-tools-extra_src;
+     };
+ 
+diff --git a/pkgs/development/compilers/llvm/10/lld.nix b/pkgs/development/compilers/llvm/10/lld.nix
+index 5d513462820e..dfe2785fea24 100644
+--- a/pkgs/development/compilers/llvm/10/lld.nix
++++ b/pkgs/development/compilers/llvm/10/lld.nix
+@@ -1,4 +1,5 @@
+ { stdenv
++, buildPackages
+ , fetch
+ , cmake
+ , libxml2
+@@ -15,6 +16,11 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ llvm libxml2 ];
+ 
++  cmakeFlags = stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++    "-DLLVM_TABLEGEN_EXE=${buildPackages.llvm_10}/bin/llvm-tblgen"
++    "-DLLVM_CONFIG_PATH=${llvm}/bin/llvm-config-native"
++  ];
++
+   outputs = [ "out" "dev" ];
+ 
+   enableParallelBuilding = true;
+diff --git a/pkgs/development/compilers/llvm/10/llvm.nix b/pkgs/development/compilers/llvm/10/llvm.nix
+index 7394d4033d21..0967d9c74cb1 100644
+--- a/pkgs/development/compilers/llvm/10/llvm.nix
++++ b/pkgs/development/compilers/llvm/10/llvm.nix
+@@ -19,6 +19,7 @@
+   || stdenv.isAarch32 # broken for the armv7l builder
+ )
+ , enablePolly ? true
++, pkgsBuildBuild
+ }:
+ 
+ let
+@@ -121,6 +122,19 @@ in stdenv.mkDerivation (rec {
+   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+     "-DCMAKE_CROSSCOMPILING=True"
+     "-DLLVM_TABLEGEN=${buildPackages.llvm_10}/bin/llvm-tblgen"
++    (
++      let
++        nativeCC = pkgsBuildBuild.stdenv.cc;
++        nativeBintools = nativeCC.bintools.bintools;
++        nativeToolchainFlags = [
++          "-DCMAKE_C_COMPILER=${nativeCC}/bin/${nativeCC.targetPrefix}cc"
++          "-DCMAKE_CXX_COMPILER=${nativeCC}/bin/${nativeCC.targetPrefix}c++"
++          "-DCMAKE_AR=${nativeBintools}/bin/${nativeBintools.targetPrefix}ar"
++          "-DCMAKE_STRIP=${nativeBintools}/bin/${nativeBintools.targetPrefix}strip"
++          "-DCMAKE_RANLIB=${nativeBintools}/bin/${nativeBintools.targetPrefix}ranlib"
++        ];
++      in "-DCROSS_TOOLCHAIN_FLAGS_NATIVE:list=${lib.concatStringsSep ";" nativeToolchainFlags}"
++    )
+   ];
+ 
+   postBuild = ''
+@@ -148,6 +162,9 @@ in stdenv.mkDerivation (rec {
+       --replace "\''${_IMPORT_PREFIX}/lib/libLLVM.dylib" "$lib/lib/libLLVM.dylib"
+     ln -s $lib/lib/libLLVM.dylib $lib/lib/libLLVM-${shortVersion}.dylib
+     ln -s $lib/lib/libLLVM.dylib $lib/lib/libLLVM-${release_version}.dylib
++  ''
++  + optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
++    cp NATIVE/bin/llvm-config $out/bin/llvm-config-native
+   '';
+ 
+   doCheck = stdenv.isLinux && (!stdenv.isx86_32);
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 816a4657a252..193a22b0d535 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9808,7 +9808,7 @@ in
+   llvmPackages_10 = callPackage ../development/compilers/llvm/10 {
+     inherit (stdenvAdapters) overrideCC;
+     buildLlvmTools = buildPackages.llvmPackages_10.tools;
+-    targetLlvmLibraries = targetPackages.llvmPackages_10.libraries;
++    targetLlvmLibraries = targetPackages.llvmPackages_10.libraries or llvmPackages_10.libraries;
+   };
+ 
+   llvmPackages_11 = callPackage ../development/compilers/llvm/11 ({
