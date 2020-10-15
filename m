@@ -1,31 +1,66 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tiv: init at 1.1.0
-Date: Thu, 15 Oct 2020 12:08:29 +0000
-Message-ID: <100585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tiv: init at 1.1.0
+Date: Thu, 15 Oct 2020 12:08:30 +0000
+Message-ID: <100585.patch.5ff62a94f2a1@nixpkgs.nixlore.dev>
+In-Reply-To: <100585@nixpkgs.nixlore.dev>
+References: <100585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100585/commits/5ff62a94f2a188d47de3a89b827e1c228974a019
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100585
-base-commit: c1cc2459344ca3ebd224f51d2d1a08368de68ce0
+ pkgs/applications/misc/tiv/default.nix | 27 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/misc/tiv/default.nix
+
+diff --git a/pkgs/applications/misc/tiv/default.nix b/pkgs/applications/misc/tiv/default.nix
+new file mode 100644
+index 000000000000..3790a9fdd069
+--- /dev/null
++++ b/pkgs/applications/misc/tiv/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchFromGitHub, imagemagick }:
++
++stdenv.mkDerivation rec {
++  pname = "tiv";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "stefanhaustein";
++    repo = "TerminalImageViewer";
++    rev = "v${version}";
++    sha256 = "17zqbwj2imk6ygyc142mw6v4fh7h4rd5vzn5wxr9gs0g8qdc6ixn";
++  };
++
++  buildInputs = [ imagemagick ];
++
++  makeFlags = [ "prefix=$(out)" ];
++
++  preConfigure = "cd src/main/cpp";
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/stefanhaustein/TerminalImageViewer";
++    description = "Small C++ program to display images in a (modern) terminal using RGB ANSI codes and unicode block graphics characters";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ magnetophon ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b5e96c702485..1a4d7de7d192 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7433,6 +7433,8 @@ in
+ 
+   tio = callPackage ../tools/misc/tio { };
+ 
++  tiv = callPackage ../applications/misc/tiv { };
++
+   tldr = callPackage ../tools/misc/tldr { };
+ 
+   tldr-hs = haskellPackages.tldr;
