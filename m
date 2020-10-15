@@ -1,40 +1,67 @@
-From: "wilsonehusin" <wilsonehusin@users.noreply.github.com>
+From: "Wilson E. Husin" <wilsonehusin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sonobuoy: 0.16.1 -> 0.19.1
-Date: Thu, 15 Oct 2020 01:23:56 +0000
-Message-ID: <100537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Sonobuoy 0.16.1 -> 0.19.0
+Date: Thu, 15 Oct 2020 01:23:57 +0000
+Message-ID: <100537.patch.ae34d2e1fd21@nixpkgs.nixlore.dev>
+In-Reply-To: <100537@nixpkgs.nixlore.dev>
+References: <100537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100537/commits/ae34d2e1fd21944dbe184da7f6d2ecd011e5a32b
 X-GitHub-Login: wilsonehusin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- Updating Sonobuoy to the latest version
-    - Sonobuoy adopted Go modules and therefore this needs to be built with `buildGoModule`
-    - Updated repository path as well, referring `vmware-tanzu` instead of `heptio` ([context captured here](https://github.com/NixOS/nixpkgs/pull/70904#issuecomment-557298005))
-- Adding myself to maintainer for this package
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Notice to other maintainers
-cc: @carlosdagos @saschagrunert
-
-This is my first time contributing to `nixpkgs`. Happy to assist more to ease this update, though if it's anything of the above I'd like to have some references 😃
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100537
-base-commit: ae2630c96a6a355213a45381301b451a5f30a32b
+ .../networking/cluster/sonobuoy/default.nix    | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/sonobuoy/default.nix b/pkgs/applications/networking/cluster/sonobuoy/default.nix
+index 32dbced0a461..c111f7eccfee 100644
+--- a/pkgs/applications/networking/cluster/sonobuoy/default.nix
++++ b/pkgs/applications/networking/cluster/sonobuoy/default.nix
+@@ -1,13 +1,13 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub }:
+ 
+ # SHA of ${version} for the tool's help output
+-let rev = "c9c2a461cd3397909fe6e45ff71836347ef89fd8";
++let rev = "e03f9ee353717ccc5f58c902633553e34b2fe46a";
+ in
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "sonobuoy";
+-  version = "0.16.1";
++  version = "0.19.0";
+ 
+-  goPackagePath = "github.com/heptio/sonobuoy";
++  goPackagePath = "github.com/vmware-tanzu/sonobuoy";
+ 
+   buildFlagsArray =
+     let t = goPackagePath;
+@@ -19,12 +19,16 @@ buildGoPackage rec {
+     '';
+ 
+   src = fetchFromGitHub {
+-    sha256 = "14qc5a7jbr403wjpk6pgpb94i72yx647sg9srz07q6drq650kyfv";
++    sha256 = "1gw58a30akidk15wk8kk7f8lsyqr1q180j6fzr4462ahwxdbjgkr";
+     rev = "v${version}";
+     repo = "sonobuoy";
+     owner = "vmware-tanzu";
+   };
+ 
++  vendorSha256 = "1kxzd4czv8992y7y47la5jjrbhk76sxcj3v5sx0k4xplgki7np6i";
++
++  subPackages = [ "." ];
++
+   meta = with lib; {
+     description = ''
+       Diagnostic tool that makes it easier to understand the
+@@ -38,6 +42,6 @@ buildGoPackage rec {
+ 
+     homepage = "https://sonobuoy.io";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ carlosdagos saschagrunert ];
++    maintainers = with maintainers; [ carlosdagos saschagrunert wilsonehusin ];
+   };
+ }
