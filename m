@@ -1,13 +1,13 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Restructure acme module
-Date: Thu, 15 Oct 2020 14:19:10 +0000
-Message-ID: <91121.rc505581190@nixpkgs.nixlore.dev>
+Date: Thu, 15 Oct 2020 14:22:03 +0000
+Message-ID: <91121.rc505583586@nixpkgs.nixlore.dev>
 In-Reply-To: <91121.rc505299488@nixpkgs.nixlore.dev>
 References: <91121@nixpkgs.nixlore.dev> <91121.rc505299488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#discussion_r505581190
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#discussion_r505583586
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    -----END CERTIFICATE-----
 > -  '';
 
-`preferLocalBuild` is only a hint, it won't be respected e.g. if `max-jobs` is 0 or the derivation's `system` doesn't match the local one. It also won't apply on hydra. Either embedding the certs as before (maybe we can put them in separate files to reduce the visual noise?) or somehow forcing determinism in the generation (which would be very reasonable for the tooling not to support) would be a solution.
+Ok that's good to know. Putting them in separate files in the repo sounds like a good solution. I'll do that tonight, and I'll keep the minica based generator there as a solution for generating the SSL certs incase they must be regenerated in the future.
