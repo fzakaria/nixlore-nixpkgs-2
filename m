@@ -1,31 +1,40 @@
-From: "vidbina" <vidbina@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghorg: init at 1.4.0
-Date: Thu, 15 Oct 2020 20:16:35 +0000
-Message-ID: <100350.rc505812829@nixpkgs.nixlore.dev>
-In-Reply-To: <100350.rc503602476@nixpkgs.nixlore.dev>
-References: <100350@nixpkgs.nixlore.dev> <100350.rc503602476@nixpkgs.nixlore.dev>
+Subject: Re: When installing xetex (in TeXLive) the font cache is not initialized properly
+Date: Thu, 15 Oct 2020 20:17:51 +0000
+Message-ID: <100086.c709567631@nixpkgs.nixlore.dev>
+In-Reply-To: <100086@nixpkgs.nixlore.dev>
+References: <100086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100350#discussion_r505812829
-X-GitHub-Login: vidbina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100086#issuecomment-709567631
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/ghorg/default.nix b/pkgs/applications/version-management/git-and-tools/ghorg/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "gabrie30";
-> +    repo = "ghorg";
-> +    rev = "${version}";
-> +    sha256 = "0diwndkckv6fga45j9zngizycn5m71r67cziv0zrx6c66ssbj49w";
-> +  };
-> +
+@Mathnerd314 this is most amusing and has saved my day!
 
-Thanks for pointing out the `vendorSha256` bit, @AndersonTorres. I wasn't even aware of this.
+For the context, I'm using `nix` to build a LaTeX project, so I had a `default.nix` file with `mkDerivation` which would just produce a `pdf` file. I found a `makeFontsConf` function in `nixpkgs`, so the final modification required was:
 
-It seems like project authors can choose a [vendoring approach](https://golang.org/ref/mod#vendoring) that works for them. Some go packages in nixpkgs also don't list `vendorSha256` and based on pkgs/development/go-modules/generic/default.nix vendorSha256 is allowed to be null (default) if there already is a vendor directory within the source. Do I have to set `deleteVendor = true` in order to deal with the existence of a vendor directory for this particular project and retrieve the vendored packages during build?
+```nix
+# ...
+let
+  myTexlive = with pkgs.texlive; (
+    combine { /* ... */ }
+  );
+  fontsConf = pkgs.makeFontsConf {
+    fontDirectories = [ 
+      "${myTexlive}/share/texmf/"
+    ];
+  };
+in
+{
+  myPdf = stdenv.mkDerivation {
+    # ...
+    buildInputs = [ myTexlive ];
+    FONTCONFIG_FILE = fontsConf; # this sets an environment variable visible in buildPhase
+    # ...
+    };
+}
 
-On my setup, I managed to build the ghorg package, and I'm still very much of a noob at times, so some guidance towards a solution would be greatly appreciated.
+```
