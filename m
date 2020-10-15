@@ -1,33 +1,39 @@
-From: "olynch" <olynch@users.noreply.github.com>
+From: "Owen Lynch" <root@owenlynch.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inkscape: add option for extra python packages
-Date: Thu, 15 Oct 2020 08:15:46 +0000
-Message-ID: <100565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inkscape: add option for extra python packages
+Date: Thu, 15 Oct 2020 08:15:47 +0000
+Message-ID: <100565.patch.c76cf6a127f9@nixpkgs.nixlore.dev>
+In-Reply-To: <100565@nixpkgs.nixlore.dev>
+References: <100565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100565/commits/c76cf6a127f9d30e0c79319404295a65f2130ce8
 X-GitHub-Login: olynch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Certain inkscape extensions (particularly textext) need extra python packages, and this allows inkscape to be built with these extra packages.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100565
-base-commit: a5aebef73b5c773a598d2748cf4819de24081bb4
+ pkgs/applications/graphics/inkscape/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
+index 810b19ba90a6..f923b6646418 100644
+--- a/pkgs/applications/graphics/inkscape/default.nix
++++ b/pkgs/applications/graphics/inkscape/default.nix
+@@ -4,6 +4,7 @@
+ , cairo
+ , cmake
+ , double-conversion
++, extraPythonPackages ? (pk: [])
+ , fetchurl
+ , gettext
+ , gdl
+@@ -46,7 +47,7 @@ let
+       numpy
+       lxml
+       scour
+-    ]);
++    ] ++ extraPythonPackages ps);
+ in
+ stdenv.mkDerivation rec {
+   pname = "inkscape";
