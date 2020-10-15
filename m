@@ -1,31 +1,17 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "dnr" <dnr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdesktop: 2.3.0 -> 2.4.3 and enable webrtc
-Date: Thu, 15 Oct 2020 18:40:20 +0000
-Message-ID: <100450.rc505761436@nixpkgs.nixlore.dev>
-In-Reply-To: <100450.rc505308310@nixpkgs.nixlore.dev>
-References: <100450@nixpkgs.nixlore.dev> <100450.rc505308310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam_mount: add pamMount attribute to users
+Date: Thu, 15 Oct 2020 19:14:46 +0000
+Message-ID: <100554.c709537034@nixpkgs.nixlore.dev>
+In-Reply-To: <100554@nixpkgs.nixlore.dev>
+References: <100554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100450#discussion_r505761436
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100554#issuecomment-709537034
+X-GitHub-Login: dnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  '';
-> +
-> +  nativeBuildInputs = [ cmake ninja yasm ];
-> +
-> +  buildInputs = [ pkg-config libjpeg openssl libopus ffmpeg alsaLib libpulseaudio ];
-> +
-> +  postInstall = ''
-> +    ln -s $src/src $out/include
+FYI, there's no real change here at the PAM level, and the PAM module this affects is not part of the standard set. This module (and the changes to PAM config files themselves) is enabled under exactly the same conditions as before (i.e. `security.pam.mount.enable = true`). It's just a more flexible way of passing parameters to it. But feel free to nitpick, this is my first change to NixOS.
 
-@jtojnar 
-> Could we copy them to $dev output?
-
-This derivation itself is a static library. It can only be used for development.
-I think there's no need to separate $out and $dev.
+I was wondering about making that more implicit: for example, automatically turning on `security.pam.mount.enable` when any user has a `pamMount` or `cryptHomeLuks` attribute. Is that the sort of thing that is considered a good idea in NixOS or is better to be explicit?
