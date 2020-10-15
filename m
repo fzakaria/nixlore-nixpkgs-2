@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vim: configurable vim package
-Date: Thu, 15 Oct 2020 08:55:16 +0000
-Message-ID: <100132.merged.1602752116@nixpkgs.nixlore.dev>
-In-Reply-To: <100132@nixpkgs.nixlore.dev>
-References: <100132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_14: 1.14.9 -> 1.14.10
+Date: Thu, 15 Oct 2020 09:00:11 +0000
+Message-ID: <100527.merged.1602752411@nixpkgs.nixlore.dev>
+In-Reply-To: <100527@nixpkgs.nixlore.dev>
+References: <100527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100132
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100527
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17bcc043f0ad9e7e8a0025bfc816e84126ff2d97.
+Merged into master as 4f282b19bdfbc110ccd3613731b58b834e96caf4.
