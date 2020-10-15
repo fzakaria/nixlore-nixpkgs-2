@@ -1,67 +1,91 @@
 From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.google-cloud-org-policy: init at 0.1.2
-Date: Thu, 15 Oct 2020 04:57:55 +0000
-Message-ID: <100546.patch.949ab38d5a84@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.libcst: 0.3.12 -> 0.3.13
+Date: Thu, 15 Oct 2020 04:57:56 +0000
+Message-ID: <100546.patch.954377bf6bc9@nixpkgs.nixlore.dev>
 In-Reply-To: <100546@nixpkgs.nixlore.dev>
 References: <100546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100546/commits/949ab38d5a84d82c5fdac11c47479e6093a51700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100546/commits/954377bf6bc994c18d43b3c891e2538cc00cdc60
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c9c4730f1118c50649a505ac23f4732ff321be50)
+(cherry picked from commit 80b03e4045ae3cf3c438d4eb3758424f44050b96)
 ---
- .../google-cloud-org-policy/default.nix       | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/google-cloud-org-policy/default.nix
+ .../python-modules/libcst/default.nix         | 55 +++++++++++--------
+ 1 file changed, 31 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-org-policy/default.nix b/pkgs/development/python-modules/google-cloud-org-policy/default.nix
-new file mode 100644
-index 000000000000..39cc0dc9c24b
---- /dev/null
-+++ b/pkgs/development/python-modules/google-cloud-org-policy/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildPythonPackage, fetchPypi, pythonOlder, google_api_core }:
+diff --git a/pkgs/development/python-modules/libcst/default.nix b/pkgs/development/python-modules/libcst/default.nix
+index 5f4fec2612a0..e0ea0e332af6 100644
+--- a/pkgs/development/python-modules/libcst/default.nix
++++ b/pkgs/development/python-modules/libcst/default.nix
+@@ -1,36 +1,43 @@
+-{ stdenv
+-, buildPythonPackage
+-, fetchPypi
+-, typing-inspect
+-, pyyaml
+-, isPy3k
+-}:
++{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder, black, isort
++, pytestCheckHook, pyyaml, typing-extensions, typing-inspect }:
+ 
+ buildPythonPackage rec {
+   pname = "libcst";
+-  version = "0.3.12";
++  version = "0.3.13";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1zgwxdbhz2ljl0yzbrn1f4f464rjphx0j6r4qq0csax3m4wp50x1";
++  # Some files for tests missing from PyPi
++  # https://github.com/Instagram/LibCST/issues/331
++  src = fetchFromGitHub {
++    owner = "instagram";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0pbddjrsqj641mr6zijk2phfn15dampbx268zcws4bhhhnrxlj65";
+   };
+ 
+-  # The library uses type annotation syntax.
+-  disabled = !isPy3k;
++  disabled = pythonOlder "3.6";
+ 
+-  propagatedBuildInputs = [ typing-inspect pyyaml ];
++  propagatedBuildInputs = [ pyyaml typing-inspect ];
 +
-+buildPythonPackage rec {
-+  pname = "google-cloud-org-policy";
-+  version = "0.1.2";
++  checkInputs = [ black isort pytestCheckHook ];
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0ncgcnbvmgqph54yh2pjx2hh82gnkhsrw5yirp4wlf7jclh6j9xh";
-+  };
-+
-+  disabled = pythonOlder "3.5";
-+
-+  propagatedBuildInputs = [ google_api_core ];
-+
-+  # No tests in repo
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "google.cloud.orgpolicy" ];
-+
++  # https://github.com/Instagram/LibCST/issues/346
++  # https://github.com/Instagram/LibCST/issues/347
++  preCheck = ''
++    python -m libcst.codegen.generate visitors
++    python -m libcst.codegen.generate return_types
++    rm libcst/tests/test_fuzz.py
++    rm libcst/tests/test_pyre_integration.py
++    rm libcst/metadata/tests/test_full_repo_manager.py
++    rm libcst/metadata/tests/test_type_inference_provider.py
++  '';
+ 
+-  # Test fails with ValueError: No data_provider tests were created for
+-  # test_type_availability! Please double check your data.
+-  # The tests appear to be doing some dynamic introspection, not sure what is
+-  # going on there.
+-  doCheck = false;
+   pythonImportsCheck = [ "libcst" ];
+ 
+-  meta = with stdenv.lib; {
+-    description = "A concrete syntax tree parser and serializer library for Python that preserves many aspects of Python's abstract syntax tree";
+-    homepage = "https://libcst.readthedocs.io/en/latest/";
+-    license = with licenses; [mit asl20 psfl];
+-    maintainers = [ maintainers.ruuda ];
 +  meta = with lib; {
-+    description = "Protobufs for Google Cloud Organization Policy.";
-+    homepage = "https://github.com/googleapis/python-org-policy";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ austinbutler ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c3a84d3dde00..14968639f27e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2428,6 +2428,8 @@ in {
- 
-   google_cloud_monitoring = callPackage ../development/python-modules/google_cloud_monitoring { };
- 
-+  google-cloud-org-policy = callPackage ../development/python-modules/google-cloud-org-policy { };
-+
-   google_cloud_pubsub = callPackage ../development/python-modules/google_cloud_pubsub { };
- 
-   google_cloud_redis = callPackage ../development/python-modules/google_cloud_redis { };
++    description =
++      "A Concrete Syntax Tree (CST) parser and serializer library for Python.";
++    homepage = "https://github.com/Instagram/libcst";
++    license = with licenses; [ mit asl20 psfl ];
++    maintainers = with maintainers; [ maintainers.ruuda ];
+   };
+ }
