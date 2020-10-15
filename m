@@ -1,13 +1,13 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Restructure acme module
-Date: Thu, 15 Oct 2020 11:37:02 +0000
-Message-ID: <91121.rc505471385@nixpkgs.nixlore.dev>
+Date: Thu, 15 Oct 2020 14:19:10 +0000
+Message-ID: <91121.rc505581190@nixpkgs.nixlore.dev>
 In-Reply-To: <91121.rc505299488@nixpkgs.nixlore.dev>
 References: <91121@nixpkgs.nixlore.dev> <91121.rc505299488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#discussion_r505471385
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#discussion_r505581190
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    -----END CERTIFICATE-----
 > -  '';
 
-Ah hang on - cacerts has [preferLocalBuild set to true](https://github.com/NixOS/nixpkgs/commit/a915b33315946b9e7d164d57812ee16172ad65df#diff-a3aee8c63ea47cd6c5fa309cc35bf0a09d07d9c92bf62741d479c7ca30cfd60bR59), so surely setting preferLocalBuild for test certs too will ensure consistency?
+`preferLocalBuild` is only a hint, it won't be respected e.g. if `max-jobs` is 0 or the derivation's `system` doesn't match the local one. It also won't apply on hydra. Either embedding the certs as before (maybe we can put them in separate files to reduce the visual noise?) or somehow forcing determinism in the generation (which would be very reasonable for the tooling not to support) would be a solution.
