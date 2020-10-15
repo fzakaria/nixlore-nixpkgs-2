@@ -1,31 +1,30 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tectonic: 0.1.16 -> 0.1.17
-Date: Thu, 15 Oct 2020 16:21:59 +0000
-Message-ID: <100615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tectonic: add @doronbehar to maintainers
+Date: Thu, 15 Oct 2020 16:22:00 +0000
+Message-ID: <100615.patch.9eac601f7749@nixpkgs.nixlore.dev>
+In-Reply-To: <100615@nixpkgs.nixlore.dev>
+References: <100615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100615/commits/9eac601f774992b2645669461c172dca3e8b8cf3
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100615
-base-commit: 3464ccf58dbf310ce293e871bd3fe46cbb4a7229
+ pkgs/tools/typesetting/tectonic/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/typesetting/tectonic/default.nix b/pkgs/tools/typesetting/tectonic/default.nix
+index 34060ffb0536..41aadad1ff16 100644
+--- a/pkgs/tools/typesetting/tectonic/default.nix
++++ b/pkgs/tools/typesetting/tectonic/default.nix
+@@ -25,6 +25,6 @@ rustPlatform.buildRustPackage rec {
+     description = "Modernized, complete, self-contained TeX/LaTeX engine, powered by XeTeX and TeXLive";
+     homepage = "https://tectonic-typesetting.github.io/";
+     license = with licenses; [ mit ];
+-    maintainers = [ maintainers.lluchs ];
++    maintainers = [ maintainers.lluchs maintainers.doronbehar ];
+   };
+ }
