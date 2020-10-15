@@ -1,46 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.pq: 1.8.2 -> 1.9.0
-Date: Thu, 15 Oct 2020 14:16:38 +0000
-Message-ID: <100603.patch.0d07da05440c@nixpkgs.nixlore.dev>
-In-Reply-To: <100603@nixpkgs.nixlore.dev>
-References: <100603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/icingaweb2: Fix php packages
+Date: Thu, 15 Oct 2020 14:17:32 +0000
+Message-ID: <100604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100603/commits/0d07da05440c52ad582905b17898b1c03f34c08d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100604
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pq/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pq/default.nix b/pkgs/development/python-modules/pq/default.nix
-index cfc5419bd239..ff1433725fca 100644
---- a/pkgs/development/python-modules/pq/default.nix
-+++ b/pkgs/development/python-modules/pq/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "pq";
--  version = "1.8.2";
-+  version = "1.9.0";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "f54143844e73f4182532e68548dee447dd78dd00310a087e8cdee756d476a173";
-+    sha256 = "c664ee3a9a25efcb583e3d1d797588fb7c2fb5096220689eec78a7946b01b5ff";
-   };
- 
-   # tests require running postgresql cluster
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "PQ is a transactional queue for PostgreSQL";
--    homepage = https://github.com/malthe/pq/;
-+    homepage = "https://github.com/malthe/pq/";
-     license = licenses.bsd3;
-     maintainers = [ maintainers.costrouc ];
-   };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100604
+base-commit: 8fb60892817a01d9552ef7d108af1609ba9a4bd3
