@@ -1,13 +1,13 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Restructure acme module
-Date: Thu, 15 Oct 2020 09:06:19 +0000
-Message-ID: <91121.rc505378073@nixpkgs.nixlore.dev>
+Date: Thu, 15 Oct 2020 09:49:00 +0000
+Message-ID: <91121.rc505410235@nixpkgs.nixlore.dev>
 In-Reply-To: <91121.rc505299488@nixpkgs.nixlore.dev>
 References: <91121@nixpkgs.nixlore.dev> <91121.rc505299488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#discussion_r505378073
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#discussion_r505410235
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,16 @@ Content-Transfer-Encoding: 8bit
 > -    -----END CERTIFICATE-----
 > -  '';
 
-Hm, I don't really follow you on this one? The CA certificates and the test certs are generated in the same derivation now, so they can't drift from each other. My understanding of the cache is that for any one execution of the tests all nodes will use the same nix store and cache and thus it doesn't matter which it chooses from (local build or cache) when setting the [security.pki.certificateFiles](https://github.com/NixOS/nixpkgs/pull/91121/files#diff-40d4ce9034633f3ca81492b80c48af15c9b7c0d37edd4a552bda970d769d2c02R13). Unless I am missing something?
+The issue is that the CA certs are [copied](https://github.com/NixOS/nixpkgs/blob/6084c2e8749717c481a627ae76fc5871c2320ece/nixos/modules/security/ca.nix#L13-L21), so while your machine might have `test-certs` version A, it might use `ca-certificates.crt` built (or in this case substituted) using `test-certs` version B.
+
+**edit:** To illustrate this a bit better, consider this situation:
+
+local store:
+  * `/nix/store/1234-test-certs` - hash: abcd9876
+
+remote store:
+
+  * `/nix/store/1234-test-certs` - hash: dcba9182
+  * `/nix/store/5678-ca-certificates.crt`
+
+So if you're going to build the test, you substitute `/nix/store/5678-ca-certificates.crt` from the remote store and thus get the **CA certificate** from the `test-certs` derivation with content hash `dcba9182` while the test is actually generating the **server certificates** from `abcd9876`.
