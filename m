@@ -1,17 +1,15 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: When installing xetex (in TeXLive) the font cache is not initialized properly
-Date: Thu, 15 Oct 2020 17:33:39 +0000
-Message-ID: <100086.c709479781@nixpkgs.nixlore.dev>
-In-Reply-To: <100086@nixpkgs.nixlore.dev>
-References: <100086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.cpupower-gui: init at 1.0.0
+Date: Thu, 15 Oct 2020 17:43:49 +0000
+Message-ID: <100120.c709485815@nixpkgs.nixlore.dev>
+In-Reply-To: <100120@nixpkgs.nixlore.dev>
+References: <100120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100086#issuecomment-709479781
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120#issuecomment-709485815
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From https://discourse.nixos.org/t/fonts-in-nix-installed-packages-on-a-non-nixos-system/5871/7 it seems the magic variable is FONTCONFIG_FILE.
-
-@StefanSchroeder  any luck trying it out?
+Updating this pull request since @vagnum08 released 0.9.0 in the meanwhile.
