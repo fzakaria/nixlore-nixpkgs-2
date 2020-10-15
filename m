@@ -1,13 +1,13 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Restructure acme module
-Date: Thu, 15 Oct 2020 14:22:03 +0000
-Message-ID: <91121.rc505583586@nixpkgs.nixlore.dev>
+Date: Thu, 15 Oct 2020 17:41:16 +0000
+Message-ID: <91121.rc505724061@nixpkgs.nixlore.dev>
 In-Reply-To: <91121.rc505299488@nixpkgs.nixlore.dev>
 References: <91121@nixpkgs.nixlore.dev> <91121.rc505299488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#discussion_r505583586
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#discussion_r505724061
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    -----END CERTIFICATE-----
 > -  '';
 
-Ok that's good to know. Putting them in separate files in the repo sounds like a good solution. I'll do that tonight, and I'll keep the minica based generator there as a solution for generating the SSL certs incase they must be regenerated in the future.
+@m1cr0man: Hm, one way to address that would be if `minica` would be fully deterministic when generating keys/certs, which would help in a lot of other scenarios when testing with TLS enabled.
+
+**edit:** Lemme give this a try and make a PoC.
