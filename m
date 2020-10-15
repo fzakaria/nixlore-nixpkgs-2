@@ -1,33 +1,40 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] swiProlog: 8.1.15 -> 8.3.9
-Date: Thu, 15 Oct 2020 15:30:28 +0000
-Message-ID: <100612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] swiProlog: 8.1.15 -> 8.1.26
+Date: Thu, 15 Oct 2020 15:30:29 +0000
+Message-ID: <100612.patch.8c6fe8eb61db@nixpkgs.nixlore.dev>
+In-Reply-To: <100612@nixpkgs.nixlore.dev>
+References: <100612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100612/commits/8c6fe8eb61dbeb4636ac670c2cbfd9ce774a7641
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updating to the latest version, with an intermediate commit since I need access to 8.1.26 and its nice to have a nixpkgs commit to pin.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100612
-base-commit: c39f08a4c859e33538a7dac2e1f869cd33131e64
+ pkgs/development/compilers/swi-prolog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/swi-prolog/default.nix b/pkgs/development/compilers/swi-prolog/default.nix
+index 0140bb401118..ab211e39ed5f 100644
+--- a/pkgs/development/compilers/swi-prolog/default.nix
++++ b/pkgs/development/compilers/swi-prolog/default.nix
+@@ -9,7 +9,7 @@
+ }:
+ 
+ let
+-  version = "8.1.15";
++  version = "8.1.26";
+   packInstall = swiplPath: pack:
+     ''${swiplPath}/bin/swipl -g "pack_install(${pack}, [package_directory(\"${swiplPath}/lib/swipl/pack\"), silent(true), interactive(false)])." -t "halt."
+     '';
+@@ -22,7 +22,7 @@ stdenv.mkDerivation {
+     owner = "SWI-Prolog";
+     repo = "swipl-devel";
+     rev = "V${version}";
+-    sha256 = "0czbrscx2s4079nmwvipp9cnwfny16m3fpnp823llm7wyljchgvq";
++    sha256 = "001bd8n9sn1pwvsyd87r0vwvipidpdx0rb5f6xpqmn24sq8hcjwa";
+     fetchSubmodules = true;
+   };
+ 
