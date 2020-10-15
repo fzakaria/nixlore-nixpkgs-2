@@ -1,17 +1,15 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_14: 1.14.9 -> 1.14.10
-Date: Thu, 15 Oct 2020 02:26:39 +0000
-Message-ID: <100527.r508893355@nixpkgs.nixlore.dev>
-In-Reply-To: <100527@nixpkgs.nixlore.dev>
-References: <100527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtail: 3.0.0-rc36 -> 3.0.0-rc38
+Date: Thu, 15 Oct 2020 03:25:10 +0000
+Message-ID: <100422.c708871889@nixpkgs.nixlore.dev>
+In-Reply-To: <100422@nixpkgs.nixlore.dev>
+References: <100422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100527#pullrequestreview-508893355
-X-GitHub-Login: mdlayher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100422#issuecomment-708871889
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mdlayher <mdlayher@users.noreply.github.com>
+Thanks!
