@@ -1,37 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.limnoria: 2020.08.30 -> 2020.10.10
-Date: Thu, 15 Oct 2020 22:12:26 +0000
-Message-ID: <100651.patch.e91c7c8446a5@nixpkgs.nixlore.dev>
-In-Reply-To: <100651@nixpkgs.nixlore.dev>
-References: <100651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.islpy: 2020.2 -> 2020.2.2
+Date: Thu, 15 Oct 2020 22:13:56 +0000
+Message-ID: <100650.r509845550@nixpkgs.nixlore.dev>
+In-Reply-To: <100650@nixpkgs.nixlore.dev>
+References: <100650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100651/commits/e91c7c8446a515ce329ffd0f6562334172a8265f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100650#pullrequestreview-509845550
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/limnoria/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/limnoria/default.nix b/pkgs/development/python-modules/limnoria/default.nix
-index 60fe4d86efa1..a94391890b44 100644
---- a/pkgs/development/python-modules/limnoria/default.nix
-+++ b/pkgs/development/python-modules/limnoria/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "limnoria";
--  version = "2020.08.30";
-+  version = "2020.10.10";
-   disabled = isPy27; # abandoned upstream
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "44d81682cdf246a0324638707a2ef0819aae8c84fc0e69daaaa57cbc3f9e18e1";
-+    sha256 = "546fdfad14c645ebb56e20a83ce34259b91a6db5c50cf14df741771b28ac2e19";
-   };
- 
-   patchPhase = ''
+LGTM
+
+Result of nixpkgs-review pr 100650 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+
+- python37Packages.islpy
+- python37Packages.loo-py
+- python38Packages.islpy
+- python38Packages.loo-py
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
