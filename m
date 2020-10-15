@@ -1,76 +1,56 @@
 From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.notify-py: init at 0.2.3
-Date: Thu, 15 Oct 2020 05:26:24 +0000
-Message-ID: <100551.patch.62d0ee1b5f13@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.inquirer: fix build
+Date: Thu, 15 Oct 2020 05:26:25 +0000
+Message-ID: <100551.patch.0cd33a5f703f@nixpkgs.nixlore.dev>
 In-Reply-To: <100551@nixpkgs.nixlore.dev>
 References: <100551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100551/commits/62d0ee1b5f13db4ac5a0e4c8698daed096c654fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100551/commits/0cd33a5f703f7ca25fcb36c8b0abcbd8f562c9a4
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dbf902b13d7d4524441b003dd41e7bb4eeafb7e6)
-(cherry picked from commit 05f0c4151d5c686cbd0a12c4d60be038f56b9c4b)
+(cherry picked from commit 0f7b1d4a721891ba1f0d950fd3c9a4dd20ce63a7)
+(cherry picked from commit 81f306f4a8da193c072079ac51d3a475f8943b90)
 ---
- .../python-modules/notify-py/default.nix      | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/notify-py/default.nix
+ .../python-modules/inquirer/default.nix       | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/notify-py/default.nix b/pkgs/development/python-modules/notify-py/default.nix
-new file mode 100644
-index 000000000000..fc2eda47beba
---- /dev/null
-+++ b/pkgs/development/python-modules/notify-py/default.nix
-@@ -0,0 +1,35 @@
-+{ lib, buildPythonPackage, fetchPypi, isPy3k, alsaUtils, libnotify, which, loguru, pytest }:
-+
-+buildPythonPackage rec {
-+  pname = "notify_py";
-+  version = "0.2.3";
-+
-+  disabled = !isPy3k;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1i209xsff54hipdk9cg6va60fl33swg126yfgkg3wsgjmi6s07ca";
-+  };
-+
-+  postPatch = ''
-+   substituteInPlace setup.py \
-+     --replace "loguru==0.4.1" "loguru~=0.5.0"
-+  '';
-+
-+  propagatedBuildInputs = [ alsaUtils libnotify loguru which ];
-+
-+  checkInputs = [ alsaUtils libnotify pytest which ];
-+
-+  checkPhase = ''
-+    pytest
-+  '';
-+
-+  pythonImportsCheck = [ "notifypy" ];
-+
-+  meta = with lib; {
-+    description = " Python Module for sending cross-platform desktop notifications on Windows, macOS, and Linux.";
-+    homepage = "https://github.com/ms7m/notify-py/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ austinbutler ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 58e5fb5e6fc0..17aa4e83b3d7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4039,6 +4039,8 @@ in {
+diff --git a/pkgs/development/python-modules/inquirer/default.nix b/pkgs/development/python-modules/inquirer/default.nix
+index 560ae55293bd..c17c3eb4af88 100644
+--- a/pkgs/development/python-modules/inquirer/default.nix
++++ b/pkgs/development/python-modules/inquirer/default.nix
+@@ -1,20 +1,23 @@
+-{ stdenv, buildPythonPackage, fetchPypi, python-editor, readchar, blessings, pytest, pytestcov, pexpect, pytest-mock }:
++{ stdenv, buildPythonPackage, fetchFromGitHub, python-editor, readchar, blessed, pytest, pytestcov, pexpect, pytest-mock }:
  
-   notify = callPackage ../development/python-modules/notify { };
+ buildPythonPackage rec {
+   pname = "inquirer";
+   version = "2.7.0";
  
-+  notify-py = callPackage ../development/python-modules/notify-py { };
-+
-   notmuch = callPackage ../development/python-modules/notmuch { inherit (pkgs) notmuch; };
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "e819188de0ca7985a99c282176c6f50fb08b0d33867fd1965d3f3e97d6c8f83f";
++  # PyPi archive currently broken: https://github.com/magmax/python-inquirer/issues/106
++  src = fetchFromGitHub rec {
++    owner = "magmax";
++    repo = "python-inquirer";
++    rev = version;
++    sha256 = "152l5qjgkag8zkr69ax2i5s8xcac1qvyngisrplbnbzwbpf77d0d";
+   };
  
-   nototools = callPackage ../data/fonts/noto-fonts/tools.nix { };
+-  propagatedBuildInputs = [ python-editor readchar blessings ];
++  propagatedBuildInputs = [ blessed python-editor readchar ];
+ 
+-  # No real changes in 2.0.0...e0edfa3
+   postPatch = ''
+-   substituteInPlace setup.py \
+-     --replace "readchar == 2.0.1" "readchar >= 2.0.0"
++   substituteInPlace requirements.txt \
++     --replace "blessed==1.17.6" "blessed~=1.17" \
++     --replace "readchar==2.0.1" "readchar>=2.0.0"
+   '';
+ 
+   checkInputs = [ pytest pytestcov pexpect pytest-mock ];
