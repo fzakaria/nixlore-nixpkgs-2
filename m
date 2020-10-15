@@ -1,12 +1,12 @@
 From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Restructure acme module
-Date: Thu, 15 Oct 2020 11:28:54 +0000
-Message-ID: <91121.rc505467012@nixpkgs.nixlore.dev>
+Date: Thu, 15 Oct 2020 11:37:02 +0000
+Message-ID: <91121.rc505471385@nixpkgs.nixlore.dev>
 In-Reply-To: <91121.rc505299488@nixpkgs.nixlore.dev>
 References: <91121@nixpkgs.nixlore.dev> <91121.rc505299488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#discussion_r505467012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#discussion_r505471385
 X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    -----END CERTIFICATE-----
 > -  '';
 
-Ok I follow you now. I had to revise my understanding of derivations, and as [the docs highlight](https://nixos.org/manual/nix/stable/#ssec-derivation) the hash is based on the buildInputs, name and output name. And then the chaos you have explained can happen since the output isn't deterministic based on those properties, and caCertificates can drift.
-
-I'm not keen to hard code the certs back in, but there really is no other solution right? I already read back on your commits to see how you tried to solve it before. I was trying to think of something involving builtins.mkHash + builtins.readFile but that still depends on the "broken" certs derivation. If only outputHashMode + outputHashAlgo could be set without outputHash itself, resulting in a generated outputHash based on the cert files.
+Ah hang on - cacerts has [preferLocalBuild set to true](https://github.com/NixOS/nixpkgs/commit/a915b33315946b9e7d164d57812ee16172ad65df#diff-a3aee8c63ea47cd6c5fa309cc35bf0a09d07d9c92bf62741d479c7ca30cfd60bR59), so surely setting preferLocalBuild for test certs too will ensure consistency?
