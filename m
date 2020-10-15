@@ -1,28 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.hdmedians: 0.13 -> 0.14.1
-Date: Thu, 15 Oct 2020 20:28:13 +0000
-Message-ID: <100625.r509783559@nixpkgs.nixlore.dev>
-In-Reply-To: <100625@nixpkgs.nixlore.dev>
-References: <100625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: init sass clubhouse-cli makam inliner undollar (combine several PRs)
+Date: Thu, 15 Oct 2020 20:58:20 +0000
+Message-ID: <100606.c709586422@nixpkgs.nixlore.dev>
+In-Reply-To: <100606@nixpkgs.nixlore.dev>
+References: <100606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100625#pullrequestreview-509783559
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100606#issuecomment-709586422
+X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I tried building all packages on my Macbook and `makam` fails with `attribute 'glibc' is missing. Comes from
 
-LGTM
+```nix
+{
+    makam =  super.makam.override {
+      buildInputs = [ pkgs.nodejs pkgs.makeWrapper ];
+      postFixup = ''
+        wrapProgram "$out/bin/makam" --prefix PATH : ${stdenv.lib.makeBinPath [ pkgs.nodejs ]}
+        patchelf --set-interpreter ${stdenv.glibc}/lib/ld-linux-x86-64.so.2 "$out/lib/node_modules/makam/makam-bin-linux64"
+      '';
+    };
+}
+```
 
-Result of nixpkgs-review pr 100625 [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
+I'll have to look into the proper Darwin replacement for `glibc`.
 
-- python27Packages.hdmedians
-- python37Packages.hdmedians
-- python37Packages.scikit-bio
-- python38Packages.hdmedians
-- python38Packages.scikit-bio
-- tebreak
+A quick glance at how all of this works tells me that I can't just replace `glibc` with some Darwin replacement I guess, since the `ld-linux..` obviously won't exist. Maybe someone else knows how this is typically handled? I'm pretty clueless when it comes to shared object files :( 
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Other options:
+
+- Mark as broken on Darwin
+- [Compile the binary from source](https://www.npmjs.com/package/makam?activeTab=readme#install-through-opam)
+
+Will continue tomorrow
