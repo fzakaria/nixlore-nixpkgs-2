@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mavproxy: 1.8.19 -> 1.8.22
-Date: Thu, 15 Oct 2020 05:08:05 +0000
-Message-ID: <100548.patch.af82dfa80889@nixpkgs.nixlore.dev>
-In-Reply-To: <100548@nixpkgs.nixlore.dev>
-References: <100548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] earlyoom: 1.6.1 -> 1.6.2
+Date: Thu, 15 Oct 2020 05:11:00 +0000
+Message-ID: <100549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100548/commits/af82dfa80889ac9c1371823ed10506d908571d51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100549
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/robotics/mavproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Bump version.
 
-diff --git a/pkgs/applications/science/robotics/mavproxy/default.nix b/pkgs/applications/science/robotics/mavproxy/default.nix
-index c354dad80428..9c7166afc2a9 100644
---- a/pkgs/applications/science/robotics/mavproxy/default.nix
-+++ b/pkgs/applications/science/robotics/mavproxy/default.nix
-@@ -3,11 +3,11 @@
- 
- buildPythonApplication rec {
-   pname = "MAVProxy";
--  version = "1.8.19";
-+  version = "1.8.22";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1rbq2nm01212rp5xbl8p8kjl2mpgfppkwjsq3lnfw1v6g0m4359h";
-+    sha256 = "87d7f9c0b8f4f1db3ce3521f67cd244fe3b89ffead797e92f35a7f71bbe8b958";
-   };
- 
-   propagatedBuildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100549
+base-commit: a5f819d08b485fad01bdf6501495de2e95bf5aa0
