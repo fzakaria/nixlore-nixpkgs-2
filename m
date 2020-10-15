@@ -1,34 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/powerdns: use upstream systemd unit
-Date: Thu, 15 Oct 2020 12:39:23 +0000
-Message-ID: <100063.c709291351@nixpkgs.nixlore.dev>
-In-Reply-To: <100063@nixpkgs.nixlore.dev>
-References: <100063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osrm-backend: 5.22.0 -> 5.23.0
+Date: Thu, 15 Oct 2020 13:02:25 +0000
+Message-ID: <100530.merged.1602766945@nixpkgs.nixlore.dev>
+In-Reply-To: <100530@nixpkgs.nixlore.dev>
+References: <100530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100063#issuecomment-709291351
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100530
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran some minimal testing with the `gmysql` backend using this configuration:
-```
-  services.mysql.enable = true;
-  services.mysql.package = pkgs.mariadb;
-  services.mysql.ensureDatabases = [ "powerdns" ];
-  services.mysql.ensureUsers = [
-    { name = "pdns";
-      ensurePermissions = { "powerdns.*" = "ALL PRIVILEGES"; };
-    }
-  ];
-
-  services.powerdns.enable = true;
-  services.powerdns.extraConfig = ''
-    launch=gmysql
-    gmysql-user=pdns
-    gmysql-host=localhost
-  '';
-```
-
-From there I was able to create and edit a zone using `pdnsutil` (more specifically, `sudo -u pdns EDITOR=nano pdnsutil`...).
+Merged into master as 35a28462a73e4e7f690a393090b76e9cccf2edf4.
