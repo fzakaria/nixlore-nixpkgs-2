@@ -1,17 +1,22 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tzupdate: 2.0.0 -> 2.1.0
-Date: Thu, 15 Oct 2020 10:04:19 +0000
-Message-ID: <100545.r509217616@nixpkgs.nixlore.dev>
-In-Reply-To: <100545@nixpkgs.nixlore.dev>
-References: <100545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Fix broken desktop files and mark packages as broken
+Date: Thu, 15 Oct 2020 10:40:03 +0000
+Message-ID: <100532.rc505441050@nixpkgs.nixlore.dev>
+In-Reply-To: <100532.rc505164275@nixpkgs.nixlore.dev>
+References: <100532@nixpkgs.nixlore.dev> <100532.rc505164275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100545#pullrequestreview-509217616
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100532#discussion_r505441050
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/math/sage/sage.nix b/pkgs/applications/science/math/sage/sage.nix
+> @@ -61,6 +61,7 @@ stdenv.mkDerivation rec {
+>    };
+>  
+>    meta = with stdenv.lib; {
+> +    broken = true;
 
-Reviewed-by: michaelpj <michaelpj@users.noreply.github.com>
+Will do.
