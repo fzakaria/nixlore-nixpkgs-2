@@ -1,20 +1,29 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "nixinator" <nixinator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscx/ms-vsliveshare-vsliveshare: Init at 1.0.2902
-Date: Thu, 15 Oct 2020 21:24:37 +0000
-Message-ID: <100583.r509820374@nixpkgs.nixlore.dev>
-In-Reply-To: <100583@nixpkgs.nixlore.dev>
-References: <100583@nixpkgs.nixlore.dev>
+Subject: Re: gfan: fails to build: setoper.h: No such file or directory
+Date: Thu, 15 Oct 2020 21:28:42 +0000
+Message-ID: <100622.c709600650@nixpkgs.nixlore.dev>
+In-Reply-To: <100622@nixpkgs.nixlore.dev>
+References: <100622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100583#pullrequestreview-509820374
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100622#issuecomment-709600650
+X-GitHub-Login: nixinator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+cddlib put its .h file in <hash>-cddlib-0.94l/include/cddlib/
 
-Nice, it works!
-I built with the command you gave, started a live share session, invited some people and everything just worked.
+rather than the old version of the library placing it  .h headers in the root.
 
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+<hash>-cddlib-0.94j/include/
+
+So options are
+
+get upstream to #include "cddlib/setoper.h" (and the rest of the directly pathed includes)
+
+Patch it in the derivation
+
+Take a look at the library is being built...and why it differs from 0.94j to 0.94l ...... and see if can be symlinked (botched).
+
+not sure why it's subpathing these .h file now?
