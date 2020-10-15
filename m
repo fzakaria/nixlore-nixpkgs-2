@@ -1,27 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia: Preliminary nVidia/AMD PRIME and dynamic power management support
-Date: Thu, 15 Oct 2020 08:16:18 +0000
-Message-ID: <100519.rc505321828@nixpkgs.nixlore.dev>
-In-Reply-To: <100519.rc504977418@nixpkgs.nixlore.dev>
-References: <100519@nixpkgs.nixlore.dev> <100519.rc504977418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodejs: 12.18.4 -> 12.19.0, 14.12.0 -> 14.13.1
+Date: Thu, 15 Oct 2020 08:19:25 +0000
+Message-ID: <100539.merged.1602749965@nixpkgs.nixlore.dev>
+In-Reply-To: <100539@nixpkgs.nixlore.dev>
+References: <100539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100519#discussion_r505321828
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100539
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -183,18 +219,22 @@ in
-> [...]
->  
-> -    services.xserver.drivers = optional primeEnabled {
-> -      name = "modesetting";
-> +    services.xserver.drivers = let
-> +    in optional primeEnabled {
-> +      name = igpuDriver;
->        display = offloadCfg.enable;
-> +      modules = optional (igpuDriver == "amdgpu") [ pkgs.xorg.xf86videoamdgpu ];
-
-amdgpu implements modesetting, yes.
+Merged into master as 0673b245d2a2efc9e0a1a3f8190bb94428af3333.
