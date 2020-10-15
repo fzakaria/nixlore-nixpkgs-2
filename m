@@ -1,91 +1,73 @@
-From: "Olivier Marty" <omarty@google.com>
+From: "Staff-d" <Staff-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/matomo: point path.geoip2 outside of the nix store.
-Date: Thu, 15 Oct 2020 16:33:52 +0000
-Message-ID: <100617.patch.f61d8ceb0a46@nixpkgs.nixlore.dev>
-In-Reply-To: <100617@nixpkgs.nixlore.dev>
-References: <100617@nixpkgs.nixlore.dev>
+Subject: snaps created with snapTools.makeSnap are broken if used with snapd >=2.36
+Date: Thu, 15 Oct 2020 16:41:44 +0000
+Message-ID: <100618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100617/commits/f61d8ceb0a461fc2066e527fcaecd30104bf1324
-X-GitHub-Login: OlivierMarty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100618
+X-GitHub-Login: Staff-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-path.geoip2 pointed to the nix store which is read-only. Matomo was
-failing to download a geoip2 database. See #64759.
----
- nixos/modules/services/web-apps/matomo.nix    |  1 +
- .../web-apps/matomo/change-path-geoip2.patch  | 10 +++++++++
- pkgs/servers/web-apps/matomo/default.nix      | 22 ++++++++++++-------
- 3 files changed, 25 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/servers/web-apps/matomo/change-path-geoip2.patch
+**Describe the bug**
+Installing snaps created with `snapTools.makeSnap` is not possible with a snap version >= 2.36.  Trying to do so results in the following error message:
 
-diff --git a/nixos/modules/services/web-apps/matomo.nix b/nixos/modules/services/web-apps/matomo.nix
-index 75da474dc446..e6c5a4b1f022 100644
---- a/nixos/modules/services/web-apps/matomo.nix
-+++ b/nixos/modules/services/web-apps/matomo.nix
-@@ -164,6 +164,7 @@ in {
-             # Copy config folder
-             chmod g+s "${dataDir}"
-             cp -r "${cfg.package}/share/config" "${dataDir}/"
-+            mkdir -p "${dataDir}/misc"
-             chmod -R u+rwX,g+rwX,o-rwx "${dataDir}"
- 
-             # check whether user setup has already been done
-diff --git a/pkgs/servers/web-apps/matomo/change-path-geoip2.patch b/pkgs/servers/web-apps/matomo/change-path-geoip2.patch
-new file mode 100644
-index 000000000000..c8840db42e7b
---- /dev/null
-+++ b/pkgs/servers/web-apps/matomo/change-path-geoip2.patch
-@@ -0,0 +1,10 @@
-+--- a/plugins/GeoIp2/config/config.php
-++++ b/plugins/GeoIp2/config/config.php
-+@@ -1,5 +1,5 @@
-+ <?php
-+ 
-+ return [
-+-    'path.geoip2' => DI\string('{path.root}/misc/'),
-++    'path.geoip2' => PIWIK_USER_PATH . '/misc/',
-+ ];
-+\ Pas de fin de ligne à la fin du fichier
-diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
-index eca43dc6f13f..3910a5363063 100644
---- a/pkgs/servers/web-apps/matomo/default.nix
-+++ b/pkgs/servers/web-apps/matomo/default.nix
-@@ -32,14 +32,19 @@ let
- 
-         nativeBuildInputs = [ makeWrapper ];
- 
--        # make-localhost-default-database-server.patch:
--        #   This changes the default value of the database server field
--        #   from 127.0.0.1 to localhost.
--        #   unix socket authentication only works with localhost,
--        #   but password-based SQL authentication works with both.
--        # TODO: is upstream interested in this?
--        # -> discussion at https://github.com/matomo-org/matomo/issues/12646
--        patches = [ ./make-localhost-default-database-host.patch ];
-+        patches = [
-+          # This changes the default value of the database server field
-+          # from 127.0.0.1 to localhost.
-+          # unix socket authentication only works with localhost,
-+          # but password-based SQL authentication works with both.
-+          # TODO: is upstream interested in this?
-+          # -> discussion at https://github.com/matomo-org/matomo/issues/12646
-+          ./make-localhost-default-database-host.patch
-+
-+          # This changes the default config for path.geoip2 so that it doesn't point
-+          # to the nix store.
-+          ./change-path-geoip2.patch
-+        ];
- 
-         # this bootstrap.php adds support for getting PIWIK_USER_PATH
-         # from an environment variable. Point it to a mutable location
-@@ -73,6 +78,7 @@ let
-           "misc/composer/build-xhprof.sh"
-           "misc/composer/clean-xhprof.sh"
-           "misc/cron/archive.sh"
-+          "plugins/GeoIp2/config/config.php"
-           "plugins/Installation/FormDatabaseSetup.php"
-           "vendor/leafo/lessphp/package.sh"
-           "vendor/pear/archive_tar/sync-php4"
+```
+$ snap install ./result --dangerous
+error: cannot read snap file: layout "/nix" defines a new top-level directory
+       "/nix"
+```
+
+This behaviour is expected and documented [here](https://snapcraft.io/docs/snap-layouts) under `New entries in / (root)`.
+> Layouts cannot currently create new top-level files or directories.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install snapd with a version >= 2.36
+2. Build a snap using `snapTools`, e.g. the one from the [manual](https://nixos.org/manual/nixpkgs/unstable/#ssec-pkgs-snapTools-build-a-snap-hello)
+3. Try to install the resulting snap using `snap install ./result --dangerous`
+
+**Expected behavior**
+I expect to be able to install the created snap without error.
+
+**Screenshots**
+None
+
+**Additional context**
+```
+$ snap --version
+snap       2.46.1+18.04
+snapd      2.46.1+18.04
+series     16
+linuxmint  19.1
+kernel     4.15.0-118-generic
+```
+
+**Notify maintainers**
+@grahamc (according to git-blame)
+
+
+**Metadata**
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.0-118-generic, Linux Mint, 19.1 (Tessa)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(user): `"nixpkgs-20.09pre239103.c5815280e92"`
+ - nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`
+
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/100618
