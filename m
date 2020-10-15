@@ -1,38 +1,41 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-synapse: 1.21.0 -> 1.21.2
-Date: Thu, 15 Oct 2020 16:02:58 +0000
-Message-ID: <100613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: 1.21.0 -> 1.21.2
+Date: Thu, 15 Oct 2020 16:02:59 +0000
+Message-ID: <100613.patch.8886cb63e207@nixpkgs.nixlore.dev>
+In-Reply-To: <100613@nixpkgs.nixlore.dev>
+References: <100613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100613/commits/8886cb63e2078d852090af7d94283a5f046f386b
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 https://github.com/matrix-org/synapse/releases/tag/v1.21.1 [1]
 https://github.com/matrix-org/synapse/releases/tag/v1.21.2
 
 [1] Not really relevant for as since only a bug in the Debian packaging
     was fixed.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100613
-base-commit: 3464ccf58dbf310ce293e871bd3fe46cbb4a7229
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index 8b119994ad9b..f18c6f83ffc9 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -9,11 +9,11 @@ let
+ in
+ buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.21.0";
++  version = "1.21.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0iip311xbzc984gzpmri5fabpb3b2ck1ywv5378pk90m02yybgi5";
++    sha256 = "061b2mpdzqxyks1kj3p7xmw8i4akqfd2s9vb7v8w27k2qpcw7528";
+   };
+ 
+   patches = [
