@@ -1,38 +1,27 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] earlyoom: 1.6.1 -> 1.6.2
-Date: Thu, 15 Oct 2020 05:11:01 +0000
-Message-ID: <100549.patch.372ee06f5a76@nixpkgs.nixlore.dev>
-In-Reply-To: <100549@nixpkgs.nixlore.dev>
-References: <100549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.flake8-future-import: fix build
+Date: Thu, 15 Oct 2020 05:15:50 +0000
+Message-ID: <100533.rc505168855@nixpkgs.nixlore.dev>
+In-Reply-To: <100533.patch.01d7285cbb60@nixpkgs.nixlore.dev>
+References: <100533@nixpkgs.nixlore.dev> <100533.patch.01d7285cbb60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100549/commits/372ee06f5a76189d1f7e6833b94100f49b50f8c5
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100533#discussion_r505168855
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/earlyoom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/flake8-future-import/default.nix b/pkgs/development/python-modules/flake8-future-import/default.nix
+> @@ -20,7 +20,7 @@ buildPythonPackage rec {
+>    # Upstream disables this test case naturally on python 3, but it also fails
+>    # inside NixPkgs for python 2. Since it's going to be deleted, we just skip it
+>    # on py2 as well.
+> -  patches = lib.optionals isPy27 [ ./skip-test.patch ];
+> +  patches = lib.optionals isPy38 [ ./fix-annotations-version.patch ] ++ lib.optionals isPy27 [ ./skip-test.patch ];
 
-diff --git a/pkgs/os-specific/linux/earlyoom/default.nix b/pkgs/os-specific/linux/earlyoom/default.nix
-index 575da8aca732..1eecacad60c0 100644
---- a/pkgs/os-specific/linux/earlyoom/default.nix
-+++ b/pkgs/os-specific/linux/earlyoom/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "earlyoom";
--  version = "1.6.1";
-+  version = "1.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "rfjakob";
-     repo = "earlyoom";
-     rev = "v${version}";
--    sha256 = "1cn0bgbgiq69i8mk8zxly1f7j01afm82g672qzccz6swsi2637j4";
-+    sha256 = "16iyn51xlrsbshc7p5xl2338yyfzknaqc538sa7mamgccqwgyvvq";
-   };
- 
-   nativeBuildInputs = stdenv.lib.optionals withManpage [ pandoc installShellFiles ];
+getting kind of long
+```suggestion
+  patches = lib.optionals isPy38 [ ./fix-annotations-version.patch ]
+    ++ lib.optionals isPy27 [ ./skip-test.patch ];
+```
