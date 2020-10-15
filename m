@@ -1,34 +1,33 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia: Preliminary nVidia/AMD PRIME and dynamic power management support
-Date: Thu, 15 Oct 2020 01:07:26 +0000
-Message-ID: <100519.rc505106012@nixpkgs.nixlore.dev>
-In-Reply-To: <100519.rc504978356@nixpkgs.nixlore.dev>
-References: <100519@nixpkgs.nixlore.dev> <100519.rc504978356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] corectrl: init at 1.1.1
+Date: Thu, 15 Oct 2020 01:09:46 +0000
+Message-ID: <100536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100519#discussion_r505106012
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100536
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -214,14 +255,14 @@ in
-> [...]
->      '' + optionalString offloadCfg.enable ''
->        Option "AllowNVIDIAGPUScreens"
->      '';
->  
->      services.xserver.displayManager.setupCommands = optionalString syncCfg.enable ''
->        # Added by nvidia configuration module for Optimus/PRIME.
-> -      ${pkgs.xorg.xrandr}/bin/xrandr --setprovideroutputsource modesetting NVIDIA-0
-> +      ${pkgs.xorg.xrandr}/bin/xrandr --setprovideroutputsource ${igpuDriver} NVIDIA-0
+###### Motivation for this change
 
-The arch wiki uses `radeon` instead of `amdgpu` in it's example, though I'm not sure what it is for AMD. This should just be a projection from different sinks from `xrandr --listproviders`, i.e., Provider 0 -> 1
+Closes #100157
 
-```
-Provider 0: id: 0x46 cap: 0xf, Source Output, Sink Output, Source Offload, Sink Offload crtcs: 3 outputs: 4 associated providers: 0 name:modesetting
-Provider 1: id: 0x258 cap: 0x0 crtcs: 0 outputs: 0 associated providers: 0 name:NVIDIA-G0
-```
+###### Things done
 
-I'm not sure about naming, if they both use `modesetting` internally then I would leave it as `modesetting` otherwise it's fine to leave it.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100536
+base-commit: b7bb3aa6023bd32f04b1854ec1a8f6a9c34d3ba4
