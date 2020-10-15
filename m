@@ -1,29 +1,25 @@
-From: "nixinator" <nixinator@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gfan: fails to build: setoper.h: No such file or directory
-Date: Thu, 15 Oct 2020 21:28:42 +0000
-Message-ID: <100622.c709600650@nixpkgs.nixlore.dev>
-In-Reply-To: <100622@nixpkgs.nixlore.dev>
-References: <100622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.vertica-python: 0.11.0 -> 1.0.0
+Date: Thu, 15 Oct 2020 21:28:47 +0000
+Message-ID: <100631.r509822775@nixpkgs.nixlore.dev>
+In-Reply-To: <100631@nixpkgs.nixlore.dev>
+References: <100631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100622#issuecomment-709600650
-X-GitHub-Login: nixinator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100631#pullrequestreview-509822775
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cddlib put its .h file in <hash>-cddlib-0.94l/include/cddlib/
+Approved.
 
-rather than the old version of the library placing it  .h headers in the root.
+LGTM
 
-<hash>-cddlib-0.94j/include/
+Result of nixpkgs-review pr 100631 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
 
-So options are
+- python27Packages.vertica-python
+- python37Packages.vertica-python
+- python38Packages.vertica-python
 
-get upstream to #include "cddlib/setoper.h" (and the rest of the directly pathed includes)
-
-Patch it in the derivation
-
-Take a look at the library is being built...and why it differs from 0.94j to 0.94l ...... and see if can be symlinked (botched).
-
-not sure why it's subpathing these .h file now?
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
