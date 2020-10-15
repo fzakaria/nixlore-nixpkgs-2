@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tzupdate: 2.0.0 -> 2.1.0
-Date: Thu, 15 Oct 2020 04:41:50 +0000
-Message-ID: <100545.patch.69af0c4c356a@nixpkgs.nixlore.dev>
-In-Reply-To: <100545@nixpkgs.nixlore.dev>
-References: <100545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [20.09] python3Packages.google_cloud_asset: fix build, 2.0.0 -> 2.1.0
+Date: Thu, 15 Oct 2020 04:57:53 +0000
+Message-ID: <100546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100545/commits/69af0c4c356a14b3ddf801d87b705f1cb3adc8e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100546
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tzupdate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/tzupdate/default.nix b/pkgs/applications/misc/tzupdate/default.nix
-index 5c2b1312faf9..8a18948da244 100644
---- a/pkgs/applications/misc/tzupdate/default.nix
-+++ b/pkgs/applications/misc/tzupdate/default.nix
-@@ -5,11 +5,11 @@ let
- in
- buildPythonApplication rec {
-   pname = "tzupdate";
--  version = "2.0.0";
-+  version = "2.1.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "12jvyza9pfhazkzq94nizacknnp32lf7kalrjmpz1z2bqqxhx0fm";
-+    sha256 = "5b55795c390e4ccc90e649c8cc387447daaf30a21d68f7196b49824cbcba8adc";
-   };
- 
-   propagatedBuildInputs = [ requests ];
+Backport of: #100009
+
+ZHF: #97479
+https://hydra.nixos.org/build/127625743
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100546
+base-commit: cf726f5af95a1a15225b73c8e4725df1dc6aed68
