@@ -1,35 +1,44 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scrcpy: 0.15.1 -> 0.16
-Date: Thu, 15 Oct 2020 20:20:46 +0000
-Message-ID: <100640@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scrcpy: 0.15.1 -> 0.16
+Date: Thu, 15 Oct 2020 20:20:47 +0000
+Message-ID: <100640.patch.ce07d2a8393b@nixpkgs.nixlore.dev>
+In-Reply-To: <100640@nixpkgs.nixlore.dev>
+References: <100640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100640/commits/ce07d2a8393bef2ed391948bf8f832d5ef438962
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update `scrcpy` to latest release.
-
-https://github.com/Genymobile/scrcpy
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100640
-base-commit: e80b5cdf7a28f55a600643eeb58696c0727d833d
+ pkgs/misc/scrcpy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/scrcpy/default.nix b/pkgs/misc/scrcpy/default.nix
+index adebcbd633db..a1cc05f1ca30 100644
+--- a/pkgs/misc/scrcpy/default.nix
++++ b/pkgs/misc/scrcpy/default.nix
+@@ -10,10 +10,10 @@
+ }:
+ 
+ let
+-  version = "1.15.1";
++  version = "1.16";
+   prebuilt_server = fetchurl {
+     url = "https://github.com/Genymobile/scrcpy/releases/download/v${version}/scrcpy-server-v${version}";
+-    sha256 = "1hrp2rfwl06ff2b2i12ccka58l1brvn6xqgm1f38k36s61mbs1py";
++    sha256 = "sha256-lKeeBbRJjQRgq3vZ0Sy/BRVuOke/DF0UIM7h1Ek7ODI=";
+   };
+ in
+ stdenv.mkDerivation rec {
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     owner = "Genymobile";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0ijar1cycj42p39cgpnwdwr6nz5pyr6vacr1gvc0f6k92pl8vr13";
++    sha256 = "sha256-koQY59VrfE28h2qt0TiPGypBLQTvvT0hoOrVIEznIP4=";
+   };
+ 
+   # postPatch:
