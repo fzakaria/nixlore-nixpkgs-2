@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda-packages: add functional-linear-algebra library at v0.1
-Date: Thu, 15 Oct 2020 18:21:56 +0000
-Message-ID: <100466.merged.1602786116@nixpkgs.nixlore.dev>
-In-Reply-To: <100466@nixpkgs.nixlore.dev>
-References: <100466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] pythonPackages.cma: 2.7.0 -> 3.0.3
+Date: Thu, 15 Oct 2020 18:30:47 +0000
+Message-ID: <100517.c709512811@nixpkgs.nixlore.dev>
+In-Reply-To: <100517@nixpkgs.nixlore.dev>
+References: <100517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100466
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100517#issuecomment-709512811
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b4d70ca94e3ebb959d8737925d2958ea6576c81.
+@ofborg build python37Packages.cma python38Packages.cma python27Packages.cma
