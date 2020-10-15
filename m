@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agda-pkg: 0.1.50 -> 0.1.51
-Date: Thu, 15 Oct 2020 07:23:04 +0000
-Message-ID: <100559.patch.32b2d0d50b86@nixpkgs.nixlore.dev>
-In-Reply-To: <100559@nixpkgs.nixlore.dev>
-References: <100559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zoom-us: add xdg_utils to PATH
+Date: Thu, 15 Oct 2020 07:48:42 +0000
+Message-ID: <100560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100559/commits/32b2d0d50b866293cf778209cf987feb0cb87949
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100560
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/agda-pkg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This allows Zoom to open a web browser other than Google Chrome,
+Firefox or Opera when xdg_utils is not installed.
 
-diff --git a/pkgs/development/tools/agda-pkg/default.nix b/pkgs/development/tools/agda-pkg/default.nix
-index 0d93694b50fe..7c4ddb8a6883 100644
---- a/pkgs/development/tools/agda-pkg/default.nix
-+++ b/pkgs/development/tools/agda-pkg/default.nix
-@@ -4,13 +4,13 @@ with python3Packages;
- 
- buildPythonApplication rec {
-   pname = "agda-pkg";
--  version = "0.1.50";
-+  version = "0.1.51";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0wpw90kw3danw91m3jzfdn7zmclimmiz74f77mpij9b1w6wvhm11";
-+    sha256 = "ee370889a1558caf45930d9f898dbe248048078e1e7e3ee17382bf574dc795f2";
-   };
- 
-   # Checks need internet access, so we just check the program executes
+###### Motivation for this change
+
+It may help with https://discourse.nixos.org/t/no-sso-in-zoom-unless-firefox-is-installed/9453.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100560
+base-commit: a5aebef73b5c773a598d2748cf4819de24081bb4
