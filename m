@@ -1,17 +1,33 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "pickfire" <pickfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.21.0 -> 1.21.2
-Date: Thu, 15 Oct 2020 17:21:39 +0000
-Message-ID: <100613.r509605140@nixpkgs.nixlore.dev>
-In-Reply-To: <100613@nixpkgs.nixlore.dev>
-References: <100613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gtk3: 3.24.21 -> 3.24.23
+Date: Thu, 15 Oct 2020 17:24:45 +0000
+Message-ID: <100621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100613#pullrequestreview-509605140
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100621
+X-GitHub-Login: pickfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: fadenb <fadenb@users.noreply.github.com>
+I got build errors when packaging lxsession, maybe it needs a newer gtk3? Still building on my side so I just send a patch first.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100621
+base-commit: 7ce8117238d72bc59feca8f2c6c1769081ef8a54
