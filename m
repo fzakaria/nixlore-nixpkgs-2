@@ -1,35 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.django-cleanup: 5.0.0 -> 5.1.0
-Date: Thu, 15 Oct 2020 09:07:03 +0000
-Message-ID: <100568.patch.56471683789d@nixpkgs.nixlore.dev>
-In-Reply-To: <100568@nixpkgs.nixlore.dev>
-References: <100568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gdm: Conflict plymouth-quit, but more carefully
+Date: Thu, 15 Oct 2020 09:08:19 +0000
+Message-ID: <100569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100568/commits/56471683789dba1d3ad7a8db2f28b3d512a71dd0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100569
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-cleanup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+##### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/django-cleanup/default.nix b/pkgs/development/python-modules/django-cleanup/default.nix
-index bb933fd0343a..66d202304ee7 100644
---- a/pkgs/development/python-modules/django-cleanup/default.nix
-+++ b/pkgs/development/python-modules/django-cleanup/default.nix
-@@ -4,10 +4,10 @@
- 
- buildPythonPackage rec {
-   pname = "django-cleanup";
--  version = "5.0.0";
-+  version = "5.1.0";
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "84f0c0e0a74545adae4c944a76ccf8fb0c195dddccf3b7195c59267abb7763dd";
-+    sha256 = "8976aec12a22913afb3d1fcb541b1aedde2f5ec243e4260c5ff78bb6aa75a089";
-   };
- 
-   checkInputs = [ django ];
+To avoid extra flickering on boot, we want GDM to tell Plymouth to quit after GDM takes control of the display. That configuration was reverted in #71065 because it caused `nixos-rebuild switch` to bring down the graphical session. The reason was that if `multi-user.target` wants `plymouth-quit.service` which conflicts `display-manager.service`, then when `nixos-rebuild switch` starts `multi-user.target`, `display-manager.service` is stopped so `plymouth-quit.service` can be started. We avoid this problem by removing `WantedBy: multi-user.target` from `plymouth-quit.service`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100569
+base-commit: 6084c2e8749717c481a627ae76fc5871c2320ece
