@@ -1,32 +1,31 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nvidia: decouple nvidia_x11.persistenced
-Date: Thu, 15 Oct 2020 01:43:33 +0000
-Message-ID: <100538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nvidia: decouple nvidia_x11.persistenced
+Date: Thu, 15 Oct 2020 01:43:34 +0000
+Message-ID: <100538.patch.48561bc3725f@nixpkgs.nixlore.dev>
+In-Reply-To: <100538@nixpkgs.nixlore.dev>
+References: <100538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100538/commits/48561bc3725f1e7fc1d5643ea9e49bb6a01c4296
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-glibc 2.32 removed `rpc/rpc.h` so package broke
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100538
-base-commit: ae2630c96a6a355213a45381301b451a5f30a32b
+ nixos/modules/hardware/video/nvidia.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index 2acb891f1a9a..6c2d747ee859 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -235,7 +235,7 @@ in
+     hardware.opengl.extraPackages32 = optional offloadCfg.enable nvidia_libs32;
+ 
+     environment.systemPackages = [ nvidia_x11.bin nvidia_x11.settings ]
+-      ++ filter (p: p != null) [ nvidia_x11.persistenced ];
++      ++ optional nvidiaPersistencedEnabled [ nvidia_x11.persistenced ];
+ 
+     systemd.packages = optional cfg.powerManagement.enable nvidia_x11.out;
+ 
