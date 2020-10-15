@@ -1,15 +1,17 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "jm2dev" <jm2dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages_latest: update to linuxPackages_5_9
-Date: Thu, 15 Oct 2020 15:05:30 +0000
-Message-ID: <100528.c709388580@nixpkgs.nixlore.dev>
-In-Reply-To: <100528@nixpkgs.nixlore.dev>
-References: <100528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python{2,3}Packages.pytest-bdd: 3.2.1 -> 4.0.1
+Date: Thu, 15 Oct 2020 15:07:42 +0000
+Message-ID: <100522.r509485195@nixpkgs.nixlore.dev>
+In-Reply-To: <100522@nixpkgs.nixlore.dev>
+References: <100522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100528#issuecomment-709388580
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100522#pullrequestreview-509485195
+X-GitHub-Login: jm2dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I had meant to do this yesterday but didn't have the time to make a PR or run the tests locally. So let's see what ofborg says :)
+Approved.
+
+Reviewed-by: jm2dev <jm2dev@users.noreply.github.com>
