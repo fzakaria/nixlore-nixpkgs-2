@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda-pkg: 0.1.50 -> 0.1.51
-Date: Thu, 15 Oct 2020 15:46:06 +0000
-Message-ID: <100559.merged.1602776766@nixpkgs.nixlore.dev>
-In-Reply-To: <100559@nixpkgs.nixlore.dev>
-References: <100559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Mojolicious: 8.58 -> 8.63
+Date: Thu, 15 Oct 2020 15:59:09 +0000
+Message-ID: <100599.c709423878@nixpkgs.nixlore.dev>
+In-Reply-To: <100599@nixpkgs.nixlore.dev>
+References: <100599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100559
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100599#issuecomment-709423878
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59563255c3fb8f07d5db86c0b4c86626f042eee4.
+Built and tested OK on `darwin x64` (locally)
