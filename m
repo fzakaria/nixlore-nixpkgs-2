@@ -1,36 +1,39 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] itk: remove -march=corei7 and -mtune=native flags from cmake build files
-Date: Thu, 15 Oct 2020 23:16:58 +0000
-Message-ID: <100659.patch.83a1ce3d2b25@nixpkgs.nixlore.dev>
-In-Reply-To: <100659@nixpkgs.nixlore.dev>
-References: <100659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] documentation: add documentation for buildMaven
+Date: Thu, 15 Oct 2020 23:37:50 +0000
+Message-ID: <100660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100659/commits/83a1ce3d2b25f1ed855d844a20647197fe24c265
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100660
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- probable cause of build failure on Hydra on branch release-20.09
----
- pkgs/development/libraries/itk/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/itk/default.nix b/pkgs/development/libraries/itk/default.nix
-index 1288242faf2c..65e41a58a47c 100644
---- a/pkgs/development/libraries/itk/default.nix
-+++ b/pkgs/development/libraries/itk/default.nix
-@@ -12,6 +12,12 @@ stdenv.mkDerivation rec {
-     sha256 = "1z7rmqrhgl7hfb3d0077kvp8vpi05r2zk3qyqzmv7bzbal5sqqhv";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace CMake/ITKSetStandardCompilerFlags.cmake  \
-+      --replace "-march=corei7" ""  \
-+      --replace "-mtune=native" ""
-+  '';
-+
-   cmakeFlags = [
-     "-DBUILD_EXAMPLES=OFF"
-     "-DBUILD_SHARED_LIBS=ON"
+Add nice markdown documentation for how to use mvn2nix plugin and the
+buildMaven function within nixpkgs.
+
+The goal is to have a thorough documentation similar to that of other languages.
+ex. https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/ruby.section.md
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+CC @jerith666 @volth @zimbatm @charles-dyfis-net
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100660
+base-commit: bc8715adbb67b45b438f41ae4eb715bdbfada444
