@@ -1,32 +1,39 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [20.09] python3Packages.google_cloud_asset: fix build, 2.0.0 -> 2.1.0
-Date: Thu, 15 Oct 2020 05:17:59 +0000
-Message-ID: <100546.r508943073@nixpkgs.nixlore.dev>
-In-Reply-To: <100546@nixpkgs.nixlore.dev>
-References: <100546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [20.09] python3Packages.toggl-cli: 2.1.0 -> 2.2.1
+Date: Thu, 15 Oct 2020 05:26:22 +0000
+Message-ID: <100551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100546#pullrequestreview-508943073
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100551
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+Noticed somehow I apparently screwed up https://github.com/NixOS/nixpkgs/pull/99691 since the Hydra failure hadn't been fixed and that was against master :man_facepalming: .
 
-Result of nixpkgs-review pr 100546 [1](https://github.com/Mic92/nixpkgs-review)  10 packages built:
+Backport of: #99607
 
-- python37Packages.google-cloud-access-context-manager
-- python37Packages.google-cloud-org-policy
-- python37Packages.google_cloud_asset
-- python37Packages.google_cloud_dataproc
-- python37Packages.libcst
-- python38Packages.google-cloud-access-context-manager
-- python38Packages.google-cloud-org-policy
-- python38Packages.google_cloud_asset
-- python38Packages.google_cloud_dataproc
-- python38Packages.libcst
+ZHF: #97479
+https://hydra.nixos.org/build/128023281
+https://hydra.nixos.org/build/127640071
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100551
+base-commit: 2450fe820bf80829ec8b1ac390f1f456def97e62
