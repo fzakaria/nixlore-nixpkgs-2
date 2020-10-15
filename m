@@ -1,15 +1,26 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "ryanorendorff" <ryanorendorff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftclient: 3.9.0 -> 3.10.1
-Date: Thu, 15 Oct 2020 16:44:31 +0000
-Message-ID: <100543.merged.1602780271@nixpkgs.nixlore.dev>
-In-Reply-To: <100543@nixpkgs.nixlore.dev>
-References: <100543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agda-packages: add functional-linear-algebra library at v0.1
+Date: Thu, 15 Oct 2020 16:54:54 +0000
+Message-ID: <100466.rc505695752@nixpkgs.nixlore.dev>
+In-Reply-To: <100466.rc505289829@nixpkgs.nixlore.dev>
+References: <100466@nixpkgs.nixlore.dev> <100466.rc505289829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100543
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100466#discussion_r505695752
+X-GitHub-Login: ryanorendorff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4cfc296160a6bef69206b04f8efc27755166fce.
+> diff --git a/pkgs/top-level/agda-packages.nix b/pkgs/top-level/agda-packages.nix
+> @@ -25,6 +25,10 @@ let
+>  
+>      cubical = callPackage ../development/libraries/agda/cubical { };
+>  
+> +    functional-linear-algebra = callPackage
+> +      ../development/libraries/agda/functional-linear-algebra { };
+> +
+>      generic = callPackage ../development/libraries/agda/generic { };
+> +
+
+Haha whoops! Fixed.
