@@ -1,15 +1,15 @@
-From: "lboklin" <lboklin@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Calamares installer
+Subject: Re: [PATCH 0/1] devpi-server: fix tests
 Date: Thu, 15 Oct 2020 08:05:12 +0000
-Message-ID: <100475.c708976971@nixpkgs.nixlore.dev>
-In-Reply-To: <100475@nixpkgs.nixlore.dev>
-References: <100475@nixpkgs.nixlore.dev>
+Message-ID: <100508.c708976968@nixpkgs.nixlore.dev>
+In-Reply-To: <100508@nixpkgs.nixlore.dev>
+References: <100508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100475#issuecomment-708976971
-X-GitHub-Login: lboklin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100508#issuecomment-708976968
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related discussion on Discourse: https://discourse.nixos.org/t/user-friendly-nixos-distro/
+@GrahamcOfBorg build devpi-server
