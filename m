@@ -1,39 +1,65 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [20.09] python3Packages.toggl-cli: 2.1.0 -> 2.2.1
-Date: Thu, 15 Oct 2020 05:26:22 +0000
-Message-ID: <100551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.blessed: 1.15.0 -> 1.17.10
+Date: Thu, 15 Oct 2020 05:26:23 +0000
+Message-ID: <100551.patch.a237e9c6a7d8@nixpkgs.nixlore.dev>
+In-Reply-To: <100551@nixpkgs.nixlore.dev>
+References: <100551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100551/commits/a237e9c6a7d8acdc165f10036f612afb3d1e43f3
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Noticed somehow I apparently screwed up https://github.com/NixOS/nixpkgs/pull/99691 since the Hydra failure hadn't been fixed and that was against master :man_facepalming: .
-
-Backport of: #99607
-
-ZHF: #97479
-https://hydra.nixos.org/build/128023281
-https://hydra.nixos.org/build/127640071
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit a231baa23728be700fdb5f913b86a789be802677)
+(cherry picked from commit 9326e1a528f49da39fcc3d2dc64b1a577273950b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100551
-base-commit: 2450fe820bf80829ec8b1ac390f1f456def97e62
+ .../python-modules/blessed/default.nix        | 24 ++++---------------
+ 1 file changed, 5 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/python-modules/blessed/default.nix b/pkgs/development/python-modules/blessed/default.nix
+index 76394c5f85af..e2963eb51b15 100644
+--- a/pkgs/development/python-modules/blessed/default.nix
++++ b/pkgs/development/python-modules/blessed/default.nix
+@@ -2,35 +2,21 @@
+ , wcwidth, pytest, mock, glibcLocales
+ }:
+ 
+-let
+-
+-  fixTestSuiteFailure_1 = fetchpatch {
+-    url = "https://github.com/jquast/blessed/pull/108/commits/76a54d39b0f58bfc71af04ee143459eefb0e1e7b.patch";
+-    sha256 = "1higmv4c03ly7ywac1d7s71f3hrl531vj16nsfl9xh6zh9c47qcg";
+-  };
+-
+-  fixTestSuiteFailure_2 = fetchpatch {
+-    url = "https://github.com/jquast/blessed/pull/108/commits/aa94e01aed745715e667601fb674844b257cfcc9.patch";
+-    sha256 = "1frygr6sc1vakdfx1hf6jj0dbwibiqz8hw9maf1b605cbslc9nay";
+-  };
+-
+-in
+-
+ buildPythonPackage rec {
+   pname = "blessed";
+-  version = "1.15.0";
++  version = "1.17.10";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "777b0b6b5ce51f3832e498c22bc6a093b6b5f99148c7cbf866d26e2dec51ef21";
++    sha256 = "09kcz6w87x34a3h4r142z3zgw0av19cxn9jrbz52wkpm1534dfaq";
+   };
+ 
+-  patches = [ fixTestSuiteFailure_1 fixTestSuiteFailure_2 ];
+-
+   checkInputs = [ pytest mock glibcLocales ];
+ 
++  # Default tox.ini parameters not needed
+   checkPhase = ''
+-    LANG=en_US.utf-8 py.test blessed/tests
++    rm tox.ini
++    pytest
+   '';
+ 
+   propagatedBuildInputs = [ wcwidth six ];
