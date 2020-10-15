@@ -1,18 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.cpupower-gui: init at 1.0.0
-Date: Thu, 15 Oct 2020 21:20:29 +0000
-Message-ID: <100120.c709596992@nixpkgs.nixlore.dev>
+Date: Thu, 15 Oct 2020 21:21:16 +0000
+Message-ID: <100120.rc505862972@nixpkgs.nixlore.dev>
 In-Reply-To: <100120@nixpkgs.nixlore.dev>
 References: <100120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120#issuecomment-709596992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120#discussion_r505862972
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Such a subtle difference. Was not aware that there is a distinction there.
-> Now using `$out`.
+> diff --git a/pkgs/os-specific/linux/cpupower/gui.nix b/pkgs/os-specific/linux/cpupower/gui.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+> +  '';
+> +
+> +  postFixup = ''
+> +    wrapPythonProgramsIn $out/lib "$out $propagatedBuildInputs"
+> +  '';
+> +
+> +
 
-in normal bash, `${out}` is valid syntax for referencing the value of a variable. If you don't want nix to do anitquotation, you can also do `''${out}`, but that usually only necessary for bash arrays (e.g. `''${qtWrapperArgs[@]}`)
+NIT
+```suggestion
+```
