@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam: add support for pam_gnupg
-Date: Wed, 14 Oct 2020 19:20:26 +0000
-Message-ID: <97726.c708609317@nixpkgs.nixlore.dev>
-In-Reply-To: <97726@nixpkgs.nixlore.dev>
-References: <97726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Use U-Boot for the Raspberry Pi 4-specific image
+Date: Thu, 15 Oct 2020 01:52:02 +0000
+Message-ID: <97883.c708844023@nixpkgs.nixlore.dev>
+In-Reply-To: <97883@nixpkgs.nixlore.dev>
+References: <97883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97726#issuecomment-708609317
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97883#issuecomment-708844023
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/338
+Raspberry Pi 4 USB works for me after *also* upgrading to `u-boot 2020.10`.
