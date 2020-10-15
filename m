@@ -1,56 +1,92 @@
 From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.inquirer: fix build
-Date: Thu, 15 Oct 2020 05:26:25 +0000
-Message-ID: <100551.patch.0cd33a5f703f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.toggl-cli: 2.1.0 -> 2.2.1
+Date: Thu, 15 Oct 2020 05:26:26 +0000
+Message-ID: <100551.patch.768a38a34751@nixpkgs.nixlore.dev>
 In-Reply-To: <100551@nixpkgs.nixlore.dev>
 References: <100551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100551/commits/0cd33a5f703f7ca25fcb36c8b0abcbd8f562c9a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100551/commits/768a38a34751a3c1b41b4d390d1dd8244b07232c
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0f7b1d4a721891ba1f0d950fd3c9a4dd20ce63a7)
-(cherry picked from commit 81f306f4a8da193c072079ac51d3a475f8943b90)
+(cherry picked from commit 059413e2019c2ae222ab4a6c2ea9ed11a1f69d2b)
+(cherry picked from commit 4d4dec3f58ffbb2d9b7d14fa0800dee35db86d6c)
 ---
- .../python-modules/inquirer/default.nix       | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ .../python-modules/toggl-cli/default.nix      | 22 ++++++++-----------
+ 1 file changed, 9 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/inquirer/default.nix b/pkgs/development/python-modules/inquirer/default.nix
-index 560ae55293bd..c17c3eb4af88 100644
---- a/pkgs/development/python-modules/inquirer/default.nix
-+++ b/pkgs/development/python-modules/inquirer/default.nix
-@@ -1,20 +1,23 @@
--{ stdenv, buildPythonPackage, fetchPypi, python-editor, readchar, blessings, pytest, pytestcov, pexpect, pytest-mock }:
-+{ stdenv, buildPythonPackage, fetchFromGitHub, python-editor, readchar, blessed, pytest, pytestcov, pexpect, pytest-mock }:
+diff --git a/pkgs/development/python-modules/toggl-cli/default.nix b/pkgs/development/python-modules/toggl-cli/default.nix
+index 29715dd2f53f..89c612abfef8 100644
+--- a/pkgs/development/python-modules/toggl-cli/default.nix
++++ b/pkgs/development/python-modules/toggl-cli/default.nix
+@@ -4,6 +4,7 @@
+ , factory_boy
+ , faker
+ , inquirer
++, notify-py
+ , pbr
+ , pendulum
+ , ptable
+@@ -11,7 +12,6 @@
+ , pytestcov
+ , pytest-mock
+ , requests
+-, setuptools
+ , twine
+ , validate-email
+ }:
+@@ -19,22 +19,19 @@
  
  buildPythonPackage rec {
-   pname = "inquirer";
-   version = "2.7.0";
+   pname = "toggl-cli";
+-  version = "2.1.0";
+-  disabled = pythonOlder "3.5" || pythonAtLeast "3.8";
++  version = "2.2.1";
++  disabled = pythonOlder "3.5";
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "e819188de0ca7985a99c282176c6f50fb08b0d33867fd1965d3f3e97d6c8f83f";
-+  # PyPi archive currently broken: https://github.com/magmax/python-inquirer/issues/106
-+  src = fetchFromGitHub rec {
-+    owner = "magmax";
-+    repo = "python-inquirer";
-+    rev = version;
-+    sha256 = "152l5qjgkag8zkr69ax2i5s8xcac1qvyngisrplbnbzwbpf77d0d";
+   src = fetchPypi {
+     pname = "togglCli";
+     inherit version;
+-    sha256 = "0iirvvb8772569v28d36bnryksm1qkkw48d48fw26j7ka01qq6mm";
++    sha256 = "1izsxag98lvivkwf7724g2ak6icjak9jdqphaq1a79kwdnqprx1m";
    };
  
--  propagatedBuildInputs = [ python-editor readchar blessings ];
-+  propagatedBuildInputs = [ blessed python-editor readchar ];
- 
--  # No real changes in 2.0.0...e0edfa3
    postPatch = ''
--   substituteInPlace setup.py \
--     --replace "readchar == 2.0.1" "readchar >= 2.0.0"
-+   substituteInPlace requirements.txt \
-+     --replace "blessed==1.17.6" "blessed~=1.17" \
-+     --replace "readchar==2.0.1" "readchar>=2.0.0"
+    substituteInPlace requirements.txt \
+-     --replace "pendulum==2.0.4" "pendulum>=2.0.4" \
+-     --replace "click-completion==0.5.0" "click-completion>=0.5.0" \
+-     --replace "click==7.0" "click>=7.0" \
+-     --replace "pbr==5.1.2" "pbr>=5.1.2" \
+-     --replace "inquirer==2.5.1" "inquirer>=2.5.1"
++     --replace "inquirer==2.6.3" "inquirer>=2.6.3" \
++     --replace "notify-py==0.2.2" "notify-py>=0.2.2"
    '';
  
-   checkInputs = [ pytest pytestcov pexpect pytest-mock ];
+   nativeBuildInputs = [ pbr twine ];
+@@ -53,15 +50,15 @@ buildPythonPackage rec {
+   '';
+ 
+   propagatedBuildInputs = [
+-    setuptools
+     click
+     click-completion
+-    validate-email
++    inquirer
++    notify-py
+     pendulum
+     ptable
+     requests
+-    inquirer
+     pbr
++    validate-email
+   ];
+ 
+   meta = with stdenv.lib; {
+@@ -71,4 +68,3 @@ buildPythonPackage rec {
+     maintainers = [ maintainers.mmahut ];
+   };
+ }
+-
