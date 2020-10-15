@@ -1,21 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/22] buildRustPackage: support custom targets
-Date: Wed, 14 Oct 2020 15:05:02 +0000
-Message-ID: <95542.c708464292@nixpkgs.nixlore.dev>
-In-Reply-To: <95542@nixpkgs.nixlore.dev>
-References: <95542@nixpkgs.nixlore.dev>
+Date: Thu, 15 Oct 2020 05:44:18 +0000
+Message-ID: <95542.rc505177522@nixpkgs.nixlore.dev>
+In-Reply-To: <95542.rc492471741@nixpkgs.nixlore.dev>
+References: <95542@nixpkgs.nixlore.dev> <95542.rc492471741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95542#issuecomment-708464292
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95542#discussion_r505177522
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lopsided98 Gotcha, that's fine then.
+> diff --git a/pkgs/build-support/rust/sysroot/default.nix b/pkgs/build-support/rust/sysroot/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    buildPackages.python3 buildPackages.python3.pkgs.toml
+> +  ];
+> +
+> +  unpackPhase = ''
+> +    python3 ${./cargo.py}
+> +  '';
+> +
+> +  RUSTC_SRC = rustPlatform.rustcSrc;
 
-> It does seem like future work could build off this to always build the sysroot as a separate derivation, allowing the same rustc to be used for native and cross-compiled builds.
-
-Exactly!
-
-@Kloenk You're always free to test it but I was just asking for code review :). We should write that small blog os test soon too.
+See https://github.com/NixOS/nixpkgs/pull/95542#discussion_r504500893
