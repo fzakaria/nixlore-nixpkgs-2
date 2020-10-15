@@ -1,31 +1,32 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "ndarwincorn" <ndarwincorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nodejs-14_x: 14.12.0 -> 14.13.1
-Date: Thu, 15 Oct 2020 03:31:22 +0000
-Message-ID: <100539.patch.a62b1fb6e5e4@nixpkgs.nixlore.dev>
-In-Reply-To: <100539@nixpkgs.nixlore.dev>
-References: <100539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.cdk8s-cli: init at 1.0.0-beta.5
+Date: Thu, 15 Oct 2020 03:36:33 +0000
+Message-ID: <100540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100539/commits/a62b1fb6e5e424d120e40195ff4f6da6206349e3
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100540
+X-GitHub-Login: ndarwincorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v14.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This adds [cdk8s-cli](https://github.com/awslabs/cdk8s) using generate.sh
 
-diff --git a/pkgs/development/web/nodejs/v14.nix b/pkgs/development/web/nodejs/v14.nix
-index a5f800339c85..079736b5e4e8 100644
---- a/pkgs/development/web/nodejs/v14.nix
-+++ b/pkgs/development/web/nodejs/v14.nix
-@@ -8,6 +8,6 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "14.12.0";
--    sha256 = "0c2mv208akyk10pmjfilxbdpi2gpb5zlb4h903lgqmr229kmnd3c";
-+    version = "14.13.1";
-+    sha256 = "1xhmdhzsk3pfl4k8l0ipd9a1v5z807sl65mwkw51y7lc44gbsqb0";
-   }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100540
+base-commit: 5c631ae0a725b0fffb01633e9812b75c863d8b1f
