@@ -1,33 +1,43 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.PerlCriticMoose: init at 1.05
-Date: Thu, 15 Oct 2020 10:40:56 +0000
-Message-ID: <100577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.PerlCriticMoose: init at 1.05
+Date: Thu, 15 Oct 2020 10:40:57 +0000
+Message-ID: <100577.patch.a65c4739a356@nixpkgs.nixlore.dev>
+In-Reply-To: <100577@nixpkgs.nixlore.dev>
+References: <100577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100577/commits/a65c4739a3560430f38c6194842f8e304b91c1f7
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add Perl::Critic Policies for use with Moose.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100577
-base-commit: bbd0e25d64eab9319ff6569f7c292928fe034133
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 086ba6c77f63..c816d229d2fb 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -15978,6 +15978,20 @@ let
+     };
+   };
+ 
++  PerlCriticMoose = buildPerlPackage rec {
++    pname = "Perl-Critic-Moose";
++    version = "1.05";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/D/DR/DROLSKY/Perl-Critic-Moose-${version}.tar.gz";
++      sha256 = "0092z583c3q3gqry693ck3ibkzby04a1g8lpw9zz2hr6qhi8xssj";
++    };
++    propagatedBuildInputs = [ PerlCritic Readonly namespaceautoclean ];
++    meta = {
++      description = "Policies for Perl::Critic concerned with using Moose";
++      license = stdenv.lib.licenses.artistic1;
++    };
++  };
++
+   PerlDestructLevel = buildPerlPackage {
+     pname = "Perl-Destruct-Level";
+     version = "0.02";
