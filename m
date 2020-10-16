@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gstreamer: 1.16.2 -> 1.18.0
-Date: Fri, 16 Oct 2020 04:07:35 +0000
-Message-ID: <99345.c709722813@nixpkgs.nixlore.dev>
-In-Reply-To: <99345@nixpkgs.nixlore.dev>
-References: <99345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knightos-mktiupgrade: init at 1.1.6
+Date: Fri, 16 Oct 2020 05:03:04 +0000
+Message-ID: <99374.c709780365@nixpkgs.nixlore.dev>
+In-Reply-To: <99374@nixpkgs.nixlore.dev>
+References: <99374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99345#issuecomment-709722813
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99374#issuecomment-709780365
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build
+Need to update description, looks like it's the one for `knightos-mkrom`.
