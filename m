@@ -1,31 +1,34 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] documentation: add documentation for buildMaven
-Date: Fri, 16 Oct 2020 18:20:55 +0000
-Message-ID: <100660.rc506649249@nixpkgs.nixlore.dev>
-In-Reply-To: <100660@nixpkgs.nixlore.dev>
-References: <100660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] agave: 22 -> 30
+Date: Fri, 16 Oct 2020 18:22:04 +0000
+Message-ID: <100746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100660#discussion_r506649249
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100746
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/maven.md b/doc/languages-frameworks/maven.md
-> @@ -0,0 +1,191 @@
-> [...]
-> +│       │   └── _remote.repositories
-> +```
-> +
-> +If your package uses SNAPSHOT dependencies or version ranges; there is a strong likelihood that over-time your output hash will change.
-> +
-> +## buildMaven
-> +
-> +> ⚠️ Although _buildMaven_ is the "blessed" way within nixpkgs, it hasn't seen much activity in quite a while.
+###### Motivation for this change
 
-If it picks up momentum this note may linger for quite a while. It'd be more helpful to tell the reader why they may not be able to use it and what could be done about it. On the other hand you've done your research, so putting a date in it also solves it afaic.
+https://github.com/agarick/agave/releases/tag/v30
+(see also notes for other releases, not linked here)
 
-```suggestion
-> ⚠️ Although _buildMaven_ is the "blessed" way within nixpkgs. As of 2020, it hasn't seen much activity in quite a while.
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100746
+base-commit: 35f62abdf86b408daaa6512afea7ae51c13ac298
