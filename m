@@ -1,24 +1,49 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devpi-server: fix tests
-Date: Fri, 16 Oct 2020 07:09:04 +0000
-Message-ID: <100508.r510206114@nixpkgs.nixlore.dev>
-In-Reply-To: <100508@nixpkgs.nixlore.dev>
-References: <100508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.cpupower-gui: init at 1.0.0
+Date: Fri, 16 Oct 2020 07:16:37 +0000
+Message-ID: <100120.rc506113329@nixpkgs.nixlore.dev>
+In-Reply-To: <100120.patch.05e0e96c3a8f@nixpkgs.nixlore.dev>
+References: <100120@nixpkgs.nixlore.dev> <100120.patch.05e0e96c3a8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100508#pullrequestreview-510206114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120#discussion_r506113329
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/desktops/cpupower-gui.nix b/nixos/modules/services/desktops/cpupower-gui.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +      '';
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    environment.systemPackages = [ config.boot.kernelPackages.cpupower-gui ];
+> +    services.dbus.packages = [ config.boot.kernelPackages.cpupower-gui ];
+> +    systemd.packages = [ config.boot.kernelPackages.cpupower-gui ];
 
-LGTM
+I don't know if this is right, I think we should convert the systemd unit files into their respective services:
+```
+cat ./results//linuxPackages.cpupower-gui/share/systemd/user/cpupower-gui-user.service
+[Unit]
+Description=Apply cpupower-gui config at user login
 
-Result of nixpkgs-review pr 100508 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/cpupower-gui --apply-config
 
-- devpi-client
-- devpi-server
+[Install]
+WantedBy=graphical-session.target
+```
+```
+$ cat ./results/linuxPackages.cpupower-gui/lib/systemd/system/cpupower-gui-helper.service
+[Unit]
+Description=cpupower-gui system helper
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+[Service]
+Type=dbus
+BusName=org.rnd2.cpupower_gui.helper
+ExecStart=/nix/store/babjq2zphc87j70qc97mqvb234lqhldx-cpupower-gui-0.9.1/lib/cpupower-gui/cpupower-gui-helper
+```
