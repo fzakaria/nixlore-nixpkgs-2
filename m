@@ -1,39 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.jsbeautifier: 1.12.0 -> 1.13.0
-Date: Fri, 16 Oct 2020 08:52:42 +0000
-Message-ID: <100697.patch.e832f548d86f@nixpkgs.nixlore.dev>
-In-Reply-To: <100697@nixpkgs.nixlore.dev>
-References: <100697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: init sass clubhouse-cli makam inliner undollar (combine several PRs)
+Date: Fri, 16 Oct 2020 09:00:20 +0000
+Message-ID: <100606.c709921631@nixpkgs.nixlore.dev>
+In-Reply-To: <100606@nixpkgs.nixlore.dev>
+References: <100606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100697/commits/e832f548d86f4580718268bc5d47d6b8b7a0970e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100606#issuecomment-709921631
+X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jsbeautifier/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I made a change to the `makam` package. I simply wrapped the `patchelf` call in a condition so it only runs when we're on linux. The reason for this is that `otool -L ./result/lib/node_modules/makam/makam-bin-darwin64` only turns up `libSystem`. I know more or less nothing about how dynamic linking works on MacOS but I guess the `patchelf` call here is really only necessary on Linux.
 
-diff --git a/pkgs/development/python-modules/jsbeautifier/default.nix b/pkgs/development/python-modules/jsbeautifier/default.nix
-index f3eb0a173db3..a5468fa273b5 100644
---- a/pkgs/development/python-modules/jsbeautifier/default.nix
-+++ b/pkgs/development/python-modules/jsbeautifier/default.nix
-@@ -2,14 +2,14 @@
- 
- buildPythonApplication rec {
-   pname = "jsbeautifier";
--  version = "1.12.0";
-+  version = "1.13.0";
- 
-   propagatedBuildInputs = [ six editorconfig ];
-   checkInputs = [ pytest ];
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "65dea76bf2f551d7f1686111d2794506e07b6c7c477feca2124596376feb8713";
-+    sha256 = "f5565fbcd95f79945e124324815e586ae0d2e43df5af82a4400390e6ea789e8b";
-   };
- 
-   meta = with lib; {
+I can run `makam` so it outputs help text. So from my side this is now good to merge @ryantm 
+
+Also **I didn't re-run `generate.sh` after adding the `if`** because that would only update NodeJS dependencies and the change to the `patchelf` call shouldn't affect that, right?
