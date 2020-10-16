@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.vispy: 0.6.4 -> 0.6.5
-Date: Fri, 16 Oct 2020 10:05:23 +0000
-Message-ID: <100701.patch.461a5d331914@nixpkgs.nixlore.dev>
-In-Reply-To: <100701@nixpkgs.nixlore.dev>
-References: <100701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdfjs: 2.4.456 -> 2.6.347
+Date: Fri, 16 Oct 2020 10:10:19 +0000
+Message-ID: <100702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100701/commits/461a5d331914cc73b5733dedbb2a398e175ce316
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100702
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/vispy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/vispy/default.nix b/pkgs/development/python-modules/vispy/default.nix
-index 029132933a9b..efe444fa8d70 100644
---- a/pkgs/development/python-modules/vispy/default.nix
-+++ b/pkgs/development/python-modules/vispy/default.nix
-@@ -5,11 +5,11 @@
- 
- buildPythonPackage rec {
-   pname = "vispy";
--  version = "0.6.4";
-+  version = "0.6.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "07sb4qww6mgzm66qsrr3pd66yz39r6jj4ibb3qmfg1kwnxs6ayv2";
-+    sha256 = "90cc76e79ee16c839bca05753e0c5f9f1c1c57963f2d3b248e4afac0fd75df75";
-   };
- 
-   patches = [
+~~This is a qutebrowser (and the bundled pdfjs) version bump.~~
+
+This is a version bump for the pdfjs bundled with qutebrowser.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100702
+base-commit: 67b3cc54bcc50475aeee0b9a44f634213df260f3
