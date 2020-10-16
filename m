@@ -1,20 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: 4.3.0 -> 4.4.0
-Date: Fri, 16 Oct 2020 22:23:43 +0000
-Message-ID: <100711.r510829021@nixpkgs.nixlore.dev>
-In-Reply-To: <100711@nixpkgs.nixlore.dev>
-References: <100711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.09] ipfs: Add 0.7.0 in addition
+Date: Fri, 16 Oct 2020 22:33:49 +0000
+Message-ID: <100676.c710682194@nixpkgs.nixlore.dev>
+In-Reply-To: <100676@nixpkgs.nixlore.dev>
+References: <100676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100711#pullrequestreview-510829021
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100676#issuecomment-710682194
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changelog for reference: https://krita.org/en/krita-4-4-0-release-notes/
-Builds and runs fine in a short test.
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+Is there a particular reason to split the IPFS package into two version releases?
