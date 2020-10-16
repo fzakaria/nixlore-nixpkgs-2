@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] php: Update some third party packages and extensions
-Date: Fri, 16 Oct 2020 18:51:47 +0000
-Message-ID: <100507.merged.1602874307@nixpkgs.nixlore.dev>
-In-Reply-To: <100507@nixpkgs.nixlore.dev>
-References: <100507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python{2,3}Package.apprise: fix missing dependencies
+Date: Fri, 16 Oct 2020 19:31:38 +0000
+Message-ID: <100446.c710483475@nixpkgs.nixlore.dev>
+In-Reply-To: <100446@nixpkgs.nixlore.dev>
+References: <100446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100507
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100446#issuecomment-710483475
+X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c83a3115482f454073fd46766fcadf0ec67d181c.
+@jonringer this should be ok, maybe you are waiting for something I missed ?
