@@ -1,37 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.aioftp: 0.18.0 -> 0.18.1
-Date: Fri, 16 Oct 2020 11:58:08 +0000
-Message-ID: <100718.patch.64e98779f88b@nixpkgs.nixlore.dev>
-In-Reply-To: <100718@nixpkgs.nixlore.dev>
-References: <100718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gopls: 0.5.0 -> 0.5.1
+Date: Fri, 16 Oct 2020 11:59:56 +0000
+Message-ID: <100719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100718/commits/64e98779f88b92564d718ddbf3093adc8f90bb74
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100719
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioftp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/aioftp/default.nix b/pkgs/development/python-modules/aioftp/default.nix
-index c009ac4bdd56..e3ca13859acc 100644
---- a/pkgs/development/python-modules/aioftp/default.nix
-+++ b/pkgs/development/python-modules/aioftp/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "aioftp";
--  version = "0.18.0";
-+  version = "0.18.1";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "6f9d5b5ac910987daca4f7ad4a017530751e2107d2471c9f92a3e09b507cb2dc";
-+    sha256 = "b5a412c748722dd679c4c2e30dd40d70a7c8879636f6eb4489fdbca72965b125";
-   };
- 
-   checkInputs = [
+Latest version
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100719
+base-commit: afe60aeec3974ac6f10a6a364c1b9ee3f1b46c4c
