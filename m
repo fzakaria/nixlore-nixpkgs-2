@@ -1,33 +1,36 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iperf3: 3.8.1 -> 3.9
-Date: Fri, 16 Oct 2020 18:04:32 +0000
-Message-ID: <100744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iperf3: 3.8.1 -> 3.9
+Date: Fri, 16 Oct 2020 18:04:33 +0000
+Message-ID: <100744.patch.0dcde3bfa11a@nixpkgs.nixlore.dev>
+In-Reply-To: <100744@nixpkgs.nixlore.dev>
+References: <100744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100744/commits/0dcde3bfa11a23f8dcd7f606cf50c37a5c9918e8
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Patch still applies and resulting binary works.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100744
-base-commit: 35f62abdf86b408daaa6512afea7ae51c13ac298
+ pkgs/tools/networking/iperf/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/iperf/3.nix b/pkgs/tools/networking/iperf/3.nix
+index 4910ff21da62..2ca924731466 100644
+--- a/pkgs/tools/networking/iperf/3.nix
++++ b/pkgs/tools/networking/iperf/3.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "iperf";
+-  version = "3.8.1";
++  version = "3.9";
+ 
+   src = fetchurl {
+     url = "https://downloads.es.net/pub/iperf/iperf-${version}.tar.gz";
+-    sha256 = "15pdgnan9krf3dijan9in73ir8rcmhk3iw8085d732is4zrq1c75";
++    sha256 = "0f601avdmzpwsa3lbi0ppjhkrdipm5wifhhxy5czf99370k3mdi4";
+   };
+ 
+   buildInputs = [ openssl ];
