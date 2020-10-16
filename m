@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pysmb: 1.2.2 -> 1.2.4
-Date: Fri, 16 Oct 2020 07:26:17 +0000
-Message-ID: <100683.r510216341@nixpkgs.nixlore.dev>
-In-Reply-To: <100683@nixpkgs.nixlore.dev>
-References: <100683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pybullet: 2.8.7 -> 3.0.6
+Date: Fri, 16 Oct 2020 07:28:36 +0000
+Message-ID: <100682.r510217695@nixpkgs.nixlore.dev>
+In-Reply-To: <100682@nixpkgs.nixlore.dev>
+References: <100682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100683#pullrequestreview-510216341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100682#pullrequestreview-510217695
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,10 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 100683 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+Result of nixpkgs-review pr 100682 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
 
-- python27Packages.pysmb
-- python37Packages.pysmb
-- python38Packages.pysmb
+- python27Packages.pybullet
+- python37Packages.pybullet
+- python38Packages.pybullet
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
