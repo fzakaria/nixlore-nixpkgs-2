@@ -1,32 +1,46 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] python3Packages.dask: limit processes on tests
-Date: Fri, 16 Oct 2020 06:25:30 +0000
-Message-ID: <100689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dask: limit processes on tests
+Date: Fri, 16 Oct 2020 06:25:31 +0000
+Message-ID: <100689.patch.25fb5cc68bcc@nixpkgs.nixlore.dev>
+In-Reply-To: <100689@nixpkgs.nixlore.dev>
+References: <100689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100689/commits/25fb5cc68bcc4319bbf388a472d8984ca3ef6a00
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-missed a commit in #100167
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 2c5d3313e281c7e553d123cbef058111dff4c3f3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100689
-base-commit: 6b75df4fa5e19868e92fda650a75d1662732d568
+ pkgs/development/python-modules/dask/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+index d69ae77e1a62..2a088706f6c8 100644
+--- a/pkgs/development/python-modules/dask/default.nix
++++ b/pkgs/development/python-modules/dask/default.nix
+@@ -32,8 +32,6 @@ buildPythonPackage rec {
+     pytest_xdist # takes >10mins to run single-threaded
+   ];
+ 
+-  pytestFlagsArray = [ "-n $NIX_BUILD_CORES" ];
+-
+   dontUseSetuptoolsCheck = true;
+ 
+   propagatedBuildInputs = [
+@@ -56,6 +54,13 @@ buildPythonPackage rec {
+       --replace "cmdclass=versioneer.get_cmdclass()," ""
+   '';
+ 
++  # dask test suite with consistently fail when using high core counts
++  preCheck = ''
++    NIX_BUILD_CORES=$((NIX_BUILD_CORES > 8 ? 8 : NIX_BUILD_CORES))
++  '';
++
++  pytestFlagsArray = [ "-n $NIX_BUILD_CORES" ];
++
+   disabledTests = [
+     "test_argwhere_str"
+     "test_count_nonzero_str"
