@@ -1,29 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] trigger: 0.6.6 -> 0.6.6.1
-Date: Fri, 16 Oct 2020 07:03:24 +0000
-Message-ID: <100492.rc506104786@nixpkgs.nixlore.dev>
-In-Reply-To: <100492.patch.c649259dce99@nixpkgs.nixlore.dev>
-References: <100492@nixpkgs.nixlore.dev> <100492.patch.c649259dce99@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyatv: move pytestCheckHook to checkInputs
+Date: Fri, 16 Oct 2020 07:03:47 +0000
+Message-ID: <100499.r510203091@nixpkgs.nixlore.dev>
+In-Reply-To: <100499@nixpkgs.nixlore.dev>
+References: <100499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100492#discussion_r506104786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100499#pullrequestreview-510203091
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/trigger/default.nix b/pkgs/games/trigger/default.nix
-> @@ -1,20 +1,23 @@
-> [...]
-> +, zlib, libGLU, libGL, glew, tinyxml-2 }:
->  
->  stdenv.mkDerivation rec {
-> -  name = "trigger-rally-0.6.6";
-> +  name = "trigger-rally-0.6.6.1";
->  
->    src = fetchurl {
->      url = "mirror://sourceforge/trigger-rally/${name}.tar.gz";
+When backporting changes, please follow https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes.
 
-```suggestion
-    url = "mirror://sourceforge/trigger-rally/${pname}-${version}.tar.gz";
-```
+Namely, you should be doing `git cherry-pick -x <rev>` from a commit that has already landed in master. If the branches have diverged, you may alter the commit or add another commit to ensure that the package is able to still evaluate and build
