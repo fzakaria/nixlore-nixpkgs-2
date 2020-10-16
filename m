@@ -1,36 +1,42 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] terragrunt: 0.23.40 -> 0.25.4
-Date: Fri, 16 Oct 2020 14:12:53 +0000
-Message-ID: <100727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] terragrunt: use buildFlagsArray
+Date: Fri, 16 Oct 2020 14:12:54 +0000
+Message-ID: <100727.patch.bec8fa30073c@nixpkgs.nixlore.dev>
+In-Reply-To: <100727@nixpkgs.nixlore.dev>
+References: <100727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100727/commits/bec8fa30073c16962eba5125d8f08d7667b4998a
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Refactored to use `buildFlagsArray`
-Bumped terragrunt to `0.25.4`
-
-###### Things done
-
-Ran `terragrunt --help` and `terragrunt --version`
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS (x86_64)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100727
-base-commit: bb99a0d9a8f764996b0b719f842ea4af44591d17
+ pkgs/applications/networking/cluster/terragrunt/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terragrunt/default.nix b/pkgs/applications/networking/cluster/terragrunt/default.nix
+index e8b602b8a804..72524ca23f9e 100644
+--- a/pkgs/applications/networking/cluster/terragrunt/default.nix
++++ b/pkgs/applications/networking/cluster/terragrunt/default.nix
+@@ -4,7 +4,7 @@ buildGoModule rec {
+   pname = "terragrunt";
+   version = "0.23.40";
+ 
+-   src = fetchFromGitHub {
++  src = fetchFromGitHub {
+     owner = "gruntwork-io";
+     repo = pname;
+     rev = "v${version}";
+@@ -17,9 +17,7 @@ buildGoModule rec {
+ 
+   buildInputs = [ makeWrapper ];
+ 
+-  preBuild = ''
+-    buildFlagsArray+=("-ldflags" "-X main.VERSION=v${version}")
+-  '';
++  buildFlagsArray = [ "-ldflags=" "-X main.VERSION=v${version}" ];
+ 
+   postInstall = ''
+     wrapProgram $out/bin/terragrunt \
