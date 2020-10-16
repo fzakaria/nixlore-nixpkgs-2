@@ -1,36 +1,22 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "yanganto" <yanganto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brotli: 1.0.7 -> 1.0.9
-Date: Fri, 16 Oct 2020 04:21:43 +0000
-Message-ID: <100436.rc506043151@nixpkgs.nixlore.dev>
-In-Reply-To: <100436.patch.dd72a7817e26@nixpkgs.nixlore.dev>
-References: <100436@nixpkgs.nixlore.dev> <100436.patch.dd72a7817e26@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hime: fix enable hime, remove hime-all package
+Date: Fri, 16 Oct 2020 04:22:54 +0000
+Message-ID: <100213.c709740532@nixpkgs.nixlore.dev>
+In-Reply-To: <100213@nixpkgs.nixlore.dev>
+References: <100213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100436#discussion_r506043151
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100213#issuecomment-709740532
+X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/brotli/default.nix b/pkgs/tools/compression/brotli/default.nix
-> @@ -32,7 +32,14 @@ stdenv.mkDerivation rec {
-> [...]
-> +  prePatch = "rm BUILD"
-> +    # Upstream fixed this reference to runtime-path after the release
-> +    # and with this references g++ complains about invalid option -R
-> +    + ''
-> +
-> +      sed -i 's/ -R''${libdir}//' scripts/libbrotli*.pc.in
-> +      cat scripts/libbrotli*.pc.in
-> +    '';
+Hi @marsam,
 
-```suggestion
-  prePatch = ''
-      rm BUILD
+I need your help to hotfix this package.
 
-      # Upstream fixed this reference to runtime-path after the release
-      # and with this references g++ complains about invalid option -R
-      sed -i 's/ -R''${libdir}//' scripts/libbrotli*.pc.in
-      cat scripts/libbrotli*.pc.in
-    '';
-```
+Sorry about putting a package with a bug,  this bug is fixed and I have used some input methods with this package about one week. 
+Besides, some input methods do not work fine, so I disable it.
+
+ref: https://github.com/NixOS/nixpkgs/pull/98163
