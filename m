@@ -1,21 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ft2-clone: add a test
-Date: Tue, 13 Oct 2020 09:45:12 +0000
-Message-ID: <94187.rc503815287@nixpkgs.nixlore.dev>
-In-Reply-To: <94187.rc503147993@nixpkgs.nixlore.dev>
-References: <94187@nixpkgs.nixlore.dev> <94187.rc503147993@nixpkgs.nixlore.dev>
+Subject: Re: Applications linked against fontconfig 2.12 do not see fonts on nixos-unstable
+Date: Fri, 16 Oct 2020 23:35:23 +0000
+Message-ID: <94073.c710697226@nixpkgs.nixlore.dev>
+In-Reply-To: <94073@nixpkgs.nixlore.dev>
+References: <94073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94187#discussion_r503815287
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94073#issuecomment-710697226
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/ft2-clone.nix b/nixos/tests/ft2-clone.nix
-> @@ -0,0 +1,35 @@
-> +import ./make-test-python.nix ({ pkgs, ... }: {
-> +  name = "ft2-clone";
-> +  meta = with pkgs.lib.maintainers; {
+> We also need to decide if we consider this an issue that should be fixed in NixOS by generating a cache for old fontconfig too.
 
-Yes, honestly I'm not sure why I did it this way
+This would be very nice. It would restore the ability to run most packages from one version of NixOS on another version of NixOS, which is helpful when hacking on Nixpkgs using nixos-unstable while being able to temporarily pull packages from stable when unstable breaks.
