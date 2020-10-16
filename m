@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmesode: Add a patch from upstream to fix SSL verification
-Date: Tue, 13 Oct 2020 19:07:02 +0000
-Message-ID: <96486.merged.1602616022@nixpkgs.nixlore.dev>
-In-Reply-To: <96486@nixpkgs.nixlore.dev>
-References: <96486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palp: 2.11 -> 2.12
+Date: Fri, 16 Oct 2020 14:07:49 +0000
+Message-ID: <96435.c710070069@nixpkgs.nixlore.dev>
+In-Reply-To: <96435@nixpkgs.nixlore.dev>
+References: <96435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96486
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96435#issuecomment-710070069
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 629fb9492edc274fffed0c8735941104106180d4.
+2.12 never became official. Instead the author decided to release 2.2 to avoid confusion.
