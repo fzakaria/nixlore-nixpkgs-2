@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "anpryl" <anpryl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.holoviews: 1.13.3 -> 1.13.4
-Date: Fri, 16 Oct 2020 08:20:00 +0000
-Message-ID: <100694.patch.a9511923870e@nixpkgs.nixlore.dev>
-In-Reply-To: <100694@nixpkgs.nixlore.dev>
-References: <100694@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] operator-sdk: 1.0.1 -> 1.1.0
+Date: Fri, 16 Oct 2020 08:24:53 +0000
+Message-ID: <100695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100694/commits/a9511923870e665ed23816a71588d58c56967528
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100695
+X-GitHub-Login: anpryl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/holoviews/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/holoviews/default.nix b/pkgs/development/python-modules/holoviews/default.nix
-index 796ddaace8b1..287216cc949a 100644
---- a/pkgs/development/python-modules/holoviews/default.nix
-+++ b/pkgs/development/python-modules/holoviews/default.nix
-@@ -15,11 +15,11 @@
- 
- buildPythonPackage rec {
-   pname = "holoviews";
--  version = "1.13.3";
-+  version = "1.13.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "e6753651a8598f21fc2c20e8456865ecec276cfea1519182a76d957506727934";
-+    sha256 = "34dc09dfb557f79515a011a72b343daf31b5e5d67403a008dded59bab658267c";
-   };
- 
-   propagatedBuildInputs = [
+Updating operator-sdk to latest release
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100695
+base-commit: 8b4db57358c57873a3baa6fe5ebfe1cb7b6ccc03
