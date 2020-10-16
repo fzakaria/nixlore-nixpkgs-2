@@ -1,15 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilem: init at 2.0
-Date: Fri, 16 Oct 2020 15:18:22 +0000
-Message-ID: <99572.merged.1602861502@nixpkgs.nixlore.dev>
-In-Reply-To: <99572@nixpkgs.nixlore.dev>
-References: <99572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.cdktf-cli: init at 0.0.19
+Date: Fri, 16 Oct 2020 15:33:14 +0000
+Message-ID: <99602.c710118359@nixpkgs.nixlore.dev>
+In-Reply-To: <99602@nixpkgs.nixlore.dev>
+References: <99602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99572
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99602#issuecomment-710118359
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4669a06b3354f919fcb8d09b4e7bc1c5a4cd5d73.
+Hmm, the generated `node-packages.nix` seems to be broken. Could you revert the changes and try again?
+
+```sh
+cd pkgs/development/node-packages
+git checkout HEAD~ node-packages.nix
+./generate.sh
+```
+
+The commit message should also be updated from `cdktf-cli-next` to `cdktf-cli`.
