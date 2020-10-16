@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] thunderbird, thunderbird-bin: 78.3.1 -> 78.3.2
-Date: Fri, 16 Oct 2020 06:13:38 +0000
-Message-ID: <100494.merged.1602828818@nixpkgs.nixlore.dev>
-In-Reply-To: <100494@nixpkgs.nixlore.dev>
-References: <100494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bup: use python3
+Date: Fri, 16 Oct 2020 06:42:33 +0000
+Message-ID: <100503.c709847570@nixpkgs.nixlore.dev>
+In-Reply-To: <100503@nixpkgs.nixlore.dev>
+References: <100503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100494
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100503#issuecomment-709847570
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 6b75df4fa5e19868e92fda650a75d1662732d568.
+Ah, it looks like git-annex depends on bup, I had no idea. The failures are in some other package which depends on git-annex but I don't think have anything to do with bup. I'm more worried about the failure on aarch64.
