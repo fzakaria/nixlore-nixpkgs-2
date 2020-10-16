@@ -1,33 +1,42 @@
-From: "anpryl" <anpryl@users.noreply.github.com>
+From: "Anatolii Prylutskyi" <anpryl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] operator-sdk: 1.0.1 -> 1.1.0
-Date: Fri, 16 Oct 2020 08:24:53 +0000
-Message-ID: <100695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] operator-sdk: 1.0.1 -> 1.1.0
+Date: Fri, 16 Oct 2020 08:24:54 +0000
+Message-ID: <100695.patch.47a1abdd2107@nixpkgs.nixlore.dev>
+In-Reply-To: <100695@nixpkgs.nixlore.dev>
+References: <100695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100695/commits/47a1abdd21073e99256619cc925e7fbc7c807e55
 X-GitHub-Login: anpryl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updating operator-sdk to latest release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100695
-base-commit: 8b4db57358c57873a3baa6fe5ebfe1cb7b6ccc03
+ pkgs/development/tools/operator-sdk/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/operator-sdk/default.nix b/pkgs/development/tools/operator-sdk/default.nix
+index 79baecd74f55..01485a5d27ea 100644
+--- a/pkgs/development/tools/operator-sdk/default.nix
++++ b/pkgs/development/tools/operator-sdk/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "operator-sdk";
+-  version = "1.0.1";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "operator-framework";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1p2ra7mqn7crip6sjgq2j49782ncvs4qahjwg6jk5rdvvi4hbyc7";
++    sha256 = "11xlay3sk5nr9pfbqifcrfi5h81qnhs3hg5b75zgqysgr4d2m987";
+   };
+ 
+-  vendorSha256 = "0zy540cbfm1kfc5sp802a9a5l2gkpgqprn8mlh9zg4d4shni61wa";
++  vendorSha256 = "1bbj23rwghqfw9vsgj9i9zrxvl480adsmjg1zb06cdhh5j1hl0vy";
+ 
+   doCheck = false;
+ 
