@@ -1,39 +1,38 @@
 From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ipfs: remove executable bit from systemd units
-Date: Fri, 16 Oct 2020 04:19:21 +0000
-Message-ID: <100676.patch.05d90313993c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ipfs: avoid warning during build when moving directory
+Date: Fri, 16 Oct 2020 04:19:22 +0000
+Message-ID: <100676.patch.da221d8e5626@nixpkgs.nixlore.dev>
 In-Reply-To: <100676@nixpkgs.nixlore.dev>
 References: <100676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100676/commits/05d90313993c0912521780dbb0fc1c35d5520e06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100676/commits/da221d8e5626576f13930ce713f2d2736a47fe1e
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IPFS would complain with warnings like
-Configuration file /nix/store/...-ipfs-0.6.0/etc/systemd/system/ipfs.service is marked executable. Please remove executable permission bits. Proceeding anyway.
+Trying to move a directory into itself will result in a warning:
+mv: cannot move 'ipfs-src' to a subdirectory of itself, 'ipfs-src/ipfs-src'
 
-(cherry picked from commit 1a382e983f9db3ebfc8cf50c2aa036452ef931ee)
+This can be prevented by excluding that directory.
+
+(cherry picked from commit d385065f705d10ce7738ae4f025fa8a142d3a26c)
 ---
- pkgs/applications/networking/ipfs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/ipfs/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/ipfs/default.nix b/pkgs/applications/networking/ipfs/default.nix
-index dbc6dc97ef20..a91058af8908 100644
+index a91058af8908..5d1289edc333 100644
 --- a/pkgs/applications/networking/ipfs/default.nix
 +++ b/pkgs/applications/networking/ipfs/default.nix
-@@ -27,9 +27,9 @@ buildGoModule rec {
-   vendorSha256 = null;
- 
-   postInstall = ''
--    install -D misc/systemd/ipfs.service $out/etc/systemd/system/ipfs.service
--    install -D misc/systemd/ipfs-api.socket $out/etc/systemd/system/ipfs-api.socket
--    install -D misc/systemd/ipfs-gateway.socket $out/etc/systemd/system/ipfs-gateway.socket
-+    install --mode=444 -D misc/systemd/ipfs.service $out/etc/systemd/system/ipfs.service
-+    install --mode=444 -D misc/systemd/ipfs-api.socket $out/etc/systemd/system/ipfs-api.socket
-+    install --mode=444 -D misc/systemd/ipfs-gateway.socket $out/etc/systemd/system/ipfs-gateway.socket
-     substituteInPlace $out/etc/systemd/system/ipfs.service \
-       --replace /usr/bin/ipfs $out/bin/ipfs
+@@ -14,7 +14,8 @@ buildGoModule rec {
+   # tarball contains multiple files/directories
+   postUnpack = ''
+     mkdir ipfs-src
+-    mv * ipfs-src || true
++    shopt -s extglob
++    mv !(ipfs-src) ipfs-src || true
+     cd ipfs-src
    '';
+ 
