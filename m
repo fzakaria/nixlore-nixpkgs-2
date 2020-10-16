@@ -1,19 +1,19 @@
-From: "rsynnest" <rsynnest@users.noreply.github.com>
+From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: There isn't a clear canonical way to refer to a specific package version.
-Date: Fri, 16 Oct 2020 08:04:57 +0000
-Message-ID: <93327.c709893873@nixpkgs.nixlore.dev>
+Date: Fri, 16 Oct 2020 10:36:33 +0000
+Message-ID: <93327.c709967375@nixpkgs.nixlore.dev>
 In-Reply-To: <93327@nixpkgs.nixlore.dev>
 References: <93327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-709893873
-X-GitHub-Login: rsynnest
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-709967375
+X-GitHub-Login: jeff-hykin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Back to the topic of discussion, to me, this version history feature seems like a worthwhile addition. Communities like Ruby, Python, etc. provide dozens of versions going back decades, despite the fact they are no longer maintained, so why not Nix? The popularity of tools like nvm, pyenv, etc shows there is a clear user demand, and I think Nix is uniquely capable of offering a clean solution to this common user problem. 
+~~@vivook even though this isn't really the place for this discussion: I think nix is the foundation of the solution you've been looking for (for reproducible environments). With great great great difficulty, I've managed to start using it in my projects.~~
 
-@jeff-hykin 's proposal of a database tracking versions seems like a good approach to an up-to-date metadata service like this. This seems like it would be a good fit for integrating into [NixOS Search](https://search.nixos.org/packagesmetadata).
+~~However, it's really too young to really use right now. This issue (and really searching for packages in general) is the largest problem IMO, but there are handfuls of other small issues that make it near impossible to use nix. The problems are simple, and often the answers are simple, but finding them is like being a blind man searching for a needle in a haystack. I can't even setup a python project without creating multiple forum posts after  days of reading documentation, blogs, and performing trial-and-error tests.~~
 
-Guix has some similar tooling setup for browsing [past versions of packages](http://data.guix.gnu.org/repository/1/branch/master/package/ruby) and even [comparing derivations across versions](http://data.guix.gnu.org/compare/derivation?base_derivation=/gnu/store/2l3wgnfq186k6m28f9v4zz2v3vvw4ldi-ruby-2.6.5.drv&target_derivation=/gnu/store/a49cqzgnx3jd8i4sxzij9iiyhi6slyl3-ruby-2.7.1.drv). Perhaps this upcoming RFC could borrow from there or reach out for tips? Judging by [their README](https://git.savannah.gnu.org/cgit/guix/data-service.git/tree/README) they are doing something very similar to what @jeff-hykin is proposing.
+~~You may want to check back in 5 years to see if massive wrapper tool has been created. Right now there are tons of good tools (like lazamars site) but they're as hard to find as package versions, and you need like 12 of them to have a manageable project.~~
