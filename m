@@ -1,21 +1,29 @@
-From: "astrojhgu" <astrojhgu@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GDM start failed, possibly related to wpa_supplicant
-Date: Fri, 16 Oct 2020 10:44:25 +0000
-Message-ID: <99184.c709970856@nixpkgs.nixlore.dev>
-In-Reply-To: <99184@nixpkgs.nixlore.dev>
-References: <99184@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] Network manager applet crashes on login
+Date: Fri, 16 Oct 2020 11:00:34 +0000
+Message-ID: <99197.c709977670@nixpkgs.nixlore.dev>
+In-Reply-To: <99197@nixpkgs.nixlore.dev>
+References: <99197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99184#issuecomment-709970856
-X-GitHub-Login: astrojhgu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99197#issuecomment-709977670
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I changed my display-manager from `GDM` to `sddm` then this problem disappeared. So it should be related to `GDM`.
+I also see this with i3 and nm-applet. I use `nixos-unstable`. And the same is reported by `parcellite` application:
+```
+Oct 16 08:18:05 steelpick .parcellite-wra[1652]: GdkWindow 0x120001c unexpectedly destroyed
+Oct 16 08:18:05 steelpick xsession[1652]: The program 'parcellite' received an X Window System error.
+Oct 16 08:18:05 steelpick xsession[1652]: This probably reflects a bug in the program.
+Oct 16 08:18:05 steelpick xsession[1652]: The error was 'RenderBadPicture (invalid Picture parameter)'.
+Oct 16 08:18:05 steelpick xsession[1652]:   (Details: serial 299 error_code 143 request_code 139 minor_code 7)
+Oct 16 08:18:05 steelpick xsession[1652]:   (Note to programmers: normally, X errors are reported asynchronously;
+Oct 16 08:18:05 steelpick xsession[1652]:    that is, you will receive the error a while after causing it.
+Oct 16 08:18:05 steelpick xsession[1652]:    To debug your program, run it with the --sync command line
+Oct 16 08:18:05 steelpick xsession[1652]:    option to change this behavior. You can then get a meaningful
+Oct 16 08:18:05 steelpick xsession[1652]:    backtrace from your debugger if you break on the gdk_x_error() function.)
+```
 
-> So if you change to iwd, which basically axes wpa_supplicant, it's likely that the problem isn't one with wpa_supplicant but common to both. I think gdm (the display-manager) not starting is really weird. It could be that it seems in the codebase there wasn't a good understanding on properly requiring networking https://www.freedesktop.org/wiki/Software/systemd/NetworkTarget/ (ref #60900). Anyways, that's probably another issue we just crossed paths with.
-> 
-> > sometimes
-> 
-> This makes this issue a lot more difficult. ATM I don't think I have anything else to add as I'm short on bandwidth frowning Sorry about that.
+If needed, I can try to get the backtrace.
