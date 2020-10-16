@@ -1,32 +1,31 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "Artur Cygan" <arczicygan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] btor2tools: enable unix platforms
-Date: Fri, 16 Oct 2020 17:43:04 +0000
-Message-ID: <100741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] btor2tools: enable unix platforms
+Date: Fri, 16 Oct 2020 17:43:05 +0000
+Message-ID: <100741.patch.5229b4502ae2@nixpkgs.nixlore.dev>
+In-Reply-To: <100741@nixpkgs.nixlore.dev>
+References: <100741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100741/commits/5229b4502ae27a49cb79482d4dc3af2d087a5f4f
 X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I've built it successfully on darwin so it should probably support all unix platforms.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100741
-base-commit: 35f62abdf86b408daaa6512afea7ae51c13ac298
+ pkgs/applications/science/logic/btor2tools/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/logic/btor2tools/default.nix b/pkgs/applications/science/logic/btor2tools/default.nix
+index 714ab49524b0..34c0dac2a17e 100644
+--- a/pkgs/applications/science/logic/btor2tools/default.nix
++++ b/pkgs/applications/science/logic/btor2tools/default.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+     description = "A generic parser and tool package for the BTOR2 format";
+     homepage    = "https://github.com/Boolector/btor2tools";
+     license     = licenses.mit;
+-    platforms   = platforms.linux;
++    platforms   = platforms.unix;
+     maintainers = with maintainers; [ thoughtpolice ];
+   };
+ }
