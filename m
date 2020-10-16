@@ -1,17 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "DieGoldeneEnte" <DieGoldeneEnte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bash: 5.0p17 -> 5.0p18
-Date: Fri, 16 Oct 2020 16:24:31 +0000
-Message-ID: <100662.c710174648@nixpkgs.nixlore.dev>
-In-Reply-To: <100662@nixpkgs.nixlore.dev>
-References: <100662@nixpkgs.nixlore.dev>
+Subject: Re: llvm: TODO: Update maintainers and add an update script
+Date: Fri, 16 Oct 2020 16:33:32 +0000
+Message-ID: <100725.c710186498@nixpkgs.nixlore.dev>
+In-Reply-To: <100725@nixpkgs.nixlore.dev>
+References: <100725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100662#issuecomment-710174648
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100725#issuecomment-710186498
+X-GitHub-Login: DieGoldeneEnte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would merge but I've been away for a short while and am a little trigger-shy :innocent: (still catching up on workflow/etc changes/improvements).
-But as far as I'm concerned this seems ready!
-Thanks!
+Becoming maintainer might make sense. I wanted to take a look at packaging llvm using the monorepo, since this is is default now and should be less error-prone regarding cmake-flags.
+
+Regarding the hash updates: I think if you can get something to work easily it would be nice, but all major updates required some kind of manual intervention, so the script above should be sufficient in most cases.
