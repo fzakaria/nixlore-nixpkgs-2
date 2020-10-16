@@ -1,31 +1,74 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtsp-simple-server: init at 0.10.0
-Date: Fri, 16 Oct 2020 10:32:32 +0000
-Message-ID: <100706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtsp-simple-server: init at 0.10.0
+Date: Fri, 16 Oct 2020 10:32:33 +0000
+Message-ID: <100706.patch.0989b93cf892@nixpkgs.nixlore.dev>
+In-Reply-To: <100706@nixpkgs.nixlore.dev>
+References: <100706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100706/commits/0989b93cf892fe7dd8b53974747a12794391bdca
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100706
-base-commit: 8cab21b48b46086d5240dcee4dd018cb4a78c074
+ pkgs/servers/rtsp-simple-server/default.nix | 35 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/servers/rtsp-simple-server/default.nix
+
+diff --git a/pkgs/servers/rtsp-simple-server/default.nix b/pkgs/servers/rtsp-simple-server/default.nix
+new file mode 100644
+index 000000000000..72cebb95b6bd
+--- /dev/null
++++ b/pkgs/servers/rtsp-simple-server/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv
++, fetchFromGitHub
++, buildGoModule
++}:
++
++buildGoModule rec {
++  pname = "rtsp-simple-server";
++  version = "0.10.0";
++
++  src = fetchFromGitHub {
++    owner = "aler9";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "rnUmPyT9jAqm7Vf2TokgRGPTn7rTBUvrpJU21IopFsM=";
++  };
++
++  vendorSha256 = "jAWDz/TclfCKQR/Gh99zSiGAsraciNU+yzFe5DGTeQI=";
++
++  # Tests need docker
++  doCheck = false;
++
++  buildFlagsArray = [
++    "-ldflags=-X main.Version=${version}"
++  ];
++
++  meta = with stdenv.lib; {
++    description =
++      "Ready-to-use RTSP server and RTSP proxy that allows to read and publish video and audio streams"
++    ;
++    inherit (src.meta) homepage;
++    license = licenses.mit;
++    maintainers = with maintainers; [ doronbehar ];
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b5e96c702485..211f5d5b8df5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18527,6 +18527,8 @@ in
+ 
+   roccat-tools = callPackage ../os-specific/linux/roccat-tools { };
+ 
++  rtsp-simple-server = callPackage ../servers/rtsp-simple-server { };
++
+   rtkit = callPackage ../os-specific/linux/rtkit { };
+ 
+   rt5677-firmware = callPackage ../os-specific/linux/firmware/rt5677 { };
