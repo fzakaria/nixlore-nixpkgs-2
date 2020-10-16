@@ -1,32 +1,34 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Startx improvements
-Date: Fri, 16 Oct 2020 23:28:10 +0000
-Message-ID: <100774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] xinit: use the system xserverrc
+Date: Fri, 16 Oct 2020 23:28:11 +0000
+Message-ID: <100774.patch.338939d4644c@nixpkgs.nixlore.dev>
+In-Reply-To: <100774@nixpkgs.nixlore.dev>
+References: <100774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100774/commits/338939d4644ca6817a773f48a3eb910db0d42bb9
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Typo-less and improved version of #80272
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Previously it'd try to use the one under its output path which is read-only of
+course
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100774
-base-commit: 11d68e6adb60ae1d347c064ff83037af265ea232
+ pkgs/servers/x11/xorg/overrides.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 02dfb7ee1f55..2678cd358c88 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -761,6 +761,9 @@ self: super:
+     prePatch = ''
+       sed -i 's|^defaultserverargs="|&-logfile \"$HOME/.xorg.log\"|p' startx.cpp
+     '';
++    postFixup = ''
++      substituteInPlace $out/bin/startx --replace $out/etc/X11/xinit/xserverrc /etc/X11/xinit/xserverrc
++    '';
+   });
+ 
+   xf86videointel = super.xf86videointel.overrideAttrs (attrs: {
