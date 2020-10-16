@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "neonfuz" <neonfuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.dask-ml: 1.6.0 -> 1.7.0
-Date: Fri, 16 Oct 2020 23:19:38 +0000
-Message-ID: <100772.patch.3c2e02e1cdb6@nixpkgs.nixlore.dev>
-In-Reply-To: <100772@nixpkgs.nixlore.dev>
-References: <100772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rpcs3: 0.0.8-9300-341fdf7eb -> 0.0.12-10811-a86a3d2fe
+Date: Fri, 16 Oct 2020 23:23:51 +0000
+Message-ID: <100773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100772/commits/3c2e02e1cdb64d1a78d30feb5dea61da5de88ba8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100773
+X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dask-ml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/dask-ml/default.nix b/pkgs/development/python-modules/dask-ml/default.nix
-index d4a6663e7a50..441c698c2ad0 100644
---- a/pkgs/development/python-modules/dask-ml/default.nix
-+++ b/pkgs/development/python-modules/dask-ml/default.nix
-@@ -20,13 +20,13 @@
- }:
- 
- buildPythonPackage rec {
--  version = "1.6.0";
-+  version = "1.7.0";
-   pname = "dask-ml";
-   disabled = pythonOlder "3.6"; # >= 3.6
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ce686b7fd49b3f876d651c87e8468ad71bcd2707399140d6baf198184c45d970";
-+    sha256 = "5f93e8560217ebbc5a2254eaf705e9cad8e1c82012567c658e26464a74fbab76";
-   };
- 
-   propagatedBuildInputs = [
+Version bump
+
+I defined RPCS3_GIT_FULL_BRANCH="RPCS3/rpcs3/master" because rpcs3 now warns that you're using an unofficial build if the string isn't set to this.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100773
+base-commit: c55af95e8fe70e14833cfb1e34310db1b91cc887
