@@ -1,34 +1,42 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agave: 22 -> 30
-Date: Fri, 16 Oct 2020 18:22:04 +0000
-Message-ID: <100746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agave: 22 -> 30
+Date: Fri, 16 Oct 2020 18:22:05 +0000
+Message-ID: <100746.patch.e94e19655a1d@nixpkgs.nixlore.dev>
+In-Reply-To: <100746@nixpkgs.nixlore.dev>
+References: <100746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100746/commits/e94e19655a1d325b8bda6351ec1f0f57ca5e7147
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/agarick/agave/releases/tag/v30
 (see also notes for other releases, not linked here)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100746
-base-commit: 35f62abdf86b408daaa6512afea7ae51c13ac298
+ pkgs/data/fonts/agave/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/agave/default.nix b/pkgs/data/fonts/agave/default.nix
+index 0c2cd1609f61..ea64cf34578d 100644
+--- a/pkgs/data/fonts/agave/default.nix
++++ b/pkgs/data/fonts/agave/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   pname = "agave";
+-  version = "22";
++  version = "30";
+ in fetchurl {
+   name = "${pname}-${version}";
+   url = "https://github.com/agarick/agave/releases/download/v${version}/Agave-Regular.ttf";
+@@ -13,7 +13,7 @@ in fetchurl {
+     install -D $downloadedFile $out/share/fonts/truetype/Agave-Regular.ttf
+   '';
+ 
+-  sha256 = "1jb8f0xcv5z0l5nyx733b6zclswi82vrh2nwyyhbqzgqrl4y1h6s";
++  sha256 = "1f2f1fycwi8xbf8x03yfq78nv11b2msl4ll9flw8rkg023h9vwg7";
+ 
+   meta = with lib; {
+     description = "truetype monospaced typeface designed for X environments";
