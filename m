@@ -1,26 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.janus: 0.5.0 -> 0.6.0
-Date: Fri, 16 Oct 2020 23:40:04 +0000
-Message-ID: <100760.r510848638@nixpkgs.nixlore.dev>
-In-Reply-To: <100760@nixpkgs.nixlore.dev>
-References: <100760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.uncompyle6: 3.7.3 -> 3.7.4
+Date: Fri, 16 Oct 2020 23:41:37 +0000
+Message-ID: <100759.r510848938@nixpkgs.nixlore.dev>
+In-Reply-To: <100759@nixpkgs.nixlore.dev>
+References: <100759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100760#pullrequestreview-510848638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100759#pullrequestreview-510848938
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-breaks datasette
+LGTM
 
+failures are broken on target branch
 ```
-https://github.com/NixOS/nixpkgs/pull/100760
+https://github.com/NixOS/nixpkgs/pull/100759
 2 packages failed to build:
-datasette python37Packages.datasette
+python38Packages.uncompyle6 unrpa
 
-5 packages built:
-pantalaimon python37Packages.entrance-with-router-features python37Packages.janus python38Packages.entrance-with-router-features python38Packages.janus
+2 packages built:
+python37Packages.uncompyle6 python37Packages.unrpa
 ```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
