@@ -1,23 +1,36 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_zen: 5.8.13 -> 5.9.3
-Date: Fri, 16 Oct 2020 22:15:31 +0000
-Message-ID: <100645.rc506743989@nixpkgs.nixlore.dev>
-In-Reply-To: <100645.rc506725922@nixpkgs.nixlore.dev>
-References: <100645@nixpkgs.nixlore.dev> <100645.rc506725922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python{2,3}Packages.galario: 1.2.1 -> 1.2.2
+Date: Fri, 16 Oct 2020 22:16:10 +0000
+Message-ID: <100767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100645#discussion_r506743989
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100767
+X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
-> @@ -1,7 +1,7 @@
->  { stdenv, fetchFromGitHub, buildLinux, ... } @ args:
->  
->  let
-> -  version = "5.8.13";
-> +  version = "5.9.0";
+Upgrading fixes the tests
 
-If I set it to `5.9` it fails to build since `modDirVersion` doesn't match.
+fix https://hydra.nixos.org/build/127623662
+
+ZHF: #97479
+cc @NixOS/nixos-release-managers
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100767
+base-commit: daa8f666484593bdadc252f7403f912451d83c39
