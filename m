@@ -1,32 +1,37 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "Artur Cygan" <arczicygan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] boolector: enable darwin build
-Date: Fri, 16 Oct 2020 19:41:56 +0000
-Message-ID: <100750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] btor2tools: fix install_name on darwin
+Date: Fri, 16 Oct 2020 19:41:57 +0000
+Message-ID: <100750.patch.38e6f15d989b@nixpkgs.nixlore.dev>
+In-Reply-To: <100750@nixpkgs.nixlore.dev>
+References: <100750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100750/commits/38e6f15d989b48e4a60e7cbd3ef36dcb927e0512
 X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The build was working only on linux. For darwin, it required some dynamic library path patching since the default build doesn't set them correctly.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100750
-base-commit: ae1b8cce75929d3978692046beed0c879e71bf8a
+ pkgs/applications/science/logic/btor2tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/btor2tools/default.nix b/pkgs/applications/science/logic/btor2tools/default.nix
+index 34c0dac2a17e..7d2aed7596e8 100644
+--- a/pkgs/applications/science/logic/btor2tools/default.nix
++++ b/pkgs/applications/science/logic/btor2tools/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, cmake, fetchFromGitHub }:
++{ stdenv, cmake, fetchFromGitHub, fixDarwinDylibNames }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "btor2tools";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0mfqmkgvyw8fa2c09kww107dmk180ch1hp98r5kv41vnc04iqb0s";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [ cmake ] ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
+ 
+   installPhase = ''
+     mkdir -p $out $dev/include/btor2parser/ $lib/lib
