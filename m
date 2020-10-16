@@ -1,35 +1,38 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "p-h" <p-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] borgbackup: update description
-Date: Fri, 16 Oct 2020 14:24:37 +0000
-Message-ID: <100729.patch.5fd1bffa3bbc@nixpkgs.nixlore.dev>
-In-Reply-To: <100729@nixpkgs.nixlore.dev>
-References: <100729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] kmon: 1.4.0 -> 1.5.1
+Date: Fri, 16 Oct 2020 14:31:02 +0000
+Message-ID: <100730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100729/commits/5fd1bffa3bbc2f30b1cbcbcc8244c3b8d4ff79b0
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100730
+X-GitHub-Login: p-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While it is true borg started as a fork of Attic, this is ancient history.
+Closes #99482
 
-'attic fork' confused me, suggesting this was some custom fork of borgbackup
-instead of the regular version.
+(cherry picked from commit 24123898d27281f55388456720ce946238f74ae2)
+
+###### Motivation for this change
+- Be up to date and closes #99482
+- back port of #100189
+- ZHF #97479
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/backup/borg/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/backup/borg/default.nix b/pkgs/tools/backup/borg/default.nix
-index 84da9c3fb576..7bfb9e573922 100644
---- a/pkgs/tools/backup/borg/default.nix
-+++ b/pkgs/tools/backup/borg/default.nix
-@@ -62,7 +62,7 @@ python3.pkgs.buildPythonApplication rec {
-   doCheck = false;
- 
-   meta = with stdenv.lib; {
--    description = "A deduplicating backup program (attic fork)";
-+    description = "Deduplicating archiver with compression and encryption";
-     homepage = "https://www.borgbackup.org";
-     license = licenses.bsd3;
-     platforms = platforms.unix; # Darwin and FreeBSD mentioned on homepage
+GitHub: https://github.com/NixOS/nixpkgs/pull/100730
+base-commit: f1e7afd21d98cf82c91822daac133a2869473567
