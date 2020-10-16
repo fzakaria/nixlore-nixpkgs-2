@@ -1,68 +1,67 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] clintermission: init at 0.2.0
-Date: Fri, 16 Oct 2020 20:47:28 +0000
-Message-ID: <100758.patch.29dcb8276c20@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] git-delete-merged-branches: init at 6.0.5
+Date: Fri, 16 Oct 2020 20:47:29 +0000
+Message-ID: <100758.patch.28bb32ff9e73@nixpkgs.nixlore.dev>
 In-Reply-To: <100758@nixpkgs.nixlore.dev>
 References: <100758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100758/commits/29dcb8276c2069485418292c06c0a7af99486b7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100758/commits/28bb32ff9e7385ca75e597488296477c9aeca1ed
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/clintermission/default.nix | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/clintermission/default.nix
+ .../git-and-tools/default.nix                 |  2 ++
+ .../git-delete-merged-branches/default.nix    | 28 +++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/version-management/git-and-tools/git-delete-merged-branches/default.nix
 
-diff --git a/pkgs/development/python-modules/clintermission/default.nix b/pkgs/development/python-modules/clintermission/default.nix
-new file mode 100644
-index 000000000000..04e97f4c6693
---- /dev/null
-+++ b/pkgs/development/python-modules/clintermission/default.nix
-@@ -0,0 +1,29 @@
-+{ lib, buildPythonApplication, fetchFromGitHub, isPy3k, prompt_toolkit }:
+diff --git a/pkgs/applications/version-management/git-and-tools/default.nix b/pkgs/applications/version-management/git-and-tools/default.nix
+index 130ace63b4bb..f18f919daf3d 100644
+--- a/pkgs/applications/version-management/git-and-tools/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/default.nix
+@@ -82,6 +82,8 @@ let
+ 
+   git-crypt = callPackage ./git-crypt { };
+ 
++  git-delete-merged-branches = callPackage ./git-delete-merged-branches { };
 +
-+buildPythonApplication rec {
-+  pname = "clintermission";
-+  version = "0.2.0";
+   git-dit = callPackage ./git-dit {
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+   };
+diff --git a/pkgs/applications/version-management/git-and-tools/git-delete-merged-branches/default.nix b/pkgs/applications/version-management/git-and-tools/git-delete-merged-branches/default.nix
+new file mode 100644
+index 000000000000..d5abd0a59761
+--- /dev/null
++++ b/pkgs/applications/version-management/git-and-tools/git-delete-merged-branches/default.nix
+@@ -0,0 +1,28 @@
++{ lib, python3Packages, fetchFromGitHub, git }:
++
++python3Packages.buildPythonApplication rec {
++  pname = "git-delete-merged-branches";
++  version = "6.0.5";
 +
 +  src = fetchFromGitHub {
-+    owner = "sebageek";
++    owner = "hartwork";
 +    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "09wl0rpw6c9hab51rs957z64b0v9j4fcbqbn726wnapf4z5w6yxv";
++    rev = version;
++    sha256 = "1mlmikcpm94nymid35v9rx9dyprhwidgwbdfd5zhsw502d40v0xp";
 +  };
 +
-+  propagatedBuildInputs = [ prompt_toolkit ];
++  propagatedBuildInputs = with python3Packages; [
++    colorama
++    clintermission
++  ];
 +
-+  disabled = !isPy3k;
-+
-+  # repo contains no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "clintermission" ];
++  checkInputs = [ git ]
++    ++ (with python3Packages; [ parameterized ]);
 +
 +  meta = with lib; {
-+    description = "Non-fullscreen command-line selection menu";
-+    homepage = "https://github.com/sebageek/clintermission";
-+    license = licenses.asl20;
++    description = "Command-line tool to delete merged Git branches";
++    homepage = "https://pypi.org/project/git-delete-merged-branches/";
++    license = licenses.gpl3;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 28092b35d84c..925439627f86 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1208,6 +1208,8 @@ in {
- 
-   clint = callPackage ../development/python-modules/clint { };
- 
-+  clintermission = callPackage ../development/python-modules/clintermission { };
-+
-   clize = callPackage ../development/python-modules/clize { };
- 
-   clldutils = callPackage ../development/python-modules/clldutils { };
