@@ -1,66 +1,27 @@
-From: "vidbina" <vidbina@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghorg: init at 1.4.0
-Date: Fri, 16 Oct 2020 20:39:57 +0000
-Message-ID: <100350.rc506710476@nixpkgs.nixlore.dev>
-In-Reply-To: <100350.rc503602476@nixpkgs.nixlore.dev>
-References: <100350@nixpkgs.nixlore.dev> <100350.rc503602476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdesktop: 2.3.0 -> 2.4.3 and enable webrtc
+Date: Fri, 16 Oct 2020 20:53:17 +0000
+Message-ID: <100450.rc506716114@nixpkgs.nixlore.dev>
+In-Reply-To: <100450.patch.6374e2a840e2@nixpkgs.nixlore.dev>
+References: <100450@nixpkgs.nixlore.dev> <100450.patch.6374e2a840e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100350#discussion_r506710476
-X-GitHub-Login: vidbina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100450#discussion_r506716114
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/ghorg/default.nix b/pkgs/applications/version-management/git-and-tools/ghorg/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "gabrie30";
-> +    repo = "ghorg";
-> +    rev = "${version}";
-> +    sha256 = "0diwndkckv6fga45j9zngizycn5m71r67cziv0zrx6c66ssbj49w";
-> +  };
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+> @@ -82,6 +85,10 @@ mkDerivation rec {
+>    # TODO: Package mapbox-variant
+>  
+>    postFixup = ''
+> +    # Nuke refs to `tg_owt` which is introduced by `__FILE__` in headers.
+> +    sed -E "s|($NIX_STORE/)[a-z0-9]{32}(-${tg_owt.name})|\1eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\2|g" \
+> +      --in-place $out/bin/telegram-desktop
 > +
 
-When I add `vendorSha256`, I get:
+Awesome, thanks for bringing that up! I was hoping something like that would exist but only found `nuke-refs` from a quick search :o We'll change that soon then :)
 
-```
-building '/nix/store/6p534hgsv7095nbl2fid89k0p24kyzcs-ghorg-1.4.0-go-modules.drv'...
-unpacking sources
-unpacking source archive /nix/store/1jmi9xxkfh7xm2dxbngj28vbkjawh0s5-source
-source root is source
-patching sources
-configuring
-building
-vendor folder exists, please set 'vendorSha256 = null;' in your expression
-builder for '/nix/store/6p534hgsv7095nbl2fid89k0p24kyzcs-ghorg-1.4.0-go-modules.drv' failed with exit code 10
-cannot build derivation '/nix/store/4bhw0ibmnm8lc8isdvihajv3na1va68d-ghorg-1.4.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/4bhw0ibmnm8lc8isdvihajv3na1va68d-ghorg-1.4.0.drv' failed
-```
-
-so I'm guessing I have to file the package
-1. with `vendorSha256` undefined OR
-2. with `deleteVendor = true;` and `vendorSha256` defined.
-
-I did option 2 for now as I filed option 1 before the merge was disqualified. It fails because of the tests for now as indicated in the snippet below:
-
-```
-running tests
-
-Config File "conf" Not Found in "[/homeless-shelter/.config/ghorg]"
-Could not find /homeless-shelter/.config/ghorg/conf.yaml file, add one by running the following
-
- $ mkdir -p /homeless-shelter/.config/ghorg
- $ curl https://raw.githubusercontent.com/gabrie30/ghorg/master/sample-conf.yaml > /homeless-shelter/.config/ghorg/conf.yaml
-
-2020/10/16 20:36:17 Exiting due to improper configuration
-FAIL    github.com/gabrie30/ghorg       0.003s
-FAIL
-builder for '/nix/store/kqiz6574kjjz5n0h6sllw37a91faags6-ghorg-1.4.0.drv' failed with exit code 1
-```
-
-I may have to define the `preBuild` attribute to set it all up for testing.
-
-Any pointers to resolve this later when I have time to look at this again are appreciated. :pray:
+**Edit:** Resolved as part of 253c9cb0b8fe4c3ef3ee9d45d9dbc7a036dbbf93.
