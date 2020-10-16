@@ -1,38 +1,37 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fooker" <fooker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kdeApplications uses qt514 by default while all-packages.nix uses qt515, causing incompatibilites
-Date: Fri, 16 Oct 2020 10:44:12 +0000
-Message-ID: <100707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nginx: Do not remove headers while proxying
+Date: Fri, 16 Oct 2020 10:52:52 +0000
+Message-ID: <100708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100707
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100708
+X-GitHub-Login: fooker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-Consider this:
+Removing the `Accept-Encoding` header breaks applications which may
+produce already compressed content.
 
-https://github.com/NixOS/nixpkgs/blob/0826f2efaed5c64d3c574f87dd4dcf978207f576/pkgs/top-level/all-packages.nix#L21555-L21562
+Removing this header is staded in the nginx docs but is ment as an
+example, not as an recomendation.
 
-Where all other `libsForQt5.callPackage` usages in `all-packages.nix` use `libsForQt515`. This causes incompatibilities if derivations available in `kdeApplications` are used in conjunction with expressions called with `libsForQt5.callPackage` used in `all-packages.nix`.
+###### Things done
 
-**To Reproduce**
-
-For example, `kile` has:
-
-https://github.com/NixOS/nixpkgs/blob/0826f2efaed5c64d3c574f87dd4dcf978207f576/pkgs/applications/editors/kile/default.nix#L51-L52
-
-Which causes it to have the environment of `kdeApplications.konsole` in it's wrapper. The environment of `kdeApplications.konsole` has qt514 vars but `kile` is built with `qt515` causing it not to start.
-
-**Additional context**
-
-A fix for this should be similar to the sprint in #99956 . FYI @piegamesde .
-
-**Notify maintainers**
-
-@ttuegel
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/100707
+GitHub: https://github.com/NixOS/nixpkgs/pull/100708
+base-commit: 6742cc76600bbc73a5e3d5d667cb07d0858b9052
