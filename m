@@ -1,15 +1,15 @@
-From: "p-h" <p-h@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] trigger: 0.6.6 -> 0.6.6.1
-Date: Fri, 16 Oct 2020 10:50:26 +0000
-Message-ID: <100492.c709973474@nixpkgs.nixlore.dev>
-In-Reply-To: <100492@nixpkgs.nixlore.dev>
-References: <100492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bup: use python3
+Date: Fri, 16 Oct 2020 11:43:27 +0000
+Message-ID: <100503.c709995491@nixpkgs.nixlore.dev>
+In-Reply-To: <100503@nixpkgs.nixlore.dev>
+References: <100503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100492#issuecomment-709973474
-X-GitHub-Login: p-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100503#issuecomment-709995491
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I applied your suggestions. These are not in master right now. Should I open another pr for that?
+aarch64 is failing due to pandoc, which is unrelated too.
