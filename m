@@ -1,37 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.bids-validator: 1.5.4 -> 1.5.6
-Date: Fri, 16 Oct 2020 18:02:36 +0000
-Message-ID: <100743.patch.93c487d7ee9b@nixpkgs.nixlore.dev>
-In-Reply-To: <100743@nixpkgs.nixlore.dev>
-References: <100743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iperf3: 3.8.1 -> 3.9
+Date: Fri, 16 Oct 2020 18:04:32 +0000
+Message-ID: <100744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100743/commits/93c487d7ee9bcafa9781ac4b6e4bd7652ec8e7e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100744
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bids-validator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/bids-validator/default.nix b/pkgs/development/python-modules/bids-validator/default.nix
-index bcf45aff832d..f97fffe93f05 100644
---- a/pkgs/development/python-modules/bids-validator/default.nix
-+++ b/pkgs/development/python-modules/bids-validator/default.nix
-@@ -4,12 +4,12 @@
- }:
- 
- buildPythonPackage rec {
--  version = "1.5.4";
-+  version = "1.5.6";
-   pname = "bids-validator";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b8292f4efb3617532f93c60acfec242150406bfd9e298d7f01187d67c311aa91";
-+    sha256 = "ef9476ded8226c86fe1d6e6b9f380666ada7a0f4ae39bd5afd7eabbbc6979ab7";
-   };
- 
-   # needs packages which are not available in nixpkgs
+Patch still applies and resulting binary works.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100744
+base-commit: 35f62abdf86b408daaa6512afea7ae51c13ac298
