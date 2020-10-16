@@ -1,24 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.django-filter: 2.3.0 -> 2.4.0
-Date: Fri, 16 Oct 2020 17:22:22 +0000
-Message-ID: <100739.r510663384@nixpkgs.nixlore.dev>
-In-Reply-To: <100739@nixpkgs.nixlore.dev>
-References: <100739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itk: remove -march=corei7 and -mtune=native flags from cmake build files
+Date: Fri, 16 Oct 2020 17:27:55 +0000
+Message-ID: <100659.rc506619522@nixpkgs.nixlore.dev>
+In-Reply-To: <100659.patch.83a1ce3d2b25@nixpkgs.nixlore.dev>
+References: <100659@nixpkgs.nixlore.dev> <100659.patch.83a1ce3d2b25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100739#pullrequestreview-510663384
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100659#discussion_r506619522
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/itk/default.nix b/pkgs/development/libraries/itk/default.nix
+> @@ -12,6 +12,12 @@ stdenv.mkDerivation rec {
+>      sha256 = "1z7rmqrhgl7hfb3d0077kvp8vpi05r2zk3qyqzmv7bzbal5sqqhv";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace CMake/ITKSetStandardCompilerFlags.cmake  \
+> +      --replace "-march=corei7" ""  \
+> +      --replace "-mtune=native" ""
+> +  '';
 
-LGTM
-
-Result of nixpkgs-review pr 100739 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python37Packages.django-filter
-- python38Packages.django-filter
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+~Surely we need to restrict this to x86_64?~ ignore me
