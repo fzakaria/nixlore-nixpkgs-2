@@ -1,23 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.FutureAsyncAwait: init at 0.44
-Date: Fri, 16 Oct 2020 09:37:49 +0000
-Message-ID: <100652.r510311266@nixpkgs.nixlore.dev>
-In-Reply-To: <100652@nixpkgs.nixlore.dev>
-References: <100652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.flask-babel: 1.0.0 -> 2.0.0
+Date: Fri, 16 Oct 2020 09:46:16 +0000
+Message-ID: <100619.r510317467@nixpkgs.nixlore.dev>
+In-Reply-To: <100619@nixpkgs.nixlore.dev>
+References: <100619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100652#pullrequestreview-510311266
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100619#pullrequestreview-510317467
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes requested.
 
-Hi @zakame, welcome to the NixOS project :tada: 
-
-To make it build on darwin, can you add the following to both derivations?
-
-```
-perlPreHook = stdenv.lib.optionalString stdenv.isDarwin "export LD=$CC";
-```
+Breaks `apache-airflow` and `octoprint`. I don't have time to look into this in any more detail right now. Maybe updates to those packages will adapt them to the changes soon, so let's just wait a bit for now.
