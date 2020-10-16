@@ -1,15 +1,21 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.FutureAsyncAwait: init at 0.44
-Date: Fri, 16 Oct 2020 12:33:57 +0000
-Message-ID: <100652.c710017763@nixpkgs.nixlore.dev>
-In-Reply-To: <100652@nixpkgs.nixlore.dev>
-References: <100652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_11.compiler-rt: enable support for i486 i586 i686
+Date: Fri, 16 Oct 2020 12:34:27 +0000
+Message-ID: <100587.r510425745@nixpkgs.nixlore.dev>
+In-Reply-To: <100587@nixpkgs.nixlore.dev>
+References: <100587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100652#issuecomment-710017763
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100587#pullrequestreview-510425745
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @stigtsp!  Added that `perlPreHook`.  Let me know if there's anything else to check on :muscle:
+Approved.
+
+Let's give this a try, thanks!
+
+(Upstream commit that removed `i686_SOURCES`: https://github.com/llvm/llvm-project/commit/8cbb6ccc7fcb4184724b57ab78d7839469158c5b)
+
+Reviewed-by: primeos <primeos@users.noreply.github.com>
