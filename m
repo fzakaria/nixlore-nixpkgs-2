@@ -1,45 +1,27 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python2Packages.numcodes: disable for python2
-Date: Fri, 16 Oct 2020 06:51:13 +0000
-Message-ID: <100690.patch.747210c854b3@nixpkgs.nixlore.dev>
-In-Reply-To: <100690@nixpkgs.nixlore.dev>
-References: <100690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pylast: 3.3.0 -> 4.0.0
+Date: Fri, 16 Oct 2020 06:51:17 +0000
+Message-ID: <100576.r510196609@nixpkgs.nixlore.dev>
+In-Reply-To: <100576@nixpkgs.nixlore.dev>
+References: <100576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100690/commits/747210c854b3a59027ceabeb3f696092cf521135
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100576#pullrequestreview-510196609
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-setup.py no longer compatible with python2
-```
-    File "setup.py", line 48
-      print('[numcodecs]', *msg, **kwargs)
-                           ^
-  SyntaxError: invalid syntax
-```
----
- pkgs/development/python-modules/numcodecs/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/numcodecs/default.nix b/pkgs/development/python-modules/numcodecs/default.nix
-index a28a951b32f1..3857e80bbd39 100644
---- a/pkgs/development/python-modules/numcodecs/default.nix
-+++ b/pkgs/development/python-modules/numcodecs/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, isPy27
- , setuptools_scm
- , cython
- , numpy
-@@ -13,6 +14,7 @@
- buildPythonPackage rec {
-   pname = "numcodecs";
-   version = "0.7.2";
-+  disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
+LGTM
+
+Result of nixpkgs-review pr 100576 [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+
+- beets
+- lollypop
+- pithos
+- python37Packages.pylast
+- python38Packages.pylast
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
