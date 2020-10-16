@@ -1,242 +1,40 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.trio: 0.16.0 -> 0.17.0
-Date: Fri, 16 Oct 2020 22:17:08 +0000
-Message-ID: <100762.c710677614@nixpkgs.nixlore.dev>
+Date: Fri, 16 Oct 2020 22:17:38 +0000
+Message-ID: <100762.c710677754@nixpkgs.nixlore.dev>
 In-Reply-To: <100762@nixpkgs.nixlore.dev>
 References: <100762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100762#issuecomment-710677614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100762#issuecomment-710677754
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 100762` [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages failed to build:
-
-- python37Packages.snowflake-connector-python
-- python37Packages.snowflake-sqlalchemy
-- python38Packages.snowflake-connector-python
-- python38Packages.snowflake-sqlalchemy
-
-  217 packages built:
-
-- azure-cli
-- datasette (python38Packages.datasette)
-- dvc-with-remotes
-- google-music-scripts
-- python37Packages.asgi-csrf
-- python37Packages.azure-appconfiguration
-- python37Packages.azure-applicationinsights
-- python37Packages.azure-batch
-- python37Packages.azure-core
-- python37Packages.azure-eventgrid
-- python37Packages.azure-functions-devops-build
-- python37Packages.azure-graphrbac
-- python37Packages.azure-identity
-- python37Packages.azure-keyvault
-- python37Packages.azure-keyvault-administration
-- python37Packages.azure-keyvault-certificates
-- python37Packages.azure-keyvault-keys
-- python37Packages.azure-keyvault-secrets
-- python37Packages.azure-loganalytics
-- python37Packages.azure-mgmt-advisor
-- python37Packages.azure-mgmt-apimanagement
-- python37Packages.azure-mgmt-appconfiguration
-- python37Packages.azure-mgmt-applicationinsights
-- python37Packages.azure-mgmt-authorization
-- python37Packages.azure-mgmt-batch
-- python37Packages.azure-mgmt-batchai
-- python37Packages.azure-mgmt-billing
-- python37Packages.azure-mgmt-botservice
-- python37Packages.azure-mgmt-cdn
-- python37Packages.azure-mgmt-cognitiveservices
-- python37Packages.azure-mgmt-commerce
-- python37Packages.azure-mgmt-common
-- python37Packages.azure-mgmt-compute
-- python37Packages.azure-mgmt-consumption
-- python37Packages.azure-mgmt-containerinstance
-- python37Packages.azure-mgmt-containerregistry
-- python37Packages.azure-mgmt-containerservice
-- python37Packages.azure-mgmt-core
-- python37Packages.azure-mgmt-cosmosdb
-- python37Packages.azure-mgmt-datafactory
-- python37Packages.azure-mgmt-datalake-analytics
-- python37Packages.azure-mgmt-datalake-store
-- python37Packages.azure-mgmt-datamigration
-- python37Packages.azure-mgmt-deploymentmanager
-- python37Packages.azure-mgmt-devspaces
-- python37Packages.azure-mgmt-devtestlabs
-- python37Packages.azure-mgmt-dns
-- python37Packages.azure-mgmt-eventgrid
-- python37Packages.azure-mgmt-eventhub
-- python37Packages.azure-mgmt-hanaonazure
-- python37Packages.azure-mgmt-hdinsight
-- python37Packages.azure-mgmt-imagebuilder
-- python37Packages.azure-mgmt-iotcentral
-- python37Packages.azure-mgmt-iothub
-- python37Packages.azure-mgmt-iothubprovisioningservices
-- python37Packages.azure-mgmt-keyvault
-- python37Packages.azure-mgmt-kusto
-- python37Packages.azure-mgmt-loganalytics
-- python37Packages.azure-mgmt-logic
-- python37Packages.azure-mgmt-machinelearningcompute
-- python37Packages.azure-mgmt-managedservices
-- python37Packages.azure-mgmt-managementgroups
-- python37Packages.azure-mgmt-managementpartner
-- python37Packages.azure-mgmt-maps
-- python37Packages.azure-mgmt-marketplaceordering
-- python37Packages.azure-mgmt-media
-- python37Packages.azure-mgmt-monitor
-- python37Packages.azure-mgmt-msi
-- python37Packages.azure-mgmt-netapp
-- python37Packages.azure-mgmt-network
-- python37Packages.azure-mgmt-notificationhubs
-- python37Packages.azure-mgmt-policyinsights
-- python37Packages.azure-mgmt-powerbiembedded
-- python37Packages.azure-mgmt-privatedns
-- python37Packages.azure-mgmt-rdbms
-- python37Packages.azure-mgmt-recoveryservices
-- python37Packages.azure-mgmt-recoveryservicesbackup
-- python37Packages.azure-mgmt-redhatopenshift
-- python37Packages.azure-mgmt-redis
-- python37Packages.azure-mgmt-relay
-- python37Packages.azure-mgmt-reservations
-- python37Packages.azure-mgmt-resource
-- python37Packages.azure-mgmt-scheduler
-- python37Packages.azure-mgmt-search
-- python37Packages.azure-mgmt-security
-- python37Packages.azure-mgmt-servicebus
-- python37Packages.azure-mgmt-servicefabric
-- python37Packages.azure-mgmt-signalr
-- python37Packages.azure-mgmt-sql
-- python37Packages.azure-mgmt-sqlvirtualmachine
-- python37Packages.azure-mgmt-storage
-- python37Packages.azure-mgmt-subscription
-- python37Packages.azure-mgmt-synapse
-- python37Packages.azure-mgmt-trafficmanager
-- python37Packages.azure-mgmt-web
-- python37Packages.azure-multiapi-storage
-- python37Packages.azure-servicebus
-- python37Packages.azure-servicefabric
-- python37Packages.azure-storage-blob
-- python37Packages.azure-storage-file-share
-- python37Packages.azure-synapse-accesscontrol
-- python37Packages.azure-synapse-spark
-- python37Packages.datasette
-- python37Packages.google-music
-- python37Packages.httpx
-- python37Packages.msrest
-- python37Packages.msrestazure
-- python37Packages.pytest-trio
-- python37Packages.trio
-- python37Packages.vsts
-- python37Packages.vsts-cd-manager
-- python38Packages.asgi-csrf
-- python38Packages.azure-appconfiguration
-- python38Packages.azure-applicationinsights
-- python38Packages.azure-batch
-- python38Packages.azure-core
-- python38Packages.azure-eventgrid
-- python38Packages.azure-functions-devops-build
-- python38Packages.azure-graphrbac
-- python38Packages.azure-keyvault
-- python38Packages.azure-keyvault-administration
-- python38Packages.azure-keyvault-certificates
-- python38Packages.azure-keyvault-keys
-- python38Packages.azure-keyvault-secrets
-- python38Packages.azure-loganalytics
-- python38Packages.azure-mgmt-advisor
-- python38Packages.azure-mgmt-apimanagement
-- python38Packages.azure-mgmt-appconfiguration
-- python38Packages.azure-mgmt-applicationinsights
-- python38Packages.azure-mgmt-authorization
-- python38Packages.azure-mgmt-batch
-- python38Packages.azure-mgmt-batchai
-- python38Packages.azure-mgmt-billing
-- python38Packages.azure-mgmt-botservice
-- python38Packages.azure-mgmt-cdn
-- python38Packages.azure-mgmt-cognitiveservices
-- python38Packages.azure-mgmt-commerce
-- python38Packages.azure-mgmt-common
-- python38Packages.azure-mgmt-compute
-- python38Packages.azure-mgmt-consumption
-- python38Packages.azure-mgmt-containerinstance
-- python38Packages.azure-mgmt-containerregistry
-- python38Packages.azure-mgmt-containerservice
-- python38Packages.azure-mgmt-core
-- python38Packages.azure-mgmt-cosmosdb
-- python38Packages.azure-mgmt-datafactory
-- python38Packages.azure-mgmt-datalake-analytics
-- python38Packages.azure-mgmt-datalake-store
-- python38Packages.azure-mgmt-datamigration
-- python38Packages.azure-mgmt-deploymentmanager
-- python38Packages.azure-mgmt-devspaces
-- python38Packages.azure-mgmt-devtestlabs
-- python38Packages.azure-mgmt-dns
-- python38Packages.azure-mgmt-eventgrid
-- python38Packages.azure-mgmt-eventhub
-- python38Packages.azure-mgmt-hanaonazure
-- python38Packages.azure-mgmt-hdinsight
-- python38Packages.azure-mgmt-imagebuilder
-- python38Packages.azure-mgmt-iotcentral
-- python38Packages.azure-mgmt-iothub
-- python38Packages.azure-mgmt-iothubprovisioningservices
-- python38Packages.azure-mgmt-keyvault
-- python38Packages.azure-mgmt-kusto
-- python38Packages.azure-mgmt-loganalytics
-- python38Packages.azure-mgmt-logic
-- python38Packages.azure-mgmt-machinelearningcompute
-- python38Packages.azure-mgmt-managedservices
-- python38Packages.azure-mgmt-managementgroups
-- python38Packages.azure-mgmt-managementpartner
-- python38Packages.azure-mgmt-maps
-- python38Packages.azure-mgmt-marketplaceordering
-- python38Packages.azure-mgmt-media
-- python38Packages.azure-mgmt-monitor
-- python38Packages.azure-mgmt-msi
-- python38Packages.azure-mgmt-netapp
-- python38Packages.azure-mgmt-network
-- python38Packages.azure-mgmt-notificationhubs
-- python38Packages.azure-mgmt-policyinsights
-- python38Packages.azure-mgmt-powerbiembedded
-- python38Packages.azure-mgmt-privatedns
-- python38Packages.azure-mgmt-rdbms
-- python38Packages.azure-mgmt-recoveryservices
-- python38Packages.azure-mgmt-recoveryservicesbackup
-- python38Packages.azure-mgmt-redhatopenshift
-- python38Packages.azure-mgmt-redis
-- python38Packages.azure-mgmt-relay
-- python38Packages.azure-mgmt-reservations
-- python38Packages.azure-mgmt-resource
-- python38Packages.azure-mgmt-scheduler
-- python38Packages.azure-mgmt-search
-- python38Packages.azure-mgmt-security
-- python38Packages.azure-mgmt-servicebus
-- python38Packages.azure-mgmt-servicefabric
-- python38Packages.azure-mgmt-signalr
-- python38Packages.azure-mgmt-sql
-- python38Packages.azure-mgmt-sqlvirtualmachine
-- python38Packages.azure-mgmt-storage
-- python38Packages.azure-mgmt-subscription
-- python38Packages.azure-mgmt-synapse
-- python38Packages.azure-mgmt-trafficmanager
-- python38Packages.azure-mgmt-web
-- python38Packages.azure-multiapi-storage
-- python38Packages.azure-servicebus
-- python38Packages.azure-servicefabric
-- python38Packages.azure-storage-blob
-- python38Packages.azure-storage-file-share
-- python38Packages.azure-synapse-accesscontrol
-- python38Packages.azure-synapse-spark
-- python38Packages.brother
-- python38Packages.google-music
-- python38Packages.httpx
-- python38Packages.msrest
-- python38Packages.msrestazure
-- python38Packages.pytest-trio
-- python38Packages.trio
-- python38Packages.vsts
-- python38Packages.vsts-cd-manager
+```
+builder for '/nix/store/2akp7s5wpnqyn81vfw1v8b58jq9d0kl1-python3.7-snowflake-connector-python-2.3.2.drv' failed with exit code 1; last 10 log lines:
+  Executing pipInstallPhase
+  /build/snowflake-connector-python-2.3.2/dist /build/snowflake-connector-python-2.3.2
+  Processing ./snowflake_connector_python-2.3.2-py3-none-any.whl
+  Requirement already satisfied: azure-common<2.0.0 in /nix/store/m518i1732v5v72gl8fvlsvg7rdnj3cgl-python3.7-azure-common-1.1.25/lib/python3.7/site-packages (from snowflake-connector-python==2.3.2) (1.1.25)
+  Requirement already satisfied: azure-storage-blob<13.0.0,>=12.0.0; python_version >= "3.5.2" in /nix/store/hlgr8j2wzmwf6689gmbkiqhadxmsdsjn-python3.7-azure-storage-blob-12.5.0/lib/python3.7/site-packages (from snowflake-connector-python==2.3.2) (12.5.0)
+  Requirement already satisfied: oscrypto<2.0.0 in /nix/store/q7kwlmhbp6h28bzdly1m3q828vsif10n-python3.7-oscrypto-1.1.1/lib/python3.7/site-packages (from snowflake-connector-python==2.3.2) (1.1.1)
+  Requirement already satisfied: cryptography in /nix/store/zlvld5y1mxjq9lab2q2fznscc2slrgjj-python3.7-cryptography-3.1.1/lib/python3.7/site-packages (from snowflake-connector-python==2.3.2) (3.1.1)
+  Requirement already satisfied: certifi<2021.0.0 in /nix/store/bladf6s89al6mpzwd6cr59l3kzldzgv6-python3.7-certifi-2020.6.20/lib/python3.7/site-packages (from snowflake-connector-python==2.3.2) (2020.6.20)
+  ERROR: Could not find a version that satisfies the requirement boto3<1.15,>=1.4.4 (from snowflake-connector-python==2.3.2) (from versions: none)
+  ERROR: No matching distribution found for boto3<1.15,>=1.4.4 (from snowflake-connector-python==2.3.2)
+cannot build derivation '/nix/store/3kqa17gbb01ykbm5k3nkwnq5lradiml3-python3.7-snowflake-sqlalchemy-1.2.3.drv': 1 dependencies couldn't be built
+builder for '/nix/store/ixbr84yi2q9pylm9wa8bmy5s55al3gwx-python3.8-snowflake-connector-python-2.3.2.drv' failed with exit code 1; last 10 log lines:
+  Executing pipInstallPhase
+  /build/snowflake-connector-python-2.3.2/dist /build/snowflake-connector-python-2.3.2
+  Processing ./snowflake_connector_python-2.3.2-py3-none-any.whl
+  Requirement already satisfied: requests in /nix/store/y63ix8qlf3x877fb3hil8iv3jqpg28qc-python3.8-requests-2.24.0/lib/python3.8/site-packages (from snowflake-connector-python==2.3.2) (2.24.0)
+  Requirement already satisfied: idna in /nix/store/x68xfvlj9f7fkjifjvjpxffc2sqvpbcm-python3.8-idna-2.10/lib/python3.8/site-packages (from snowflake-connector-python==2.3.2) (2.10)
+  Requirement already satisfied: cffi<1.15,>=1.9 in /nix/store/fp7c9mn1r3aiq0ryriydzgnjf1va7sqs-python3.8-cffi-1.14.2/lib/python3.8/site-packages (from snowflake-connector-python==2.3.2) (1.14.2)
+  Requirement already satisfied: pyOpenSSL<21.0.0,>=16.2.0 in /nix/store/3idinpp96q79m7y90zk5kmf3mhmg4dxf-python3.8-pyOpenSSL-19.1.0/lib/python3.8/site-packages (from snowflake-connector-python==2.3.2) (19.1.0)
+  Requirement already satisfied: azure-common<2.0.0 in /nix/store/n2zxf8zsgll21972bb2ks1xwczqhvldn-python3.8-azure-common-1.1.25/lib/python3.8/site-packages (from snowflake-connector-python==2.3.2) (1.1.25)
+  ERROR: Could not find a version that satisfies the requirement boto3<1.15,>=1.4.4 (from snowflake-connector-python==2.3.2) (from versions: none)
+  ERROR: No matching distribution found for boto3<1.15,>=1.4.4 (from snowflake-connector-python==2.3.2)
+cannot build derivation '/nix/store/2yq8brvz2h1dnmqj6is2c9s9lv616p1c-python3.8-snowflake-sqlalchemy-1.2.3.drv': 1 dependencies couldn't be built
+```
