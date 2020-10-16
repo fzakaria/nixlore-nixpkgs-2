@@ -1,77 +1,39 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Infinite recursion when enabling enlightenment as DE
-Date: Fri, 16 Oct 2020 07:51:57 +0000
-Message-ID: <100693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] documentation: add documentation for buildMaven
+Date: Fri, 16 Oct 2020 07:54:17 +0000
+Message-ID: <100660.r510224612@nixpkgs.nixlore.dev>
+In-Reply-To: <100660@nixpkgs.nixlore.dev>
+References: <100660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100693
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100660#pullrequestreview-510224612
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Changes requested.
 
-I get infinite recursion when enabling enlightenment as my DE with the latest 20.03 nixpkgs:
-```
-error: while evaluating the attribute 'activationScript' of the derivation 'nixos-system-cyrus-20.03.3122.ff6fda61600' at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/system/activation/top-level.nix:103:5:
-while evaluating the attribute 'system.activationScripts.script' at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/system/activation/activation-script.nix:68:9:
-while evaluating 'textClosureMap' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/strings-with-deps.nix:70:35, called from /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/system/activation/activation-script.nix:89:18:
-while evaluating 'id' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/trivial.nix:14:5, called from undefined position:
-while evaluating the attribute 'text' at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/system/activation/activation-script.nix:9:5:
-while evaluating the attribute 'text' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/strings-with-deps.nix:77:38:
-while evaluating the attribute 'sources' of the derivation 'etc' at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/system/etc/etc.nix:12:5:
-while evaluating anonymous function at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/system/etc/etc.nix:20:20, called from undefined position:
-while evaluating the attribute 'source' at undefined position:
-while evaluating anonymous function at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:84:45, called from undefined position:
-while evaluating the attribute 'value' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:379:9:
-while evaluating the option `environment.etc.dbus-1.source':
-while evaluating the attribute 'mergedValue' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:411:5:
-while evaluating anonymous function at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:413:22, called from /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:413:9:
-while evaluating 'check' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/types.nix:251:15, called from /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:414:14:
-while evaluating the attribute 'serviceDirectories' of the derivation 'dbus-1' at /nix/store/bhbwzy0p7jhpnxy0ivax9ck9sx3kk1lh-nixos-20.03.3122.ff6fda61600/nixos/pkgs/build-support/trivial-builders.nix:7:14:
-while evaluating anonymous function at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/types.nix:263:14, called from undefined position:
-while evaluating the attribute 'value' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:425:27:
-while evaluating anonymous function at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:413:22, called from /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:413:9:
-while evaluating 'check' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/types.nix:251:15, called from /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:414:14:
-while evaluating the attribute 'passAsFile' of the derivation 'system-path' at /nix/store/bhbwzy0p7jhpnxy0ivax9ck9sx3kk1lh-nixos-20.03.3122.ff6fda61600/nixos/pkgs/build-support/trivial-builders.nix:7:14:
-while evaluating the attribute 'buildCommand' of the derivation 'desktops' at /nix/store/bhbwzy0p7jhpnxy0ivax9ck9sx3kk1lh-nixos-20.03.3122.ff6fda61600/nixos/pkgs/build-support/trivial-builders.nix:7:14:
-while evaluating 'concatMapStrings' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/strings.nix:31:25, called from /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/x11/display-managers/default.nix:124:9:
-while evaluating anonymous function at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/x11/display-managers/default.nix:124:27, called from undefined position:
-while evaluating the attribute 'text' of the derivation 'Enlightenment-xsession' at /nix/store/bhbwzy0p7jhpnxy0ivax9ck9sx3kk1lh-nixos-20.03.3122.ff6fda61600/nixos/pkgs/build-support/trivial-builders.nix:7:14:
-while evaluating the attribute 'text' of the derivation 'xsession' at /nix/store/bhbwzy0p7jhpnxy0ivax9ck9sx3kk1lh-nixos-20.03.3122.ff6fda61600/nixos/pkgs/build-support/trivial-builders.nix:7:14:
-while evaluating the attribute 'start' at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/x11/desktop-managers/default.nix:73:11:
-while evaluating the attribute 'start' at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/x11/desktop-managers/enlightenment.nix:55:7:
-infinite recursion encountered, at undefined position
-```
-**To Reproduce**
+A few comments:
 
-`services.xserver.desktopManager.enlightenment.enable = true;`
+1. Double invocation
+   - You mention twice that subsequent runs my result in different output hashes. If our situation is so awful, putting it in the docs is a kind of "recommendation" to keep using this method, so perhaps it'll be better not to document this?
+   - Why do you use `src = ./.`;? I thought this is a guide that teaches people how to contribute java packages to Nixpkgs.
 
-**Expected behavior**
-Enlightenment works
+2. `buildMaven`
+   - It should be made clear that a Nixpkgs contributor needs to download the project's source code, and run `mvn org...` in the project's root directory, or where ever the mvn entry point file (`pom.xml`?) is.
+   - You kind of mix the "build" sections.
 
-**Additional context**
-Used to work in a previous 20.03 nixpkgs...
+3. General
+   - I'd start this document by writing that the derivation one would `callPackage` to should look like the derivation in the end.
+   - Isn't `pom.xml` a file that all maven projects need?
+   - So what `build.repo` returns is the value `repository` should get? (If the answer is yes, then you should make it clearer :))
+   - Perhaps it'd be better to just give two full examples of using `buildMaven` and using the double invocation (if we'd decide it's good to even document it).
 
-**Notify maintainers**
+Oh and I know you hate docbook, so am I. But, there's 1 advantage in docbook that's not available in our (current) markdown format: Take a look here:
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.56-ck1, NixOS, 20.03.2913.4bd1938e03e (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.03.3122.ff6fda61600, unstable-21.03pre246543.24c9b05ac53"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+https://github.com/NixOS/nixpkgs/blob/0826f2efaed5c64d3c574f87dd4dcf978207f576/doc/languages-frameworks/go.xml#L39-L68
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: enlightenment
-# a list of nixos modules affected by the problem
-module: services.xserver.desktopManager
-```
+And here: https://nixos.org/manual/nixpkgs/unstable/#ex-buildGoModule-1
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/100693
+Docbook can link lines in source code to documentation, which is really nice.
