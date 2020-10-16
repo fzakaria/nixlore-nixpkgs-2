@@ -1,35 +1,37 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdfjs: 2.4.456 -> 2.6.347
-Date: Fri, 16 Oct 2020 10:10:19 +0000
-Message-ID: <100702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdfjs: 2.4.456 -> 2.6.347
+Date: Fri, 16 Oct 2020 10:10:20 +0000
+Message-ID: <100702.patch.72f093859747@nixpkgs.nixlore.dev>
+In-Reply-To: <100702@nixpkgs.nixlore.dev>
+References: <100702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100702/commits/72f0938597477c92d1389c257cd23e65f0d5b99d
 X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-~~This is a qutebrowser (and the bundled pdfjs) version bump.~~
-
-This is a version bump for the pdfjs bundled with qutebrowser.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100702
-base-commit: 67b3cc54bcc50475aeee0b9a44f634213df260f3
+ pkgs/applications/networking/browsers/qutebrowser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+index 524f3e7ca63d..84a6f7b92fa5 100644
+--- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
++++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+@@ -12,12 +12,12 @@ assert withMediaPlayback -> gst_all_1 != null;
+ let
+   python3Packages = python3.pkgs;
+   pdfjs = let
+-    version = "2.4.456";
++    version = "2.6.347";
+   in
+   fetchzip rec {
+     name = "pdfjs-${version}";
+     url = "https://github.com/mozilla/pdf.js/releases/download/v${version}/${name}-dist.zip";
+-    sha256 = "02hpy96pi06gdq2s7n56ycm34d6d3gf8ly22y366np5vpwmc29rx";
++    sha256 = "0d016fyg81cq464li01xlkf9rxrb3rpsvmk5gh9m4d5yzmcakkfm";
+     stripRoot = false;
+   };
+ 
