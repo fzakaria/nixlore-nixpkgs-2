@@ -1,16 +1,16 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Giara init
-Date: Fri, 16 Oct 2020 23:33:58 +0000
-Message-ID: <99188.c710696930@nixpkgs.nixlore.dev>
+Date: Fri, 16 Oct 2020 23:34:00 +0000
+Message-ID: <99188.c710696937@nixpkgs.nixlore.dev>
 In-Reply-To: <99188@nixpkgs.nixlore.dev>
 References: <99188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99188#issuecomment-710696930
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99188#issuecomment-710696937
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/marvin opt-in
-/status needs_reviewer
+
+Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
