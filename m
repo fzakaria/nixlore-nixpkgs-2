@@ -1,34 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "arcz" <arcz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pysam: 0.15.4 -> 0.16.0.1
-Date: Fri, 16 Oct 2020 17:38:00 +0000
-Message-ID: <100654.r510676011@nixpkgs.nixlore.dev>
-In-Reply-To: <100654@nixpkgs.nixlore.dev>
-References: <100654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] btor2tools: enable unix platforms
+Date: Fri, 16 Oct 2020 17:43:04 +0000
+Message-ID: <100741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100654#pullrequestreview-510676011
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100741
+X-GitHub-Login: arcz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+I've built it successfully on darwin so it should probably support all unix platforms.
 
-LGTM
+###### Things done
 
-Result of nixpkgs-review pr 100654 [1](https://github.com/Mic92/nixpkgs-review)  12 packages built:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- deeptools
-- lumpy
-- python27Packages.HTSeq
-- python27Packages.pysam
-- python37Packages.HTSeq
-- python37Packages.cnvkit
-- python37Packages.pysam
-- python38Packages.HTSeq
-- python38Packages.cnvkit
-- python38Packages.pysam
-- tebreak
-- truvari
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100741
+base-commit: 35f62abdf86b408daaa6512afea7ae51c13ac298
