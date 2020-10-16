@@ -1,32 +1,38 @@
-From: "robertodr" <robertodr@users.noreply.github.com>
+From: "Roberto Di Remigio" <robertodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-shell-extension-paperwm: 36.0 -> 38.0
-Date: Fri, 16 Oct 2020 11:12:39 +0000
-Message-ID: <100709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-shell-extension-paperwm: 36.0 -> 38.0
+Date: Fri, 16 Oct 2020 11:12:40 +0000
+Message-ID: <100709.patch.6935ff859bcc@nixpkgs.nixlore.dev>
+In-Reply-To: <100709@nixpkgs.nixlore.dev>
+References: <100709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100709/commits/6935ff859bcc14d3aad6a661bb005bcec2ab971b
 X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New tagged release of PaperWM with support for gnome-shell 3.38: https://github.com/paperwm/PaperWM/releases/tag/38.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100709
-base-commit: 6742cc76600bbc73a5e3d5d667cb07d0858b9052
+ pkgs/desktops/gnome-3/extensions/paperwm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/extensions/paperwm/default.nix b/pkgs/desktops/gnome-3/extensions/paperwm/default.nix
+index f5ffac9b2f34..fb6ce614119b 100644
+--- a/pkgs/desktops/gnome-3/extensions/paperwm/default.nix
++++ b/pkgs/desktops/gnome-3/extensions/paperwm/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-extension-paperwm";
+-  version = "36.0";
++  version = "38.0";
+ 
+   src = fetchFromGitHub {
+     owner = "paperwm";
+     repo = "PaperWM";
+     rev = version;
+-    sha256 = "1ssnabwxrns36c61ppspjkr9i3qifv08pf2jpwl7cjv3pvyn4kly";
++    sha256 = "01r2ifwrl8w735d0ckzlwhvclax9dxd2ld5y2svv5bp444zbjsag";
+   };
+ 
+   uuid = "paperwm@hedning:matrix.org";
