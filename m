@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] documentation: add documentation for buildMaven
-Date: Fri, 16 Oct 2020 18:32:53 +0000
-Message-ID: <100660.c710388296@nixpkgs.nixlore.dev>
-In-Reply-To: <100660@nixpkgs.nixlore.dev>
-References: <100660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homeassistant: 0.116.2 -> 0.116.3 -> 0.116.4
+Date: Fri, 16 Oct 2020 18:36:45 +0000
+Message-ID: <100589.merged.1602873405@nixpkgs.nixlore.dev>
+In-Reply-To: <100589@nixpkgs.nixlore.dev>
+References: <100589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100660#issuecomment-710388296
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100589
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking already pretty good. Feel free to link to your own project.
+Merged into master as 09daeae3b60b3aaa104adf22d138cc98aafd0c0b.
