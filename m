@@ -1,8 +1,8 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] knot-dns: doInstallCheck = true
-Date: Fri, 16 Oct 2020 23:20:28 +0000
-Message-ID: <97967.closed.1602890428@nixpkgs.nixlore.dev>
+Date: Fri, 16 Oct 2020 23:23:19 +0000
+Message-ID: <97967.merged.1602890599@nixpkgs.nixlore.dev>
 In-Reply-To: <97967@nixpkgs.nixlore.dev>
 References: <97967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as f886c4f282182ca8733d3fa174c11e88cf56c725.
