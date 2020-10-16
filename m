@@ -1,28 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.aioftp: 0.18.0 -> 0.18.1
-Date: Fri, 16 Oct 2020 15:51:31 +0000
-Message-ID: <100718.r510596322@nixpkgs.nixlore.dev>
-In-Reply-To: <100718@nixpkgs.nixlore.dev>
-References: <100718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] documentation: add documentation for buildMaven
+Date: Fri, 16 Oct 2020 16:02:36 +0000
+Message-ID: <100660.c710142974@nixpkgs.nixlore.dev>
+In-Reply-To: <100660@nixpkgs.nixlore.dev>
+References: <100660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100718#pullrequestreview-510596322
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100660#issuecomment-710142974
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@doronbehar thank you for your in depth review --  I will incorporate most/all of your feedback.
 
-LGTM
-
-Result of nixpkgs-review pr 100718 [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
-
-- python37Packages.aioftp
-- python37Packages.parfive
-- python37Packages.sunpy
-- python38Packages.aioftp
-- python38Packages.parfive
-- python38Packages.sunpy
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+For now, I will iterate using markdown purely due to my familiarity. I want to separate the issue of content vs. problems with how I use markup. A pragmatic approach may be to follow-up with another pull-request to convert it to docbook once the content is solid.
