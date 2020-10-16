@@ -1,35 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.libsass: init at 0.20.1
-Date: Fri, 16 Oct 2020 07:49:48 +0000
-Message-ID: <100521.rc506137222@nixpkgs.nixlore.dev>
-In-Reply-To: <100521.patch.c2211b2d7a0c@nixpkgs.nixlore.dev>
-References: <100521@nixpkgs.nixlore.dev> <100521.patch.c2211b2d7a0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amfora: Add desktop file
+Date: Fri, 16 Oct 2020 08:14:39 +0000
+Message-ID: <100294.r510248300@nixpkgs.nixlore.dev>
+In-Reply-To: <100294@nixpkgs.nixlore.dev>
+References: <100294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100521#discussion_r506137222
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100294#pullrequestreview-510248300
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libsass/default.nix b/pkgs/development/python-modules/libsass/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  propagatedBuildInputs = [
-> +    six
-> +  ];
-> +
-> +  preBuild = ''
-> +    export SYSTEM_SASS=true;
-> +  '';
-> +
+Approved.
 
-There are no tests included. Please try to checkout from source and check if they have unit tests, and try to run them. Unit tests give a good indication that they package has a high degree of validity and correctness given the python package set.
-
-If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors. Please see [pythonImportsCheck documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck) for more information.
-
-```
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-```
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
