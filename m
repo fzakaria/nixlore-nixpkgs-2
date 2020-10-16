@@ -1,37 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.langcodes: 2.0.0 -> 2.1.0
-Date: Fri, 16 Oct 2020 12:34:46 +0000
-Message-ID: <100722.patch.b12b23cac914@nixpkgs.nixlore.dev>
-In-Reply-To: <100722@nixpkgs.nixlore.dev>
-References: <100722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_11.compiler-rt: enable support for i486 i586 i686
+Date: Fri, 16 Oct 2020 12:35:23 +0000
+Message-ID: <100587.merged.1602851723@nixpkgs.nixlore.dev>
+In-Reply-To: <100587@nixpkgs.nixlore.dev>
+References: <100587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100722/commits/b12b23cac9145e462dacb5934e360d2087f560d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100587
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langcodes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/langcodes/default.nix b/pkgs/development/python-modules/langcodes/default.nix
-index f5686c1afb40..f9d90e42686b 100644
---- a/pkgs/development/python-modules/langcodes/default.nix
-+++ b/pkgs/development/python-modules/langcodes/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "langcodes";
--  version = "2.0.0";
-+  version = "2.1.0";
-   disabled = pythonOlder "3.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0xszgmydymzhb0dhx5qvdn3x5z477ld0paw17lwwhlrxffkq5jxz";
-+    sha256 = "75bcaca8825e1a321965b136815dee53083c63314975e024ad0ccff8545e681f";
-   };
- 
-   propagatedBuildInputs = [ marisa-trie ];
+Merged into master as 6948875e73a855b8a0c665301576dcd9653b9e15.
