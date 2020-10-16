@@ -1,40 +1,60 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.yq: Fix tests
-Date: Fri, 16 Oct 2020 11:54:23 +0000
-Message-ID: <100717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "python3.pkgs.yq: make stdin a tty for tests"
+Date: Fri, 16 Oct 2020 11:54:24 +0000
+Message-ID: <100717.patch.5f6707d1b542@nixpkgs.nixlore.dev>
+In-Reply-To: <100717@nixpkgs.nixlore.dev>
+References: <100717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100717/commits/5f6707d1b5420cf2826202ccae9b11aefef72277
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revert commit 40a58cc65bec0ed5b784178239e55f7c7ac969f5 introduced in https://github.com/NixOS/nixpkgs/pull/98282.
-
-###### Motivation for this change
-
-The reverted commit introduced two problems, as far as I can tell:
-
-1. The test `test/test.py::TestYq::test_yq_arg_handling` fails on NixOS using latest nixpkgs master
-2. The BSD [script(1)](https://www.freebsd.org/cgi/man.cgi?script(1)) doesn't have the `-c` option causing this to fail on macOS
-
-Maybe this isn't the perfect way to address the issue but by reverting this commit, macOS and NixOS build the package just fine.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit 40a58cc65bec0ed5b784178239e55f7c7ac969f5.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100717
-base-commit: afe60aeec3974ac6f10a6a364c1b9ee3f1b46c4c
+ pkgs/development/python-modules/yq/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/yq/default.nix b/pkgs/development/python-modules/yq/default.nix
+index 05f608ff4e9c..389cdbd26a0a 100644
+--- a/pkgs/development/python-modules/yq/default.nix
++++ b/pkgs/development/python-modules/yq/default.nix
+@@ -10,7 +10,6 @@
+ , flake8
+ , jq
+ , pytest
+-, unixtools
+ , toml
+ }:
+ 
+@@ -23,6 +22,10 @@ buildPythonPackage rec {
+     sha256 = "1q4rky0a6n4izmq7slb91a54g8swry1xrbfqxwc8lkd3hhvlxxkl";
+   };
+ 
++  postPatch = ''
++    substituteInPlace test/test.py --replace "expect_exit_codes={0} if sys.stdin.isatty() else {2}" "expect_exit_codes={0}"
++  '';
++
+   propagatedBuildInputs = [
+     pyyaml
+     xmltodict
+@@ -32,7 +35,6 @@ buildPythonPackage rec {
+   doCheck = true;
+ 
+   checkInputs = [
+-   unixtools.script
+    pytest
+    coverage
+    flake8
+@@ -40,8 +42,7 @@ buildPythonPackage rec {
+    toml
+   ];
+ 
+-  # tests fails if stdin is not a tty
+-  checkPhase = "echo | script -c 'pytest ./test/test.py'";
++  checkPhase = "pytest ./test/test.py";
+ 
+   pythonImportsCheck = [ "yq" ];
+ 
