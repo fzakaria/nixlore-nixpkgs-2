@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.fonttools:_4.14.0_=E2=86=92_4.16?= =?utf-8?q?.1?=
-Date: Thu, 15 Oct 2020 10:16:20 +0000
-Message-ID: <99012.c709086589@nixpkgs.nixlore.dev>
-In-Reply-To: <99012@nixpkgs.nixlore.dev>
-References: <99012@nixpkgs.nixlore.dev>
+Subject: Re: byobu can't find greadlink or tmux on macOS, needs coreutils-prefixed and tmux as deps to work right
+Date: Fri, 16 Oct 2020 03:37:28 +0000
+Message-ID: <98815.c709711543@nixpkgs.nixlore.dev>
+In-Reply-To: <98815@nixpkgs.nixlore.dev>
+References: <98815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99012#issuecomment-709086589
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98815#issuecomment-709711543
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.nototools
+@sneak Would https://github.com/NixOS/nixpkgs/pull/90430 solve the issue?
