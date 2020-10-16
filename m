@@ -1,31 +1,32 @@
-From: "Sage Raflik" <neonfuz@gmail.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] WIP: rpcs3: added neonfuz as maintainer
-Date: Fri, 16 Oct 2020 23:23:53 +0000
-Message-ID: <100773.patch.d33db239d557@nixpkgs.nixlore.dev>
-In-Reply-To: <100773@nixpkgs.nixlore.dev>
-References: <100773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Startx improvements
+Date: Fri, 16 Oct 2020 23:28:10 +0000
+Message-ID: <100774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100773/commits/d33db239d557f8df16ccac8473b529e90c4a8d5e
-X-GitHub-Login: neonfuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100774
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/rpcs3/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Typo-less and improved version of #80272
 
-diff --git a/pkgs/misc/emulators/rpcs3/default.nix b/pkgs/misc/emulators/rpcs3/default.nix
-index fbcb0592d86f..c672a9bf6bbd 100644
---- a/pkgs/misc/emulators/rpcs3/default.nix
-+++ b/pkgs/misc/emulators/rpcs3/default.nix
-@@ -49,7 +49,7 @@ mkDerivation {
-   meta = with lib; {
-     description = "PS3 emulator/debugger";
-     homepage = "https://rpcs3.net/";
--    maintainers = with maintainers; [ abbradar nocent ];
-+    maintainers = with maintainers; [ abbradar neonfuz nocent ];
-     license = licenses.gpl2;
-     platforms = [ "x86_64-linux" ];
-   };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100774
+base-commit: 11d68e6adb60ae1d347c064ff83037af265ea232
