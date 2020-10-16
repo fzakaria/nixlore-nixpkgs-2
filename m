@@ -1,36 +1,41 @@
-From: "jfroche" <jfroche@users.noreply.github.com>
+From: =?utf-8?q?Jean-Fran=C3=A7ois_Roche?= <jfroche@affinitic.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.block-io: fix build
-Date: Fri, 16 Oct 2020 22:36:34 +0000
-Message-ID: <100768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.block-io: fix build
+Date: Fri, 16 Oct 2020 22:36:35 +0000
+Message-ID: <100768.patch.8ec7314a2447@nixpkgs.nixlore.dev>
+In-Reply-To: <100768@nixpkgs.nixlore.dev>
+References: <100768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100768/commits/8ec7314a2447de45b5095c181f067edda9ed82d6
 X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix base58 dependency and remove Python 2 support
-
-Fix build https://hydra.nixos.org/build/127631234
-
-ZHF: #97479
-@NixOS/nixos-release-managers
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fix base58 dependency.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100768
-base-commit: 7d9979ec1bed86e97038a2de58ae253e9fc9469f
+ pkgs/development/python-modules/block-io/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/block-io/default.nix b/pkgs/development/python-modules/block-io/default.nix
+index ec1229965e05..07d6cffe56c4 100644
+--- a/pkgs/development/python-modules/block-io/default.nix
++++ b/pkgs/development/python-modules/block-io/default.nix
+@@ -20,13 +20,16 @@ buildPythonPackage rec {
+ 
+   preConfigure = ''
+     substituteInPlace setup.py \
+-      --replace "ecdsa==0.13" "ecdsa>=0.13"
++      --replace "ecdsa==0.13" "ecdsa>=0.13" \
++      --replace "base58==1.0.3" "base58>=1.0.3"
+   '';
+ 
+   # Tests needs a BlockIO API key to run properly
+   # https://github.com/BlockIo/block_io-python/blob/79006bc8974544b70a2d8e9f19c759941d32648e/test.py#L18
+   doCheck = false;
+ 
++  pythonImportsCheck = [ "block_io" ];
++
+   meta = with stdenv.lib; {
+     description = "Integrate Bitcoin, Dogecoin and Litecoin in your Python applications using block.io";
+     homepage = "https://github.com/BlockIo/block_io-python";
