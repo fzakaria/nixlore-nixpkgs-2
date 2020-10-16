@@ -1,36 +1,49 @@
-From: "jfroche" <jfroche@users.noreply.github.com>
+From: =?utf-8?q?Jean-Fran=C3=A7ois_Roche?= <jfroche@affinitic.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] python{2,3}Package.pytest-bdd: upgrade and fix test
-Date: Fri, 16 Oct 2020 20:06:15 +0000
-Message-ID: <100754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python{2,3}Package.pytest-bdd: upgrade and fix test
+Date: Fri, 16 Oct 2020 20:06:16 +0000
+Message-ID: <100754.patch.9e1cbdbe81e5@nixpkgs.nixlore.dev>
+In-Reply-To: <100754@nixpkgs.nixlore.dev>
+References: <100754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100754/commits/9e1cbdbe81e5fa06a6352048b998dd0c28234829
 X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport https://github.com/NixOS/nixpkgs/pull/100522
-
-ZHF: #97479
-cc @NixOS/nixos-release-managers
-
-fix https://hydra.nixos.org/build/127939944
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 50715567605402fa89aaeb7111ff49d7c365d4f6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100754
-base-commit: f1e7afd21d98cf82c91822daac133a2869473567
+ pkgs/development/python-modules/pytest-bdd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-bdd/default.nix b/pkgs/development/python-modules/pytest-bdd/default.nix
+index 0ad4392bee9d..ccde881d3839 100644
+--- a/pkgs/development/python-modules/pytest-bdd/default.nix
++++ b/pkgs/development/python-modules/pytest-bdd/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest-bdd";
+-  version = "3.2.1";
++  version = "4.0.1";
+ 
+   # tests are not included in pypi tarball
+   src = fetchFromGitHub {
+     owner = "pytest-dev";
+     repo = pname;
+     rev = version;
+-    sha256 = "02y28l5h1m9grj54p681qvv7nrhd7ly9jkqdchyw4p0lnmcmnsrd";
++    sha256 = "1yqzz44as4pxffmg4hk9lijvnvlc2chg1maq1fbj5i4k4jpagvjz";
+   };
+ 
+   propagatedBuildInputs = [ glob2 Mako parse parse-type py pytest six ];
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+   # Tests require extra dependencies
+   checkInputs = [ execnet mock pytest ];
+   checkPhase = ''
+-    pytest
++    PATH=$PATH:$out/bin pytest
+   '';
+ 
+   meta = with stdenv.lib; {
