@@ -1,34 +1,56 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.datasette: minimize test time
-Date: Sat, 17 Oct 2020 18:53:40 +0000
-Message-ID: <100862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.datasette: minimize test time
+Date: Sat, 17 Oct 2020 18:53:41 +0000
+Message-ID: <100862.patch.6bdb5c3a7287@nixpkgs.nixlore.dev>
+In-Reply-To: <100862@nixpkgs.nixlore.dev>
+References: <100862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100862/commits/6bdb5c3a7287bfc262e61f48e79efb3da431a93e
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed while reviewing #100762 that datasette was running tests for over an hour.
-
-This makes the tests take less than a minute. Not quite great for the datasette package, but I think this is a fair compromise.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100862
-base-commit: cd76c92d80c5b708612e6e7d790fa07b363d1bae
+ .../python-modules/datasette/default.nix      | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/datasette/default.nix b/pkgs/development/python-modules/datasette/default.nix
+index 5fa42c861ed9..3ae214218164 100644
+--- a/pkgs/development/python-modules/datasette/default.nix
++++ b/pkgs/development/python-modules/datasette/default.nix
+@@ -73,19 +73,26 @@ buildPythonPackage rec {
+       --replace "PyYAML~=5.3" "PyYAML"
+   '';
+ 
+-  # test_html is very slow
+-  # test_black fails on darwin
+-  dontUseSetuptoolsCheck = true;
++  # takes 30-180 mins to run entire test suite, not worth the cpu resources, slows down reviews
++  # with pytest-xdist, it still takes around 10mins with 32 cores
++  # just run the messages tests, as this should give some indictation of correctness
+   pytestFlagsArray = [
+-    "--ignore=tests/test_html.py"
+-    "--ignore=tests/test_docs.py"
+-    "--ignore=tests/test_black.py"
++    "tests/test_messages.py"
+   ];
+   disabledTests = [
+     "facet"
+     "_invalid_database" # checks error message when connecting to invalid database
+   ];
+-  pythonImportsCheck = [ "datasette" ];
++
++  pythonImportsCheck = [
++    "datasette"
++    "datasette.cli"
++    "datasette.app"
++    "datasette.database"
++    "datasette.renderer"
++    "datasette.tracer"
++    "datasette.plugins"
++  ];
+ 
+   meta = with lib; {
+     description = "An instant JSON API for your SQLite databases";
