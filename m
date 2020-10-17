@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.coc-diagnostic: init at 0.9.0
-Date: Sat, 17 Oct 2020 15:42:03 +0000
-Message-ID: <100822.c711032116@nixpkgs.nixlore.dev>
-In-Reply-To: <100822@nixpkgs.nixlore.dev>
-References: <100822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update unstable version naming conventions
+Date: Sat, 17 Oct 2020 15:43:30 +0000
+Message-ID: <100833.c711032331@nixpkgs.nixlore.dev>
+In-Reply-To: <100833@nixpkgs.nixlore.dev>
+References: <100833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100822#issuecomment-711032116
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100833#issuecomment-711032331
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I followed the instructions in the nodePackges readme, but isn't it a bit odd that to add this package I end up updating all the node packages?
+As [discussed on IRC](https://logs.nix.samueldr.com/nixos-dev/2020-10-17#1602944782-1602947523;), there are two orthogonal use cases: regular packages fetched from VCS (even temporarily), and projects that have both stable and unstable branch packaged. This PR currently covers the former (IMHO) correctly but we should probably also mention the latter.
 
-this is done so that the node packages can be "shared" with other packages which also use node packages
+cc @emilazy from https://github.com/NixOS/nixpkgs/pull/88023
