@@ -1,29 +1,39 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "alunduil" <alunduil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: environment.memoryAllocator may cause crashes
-Date: Sat, 17 Oct 2020 09:38:17 +0000
-Message-ID: <100799.c710784950@nixpkgs.nixlore.dev>
-In-Reply-To: <100799@nixpkgs.nixlore.dev>
-References: <100799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfs-replicate: 1.1.14 -> 1.2.0
+Date: Sat, 17 Oct 2020 09:44:19 +0000
+Message-ID: <100811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100799#issuecomment-710784950
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100811
+X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First of all, I think you've meant `@edolstra` not `@eelco`, please make sure you're using the right github handles for maintainers (those can be found in `maintainers/maintainer-list.nix`.
+This fixes the build failures when switching to NixOS 20.09 and needs to
+be merged into that branch as well.  Let me know if that's another pull
+request I need to submit.
 
-> What CPUs does https://hydra.nixos.org/ use? Does it automatically deploy to nixos-unstable? This might get past testing.
+I've verified this functions with: `nix-build . -A pkgs.zfs-replicate`
+and I no longer get the errors I was getting when switching to 20.09
+without this version change.
 
-`nixos-unstable` gets bumped as soon as a critical set of tests is successfully built on the CI infrastructure[1]. Unfortunately it's a known issue that we sometimes stumble upon problems related to the required instruction sets.
+###### Motivation for this change
 
-> Current guess: https://sourceware.org/bugzilla/show_bug.cgi?id=26534
+###### Things done
 
-Will prepare a patch this weekend which fixes the package, thanks for the link!
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> I am going to risk being a little obnoxious to prevent nixos-unstable from being broken.
-
-Sorry, I don't understand what you mean.
-
-[1] Explanation can be found at https://howoldis.herokuapp.com/
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100811
+base-commit: 57adf7c2f86e4a76c39a18b7f9e9314e4f8d89a7
