@@ -1,80 +1,45 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] ghc-9.0.x: add plenty of overrides to make packages build
-Date: Sat, 17 Oct 2020 14:47:49 +0000
-Message-ID: <100832.patch.f39f5cf4bb5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] microaeson: Unbreak via jailbreak
+Date: Sat, 17 Oct 2020 14:47:50 +0000
+Message-ID: <100832.patch.c643d0aaa791@nixpkgs.nixlore.dev>
 In-Reply-To: <100832@nixpkgs.nixlore.dev>
 References: <100832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100832/commits/f39f5cf4bb5c762e7d6ff07b6b6f35a3e8f74a65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100832/commits/c643d0aaa7917f2aff3c8b2e01eb0e8717d56fce
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../configuration-ghc-9.0.x.nix               | 40 +++++++++++++++++++
- .../haskell-modules/configuration-nix.nix     |  1 +
- 2 files changed, 41 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
+ .../development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index 2a3a0b3bc143..fdb5af4a854c 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -43,4 +43,44 @@ self: super: {
-   unix = null;
-   xhtml = null;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 43753f147def..8591b74defa8 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1481,6 +1481,9 @@ self: super: {
+   # stack-2.5.1 needs a more current version of pantry to compile
+   pantry = self.pantry_0_5_1_3;
  
-+  # Take the 3.4.x release candidate.
-+  cabal-install = assert super.cabal-install.version == "3.2.0.0";
-+                  overrideCabal super.cabal-install (drv: {
-+    postUnpack = "sourceRoot+=/cabal-install; echo source root reset to $sourceRoot";
-+    version = "cabal-install-3.4.0.0-rc4";
-+    editedCabalFile = null;
-+    src = pkgs.fetchgit {
-+      url = "git://github.com/haskell/cabal.git";
-+      rev = "cabal-install-3.4.0.0-rc4";
-+      sha256 = "049hllk1d8jid9yg70hmcsdgb0n7hm24p39vavllaahfb0qfimrk";
-+    };
-+  });
++  # Too tight version bounds, see https://github.com/haskell-hvr/microaeson/pull/4
++  microaeson = doJailbreak super.microaeson;
 +
-+  # Jailbreaks!
-+  dec = doJailbreak super.dec;
-+  ed25519 = doJailbreak super.ed25519;
-+  integer-logarithms = overrideCabal (doJailbreak super.integer-logarithms) (drv: { postPatch = "sed -i -e 's,integer-gmp <1.1,integer-gmp < 2,' integer-logarithms.cabal"; });
-+  parallel = doJailbreak super.parallel;
-+  primitive = doJailbreak super.primitive_0_7_1_0;
-+  regex-posix = doJailbreak super.regex-posix;
-+  singleton-bool = doJailbreak super.singleton-bool;
-+  tar = doJailbreak super.tar;
-+  th-abstraction = self.th-abstraction_0_4_0_0;
-+  zlib = doJailbreak super.zlib;
-+  splitmix = doJailbreak super.splitmix;
-+
-+  # Apply patches from head.hackage.
-+  language-haskell-extract = appendPatch (doJailbreak super.language-haskell-extract) (pkgs.fetchpatch {
-+    url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/master/patches/language-haskell-extract-0.2.4.patch";
-+    sha256 = "0rgzrq0513nlc1vw7nw4km4bcwn4ivxcgi33jly4a7n3c1r32v1f";
-+  });
-+  regex-base = appendPatch (doJailbreak super.regex-base) (pkgs.fetchpatch {
-+    url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/master/patches/regex-base-0.94.0.0.patch";
-+    sha256 = "0k5fglbl7nnhn8400c4cpnflxcbj9p3xi5prl9jfmszr31jwdy5d";
-+  });
-+  syb = appendPatch (dontCheck super.syb) (pkgs.fetchpatch {
-+    url = "https://gitlab.haskell.org/ghc/head.hackage/-/raw/master/patches/syb-0.7.1.patch";
-+    sha256 = "1407r8xv6bfnmpbw7glfh4smi76a2fc9pkq300c3d9f575708zqr";
-+  });
-+
- }
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 2158386629aa..d1968f489aef 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -730,6 +730,7 @@ self: super: builtins.intersectAttrs super {
- 
-   # break infinite recursion with base-orphans
-   primitive = dontCheck super.primitive;
-+  primitive_0_7_1_0 = dontCheck super.primitive_0_7_1_0;
- 
-   cut-the-crap =
-     let path = pkgs.stdenv.lib.makeBinPath [ pkgs.ffmpeg_3 pkgs.youtube-dl ];
+   # haskell-language-server needs a more current version of pantry to compile
+ } // (let
+   inherit (self) hls-ghcide hls-brittany;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index d9269dbba229..274964eea04e 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -7775,7 +7775,6 @@ broken-packages:
+   - Michelangelo
+   - miconix-test
+   - micro-recursion-schemes
+-  - microaeson
+   - microbase
+   - microformats2-parser
+   - microformats2-types
