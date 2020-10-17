@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zeroconf: enable tests
-Date: Wed, 14 Oct 2020 22:51:57 +0000
-Message-ID: <99529.merged.1602715917@nixpkgs.nixlore.dev>
-In-Reply-To: <99529@nixpkgs.nixlore.dev>
-References: <99529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.Theano: set NIX_ENFORCE_PURITY=0 for invocation of wrapped compiler
+Date: Sat, 17 Oct 2020 12:20:00 +0000
+Message-ID: <99516.c710880139@nixpkgs.nixlore.dev>
+In-Reply-To: <99516@nixpkgs.nixlore.dev>
+References: <99516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99529
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99516#issuecomment-710880139
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bf2070b4685b7e946d3956ebc62555ba9609dd7.
+I think the problem with respecting the user's `NIX_ENFORCE_PURITY` setting in the wrapper is it will cause failures when invoked from within another package's build, because of course, `NIX_ENFORCE_PURITY` will be set. So it will e.g. cause downstream packages' tests to fail.
