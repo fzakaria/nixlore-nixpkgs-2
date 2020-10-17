@@ -1,36 +1,35 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mathematica: Prefer building locally
-Date: Sat, 17 Oct 2020 18:20:10 +0000
-Message-ID: <100856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mathematica: Prefer building locally
+Date: Sat, 17 Oct 2020 18:20:11 +0000
+Message-ID: <100856.patch.4c0759a9ab39@nixpkgs.nixlore.dev>
+In-Reply-To: <100856@nixpkgs.nixlore.dev>
+References: <100856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100856/commits/4c0759a9ab39e10aa85edf8aeae5d01a49414e73
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 There is little benefit to copying a 4GB tarball over the network,
 just to perform an I/O-bound operation and then copy the
 multi-gigabyte result back.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100856
-base-commit: 31a06eeaa09cb0d968e72118dba46f46c2b9d723
+ pkgs/applications/science/math/mathematica/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
+index ace5ee55d7b1..d04a89bd8842 100644
+--- a/pkgs/applications/science/math/mathematica/default.nix
++++ b/pkgs/applications/science/math/mathematica/default.nix
+@@ -144,6 +144,9 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   dontBuild = true;
++  
++  # This is primarily an IO bound build; there's little benefit to building remotely.
++  preferLocalBuild = true;
+ 
+   # all binaries are already stripped
+   dontStrip = true;
