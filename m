@@ -1,24 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] devpi-server: fix tests
-Date: Sat, 17 Oct 2020 18:20:04 +0000
-Message-ID: <100751.r511005515@nixpkgs.nixlore.dev>
-In-Reply-To: <100751@nixpkgs.nixlore.dev>
-References: <100751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mathematica: Prefer building locally
+Date: Sat, 17 Oct 2020 18:20:10 +0000
+Message-ID: <100856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100751#pullrequestreview-511005515
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100856
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-LGTM
+###### Motivation for this change
 
-Result of nixpkgs-review pr 100751 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+There is little benefit to copying a 4GB tarball over the network,
+just to perform an I/O-bound operation and then copy the
+multi-gigabyte result back.
 
-- devpi-client
-- devpi-server
+###### Things done
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100856
+base-commit: 31a06eeaa09cb0d968e72118dba46f46c2b9d723
