@@ -1,15 +1,21 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.Theano: add pythonImportsCheck
-Date: Sat, 17 Oct 2020 23:43:19 +0000
-Message-ID: <100867.merged.1602978199@nixpkgs.nixlore.dev>
-In-Reply-To: <100867@nixpkgs.nixlore.dev>
-References: <100867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navi: 2.12.0 -> 2.12.1
+Date: Sat, 17 Oct 2020 23:49:25 +0000
+Message-ID: <100889.c711094726@nixpkgs.nixlore.dev>
+In-Reply-To: <100889@nixpkgs.nixlore.dev>
+References: <100889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100889#issuecomment-711094726
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23175e40458b4f9935f6a8e64a41fd34607e2e0e.
+LGTM.
+
+Result of `nixpkgs-review pr 100889` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- navi
