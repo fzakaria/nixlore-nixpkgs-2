@@ -1,44 +1,49 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python37Packages.pyexcel-io: 0.5.20 -> 0.6.3
-Date: Sat, 17 Oct 2020 00:18:24 +0000
-Message-ID: <100778.patch.bcbc44c71770@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/4]_python37Packages.pyexcel:_0.6.4_=E2=86=92_0.6.5?=
+Date: Sat, 17 Oct 2020 00:18:25 +0000
+Message-ID: <100778.patch.bfc403d9d7fb@nixpkgs.nixlore.dev>
 In-Reply-To: <100778@nixpkgs.nixlore.dev>
 References: <100778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100778/commits/bcbc44c71770c2738bedfaf3b2cd97dd65e3e329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100778/commits/bfc403d9d7fb5beed87827a6b0f4eebf607c1c71
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pyexcel/pyexcel-io/compare/0.5.20...v0.6.3
+https://github.com/pyexcel/pyexcel/compare/v0.6.4...v0.6.5
 ---
- pkgs/development/python-modules/pyexcel-io/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyexcel/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyexcel-io/default.nix b/pkgs/development/python-modules/pyexcel-io/default.nix
-index 8a788402b491..6fe2245385a0 100644
---- a/pkgs/development/python-modules/pyexcel-io/default.nix
-+++ b/pkgs/development/python-modules/pyexcel-io/default.nix
-@@ -2,15 +2,18 @@
+diff --git a/pkgs/development/python-modules/pyexcel/default.nix b/pkgs/development/python-modules/pyexcel/default.nix
+index 71219c32ae5c..d62302c9c234 100644
+--- a/pkgs/development/python-modules/pyexcel/default.nix
++++ b/pkgs/development/python-modules/pyexcel/default.nix
+@@ -1,7 +1,7 @@
+ { lib
  , buildPythonPackage
  , fetchPypi
- , lml
+-, isPy27
 +, isPy3k
- }:
+ , lml
+ , pyexcel-io
+ , texttable
+@@ -10,12 +10,13 @@
  
  buildPythonPackage rec {
-   pname = "pyexcel-io";
--  version = "0.5.20";
-+  version = "0.6.3";
+   pname = "pyexcel";
+-  version = "0.6.4";
+-  disabled = isPy27;
++  version = "0.6.5";
 +
 +  disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "CN/jlVO5ljWbFD3j2exD4ZbxE41HyrtzrwShaCG4TXk=";
-+    sha256 = "8fb7a201eb3e5763bb8f9d6e096ceed9e5f1baecd784c9fadbe0fb3d59174c0e";
+-    sha256 = "pPNYnimHhW7SL6X6OLwagZoadTD7IdUSbO7vAqQPQu8=";
++    sha256 = "36588573ccb1c86e1a8869e1e9f6b31975a38c13803f015a197c18efd2e685ad";
    };
  
    propagatedBuildInputs = [
