@@ -1,21 +1,26 @@
-From: "rgrunbla" <rgrunbla@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ns-3: delete
-Date: Sat, 17 Oct 2020 15:50:13 +0000
-Message-ID: <100770.c711033384@nixpkgs.nixlore.dev>
-In-Reply-To: <100770@nixpkgs.nixlore.dev>
-References: <100770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.snowflake-connector-python: 2.3.2 -> 2.3.3
+Date: Sat, 17 Oct 2020 15:50:32 +0000
+Message-ID: <100783.r510994976@nixpkgs.nixlore.dev>
+In-Reply-To: <100783@nixpkgs.nixlore.dev>
+References: <100783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100770#issuecomment-711033384
-X-GitHub-Login: rgrunbla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100783#pullrequestreview-510994976
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Approved.
 
-I see it as a disservice because using an old ns-3 version when a new one is out means accepting simulation bugs which lead to wrong or biased simulation results. One could argue every new version also introduce bugs, but, in my book (and I might be wrong), there is not a single advantage to keep using an old ns-3 version.
+LGTM
 
-Indeed, the ns-3 build system, which heavily relies on waf, seems complex and could be seen as broken. But to me, it seems nobody is /actually/ supporting this package and using it at the same time. Concerning ns-3-dce, I was told it was not really maintained anymore ( https://gitlab.com/nsnam/ns-3-dev/-/issues/91 ) so I didn't expect it to be supported anyway.
+Result of nixpkgs-review pr 100783 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
 
-But I get your point: if no one works on this package, then its presence is not really diluting the workforce and its presence is not really a problem.
+- python37Packages.snowflake-connector-python
+- python37Packages.snowflake-sqlalchemy
+- python38Packages.snowflake-connector-python
+- python38Packages.snowflake-sqlalchemy
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
