@@ -1,33 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libplacebo: remove patch that breaks building with shaderc 2020.2
-Date: Sat, 17 Oct 2020 11:50:27 +0000
-Message-ID: <100818.patch.b27579c3a813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libplacebo: fix building with shaderc 2020.2
+Date: Sat, 17 Oct 2020 11:59:11 +0000
+Message-ID: <100818.c710865249@nixpkgs.nixlore.dev>
 In-Reply-To: <100818@nixpkgs.nixlore.dev>
 References: <100818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100818/commits/b27579c3a813d689d7494320f8b6fab065676647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100818#issuecomment-710865249
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libplacebo/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+The results of reverting "shaderc: 2019.1 -> 2020.2". Removing a patch also fixes building so I decided to change this PR to do this.
 
-diff --git a/pkgs/development/libraries/libplacebo/default.nix b/pkgs/development/libraries/libplacebo/default.nix
-index dc3e5e30c743..0b36efa189bb 100644
---- a/pkgs/development/libraries/libplacebo/default.nix
-+++ b/pkgs/development/libraries/libplacebo/default.nix
-@@ -31,10 +31,6 @@ stdenv.mkDerivation rec {
-       url = "https://code.videolan.org/videolan/libplacebo/-/commit/523056828ab86c2f17ea65f432424d48b6fdd389.patch";
-       sha256 = "051vhd0l3yad1fzn5zayi08kqs9an9j8p7m63kgqyfv1ksnydpcs";
-     })
--    (fetchpatch {
--      url = "https://code.videolan.org/videolan/libplacebo/-/commit/82e3be1839379791b58e98eb049415b42888d5b0.patch";
--      sha256 = "0nklj9gfiwkbbj6wfm1ck33hphaxrvzb84c4h2nfj88bapnlm90l";
--    })
-   ];
- 
-   nativeBuildInputs = [
+Result of `nixpkgs-review pr 100818` [1](https://github.com/Mic92/nixpkgs-review)
+
+  19 packages built:
+
+- celluloid (gnome-mpv)
+- curseradio
+- jellyfin-mpv-shim
+- jftui
+- libplacebo
+- minitube
+- mpc-qt
+- mpv (mpv-with-scripts)
+- mpv-unwrapped
+- mpvScripts.mpris
+- plex-media-player
+- plex-mpv-shim
+- python37Packages.mpv
+- python38Packages.mpv
+- qimgv
+- shaderc
+- somafm-cli
+- sublime-music
+- tuijam
