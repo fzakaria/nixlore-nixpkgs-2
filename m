@@ -1,28 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rgrunbla" <rgrunbla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.uamqp: 1.2.10 -> 1.2.12
-Date: Sat, 17 Oct 2020 15:48:11 +0000
-Message-ID: <100785.r510994794@nixpkgs.nixlore.dev>
-In-Reply-To: <100785@nixpkgs.nixlore.dev>
-References: <100785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ns-3: delete
+Date: Sat, 17 Oct 2020 15:50:13 +0000
+Message-ID: <100770.c711033384@nixpkgs.nixlore.dev>
+In-Reply-To: <100770@nixpkgs.nixlore.dev>
+References: <100770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100785#pullrequestreview-510994794
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100770#issuecomment-711033384
+X-GitHub-Login: rgrunbla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi,
 
-LGTM
+I see it as a disservice because using an old ns-3 version when a new one is out means accepting simulation bugs which lead to wrong or biased simulation results. One could argue every new version also introduce bugs, but, in my book (and I might be wrong), there is not a single advantage to keep using an old ns-3 version.
 
-Result of nixpkgs-review pr 100785 [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
+Indeed, the ns-3 build system, which heavily relies on waf, seems complex and could be seen as broken. But to me, it seems nobody is /actually/ supporting this package and using it at the same time. Concerning ns-3-dce, I was told it was not really maintained anymore ( https://gitlab.com/nsnam/ns-3-dev/-/issues/91 ) so I didn't expect it to be supported anyway.
 
-- python27Packages.azure-servicebus
-- python27Packages.uamqp
-- python37Packages.azure-servicebus
-- python37Packages.uamqp
-- python38Packages.azure-servicebus
-- python38Packages.uamqp
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+But I get your point: if no one works on this package, then its presence is not really diluting the workforce and its presence is not really a problem.
