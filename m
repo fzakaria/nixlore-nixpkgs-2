@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.treq: 20.4.1 -> 20.9.0
-Date: Sat, 17 Oct 2020 04:21:54 +0000
-Message-ID: <100797.patch.c8e25a1f4435@nixpkgs.nixlore.dev>
-In-Reply-To: <100797@nixpkgs.nixlore.dev>
-References: <100797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] treewide: drop darwin workarounds from rust packages
+Date: Sat, 17 Oct 2020 04:25:24 +0000
+Message-ID: <100798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100797/commits/c8e25a1f4435b247b91cd88d8f2c8a3a1723e202
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100798
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/treq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/treq/default.nix b/pkgs/development/python-modules/treq/default.nix
-index 1ec88ff1b771..919ef529407a 100644
---- a/pkgs/development/python-modules/treq/default.nix
-+++ b/pkgs/development/python-modules/treq/default.nix
-@@ -4,11 +4,11 @@
- 
- buildPythonPackage rec {
-   pname = "treq";
--  version = "20.4.1";
-+  version = "20.9.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "115wwb3sripl3xvwpygwyrxrapyis0i7w1yq591z3dwl9k9fgzk8";
-+    sha256 = "83cd2ca75aef4f1fbdbe144c186426d930c3e8b20385df8cec9e12d442986da2";
-   };
- 
-   propagatedBuildInputs = [
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @danieldk @marsam
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100798
+base-commit: 662d6a9cb1aaeb4081d75485b218f80b7b8c8727
