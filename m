@@ -1,77 +1,56 @@
 From: "Nathan Fish" <lordcirth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/40] ipfs-cluster: start service file by copying from ipfs
-Date: Sat, 17 Oct 2020 20:13:43 +0000
-Message-ID: <100871.patch.e31cfa71b467@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/40] ipfs-cluster: fix braces and add to module list
+Date: Sat, 17 Oct 2020 20:13:44 +0000
+Message-ID: <100871.patch.c91b1d56f556@nixpkgs.nixlore.dev>
 In-Reply-To: <100871@nixpkgs.nixlore.dev>
 References: <100871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871/commits/e31cfa71b467723218f067d040a64eb4a79a98e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871/commits/c91b1d56f55620b7c46f2ae406f52f09f1ddc095
 X-GitHub-Login: lordcirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../network-filesystems/ipfs-cluster.nix      | 52 +++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 nixos/modules/services/network-filesystems/ipfs-cluster.nix
+ nixos/modules/module-list.nix                          |  1 +
+ .../services/network-filesystems/ipfs-cluster.nix      | 10 ++++++----
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 3fd0e1ffde04..32b2e1daacb9 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -622,6 +622,7 @@
+   ./services/network-filesystems/glusterfs.nix
+   ./services/network-filesystems/kbfs.nix
+   ./services/network-filesystems/ipfs.nix
++  ./services/network-filesystems/ipfs-cluster.nix
+   ./services/network-filesystems/netatalk.nix
+   ./services/network-filesystems/nfsd.nix
+   ./services/network-filesystems/openafs/client.nix
 diff --git a/nixos/modules/services/network-filesystems/ipfs-cluster.nix b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-new file mode 100644
-index 000000000000..624cb9f80ee9
---- /dev/null
+index 624cb9f80ee9..4359ab5323fe 100644
+--- a/nixos/modules/services/network-filesystems/ipfs-cluster.nix
 +++ b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-@@ -0,0 +1,52 @@
-+{ config, lib, pkgs, options, ... }:
-+with lib;
-+let
-+  cfg = config.services.ipfs-cluster;
-+  opt = options.services.ipfs-cluster;
-+in {
-+
-+  ###### interface
-+
-+  options = {
-+
-+    services.ipfs-cluster = {
-+
-+      enable = mkEnableOption "Pinset orchestration for IPFS - requires ipfs daemon to be useful";
-+
-+      user = mkOption {
-+        type = types.str;
-+        default = "ipfs";
-+        description = "User under which the ipfs-cluster daemon runs";
+@@ -30,8 +30,8 @@ in {
+         default = "/var/lib/ipfs";
+         description = "The data dir for ipfs-cluster";
+       };
+-  	};
+- };
++    };
++  };
+ 
+ 
+   ###### implementation
+@@ -48,5 +48,7 @@ in {
+         ExecStart = ["" "${pkgs.ipfs}/bin/ipfs daemon ${ipfsFlags}"];
+         User = cfg.user;
+         Group = cfg.group;
+-			};
+-	};
 +      };
-+
-+      group = mkOption {
-+        type = types.str;
-+        default = "ipfs";
-+        description = "Group under which the ipfs-cluster daemon runs";
-+      };
-+
-+      dataDir = mkOption {
-+        type = types.str;
-+        default = "/var/lib/ipfs";
-+        description = "The data dir for ipfs-cluster";
-+      };
-+  	};
-+ };
-+
-+
-+  ###### implementation
-+
-+  config = mkIf cfg.enable {
-+    environment.systemPackages = [ pkgs.ipfs-cluster ];
-+    environment.variables.IPFS_CLUSTER_PATH = cfg.dataDir;
-+
-+    systemd.services.ipfs = {
-+      path = [ "/run/wrappers" pkgs.ipfs-cluster ];
-+      environment.IPFS_PATH = cfg.dataDir;
-+
-+      serviceConfig = {
-+        ExecStart = ["" "${pkgs.ipfs}/bin/ipfs daemon ${ipfsFlags}"];
-+        User = cfg.user;
-+        Group = cfg.group;
-+			};
-+	};
++    };
++  };
++}
