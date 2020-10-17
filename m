@@ -1,21 +1,18 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-lib: Create flipped version of haskell-lib
-Date: Sat, 17 Oct 2020 09:21:37 +0000
-Message-ID: <100732.c710782526@nixpkgs.nixlore.dev>
-In-Reply-To: <100732@nixpkgs.nixlore.dev>
-References: <100732@nixpkgs.nixlore.dev>
+Subject: Re: environment.memoryAllocator may cause crashes
+Date: Sat, 17 Oct 2020 09:30:17 +0000
+Message-ID: <100799.c710783826@nixpkgs.nixlore.dev>
+In-Reply-To: <100799@nixpkgs.nixlore.dev>
+References: <100799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100732#issuecomment-710782526
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100799#issuecomment-710783826
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don‘t have a strong opinion about this. On the one hand this is neat.
+https://nixos.wiki/wiki/Nix_channels:
+>The nixos.org server has a cronjob for which nixos-channel-scripts are executed and poll for the newest jobset that satisfies the above two conditions and trigger a channel update.
 
-On the other hand I think the haskell.lib is already a very crowded place and this are a lot lines of code. And it never occured to me to be annoyed by the order of arguments. I think if we had the `$` or the `.` operators from Haskell in nix I would think more strongly about this, but since we have to explicitly bracket anyways I don‘t see a huge advantage.
-
-So, yeah, not sure … (But I don‘t intend and don‘t feel like I have the authority to veto this.)
-
-Maybe if someone showed me some real examples of code that would be much prettier with this I would be more enthusiastic.
+I am going to risk being a little obnoxious to prevent nixos-unstable from being broken.
