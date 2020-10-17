@@ -1,51 +1,39 @@
 From: "Nathan Fish" <lordcirth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/40] ipfs-cluster: move secretFile to init
-Date: Sat, 17 Oct 2020 20:14:20 +0000
-Message-ID: <100871.patch.adc9727350da@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/40] Improve docs as per feedback
+Date: Sat, 17 Oct 2020 20:14:21 +0000
+Message-ID: <100871.patch.f3ade984ef50@nixpkgs.nixlore.dev>
 In-Reply-To: <100871@nixpkgs.nixlore.dev>
 References: <100871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871/commits/adc9727350da719f5f10ff5e8f625139eee61ec2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871/commits/f3ade984ef50ce6c641d8f60e105d7cb8255e6dc
 X-GitHub-Login: lordcirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/network-filesystems/ipfs-cluster.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/network-filesystems/ipfs-cluster.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/network-filesystems/ipfs-cluster.nix b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-index f673dd309de9..975421e05afa 100644
+index 975421e05afa..4d6cb3c0d88e 100644
 --- a/nixos/modules/services/network-filesystems/ipfs-cluster.nix
 +++ b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-@@ -71,7 +71,7 @@ in {
+@@ -34,7 +34,7 @@ in {
  
-   config = mkIf cfg.enable {
-     environment.systemPackages = [ pkgs.ipfs-cluster ];
--    environment.variables.IPFS_CLUSTER_PATH = cfg.dataDir;
-+
- 
-     systemd.tmpfiles.rules =
-       [ "d '${cfg.dataDir}' - ${cfg.user} ${cfg.group} - -" ];
-@@ -90,7 +90,9 @@ in {
-         RemainAfterExit = true;
-         User = cfg.user;
-         Group = cfg.group;
--      };
-+        } // optionalAttrs (cfg.secretFile != null) {
-+          EnvironmentFile = cfg.secretFile;
-+        };
-       unitConfig.ConditionDirectoryNotEmpty = "!${cfg.dataDir}";
-     };
- 
-@@ -106,8 +108,6 @@ in {
-           [ "" "${pkgs.ipfs-cluster}/bin/ipfs-cluster-service daemon" ];
-         User = cfg.user;
-         Group = cfg.group;
--      } // optionalAttrs (cfg.secretFile != null) {
--        EnvironmentFile = cfg.secretFile;
+       consensus = mkOption {
+         type = types.enum [ "raft" "crdt" ];
+-        description = "Consensus protocol - 'raft' or 'crdt'.";
++        description = "Consensus protocol - 'raft' or 'crdt'. https://cluster.ipfs.io/documentation/guides/consensus/";
        };
-     };
-     networking.firewall.allowedTCPPorts = [ 9096 ];
+ 
+       dataDir = mkOption {
+@@ -82,6 +82,7 @@ in {
+       wantedBy = [ "default.target" ];
+ 
+       serviceConfig = {
++        # "" clears exec list (man systemd.service -> execStart)
+         ExecStart = [
+           ""
+           "${pkgs.ipfs-cluster}/bin/ipfs-cluster-service init --consensus ${cfg.consensus} ${initFlags}"
