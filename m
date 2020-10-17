@@ -1,39 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libplacebo: fix building with shaderc 2020.2
-Date: Sat, 17 Oct 2020 11:59:11 +0000
-Message-ID: <100818.c710865249@nixpkgs.nixlore.dev>
-In-Reply-To: <100818@nixpkgs.nixlore.dev>
-References: <100818@nixpkgs.nixlore.dev>
+Subject: Re: environment.memoryAllocator may cause crashes
+Date: Sat, 17 Oct 2020 12:10:18 +0000
+Message-ID: <100799.c710872099@nixpkgs.nixlore.dev>
+In-Reply-To: <100799@nixpkgs.nixlore.dev>
+References: <100799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100818#issuecomment-710865249
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100799#issuecomment-710872099
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The results of reverting "shaderc: 2019.1 -> 2020.2". Removing a patch also fixes building so I decided to change this PR to do this.
+I just tested:
+```
+$ git checkout master
+$ git pull upstream master
+$ curl https://patch-diff.githubusercontent.com/raw/NixOS/nixpkgs/pull/100813.patch | git apply -
+$ nix-shell --pure -A llvmPackages_11.clang-unwrapped --run ld
+/tmp/nix-shell-25687-0/rc: line 1: 25732 Segmentation fault      (core dumped) ld
+$ nix-store --query --requisites "$(nix-shell --pure -A llvmPackages_11.clang-unwrapped --run 'realpath "$(command -v ld)"')" | rg glibc
+/nix/store/n047qmjrrrpkdv6lxl5vqja1dmg29na4-glibc-2.32-10
+/nix/store/6qyklfxyn9kq22q0fi48iy8lxc1rn1s5-glibc-2.32-10-bin
+/nix/store/2q9r0mdwjqkqqn1imy3l65h73dzgqr8p-glibc-2.32-10-dev
+```
 
-Result of `nixpkgs-review pr 100818` [1](https://github.com/Mic92/nixpkgs-review)
-
-  19 packages built:
-
-- celluloid (gnome-mpv)
-- curseradio
-- jellyfin-mpv-shim
-- jftui
-- libplacebo
-- minitube
-- mpc-qt
-- mpv (mpv-with-scripts)
-- mpv-unwrapped
-- mpvScripts.mpris
-- plex-media-player
-- plex-mpv-shim
-- python37Packages.mpv
-- python38Packages.mpv
-- qimgv
-- shaderc
-- somafm-cli
-- sublime-music
-- tuijam
+So maybe the FMA issue is not causing this?
