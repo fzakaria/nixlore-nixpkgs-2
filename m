@@ -1,38 +1,31 @@
 From: "Nathan Fish" <lordcirth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/40] ipfs-cluster: nullable secret
-Date: Sat, 17 Oct 2020 20:14:01 +0000
-Message-ID: <100871.patch.75e518360297@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/40] ipfs-cluster: fix initPeers rename
+Date: Sat, 17 Oct 2020 20:14:02 +0000
+Message-ID: <100871.patch.f2c09816d85e@nixpkgs.nixlore.dev>
 In-Reply-To: <100871@nixpkgs.nixlore.dev>
 References: <100871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871/commits/75e518360297212029358e458b7517453d242fef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871/commits/f2c09816d85eb44dff350928993ea728dbaae870
 X-GitHub-Login: lordcirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/network-filesystems/ipfs-cluster.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/network-filesystems/ipfs-cluster.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/network-filesystems/ipfs-cluster.nix b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-index f0e1979004ae..baa2efbd9529 100644
+index baa2efbd9529..101734900c2a 100644
 --- a/nixos/modules/services/network-filesystems/ipfs-cluster.nix
 +++ b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-@@ -50,13 +50,13 @@ in {
-       };
+@@ -6,7 +6,7 @@ let
  
-       secret = mkOption {
--        type = types.str;
-+        type = types.nullOr types.str;
-         default = null;
-         description = "Secret for an existing cluster; if null, a new secret is generated";
-       };
+   # secret is by envvar, not flag
+   initFlags = toString [
+-    (optionalString (lib.strings.concatStringsSep "," cfg.initPeerStore) "--peers")
++    (optionalString (lib.strings.concatStringsSep "," cfg.initPeers) "--peers")
+   ];
+ in {
  
-       secretFile = mkOption {
--        type = types.path;
-+        type = types.nullOr types.path;
-         default = null;
-         description = "File containing the secret - 'secret' and 'secretFile' should not both be set";
-       };
