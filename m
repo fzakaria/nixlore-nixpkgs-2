@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "lostnet" <lostnet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 20.09
-Date: Fri, 16 Oct 2020 18:03:11 +0000
-Message-ID: <97479.c710332337@nixpkgs.nixlore.dev>
-In-Reply-To: <97479@nixpkgs.nixlore.dev>
-References: <97479@nixpkgs.nixlore.dev>
+Subject: Re: ghc won't bootstrap on aarch64-linux anymore
+Date: Sat, 17 Oct 2020 11:37:56 +0000
+Message-ID: <97407.c710850824@nixpkgs.nixlore.dev>
+In-Reply-To: <97407@nixpkgs.nixlore.dev>
+References: <97407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97479#issuecomment-710332337
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97407#issuecomment-710850824
+X-GitHub-Login: lostnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the plan for `theano`? @twhitehead had several suggestions in https://github.com/NixOS/nixpkgs/pull/99516#issuecomment-703289554 but which do we want to take forward for `release-20.09`?
+I think the explanation for the different behavior on the rock64 (Cortex-A53) and the ~64 core community machine is [<8.10.1 Out of Order Execution](https://gitlab.haskell.org/ghc/ghc/-/issues/15449#note_159722) for the SEGV when using the compiler. (This seems consistent with the segfaults happening with high probability in the 1st build with parallelizable work and if not in the second such round.)
+
+We could do various things to try to get 8.6/8.8 into the cache and I think they would work fine on small/old machines (though these should be becoming rare, i.e. the next in the rock64 line was the rock64Pro which has two A72 cores that could not be used.)
