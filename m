@@ -1,16 +1,34 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unstable channel hasn't updated for 3+ weeks
-Date: Sat, 17 Oct 2020 17:32:38 +0000
-Message-ID: <100849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meson: Patch out default boost search paths
+Date: Sat, 17 Oct 2020 17:33:56 +0000
+Message-ID: <100850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100849
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100850
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs-channels is stuck at 84d74ae9c9cbed73274b8e4e00be14688ffc93fe. According to https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents, there has been at least one successful jobset recently, 128426402, but it doesn't appear to have made it into the channel. Does anyone know what is going on there?
+###### Motivation for this change
+
+Avoids impure builds on unsandboxed non-NixOS builds, see:
+https://github.com/NixOS/nixpkgs/issues/86131#issuecomment-711051774
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/100849
+GitHub: https://github.com/NixOS/nixpkgs/pull/100850
+base-commit: 347696a30b5bdb9747a4ecfb9e6f7903ca00775a
