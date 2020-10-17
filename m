@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow_2: update CUDA capabilities
-Date: Sat, 17 Oct 2020 08:20:57 +0000
-Message-ID: <99164.c710772348@nixpkgs.nixlore.dev>
-In-Reply-To: <99164@nixpkgs.nixlore.dev>
-References: <99164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Giara init
+Date: Sat, 17 Oct 2020 09:24:08 +0000
+Message-ID: <99188.c710782913@nixpkgs.nixlore.dev>
+In-Reply-To: <99188@nixpkgs.nixlore.dev>
+References: <99188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99164#issuecomment-710772348
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99188#issuecomment-710782913
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Huh odd, what made Marvin think @bqv agreed to do a review? @timokau 
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/339
+I'm pretty sure they are going to do that but it's not been said explicitly.
+
+I think such a response is surprising as a potential reviewer who doesn't have time right now could just set the awaiting_reviewer manually.
