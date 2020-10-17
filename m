@@ -1,19 +1,15 @@
-From: "va1entin" <va1entin@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pynacl: 1.3.0 -> 1.4.0
-Date: Sat, 17 Oct 2020 16:19:54 +0000
-Message-ID: <100646.r510997073@nixpkgs.nixlore.dev>
-In-Reply-To: <100646@nixpkgs.nixlore.dev>
-References: <100646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.coc-diagnostic: init at 0.9.0
+Date: Sat, 17 Oct 2020 16:25:02 +0000
+Message-ID: <100822.c711039349@nixpkgs.nixlore.dev>
+In-Reply-To: <100822@nixpkgs.nixlore.dev>
+References: <100822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100646#pullrequestreview-510997073
-X-GitHub-Login: va1entin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100822#issuecomment-711039349
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good, thank you :+1:
-
-Reviewed-by: va1entin <va1entin@users.noreply.github.com>
+Thanks!
