@@ -1,25 +1,17 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imv: enable LIBNSGIF and LIBJPEG backends
-Date: Sat, 17 Oct 2020 16:17:25 +0000
-Message-ID: <100821.rc506958612@nixpkgs.nixlore.dev>
-In-Reply-To: <100821.rc506950452@nixpkgs.nixlore.dev>
-References: <100821@nixpkgs.nixlore.dev> <100821.rc506950452@nixpkgs.nixlore.dev>
+Subject: Re: gtest pkg-config file contains wrong include path
+Date: Sat, 17 Oct 2020 16:18:11 +0000
+Message-ID: <100834.c711038174@nixpkgs.nixlore.dev>
+In-Reply-To: <100834@nixpkgs.nixlore.dev>
+References: <100834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100821#discussion_r506958612
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100834#issuecomment-711038174
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/imv/default.nix b/pkgs/applications/graphics/imv/default.nix
-> @@ -1,46 +1,37 @@
-> -{ stdenv, fetchFromGitHub
-> -, freeimage, fontconfig, pkgconfig
-> -, asciidoc, docbook_xsl, libxslt, cmocka
-> -, librsvg, pango, libxkbcommon, wayland
-> -, libGLU, icu
-> -}:
-> +{ stdenv, fetchFromGitHub, freeimage, fontconfig, pkgconfig, asciidoc
+This should be fixed in the next release: https://github.com/google/googletest/commit/5126ff48d9ac54828d1947d1423a5ef2a8efee3b#diff-6260d2d82b8af2fa0fbed0abf2b861acd51e17a71d3e1ee58f4e3bb4b5890458
 
-yes it's from `nixfmt`, I don't have a strong opinion though.  On the one hand in the future it might be better if `nixfmt` is used again, on the other side the diff is now a bit harder to read :shrug:
+In the meanwhile, we should apply that as patches.
