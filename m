@@ -1,32 +1,65 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] knightos platforms
-Date: Sat, 17 Oct 2020 06:10:55 +0000
-Message-ID: <100804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] knightos: add platforms
+Date: Sat, 17 Oct 2020 06:10:56 +0000
+Message-ID: <100804.patch.f447d360b5ed@nixpkgs.nixlore.dev>
+In-Reply-To: <100804@nixpkgs.nixlore.dev>
+References: <100804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100804/commits/f447d360b5ed809b926fc3616d2ba637260105d1
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-@danieldk's suggestion to add `meta.platforms` (not already enforced by ofborg?)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100804
-base-commit: c985bf793e6ab7d54a9182381b4b610fe0ae6936
+ pkgs/development/tools/knightos/kcc/default.nix      | 1 +
+ pkgs/development/tools/knightos/kimg/default.nix     | 1 +
+ pkgs/development/tools/knightos/kpack/default.nix    | 1 +
+ pkgs/development/tools/knightos/patchrom/default.nix | 1 +
+ 4 files changed, 4 insertions(+)
+
+diff --git a/pkgs/development/tools/knightos/kcc/default.nix b/pkgs/development/tools/knightos/kcc/default.nix
+index 49851dd0c074..2ec7d7f20205 100644
+--- a/pkgs/development/tools/knightos/kcc/default.nix
++++ b/pkgs/development/tools/knightos/kcc/default.nix
+@@ -21,5 +21,6 @@ stdenv.mkDerivation rec {
+     description = "KnightOS C compiler";
+     license     = licenses.gpl2Plus;
+     maintainers = with maintainers; [ siraben ];
++    platforms   = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/tools/knightos/kimg/default.nix b/pkgs/development/tools/knightos/kimg/default.nix
+index b6f490e1d9d4..bd4320637dc2 100644
+--- a/pkgs/development/tools/knightos/kimg/default.nix
++++ b/pkgs/development/tools/knightos/kimg/default.nix
+@@ -22,5 +22,6 @@ stdenv.mkDerivation rec {
+     description = "Converts image formats supported by ImageMagick to the KnightOS image format";
+     license     = licenses.mit;
+     maintainers = with maintainers; [ siraben ];
++    platforms   = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/tools/knightos/kpack/default.nix b/pkgs/development/tools/knightos/kpack/default.nix
+index 96af43e61605..c1ecb963d243 100644
+--- a/pkgs/development/tools/knightos/kpack/default.nix
++++ b/pkgs/development/tools/knightos/kpack/default.nix
+@@ -23,5 +23,6 @@ stdenv.mkDerivation rec {
+     description = "A tool to create or extract KnightOS packages";
+     license     = licenses.lgpl2Only;
+     maintainers = with maintainers; [ siraben ];
++    platforms   = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/tools/knightos/patchrom/default.nix b/pkgs/development/tools/knightos/patchrom/default.nix
+index ed34053d8354..9feab36ec822 100644
+--- a/pkgs/development/tools/knightos/patchrom/default.nix
++++ b/pkgs/development/tools/knightos/patchrom/default.nix
+@@ -24,5 +24,6 @@ stdenv.mkDerivation rec {
+     description = "Patches jumptables into TI calculator ROM files and generates an include file";
+     license     = licenses.mit;
+     maintainers = with maintainers; [ siraben ];
++    platforms   = platforms.unix;
+   };
+ }
