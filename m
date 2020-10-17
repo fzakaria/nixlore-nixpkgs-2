@@ -1,67 +1,74 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.sacn: init at 1.4.6
-Date: Sat, 17 Oct 2020 21:20:19 +0000
-Message-ID: <100880.patch.b59836b0bcc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.aubio: init at 0.4.9
+Date: Sat, 17 Oct 2020 21:20:20 +0000
+Message-ID: <100880.patch.ae1321fb736b@nixpkgs.nixlore.dev>
 In-Reply-To: <100880@nixpkgs.nixlore.dev>
 References: <100880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100880/commits/b59836b0bcc18c7d8ee8331b01cab675f02bb1a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100880/commits/ae1321fb736b4fb46a5269e95f3f00b09811d373
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sacn/default.nix           | 28 +++++++++++++++++++
+ .../python-modules/aubio/default.nix          | 35 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/sacn/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aubio/default.nix
 
-diff --git a/pkgs/development/python-modules/sacn/default.nix b/pkgs/development/python-modules/sacn/default.nix
+diff --git a/pkgs/development/python-modules/aubio/default.nix b/pkgs/development/python-modules/aubio/default.nix
 new file mode 100644
-index 000000000000..35c7a7443299
+index 000000000000..b580485f659a
 --- /dev/null
-+++ b/pkgs/development/python-modules/sacn/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/aubio/default.nix
+@@ -0,0 +1,35 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, isPy27
++, fetchFromGitHub
++, numpy
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sacn";
-+  version = "1.4.6";
-+  disabled = isPy27;
++  pname = "aubio";
++  version = "0.4.9";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "015wa9nhqgd0kb60bw19g86ga25s9mpvsbqkahi3kw6df6j0wzss";
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = version;
++    sha256 = "0fhxikvlr010nbh02g455d5y8bq6j5yw180cdh4gsd0hb43y3z26";
 +  };
 +
-+  # no tests
-+  doCheck = false;
++  propagatedBuildInputs = [
++    numpy
++  ];
 +
-+  pythonImportsCheck = [ "sacn" ];
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "aubio" ];
 +
 +  meta = with lib; {
-+    description = "A simple ANSI E1.31 (aka sACN) module for python";
-+    homepage = "https://github.com/Hundemeier/sacn";
-+    license = licenses.mit;
++    description = "a library for audio and music analysis";
++    homepage = "https://aubio.org";
++    licenses = license.gpl3;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b7346675e64b..69e2709bb5ca 100644
+index 69e2709bb5ca..4e5c8a7c8eef 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6311,6 +6311,8 @@ in {
+@@ -452,6 +452,8 @@ in {
  
-   sabyenc = callPackage ../development/python-modules/sabyenc { };
+   attrs = callPackage ../development/python-modules/attrs { };
  
-+  sacn = callPackage ../development/python-modules/sacn { };
++  aubio = callPackage ../development/python-modules/aubio { };
 +
-   sacremoses = callPackage ../development/python-modules/sacremoses { };
+   audio-metadata = callPackage ../development/python-modules/audio-metadata { };
  
-   safe = callPackage ../development/python-modules/safe { };
+   audioread = callPackage ../development/python-modules/audioread { };
