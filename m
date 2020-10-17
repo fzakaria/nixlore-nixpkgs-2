@@ -1,35 +1,29 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/pdns-recursor: add release notes
-Date: Sat, 17 Oct 2020 22:07:16 +0000
-Message-ID: <100892.patch.dc790c104cc8@nixpkgs.nixlore.dev>
-In-Reply-To: <100892@nixpkgs.nixlore.dev>
-References: <100892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: Patch out default boost search paths
+Date: Sat, 17 Oct 2020 22:10:35 +0000
+Message-ID: <100850.c711086461@nixpkgs.nixlore.dev>
+In-Reply-To: <100850@nixpkgs.nixlore.dev>
+References: <100850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100892/commits/dc790c104cc8e0084d8697b271ef64767aa4457f
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100850#issuecomment-711086461
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2103.xml | 6 ++++++
- 1 file changed, 6 insertions(+)
+> Would not this path still be picked up https://github.com/mensinda/meson/blob/66d3747efef9343ce2d98d24fe9be47c2432a941/mesonbuild/dependencies/boost.py#L690? Or is the Nixpkgs’s compiler returning nothing?
 
-diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
-index fb1d50434b80..c160ab5783d3 100644
---- a/nixos/doc/manual/release-notes/rl-2103.xml
-+++ b/nixos/doc/manual/release-notes/rl-2103.xml
-@@ -93,6 +93,12 @@
-       <literal>kicad/default.nix</literal>.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      The socket for the <literal>pdns-recursor</literal> module was moved from <literal>/var/lib/pdns-recursor</literal>
-+      to <literal>/run/pdns-recursor</literal> to match upstream.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+It seems to work, I suspect that nixpkgs' gcc is patched enough for that. Concretely with this fix I get as expected:
+
+```
+Run-time dependency Boost (missing: filesystem, program_options, serialization, system, unit_test_framework) found: NO 
+
+meson.build:104:0: ERROR: Dependency "boost" not found
+```
+
+
+
+> Also this should go to staging.
+
+Ah yes, done.
