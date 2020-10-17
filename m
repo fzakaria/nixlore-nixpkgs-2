@@ -1,40 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codeql: 2.2.5 -> 2.3.1
-Date: Sat, 17 Oct 2020 23:11:38 +0000
-Message-ID: <100901.patch.08d6831661b3@nixpkgs.nixlore.dev>
-In-Reply-To: <100901@nixpkgs.nixlore.dev>
-References: <100901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pdns-recursor: use upstream systemd unit
+Date: Sat, 17 Oct 2020 23:13:25 +0000
+Message-ID: <100892.rc506993876@nixpkgs.nixlore.dev>
+In-Reply-To: <100892.patch.6c39180b3784@nixpkgs.nixlore.dev>
+References: <100892@nixpkgs.nixlore.dev> <100892.patch.6c39180b3784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100901/commits/08d6831661b3cfb9de7c926ce6afdc0e50df4bac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100892#discussion_r506993876
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/codeql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/pdns-recursor.nix b/nixos/modules/services/networking/pdns-recursor.nix
+> @@ -172,46 +169,26 @@ in {
+> [...]
+> -        configPath=${dataDir}/recursor.conf
+> -        if [ "$(realpath $configPath)" != "${configFile}" ]; then
+> -          rm -f $configPath
+> -          ln -s ${configFile} $configPath
+> -        fi
+> -      '';
+> +    users.users.pdns-recursor = {
+> +      isSystemUser = true;
 
-diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
-index e450bbefe242..811c2b2463f1 100644
---- a/pkgs/development/tools/analysis/codeql/default.nix
-+++ b/pkgs/development/tools/analysis/codeql/default.nix
-@@ -12,7 +12,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "codeql";
--  version = "2.2.5";
-+  version = "2.3.1";
- 
-   dontConfigure = true;
-   dontBuild = true;
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
--    sha256 = "1x9crby4idkvfy6i5l0r00ixnx3ij68zjh1l5n92hyzlf0snv28d";
-+    sha256 = "1wbqccvj2a31b3h44rfanjrcv9gm4jl60a66mpxrbfjpmkd5hl35";
-   };
- 
-   nativeBuildInputs = [
+Yeah, this looks like a better solution that hardcoding a bunch of ids.
+Also, it looks like you got around the problem of permissions by removing entirely the `dataDir`: I'll have to look at the upstream unit to see how it works, though.
