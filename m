@@ -1,47 +1,15 @@
-From: "Renato Alves" <alves.rjc@gmail.com>
+From: "alunduil" <alunduil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pythonPackages.pysam: Disable failing tests unrelated to packaging
-Date: Sat, 17 Oct 2020 10:46:22 +0000
-Message-ID: <100814.patch.459c5ec3b197@nixpkgs.nixlore.dev>
-In-Reply-To: <100814@nixpkgs.nixlore.dev>
-References: <100814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs-replicate: 1.1.14 -> 1.2.0
+Date: Sat, 17 Oct 2020 10:50:10 +0000
+Message-ID: <100811.c710815006@nixpkgs.nixlore.dev>
+In-Reply-To: <100811@nixpkgs.nixlore.dev>
+References: <100811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100814/commits/459c5ec3b19767b96ef11225d60b0964c467f3b1
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100811#issuecomment-710815006
+X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These will be fixed upstream and are due to format changes introduced
-in samtools and htslib 1.11
----
- pkgs/development/python-modules/pysam/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pysam/default.nix b/pkgs/development/python-modules/pysam/default.nix
-index 2802b6d0e0ff..2f40a2973332 100644
---- a/pkgs/development/python-modules/pysam/default.nix
-+++ b/pkgs/development/python-modules/pysam/default.nix
-@@ -80,13 +80,19 @@ buildPythonPackage rec {
-       --deselect tests/AlignmentFileHeader_test.py::TestHeaderBAM::test_header_content_is_as_expected \
-       --deselect tests/AlignmentFileHeader_test.py::TestHeaderCRAM::test_dictionary_access_works \
-       --deselect tests/AlignmentFileHeader_test.py::TestHeaderCRAM::test_header_content_is_as_expected \
--      --deselect tests/AlignmentFile_test.py::TestIO::testBAM2SAM \
--      --deselect tests/AlignmentFile_test.py::TestIO::testSAM2BAM \
--      --deselect tests/AlignmentFile_test.py::TestIO::testWriteUncompressedBAMFile \
-       --deselect tests/AlignmentFile_test.py::TestDeNovoConstruction::testBAMWholeFile \
-       --deselect tests/AlignmentFile_test.py::TestEmptyHeader::testEmptyHeader \
-       --deselect tests/AlignmentFile_test.py::TestHeaderWithProgramOptions::testHeader \
-+      --deselect tests/AlignmentFile_test.py::TestIO::testBAM2BAM \
-+      --deselect tests/AlignmentFile_test.py::TestIO::testBAM2CRAM \
-+      --deselect tests/AlignmentFile_test.py::TestIO::testBAM2SAM \
-+      --deselect tests/AlignmentFile_test.py::TestIO::testFetchFromClosedFileObject \
-+      --deselect tests/AlignmentFile_test.py::TestIO::testOpenFromFilename \
-+      --deselect tests/AlignmentFile_test.py::TestIO::testSAM2BAM \
-+      --deselect tests/AlignmentFile_test.py::TestIO::testWriteUncompressedBAMFile \
-+      --deselect tests/AlignmentFile_test.py::TestIteratorRowAllBAM::testIterate \
-       --deselect tests/StreamFiledescriptors_test.py::StreamTest::test_text_processing \
-+      --deselect tests/compile_test.py::BAMTest::testCount \
-       tests/
-   '';
- 
+Alright, I got it figured out (problems with setup.cfg and namespace packages).  Everything should be good to go now.  I'll ensure the fixes are landed on the zfs-replicate side as well.
