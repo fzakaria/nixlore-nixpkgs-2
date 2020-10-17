@@ -1,45 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-make: 0.32.4 -> 0.32.7
-Date: Sat, 17 Oct 2020 21:02:50 +0000
-Message-ID: <100876.patch.fe8107ceaeb9@nixpkgs.nixlore.dev>
-In-Reply-To: <100876@nixpkgs.nixlore.dev>
-References: <100876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] coreutils: 8.31 -> 8.32
+Date: Sat, 17 Oct 2020 21:04:01 +0000
+Message-ID: <100877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100876/commits/fe8107ceaeb95358f01071ae9c49a1c676377f11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100877
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-make/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/development/tools/rust/cargo-make/default.nix b/pkgs/development/tools/rust/cargo-make/default.nix
-index a1e9f7971f4d..4d1c851198fe 100644
---- a/pkgs/development/tools/rust/cargo-make/default.nix
-+++ b/pkgs/development/tools/rust/cargo-make/default.nix
-@@ -4,11 +4,11 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-make";
--  version = "0.32.4";
-+  version = "0.32.7";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "04x363wz82f0sr4128f1nk1wxnnszxsmaxjs92mbvmpbvry82ivq";
-+    sha256 = "0x8alv0jdk7xl63b2m4696w2hwqnbwxfqz6f3gisljll42xp6n2z";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ]
-     ++ stdenv.lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
- 
--  cargoSha256 = "1fgcxgm800sr0y6ab7c42l335b6c00cx0f2r5rgayi645a47a1zf";
-+  cargoSha256 = "1y2izxlc1nz3kqzrnhh9ir8j1gwvpj4cma2iqd65s9cf7xpkr6cx";
- 
-   # Some tests fail because they need network access.
-   # However, Travis ensures a proper build.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100877
+base-commit: 347696a30b5bdb9747a4ecfb9e6f7903ca00775a
