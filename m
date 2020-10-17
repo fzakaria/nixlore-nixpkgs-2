@@ -1,36 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.pyside2: 5.15.0 -> 5.15.1
-Date: Sat, 17 Oct 2020 19:05:11 +0000
-Message-ID: <100752.r511008392@nixpkgs.nixlore.dev>
-In-Reply-To: <100752@nixpkgs.nixlore.dev>
-References: <100752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uboot: 2020.07 -> 2020.10
+Date: Sat, 17 Oct 2020 19:06:32 +0000
+Message-ID: <100614.c711066127@nixpkgs.nixlore.dev>
+In-Reply-To: <100614@nixpkgs.nixlore.dev>
+References: <100614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100752#pullrequestreview-511008392
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100614#issuecomment-711066127
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 100752 [1](https://github.com/Mic92/nixpkgs-review)  1 package marked as broken and skipped:
-
-- freecadStable    12 packages built:
-
-- freecad
-- python27Packages.pyside2
-- python27Packages.pyside2-tools
-- python27Packages.shiboken2
-- python37Packages.pyside2
-- python37Packages.pyside2-tools
-- python37Packages.shiboken2
-- python38Packages.pyside2
-- python38Packages.pyside2-tools
-- python38Packages.shiboken2
-- sl1-to-photon
-- syncplay
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I successfully tested these boards:
+- [x] Raspberry Pi Zero W
+- [x] Raspberry Pi 2 B
+- [x] ODROID-XU4
+- [x] ODROID-C2
+- [x] Rock64
+- [x] RockPro64
