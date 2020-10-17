@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_zen: 5.8.13 -> 5.9.3
-Date: Sat, 17 Oct 2020 13:51:10 +0000
-Message-ID: <100645.c710983954@nixpkgs.nixlore.dev>
-In-Reply-To: <100645@nixpkgs.nixlore.dev>
-References: <100645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monero: 0.17.0.1 -> 0.17.1.0
+Date: Sat, 17 Oct 2020 14:02:56 +0000
+Message-ID: <100815.c710996856@nixpkgs.nixlore.dev>
+In-Reply-To: <100815@nixpkgs.nixlore.dev>
+References: <100815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100645#issuecomment-710983954
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100815#issuecomment-710996856
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Atemu In the meantime 5.9.1 was released and I decided to update this PR, hope that's ok. Our future selves can deal with the issue of `.0` releases :)
+Backported to 20.09: a76fe1ec66a
