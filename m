@@ -1,28 +1,21 @@
 From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/22] buildRustPackage: support custom targets
-Date: Fri, 16 Oct 2020 21:30:40 +0000
-Message-ID: <95542.rc506729894@nixpkgs.nixlore.dev>
-In-Reply-To: <95542.rc492472291@nixpkgs.nixlore.dev>
-References: <95542@nixpkgs.nixlore.dev> <95542.rc492472291@nixpkgs.nixlore.dev>
+Date: Sat, 17 Oct 2020 08:00:39 +0000
+Message-ID: <95542.c710769692@nixpkgs.nixlore.dev>
+In-Reply-To: <95542@nixpkgs.nixlore.dev>
+References: <95542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95542#discussion_r506729894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95542#issuecomment-710769692
 X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/sysroot/Cargo.lock b/pkgs/build-support/rust/sysroot/Cargo.lock
-> @@ -0,0 +1,20 @@
-> +[[package]]
-> +name = "alloc"
-> +version = "0.0.0"
-> +dependencies = ["compiler_builtins", "core"]
-> +
-> +[[package]]
-> +name = "compiler_builtins"
-> +version = "0.1.32"
+I've added a test for compiling blog_os and cleaned up a little. I put these in changes small commits so that they're easy to review.
 
-I don't have a plan for updating the version numbers in Cargo.toml, but I plan to at least write an update script to generate the Cargo.lock from the Python script (using Cargo)
+I added `assert useSysroot -> !(args.doCheck or true)` and relevant documentation stating that tests won't work because custom sysroots are being built without the `std` crate (is this a blocking issue for this PR?).
 
-Speaking of which, is there some place I should put my name so I'm notified when there are `build-support/rust` PRs in Nixpkgs? That would make it easier for me to maintain the sysroot code :-)
+I also pushed a commit (https://github.com/NixOS/nixpkgs/pull/95542/commits/d884b2d877cfda8247a6ee49f5c26ba3133c3889) that sets the `RUSTFLAGS` environment variable as a derivation attribute instead of injecting it into buildPhase. This seems cleaner, but I'd like for the change to be reviewed since it's a notable last-minute change. I'd be happy to revert this commit if so desired.
+
+P.S. Feel free to rename this PR and the final commit to Nixpkgs to `buildRustPackage: support custom targets`. I forgot where the original `makeRustPlatform` text in the title came from.
