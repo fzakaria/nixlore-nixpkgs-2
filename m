@@ -1,27 +1,33 @@
-From: "lukebfox" <lukebfox@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv-with-scripts and wrapMpv are confusing
-Date: Sat, 17 Oct 2020 00:13:58 +0000
-Message-ID: <100771.c710705331@nixpkgs.nixlore.dev>
-In-Reply-To: <100771@nixpkgs.nixlore.dev>
-References: <100771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] singularity: 3.6.3 -> 3.6.4
+Date: Sat, 17 Oct 2020 00:16:15 +0000
+Message-ID: <100777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100771#issuecomment-710705331
-X-GitHub-Login: lukebfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100777
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mpvScripts.mpris derivation depends on pkgs.mpv. When one makes an mpv overlay addings mpris as a script, nix fails when evaluating the reference to mpv in mpris' buildInputs. As mpris is only script with mpv dependency maybe it was missed in translation to new wrapper style? Should probably be mpv-unwrapped now.
+Important security release addressing CVE-2020-15229.
 
-Quickfix for those trying to use mpv with mpris.
-```nix
-self: super: {
-  mpvScripts.mpris = super.mpvScripts.mpris.override {
-    mpv = self.mpv-unwrapped;
-  };
-  mpv = super.wrapMpv super.mpv-unwrapped {
-    scripts = [ self.mpvScripts.mpris ];
-  };
-}
-```
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100777
+base-commit: 0e64b04afcbac956f2c80c4ed2b0d8c58e29c1cb
