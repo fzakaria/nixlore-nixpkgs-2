@@ -1,18 +1,15 @@
-From: "wjjunyor-zz" <wjjunyor-zz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Applications linked against fontconfig 2.12 do not see fonts on nixos-unstable
-Date: Sat, 17 Oct 2020 05:28:28 +0000
-Message-ID: <94073.c710753524@nixpkgs.nixlore.dev>
-In-Reply-To: <94073@nixpkgs.nixlore.dev>
-References: <94073@nixpkgs.nixlore.dev>
+Subject: Re: steam library or any of the html windows shows a black screen
+Date: Sat, 17 Oct 2020 14:00:02 +0000
+Message-ID: <94282.c710993569@nixpkgs.nixlore.dev>
+In-Reply-To: <94282@nixpkgs.nixlore.dev>
+References: <94282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94073#issuecomment-710753524
-X-GitHub-Login: wjjunyor-zz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94282#issuecomment-710993569
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This: 
-#https://github.com/NixOS/nixpkgs/issues/94282#issuecomment-666941657 
-
-Worked for me!
+Alternately, you could try updating your channels. Both a45f68ccac4 and c71518e75bf are super old and fix has been committed since.
