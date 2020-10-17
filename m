@@ -1,24 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pysonos: 0.0.32 -> 0.0.35
-Date: Sat, 17 Oct 2020 18:08:11 +0000
-Message-ID: <100791.r511004823@nixpkgs.nixlore.dev>
-In-Reply-To: <100791@nixpkgs.nixlore.dev>
-References: <100791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.block-io: fix build
+Date: Sat, 17 Oct 2020 18:09:02 +0000
+Message-ID: <100768.rc506968749@nixpkgs.nixlore.dev>
+In-Reply-To: <100768.patch.8ec7314a2447@nixpkgs.nixlore.dev>
+References: <100768@nixpkgs.nixlore.dev> <100768.patch.8ec7314a2447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100791#pullrequestreview-511004823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100768#discussion_r506968749
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/block-io/default.nix b/pkgs/development/python-modules/block-io/default.nix
+> @@ -1,8 +1,9 @@
+> -{ stdenv, fetchPypi, buildPythonPackage, base58, ecdsa, pycryptodome, requests, six, setuptools }:
+> +{ stdenv, fetchPypi, buildPythonPackage, base58, ecdsa, pycryptodome, requests, six, setuptools, isPy27 }:
+>  
+>  buildPythonPackage rec {
+>    pname = "block-io";
+>    version = "1.1.15";
+> +  disabled = isPy27; # base58 dependency dropped python 2 support
 
-LGTM
-
-Result of nixpkgs-review pr 100791 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python37Packages.pysonos
-- python38Packages.pysonos
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+please add this `disabled` clause to the base58 package, instead of this package please
