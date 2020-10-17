@@ -1,15 +1,19 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mathematica 12 does not start
-Date: Sat, 17 Oct 2020 18:53:47 +0000
-Message-ID: <100861.c711064592@nixpkgs.nixlore.dev>
-In-Reply-To: <100861@nixpkgs.nixlore.dev>
-References: <100861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.datasette: minimize test time
+Date: Sat, 17 Oct 2020 18:56:15 +0000
+Message-ID: <100862.r511007848@nixpkgs.nixlore.dev>
+In-Reply-To: <100862@nixpkgs.nixlore.dev>
+References: <100862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100861#issuecomment-711064592
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100862#pullrequestreview-511007848
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc @herberteuler
+```
+https://github.com/NixOS/nixpkgs/pull/100862
+2 packages built:
+datasette python37Packages.datasette
+```
