@@ -1,27 +1,15 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pysam: add libdeflate and enable tests
-Date: Sat, 17 Oct 2020 21:23:42 +0000
-Message-ID: <100823.rc506985564@nixpkgs.nixlore.dev>
-In-Reply-To: <100823.rc506954204@nixpkgs.nixlore.dev>
-References: <100823@nixpkgs.nixlore.dev> <100823.rc506954204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catch: 1.12.2 -> 3.0.0-preview3
+Date: Sat, 17 Oct 2020 21:25:53 +0000
+Message-ID: <100882.c711082438@nixpkgs.nixlore.dev>
+In-Reply-To: <100882@nixpkgs.nixlore.dev>
+References: <100882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100823#discussion_r506985564
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100882#issuecomment-711082438
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysam/default.nix b/pkgs/development/python-modules/pysam/default.nix
-> @@ -27,17 +28,49 @@ buildPythonPackage rec {
-> [...]
-> +    # Create auxiliary test data
->      make -C tests/pysam_data
->      make -C tests/cbcf_data
-> +
-> +    # Tests disabled due to upstream failures
-> +    # See https://github.com/pysam-developers/pysam/issues/961
-> +    py.test \
-> +      --deselect tests/AlignmentFileHeader_test.py::TestHeaderBAM::test_dictionary_access_works \
-
-In the current package there are some of such cases, so a few passing tests are also ignored but I think this is harmless right now.
+Invalid, this is a preview release. Also, Catch2 version 3.x will break API and should be a separate package once it available.
