@@ -1,45 +1,48 @@
 From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] microaeson: Unbreak via jailbreak
-Date: Sat, 17 Oct 2020 14:47:50 +0000
-Message-ID: <100832.patch.c643d0aaa791@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] haskellPackages.stan: Mark as not broken and enable tests
+Date: Sat, 17 Oct 2020 14:47:51 +0000
+Message-ID: <100832.patch.58ad0afc3c85@nixpkgs.nixlore.dev>
 In-Reply-To: <100832@nixpkgs.nixlore.dev>
 References: <100832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100832/commits/c643d0aaa7917f2aff3c8b2e01eb0e8717d56fce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100832/commits/58ad0afc3c85623ca53aae276147a02740ad4316
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+With https://github.com/NixOS/nixpkgs/pull/101008, this package builds
+successfully and passes all tests as well.
 ---
- pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
- .../development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix     | 4 ----
+ .../haskell-modules/configuration-hackage2nix.yaml            | 1 -
+ 2 files changed, 5 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 43753f147def..8591b74defa8 100644
+index 8591b74defa8..c4f6adf7ab1e 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1481,6 +1481,9 @@ self: super: {
-   # stack-2.5.1 needs a more current version of pantry to compile
-   pantry = self.pantry_0_5_1_3;
+@@ -1322,10 +1322,6 @@ self: super: {
+   # Upstream issue: https://github.com/kowainik/trial/issues/62
+   trial = doJailbreak super.trial;
  
-+  # Too tight version bounds, see https://github.com/haskell-hvr/microaeson/pull/4
-+  microaeson = doJailbreak super.microaeson;
-+
-   # haskell-language-server needs a more current version of pantry to compile
- } // (let
-   inherit (self) hls-ghcide hls-brittany;
+-  # 2020-06-24: Tests are broken in hackage distribution.
+-  # See: https://github.com/kowainik/stan/issues/316
+-  stan = dontCheck super.stan;
+-
+   # 2020-06-24: Tests are broken in hackage distribution.
+   # See: https://github.com/robstewart57/rdf4h/issues/39
+   rdf4h = dontCheck super.rdf4h;
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index d9269dbba229..274964eea04e 100644
+index 274964eea04e..25e32a3586d2 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -7775,7 +7775,6 @@ broken-packages:
-   - Michelangelo
-   - miconix-test
-   - micro-recursion-schemes
--  - microaeson
-   - microbase
-   - microformats2-parser
-   - microformats2-types
+@@ -10077,7 +10077,6 @@ broken-packages:
+   - stackage-types
+   - stackage-upload
+   - stackage2nix
+-  - stan
+   - standalone-derive-topdown
+   - standalone-haddock
+   - starling
