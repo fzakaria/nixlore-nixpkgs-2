@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: update unstable version naming conventions
-Date: Sat, 17 Oct 2020 14:52:57 +0000
-Message-ID: <100833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: update unstable version naming conventions
+Date: Sat, 17 Oct 2020 14:52:58 +0000
+Message-ID: <100833.patch.7da94f70b91b@nixpkgs.nixlore.dev>
+In-Reply-To: <100833@nixpkgs.nixlore.dev>
+References: <100833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100833/commits/7da94f70b91b0bdce5fca5ad4d2d10ba2e1bcfd4
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,26 +24,20 @@ things nicely:
 
 It is not good to put it in the pname, because then the pname will not
 match with the attrpath.
-
-Manual rendered:
-![image](https://user-images.githubusercontent.com/4804/96340483-ad3e4e80-104d-11eb-8a55-b43482084c93.png)
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100833
-base-commit: e44cc1404b9113d8f396d9e3d68af66aae66070a
+ doc/contributing/coding-conventions.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/contributing/coding-conventions.xml b/doc/contributing/coding-conventions.xml
+index fcb6501f6159..7f828dcb4451 100644
+--- a/doc/contributing/coding-conventions.xml
++++ b/doc/contributing/coding-conventions.xml
+@@ -229,7 +229,7 @@ args.stdenv.mkDerivation (args // {
+     </listitem>
+     <listitem>
+      <para>
+-      If a package is not a release but a commit from a repository, then the version part of the name <emphasis>must</emphasis> be the date of that (fetched) commit. The date <emphasis>must</emphasis> be in <literal>"YYYY-MM-DD"</literal> format. Also append <literal>"unstable"</literal> to the name - e.g., <literal>"pkgname-unstable-2014-09-23"</literal>.
++      If a package is not a release but a commit from a repository, then the version part of the name <emphasis>must</emphasis> be the commit date of that (fetched) commit in <literal>"YYYY-MM-DD"</literal> format, followed by <literal>"-unstable"</literal>. For example, <literal>"pkgname-2014-09-23-unstable"</literal>.
+      </para>
+     </listitem>
+     <listitem>
