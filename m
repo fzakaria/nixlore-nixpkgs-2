@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam library or any of the html windows shows a black screen
-Date: Sat, 17 Oct 2020 14:00:02 +0000
-Message-ID: <94282.c710993569@nixpkgs.nixlore.dev>
-In-Reply-To: <94282@nixpkgs.nixlore.dev>
-References: <94282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/postgresql: fix several issues
+Date: Sat, 17 Oct 2020 18:53:28 +0000
+Message-ID: <94454.c711064554@nixpkgs.nixlore.dev>
+In-Reply-To: <94454@nixpkgs.nixlore.dev>
+References: <94454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94282#issuecomment-710993569
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94454#issuecomment-711064554
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternately, you could try updating your channels. Both a45f68ccac4 and c71518e75bf are super old and fix has been committed since.
+> stop "punishing" long time NixOS users (stateVersion 17.09 or below) by setting their dataDir to /var/db/postgresql even though it is their first time installing postgresql
+
+But it punishes users who *were* using PostgreSQL, since their PostgresSQL breaks after upgrading to 20.09. (This happened on hydra.nixos.org.) The whole point of `stateVersion` is to prevent that kind of breakage from happening...
