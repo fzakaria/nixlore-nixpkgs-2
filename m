@@ -1,28 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vy-let" <vy-let@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove periods from the end of package descriptions
-Date: Sat, 17 Oct 2020 15:22:27 +0000
-Message-ID: <97835.r510993077@nixpkgs.nixlore.dev>
-In-Reply-To: <97835@nixpkgs.nixlore.dev>
-References: <97835@nixpkgs.nixlore.dev>
+Subject: Re: Update Swift to 5.3
+Date: Sat, 17 Oct 2020 23:10:48 +0000
+Message-ID: <97859.c711091908@nixpkgs.nixlore.dev>
+In-Reply-To: <97859@nixpkgs.nixlore.dev>
+References: <97859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97835#pullrequestreview-510993077
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97859#issuecomment-711091908
+X-GitHub-Login: vy-let
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I've been able to poke at this on and off, and I do have Swift 5.3 building successfully. This branch has the needed changes: https://github.com/vy-let/nixpkgs/tree/swift-5-3
 
-LGTM
+However, there are still issues with swift not finding the right symbols at build time.
 
-Result of nixpkgs-review pr 97835 [1](https://github.com/Mic92/nixpkgs-review)  1 package blacklisted:
+```
+/home/vy-let/Projects/foo: error: manifest parse error(s):
+/run/user/1000/TemporaryDirectory.MNqN01/foo-manifest: symbol lookup error: /nix/store/bdf8iipzya03h2amgfncqpclf6bmy3a1-glibc-2.32/lib/libc.so.6: undefined symbol: _dl_fatal_printf, version GLIBC_PRIVATE
+```
 
-- tests.nixos-functions.nixos-test    4 packages built:
-
-- bliss
-- documentation-highlighter
-- polymake
-- trilium-desktop
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Unfortunately, I don't think I have the time (or expertise) to make this work, so I'd really appreciate it if someone else could pick this issue up :sweat:
