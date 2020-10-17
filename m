@@ -1,40 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cava: 0.7.2 -> 0.7.3
-Date: Sat, 17 Oct 2020 21:29:00 +0000
-Message-ID: <100885.patch.7093561865cf@nixpkgs.nixlore.dev>
-In-Reply-To: <100885@nixpkgs.nixlore.dev>
-References: <100885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cairo: fix build on darwin
+Date: Sat, 17 Oct 2020 21:33:10 +0000
+Message-ID: <100886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100885/commits/7093561865cf6cf7f06cfee7dea57c9bb21586f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100886
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/cava/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/cava/default.nix b/pkgs/applications/audio/cava/default.nix
-index 26cc8cd78da3..a92a5325f16d 100644
---- a/pkgs/applications/audio/cava/default.nix
-+++ b/pkgs/applications/audio/cava/default.nix
-@@ -3,7 +3,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cava";
--  version = "0.7.2";
-+  version = "0.7.3";
- 
-   buildInputs = [
-     alsaLib
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     owner = "karlstav";
-     repo = "cava";
-     rev = version;
--    sha256 = "1chc08spjf5i17n8y48aqzdxsj8vvf0r2l62ldw2pqgw60dacvs1";
-+    sha256 = "04j5hb29hivcbk542sfsx9m57dbnj2s6qpvy9fs488zvgjbgxrai";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100886
+base-commit: 4fb4b69d9b1c3e6a70c7083888e546fdc8a42f3e
