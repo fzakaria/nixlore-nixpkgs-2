@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "CajuM" <CajuM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaderc: 2019.1 -> 2020.1
-Date: Sat, 17 Oct 2020 09:08:16 +0000
-Message-ID: <93604.c710780582@nixpkgs.nixlore.dev>
-In-Reply-To: <93604@nixpkgs.nixlore.dev>
-References: <93604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update Vulkan, SPIR-V, glslang and shaderc
+Date: Sat, 17 Oct 2020 09:12:03 +0000
+Message-ID: <94049.c710781121@nixpkgs.nixlore.dev>
+In-Reply-To: <94049@nixpkgs.nixlore.dev>
+References: <94049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93604#issuecomment-710780582
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94049#issuecomment-710781121
+X-GitHub-Login: CajuM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I should really read the other comments closely... sorry xD
+> grimacing Then this means `vlc` and `mpv` are broken now. I wish all of maintainers of those packages would have used actual releases.. Using latest libplacebo from master doesn't fix this issue.. I'm working on a local override for libplacebo to use the version(s) that were previously used before this PR.
 
-I should too :/.
+It would seem that removing the https://code.videolan.org/videolan/libplacebo/-/commit/523056828ab86c2f17ea65f432424d48b6fdd389.patch patch fixes things
