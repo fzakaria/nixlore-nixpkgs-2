@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python37Packages.sseclient: 0.0.26 -> 0.0.27
-Date: Sat, 17 Oct 2020 16:50:44 +0000
-Message-ID: <100781.r510999297@nixpkgs.nixlore.dev>
-In-Reply-To: <100781@nixpkgs.nixlore.dev>
-References: <100781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.yamllint: 1.24.2 -> 1.25.0
+Date: Sat, 17 Oct 2020 16:53:31 +0000
+Message-ID: <100800.r510999465@nixpkgs.nixlore.dev>
+In-Reply-To: <100800@nixpkgs.nixlore.dev>
+References: <100800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100781#pullrequestreview-510999297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100800#pullrequestreview-510999465
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,14 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 100781 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+Result of nixpkgs-review pr 100800 [1](https://github.com/Mic92/nixpkgs-review)  7 packages built:
 
-- python27Packages.sseclient
-- python37Packages.sseclient
-- python38Packages.sseclient
+- python27Packages.yamllint
+- python37Packages.junos-eznc
+- python37Packages.ntc-templates
+- python37Packages.yamllint
+- python38Packages.junos-eznc
+- python38Packages.ntc-templates
+- yamllint (python38Packages.yamllint)
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
