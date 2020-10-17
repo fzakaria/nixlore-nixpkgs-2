@@ -1,38 +1,38 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkvtoolnix: 50.0.0 -> 51.0.0
-Date: Sat, 17 Oct 2020 12:30:38 +0000
-Message-ID: <100819.patch.160c27413fa9@nixpkgs.nixlore.dev>
-In-Reply-To: <100819@nixpkgs.nixlore.dev>
-References: <100819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libplacebo: fix building with shaderc 2020.2
+Date: Sat, 17 Oct 2020 12:32:32 +0000
+Message-ID: <100818.c710894837@nixpkgs.nixlore.dev>
+In-Reply-To: <100818@nixpkgs.nixlore.dev>
+References: <100818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100819/commits/160c27413fa91803451a8c4ea4cda44d67e5b56b
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100818#issuecomment-710894837
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mkvtoolnix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The results of removing the offending patch.
 
-diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
-index fa68c58f5af1..77bacea2a232 100644
---- a/pkgs/applications/video/mkvtoolnix/default.nix
-+++ b/pkgs/applications/video/mkvtoolnix/default.nix
-@@ -13,13 +13,13 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "mkvtoolnix";
--  version = "50.0.0";
-+  version = "51.0.0";
- 
-   src = fetchFromGitLab {
-     owner  = "mbunkus";
-     repo   = "mkvtoolnix";
-     rev    = "release-${version}";
--    sha256 = "001i206lwxjyrp406svv4zpb1pliac3f4k5zhzgkjbk2dzj85pyd";
-+    sha256 = "06k2slgac0fhgypmdriwdc5s09mry22vxk316ixfj5sv3irwn7wc";
-   };
- 
-   nativeBuildInputs = [
+Result of `nixpkgs-review pr 100818` [1](https://github.com/Mic92/nixpkgs-review)
+
+  18 packages built:
+
+- celluloid (gnome-mpv)
+- curseradio
+- jellyfin-mpv-shim
+- jftui
+- libplacebo
+- minitube
+- mpc-qt
+- mpv (mpv-with-scripts)
+- mpv-unwrapped
+- mpvScripts.mpris
+- plex-media-player
+- plex-mpv-shim
+- python37Packages.mpv
+- python38Packages.mpv
+- qimgv
+- somafm-cli
+- sublime-music
+- tuijam
