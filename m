@@ -1,15 +1,27 @@
 From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/22] buildRustPackage: support custom targets
-Date: Sat, 17 Oct 2020 08:36:16 +0000
-Message-ID: <95542.c710776059@nixpkgs.nixlore.dev>
-In-Reply-To: <95542@nixpkgs.nixlore.dev>
-References: <95542@nixpkgs.nixlore.dev>
+Date: Sat, 17 Oct 2020 08:39:20 +0000
+Message-ID: <95542.rc506889129@nixpkgs.nixlore.dev>
+In-Reply-To: <95542.patch.b7650aaa7763@nixpkgs.nixlore.dev>
+References: <95542@nixpkgs.nixlore.dev> <95542.patch.b7650aaa7763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95542#issuecomment-710776059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95542#discussion_r506889129
 X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the new `update-lockfile.sh` script doesn't update the `cargoSha256`.
+> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+> @@ -74,6 +117,15 @@ pkgs.rustPlatform.buildRustPackage {
+> [...]
+> +This is useful to avoid rebuilding Rust tools, since they are actually target
+> +agnostic and don't need to be rebuilt. But in the future, we should always
+> +build the Rust tools and standard library crates separately so there is no
+> +reason not to take the `stdenv.hostPlatform.rustc`-modifying approach, and the
+> +ad-hoc escape hatch to `buildRustPackage` can be removed.
+> +
+> +Note that currently custom targets aren't compiled with `std`, so `cargo test`
+> +will fail. This can be ignored by adding `doCheck = false;` to your derivation.
+
+Is having the user explicitly disable tests better than silently disabling them?
