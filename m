@@ -1,23 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] itk: remove -march=corei7 and -mtune=native flags from cmake build files
-Date: Sat, 17 Oct 2020 18:36:32 +0000
-Message-ID: <100757.r511006624@nixpkgs.nixlore.dev>
-In-Reply-To: <100757@nixpkgs.nixlore.dev>
-References: <100757@nixpkgs.nixlore.dev>
+Subject: Re: Unstable channel hasn't updated for 3+ weeks
+Date: Sat, 17 Oct 2020 18:44:34 +0000
+Message-ID: <100849.c711063550@nixpkgs.nixlore.dev>
+In-Reply-To: <100849@nixpkgs.nixlore.dev>
+References: <100849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100757#pullrequestreview-511006624
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100849#issuecomment-711063550
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://status.nixos.org/ reports green across the board at the time of writing. I remember reading somewhere (maybe IRC?) that `nixpkgs-channels` is deprecated -- could be that it finally stopped being pushed to? If this is the case, maybe the repo should be archived, though.
 
-```
-https://github.com/NixOS/nixpkgs/pull/100757
-2 packages built:
-elastix itk
-```
+All the release branches now exist in this repo (`nixpkgs`), so you can see that `nixos-unstable` points to the same revision as s.no.o (and indeed clicking on the revision links to here instead of `nixpkgs-channels`).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+EDIT: (Unlabelling channel blocker, because it's not.)
