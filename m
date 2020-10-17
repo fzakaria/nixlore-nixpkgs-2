@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knightos platforms
-Date: Sat, 17 Oct 2020 15:47:28 +0000
-Message-ID: <100804.r510994746@nixpkgs.nixlore.dev>
-In-Reply-To: <100804@nixpkgs.nixlore.dev>
-References: <100804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.uamqp: 1.2.10 -> 1.2.12
+Date: Sat, 17 Oct 2020 15:48:11 +0000
+Message-ID: <100785.r510994794@nixpkgs.nixlore.dev>
+In-Reply-To: <100785@nixpkgs.nixlore.dev>
+References: <100785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100804#pullrequestreview-510994746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100785#pullrequestreview-510994794
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,13 @@ Approved.
 
 LGTM
 
-```
-Automatic merge went well; stopped before committing as requested
-Nothing to be built.
-https://github.com/NixOS/nixpkgs/pull/100804
-$ nix-shell /home/jon/.cache/nixpkgs-review/pr-100804/shell.nix
-```
+Result of nixpkgs-review pr 100785 [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
+
+- python27Packages.azure-servicebus
+- python27Packages.uamqp
+- python37Packages.azure-servicebus
+- python37Packages.uamqp
+- python38Packages.azure-servicebus
+- python38Packages.uamqp
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
