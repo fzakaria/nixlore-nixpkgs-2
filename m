@@ -1,21 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.mpris: fix build
-Date: Sat, 17 Oct 2020 07:44:20 +0000
-Message-ID: <100779.c710768186@nixpkgs.nixlore.dev>
-In-Reply-To: <100779@nixpkgs.nixlore.dev>
-References: <100779@nixpkgs.nixlore.dev>
+Subject: Re: mpv-with-scripts and wrapMpv are confusing
+Date: Sat, 17 Oct 2020 07:47:30 +0000
+Message-ID: <100771.c710768439@nixpkgs.nixlore.dev>
+In-Reply-To: <100771@nixpkgs.nixlore.dev>
+References: <100771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100779#issuecomment-710768186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100771#issuecomment-710768439
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fix! Could please only change the commit message to:
-
-```
-mpvScripts.mpris: Use mpv-unwrapped
-
-Needed after #88620 to fix evaluation in some cases. Fixes #100771
-```
+@jktjkt the wiki is outdated. Sorry for your bad experience. `mpvScripts.mpris` indeed was defined bad.   #100779 should fix it.
