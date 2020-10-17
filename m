@@ -1,32 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Sat, 17 Oct 2020 18:27:49 +0000
-Message-ID: <100857.patch.5415a43a836d@nixpkgs.nixlore.dev>
-In-Reply-To: <100857@nixpkgs.nixlore.dev>
-References: <100857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rbw: 0.4.6 -> 0.5.0
+Date: Sat, 17 Oct 2020 18:27:57 +0000
+Message-ID: <100858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100857/commits/5415a43a836d9ec72eba7249cb331063dba96796
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100858
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enables support for the WLED component.
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index cbcc650111ec..911f6bed75b9 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -922,7 +922,7 @@
-     "wink" = ps: with ps; [ aiohttp-cors ]; # missing inputs: pubnubsub-handler python-wink
-     "wirelesstag" = ps: with ps; [ ]; # missing inputs: wirelesstagpy
-     "withings" = ps: with ps; [ aiohttp-cors ]; # missing inputs: withings-api
--    "wled" = ps: with ps; [ ]; # missing inputs: wled
-+    "wled" = ps: with ps; [ wled ];
-     "wolflink" = ps: with ps; [ ]; # missing inputs: wolf_smartset
-     "workday" = ps: with ps; [ holidays ];
-     "worldclock" = ps: with ps; [ ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100858
+base-commit: ec55608ae25bf1bc3f1772f98f1475c1440276e5
