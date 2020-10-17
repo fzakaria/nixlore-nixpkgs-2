@@ -1,40 +1,32 @@
 From: "Nathan Fish" <lordcirth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/40] ipfs-cluster: move data dir
-Date: Sat, 17 Oct 2020 20:13:51 +0000
-Message-ID: <100871.patch.54a24c47fa68@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/40] ipfs-cluster: have systemd create the dataDir
+Date: Sat, 17 Oct 2020 20:13:52 +0000
+Message-ID: <100871.patch.eba3cdbec3eb@nixpkgs.nixlore.dev>
 In-Reply-To: <100871@nixpkgs.nixlore.dev>
 References: <100871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871/commits/54a24c47fa68721e8f8b0334f7b68f72cc38e0e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871/commits/eba3cdbec3eb5588c68ba9451ea12bbedeadf24c
 X-GitHub-Login: lordcirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/network-filesystems/ipfs-cluster.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/network-filesystems/ipfs-cluster.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/nixos/modules/services/network-filesystems/ipfs-cluster.nix b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-index 5cf1a4427e6b..cc629a42f5d9 100644
+index cc629a42f5d9..a4c213a59326 100644
 --- a/nixos/modules/services/network-filesystems/ipfs-cluster.nix
 +++ b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-@@ -28,7 +28,7 @@ in {
+@@ -46,6 +46,9 @@ in {
+     environment.systemPackages = [ pkgs.ipfs-cluster ];
+     environment.variables.IPFS_CLUSTER_PATH = cfg.dataDir;
  
-       dataDir = mkOption {
-         type = types.str;
--        default = "/var/lib/ipfs";
-+        default = "/var/lib/ipfs-cluster";
-         description = "The data dir for ipfs-cluster";
-       };
- 
-@@ -50,7 +50,7 @@ in {
++    systemd.tmpfiles.rules = [
++      "d '${cfg.dataDir}' - ${cfg.user} ${cfg.group} - -" ];
++
+     systemd.packages = [ pkgs.ipfs-cluster ];
  
      systemd.services.ipfs-cluster-init = {
-       path = [ "/run/wrappers" pkgs.ipfs-cluster ];
--      environment.IPFS_PATH = cfg.dataDir;
-+      environment.IPFS_CLUSTER_PATH = cfg.dataDir;
-       wantedBy = [ "default.target" ];
- 
-       serviceConfig = if cfg.consensus == null then
