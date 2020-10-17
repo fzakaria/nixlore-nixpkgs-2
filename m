@@ -1,70 +1,35 @@
-From: "lassulus" <lassulus@lassul.us>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtscreen: fix qt error
-Date: Sat, 17 Oct 2020 19:40:15 +0000
-Message-ID: <100868.patch.e44f7fb695b0@nixpkgs.nixlore.dev>
-In-Reply-To: <100868@nixpkgs.nixlore.dev>
-References: <100868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] feh: fix build on darwin
+Date: Sat, 17 Oct 2020 19:47:26 +0000
+Message-ID: <100869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100868/commits/e44f7fb695b06dab7be4f5d1138a3ff6df9d0610
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100869
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/virtscreen/default.nix | 20 ++++++++++++++++++--
- pkgs/top-level/all-packages.nix         |  2 +-
- 2 files changed, 19 insertions(+), 3 deletions(-)
+Darwin doesn't support inotify, needed for autoreload
 
-diff --git a/pkgs/tools/admin/virtscreen/default.nix b/pkgs/tools/admin/virtscreen/default.nix
-index 3c5fb64f7224..3e5f043f0f38 100644
---- a/pkgs/tools/admin/virtscreen/default.nix
-+++ b/pkgs/tools/admin/virtscreen/default.nix
-@@ -1,4 +1,13 @@
--{ stdenv, fetchFromGitHub, python3Packages, x11vnc, xrandr, libGL }:
-+{
-+  stdenv,
-+  fetchFromGitHub,
-+  python3Packages,
-+  x11vnc,
-+  xrandr,
-+  libGL,
-+  wrapQtAppsHook,
-+  full
-+}:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "virtscreen";
-@@ -18,10 +27,17 @@ python3Packages.buildPythonApplication rec {
- 
-   propagatedBuildInputs = with python3Packages; [
-     netifaces
--    pyqt5
-     quamash
-     x11vnc
-     xrandr
-+    full
-+  ];
-+
-+  nativeBuildInputs = [ wrapQtAppsHook ];
-+  dontWrapQtApps = true;
-+
-+  makeWrapperArgs = [
-+    "\${qtWrapperArgs[@]}"
-   ];
- 
-   postPatch = let
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 83b1eae27bb5..3143d4a7c5dd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23948,7 +23948,7 @@ in
- 
-   virtinst = callPackage ../applications/virtualization/virtinst {};
- 
--  virtscreen = callPackage ../tools/admin/virtscreen {};
-+  virtscreen = libsForQt514.callPackage ../tools/admin/virtscreen {};
- 
-   virtual-ans = callPackage ../applications/audio/virtual-ans {};
- 
+###### Motivation for this change
+
+ZHF 20.09 https://github.com/NixOS/nixpkgs/issues/97479
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100869
+base-commit: 138b419901be03e64dfdf7f718f3701653480255
