@@ -1,35 +1,38 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] thunderbird, thunderbird-bin: 78.3.2 -> 78.3.3
-Date: Sat, 17 Oct 2020 06:51:34 +0000
-Message-ID: <100808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] thunderbird: 78.3.2 -> 78.3.3
+Date: Sat, 17 Oct 2020 06:51:35 +0000
+Message-ID: <100808.patch.336c672a3ad4@nixpkgs.nixlore.dev>
+In-Reply-To: <100808@nixpkgs.nixlore.dev>
+References: <100808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100808/commits/336c672a3ad4fc69f217781b77332dcc4b6f5ffb
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Bug fixes
-
-https://www.thunderbird.net/en-US/thunderbird/78.3.3/releasenotes/
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100808
-base-commit: c985bf793e6ab7d54a9182381b4b610fe0ae6936
+ .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+index dc2916eea876..b5602b5aeee3 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+@@ -70,13 +70,13 @@ assert waylandSupport -> gtk3Support == true;
+ 
+ stdenv.mkDerivation rec {
+   pname = "thunderbird";
+-  version = "78.3.2";
++  version = "78.3.3";
+ 
+   src = fetchurl {
+     url =
+       "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
+     sha512 =
+-      "3c5b9400k3nrlabr2cvm5s3nz4ngy9qnz0j44mczh67v5xsmxi1hks8dx75s8sbbhnzmg0id4vlxfwd7i259p2xc039nkzkahmfn2wc";
++      "0w5njyhxm7lmrygj4q3sh1hddgr389j4cxpjfdx856819vb8ldgv1qcnfd8has2f29wqymzbgx9i6sjb4hp6k44kbxdmwp0zmi5rwpg";
+   };
+ 
+   nativeBuildInputs = [
