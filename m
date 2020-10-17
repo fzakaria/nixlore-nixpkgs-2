@@ -1,47 +1,43 @@
 From: "Nathan Fish" <lordcirth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/40] ipfs-cluster: fix cluster var name and fix paths
-Date: Sat, 17 Oct 2020 20:14:16 +0000
-Message-ID: <100871.patch.9e0d1e7432fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/40] ipfs-cluster: remove null from consensus
+Date: Sat, 17 Oct 2020 20:14:17 +0000
+Message-ID: <100871.patch.84743e380be8@nixpkgs.nixlore.dev>
 In-Reply-To: <100871@nixpkgs.nixlore.dev>
 References: <100871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871/commits/9e0d1e7432fa4559cb667113636c007fbc2e3f26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871/commits/84743e380be88c27d5e89bc579194acddb2cb9ce
 X-GitHub-Login: lordcirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/network-filesystems/ipfs-cluster.nix        | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ .../modules/services/network-filesystems/ipfs-cluster.nix  | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/nixos/modules/services/network-filesystems/ipfs-cluster.nix b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-index ca0154b2d370..a5528e51ad13 100644
+index a5528e51ad13..907617dc14d1 100644
 --- a/nixos/modules/services/network-filesystems/ipfs-cluster.nix
 +++ b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-@@ -58,10 +58,10 @@ in {
-           <citerefentry><refentrytitle>systemd.exec</refentrytitle>
-           <manvolnum>5</manvolnum></citerefentry>. For example:
-           <programlisting>
--          IPFS_CLUSTER_SECRET=<replaceable>...</replaceable>
-+          CLUSTER_SECRET=<replaceable>...</replaceable>
-           </programlisting>
- 
--          if null, a new secret will be generated on first run
-+          if null, a new secret will be generated on first run.
-         '';
+@@ -33,8 +33,7 @@ in {
        };
-     };
-@@ -97,9 +97,8 @@ in {
-     };
  
-     systemd.services.ipfs-cluster = {
--      path = [ "/run/wrappers" pkgs.ipfs-cluster ];
--      environment.IPFS_PATH = cfg.dataDir;
--      wantedBy = [ "default.target" ];
-+      environment.IPFS_CLUSTER_PATH = cfg.dataDir;
-+      wantedBy = [ "multi-user.target" ];
+       consensus = mkOption {
+-        type = types.nullOr types.enum [ "raft" "crdt" ];
+-        default = null;
++        type = types.enum [ "raft" "crdt" ];
+         description = "Consensus protocol - 'raft' or 'crdt'.";
+       };
  
-       wants = [ "ipfs-cluster-init.service" ];
-       after = [ "ipfs-cluster-init.service" ];
+@@ -81,9 +80,7 @@ in {
+       environment.IPFS_CLUSTER_PATH = cfg.dataDir;
+       wantedBy = [ "default.target" ];
+ 
+-      serviceConfig = if cfg.consensus == null then
+-        throw "ipfs-cluster requires the option 'consensus' to be set"
+-      else {
++      serviceConfig = {
+         ExecStart = [
+           ""
+           "${pkgs.ipfs-cluster}/bin/ipfs-cluster-service init --consensus ${cfg.consensus} ${initFlags}"
