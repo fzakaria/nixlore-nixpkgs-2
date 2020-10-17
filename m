@@ -1,27 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.pysam: add libdeflate and enable tests
-Date: Sat, 17 Oct 2020 21:00:30 +0000
-Message-ID: <100823.rc506983668@nixpkgs.nixlore.dev>
-In-Reply-To: <100823.rc506954204@nixpkgs.nixlore.dev>
-References: <100823@nixpkgs.nixlore.dev> <100823.rc506954204@nixpkgs.nixlore.dev>
+Date: Sat, 17 Oct 2020 21:01:45 +0000
+Message-ID: <100823.c711079946@nixpkgs.nixlore.dev>
+In-Reply-To: <100823@nixpkgs.nixlore.dev>
+References: <100823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100823#discussion_r506983668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100823#issuecomment-711079946
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysam/default.nix b/pkgs/development/python-modules/pysam/default.nix
-> @@ -27,17 +28,49 @@ buildPythonPackage rec {
-> [...]
-> +    # Create auxiliary test data
->      make -C tests/pysam_data
->      make -C tests/cbcf_data
-> +
-> +    # Tests disabled due to upstream failures
-> +    # See https://github.com/pysam-developers/pysam/issues/961
-> +    py.test \
-> +      --deselect tests/AlignmentFileHeader_test.py::TestHeaderBAM::test_dictionary_access_works \
+> I also got this failure while reviewing #100654 but @jonringer reported success there.
+> The build also includes `pysam` in `pythonImportCheck` so I don't understand why it worked. I assumed it was some misconfiguration on my side. This was also the reason why I decided to try to enable the tests here.
 
-agreed, however, pytest will print how many were deselected, and you should be able to determine that the number correlates with what you expected
+sometimes if you have a local directory with the module name, `./pysam/`, python will prefer to attempt to import from there, however, that's generally not what you want.
+
+usually I do something like:
+```
+  preCheck = ''
+    rm -r pysam
+  '';
+```
