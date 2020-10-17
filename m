@@ -1,36 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alda: 1.4.2 -> 1.4.3
-Date: Sat, 17 Oct 2020 14:47:29 +0000
-Message-ID: <100831.patch.44516af3df94@nixpkgs.nixlore.dev>
-In-Reply-To: <100831@nixpkgs.nixlore.dev>
-References: <100831@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] Update Haskell package set to LTS 16.19 (plus other fixes)
+Date: Sat, 17 Oct 2020 14:47:44 +0000
+Message-ID: <100832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100831/commits/44516af3df948f9fbce64744b9e2502519f3d6a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100832
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/alda/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2020-10-23 20:00 +02:00. You can watch this live on Twitch at https://www.twitch.tv/peti343. In addition to the chat features offered by Twitch, there is also a voice conference at https://discord.gg/YTEa3XR that viewers can use to chat with me and with each other.
 
-diff --git a/pkgs/development/interpreters/alda/default.nix b/pkgs/development/interpreters/alda/default.nix
-index 3e5273d63290..e04188426a12 100644
---- a/pkgs/development/interpreters/alda/default.nix
-+++ b/pkgs/development/interpreters/alda/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "alda";
--  version = "1.4.2";
-+  version = "1.4.3";
- 
-   src = fetchurl {
-     url = "https://github.com/alda-lang/alda/releases/download/${version}/alda";
--    sha256 = "1d0412jw37gh1y7i8cmaml8r4sn516i6pxmm8m16yprqmz6glx28";
-+    sha256 = "1c9rbwb3ga8w7zi0ndqq02hjr4drdw8s509qxxd3fh5vfy6x3qi2";
-   };
- 
-   dontUnpack = true;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100832
+base-commit: ffdeb02eb4762e709282aadd9d790734212faf24
