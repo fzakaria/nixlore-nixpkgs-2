@@ -1,41 +1,86 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.wled: init at 0.4.4
-Date: Sat, 17 Oct 2020 18:27:47 +0000
-Message-ID: <100857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.wled: init at 0.4.4
+Date: Sat, 17 Oct 2020 18:27:48 +0000
+Message-ID: <100857.patch.2c4650f15b9b@nixpkgs.nixlore.dev>
+In-Reply-To: <100857@nixpkgs.nixlore.dev>
+References: <100857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100857/commits/2c4650f15b9bc8cdd237518a32eabfcba68d51e3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Integrate WLED devices into home-assistant.
-
-https://www.home-assistant.io/integrations/wled/
-https://github.com/Aircoookie/WLED
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-```
-[1 built, 1 copied (0.0 MiB), 0.0 MiB DL]
-2 packages built:
-python37Packages.wled python38Packages.wled
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100857
-base-commit: ec55608ae25bf1bc3f1772f98f1475c1440276e5
+ .../python-modules/wled/default.nix           | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/wled/default.nix
+
+diff --git a/pkgs/development/python-modules/wled/default.nix b/pkgs/development/python-modules/wled/default.nix
+new file mode 100644
+index 000000000000..329cdd5b610e
+--- /dev/null
++++ b/pkgs/development/python-modules/wled/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, aiohttp
++, backoff
++, packaging
++, yarl
++, aresponses
++, pytest-asyncio
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "wled";
++  version = "0.4.4";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "frenck";
++    repo = "python-wled";
++    rev = "v${version}";
++    sha256 = "1adh23v4c9kia3ddqdq0brksd5rhgh4ff7l5hil8klx4dmkrjfz3";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    backoff
++    packaging
++    yarl
++  ];
++
++  checkInputs = [
++    aresponses
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportCheck = [ "wled" ];
++
++  meta = with lib; {
++    description = "Asynchronous Python client for WLED";
++    homepage = "https://github.com/frenck/python-wled";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b7346675e64b..b3d1c5cfe856 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7548,6 +7548,8 @@ in {
+ 
+   willow = callPackage ../development/python-modules/willow { };
+ 
++  wled = callPackage ../development/python-modules/wled { };
++
+   word2vec = callPackage ../development/python-modules/word2vec { };
+ 
+   wordcloud = callPackage ../development/python-modules/wordcloud { };
