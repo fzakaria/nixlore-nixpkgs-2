@@ -1,69 +1,32 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `nix eval` cannot evaluate any package
-Date: Sat, 17 Oct 2020 18:59:10 +0000
-Message-ID: <100863@nixpkgs.nixlore.dev>
+Subject: Re: Mathematica 12 does not start
+Date: Sat, 17 Oct 2020 19:00:17 +0000
+Message-ID: <100861.c711065379@nixpkgs.nixlore.dev>
+In-Reply-To: <100861@nixpkgs.nixlore.dev>
+References: <100861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100863
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100861#issuecomment-711065379
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Per the title, trying to `nix eval` any package from a Nixpkgs checkout errors out because fetchurlBoot doesn't support the `hash` argument. Adding `hash` alongside `sha256` in `pkgs/build-support/fetchurl/boot.nix` then complains about `postFetch`, and adding an ellipsis complains about missing `overrideAttrs`.
-
-https://logs.nix.samueldr.com/nixos/2020-10-17#1602958244-1602958423
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix eval .#hello` from within a Nixpkgs checkout
-2. See the following:
-
+`LD_DEBUG=libs Mathematica` suggests that it's looking for `libQt5XcbQpa.so`:
 ```
-trace: `mkStrict' is obsolete; use `mkOverride 0' instead.
-trace: Warning: `showVal` is deprecated and will be removed in the next release, please use `traceSeqN`
-trace: `lib.nixpkgsVersion` is deprecated, use `lib.version` instead!
-trace: lib.zip is deprecated, use lib.zipAttrsWith instead
-trace: warning: lib.readPathsFromFile is deprecated, use a list instead
-error: --- TypeError ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- nix
-at: (26:6) in file: /nix/store/3zknvlb748m6jngn3qbxwgan211hi6q6-source/pkgs/development/interpreters/python/fetchpypi.nix
-
-    25|     url = computeUrl (builtins.removeAttrs attrs ["sha256" "hash"]) ;
-    26|   in fetchurl {
-      |      ^
-    27|     inherit url sha256 hash;
-
-anonymous function at /nix/store/3zknvlb748m6jngn3qbxwgan211hi6q6-source/pkgs/build-support/fetchurl/boot.nix:5:1 called with unexpected argument 'hash'
-(use '--show-trace' to show detailed location information)
+     24279:     find library=libQt5XcbQpa.so.5 [0]; searching
+     24279:      search path=/nix/store/9sfmwj09ij65qnc8dgv8h56gf12b60nn-zlib-1.2.11/lib:/nix/store/vran8acwir59772hj4vscr7zribvp7l5-gcc-9.3.0-lib/lib          (RUNPATH from file /nix/store/skrn8xh6bs5ismnvcybg8di2cxxi7iw3-mathematica-12.1.1/libexec/Mathematica/SystemFiles/FrontEnd/Binaries/Linux-x86-64/Mathematica)
+```
+This object is present at `/nix/store/qmjjvsygp3hcbwrw559fv3fh9idgmqns-mathematica-11.3.0/libexec/Mathematica/SystemFiles/Components/WSMCore/SystemModeler/SystemFiles/Libraries/Linux-x86-64/libQt5XcbQpa.so.5`. However, adding this directory to `LD_LIBRARY_PATH` then reveals further trouble:
+```
+$ LD_LIBRARY_PATH=/nix/store/qmjjvsygp3hcbwrw559fv3fh9idgmqns-mathematica-11.3.0/libexec/Mathematica/SystemFiles/Components/WSMCore/SystemModeler/SystemFiles/Libraries/Linux-x86-64:$LD_LIBRARY_PATH Mathematica
+/nix/store/skrn8xh6bs5ismnvcybg8di2cxxi7iw3-mathematica-12.1.1/libexec/Mathematica/SystemFiles/FrontEnd/Binaries/Linux-x86-64/Mathematica: error while loading shared libraries: libgthread-2.0.so.0: cannot open shared object file: No such file or directory
+```
+`libgthread.so` is also included in the installation; adding this directory:
+```
+$ LD_LIBRARY_PATH=/nix/store/qmjjvsygp3hcbwrw559fv3fh9idgmqns-mathematica-11.3.0/libexec/Mathematica/SystemFiles/Components/WSMCore/SystemModeler/SystemFiles/Libraries/Linux-x86-64:/nix/store/skrn8xh6bs5ismnvcybg8di2cxxi7iw3-mathematica-12.1.1/libexec/Mathematica/SystemFiles/Links/MIMETools/LibraryResources/Linux-x86-64:$LD_LIBRARY_PATH Mathematica
+/nix/store/skrn8xh6bs5ismnvcybg8di2cxxi7iw3-mathematica-12.1.1/libexec/Mathematica/SystemFiles/FrontEnd/Binaries/Linux-x86-64/Mathematica: /nix/store/qmjjvsygp3hcbwrw559fv3fh9idgmqns-mathematica-11.3.0/libexec/Mathematica/SystemFiles/Components/WSMCore/SystemModeler/SystemFiles/Libraries/Linux-x86-64/libQt5Core.so.5: version `Qt_5.11' not found (required by /nix/store/skrn8xh6bs5ismnvcybg8di2cxxi7iw3-mathematica-12.1.1/libexec/Mathematica/SystemFiles/FrontEnd/Binaries/Linux-x86-64/Mathematica)
+/nix/store/skrn8xh6bs5ismnvcybg8di2cxxi7iw3-mathematica-12.1.1/libexec/Mathematica/SystemFiles/FrontEnd/Binaries/Linux-x86-64/Mathematica: /nix/store/qmjjvsygp3hcbwrw559fv3fh9idgmqns-mathematica-11.3.0/libexec/Mathematica/SystemFiles/Components/WSMCore/SystemModeler/SystemFiles/Libraries/Linux-x86-64/libQt5Core.so.5: version `Qt_5.11' not found (required by /nix/store/skrn8xh6bs5ismnvcybg8di2cxxi7iw3-mathematica-12.1.1/libexec/Mathematica/SystemFiles/FrontEnd/Binaries/Linux-x86-64/../../../Libraries/Linux-x86-64/Qt/lib/libQt5DBus.so.5)
 ```
 
-3. Cry
-
-**Expected behavior**
-Don't error out.
-
-**Additional context**
-I can't debug further, because adding `--show-trace` just hangs.
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.8.13-zen1, NixOS, 21.03.20201014.ecc99cd-cosmere (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 3.0pre20201008_58dadf2`
- - channels(vin): `""`
- - channels(root): `""`
- - nixpkgs: `/home/vin/.config/nixpkgs/compat`
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/100863
+It does appear that the derivation is doing some amount of `patchelf`ing although it's undocumented so it's quite unclear precisely what package references are patched and why.
