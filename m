@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trigger: apply review suggestions
-Date: Sat, 17 Oct 2020 15:43:34 +0000
-Message-ID: <100839.r510994486@nixpkgs.nixlore.dev>
-In-Reply-To: <100839@nixpkgs.nixlore.dev>
-References: <100839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knightos platforms
+Date: Sat, 17 Oct 2020 15:47:28 +0000
+Message-ID: <100804.r510994746@nixpkgs.nixlore.dev>
+In-Reply-To: <100804@nixpkgs.nixlore.dev>
+References: <100804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100839#pullrequestreview-510994486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100804#pullrequestreview-510994746
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,11 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 100839 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- trigger
+```
+Automatic merge went well; stopped before committing as requested
+Nothing to be built.
+https://github.com/NixOS/nixpkgs/pull/100804
+$ nix-shell /home/jon/.cache/nixpkgs-review/pr-100804/shell.nix
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
