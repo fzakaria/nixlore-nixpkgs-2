@@ -1,39 +1,43 @@
 From: "Nathan Fish" <lordcirth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/40] Improve docs as per feedback
-Date: Sat, 17 Oct 2020 20:14:21 +0000
-Message-ID: <100871.patch.f3ade984ef50@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/40] ipfs-cluster: Make openSwarmPort configurable
+Date: Sat, 17 Oct 2020 20:14:22 +0000
+Message-ID: <100871.patch.97fdc3d91502@nixpkgs.nixlore.dev>
 In-Reply-To: <100871@nixpkgs.nixlore.dev>
 References: <100871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871/commits/f3ade984ef50ce6c641d8f60e105d7cb8255e6dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871/commits/97fdc3d91502211114f6bfb61783e40877f9ecab
 X-GitHub-Login: lordcirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+No default so the user can't miss it.
 ---
- nixos/modules/services/network-filesystems/ipfs-cluster.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../modules/services/network-filesystems/ipfs-cluster.nix  | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/network-filesystems/ipfs-cluster.nix b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-index 975421e05afa..4d6cb3c0d88e 100644
+index 4d6cb3c0d88e..a6c12a2f42cb 100644
 --- a/nixos/modules/services/network-filesystems/ipfs-cluster.nix
 +++ b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-@@ -34,7 +34,7 @@ in {
- 
-       consensus = mkOption {
-         type = types.enum [ "raft" "crdt" ];
--        description = "Consensus protocol - 'raft' or 'crdt'.";
-+        description = "Consensus protocol - 'raft' or 'crdt'. https://cluster.ipfs.io/documentation/guides/consensus/";
+@@ -49,6 +49,11 @@ in {
+         description = "Peer addresses to initialize with on first run.";
        };
  
-       dataDir = mkOption {
-@@ -82,6 +82,7 @@ in {
-       wantedBy = [ "default.target" ];
- 
-       serviceConfig = {
-+        # "" clears exec list (man systemd.service -> execStart)
-         ExecStart = [
-           ""
-           "${pkgs.ipfs-cluster}/bin/ipfs-cluster-service init --consensus ${cfg.consensus} ${initFlags}"
++      openSwarmPort = mkOption {
++        type = types.bool;
++        description = "Open swarm port, secured by the cluster secret. This does not expose the API or proxy. https://cluster.ipfs.io/documentation/guides/security/";
++      };
++
+       secretFile = mkOption {
+         type = types.nullOr types.path;
+         default = null;
+@@ -111,6 +116,6 @@ in {
+         Group = cfg.group;
+       };
+     };
+-    networking.firewall.allowedTCPPorts = [ 9096 ];
++    networking.firewall.allowedTCPPorts = mkIf cfg.openSwarmPort [ 9096 ];
+   };
+ }
