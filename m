@@ -1,15 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knightos-z80e: init at 0.5.0
-Date: Sat, 17 Oct 2020 08:19:04 +0000
-Message-ID: <99288.merged.1602922744@nixpkgs.nixlore.dev>
-In-Reply-To: <99288@nixpkgs.nixlore.dev>
-References: <99288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tensorflow_2: update CUDA capabilities
+Date: Sat, 17 Oct 2020 08:20:57 +0000
+Message-ID: <99164.c710772348@nixpkgs.nixlore.dev>
+In-Reply-To: <99164@nixpkgs.nixlore.dev>
+References: <99164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99288
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99164#issuecomment-710772348
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd0e1c093b3f04154bf4c073cea3b21ed5b7fac8.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/339
