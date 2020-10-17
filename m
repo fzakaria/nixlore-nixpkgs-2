@@ -1,19 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "alunduil" <alunduil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: environment.memoryAllocator may cause crashes
-Date: Sat, 17 Oct 2020 09:51:28 +0000
-Message-ID: <100799.c710786942@nixpkgs.nixlore.dev>
-In-Reply-To: <100799@nixpkgs.nixlore.dev>
-References: <100799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs-replicate: 1.1.14 -> 1.2.0
+Date: Sat, 17 Oct 2020 09:53:32 +0000
+Message-ID: <100811.c710787277@nixpkgs.nixlore.dev>
+In-Reply-To: <100811@nixpkgs.nixlore.dev>
+References: <100811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100799#issuecomment-710786942
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100811#issuecomment-710787277
+X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/c06b4077745fe1afa3a7e3e3d4504e0bd35b414c/pkgs/development/libraries/glibc/common.nix#L237
-https://github.com/NixOS/nixpkgs/blob/c06b4077745fe1afa3a7e3e3d4504e0bd35b414c/maintainers/maintainer-list.nix#L27
-Sorry, handle != github is not obvious.
-
-If I understand correctly, https://hydra.nixos.org/build/128667841 contains this issue and will cause nixos-unstable to be broken. I changed the title to hopefully get someone to cancel the build before it hits production and breaks many systems.
+I'm not sure why the binary isn't finding the python modules any longer and when running result/bin/zfs-replicate I get an ModuleNotFoundError on the package itself.  Any assistance would be appreciated as Python isn't something I'm super familiar with any more.
