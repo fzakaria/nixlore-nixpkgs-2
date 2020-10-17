@@ -1,25 +1,59 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pynacl: 1.3.0 -> 1.4.0
-Date: Sat, 17 Oct 2020 17:56:33 +0000
-Message-ID: <100646.c711057309@nixpkgs.nixlore.dev>
-In-Reply-To: <100646@nixpkgs.nixlore.dev>
-References: <100646@nixpkgs.nixlore.dev>
+Subject: Figuring out *where* a package is marked as broken is difficult
+Date: Sat, 17 Oct 2020 17:56:40 +0000
+Message-ID: <100854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100646#issuecomment-711057309
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100854
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+**Describe the bug**
+In 0b8799ecaaf0dc6b4c11583a3c96ca5b40fcfdfb I was faced with the following error when trying to build `elisa`:
 ```
-https://github.com/NixOS/nixpkgs/pull/100646
-9 packages marked as broken and skipped:
-mlflow-server python27Packages.trackpy python37Packages.mlflow python37Packages.qasm2image python37Packages.rl-coach python37Packages.trackpy python38Packages.mlflow python38Packages.qasm2image python38Packages.trackpy
-
-52 packages failed to build:
-arion aws-sam-cli crowbar home-assistant ib-controller matrix-synapse mysql-workbench python37Packages.arviz python37Packages.caffe python37Packages.dask-glm python37Packages.dask-ml python37Packages.datashader python37Packages.dftfit python37Packages.google_cloud_bigquery python37Packages.imbalanced-learn python37Packages.imgaug python37Packages.intake python37Packages.lammps-cython python37Packages.mask-rcnn python37Packages.optuna python37Packages.patator python37Packages.pymc3 python37Packages.qiskit python37Packages.qiskit-aer python37Packages.qiskit-aqua python37Packages.qiskit-ignis python37Packages.rpy2 python37Packages.streamz python37Packages.stumpy python37Packages.tensorboardx python38Packages.caffe python38Packages.clifford python38Packages.dask-glm python38Packages.dask-ml python38Packages.dask-xgboost python38Packages.datashader python38Packages.dftfit python38Packages.google_cloud_bigquery python38Packages.imbalanced-learn python38Packages.imgaug python38Packages.intake python38Packages.lammps-cython python38Packages.mask-rcnn python38Packages.patator python38Packages.qiskit python38Packages.qiskit-aqua python38Packages.qiskit-ignis python38Packages.rpy2 python38Packages.streamz python38Packages.stumpy python38Packages.tensorboardx python38Packages.xgboost
-
-325 packages built:
-Fabric afew ansible ansible-lint ansible_2_8 ansible_2_9 apache-airflow azure-cli buildbot buildbot-full buildbot-ui cinnamon.warpinator cq-editor csvs-to-sqlite cura deja-dup dkimpy docker-compose duplicity duply dvc-with-remotes fdroidserver gnome-keysign gns3-gui gns3-server grab-site kargo magic-wormhole mailman mathlibtools mycli octoprint pwntools python27Packages.Fabric python27Packages.ansible python27Packages.authheaders python27Packages.bkcharts python27Packages.dkimpy python27Packages.docker python27Packages.drms python27Packages.duckdb python27Packages.flammkuchen python27Packages.imbalanced-learn python27Packages.mapsplotlib python27Packages.moto python27Packages.ncclient python27Packages.pandas python27Packages.paramiko python27Packages.pwntools python27Packages.pymacaroons python27Packages.pynacl python27Packages.pysftp python27Packages.pytest-ansible python27Packages.robotframework-sshlibrary python27Packages.scp python27Packages.seaborn python27Packages.sshtunnel python27Packages.vega_datasets python27Packages.vidstab python27Packages.yfinance python37Packages.Fabric python37Packages.Quandl python37Packages.acoustics python37Packages.alerta-server python37Packages.altair python37Packages.ansible python37Packages.ansible-kernel python37Packages.ansible-lint python37Packages.ansible-runner python37Packages.aplpy python37Packages.apptools python37Packages.atomman python37Packages.authheaders python37Packages.autobahn python37Packages.awkward python37Packages.batchgenerators python37Packages.bkcharts python37Packages.buildbot python37Packages.buildbot-full python37Packages.buildbot-ui python37Packages.celery python37Packages.channels python37Packages.channels-redis python37Packages.cirq python37Packages.clifford python37Packages.cnvkit python37Packages.colorcet python37Packages.csvs-to-sqlite python37Packages.cufflinks python37Packages.daphne python37Packages.dask python37Packages.dask-gateway python37Packages.dask-image python37Packages.dask-jobqueue python37Packages.dask-mpi python37Packages.dask-xgboost python37Packages.datasets python37Packages.distributed python37Packages.django-raster python37Packages.djmail python37Packages.dkimpy python37Packages.docker python37Packages.dockerspawner python37Packages.drms python37Packages.duckdb python37Packages.entrance-with-router-features python37Packages.envisage python37Packages.fastparquet python37Packages.flammkuchen python37Packages.flower python37Packages.geopandas python37Packages.glymur python37Packages.google_cloud_automl python37Packages.google_cloud_monitoring python37Packages.graspy python37Packages.heudiconv python37Packages.holoviews python37Packages.hvplot python37Packages.ibis-framework python37Packages.image-match python37Packages.imagecorruptions python37Packages.ipydatawidgets python37Packages.junos-eznc python37Packages.jupyter-repo2docker python37Packages.magic-wormhole python37Packages.magic-wormhole-mailbox-server python37Packages.mailman python37Packages.mailman-hyperkitty python37Packages.mathlibtools python37Packages.mayavi python37Packages.mesa python37Packages.moto python37Packages.nbsmoke python37Packages.ncclient python37Packages.nilearn python37Packages.nipype python37Packages.osmnx python37Packages.osmpythontools python37Packages.pandas python37Packages.paramiko python37Packages.partd python37Packages.phik python37Packages.pims python37Packages.pvlib python37Packages.pwntools python37Packages.pyarrow python37Packages.pybids python37Packages.pyfftw python37Packages.pymacaroons python37Packages.pymatgen python37Packages.pymatgen-lammps python37Packages.pynacl python37Packages.pysftp python37Packages.pytest-ansible python37Packages.python-binance python37Packages.pytrends python37Packages.pywick python37Packages.qiskit-ibmq-provider python37Packages.qiskit-terra python37Packages.robotframework-sshlibrary python37Packages.runway-python python37Packages.scikit-bio python37Packages.scikitimage python37Packages.scp python37Packages.seaborn python37Packages.sentry-sdk python37Packages.signedjson python37Packages.skorch python37Packages.sparse python37Packages.spectral-cube python37Packages.spyder-kernels_0_5 python37Packages.spyder_3 python37Packages.sshtunnel python37Packages.statsmodels python37Packages.stytra python37Packages.sumo python37Packages.sunpy python37Packages.tablib python37Packages.tensorly python37Packages.test-tube python37Packages.tiledb python37Packages.traittypes python37Packages.uproot python37Packages.uproot-methods python37Packages.vega python37Packages.vega_datasets python37Packages.vidstab python37Packages.wrf-python python37Packages.xarray python37Packages.xgboost python37Packages.yfinance python38Packages.Quandl python38Packages.acoustics python38Packages.alerta-server python38Packages.altair python38Packages.ansible-kernel python38Packages.ansible-runner python38Packages.aplpy python38Packages.apptools python38Packages.atomman python38Packages.authheaders python38Packages.autobahn python38Packages.awkward python38Packages.batchgenerators python38Packages.bkcharts python38Packages.celery python38Packages.channels python38Packages.channels-redis python38Packages.cirq python38Packages.cnvkit python38Packages.colorcet python38Packages.cufflinks python38Packages.daphne python38Packages.dask python38Packages.dask-gateway python38Packages.dask-image python38Packages.dask-jobqueue python38Packages.dask-mpi python38Packages.datasets python38Packages.distributed python38Packages.django-raster python38Packages.djmail python38Packages.docker python38Packages.dockerspawner python38Packages.drms python38Packages.duckdb python38Packages.entrance-with-router-features python38Packages.envisage python38Packages.fastparquet python38Packages.flammkuchen python38Packages.flower python38Packages.geopandas python38Packages.glymur python38Packages.google_cloud_automl python38Packages.google_cloud_monitoring python38Packages.graspy python38Packages.holoviews python38Packages.hvplot python38Packages.image-match python38Packages.imagecorruptions python38Packages.ipydatawidgets python38Packages.junos-eznc python38Packages.jupyter-repo2docker python38Packages.magic-wormhole-mailbox-server python38Packages.mailman python38Packages.mailman-hyperkitty python38Packages.mayavi python38Packages.mesa python38Packages.moto python38Packages.nbsmoke python38Packages.ncclient python38Packages.nilearn python38Packages.nipype python38Packages.osmnx python38Packages.osmpythontools python38Packages.pandas python38Packages.paramiko python38Packages.partd python38Packages.phik python38Packages.pims python38Packages.pvlib python38Packages.pyarrow python38Packages.pybids python38Packages.pyfftw python38Packages.pymacaroons python38Packages.pymatgen python38Packages.pymatgen-lammps python38Packages.pynacl python38Packages.pysftp python38Packages.pytest-ansible python38Packages.python-binance python38Packages.pytrends python38Packages.pywick python38Packages.qiskit-aer python38Packages.qiskit-ibmq-provider python38Packages.qiskit-terra python38Packages.robotframework-sshlibrary python38Packages.runway-python python38Packages.scikit-bio python38Packages.scikitimage python38Packages.scp python38Packages.seaborn python38Packages.sentry-sdk python38Packages.signedjson python38Packages.skorch python38Packages.sparse python38Packages.spectral-cube python38Packages.spyder-kernels_0_5 python38Packages.spyder_3 python38Packages.sshtunnel python38Packages.statsmodels python38Packages.stytra python38Packages.sumo python38Packages.sunpy python38Packages.tablib python38Packages.tensorly python38Packages.test-tube python38Packages.tiledb python38Packages.traittypes python38Packages.uproot python38Packages.uproot-methods python38Packages.vega python38Packages.vega_datasets python38Packages.vidstab python38Packages.wrf-python python38Packages.xarray python38Packages.yfinance remarkable-mouse run-scaled sourcehut.buildsrht sourcehut.dispatchsrht sourcehut.gitsrht sourcehut.hgsrht sourcehut.hubsrht sourcehut.listssrht sourcehut.mansrht sourcehut.metasrht sourcehut.pastesrht sourcehut.todosrht streamlit tebreak truvari visidata vorta xpra
+$ nix run -f . elisa
+error: Package ‘breeze-qt5-5.18.5’ in /opt/exp/nixpkgs/pkgs/desktops/plasma-5/default.nix:96 is marked as broken, refusing to evaluate.
 ```
+However, nothing in `pkgs/desktops/plasma-5/breeze-qt5.nix` suggests that `breeze-qt5` is marked as broken. I looked in the "obvious" places, (e.g. `all-packages.nix`, `pkgs/desktops/plasma-5/default.nix`) yet have been utterly unable to locate the `broken` declaration in question. Presumably there is something somewhere which *does* mark it as broken. However, I haven't the slightest idea how one would find it.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Try building a broken derivation
+2. Encounter error
+3. Try in vain to find the `broken` attribute
+
+**Expected behavior**
+
+The error should tell you the source location of the `broken` attribute.
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.8.14, NixOS, 20.09beta1057.0b8799ecaaf (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-20.09beta1057.0b8799ecaaf, nixpkgs-20.09beta1057.0b8799ecaaf"`
+ - channels(ben): `"nixpkgs-20.09beta1083.51aaa3fa1b6, nixpkgs-20_03-20.03.3122.ff6fda61600, nixpkgs-unstable-21.03pre246624.cfed29bfcb2, nixos-18.09-18.09.2574.a7e559a5504"`
+ - nixpkgs: `/home/ben/.nix-defexpr/channels/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/100854
