@@ -1,36 +1,37 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] singularity: 3.6.2 -> 3.6.4
-Date: Sat, 17 Oct 2020 22:30:10 +0000
-Message-ID: <100896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] singularity: 3.6.3 -> 3.6.4
+Date: Sat, 17 Oct 2020 22:30:11 +0000
+Message-ID: <100896.patch.7aa0ff7dfd3b@nixpkgs.nixlore.dev>
+In-Reply-To: <100896@nixpkgs.nixlore.dev>
+References: <100896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100896/commits/7aa0ff7dfd3bca1dd076231ca3b20716848cae53
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addresses CVEs, resolves #99853:
-
-- CVE-2020-25039
-- CVE-2020-25040
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Important security release addressing CVE-2020-15229.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100896
-base-commit: fc8ed1f7c698886178ac82b0837f529a4570ac19
+ pkgs/applications/virtualization/singularity/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/singularity/default.nix b/pkgs/applications/virtualization/singularity/default.nix
+index bfa0e0e54469..526c2242c48e 100644
+--- a/pkgs/applications/virtualization/singularity/default.nix
++++ b/pkgs/applications/virtualization/singularity/default.nix
+@@ -18,11 +18,11 @@ with lib;
+ 
+ buildGoPackage rec {
+   pname = "singularity";
+-  version = "3.6.2";
++  version = "3.6.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/hpcng/singularity/releases/download/v${version}/singularity-${version}.tar.gz";
+-    sha256 = "16sd08bfa2b1qgpnd3q6k7glw0w1wyrqyf47fz2220yafrryrmyz";
++    sha256 = "17z7v7pjq1ibl64ir4h183sp58v2x7iv6dn6imnnhkdvss0kl8vi";
+   };
+ 
+   goPackagePath = "github.com/sylabs/singularity";
