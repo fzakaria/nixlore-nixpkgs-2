@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: Do not remove headers while proxying
-Date: Sun, 18 Oct 2020 13:52:51 +0000
-Message-ID: <100708.merged.1603029171@nixpkgs.nixlore.dev>
-In-Reply-To: <100708@nixpkgs.nixlore.dev>
-References: <100708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.75.1 -> 0.76.5
+Date: Sun, 18 Oct 2020 13:53:21 +0000
+Message-ID: <100971.merged.1603029201@nixpkgs.nixlore.dev>
+In-Reply-To: <100971@nixpkgs.nixlore.dev>
+References: <100971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100708
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100971
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4baba1725279eec9de8d7234ca0fd868ad02decc.
+Merged into master as 6572e341fb597c6a9a822a9c24e0ae34e025f084.
