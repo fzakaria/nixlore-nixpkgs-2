@@ -1,34 +1,35 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] validatePkgConfig: fix variable scope
-Date: Sun, 18 Oct 2020 12:02:49 +0000
-Message-ID: <100964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] validatePkgConfig: fix variable scope
+Date: Sun, 18 Oct 2020 12:02:50 +0000
+Message-ID: <100964.patch.48a20e93378c@nixpkgs.nixlore.dev>
+In-Reply-To: <100964@nixpkgs.nixlore.dev>
+References: <100964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100964/commits/48a20e93378c87a9f71ff1ded28623e4a4082322
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 validatePkgConfig failed due to a wrong variable scope, as reported in
 issue #100834. This change corrects the variable scoping.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100964
-base-commit: 7c4305be84ae74499e1ddd9b8e97bcaaf6da0f7d
+ pkgs/build-support/setup-hooks/validate-pkg-config.sh | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/setup-hooks/validate-pkg-config.sh b/pkgs/build-support/setup-hooks/validate-pkg-config.sh
+index 54fc9cc122ca..ada1b56760d6 100644
+--- a/pkgs/build-support/setup-hooks/validate-pkg-config.sh
++++ b/pkgs/build-support/setup-hooks/validate-pkg-config.sh
+@@ -3,9 +3,8 @@
+ fixupOutputHooks+=(_validatePkgConfig)
+ 
+ _validatePkgConfig() {
++    local bail=0
+     for pc in $(find "$prefix" -name '*.pc'); do
+-        local bail=0
+-
+         # Do not fail immediately. It's nice to see all errors when
+         # there are multiple pkgconfig files.
+         if ! pkg-config --validate "$pc"; then
