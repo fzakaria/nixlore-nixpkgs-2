@@ -1,34 +1,39 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcec: 4.0.5 -> 4.0.7
-Date: Sun, 18 Oct 2020 20:30:03 +0000
-Message-ID: <101032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcec: 4.0.5 -> 4.0.7
+Date: Sun, 18 Oct 2020 20:30:04 +0000
+Message-ID: <101032.patch.51966f6aed4a@nixpkgs.nixlore.dev>
+In-Reply-To: <101032@nixpkgs.nixlore.dev>
+References: <101032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101032/commits/51966f6aed4a92cef3033285bc327cba51691598
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump: https://github.com/Pulse-Eight/libcec/releases/tag/libcec-4.0.7
-
-`libcec` versions above `4.x` aren't compatible with the current version of `kodi` so we keep this on the `4.x` branch for now.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101032
-base-commit: 3081122b00248333bd25c8ab78414fa9166b789b
+ pkgs/development/libraries/libcec/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libcec/default.nix b/pkgs/development/libraries/libcec/default.nix
+index a1c2967dde73..792d899333e0 100644
+--- a/pkgs/development/libraries/libcec/default.nix
++++ b/pkgs/development/libraries/libcec/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, cmake, pkgconfig, udev, libcec_platform, libraspberrypi ? null }:
+ 
+-let version = "4.0.5"; in
++let version = "4.0.7"; in
+ 
+ stdenv.mkDerivation {
+   pname = "libcec";
+@@ -8,7 +8,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://github.com/Pulse-Eight/libcec/archive/libcec-${version}.tar.gz";
+-    sha256 = "0hvp33mq0kg544hw20aq3vy5lxf5zid6gxm3qdga7wxw1r1lkmz4";
++    sha256 = "0nii8qh3qrn92g8x3canj4glb2bjn6gc1p3f6hfp59ckd4vjrndw";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig cmake ];
