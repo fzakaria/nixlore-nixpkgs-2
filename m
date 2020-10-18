@@ -1,93 +1,124 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.gremlinpython: init at 3.4.8
-Date: Sun, 18 Oct 2020 15:34:48 +0000
-Message-ID: <100989.patch.14b0dfd2fc09@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.cassandra-driver: fix build & tests
+Date: Sun, 18 Oct 2020 15:34:49 +0000
+Message-ID: <100989.patch.04a96e3c8b92@nixpkgs.nixlore.dev>
 In-Reply-To: <100989@nixpkgs.nixlore.dev>
 References: <100989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100989/commits/14b0dfd2fc09ccf1f3d786764a2d19a60df47d2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100989/commits/04a96e3c8b92a7beb488fb39b0ac830d7523679f
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gremlinpython/default.nix  | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/gremlinpython/default.nix
+ .../cassandra-driver/default.nix              | 70 ++++++++++++++-----
+ 1 file changed, 54 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gremlinpython/default.nix b/pkgs/development/python-modules/gremlinpython/default.nix
-new file mode 100644
-index 000000000000..97d169283b23
---- /dev/null
-+++ b/pkgs/development/python-modules/gremlinpython/default.nix
-@@ -0,0 +1,54 @@
+diff --git a/pkgs/development/python-modules/cassandra-driver/default.nix b/pkgs/development/python-modules/cassandra-driver/default.nix
+index e1cb9f211bc2..215b3b7ac6c2 100644
+--- a/pkgs/development/python-modules/cassandra-driver/default.nix
++++ b/pkgs/development/python-modules/cassandra-driver/default.nix
+@@ -1,47 +1,85 @@
+-{ lib, buildPythonPackage, fetchPypi, python, pythonOlder
 +{ stdenv, lib, buildPythonPackage, fetchFromGitHub, python, pythonOlder
-+, pytestCheckHook, pyhamcrest, pytestrunner, pytest
-+, six, isodate, tornado, aenum, radish-bdd, mock
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "gremlinpython";
-+  version = "3.4.8";
-+
+ , cython
+ , eventlet
+ , futures
++, iana-etc
++, geomet
+ , libev
+ , mock
+ , nose
+-, pytest
++, pytestCheckHook
+ , pytz
+ , pyyaml
+ , scales
+ , six
+ , sure
++, gremlinpython
++, gevent
++, twisted
++, libredirect
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "cassandra-driver";
+   version = "3.24.0";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "83ec8d9a5827ee44bb1c0601a63696a8a9086beaf0151c8255556299246081bd";
 +  # pypi tarball doesn't include tests
 +  src = fetchFromGitHub {
-+    owner = "apache";
-+    repo = "tinkerpop";
++    owner = "datastax";
++    repo = "python-driver";
 +    rev = version;
-+    sha256 = "0kcyhfxz7z4f8i64gig8q1q9dhy24cprbh63vwsdiwryg74q4chl";
-+  };
-+  sourceRoot = "source/gremlin-python/src/main/jython";
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace 'tornado>=4.4.1,<6.0' 'tornado' \
-+      --replace 'PyHamcrest>=1.9.0,<2.0.0' 'PyHamcrest' \
-+      --replace 'radish-bdd==0.8.6' 'radish-bdd' \
-+      --replace 'mock>=3.0.5,<4.0.0' 'mock' \
-+      --replace 'pytest>=4.6.4,<5.0.0' 'pytest'
++    sha256 = "1rr69hly5q810xpn8rkzxwzlq55wxxp7kwki9vfri3gh674d2wip";
+   };
+ 
+   nativeBuildInputs = [ cython ];
+   buildInputs = [ libev ];
+-  propagatedBuildInputs = [ six ]
++  propagatedBuildInputs = [ six geomet ]
+     ++ lib.optionals (pythonOlder "3.4") [ futures ];
+ 
+-  checkInputs = [ eventlet mock nose pytest pytz pyyaml sure ];
+-
+-  # ignore test files which try to do socket.getprotocolname('tcp')
+-  # as it fails in sandbox mode due to lack of a /etc/protocols file
+-  checkPhase = ''
+-    pytest tests/unit \
+-      --ignore=tests/unit/io/test_libevreactor.py \
+-      --ignore=tests/unit/io/test_eventletreactor.py \
+-      --ignore=tests/unit/io/test_asyncorereactor.py
++  # Make /etc/protocols accessible to allow socket.getprotobyname('tcp') in sandbox,
++  # also /etc/resolv.conf is referenced by some tests
++  preCheck = (stdenv.lib.optionalString stdenv.isLinux ''
++    echo "nameserver 127.0.0.1" > resolv.conf
++    export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/resolv.conf=$(realpath resolv.conf)
++    export LD_PRELOAD=${libredirect}/lib/libredirect.so
++  '') + ''
++    # increase tolerance for time-based test
++    substituteInPlace tests/unit/io/utils.py --replace 'delta=.15' 'delta=.3'
 +  '';
-+
-+  nativeBuildInputs = [ pytestrunner ];  # simply to placate requirements
-+  propagatedBuildInputs = [ six isodate tornado aenum ];
-+
-+  checkInputs = [ pytestCheckHook pyhamcrest radish-bdd mock ];
-+
-+  # disable custom pytest report generation
-+  preCheck = ''
-+    substituteInPlace setup.cfg --replace 'addopts' '#addopts'
-+  '';
-+
-+  # many tests expect a running tinkerpop server
-+  pytestFlagsArray = [
-+    "--ignore=tests/driver/test_client.py"
-+    "--ignore=tests/driver/test_driver_remote_connection.py"
-+    "--ignore=tests/driver/test_driver_remote_connection_threaded.py"
-+    "--ignore=tests/process/test_dsl.py"
-+    "--ignore=tests/structure/io/test_functionalityio.py"
-+    # disabledTests doesn't quite allow us to be precise enough for this
-+    "-k 'not (TestFunctionalGraphSONIO and (test_timestamp or test_datetime or test_uuid))'"
++  postCheck = ''
++    unset NIX_REDIRECTS LD_PRELOAD
+   '';
+ 
++  checkInputs = [
++    pytestCheckHook
++    eventlet
++    mock
++    nose
++    pytz
++    pyyaml
++    sure
++    scales
++    gremlinpython
++    gevent
++    twisted
 +  ];
 +
-+  meta = with lib; {
-+    description = "Gremlin-Python implements Gremlin, the graph traversal language of Apache TinkerPop, within the Python language";
-+    homepage = "https://tinkerpop.apache.org/";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ turion ris ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d30d91485dcb..3d584fac2149 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2787,6 +2787,8 @@ in {
- 
-   grequests = callPackage ../development/python-modules/grequests { };
- 
-+  gremlinpython = callPackage ../development/python-modules/gremlinpython { };
++  pytestFlagsArray = [
++    "tests/unit"
++    # requires puresasl
++    "--ignore=tests/unit/advanced/test_auth.py"
++  ];
++  disabledTests = [
++    # doesn't seem to be intended to be run directly
++    "_PoolTests"
++    # attempts to make connection to localhost
++    "test_connection_initialization"
++  ];
 +
-   grib-api = disabledIf (!isPy27) (toPythonModule (pkgs.grib-api.override {
-     enablePython = true;
-     pythonPackages = self;
+   meta = with lib; {
+     description = "A Python client driver for Apache Cassandra";
+     homepage = "http://datastax.github.io/python-driver";
+     license = licenses.asl20;
+-    broken = true; # geomet doesn't exist
++    maintainers = with maintainers; [ turion ris ];
+   };
+ }
