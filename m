@@ -1,38 +1,31 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] konquest: use qtquickcontrols2
-Date: Sun, 18 Oct 2020 19:51:20 +0000
-Message-ID: <101027.patch.a2937f322b9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] konquest: expose kdeApplication
+Date: Sun, 18 Oct 2020 19:51:21 +0000
+Message-ID: <101027.patch.ae346ff9793d@nixpkgs.nixlore.dev>
 In-Reply-To: <101027@nixpkgs.nixlore.dev>
 References: <101027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101027/commits/a2937f322b9fadae149cf44b2641afe706e209df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101027/commits/ae346ff9793d16e9322da848ace5e0fc36e26097
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/konquest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/kde/konquest.nix b/pkgs/applications/kde/konquest.nix
-index cfef018de6cc..54a692a0efd4 100644
---- a/pkgs/applications/kde/konquest.nix
-+++ b/pkgs/applications/kde/konquest.nix
-@@ -4,13 +4,13 @@
- , kdoctools
- , kdelibs4support
- , libkdegames
--, qtquickcontrols
-+, qtquickcontrols2
- }:
- 
- mkDerivation {
-   name = "konquest";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
--  buildInputs = [ kdelibs4support libkdegames qtquickcontrols ];
-+  buildInputs = [ kdelibs4support libkdegames qtquickcontrols2 ];
-   meta = {
-     license = with lib.licenses; [ gpl2 ];
-     maintainers = with lib.maintainers; [ lheckemann ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2fa3e2ce7d33..ae05c66fe248 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21371,7 +21371,7 @@ in
+           klettres klines
+           kmag kmines kmix kmplot
+           knavalbattle knetwalk knights
+-          kollision kolourpaint kompare konsole
++          kollision kolourpaint kompare konsole konquest
+           krdc kreversi krfb
+           kshisen ksquares ksystemlog
+           kteatime ktimer ktouch kturtle
