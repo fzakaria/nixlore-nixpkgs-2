@@ -1,33 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] MIDIVisualizer: 5.1 -> 5.2
-Date: Sun, 18 Oct 2020 16:54:41 +0000
-Message-ID: <101006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] MIDIVisualizer: 5.1 -> 5.2
+Date: Sun, 18 Oct 2020 16:54:42 +0000
+Message-ID: <101006.patch.1863f9b9cd01@nixpkgs.nixlore.dev>
+In-Reply-To: <101006@nixpkgs.nixlore.dev>
+References: <101006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101006/commits/1863f9b9cd01388ee87da62e3371f5c3d137928a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update failed in https://r.ryantm.com/log/2020-10-17.log for no apparent reason.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101006
-base-commit: 8310b5a38817d6f244c88d936776f323b7fd7522
+ pkgs/applications/audio/midi-visualizer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/midi-visualizer/default.nix b/pkgs/applications/audio/midi-visualizer/default.nix
+index c66771be1c9d..64c0cae7a648 100644
+--- a/pkgs/applications/audio/midi-visualizer/default.nix
++++ b/pkgs/applications/audio/midi-visualizer/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "MIDIVisualizer";
+-  version = "5.1";
++  version = "5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "kosua20";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1fjlfa0qjpnjxl3bx5cq3dkswv9wihxmgfpkjijqp7kvf3q127rq";
++    sha256 = "19z8m6clirz8kwfjp0z1j69fjfna8ar7hkgqnlm3lrc84gyx2rpf";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config makeWrapper];
