@@ -1,21 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.libsass: init at 0.20.1
-Date: Sun, 18 Oct 2020 09:55:46 +0000
-Message-ID: <100521.rc507069523@nixpkgs.nixlore.dev>
-In-Reply-To: <100521.rc506967174@nixpkgs.nixlore.dev>
-References: <100521@nixpkgs.nixlore.dev> <100521.rc506967174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] unbound: 1.11.0 -> 1.12.0
+Date: Sun, 18 Oct 2020 09:59:08 +0000
+Message-ID: <100058.merged.1603015148@nixpkgs.nixlore.dev>
+In-Reply-To: <100058@nixpkgs.nixlore.dev>
+References: <100058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100521#discussion_r507069523
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100058
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libsass/default.nix b/pkgs/development/python-modules/libsass/default.nix
-> @@ -0,0 +1,38 @@
-> +{ lib, pythonPackages, fetchFromGitHub, libsass, six }:
-> +
-> +pythonPackages.buildPythonPackage rec {
-
-I used an application file outside of pythonmodules as a template. Thanks.
+Merged into staging as a6d8c4ff33678415b23132322d965acddf935b05.
