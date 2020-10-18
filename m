@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exoscale-cli: 1.17.0 -> 1.19.0
-Date: Sun, 18 Oct 2020 04:25:25 +0000
-Message-ID: <100924.patch.b4387e97113f@nixpkgs.nixlore.dev>
-In-Reply-To: <100924@nixpkgs.nixlore.dev>
-References: <100924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tangram: init at 1.3.1
+Date: Sun, 18 Oct 2020 04:40:01 +0000
+Message-ID: <100912.c711115725@nixpkgs.nixlore.dev>
+In-Reply-To: <100912@nixpkgs.nixlore.dev>
+References: <100912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100924/commits/b4387e97113fff53f2c648afada835d1930a4c61
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100912#issuecomment-711115725
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/exoscale-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@jtojnar gave that a go, it builds if I exclude `wrapGApp "$file"`, but it still does not run.
 
-diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
-index 41fc026092db..e131389aa84f 100644
---- a/pkgs/tools/admin/exoscale-cli/default.nix
-+++ b/pkgs/tools/admin/exoscale-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "exoscale-cli";
--  version = "1.17.0";
-+  version = "1.19.0";
- 
-   src = fetchFromGitHub {
-     owner  = "exoscale";
-     repo   = "cli";
-     rev    = "v${version}";
--    sha256 = "01bll978dis8pqvgrbigzgszkx3kjm6acrw44z6j7algw3an352r";
-+    sha256 = "05j9bwg8ph3xysd3rvykfznzs476w6wi6hj4mfg7jzw5r23ddc7k";
-   };
- 
-   goPackagePath = "github.com/exoscale/cli";
+With `wrapGApp` I get: `Builder called die: Cannot wrap '/nix/store/kckv4zfhzp9h1nyyklazdnz7a4xhjiaa-tangram-1.3.1/share/Tangram/re.sonny.Tangram.data.gresource' because it is not an executable file`.
+
+When I leave `wrapGApp` out it builds, but I get this when I run it:
+```
+❯ result/bin/re.sonny.Tangram     
+(.re.sonny.Tangram-wrapped:11449): Gjs-WARNING **: 21:37:56.568: JS ERROR: ImportError: No JS module 'main' found in search path
+start@resource:///org/gnome/gjs/modules/script/package.js:206:5
+@/nix/store/rhbnkf6swgqmx23nyqng6r39x4ykahjf-tangram-1.3.1/bin/.re.sonny.Tangram-wrapped:2:17
+
+(.re.sonny.Tangram-wrapped:11449): Gjs-CRITICAL **: 21:37:56.568: Script /nix/store/rhbnkf6swgqmx23nyqng6r39x4ykahjf-tangram-1.3.1/bin/.re.sonny.Tangram-wrapped threw an exception
+```
