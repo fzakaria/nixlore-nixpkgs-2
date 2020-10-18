@@ -1,23 +1,28 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.hydrus: init at 413
-Date: Sun, 18 Oct 2020 22:29:10 +0000
-Message-ID: <101034.rc507227769@nixpkgs.nixlore.dev>
-In-Reply-To: <101034.rc507223845@nixpkgs.nixlore.dev>
-References: <101034@nixpkgs.nixlore.dev> <101034.rc507223845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] pythonPackages.pymc3: fix build, init pythonPackages.fastprogress at 1.0.0
+Date: Sun, 18 Oct 2020 22:30:20 +0000
+Message-ID: <100955.c711433545@nixpkgs.nixlore.dev>
+In-Reply-To: <100955@nixpkgs.nixlore.dev>
+References: <100955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101034#discussion_r507227769
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100955#issuecomment-711433545
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -2796,6 +2796,13 @@ in {
->  
->    hydra-check = callPackage ../development/python-modules/hydra-check { };
->  
-> +  hydrus = pkgs.libsForQt5.callPackage ../development/python-modules/hydrus {
+Result of `nixpkgs-review pr 100955` [1](https://github.com/Mic92/nixpkgs-review)
 
-I was wondering the same thing.
-Wasn't sure if it would be better under there or `servers`, etc.
+  10 packages built:
+
+- python27Packages.Lasagne
+- python27Packages.Theano (python27Packages.TheanoWithoutCuda)
+- python27Packages.TheanoWithCuda
+- python37Packages.Theano (python37Packages.TheanoWithoutCuda)
+- python37Packages.TheanoWithCuda
+- python37Packages.fastprogress
+- python37Packages.pymc3
+- python38Packages.Theano (python38Packages.TheanoWithoutCuda)
+- python38Packages.TheanoWithCuda
+- python38Packages.fastprogress
