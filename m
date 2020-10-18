@@ -1,39 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpac: 1.0.0 -> 1.0.1
-Date: Sun, 18 Oct 2020 10:37:02 +0000
-Message-ID: <100954.patch.c95d752b4899@nixpkgs.nixlore.dev>
-In-Reply-To: <100954@nixpkgs.nixlore.dev>
-References: <100954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.09] pythonPackages.pymc3: fix build, init pythonPackages.fastprogress at 1.0.0
+Date: Sun, 18 Oct 2020 10:37:41 +0000
+Message-ID: <100955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100954/commits/c95d752b4899dd277fdd3f0d9449490dea34f336
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100955
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/gpac/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+ZHF: #97479
 
-diff --git a/pkgs/applications/video/gpac/default.nix b/pkgs/applications/video/gpac/default.nix
-index 4fcff75f0956..aa66155d17ac 100644
---- a/pkgs/applications/video/gpac/default.nix
-+++ b/pkgs/applications/video/gpac/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, pkgconfig, zlib }:
- 
- stdenv.mkDerivation rec {
--  version = "1.0.0";
-+  version = "1.0.1";
-   pname = "gpac";
- 
-   src = fetchFromGitHub {
-     owner = "gpac";
-     repo = "gpac";
-     rev = "v${version}";
--    sha256 = "11jrklaahhdfqhci7f3lzv8wchh9bc91rg6w8ibh6varrk692vsb";
-+    sha256 = "0gj46jpprfqv3wyagblv3a52chbplyzhvpra66v63czjibqsslm5";
-   };
- 
-   postPatch = ''
+This is a modified & combined backport of #99587 and #100867.
+
+Because 20.09 is missing #97597 and #93560 (and I think including them at this stage might be a bit risky), importing/using `theano` from within a nix build environment (i.e. with `NIX_ENFORCE_PURITY=1`) will only succeed if the tmpdir used is actually literally `/tmp`, which you can't really do from a sandboxed build. So this uses `libredirect` to convince the compiler wrapper we are actually working with `/tmp`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100955
+base-commit: 43e8ec412fdf428ef32c8d56939c99dd48254c49
