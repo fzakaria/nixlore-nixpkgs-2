@@ -1,42 +1,31 @@
-From: "Jon" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Revert "linuxPackages.nvidia_x11.persistenced: fix build"
-Date: Sun, 18 Oct 2020 18:32:50 +0000
-Message-ID: <101017.patch.76a870c9272e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/nvidia: fix optionals usage
+Date: Sun, 18 Oct 2020 18:32:51 +0000
+Message-ID: <101017.patch.5a855e74c12b@nixpkgs.nixlore.dev>
 In-Reply-To: <101017@nixpkgs.nixlore.dev>
 References: <101017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101017/commits/76a870c9272e988d66e112a093b2e65c7edd51bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101017/commits/5a855e74c12bd6c232653b1f17742273826885cc
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit f98219c519d08d10470b031855fb616d95e95d6c.
 ---
- pkgs/os-specific/linux/nvidia-x11/persistenced.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ nixos/modules/hardware/video/nvidia.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-index d528512a4509..ff2792ac315d 100644
---- a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-@@ -1,6 +1,6 @@
- nvidia_x11: sha256:
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index 6c2d747ee859..d1cf7d05c1b8 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -235,7 +235,7 @@ in
+     hardware.opengl.extraPackages32 = optional offloadCfg.enable nvidia_libs32;
  
--{ stdenv, fetchFromGitHub, m4, pkg-config, libtirpc }:
-+{ stdenv, fetchFromGitHub, m4 }:
+     environment.systemPackages = [ nvidia_x11.bin nvidia_x11.settings ]
+-      ++ optional nvidiaPersistencedEnabled [ nvidia_x11.persistenced ];
++      ++ optionals nvidiaPersistencedEnabled [ nvidia_x11.persistenced ];
  
- stdenv.mkDerivation rec {
-   pname = "nvidia-persistenced";
-@@ -13,9 +13,7 @@ stdenv.mkDerivation rec {
-     inherit sha256;
-   };
- 
--  nativeBuildInputs = [ m4 pkg-config ];
--
--  buildInputs = [ libtirpc ];
-+  nativeBuildInputs = [ m4 ];
- 
-   installFlags = [ "PREFIX=$(out)" ];
+     systemd.packages = optional cfg.powerManagement.enable nvidia_x11.out;
  
