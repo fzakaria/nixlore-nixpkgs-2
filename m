@@ -1,42 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] croc: 8.5.0 -> 8.5.1
-Date: Sun, 18 Oct 2020 01:20:41 +0000
-Message-ID: <100909.patch.137a90614898@nixpkgs.nixlore.dev>
-In-Reply-To: <100909@nixpkgs.nixlore.dev>
-References: <100909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp: 20200225.2 -> 20200923.1
+Date: Sun, 18 Oct 2020 01:38:31 +0000
+Message-ID: <100827.c711104050@nixpkgs.nixlore.dev>
+In-Reply-To: <100827@nixpkgs.nixlore.dev>
+References: <100827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100909/commits/137a90614898016be0d05f60c3637ce9fa87afa9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100827#issuecomment-711104050
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/croc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The [or-tools 8.0 release notes](https://github.com/google/or-tools/releases/tag/v8.0) call out that or-tools now requires abseil-cpp to be built in C++17 mode, and I’ve empirically confirmed that this is needed.
 
-diff --git a/pkgs/tools/networking/croc/default.nix b/pkgs/tools/networking/croc/default.nix
-index 97da6497c6b6..1211ff14da45 100644
---- a/pkgs/tools/networking/croc/default.nix
-+++ b/pkgs/tools/networking/croc/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "croc";
--  version = "8.5.0";
-+  version = "8.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "schollz";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0c8gj4fv5q8zl48lfvw06rxng2scgivb6zls136kxq5f2fb2dyk5";
-+    sha256 = "1b0bcqgvlalgz82s1dnq7lkmwvznc5vnh27al9j1dqg4hx97md2j";
-   };
- 
--  vendorSha256 = "0cgvbwxscmqjzva0bp5sqb4hnvk2ww50yqw34iya5lk2db9vn3ha";
-+  vendorSha256 = "15bis2hssk7x2r0m728l1rmbl8nl5p4kzdf5382bcs8p3hscp0gl";
- 
-   doCheck = false;
- 
+```diff
+--- a/pkgs/development/libraries/abseil-cpp/default.nix
++++ b/pkgs/development/libraries/abseil-cpp/default.nix
+@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
+
+   nativeBuildInputs = [ cmake ];
+
++  cmakeFlags = [ "-DCMAKE_CXX_STANDARD=17" ];
++
+   meta = with stdenv.lib; {
+     description = "An open-source collection of C++ code designed to augment the C++ standard library";
+     homepage = "https://abseil.io/";
+```
+
+We’ll need to check if this will work for other abseil-cpp dependents, or if we need to make this a parameter…
