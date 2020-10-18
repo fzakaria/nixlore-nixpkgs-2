@@ -1,42 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.75.1 -> 0.76.5
-Date: Sun, 18 Oct 2020 12:57:45 +0000
-Message-ID: <100971.patch.a8d6b961d891@nixpkgs.nixlore.dev>
-In-Reply-To: <100971@nixpkgs.nixlore.dev>
-References: <100971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerbera: 1.6.1 -> 1.6.4
+Date: Sun, 18 Oct 2020 12:59:20 +0000
+Message-ID: <100943.merged.1603025960@nixpkgs.nixlore.dev>
+In-Reply-To: <100943@nixpkgs.nixlore.dev>
+References: <100943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100971/commits/a8d6b961d891e563710e909667c766e94f2761ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100943
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hugo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index 37965fd6e3ee..2707a481c733 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "hugo";
--  version = "0.75.1";
-+  version = "0.76.5";
- 
-   src = fetchFromGitHub {
-     owner = "gohugoio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1c3l3q2xkibl1lz2mbvhgj94s6d9g5nakhpzj252s3m3cgk4w5wh";
-+    sha256 = "0p7zz9cif1vihhs21nvh4n3y1p2cwpga59rilpam7yvza4nzx7ay";
-   };
- 
--  vendorSha256 = "0gdd8fqd4mwg69wj8dxmm5wh1pjhdc189l2gy6njgpmwh93xbvdg";
-+  vendorSha256 = "0kiqy8n2df52gsgsbmr96rph8lpnw06g622123hlwk7kqg0z9ifh";
- 
-   doCheck = false;
- 
+Merged into master as b6e95866c312dd47b19c95875a24dd69968cc9ea.
