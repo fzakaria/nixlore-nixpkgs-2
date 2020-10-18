@@ -1,34 +1,27 @@
-From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: There isn't a clear canonical way to refer to a specific package version.
-Date: Fri, 16 Oct 2020 12:29:51 +0000
-Message-ID: <93327.c710015814@nixpkgs.nixlore.dev>
-In-Reply-To: <93327@nixpkgs.nixlore.dev>
-References: <93327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mopidy-local: init at 3.1.1
+Date: Sun, 18 Oct 2020 00:58:28 +0000
+Message-ID: <93400.rc507001175@nixpkgs.nixlore.dev>
+In-Reply-To: <93400.patch.7565d00a7c18@nixpkgs.nixlore.dev>
+References: <93400@nixpkgs.nixlore.dev> <93400.patch.7565d00a7c18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93327#issuecomment-710015814
-X-GitHub-Login: jeff-hykin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93400#discussion_r507001175
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the info and support @rsynnest.
+> diff --git a/pkgs/applications/audio/mopidy/local.nix b/pkgs/applications/audio/mopidy/local.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  propagatedBuildInputs = [
+> +    mopidy
+> +    python3Packages.uritools
+> +  ];
+> +
+> +  checkInputs = [
+> +    python3Packages.pytest
+> +  ];
 
-And as an update for the issue on hand. I think I do have the pieces to build a search tool, but currently not the time to build a finished product.
-
-For others interested the pseudo code would be something like:
-- git clone nixpkgs
-- use git to list every commit
-`git log --format="%H" | cat`
-- use this command to list all packages + versions for a particular commit
-`nix-env -f nixpkgs=https://github.com/NixOS/nixpkgs/archive/${COMMIT_HASH}.tar.gz -q --attr-path --available`
-- iterate through all commits
-
-Ideally the `--json --meta` would be used in that nix-env command but it fails on mac with 
-```
-error: assertion (stdenv).isLinux failed at /nix/store/x0q87hvyab6431g84iswgr92qz5wngaw-nixpkgs-20.09pre240426.f9567594d5a/nixpkgs/pkgs/os-specific/linux/kernel/generic.nix:61:1
-```
-
-That part is easy, (slow and huge, but easy). I made a node.js script [here](https://github.com/jeff-hykin/nix-version/blob/master/build.js) that works.
-
-The harder part will be the github action hook and creating a central place to search this information from.
+I think its preferable to use `pytestCheckHook` over `pytest`.
