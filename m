@@ -1,17 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: Do not remove headers while proxying
-Date: Sun, 18 Oct 2020 00:18:47 +0000
-Message-ID: <100708.c711097256@nixpkgs.nixlore.dev>
-In-Reply-To: <100708@nixpkgs.nixlore.dev>
-References: <100708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amass: 3.10.3 -> 3.10.5
+Date: Sun, 18 Oct 2020 00:20:31 +0000
+Message-ID: <100840.r511023567@nixpkgs.nixlore.dev>
+In-Reply-To: <100840@nixpkgs.nixlore.dev>
+References: <100840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100708#issuecomment-711097256
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100840#pullrequestreview-511023567
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, a client could tell the server that it accepts a certain encoding, but what would never reach the upstream. Why would an upstream application then use compression?
+Approved.
 
-I'm not an nginx expert, but couldn't nginx handle the `Accept-Encoding` header itself and that is why we decide not to pass it to the upstream?
+LGTM
+
+Result of nixpkgs-review pr 100840 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- amass
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
