@@ -1,31 +1,33 @@
-From: "Austin Butler" <austinabutler@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/20] patroni: fix tests
-Date: Sun, 18 Oct 2020 19:55:59 +0000
-Message-ID: <101029.patch.170624146992@nixpkgs.nixlore.dev>
-In-Reply-To: <101029@nixpkgs.nixlore.dev>
-References: <101029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enlightenment.evisum: 0.5.6 -> 0.5.7
+Date: Sun, 18 Oct 2020 19:56:35 +0000
+Message-ID: <101030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101029/commits/1706241469924d5c63992229810d7d3392802dc1
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101030
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/patroni/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/sql/patroni/default.nix b/pkgs/servers/sql/patroni/default.nix
-index 1634b0b5b74b..bd06aa2ff7db 100644
---- a/pkgs/servers/sql/patroni/default.nix
-+++ b/pkgs/servers/sql/patroni/default.nix
-@@ -39,7 +39,7 @@ pythonPackages.buildPythonApplication rec {
-   checkInputs = with pythonPackages; [
-     flake8
-     mock
--    pytest
-+    pytestCheckHook
-     pytestcov
-     requests
-   ];
+Update to version [0.5.7](https://www.enlightenment.org/news/2020-10-17-evisum-057-release)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101030
+base-commit: b2fc4d9f4a912c50e2a12d1a1345c29efa14a00c
