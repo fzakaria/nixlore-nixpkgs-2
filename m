@@ -1,17 +1,17 @@
-From: "ryanorendorff" <ryanorendorff@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] agdaPackages.standard-library: 1.3 -> 1.4
-Date: Sun, 18 Oct 2020 19:03:39 +0000
-Message-ID: <98199.c711383739@nixpkgs.nixlore.dev>
-In-Reply-To: <98199@nixpkgs.nixlore.dev>
-References: <98199@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] plasma5: printer dialog not working
+Date: Sun, 18 Oct 2020 19:29:37 +0000
+Message-ID: <98536.c711406003@nixpkgs.nixlore.dev>
+In-Reply-To: <98536@nixpkgs.nixlore.dev>
+References: <98536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98199#issuecomment-711383739
-X-GitHub-Login: ryanorendorff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98536#issuecomment-711406003
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's a good spot, is this change post 1.4?
+actually, was able to get this working. `qtquickcontrols` was getting prefixed first in `QML2_IMPORT_PATH`, and so it was always picking up the previous version
 
-Yes, it seems that starting at 1.5 and going forward they will have versioning in the package name.
+![Selection_044](https://user-images.githubusercontent.com/7673602/96377904-9414cb00-113d-11eb-9606-5100f06d1334.png)
