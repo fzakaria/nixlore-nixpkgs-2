@@ -1,38 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cppzmq: 4.6.0 -> 4.7.1
-Date: Sun, 18 Oct 2020 01:10:36 +0000
-Message-ID: <100908.patch.48c7d89f74e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ursadb: mark broken on darwin
+Date: Sun, 18 Oct 2020 01:10:37 +0000
+Message-ID: <100908.patch.d607ea474061@nixpkgs.nixlore.dev>
 In-Reply-To: <100908@nixpkgs.nixlore.dev>
 References: <100908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100908/commits/48c7d89f74e200d848d7a944f9da3365b35b0d20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100908/commits/d607ea474061e59f4e48ee873d4c0b73f0b357a8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/cppzmq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/ursadb/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/cppzmq/default.nix b/pkgs/development/libraries/cppzmq/default.nix
-index 240710b5a50f..fdd98cb00bf0 100644
---- a/pkgs/development/libraries/cppzmq/default.nix
-+++ b/pkgs/development/libraries/cppzmq/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cppzmq";
--  version = "4.6.0";
-+  version = "4.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "zeromq";
-     repo = "cppzmq";
-     rev = "v${version}";
--    sha256 = "19acx2bzi4n6fdnfgkja1nds7m1bwg8lw5vfcijrx9fv75pa7m8h";
-+    sha256 = "00lb3pv923nbpaf7ric2cv6lbpspknj0pxj6yj5jyah7r3zw692m";
+diff --git a/pkgs/servers/ursadb/default.nix b/pkgs/servers/ursadb/default.nix
+index 8a2f768443f5..6a3a1cff5b56 100644
+--- a/pkgs/servers/ursadb/default.nix
++++ b/pkgs/servers/ursadb/default.nix
+@@ -31,5 +31,6 @@ stdenv.mkDerivation {
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ msm ];
+     platforms = platforms.unix;
++    broken = stdenv.isDarwin;
    };
- 
-   nativeBuildInputs = [ cmake ];
+ }
