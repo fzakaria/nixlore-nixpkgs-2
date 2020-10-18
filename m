@@ -1,38 +1,44 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpp-utilities: 5.6.0 -> 5.7.0
-Date: Sun, 18 Oct 2020 00:40:23 +0000
-Message-ID: <100905.patch.a4f24201cfed@nixpkgs.nixlore.dev>
-In-Reply-To: <100905@nixpkgs.nixlore.dev>
-References: <100905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openssh: fix static build
+Date: Sun, 18 Oct 2020 00:42:29 +0000
+Message-ID: <100906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100905/commits/a4f24201cfed9007eeb07a8b3b675fcda844c7c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100906
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cpp-utilities/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull requests fixes static build of openssh and its dependency,
+keyutils:
 
-diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
-index cbe628aaf4ee..b821faebdebc 100644
---- a/pkgs/development/libraries/cpp-utilities/default.nix
-+++ b/pkgs/development/libraries/cpp-utilities/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cpp-utilities";
--  version = "5.6.0";
-+  version = "5.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0998pyrxicpalm2w1wmv7qrfhzgr45kl6xh9gv0zxhx2a4xjqq5v";
-+    sha256 = "04483v9bw6wp831f34fn46zj54v9y7f6qqfmx85fjxhkr3rqk4i0";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+````
+$ nix-build -A pkgsStatic.openssh
+````
+
+It seems that this is symptom of more general problem: if library "foo"
+depends on library "bar", then to link dynamically program that uses
+library "foo" it is enough to pass "-lfoo" to compiler, but it is
+necessary to pass "-lfoo -lbar" (in that order) to compiler to link it
+statically.
+
+Maybe proper fix would be to add -l{bar} into NIX_LDFLAGS for every
+{bar} in build closure when static build is requested
+(stdenv.hostPlatform.isStatic)?
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100906
+base-commit: f09799441f269fb362ddde46eda96d596c19b94f
