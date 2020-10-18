@@ -1,32 +1,41 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.nvidia_x11.persistenced: fix build
-Date: Sun, 18 Oct 2020 15:38:40 +0000
-Message-ID: <100991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.nvidia_x11.persistenced: fix build
+Date: Sun, 18 Oct 2020 15:38:41 +0000
+Message-ID: <100991.patch.8fe82b92cd3e@nixpkgs.nixlore.dev>
+In-Reply-To: <100991@nixpkgs.nixlore.dev>
+References: <100991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100991/commits/8fe82b92cd3e7fc4e2e5e254cca649548d719bf1
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Tried doing a `nixos-rebuild` yesterday, and wasn't able to build nvidia drivers without these changes
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100991
-base-commit: 7caa81d8a23f0278e868adf9054ec5409cd81f93
+ pkgs/os-specific/linux/nvidia-x11/persistenced.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
+index ff2792ac315d..d528512a4509 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
+@@ -1,6 +1,6 @@
+ nvidia_x11: sha256:
+ 
+-{ stdenv, fetchFromGitHub, m4 }:
++{ stdenv, fetchFromGitHub, m4, pkg-config, libtirpc }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "nvidia-persistenced";
+@@ -13,7 +13,9 @@ stdenv.mkDerivation rec {
+     inherit sha256;
+   };
+ 
+-  nativeBuildInputs = [ m4 ];
++  nativeBuildInputs = [ m4 pkg-config ];
++
++  buildInputs = [ libtirpc ];
+ 
+   installFlags = [ "PREFIX=$(out)" ];
+ 
