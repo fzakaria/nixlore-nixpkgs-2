@@ -1,16 +1,15 @@
-From: "BK1603" <BK1603@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve support for the rr debugger in nixos containers
-Date: Sat, 17 Oct 2020 19:38:04 +0000
-Message-ID: <99535.c711069759@nixpkgs.nixlore.dev>
-In-Reply-To: <99535@nixpkgs.nixlore.dev>
-References: <99535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.Theano: set NIX_ENFORCE_PURITY=0 for invocation of wrapped compiler
+Date: Sun, 18 Oct 2020 08:42:53 +0000
+Message-ID: <99516.c711136247@nixpkgs.nixlore.dev>
+In-Reply-To: <99516@nixpkgs.nixlore.dev>
+References: <99516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99535#issuecomment-711069759
-X-GitHub-Login: BK1603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99516#issuecomment-711136247
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to work on the systemd issue for this feature. 
-(I should probably mention this on a comment on the systemd issue too.)
+`NIX_ENFORCE_PURITY` _now_ shouldn't be causing problems on master or 20.09, right?
