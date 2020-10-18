@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeql: 2.2.5 -> 2.3.1
-Date: Sun, 18 Oct 2020 14:06:17 +0000
-Message-ID: <100901.merged.1603029977@nixpkgs.nixlore.dev>
-In-Reply-To: <100901@nixpkgs.nixlore.dev>
-References: <100901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pysam: add libdeflate and enable tests
+Date: Sun, 18 Oct 2020 14:06:38 +0000
+Message-ID: <100823.c711172845@nixpkgs.nixlore.dev>
+In-Reply-To: <100823@nixpkgs.nixlore.dev>
+References: <100823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100901
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100823#issuecomment-711172845
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa6e909aa75711a68cb4bfef7801ed9f6fcd1daf.
+Ok, I'm reverting the use of `pytestCheckHook` due to the two issues above:
+* `pysam` detecting how its loaded and raising an exception when loaded by `pytest` launched with `python -m pytest`.
+* `disableTests` ignoring more tests than the failing ones (52 instead of 11).
+
+I'll revisit this in the future if `pytestCheckHook` adds additional mechanisms to customize how tests are executed.
