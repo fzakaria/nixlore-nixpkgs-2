@@ -1,61 +1,41 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.mirage-bootvar-unix: init at 0.1.0
-Date: Sun, 18 Oct 2020 12:35:38 +0000
-Message-ID: <100968.patch.50c569ad4c4c@nixpkgs.nixlore.dev>
-In-Reply-To: <100968@nixpkgs.nixlore.dev>
-References: <100968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sayonara: 1.5.1-stable5 -> 1.6.0-beta6
+Date: Sun, 18 Oct 2020 12:37:00 +0000
+Message-ID: <100969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100968/commits/50c569ad4c4cbe1e5712eb2b58f102377f0a9df7
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100969
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../mirage-bootvar-unix/default.nix           | 22 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/mirage-bootvar-unix/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/mirage-bootvar-unix/default.nix b/pkgs/development/ocaml-modules/mirage-bootvar-unix/default.nix
-new file mode 100644
-index 000000000000..9b9a1ae185ec
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/mirage-bootvar-unix/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, fetchurl, buildDunePackage
-+, lwt, parse-argv
-+}:
-+
-+buildDunePackage rec {
-+  pname = "mirage-bootvar-unix";
-+  version = "0.1.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/mirage/mirage-bootvar-unix/releases/download/${version}/mirage-bootvar-unix-${version}.tbz";
-+    sha256 = "0r92s6y7nxg0ci330a7p0hii4if51iq0sixn20cnm5j4a2clprbf";
-+  };
-+
-+  propagatedBuildInputs = [ lwt parse-argv ];
-+
-+  meta = {
-+    description = "Unix implementation of MirageOS Bootvar interface";
-+    homepage = "https://github.com/mirage/mirage-bootvar-unix";
-+    license = lib.licenses.isc;
-+    maintainers = [ lib.maintainers.vbgl ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 378ef95ef01d..ad40807e8729 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -539,6 +539,8 @@ let
- 
-     minisat = callPackage ../development/ocaml-modules/minisat { };
- 
-+    mirage-bootvar-unix = callPackage ../development/ocaml-modules/mirage-bootvar-unix { };
-+
-     mirage-clock = callPackage ../development/ocaml-modules/mirage-clock { };
- 
-     mirage-clock-unix = callPackage ../development/ocaml-modules/mirage-clock/unix.nix { };
+I'm aware that we don't normally upgrade from stable to betas but in
+this case:
+
+1. the out-of-the-box experience is much better as the skeleton DB
+   copied over on first run now has the proper permissions
+2. we can drop all our iffy patching
+
+And let's face it - it's a music player. If it breaks somebody's special
+use-case, there's about a million alternatives.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100969
+base-commit: 1f378561c623cc0d36dc3c8c235cbb5476ad1868
