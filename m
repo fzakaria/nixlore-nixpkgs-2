@@ -1,15 +1,15 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mathematica 12 does not start
-Date: Sun, 18 Oct 2020 16:31:51 +0000
-Message-ID: <100861.c711277656@nixpkgs.nixlore.dev>
-In-Reply-To: <100861@nixpkgs.nixlore.dev>
-References: <100861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ledger-live-desktop: 2.9.0 -> 2.14.0
+Date: Sun, 18 Oct 2020 16:36:34 +0000
+Message-ID: <100836.merged.1603038994@nixpkgs.nixlore.dev>
+In-Reply-To: <100836@nixpkgs.nixlore.dev>
+References: <100836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100861#issuecomment-711277656
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100836
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is what's confusing me, the `wrapProgram` call in the derivation _should_ be executing the software from inside an environment with `USE_WOLFRAM_LD_LIBRARY_PATH=1`.
+Merged into master as 6d8373cbdaebfa1cea6489d6b9d0f11968fed75e.
