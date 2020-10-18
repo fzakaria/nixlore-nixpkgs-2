@@ -1,19 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gqrx: 2.12.1 -> 2.13
-Date: Sun, 18 Oct 2020 13:02:14 +0000
-Message-ID: <100956.r511142712@nixpkgs.nixlore.dev>
-In-Reply-To: <100956@nixpkgs.nixlore.dev>
-References: <100956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtk+: refactor name
+Date: Sun, 18 Oct 2020 13:02:58 +0000
+Message-ID: <100947.r511142763@nixpkgs.nixlore.dev>
+In-Reply-To: <100947@nixpkgs.nixlore.dev>
+References: <100947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100956#pullrequestreview-511142712
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100947#pullrequestreview-511142763
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks fine, didn't test.
+LGTM
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+build would need over 100 GB to download alone, so i don't do that
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
