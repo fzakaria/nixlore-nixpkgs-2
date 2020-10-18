@@ -1,22 +1,34 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spooles: fix build on darwin
-Date: Sun, 18 Oct 2020 20:26:27 +0000
-Message-ID: <101031.rc507209314@nixpkgs.nixlore.dev>
-In-Reply-To: <101031.rc507208646@nixpkgs.nixlore.dev>
-References: <101031@nixpkgs.nixlore.dev> <101031.rc507208646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcec: 4.0.5 -> 4.0.7
+Date: Sun, 18 Oct 2020 20:30:03 +0000
+Message-ID: <101032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101031#discussion_r507209314
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101032
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/spooles/default.nix b/pkgs/development/libraries/science/math/spooles/default.nix
-> @@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
->      ./spooles.patch
->    ];
->  
-> +  postPatch = stdenv.lib.optionalString stdenv.cc.isClang ''
+###### Motivation for this change
+Version bump: https://github.com/Pulse-Eight/libcec/releases/tag/libcec-4.0.7
 
-I _think_ so.
+`libcec` versions above `4.x` aren't compatible with the current version of `kodi` so we keep this on the `4.x` branch for now.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101032
+base-commit: 3081122b00248333bd25c8ab78414fa9166b789b
