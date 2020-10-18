@@ -1,37 +1,30 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] freecad: add missing python package
-Date: Sun, 18 Oct 2020 13:21:53 +0000
-Message-ID: <100972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] freecad: add missing python module for addon manager
+Date: Sun, 18 Oct 2020 13:21:54 +0000
+Message-ID: <100972.patch.5bc7030a25c7@nixpkgs.nixlore.dev>
+In-Reply-To: <100972@nixpkgs.nixlore.dev>
+References: <100972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100972/commits/5bc7030a25c753b080ba77cf860b5e994b2fc49a
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The addon manager failed to update the addon list, because GitPython was missing.  Maybe we should switch to a separate wrapper package at some point, but I haven't got the time for that atm.
-
-The first commit should be ported back to stable.
-
-I've also removed the `freecadStable` package, which no longer builds since `qtwebkit` has been marked insecure.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100972
-base-commit: 8c581aaebe87315299ad42f9f402230f14f7b306
+ pkgs/applications/graphics/freecad/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
+index f9322add5c09..563b3a5486fa 100644
+--- a/pkgs/applications/graphics/freecad/default.nix
++++ b/pkgs/applications/graphics/freecad/default.nix
+@@ -32,6 +32,7 @@ in mkDerivation rec {
+     libGLU libXmu qtbase qttools qtwebengine qtxmlpatterns
+   ] ++ (with pythonPackages; [
+     matplotlib pycollada shiboken2 pyside2 pyside2-tools pivy python boost
++    GitPython # for addon manager
+   ]);
+ 
+   cmakeFlags = [
