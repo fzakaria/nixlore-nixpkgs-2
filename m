@@ -1,15 +1,37 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] singularity: 3.6.1 -> 3.6.4
-Date: Sun, 18 Oct 2020 22:10:18 +0000
-Message-ID: <100895.c711430892@nixpkgs.nixlore.dev>
-In-Reply-To: <100895@nixpkgs.nixlore.dev>
-References: <100895@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-markdown-math: remove support for python 2.7
+Date: Sun, 18 Oct 2020 22:11:45 +0000
+Message-ID: <101037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100895#issuecomment-711430892
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101037
+X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately the commit messages do not have any indication of CVEs addressed, and I'm not familar enough with the codebase to know which set of commits would be needed to resolve the CVEs. It's not possible to go to 3.6.3 either since 3.6.3 has a different severe CVE associated with it, so 3.6.4 is the closest "clean" release. It is fortunately just a bump in minor versions and should be completely backwards compatible with 3.6.1 and users shouldn't notice a difference.
+As stated in its changelog [1], python 2.7 is no longer supported.
+
+[1] https://github.com/mitya57/python-markdown-math/blob/master/changelog#L4
+
+ZHF: #97479
+@NixOS/nixos-release-managers
+Fixes https://hydra.nixos.org/build/127635267
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101037
+base-commit: 3081122b00248333bd25c8ab78414fa9166b789b
