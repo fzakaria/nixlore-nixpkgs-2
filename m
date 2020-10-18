@@ -1,39 +1,27 @@
-From: =?utf-8?q?Jean-Fran=C3=A7ois_Roche?= <jfroche@affinitic.be>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Package.python-markdown-math: remove support for python 2.7
-Date: Sun, 18 Oct 2020 22:11:46 +0000
-Message-ID: <101037.patch.289a6439a7cf@nixpkgs.nixlore.dev>
-In-Reply-To: <101037@nixpkgs.nixlore.dev>
-References: <101037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.hydrus: init at 413
+Date: Sun, 18 Oct 2020 22:14:54 +0000
+Message-ID: <101034.rc507223311@nixpkgs.nixlore.dev>
+In-Reply-To: <101034.r511263032@nixpkgs.nixlore.dev>
+References: <101034@nixpkgs.nixlore.dev> <101034.r511263032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101037/commits/289a6439a7cf8db6bbd11adc5c8f826925de9576
-X-GitHub-Login: jfroche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101034#discussion_r507223311
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As stated in its changelog [1], python 2.7 is no longer supported.
+> diff --git a/pkgs/development/python-modules/hydrus/default.nix b/pkgs/development/python-modules/hydrus/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +      -i ./hydrus/core/HydrusFlashHandling.py
+> +
+> +  '';
+> +
+> +  installPhase = ''
+> +    # Move the hydrus module and related directories
+> +    mkdir -p $out/${python.sitePackages}
+> +    mv {hydrus,static} $out/${python.sitePackages}
 
-[1] https://github.com/mitya57/python-markdown-math/blob/master/changelog#L4
----
- .../development/python-modules/python-markdown-math/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/python-markdown-math/default.nix b/pkgs/development/python-modules/python-markdown-math/default.nix
-index ea08d7f902c4..6f18a47e13c7 100644
---- a/pkgs/development/python-modules/python-markdown-math/default.nix
-+++ b/pkgs/development/python-modules/python-markdown-math/default.nix
-@@ -2,11 +2,13 @@
- , buildPythonPackage
- , fetchPypi
- , markdown
-+, isPy27
- }:
- 
- buildPythonPackage rec {
-   pname = "python-markdown-math";
-   version = "0.7";
-+  disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
+It looks like hydrus doesn't have a setup.py, so the buildPythonPackage really doesn't do much...
