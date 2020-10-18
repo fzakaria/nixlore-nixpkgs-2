@@ -1,38 +1,35 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bash-completions: 2.10 -> 2.11
-Date: Sun, 18 Oct 2020 19:54:29 +0000
-Message-ID: <101028.patch.2889b8f3c405@nixpkgs.nixlore.dev>
-In-Reply-To: <101028@nixpkgs.nixlore.dev>
-References: <101028@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] python3Packages.google_auth: 1.20.1 -> 1.22.1
+Date: Sun, 18 Oct 2020 19:55:39 +0000
+Message-ID: <101029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101028/commits/2889b8f3c4050d72d400d8a3f794c9481b7a85e2
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101029
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/bash/bash-completion/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/shells/bash/bash-completion/default.nix b/pkgs/shells/bash/bash-completion/default.nix
-index eeb175a5e789..5fda57048121 100644
---- a/pkgs/shells/bash/bash-completion/default.nix
-+++ b/pkgs/shells/bash/bash-completion/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bash-completion";
--  version = "2.10";
-+  version = "2.11";
- 
-   src = fetchFromGitHub {
-     owner = "scop";
-     repo = "bash-completion";
-     rev = version;
--    sha256 = "047yjryy9d6hp18wkigbfrw9r0sm31inlsp8l28fhxg8ii032sgq";
-+    sha256 = "0m3brd5jx7w07h8vxvvcmbyrlnadrx6hra3cvx6grzv6rin89liv";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+Upgrades `google_auth`, fixes many Google Cloud packages. Will backport to 20.09 for ZHF.
+
+https://hydra.nixos.org/build/127647323
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101029
+base-commit: 08251935f7a3e0450c07c0bd6131b9af33807204
