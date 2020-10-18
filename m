@@ -1,33 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] enlightenment.evisum: 0.5.6 -> 0.5.7
-Date: Sun, 18 Oct 2020 19:56:35 +0000
-Message-ID: <101030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] enlightenment.evisum: 0.5.6 -> 0.5.7
+Date: Sun, 18 Oct 2020 19:56:36 +0000
+Message-ID: <101030.patch.c3459f0f8086@nixpkgs.nixlore.dev>
+In-Reply-To: <101030@nixpkgs.nixlore.dev>
+References: <101030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101030/commits/c3459f0f8086da43f4d9d92011f45fc78373e102
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [0.5.7](https://www.enlightenment.org/news/2020-10-17-evisum-057-release)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101030
-base-commit: b2fc4d9f4a912c50e2a12d1a1345c29efa14a00c
+ pkgs/desktops/enlightenment/evisum/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/enlightenment/evisum/default.nix b/pkgs/desktops/enlightenment/evisum/default.nix
+index 7b97d871e60b..fef15ce79fe5 100644
+--- a/pkgs/desktops/enlightenment/evisum/default.nix
++++ b/pkgs/desktops/enlightenment/evisum/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "evisum";
+-  version = "0.5.6";
++  version = "0.5.7";
+ 
+   src = fetchurl {
+     url = "https://download.enlightenment.org/rel/apps/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "1l8pym7738kncvic5ga03sj9d5igigvmcxa9lbg47z2yvdjwzv97";
++    sha256 = "0pm63n3rls8vkjv3awq0f3zlqk33ddql3g0rl2bc46n48g2mcmbd";
+   };
+ 
+   nativeBuildInputs = [
