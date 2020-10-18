@@ -1,35 +1,61 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/20] python3Packages.google_auth: 1.20.1 -> 1.22.1
-Date: Sun, 18 Oct 2020 19:55:39 +0000
-Message-ID: <101029@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] python3Packages.google-cloud-iam: init at 2.0.0
+Date: Sun, 18 Oct 2020 19:55:40 +0000
+Message-ID: <101029.patch.ffd910526380@nixpkgs.nixlore.dev>
+In-Reply-To: <101029@nixpkgs.nixlore.dev>
+References: <101029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101029/commits/ffd9105263807f35f79a681934cc2528990cc0c3
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrades `google_auth`, fixes many Google Cloud packages. Will backport to 20.09 for ZHF.
-
-https://hydra.nixos.org/build/127647323
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101029
-base-commit: 08251935f7a3e0450c07c0bd6131b9af33807204
+ .../google-cloud-iam/default.nix              | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/google-cloud-iam/default.nix
+
+diff --git a/pkgs/development/python-modules/google-cloud-iam/default.nix b/pkgs/development/python-modules/google-cloud-iam/default.nix
+new file mode 100644
+index 000000000000..9d6120629380
+--- /dev/null
++++ b/pkgs/development/python-modules/google-cloud-iam/default.nix
+@@ -0,0 +1,22 @@
++{ lib, buildPythonPackage, fetchPypi, pytestCheckHook, pythonOlder
++, google_api_core, libcst, mock, proto-plus, pytest-asyncio }:
++
++buildPythonPackage rec {
++  pname = "google-cloud-iam";
++  version = "2.0.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1zxsx5avs8njiyw32zvsx2yblmmiwxy771x334hbgmy0aqms4lak";
++  };
++
++  propagatedBuildInputs = [ google_api_core libcst proto-plus ];
++  checkInputs = [ mock pytestCheckHook pytest-asyncio ];
++
++  meta = with lib; {
++    description = "Google Cloud IAM API client library";
++    homepage = "https://github.com/googleapis/python-iam";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ austinbutler ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 701d756e38d2..64f2213b08fc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2468,6 +2468,8 @@ in {
+ 
+   google_cloud_firestore = callPackage ../development/python-modules/google_cloud_firestore { };
+ 
++  google-cloud-iam = callPackage ../development/python-modules/google-cloud-iam { };
++
+   google_cloud_iot = callPackage ../development/python-modules/google_cloud_iot { };
+ 
+   google_cloud_kms = callPackage ../development/python-modules/google_cloud_kms { };
