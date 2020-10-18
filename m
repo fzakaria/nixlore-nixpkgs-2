@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circleci-cli: 0.1.9454 -> 0.1.10993
-Date: Sun, 18 Oct 2020 13:39:51 +0000
-Message-ID: <100897.merged.1603028391@nixpkgs.nixlore.dev>
-In-Reply-To: <100897@nixpkgs.nixlore.dev>
-References: <100897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chezmoi: 1.8.5 -> 1.8.7
+Date: Sun, 18 Oct 2020 13:41:50 +0000
+Message-ID: <100894.merged.1603028510@nixpkgs.nixlore.dev>
+In-Reply-To: <100894@nixpkgs.nixlore.dev>
+References: <100894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100894
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93c5c619089402a3074967db14cf2613f050ddbb.
+Merged into master as 5c0427f3ebf6d4b4a39b85624e02030e22bfb7d0.
