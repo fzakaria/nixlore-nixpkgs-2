@@ -1,26 +1,23 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/40] [WIP] ipfs-cluster: systemd service
-Date: Sun, 18 Oct 2020 00:26:44 +0000
-Message-ID: <100871.rc506999028@nixpkgs.nixlore.dev>
-In-Reply-To: <100871.patch.97fdc3d91502@nixpkgs.nixlore.dev>
-References: <100871@nixpkgs.nixlore.dev> <100871.patch.97fdc3d91502@nixpkgs.nixlore.dev>
+Date: Sun, 18 Oct 2020 00:31:26 +0000
+Message-ID: <100871.r511023237@nixpkgs.nixlore.dev>
+In-Reply-To: <100871@nixpkgs.nixlore.dev>
+References: <100871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871#discussion_r506999028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871#pullrequestreview-511023237
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/ipfs-cluster.nix b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-> @@ -0,0 +1,123 @@
-> +{ config, lib, pkgs, options, ... }:
-> +with lib;
-> +let
-> +  cfg = config.services.ipfs-cluster;
-> +  opt = options.services.ipfs-cluster;
-> +
-> +  # secret is by envvar, not flag
-> +  initFlags = toString [
+Changes requested.
 
-Maybe `initFlags = optionalString (cfg.initPeers != []) "--peers ${lib.concatStringsSep "," cfg.initPeers}";`?
+Thanks for writing this service. `ipfs` seems to be a hot topic lately, so I'm sure this service will be appreciated 👍 
+
+I hope you find my suggestion helpful. Please don't hesitate to ask if anything I have written isn't clear. I'm addition to my comments I have a few questions:
+- Do you know if upstream provides a `systemd` unit at all?
+- Have you considered any `systemd` hardening on this service?
+- Are any firewall holes required for proper operation?
+- Does this program take a configuration file at all?
