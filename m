@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lordcirth" <lordcirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drawio: 13.7.3 -> 13.7.9
-Date: Sun, 18 Oct 2020 02:42:30 +0000
-Message-ID: <100916.patch.2a98bddce54e@nixpkgs.nixlore.dev>
-In-Reply-To: <100916@nixpkgs.nixlore.dev>
-References: <100916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] [WIP] ipfs-cluster: systemd service
+Date: Sun, 18 Oct 2020 02:50:21 +0000
+Message-ID: <100871.c711108644@nixpkgs.nixlore.dev>
+In-Reply-To: <100871@nixpkgs.nixlore.dev>
+References: <100871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100916/commits/2a98bddce54ebea77605da339a11b1205ad11546
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871#issuecomment-711108644
+X-GitHub-Login: lordcirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/drawio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Thanks for writing this service. `ipfs` seems to be a hot topic lately, so I'm sure this service will be appreciated +1
+> 
+> I hope you find my suggestion helpful. Please don't hesitate to ask if anything I have written isn't clear. I'm addition to my comments I have a few questions:
+> 
+>     * Do you know if upstream provides a `systemd` unit at all?
+> 
+>     * Have you considered any `systemd` hardening on this service?
+> 
+>     * Are any firewall holes required for proper operation?
+> 
+>     * Does this program take a configuration file at all?
 
-diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
-index 5a5ce5d8b210..5c76e523c026 100644
---- a/pkgs/applications/graphics/drawio/default.nix
-+++ b/pkgs/applications/graphics/drawio/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "drawio";
--  version = "13.7.3";
-+  version = "13.7.9";
- 
-   src = fetchurl {
-     url = "https://github.com/jgraph/drawio-desktop/releases/download/v${version}/draw.io-x86_64-${version}.rpm";
--    sha256 = "14wcj9jbpv1rg0g7djihzzq088aj96mwys4rc9540ajbkbbm9d36";
-+    sha256 = "1h0baxh9gvshdfqb77x5m8v95lw4lw4djj3gwrna0jjpfhmcs4vq";
-   };
- 
-   nativeBuildInputs = [
+Thank you for your feedback! 
+- Upstream does not provide a .service file
+- I have not yet done any hardening, besides ensuring it runs as "ipfs". What kind of hardening would you consider?
+- It will require firewall exceptions to be added, yes
+- "ipfs-cluster-service init" creates $IPFS_CLUSTER_PATH/service.json automatically; the only mandatory option is "--consensus", with --peers and the secret covering the common uses
+
+Thanks for pointing out the problem with readFile; git grepping nixpkgs, I see that duplicity uses EnvironmentFile = cfg.secretFile to have systemd read the secret at runtime.
