@@ -1,42 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helmfile: 0.130.1 -> 0.131.0
-Date: Sun, 18 Oct 2020 11:56:18 +0000
-Message-ID: <100963.patch.b116c5487912@nixpkgs.nixlore.dev>
-In-Reply-To: <100963@nixpkgs.nixlore.dev>
-References: <100963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] validatePkgConfig: fix variable scope
+Date: Sun, 18 Oct 2020 12:02:49 +0000
+Message-ID: <100964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100963/commits/b116c54879127228670ac2ff3a76eb59b59c9273
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100964
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/helmfile/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/helmfile/default.nix b/pkgs/applications/networking/cluster/helmfile/default.nix
-index 785a454fea29..8cd9a230be88 100644
---- a/pkgs/applications/networking/cluster/helmfile/default.nix
-+++ b/pkgs/applications/networking/cluster/helmfile/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "helmfile";
--  version = "0.130.1";
-+  version = "0.131.0";
- 
-   src = fetchFromGitHub {
-     owner = "roboll";
-     repo = "helmfile";
-     rev = "v${version}";
--    sha256 = "14k3281sxin4ki78f2v75nyky1jxyhyq5aw06mhdp0w5ql9b02m4";
-+    sha256 = "1jhmw916acf0i3wji0i1srni90n2rxax95y09h1zszpccw60x4bf";
-   };
- 
--  vendorSha256 = "1k3aamsm97w22pdip2916a5f619rvnif7s8g6815pzsapgnpp4qp";
-+  vendorSha256 = "1r94yc9b57jvpa2mhnla32nxa01rh9s7zf8qjgcpw63hm20mbbgc";
- 
-   doCheck = false;
- 
+validatePkgConfig failed due to a wrong variable scope, as reported in
+issue #100834. This change corrects the variable scoping.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100964
+base-commit: 7c4305be84ae74499e1ddd9b8e97bcaaf6da0f7d
