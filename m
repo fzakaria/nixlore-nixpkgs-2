@@ -1,18 +1,40 @@
-From: "rgrunbla" <rgrunbla@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ns-3: delete
-Date: Sun, 18 Oct 2020 16:00:05 +0000
-Message-ID: <100770.c711253049@nixpkgs.nixlore.dev>
-In-Reply-To: <100770@nixpkgs.nixlore.dev>
-References: <100770@nixpkgs.nixlore.dev>
+Subject: netatalk pulls in X11, even with environment.noXlibs
+Date: Sun, 18 Oct 2020 16:03:16 +0000
+Message-ID: <100997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100770#issuecomment-711253049
-X-GitHub-Login: rgrunbla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100997
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, if you can update it, why not (my main point is: do you think you have time to keep it up to date in the future ?).
-But since a few versions, ns-3 uses waf and python3 specific features in its wscript files, so, I guess you'll have to work around https://github.com/NixOS/nixpkgs/issues/69305 … Good luck for DCE, I really hope you'll be able to get where you want to ! (and I totally get the comment about the academic side).
+**Describe the bug**
 
-In anyway, thanks,
+`netatalk` depends on X11, even when `noXlibs` is `true`. This is a little surprising as it has nothing to do with X.
+
+**To Reproduce**
+
+- Observe that `libX11` appears in the deps of `netatalk`
+    
+    ```
+    nix-store --query --requisites $(nix-instantiate -A netatalk) | grep X11
+    ```
+
+or
+
+- Observe that it depends on `X11`
+- Build a system using `netatalk` on a very slow armv7l server
+- Observe that lots of time has passed :)
+
+**Screenshots**
+
+![image](https://user-images.githubusercontent.com/857308/96373211-9575e000-119d-11eb-8a00-082229b60457.png)
+ 
+**Notify maintainers**
+
+The most suspicious link in the chain (to me) is the dependency of pygobject on cairo, so: @jtojnar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/100997
