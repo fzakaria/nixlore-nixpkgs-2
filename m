@@ -1,19 +1,15 @@
-From: "saulecabrera" <saulecabrera@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asls: 0.5.0 -> 0.5.1
-Date: Sun, 18 Oct 2020 19:24:28 +0000
-Message-ID: <100844.r511174056@nixpkgs.nixlore.dev>
-In-Reply-To: <100844@nixpkgs.nixlore.dev>
-References: <100844@nixpkgs.nixlore.dev>
+Subject: Re: netatalk pulls in X11, even with environment.noXlibs
+Date: Sun, 18 Oct 2020 19:25:25 +0000
+Message-ID: <100997.c711402472@nixpkgs.nixlore.dev>
+In-Reply-To: <100997@nixpkgs.nixlore.dev>
+References: <100997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100844#pullrequestreview-511174056
-X-GitHub-Login: saulecabrera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100997#issuecomment-711402472
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Everything working as expected.
-
-Reviewed-by: saulecabrera <saulecabrera@users.noreply.github.com>
+Xlibs do not seem to be needed for pycairo itself, opened #101022. Of course, cairo still needs x11.
