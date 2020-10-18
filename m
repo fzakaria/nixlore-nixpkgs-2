@@ -1,72 +1,69 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.fastprogress: init at 1.0.0
-Date: Sun, 18 Oct 2020 10:37:43 +0000
-Message-ID: <100955.patch.4d27448a9ebc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.pymc3: fix build
+Date: Sun, 18 Oct 2020 10:37:44 +0000
+Message-ID: <100955.patch.f447235c9718@nixpkgs.nixlore.dev>
 In-Reply-To: <100955@nixpkgs.nixlore.dev>
 References: <100955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100955/commits/4d27448a9ebcbd22294405c85cc1eeab58b55228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100955/commits/f447235c9718ea70c5d65b8918ec2e6101a3db37
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9a09285f5a89b73fc79a91d29ce8d02cef829211)
+(modified cherry-pick of commit 3c3295a02d68fac51a6cca14ab4fe972dc3492be)
 ---
- .../python-modules/fastprogress/default.nix   | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/fastprogress/default.nix
+ .../python-modules/pymc3/default.nix          | 22 +++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastprogress/default.nix b/pkgs/development/python-modules/fastprogress/default.nix
-new file mode 100644
-index 000000000000..a542b5805653
---- /dev/null
-+++ b/pkgs/development/python-modules/fastprogress/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, numpy
-+, pytest
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "fastprogress";
-+  version = "1.0.0";
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1zhv37q6jkqd1pfhlkd4yzrc3dg83vyksgzf32mjlhd5sb0qmql9";
-+  };
-+
-+  propagatedBuildInputs = [ numpy ];
-+
-+  # no real tests
-+  doCheck = false;
-+  pythonImportsCheck = [ "fastprogress" ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/fastai/fastprogress";
-+    description = "Simple and flexible progress bar for Jupyter Notebook and console";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ris ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 736691dd1673..cb9a7bae48e5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1972,6 +1972,8 @@ in {
+diff --git a/pkgs/development/python-modules/pymc3/default.nix b/pkgs/development/python-modules/pymc3/default.nix
+index bda74c5063a6..bee0e4be65e3 100644
+--- a/pkgs/development/python-modules/pymc3/default.nix
++++ b/pkgs/development/python-modules/pymc3/default.nix
+@@ -14,6 +14,9 @@
+ , pytest
+ , nose
+ , parameterized
++, fastprogress
++, typing-extensions
++, libredirect
+ }:
  
-   fastpbkdf2 = callPackage ../development/python-modules/fastpbkdf2 { };
+ buildPythonPackage rec {
+@@ -41,6 +44,8 @@ buildPythonPackage rec {
+     h5py
+     arviz
+     packaging
++    fastprogress
++    typing-extensions
+   ];
  
-+  fastprogress = callPackage ../development/python-modules/fastprogress { };
+   checkInputs = [
+@@ -52,11 +57,24 @@ buildPythonPackage rec {
+   # The test suite is computationally intensive and test failures are not
+   # indicative for package usability hence tests are disabled by default.
+   doCheck = false;
++  pythonImportsCheck = [ "pymc3" ];
+ 
+   # For some reason tests are run as a part of the *install* phase if enabled.
+   # Theano writes compiled code to ~/.theano hence we set $HOME.
+-  preInstall = "export HOME=$(mktemp -d)";
+-  postInstall = "rm -rf $HOME";
++  # This branch is missing #97597 (and its predecessor #93560), meaning only
++  # "/tmp" is exempt from NIX_ENFORCE_PURITY's objections when theano is
++  # imported from within a nix build environment. Therefore use libredirect
++  # to convince the wrapper we are actually accessing "/tmp".
++  preInstall = ''
++    export HOME=$(mktemp -d)
 +
-   fastrlock = callPackage ../development/python-modules/fastrlock { };
++    export NIX_REDIRECTS=/tmp=$TMPDIR
++    export LD_PRELOAD=${libredirect}/lib/libredirect.so
++    export TEMP=/tmp
++    export TEMPDIR=/tmp
++    export TMP=/tmp
++    export TMPDIR=/tmp
++  '';
  
-   fasttext = callPackage ../development/python-modules/fasttext { };
+   meta = {
+     description = "Bayesian estimation, particularly using Markov chain Monte Carlo (MCMC)";
