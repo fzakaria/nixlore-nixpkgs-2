@@ -1,10 +1,12 @@
-From: "jfroche" <jfroche@users.noreply.github.com>
+From: =?utf-8?q?Jean-Fran=C3=A7ois_Roche?= <jfroche@affinitic.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] python3Package.pytest-flask: remove support for python 2.7
-Date: Sun, 18 Oct 2020 21:42:11 +0000
-Message-ID: <101036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Package.pytest-flask: remove support for python 2.7
+Date: Sun, 18 Oct 2020 21:42:12 +0000
+Message-ID: <101036.patch.d63a350bd79c@nixpkgs.nixlore.dev>
+In-Reply-To: <101036@nixpkgs.nixlore.dev>
+References: <101036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101036/commits/d63a350bd79cf72856872bbc55ff150594911072
 X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +16,36 @@ As stated in its changelog [1], python 2.7 is no longer supported.
 
 [1] https://github.com/pytest-dev/pytest-flask/blob/master/docs/changelog.rst
 
-Backport https://github.com/NixOS/nixpkgs/pull/100525
-ZHF: #97479
-@NixOS/nixos-release-managers
-Fixes https://hydra.nixos.org/build/127652828
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit e07cf5d4bfe6d8e17733a4ee393aa751f564b4d0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101036
-base-commit: fc8ed1f7c698886178ac82b0837f529a4570ac19
+ pkgs/development/python-modules/pytest-flask/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-flask/default.nix b/pkgs/development/python-modules/pytest-flask/default.nix
+index 047b06d97929..61c9d37267ef 100644
+--- a/pkgs/development/python-modules/pytest-flask/default.nix
++++ b/pkgs/development/python-modules/pytest-flask/default.nix
+@@ -1,8 +1,9 @@
+-{ stdenv, buildPythonPackage, fetchPypi, pytest, flask, werkzeug, setuptools_scm }:
++{ stdenv, buildPythonPackage, fetchPypi, pytest, flask, werkzeug, setuptools_scm, isPy27 }:
+ 
+ buildPythonPackage rec {
+   pname = "pytest-flask";
+   version = "1.0.0";
++  disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -11,11 +12,8 @@ buildPythonPackage rec {
+ 
+   doCheck = false;
+ 
+-  buildInputs = [
+-     pytest
+-  ];
+-
+   propagatedBuildInputs = [
++    pytest
+     flask
+     werkzeug
+   ];
