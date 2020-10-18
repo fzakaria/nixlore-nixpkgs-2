@@ -1,68 +1,72 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.Theano: add pythonImportsCheck
-Date: Sun, 18 Oct 2020 10:37:42 +0000
-Message-ID: <100955.patch.f7b9e6a15f35@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.fastprogress: init at 1.0.0
+Date: Sun, 18 Oct 2020 10:37:43 +0000
+Message-ID: <100955.patch.4d27448a9ebc@nixpkgs.nixlore.dev>
 In-Reply-To: <100955@nixpkgs.nixlore.dev>
 References: <100955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100955/commits/f7b9e6a15f355747c74018679ea29fc060042cd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100955/commits/4d27448a9ebcbd22294405c85cc1eeab58b55228
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(modified cherry pick of commit 4a9dba6c444b0eb1933b7495dd373173f0034d55)
-
-some tricks are required to make this work because #93560 and #97597
-didn't make it into this branch, but this example shows what is required
-to import theano from within a nix build environment on this branch.
+(cherry picked from commit 9a09285f5a89b73fc79a91d29ce8d02cef829211)
 ---
- .../python-modules/Theano/default.nix          | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+ .../python-modules/fastprogress/default.nix   | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fastprogress/default.nix
 
-diff --git a/pkgs/development/python-modules/Theano/default.nix b/pkgs/development/python-modules/Theano/default.nix
-index cc2b681e415d..a3d058b2cf46 100644
---- a/pkgs/development/python-modules/Theano/default.nix
-+++ b/pkgs/development/python-modules/Theano/default.nix
-@@ -10,6 +10,7 @@
- , scipy
- , six
- , libgpuarray
-+, libredirect
- , cudaSupport ? false, cudatoolkit
- , cudnnSupport ? false, cudnn
- , nvidia_x11
-@@ -68,9 +69,22 @@ in buildPythonPackage rec {
-       --replace 'StrParam(default_dnn_base_path)' 'StrParam('\'''${cudnn}'\''')'
-   '';
- 
--  preCheck = ''
-+  # Needs to be postFixup so it runs before pythonImportsCheck even when
-+  # doCheck = false (meaning preCheck would be disabled).
-+  # This branch is missing #97597 (and its predecessor #93560), meaning only
-+  # "/tmp" is exempt from NIX_ENFORCE_PURITY's objections when theano is
-+  # imported from within a nix build environment. Therefore use libredirect
-+  # to convince the wrapper we are actually accessing "/tmp".
-+  postFixup = ''
-     mkdir -p check-phase
-     export HOME=$(pwd)/check-phase
+diff --git a/pkgs/development/python-modules/fastprogress/default.nix b/pkgs/development/python-modules/fastprogress/default.nix
+new file mode 100644
+index 000000000000..a542b5805653
+--- /dev/null
++++ b/pkgs/development/python-modules/fastprogress/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, numpy
++, pytest
++, pythonOlder
++}:
 +
-+    export NIX_REDIRECTS=/tmp=$TMPDIR
-+    export LD_PRELOAD=${libredirect}/lib/libredirect.so
-+    export TEMP=/tmp
-+    export TEMPDIR=/tmp
-+    export TMP=/tmp
-+    export TMPDIR=/tmp
-   '';
-   doCheck = false;
-   # takes far too long, also throws "TypeError: sort() missing 1 required positional argument: 'a'"
-@@ -81,6 +95,8 @@ in buildPythonPackage rec {
-   checkInputs = [ nose ];
-   propagatedBuildInputs = [ numpy numpy.blas scipy six libgpuarray_ ];
- 
-+  pythonImportsCheck = [ "theano" ];
++buildPythonPackage rec {
++  pname = "fastprogress";
++  version = "1.0.0";
++  disabled = pythonOlder "3.6";
 +
-   meta = with stdenv.lib; {
-     homepage = "http://deeplearning.net/software/theano/";
-     description = "A Python library for large-scale array computation";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1zhv37q6jkqd1pfhlkd4yzrc3dg83vyksgzf32mjlhd5sb0qmql9";
++  };
++
++  propagatedBuildInputs = [ numpy ];
++
++  # no real tests
++  doCheck = false;
++  pythonImportsCheck = [ "fastprogress" ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/fastai/fastprogress";
++    description = "Simple and flexible progress bar for Jupyter Notebook and console";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ ris ];
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 736691dd1673..cb9a7bae48e5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1972,6 +1972,8 @@ in {
+ 
+   fastpbkdf2 = callPackage ../development/python-modules/fastpbkdf2 { };
+ 
++  fastprogress = callPackage ../development/python-modules/fastprogress { };
++
+   fastrlock = callPackage ../development/python-modules/fastrlock { };
+ 
+   fasttext = callPackage ../development/python-modules/fasttext { };
