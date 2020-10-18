@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver: use modern video drivers
-Date: Sun, 18 Oct 2020 04:36:43 +0000
-Message-ID: <100402.c711115493@nixpkgs.nixlore.dev>
-In-Reply-To: <100402@nixpkgs.nixlore.dev>
-References: <100402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlformat: refactor
+Date: Sun, 18 Oct 2020 07:51:19 +0000
+Message-ID: <100502.merged.1603007479@nixpkgs.nixlore.dev>
+In-Reply-To: <100502@nixpkgs.nixlore.dev>
+References: <100502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100402#issuecomment-711115493
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100502
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would prefer if someone just merged and backported https://github.com/NixOS/nixpkgs/pull/98191.
+Merged into master as d149b27d41032399057b04bdcd882d2f1205e042.
