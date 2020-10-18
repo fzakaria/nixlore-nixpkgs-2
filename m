@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/pdns-recursor: use upstream systemd unit
-Date: Sun, 18 Oct 2020 16:29:27 +0000
-Message-ID: <100892.c711276488@nixpkgs.nixlore.dev>
-In-Reply-To: <100892@nixpkgs.nixlore.dev>
-References: <100892@nixpkgs.nixlore.dev>
+Subject: Re: Mathematica 12 does not start
+Date: Sun, 18 Oct 2020 16:31:51 +0000
+Message-ID: <100861.c711277656@nixpkgs.nixlore.dev>
+In-Reply-To: <100861@nixpkgs.nixlore.dev>
+References: <100861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100892#issuecomment-711276488
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100861#issuecomment-711277656
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj I think I have addressed all concerns. Let me know what you think.
+This is what's confusing me, the `wrapProgram` call in the derivation _should_ be executing the software from inside an environment with `USE_WOLFRAM_LD_LIBRARY_PATH=1`.
