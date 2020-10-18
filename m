@@ -1,40 +1,76 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: =?utf-8?q?Manuel_B=C3=83=C2=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.cassandra-driver: fix build by packaging new dependencies
-Date: Sun, 18 Oct 2020 15:34:46 +0000
-Message-ID: <100989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.geomet: init at 0.2.1
+Date: Sun, 18 Oct 2020 15:34:47 +0000
+Message-ID: <100989.patch.9bd221d833cf@nixpkgs.nixlore.dev>
+In-Reply-To: <100989@nixpkgs.nixlore.dev>
+References: <100989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100989/commits/9bd221d833cf19acae88a2bb4ab0565d57aad8be
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #97479
-
-This is heavily based on @turion 's #91662, but I ended up modifying it so much I thought I should just post it separately rather than give him a long list of things to fix. Though I've still left @turion as the maintainer of these - I hope that's ok @turion?
-
-To get `NIX_REDIRECTS` working I had to add `libredirect.so` to `LD_PRELOAD`, and also add a dummy `/etc/resolv.conf` for some later tests. Also converted to `pytestCheckHook` and disabled some tests causing trouble for various reasons.
-
-All of the packages had to be switched to the github source because the tests weren't included in any of the pypi tarballs.
-
-`gremlinpython`'s tests do actually run if we override some version constraints and disable some sets of tests which want to connect to a running tinkerpop server.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/100989
-base-commit: 5efbf24b6766101bea76c454dcbab113875872c6
+ .../python-modules/geomet/default.nix         | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/geomet/default.nix
+
+diff --git a/pkgs/development/python-modules/geomet/default.nix b/pkgs/development/python-modules/geomet/default.nix
+new file mode 100644
+index 000000000000..a4df450098df
+--- /dev/null
++++ b/pkgs/development/python-modules/geomet/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, fetchpatch
++, click
++, six
++}:
++
++buildPythonPackage rec {
++  pname = "geomet";
++  version = "0.2.1";
++
++  # pypi tarball doesn't include tests
++  src = fetchFromGitHub {
++    owner = "geomet";
++    repo = "geomet";
++    rev = version;
++    sha256 = "0fdi26glsmrsyqk86rnsfcqw79svn2b0ikdv89pq98ihrpwhn85y";
++  };
++
++  patches = [
++    (fetchpatch {
++      name = "python-3.8-support.patch";
++      url = "https://github.com/geomet/geomet/commit/dc4cb4a856d3ad814b57b4b7487d86d9e0f0fad4.patch";
++      sha256 = "1f1cdfqyp3z01jdjvax77219l3gc75glywqrisqpd2k0m0g7fwh3";
++    })
++  ];
++
++  propagatedBuildInputs = [ click six ];
++
++  meta = with lib; {
++    homepage = "https://github.com/geomet/geomet";
++    license = licenses.asl20;
++    description = "Convert GeoJSON to WKT/WKB (Well-Known Text/Binary), and vice versa.";
++    maintainers = with maintainers; [ turion ris ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 30802297181a..d30d91485dcb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2518,6 +2518,8 @@ in {
+ 
+   geojson-client = callPackage ../development/python-modules/geojson-client { };
+ 
++  geomet = callPackage ../development/python-modules/geomet { };
++
+   geopandas = callPackage ../development/python-modules/geopandas { };
+ 
+   geopy = if isPy3k then
