@@ -1,31 +1,35 @@
-From: "rgrunbla" <rgrunbla@users.noreply.github.com>
+From: =?utf-8?q?R=C3=A9my_Gr=C3=BCnblatt?= <remy@grunblatt.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netevent: init at 20201018
-Date: Sun, 18 Oct 2020 18:37:09 +0000
-Message-ID: <101019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add rgrunbla
+Date: Sun, 18 Oct 2020 18:37:10 +0000
+Message-ID: <101019.patch.dc716db68f64@nixpkgs.nixlore.dev>
+In-Reply-To: <101019@nixpkgs.nixlore.dev>
+References: <101019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101019/commits/dc716db68f6492b1bfe303d905561f7d48eacbcf
 X-GitHub-Login: rgrunbla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101019
-base-commit: a5e44038df94f0021a4f507ff9303cd0901b8d02
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3454dc71997c..7f7ab968e670 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7409,6 +7409,12 @@
+     githubId = 165283;
+     name = "Alexey Kutepov";
+   };
++  rgrunbla = {
++    email = "remy@grunblatt.org";
++    github = "rgrunbla";
++    githubId = 42433779;
++    name = "Rémy Grünblatt";
++  };
+   rht = {
+     email = "rhtbot@protonmail.com";
+     github = "rht";
