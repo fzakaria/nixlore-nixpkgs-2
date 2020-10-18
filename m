@@ -1,42 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastmod: 0.4.0 -> 0.4.1
-Date: Sun, 18 Oct 2020 04:42:36 +0000
-Message-ID: <100925.patch.bc0934be31f9@nixpkgs.nixlore.dev>
-In-Reply-To: <100925@nixpkgs.nixlore.dev>
-References: <100925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] elastix: 5.0.0 -> 5.0.1; unbreak OS X build
+Date: Sun, 18 Oct 2020 05:00:15 +0000
+Message-ID: <100926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100925/commits/bc0934be31f901090777e7918aeb24198ff5bc0e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100926
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/fastmod/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/text/fastmod/default.nix b/pkgs/tools/text/fastmod/default.nix
-index d15683894a2f..023cc58f4a6b 100644
---- a/pkgs/tools/text/fastmod/default.nix
-+++ b/pkgs/tools/text/fastmod/default.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fastmod";
--  version = "0.4.0";
-+  version = "0.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "facebookincubator";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0089a17h0wgan3fs6x1la35lzjs1pib7p81wqkh3zcwvx8ffa8z8";
-+    sha256 = "0nrh6h5imbpl7i0sqqm16x9ggazww5739vng1ay1v6sgbbs0a095";
-   };
- 
--  cargoSha256 = "02nkxjwfiljndmi0pv98chfsw9vmjzgmp5r14mchpayp4943qk9m";
-+  cargoSha256 = "18bspi59vfnqijxgipmv2h6h5iy7qynpk1ph46yhjsnndjlxxcba";
- 
-   buildInputs = stdenv.lib.optional stdenv.isDarwin Security;
- 
+Backport of #100766 for ZHF (#97479).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100926
+base-commit: 33f067f9f3fbc61f34c7c87b6867b1d4a4711212
