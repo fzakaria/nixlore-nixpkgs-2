@@ -1,43 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tflint: 0.20.2 -> 0.20.3
-Date: Sun, 18 Oct 2020 16:42:58 +0000
-Message-ID: <101002.patch.687d0f525491@nixpkgs.nixlore.dev>
-In-Reply-To: <101002@nixpkgs.nixlore.dev>
-References: <101002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.datasette: minimize test time
+Date: Sun, 18 Oct 2020 16:46:11 +0000
+Message-ID: <101003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101002/commits/687d0f525491d026fe2d3644ed31d57b2cac4b44
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101003
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/terraform-linters/tflint/releases/tag/v0.20.3
----
- pkgs/development/tools/analysis/tflint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+tests shouldn't take 60+ mins.
 
-diff --git a/pkgs/development/tools/analysis/tflint/default.nix b/pkgs/development/tools/analysis/tflint/default.nix
-index fe7b834e8e81..284a44c971ee 100644
---- a/pkgs/development/tools/analysis/tflint/default.nix
-+++ b/pkgs/development/tools/analysis/tflint/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "tflint";
--  version = "0.20.2";
-+  version = "0.20.3";
- 
-   src = fetchFromGitHub {
-     owner = "terraform-linters";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "123ndg7byrflczxzhk2c48bb8wlwgqzf1m0dzi0mnw3h52qiqjyp";
-+    sha256 = "1zy6v1srm5v6bg2rqb3hb4cz8g7zwhraf91y810y9csh6r4fv29b";
-   };
- 
--  vendorSha256 = "1prf1hffvwl2hdkrr8hqz1wwcz2n9dzhf68ziz5k3fzsx30jki9l";
-+  vendorSha256 = "0s367ikq6y1izjim72lnqc98vypl072nimcwnw9y9d7nld5y77c8";
- 
-   doCheck = false;
- 
+backport #100862
+
+(cherry picked from commit 67f67075c0e7d4958144fa01164ff4eb89a3d83f)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101003
+base-commit: 43e8ec412fdf428ef32c8d56939c99dd48254c49
