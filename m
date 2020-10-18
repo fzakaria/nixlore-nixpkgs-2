@@ -1,27 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] portmod: init at 2.0_beta7
-Date: Sat, 17 Oct 2020 15:27:26 +0000
-Message-ID: <98093.rc506953893@nixpkgs.nixlore.dev>
-In-Reply-To: <98093.patch.e71198d9f07e@nixpkgs.nixlore.dev>
-References: <98093@nixpkgs.nixlore.dev> <98093.patch.e71198d9f07e@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] plasma5: printer dialog not working
+Date: Sun, 18 Oct 2020 04:38:53 +0000
+Message-ID: <98536.c711115649@nixpkgs.nixlore.dev>
+In-Reply-To: <98536@nixpkgs.nixlore.dev>
+References: <98536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98093#discussion_r506953893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98536#issuecomment-711115649
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/tes3cmd/default.nix b/pkgs/games/tes3cmd/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +
-> +  buildInputs = [ perlPackages.perl ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp tes3cmd $out/bin/tes3cmd
-> +  '';
-> +}
+the `qtquickcontrols2` is added to almost everything.
 
-please add a meta section for tes3cmd
+I spent the night looking into this, it seems like each kdeApplication has the needed qt framework. HOWEVER, the issue seems to only appear in the system tray's widgets. For some reason, these widgets do not inherit the "QML2_PLUGIN_PATH" from the user or from the wrapped programs.
