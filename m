@@ -1,89 +1,78 @@
 From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/20] python3Packages.google_auth: 1.20.1 -> 1.22.1
-Date: Sun, 18 Oct 2020 19:55:42 +0000
-Message-ID: <101029.patch.06f5755b9372@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/20] python3Packages.google_cloud_automl: 1.0.1 -> 2.0.0
+Date: Sun, 18 Oct 2020 19:55:43 +0000
+Message-ID: <101029.patch.2a963ed0e091@nixpkgs.nixlore.dev>
 In-Reply-To: <101029@nixpkgs.nixlore.dev>
 References: <101029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101029/commits/06f5755b937279e0dfa1599a80197538e5144419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101029/commits/2a963ed0e091e44fa8e15979e57d129c34817ee9
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google_auth/default.nix    | 35 ++++++-------------
- 1 file changed, 11 insertions(+), 24 deletions(-)
+ .../google_cloud_automl/default.nix           | 38 ++++++++++---------
+ 1 file changed, 21 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google_auth/default.nix b/pkgs/development/python-modules/google_auth/default.nix
-index 59ed94d34865..3f201aee2331 100644
---- a/pkgs/development/python-modules/google_auth/default.nix
-+++ b/pkgs/development/python-modules/google_auth/default.nix
-@@ -1,29 +1,19 @@
--{ stdenv, buildPythonPackage, fetchpatch, fetchPypi
--, cachetools
--, flask
--, freezegun
--, mock
--, oauth2client
--, pyasn1-modules
+diff --git a/pkgs/development/python-modules/google_cloud_automl/default.nix b/pkgs/development/python-modules/google_cloud_automl/default.nix
+index 43ffdc7a70db..8ed42aeed282 100644
+--- a/pkgs/development/python-modules/google_cloud_automl/default.nix
++++ b/pkgs/development/python-modules/google_cloud_automl/default.nix
+@@ -1,34 +1,38 @@
+-{ stdenv
+-, buildPythonPackage
+-, fetchPypi
+-, enum34
+-, google_api_core
+-, google_cloud_storage
+-, pandas
 -, pytest
--, pytest-localserver
--, requests
--, responses
--, rsa
--, setuptools
--, six
--, urllib3
+-, mock
 -}:
-+{ stdenv, buildPythonPackage, fetchpatch, fetchPypi, pythonOlder
-+, pytestCheckHook, cachetools, flask, freezegun, mock, oauth2client
-+, pyasn1-modules, pytest, pytest-localserver, requests, responses, rsa
-+, setuptools, six, urllib3 }:
++{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, pytestCheckHook, libcst
++, google_api_core, google_cloud_storage, google_cloud_testutils, pandas
++, proto-plus, pytest-asyncio, mock }:
  
  buildPythonPackage rec {
-   pname = "google-auth";
--  version = "1.20.1";
-+  version = "1.22.1";
+   pname = "google-cloud-automl";
+-  version = "1.0.1";
++  version = "2.0.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "2f34dd810090d0d4c9d5787c4ad7b4413d1fbfb941e13682c7a2298d3b6cdcc8";
-+    sha256 = "1fs448jcx2cbpk0nq3picndfryjsakmd9allggvh7mrqjiw723ww";
+-    sha256 = "f08abe78d37fb94a3748aa43e66dae2bad52f991cc7740501a341bc6f6387fd5";
++    sha256 = "16hr1i2771z4yh19xg6kk037h9cv5j64q5bxb9nmkvj12hdwbwgv";
    };
  
-+  disabled = pythonOlder "3.5";
+-  checkInputs = [ pandas pytest mock google_cloud_storage ];
+-  propagatedBuildInputs = [ enum34 google_api_core ];
++  disabled = pythonOlder "3.6";
 +
-   propagatedBuildInputs = [ six pyasn1-modules cachetools rsa setuptools ];
- 
-   checkInputs = [
-@@ -31,17 +21,13 @@ buildPythonPackage rec {
-     freezegun
-     mock
-     oauth2client
--    pytest
++  checkInputs = [
++    google_cloud_storage
++    google_cloud_testutils
++    mock
++    pandas
++    pytest-asyncio
 +    pytestCheckHook
-     pytest-localserver
-     requests
-     responses
-     urllib3
-   ];
++  ];
++  propagatedBuildInputs = [ google_api_core libcst proto-plus ];
  
+   # ignore tests which need credentials
 -  checkPhase = ''
--    py.test
--  '';
--
+-    pytest tests/unit -k 'not upload and not prediction_client_client_info'
++  disabledTests = [ "test_prediction_client_client_info" ];
++  preCheck = ''
++    rm -r google
++    rm tests/system/gapic/v1beta1/test_system_tables_client_v1.py
+   '';
+ 
    meta = with stdenv.lib; {
-     description = "Google Auth Python Library";
-     longDescription = ''
-@@ -49,7 +35,8 @@ buildPythonPackage rec {
-       authentication mechanisms to access Google APIs.
-     '';
-     homepage = "https://github.com/googleapis/google-auth-library-python";
--    changelog = "https://github.com/googleapis/google-auth-library-python/blob/v${version}/CHANGELOG.md";
-+    changelog =
-+      "https://github.com/googleapis/google-auth-library-python/blob/v${version}/CHANGELOG.md";
-     # Documentation: https://googleapis.dev/python/google-auth/latest/index.html
+     description = "Cloud AutoML API client library";
+-    homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
++    homepage = "https://github.com/googleapis/python-automl";
      license = licenses.asl20;
-     maintainers = with maintainers; [ ];
+     maintainers = [ maintainers.costrouc ];
+   };
