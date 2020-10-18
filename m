@@ -1,39 +1,38 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "Johan Thomsen" <jth@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes: 1.19.1 -> 1.19.3
-Date: Sun, 18 Oct 2020 19:34:41 +0000
-Message-ID: <101025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes: 1.19.1 -> 1.19.3
+Date: Sun, 18 Oct 2020 19:34:42 +0000
+Message-ID: <101025.patch.c1fa77505860@nixpkgs.nixlore.dev>
+In-Reply-To: <101025@nixpkgs.nixlore.dev>
+References: <101025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101025/commits/c1fa77505860e78ec3ff0c742dd0739eddf47674
 X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Various bugfixes for kubernetes 1.19
-
-**and perhaps most importantly:** fixes multiple CVE's regarding secret leaks through logs, see: https://discuss.kubernetes.io/t/security-advisory-multiple-secret-leaks-when-verbose-logging-is-enabled/13282
-
-Kubernetes tests pass locally.
-
-Please cherry-pick to 20.09.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101025
-base-commit: b2fc4d9f4a912c50e2a12d1a1345c29efa14a00c
+ pkgs/applications/networking/cluster/kubernetes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
+index 691effa39232..a56db4331945 100644
+--- a/pkgs/applications/networking/cluster/kubernetes/default.nix
++++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
+@@ -15,13 +15,13 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "kubernetes";
+-  version = "1.19.1";
++  version = "1.19.3";
+ 
+   src = fetchFromGitHub {
+     owner = "kubernetes";
+     repo = "kubernetes";
+     rev = "v${version}";
+-    sha256 = "1wnlw2rl14q7cb8shhldbavdamvl3w3mlfvymwfvmvxfxzhrjlaq";
++    sha256 = "0fpkgrykkjmkrh327g6zf3r6s39bnv5w1wlqsvvzyp2zsswgw81v";
+   };
+ 
+   nativeBuildInputs = [ removeReferencesTo makeWrapper which go rsync go-bindata ];
