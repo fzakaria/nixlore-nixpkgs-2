@@ -2,14 +2,14 @@ From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ft2-clone: 1.31 -> 1.35
 Date: Sun, 18 Oct 2020 09:37:39 +0000
-Message-ID: <99370.c711142175@nixpkgs.nixlore.dev>
+Message-ID: <99370.closed.1603013859@nixpkgs.nixlore.dev>
 In-Reply-To: <99370@nixpkgs.nixlore.dev>
 References: <99370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99370#issuecomment-711142175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99370
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 1.36 in #100940
+Closed without merging.
