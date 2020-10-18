@@ -1,78 +1,93 @@
 From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/20] python3Packages.google_cloud_automl: 1.0.1 -> 2.0.0
-Date: Sun, 18 Oct 2020 19:55:43 +0000
-Message-ID: <101029.patch.2a963ed0e091@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/20] python3Packages.google_cloud_bigquery: 1.26.1 -> 2.1.0
+Date: Sun, 18 Oct 2020 19:55:44 +0000
+Message-ID: <101029.patch.7c36b54ed908@nixpkgs.nixlore.dev>
 In-Reply-To: <101029@nixpkgs.nixlore.dev>
 References: <101029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101029/commits/2a963ed0e091e44fa8e15979e57d129c34817ee9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101029/commits/7c36b54ed9082904f43e5f501da9b13afff4bcf1
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google_cloud_automl/default.nix           | 38 ++++++++++---------
- 1 file changed, 21 insertions(+), 17 deletions(-)
+ .../google_cloud_bigquery/default.nix         | 52 ++++++++++---------
+ 1 file changed, 28 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google_cloud_automl/default.nix b/pkgs/development/python-modules/google_cloud_automl/default.nix
-index 43ffdc7a70db..8ed42aeed282 100644
---- a/pkgs/development/python-modules/google_cloud_automl/default.nix
-+++ b/pkgs/development/python-modules/google_cloud_automl/default.nix
-@@ -1,34 +1,38 @@
+diff --git a/pkgs/development/python-modules/google_cloud_bigquery/default.nix b/pkgs/development/python-modules/google_cloud_bigquery/default.nix
+index b8120285917f..356850876a7a 100644
+--- a/pkgs/development/python-modules/google_cloud_bigquery/default.nix
++++ b/pkgs/development/python-modules/google_cloud_bigquery/default.nix
+@@ -1,42 +1,46 @@
 -{ stdenv
 -, buildPythonPackage
 -, fetchPypi
--, enum34
+-, freezegun
+-, google_resumable_media
 -, google_api_core
--, google_cloud_storage
+-, google_cloud_core
 -, pandas
+-, pyarrow
 -, pytest
 -, mock
+-, ipython
 -}:
-+{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, pytestCheckHook, libcst
-+, google_api_core, google_cloud_storage, google_cloud_testutils, pandas
-+, proto-plus, pytest-asyncio, mock }:
++{ stdenv, buildPythonPackage, fetchPypi, pytestCheckHook, pythonOlder, freezegun
++, google_api_core, google_cloud_core, google_cloud_testutils
++, google_resumable_media, grpcio, ipython, mock, pandas, proto-plus, pyarrow }:
  
  buildPythonPackage rec {
-   pname = "google-cloud-automl";
--  version = "1.0.1";
-+  version = "2.0.0";
+   pname = "google-cloud-bigquery";
+-  version = "1.26.1";
++  version = "2.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f08abe78d37fb94a3748aa43e66dae2bad52f991cc7740501a341bc6f6387fd5";
-+    sha256 = "16hr1i2771z4yh19xg6kk037h9cv5j64q5bxb9nmkvj12hdwbwgv";
+-    sha256 = "51c29b95d460486d9e0210f63e8193691cd08480b69775270e84dd3db87c1bf2";
++    sha256 = "0x5g6n151rcdgq4s80f71zpsl7bsvyyrs07l58psdpyd3kwf4sbk";
    };
  
--  checkInputs = [ pandas pytest mock google_cloud_storage ];
--  propagatedBuildInputs = [ enum34 google_api_core ];
+-  checkInputs = [ pytest mock ipython freezegun ];
+-  propagatedBuildInputs = [ google_resumable_media google_api_core google_cloud_core pandas pyarrow ];
 +  disabled = pythonOlder "3.6";
-+
-+  checkInputs = [
-+    google_cloud_storage
-+    google_cloud_testutils
-+    mock
-+    pandas
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+  propagatedBuildInputs = [ google_api_core libcst proto-plus ];
  
-   # ignore tests which need credentials
+-  # prevent local directory from shadowing google imports
+-  # call_api_applying_custom_retry_on_timeout requires credentials
++  checkInputs =
++    [ freezegun google_cloud_testutils ipython mock pytestCheckHook ];
++  propagatedBuildInputs = [
++    google_resumable_media
++    google_api_core
++    google_cloud_core
++    pandas
++    proto-plus
++    pyarrow
++  ];
++
++  # prevent google directory from shadowing google imports
+   # test_magics requires modifying sys.path
 -  checkPhase = ''
--    pytest tests/unit -k 'not upload and not prediction_client_client_info'
-+  disabledTests = [ "test_prediction_client_client_info" ];
 +  preCheck = ''
-+    rm -r google
-+    rm tests/system/gapic/v1beta1/test_system_tables_client_v1.py
+     rm -r google
+-    pytest tests/unit \
+-      -k 'not call_api_applying_custom_retry_on_timeout' \
+-      --ignore=tests/unit/test_magics.py
++    rm tests/unit/test_magics.py
    '';
  
++  # call_api_applying_custom_retry_on_timeout requires credentials
++  # to_dataframe_timestamp_out_of_pyarrow_bounds has inconsistent results
++  disabledTests = [
++    "call_api_applying_custom_retry_on_timeout"
++    "to_dataframe_timestamp_out_of_pyarrow_bounds"
++  ];
++
    meta = with stdenv.lib; {
-     description = "Cloud AutoML API client library";
+     description = "Google BigQuery API client library";
 -    homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
-+    homepage = "https://github.com/googleapis/python-automl";
++    homepage = "https://pypi.org/project/google-cloud-bigquery";
      license = licenses.asl20;
      maintainers = [ maintainers.costrouc ];
    };
