@@ -1,33 +1,60 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] [20.09] libsForQt5X.qtquickcontrols: disable
-Date: Sun, 18 Oct 2020 19:51:15 +0000
-Message-ID: <101027@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] libsForQt5X.qtquickcontrols: disable
+Date: Sun, 18 Oct 2020 19:51:16 +0000
+Message-ID: <101027.patch.ef32cc5356ce@nixpkgs.nixlore.dev>
+In-Reply-To: <101027@nixpkgs.nixlore.dev>
+References: <101027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101027/commits/ef32cc5356cec8666db2292a49274c12e6bdcfdc
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Caused import conflicts with the non-deprecated qtquickcontrols2
-
-closes #98536
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101027
-base-commit: fc8ed1f7c698886178ac82b0837f529a4570ac19
+ pkgs/development/libraries/qt-5/5.12/default.nix | 2 +-
+ pkgs/development/libraries/qt-5/5.14/default.nix | 2 +-
+ pkgs/development/libraries/qt-5/5.15/default.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
+index fcceb6d6cf2b..3a66e84360de 100644
+--- a/pkgs/development/libraries/qt-5/5.12/default.nix
++++ b/pkgs/development/libraries/qt-5/5.12/default.nix
+@@ -162,7 +162,7 @@ let
+       };
+       qtnetworkauth = callPackage ../modules/qtnetworkauth.nix {};
+       qtquick1 = null;
+-      qtquickcontrols = callPackage ../modules/qtquickcontrols.nix {};
++      qtquickcontrols = null;
+       qtquickcontrols2 = callPackage ../modules/qtquickcontrols2.nix {};
+       qtscript = callPackage ../modules/qtscript.nix {};
+       qtsensors = callPackage ../modules/qtsensors.nix {};
+diff --git a/pkgs/development/libraries/qt-5/5.14/default.nix b/pkgs/development/libraries/qt-5/5.14/default.nix
+index 469157a5f727..5aa1cb47d9b9 100644
+--- a/pkgs/development/libraries/qt-5/5.14/default.nix
++++ b/pkgs/development/libraries/qt-5/5.14/default.nix
+@@ -132,7 +132,7 @@ let
+       };
+       qtnetworkauth = callPackage ../modules/qtnetworkauth.nix {};
+       qtquick1 = null;
+-      qtquickcontrols = callPackage ../modules/qtquickcontrols.nix {};
++      qtquickcontrols = null;
+       qtquickcontrols2 = callPackage ../modules/qtquickcontrols2.nix {};
+       qtscript = callPackage ../modules/qtscript.nix {};
+       qtsensors = callPackage ../modules/qtsensors.nix {};
+diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+index 1a90c610a5b5..7ee62706e923 100644
+--- a/pkgs/development/libraries/qt-5/5.15/default.nix
++++ b/pkgs/development/libraries/qt-5/5.15/default.nix
+@@ -126,7 +126,7 @@ let
+       };
+       qtnetworkauth = callPackage ../modules/qtnetworkauth.nix {};
+       qtquick1 = null;
+-      qtquickcontrols = callPackage ../modules/qtquickcontrols.nix {};
++      qtquickcontrols = null;
+       qtquickcontrols2 = callPackage ../modules/qtquickcontrols2.nix {};
+       qtscript = callPackage ../modules/qtscript.nix {};
+       qtsensors = callPackage ../modules/qtsensors.nix {};
