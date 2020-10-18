@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joker: 0.15.6 -> 0.15.7
-Date: Sun, 18 Oct 2020 16:48:03 +0000
-Message-ID: <100987.merged.1603039683@nixpkgs.nixlore.dev>
-In-Reply-To: <100987@nixpkgs.nixlore.dev>
-References: <100987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intermodal: 0.1.11 -> 0.1.12
+Date: Sun, 18 Oct 2020 16:51:22 +0000
+Message-ID: <100981.merged.1603039882@nixpkgs.nixlore.dev>
+In-Reply-To: <100981@nixpkgs.nixlore.dev>
+References: <100981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100981
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48518633ecf3e1a2be34e14babc179596fa1c8e9.
+Merged into master as 0bccd13ff66e695a126dcfda11fc3753c32ef044.
