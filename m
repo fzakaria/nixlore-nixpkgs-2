@@ -1,27 +1,19 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.hydrus: init at 413
-Date: Sun, 18 Oct 2020 22:09:52 +0000
-Message-ID: <101034.rc507221638@nixpkgs.nixlore.dev>
-In-Reply-To: <101034.r511263032@nixpkgs.nixlore.dev>
-References: <101034@nixpkgs.nixlore.dev> <101034.r511263032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enchant: 2.2.11 -> 2.2.12
+Date: Sun, 18 Oct 2020 22:09:54 +0000
+Message-ID: <100921.r511263033@nixpkgs.nixlore.dev>
+In-Reply-To: <100921@nixpkgs.nixlore.dev>
+References: <100921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101034#discussion_r507221638
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100921#pullrequestreview-511263033
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hydrus/default.nix b/pkgs/development/python-modules/hydrus/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  '';
-> +
-> +  installPhase = ''
-> +    # Move the hydrus module and related directories
-> +    mkdir -p $out/${python.sitePackages}
-> +    mv {hydrus,static} $out/${python.sitePackages}
-> +    mkdir $out/doc/
-> +    mv help $out/doc/
+Approved.
 
-Minor nit: Maybe you should `mv help $out/doc/`, i.e. don't have the extra layer $out/doc/help?
+Changes look okay.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
