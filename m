@@ -1,81 +1,133 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/iscsi/initiator: init
-Date: Sun, 18 Oct 2020 18:01:53 +0000
-Message-ID: <101015.patch.5a5b93401e3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/iscsi/root-initiator: init
+Date: Sun, 18 Oct 2020 18:01:54 +0000
+Message-ID: <101015.patch.9df3abf3d29f@nixpkgs.nixlore.dev>
 In-Reply-To: <101015@nixpkgs.nixlore.dev>
 References: <101015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101015/commits/5a5b93401e3b63853128e4c586d3a41f37be1562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101015/commits/9df3abf3d29f21bd88392a07f7015d31e4f73e3b
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/networking/iscsi/initiator.nix   | 56 +++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 nixos/modules/services/networking/iscsi/initiator.nix
+ .../networking/iscsi/root-initiator.nix       | 108 ++++++++++++++++++
+ 1 file changed, 108 insertions(+)
+ create mode 100644 nixos/modules/services/networking/iscsi/root-initiator.nix
 
-diff --git a/nixos/modules/services/networking/iscsi/initiator.nix b/nixos/modules/services/networking/iscsi/initiator.nix
+diff --git a/nixos/modules/services/networking/iscsi/root-initiator.nix b/nixos/modules/services/networking/iscsi/root-initiator.nix
 new file mode 100644
-index 000000000000..b2cf1cd7e036
+index 000000000000..6275f3f71b01
 --- /dev/null
-+++ b/nixos/modules/services/networking/iscsi/initiator.nix
-@@ -0,0 +1,56 @@
++++ b/nixos/modules/services/networking/iscsi/root-initiator.nix
+@@ -0,0 +1,108 @@
 +{ config, lib, pkgs, ... }: with lib;
 +let
-+  cfg = config.services.openiscsi;
++  cfg = config.boot.iscsi-initiator;
 +in {
-+  options.services.openiscsi = with types; {
-+    enable = mkEnableOption "the openiscsi iscsi daemon";
-+    enableAutoLoginOut = mkEnableOption ''
-+      automatic login and logout of all automatic targets.
-+      You probably do not want this.
-+    '';
-+    discoverPortal = mkOption {
-+      type = nullOr str;
-+      default = null;
-+      description = "Portal to discover targets on";
-+    };
++  # Note: Theoretically you might want to connect to multiple portals and log in to multiple targets
++  # However, we assume that you're only crazy enough to boot from iSCSI but not actually crazy enough to boot from multiple iSCSI targets
++  # If you are, feel free to implement it, it shouldn't be _that_ hard.
++  options.boot.iscsi-initiator = with types; {
 +    name = mkOption {
-+      type = str;
-+      description = "Name of this iscsi initiator";
++      description = ''
++        Name of the iSCSI initiator to boot from.
++      '';
++      default = null;
 +      example = "iqn.2020-08.org.linux-iscsi.initiatorhost:example";
-+    };
-+    package = mkOption {
-+      type = package;
-+      description = "openiscsi package to use";
-+      default = pkgs.openiscsi;
-+      defaultText = "pkgs.openiscsi";
++      type = nullOr str;
 +    };
 +
-+    extraConfig = mkOption {
-+      type = str;
-+      default = "";
-+      description = "Lines to append to default iscsid.conf";
++    discoverPortal = mkOption {
++      description = ''
++        iSCSI portal to boot from.
++      '';
++      default = null;
++      example = "192.168.1.1:3260";
++      type = nullOr str;
++    };
++
++    target = mkOption {
++      description = ''
++        Name of the iSCSI target to boot from.
++      '';
++      default = null;
++      example = "iqn.2020-08.org.linux-iscsi.targethost:example";
++      type = nullOr str;
++    };
++
++    loginAll = mkOption {
++      description = ''
++        Do not log into a specific target on the portal, but to all that we discover.
++        This overrides setting target.
++      '';
++      type = bool;
++      default = false;
 +    };
 +  };
 +
-+  config = mkIf cfg.enable {
-+    environment.etc."iscsi/iscsid.conf".text = ''
-+      ${readFile "${cfg.package}/etc/iscsi/iscsid.conf"}
-+      ${cfg.extraConfig}
-+      ${optionalString cfg.enableAutoLoginOut "node.startup = automatic"}
-+    '';
-+    environment.etc."iscsi/initiatorname.iscsi".text = "InitiatorName=${cfg.name}";
++  config = mkIf (cfg.name != null) {
++    boot.initrd = {
++      network.enable = true;
 +
-+    systemd.packages = [ cfg.package ];
++      kernelModules = [ "iscsi_tcp" ];
 +
-+    systemd.services."iscsid".wantedBy = [ "multi-user.target" ];
-+    systemd.sockets."iscsid".wantedBy = [ "sockets.target" ];
++      extraUtilsCommands = ''
++        copy_bin_and_libs ${pkgs.openiscsi}/bin/iscsid
++        copy_bin_and_libs ${pkgs.openiscsi}/bin/iscsiadm
++        ${optionalString (!config.boot.initrd.network.ssh.enable) "cp -pv ${pkgs.glibc.out}/lib/libnss_files.so.* $out/lib"}
 +
-+    systemd.services."iscsi" = mkIf cfg.enableAutoLoginOut {
-+      wantedBy = [ "remote-fs.target" ];
-+      serviceConfig.ExecStartPre = mkIf (cfg.discoverPortal != null) "${cfg.package}/bin/iscsiadm --mode discoverydb --type sendtargets --portal ${cfg.discoverPortal} --discover";
++        mkdir -p $out/etc
++        cp ${config.environment.etc.hosts.source} $out/etc/hosts
++        cp ${pkgs.openiscsi}/etc/iscsi/iscsid.conf $out/etc/iscsid.conf
++      '';
++
++      extraUtilsCommandsTest = ''
++        $out/bin/iscsiadm --version
++      '';
++
++      preLVMCommands = ''
++        ${optionalString (!config.boot.initrd.network.ssh.enable) ''
++          # stolen from initrd-ssh.nix
++          echo 'root:x:0:0:root:/root:/bin/ash' > /etc/passwd
++          echo 'passwd: files' > /etc/nsswitch.conf
++        ''}
++
++        # oc
++        cp -f $extraUtils/etc/hosts /etc/hosts
++
++        mkdir -p /etc/iscsi /run/lock/iscsi
++        echo "InitiatorName=${cfg.name}" > /etc/iscsi/initiatorname.iscsi
++        cp -f $extraUtils/etc/iscsid.conf /etc/iscsi/iscsid.conf
++        ${optionalString cfg.loginAll ''echo "node.startup = automatic" >> /etc/iscsi/iscsid.conf''}
++        iscsid -f -n -d 9 &
++        iscsiadm --mode discoverydb --type sendtargets --portal ${cfg.discoverPortal} --discover -d 9
++        ${if cfg.loginAll then ''
++          iscsiadm --mode node -L all
++        '' else ''
++          iscsiadm --mode node --targetname ${cfg.target} --login
++        ''}
++        pkill -9 iscsid
++      '';
++
++      postMountCommands = ''
++        ln -sfn /nix/var/nix/profiles/system/init /mnt-root/init
++        stage2Init=/init
++      '';
 +    };
 +
-+    environment.systemPackages = [ cfg.package ];
-+    boot.kernelModules = [ "iscsi_tcp" ]; # TODO
++    services.openiscsi = {
++      enable = true;
++      inherit (cfg) name;
++    };
++
++    assertions = [
++      {
++        assertion = cfg.loginAll -> cfg.target == null;
++        message = "iSCSI target name is set while login on all portals is enabled.";
++      }
++    ];
 +  };
 +}
