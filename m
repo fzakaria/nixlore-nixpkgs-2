@@ -1,40 +1,33 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "yshym" <yshym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytest-trio: 0.6.0 -> 0.7.0
-Date: Sun, 18 Oct 2020 14:20:02 +0000
-Message-ID: <100977.patch.52809be80cfe@nixpkgs.nixlore.dev>
-In-Reply-To: <100977@nixpkgs.nixlore.dev>
-References: <100977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pipx: 0.15.5.1 -> 0.15.6.0
+Date: Sun, 18 Oct 2020 14:20:59 +0000
+Message-ID: <100978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100977/commits/52809be80cfea41da7ccf42f03603529f85c07c6
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100978
+X-GitHub-Login: yshym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-trio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pytest-trio/default.nix b/pkgs/development/python-modules/pytest-trio/default.nix
-index 923fe14cfacf..7bf05013f214 100644
---- a/pkgs/development/python-modules/pytest-trio/default.nix
-+++ b/pkgs/development/python-modules/pytest-trio/default.nix
-@@ -3,14 +3,14 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-trio";
--  version = "0.6.0";
--  disabled = pythonOlder "3.5";
-+  version = "0.7.0";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "python-trio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "09v2031yxm8ryhq12205ldcck76n3wwqhjjsgfmn6dxfiqb0vbw9";
-+    sha256 = "0bhh2nknhp14jzsx4zzpqm4qnfaihyi65cjf6kf6qgdhc0ax6nf4";
-   };
- 
-   propagatedBuildInputs = [
+Update to the latest version: https://github.com/pipxproject/pipx/releases/tag/0.15.6.0
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/100978
+base-commit: e45d9000b5375210ab584cea111c767d578ab74e
