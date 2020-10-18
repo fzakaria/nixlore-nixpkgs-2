@@ -1,15 +1,15 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mathematica 12 does not start
-Date: Sun, 18 Oct 2020 17:46:59 +0000
-Message-ID: <100861.c711328812@nixpkgs.nixlore.dev>
-In-Reply-To: <100861@nixpkgs.nixlore.dev>
-References: <100861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss: 3.57 -> 3.59
+Date: Sun, 18 Oct 2020 17:47:18 +0000
+Message-ID: <100765.c711329035@nixpkgs.nixlore.dev>
+In-Reply-To: <100765@nixpkgs.nixlore.dev>
+References: <100765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100861#issuecomment-711328812
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100765#issuecomment-711329035
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I know what's happening here; #100056 didn't trigger a rebuild of the derivation. I assume anyone having this issue has a derivation in the nix store that is not up to date with the current packaging. You will have to remove Mathematica from your system (remove from your config, rebuild, and do a `# nix-collect-garbage -d`, etc) and reinstall. This fixed the issue for me.
+There's a major FF release [scheduled](https://wiki.mozilla.org/Release_Management/Calendar) in two days that should not require this nss version yet and I hope it might fix this error.
