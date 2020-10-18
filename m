@@ -1,27 +1,16 @@
-From: "lordcirth" <lordcirth@users.noreply.github.com>
+From: "LEXUGE" <LEXUGE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] [WIP] ipfs-cluster: systemd service
-Date: Sun, 18 Oct 2020 02:59:05 +0000
-Message-ID: <100871.rc507009351@nixpkgs.nixlore.dev>
-In-Reply-To: <100871.rc506998410@nixpkgs.nixlore.dev>
-References: <100871@nixpkgs.nixlore.dev> <100871.rc506998410@nixpkgs.nixlore.dev>
+Subject: Re: Mathematica 12 does not start
+Date: Sun, 18 Oct 2020 03:04:52 +0000
+Message-ID: <100861.c711109600@nixpkgs.nixlore.dev>
+In-Reply-To: <100861@nixpkgs.nixlore.dev>
+References: <100861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871#discussion_r507009351
-X-GitHub-Login: lordcirth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100861#issuecomment-711109600
+X-GitHub-Login: LEXUGE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/ipfs-cluster.nix b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-> @@ -0,0 +1,123 @@
-> [...]
-> +  config = mkIf cfg.enable {
-> +    environment.systemPackages = [ pkgs.ipfs-cluster ];
-> +    environment.variables.IPFS_CLUSTER_PATH = cfg.dataDir;
-> +
-> +    systemd.tmpfiles.rules =
-> +      [ "d '${cfg.dataDir}' - ${cfg.user} ${cfg.group} - -" ];
-> +
-> +    systemd.packages = [ pkgs.ipfs-cluster pkgs.coreutils ];
-
-Ah, I misunderstood the purpose of the option, then!
+![image](https://user-images.githubusercontent.com/13804737/96357681-a38e1700-1131-11eb-8426-11e63bca11e8.png)
+One of our group member suggests FHS Env is working for him. Despite being dirty, it works.
