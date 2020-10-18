@@ -1,15 +1,15 @@
-From: "amarrella" <amarrella@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.27.0 -> 0.29.2
-Date: Sun, 18 Oct 2020 18:58:47 +0000
-Message-ID: <100594.closed.1603047527@nixpkgs.nixlore.dev>
-In-Reply-To: <100594@nixpkgs.nixlore.dev>
-References: <100594@nixpkgs.nixlore.dev>
+Subject: Re: netatalk pulls in X11, even with environment.noXlibs
+Date: Sun, 18 Oct 2020 19:03:38 +0000
+Message-ID: <100997.c711383731@nixpkgs.nixlore.dev>
+In-Reply-To: <100997@nixpkgs.nixlore.dev>
+References: <100997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100594
-X-GitHub-Login: amarrella
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100997#issuecomment-711383731
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+As you can see from the expression, pygobject is being pulled by dbus-python's `checkInputs`. Cairo is required by pygobject for technical reasons – actually, the version in #98316 will make the pycairo dependency optional.
