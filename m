@@ -1,15 +1,34 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [20.09] libsForQt5X.qtquickcontrols: disable
-Date: Mon, 19 Oct 2020 04:19:15 +0000
-Message-ID: <101027.c711521820@nixpkgs.nixlore.dev>
-In-Reply-To: <101027@nixpkgs.nixlore.dev>
-References: <101027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [staging-20.09] fix plasma
+Date: Mon, 19 Oct 2020 04:57:17 +0000
+Message-ID: <101050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101027#issuecomment-711521820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101050
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-failure log can be found here: https://gist.github.com/jonringer/5c740a216e5745784a8edcba80bad8f3 I don't see anything related to qt failures
+###### Motivation for this change
+related: #98536
+
+since this ended up being 1000+ rebuilds, I didn't want people building against release-20.09 and having to sit through long build queues
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101050
+base-commit: fc8ed1f7c698886178ac82b0837f529a4570ac19
