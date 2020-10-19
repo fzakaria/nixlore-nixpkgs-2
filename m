@@ -1,28 +1,24 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.hydrus: init at 413
-Date: Mon, 19 Oct 2020 15:27:46 +0000
-Message-ID: <101034.rc507844841@nixpkgs.nixlore.dev>
-In-Reply-To: <101034.rc507835235@nixpkgs.nixlore.dev>
-References: <101034@nixpkgs.nixlore.dev> <101034.rc507835235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ansible-lint: 4.2.0 -> 4.3.5
+Date: Mon, 19 Oct 2020 15:29:52 +0000
+Message-ID: <101021.r511889983@nixpkgs.nixlore.dev>
+In-Reply-To: <101021@nixpkgs.nixlore.dev>
+References: <101021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101034#discussion_r507844841
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101021#pullrequestreview-511889983
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
-> @@ -0,0 +1,112 @@
-> [...]
-> +    -e TestServer \
-> +  '';
-> +
-> +  extraOutputsToLink = [ "doc" ];
-> +
-> +  postPatch = ''
-> +    sed 's;os\.path\.join(\sHC\.BIN_DIR,.*;"${miniupnpc_2}/bin/upnpc";' \
-> +      -i ./hydrus/core/HydrusNATPunch.py
+Approved.
 
-Saw the checks last night and was too tired to update 😛 
-More surprised `nixpkgs-fmt` ignored this 🤔
+LGTM
+
+Result of nixpkgs-review pr 101021 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- ansible-lint (python38Packages.ansible-lint)
+- python37Packages.ansible-lint
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
