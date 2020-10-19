@@ -1,15 +1,15 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pdoc3: init at 0.9.1
-Date: Sun, 18 Oct 2020 21:25:23 +0000
-Message-ID: <97155.c711425962@nixpkgs.nixlore.dev>
-In-Reply-To: <97155@nixpkgs.nixlore.dev>
-References: <97155@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 3 B+ can't boot with latest kernel 5.7.19
+Date: Mon, 19 Oct 2020 17:35:08 +0000
+Message-ID: <97064.c712320143@nixpkgs.nixlore.dev>
+In-Reply-To: <97064@nixpkgs.nixlore.dev>
+References: <97064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97155#issuecomment-711425962
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97064#issuecomment-712320143
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased, no conflicts, this is ready to merge, @jonringer @FRidh
+I fixed the wiki for the time being: https://nixos.wiki/wiki/NixOS_on_ARM#NixOS_installation_.26_configuration Maybe we should mark 5.7+ as broken on raspberry pi 4?
