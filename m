@@ -1,36 +1,30 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ArchiSteamFarm: 4.3.0.6 -> 4.3.1.0
-Date: Mon, 19 Oct 2020 19:53:35 +0000
-Message-ID: <101090.patch.f9f16910507e@nixpkgs.nixlore.dev>
-In-Reply-To: <101090@nixpkgs.nixlore.dev>
-References: <101090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] kdeFrameworks.plasma-framework: aligned with QtQuick 2.12
+Date: Mon, 19 Oct 2020 19:54:01 +0000
+Message-ID: <101078.rc508023268@nixpkgs.nixlore.dev>
+In-Reply-To: <101078.patch.f868c68bba38@nixpkgs.nixlore.dev>
+References: <101078@nixpkgs.nixlore.dev> <101078.patch.f868c68bba38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101090/commits/f9f16910507eedda2e46b164cc27e2544cd74aa3
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101078#discussion_r508023268
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/ArchiSteamFarm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/kde-frameworks/plasma-framework.nix b/pkgs/development/libraries/kde-frameworks/plasma-framework.nix
+> @@ -18,4 +18,10 @@ mkDerivation {
+>      qtquickcontrols2
+>    ];
+>    propagatedBuildInputs = [ kpackage kservice qtbase ];
+> +  # align QtQuick usage with qt5.12, otherwise it will be unable to find certain components
+> +  # see https://github.com/NixOS/nixpkgs/issues/98536
+> +  postPatch = ''
+> +    substituteInPlace src/declarativeimports/plasmaextracomponents/qml/ExpandableListItem.qml \
+> +      --replace "import QtQuick 2.14" "import QtQuick 2.12"
 
-diff --git a/pkgs/applications/misc/ArchiSteamFarm/default.nix b/pkgs/applications/misc/ArchiSteamFarm/default.nix
-index 86947c0bd661..8e55090e4c17 100644
---- a/pkgs/applications/misc/ArchiSteamFarm/default.nix
-+++ b/pkgs/applications/misc/ArchiSteamFarm/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ArchiSteamFarm";
--  version = "4.3.0.6";
-+  version = "4.3.1.0";
- 
-   src = fetchurl {
-     url = "https://github.com/JustArchiNET/ArchiSteamFarm/releases/download/${version}/ASF-generic.zip";
--    sha256 = "1i8cb9j1dk2ikrdr11gah48wrsmw52gj70pv7yml1pzb435madm8";
-+    sha256 = "1q28byshh4wkfsfdb0sfdqq9a5da9k7i4nagsfpk0fzyajvzd4lx";
-   };
- 
-   nativeBuildInputs = [ unzip makeWrapper jq ];
+Not really qualified to review this, but I'm pretty interested:
+- Where does the 2.14 come from?
+- Where does the 2.12 come from?
+- Will this break on the next `libsForQt5 = libsForQt512` *and* `libsForQt5 = libsForQt514` bump?
+- Should this be parametrized on some `${qt5.base.version}` to be more future proof?
