@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krusader: use specific license
-Date: Mon, 19 Oct 2020 01:00:35 +0000
-Message-ID: <99349.merged.1603069235@nixpkgs.nixlore.dev>
-In-Reply-To: <99349@nixpkgs.nixlore.dev>
-References: <99349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: enable ppc64le bootstrap
+Date: Mon, 19 Oct 2020 03:11:16 +0000
+Message-ID: <99056.c711486063@nixpkgs.nixlore.dev>
+In-Reply-To: <99056@nixpkgs.nixlore.dev>
+References: <99056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99349
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99056#issuecomment-711486063
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8607ca7a1bd26033163eef37925575f7481a0d3.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/341
