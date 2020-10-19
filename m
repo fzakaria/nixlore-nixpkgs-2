@@ -1,15 +1,32 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "ldeck" <ldeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lcms2: fails to build on darwin
-Date: Mon, 19 Oct 2020 18:28:53 +0000
-Message-ID: <101068.c712361796@nixpkgs.nixlore.dev>
-In-Reply-To: <101068@nixpkgs.nixlore.dev>
-References: <101068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plantuml: 1.2020.16 -> 1.2020.19
+Date: Mon, 19 Oct 2020 18:33:48 +0000
+Message-ID: <101084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101068#issuecomment-712361796
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101084
+X-GitHub-Login: ldeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears to have started failing long after the `lcms2`'s last update.  Bisecting is taking a long time, but I'll post back when I learn something.
+###### Motivation for this change
+Update to the latest available release.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [N/A] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101084
+base-commit: cabb90e2123c9b97f36001d7c1df9e1d578c9ace
