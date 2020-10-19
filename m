@@ -1,45 +1,56 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fastd: 19 -> 21
-Date: Mon, 19 Oct 2020 20:09:04 +0000
-Message-ID: <101091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fastd: 19 -> 21
+Date: Mon, 19 Oct 2020 20:09:05 +0000
+Message-ID: <101091.patch.5a4385d4a9c6@nixpkgs.nixlore.dev>
+In-Reply-To: <101091@nixpkgs.nixlore.dev>
+References: <101091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101091/commits/5a4385d4a9c68dde8573e25a33951cc6180a79ea
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream releases.
-
-https://fastd.readthedocs.io/en/stable/releases/v20.html
-https://fastd.readthedocs.io/en/stable/releases/v21.html
-```
-Faster than expected, there is a new release of fastd, fixing a critial
-Denial of Service (fastd crash) vulnerability. All users of fastd v20 must
-update.
-
-In fastd v19 and older, the same vulnerablity exists, but exploiting it
-will cause a memory leak rather than an instant crash. Users that can't or
-do not want to update to v21 yet should apply the patch that is attached to
-this mail.
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101091
-base-commit: bea078e7b345d914453b2a645a5cf638106c6982
+ pkgs/tools/networking/fastd/default.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/tools/networking/fastd/default.nix b/pkgs/tools/networking/fastd/default.nix
+index 8c9a877b8f1e..864b57a0c383 100644
+--- a/pkgs/tools/networking/fastd/default.nix
++++ b/pkgs/tools/networking/fastd/default.nix
+@@ -1,29 +1,20 @@
+-{ stdenv, fetchFromGitHub, cmake, bison, pkgconfig
++{ stdenv, fetchFromGitHub, bison, meson, ninja, pkgconfig
+ , libuecc, libsodium, libcap, json_c, openssl }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "fastd";
+-  version = "19";
++  version = "21";
+ 
+   src = fetchFromGitHub {
+     owner  = "Neoraider";
+     repo = "fastd";
+     rev = "v${version}";
+-    sha256 = "1h3whjvy2n2cyvbkbg4y1z9vlrn790spzbdhj4glwp93xcykhz5i";
++    sha256 = "1p4k50dk8byrghbr0fwmgwps8df6rlkgcd603r14i71m5g27z5gw";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace src/crypto/cipher/CMakeLists.txt \
+-      --replace 'add_subdirectory(aes128_ctr)' ""
+-  '';
+-
+-  nativeBuildInputs = [ pkgconfig bison cmake ];
++  nativeBuildInputs = [ pkgconfig bison meson ninja ];
+   buildInputs = [ libuecc libsodium libcap json_c openssl ];
+ 
+-  cmakeFlags = [
+-    "-DENABLE_OPENSSL=true"
+-  ];
+-
+   enableParallelBuilding = true;
+ 
+   meta = with stdenv.lib; {
