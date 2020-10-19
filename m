@@ -1,17 +1,17 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] agdaPackages.standard-library: 1.3 -> 1.4
-Date: Mon, 19 Oct 2020 09:29:25 +0000
-Message-ID: <98199.c711910870@nixpkgs.nixlore.dev>
-In-Reply-To: <98199@nixpkgs.nixlore.dev>
-References: <98199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix #98209. Test all agda packages
+Date: Mon, 19 Oct 2020 09:34:58 +0000
+Message-ID: <98214.c711922945@nixpkgs.nixlore.dev>
+In-Reply-To: <98214@nixpkgs.nixlore.dev>
+References: <98214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98199#issuecomment-711910870
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98214#issuecomment-711922945
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think there is a precedent for package sets that mutually break eachother being updated in one commit. See haskellPackages, emacsPackages etc. I don't mind too much either way though
+Right now it's fine for me if the packages are built either automatically or by triggering ofBorg manually. These PRs are still rare enough that we'll always notice. I'm fine with going with the solution that is most likely to be merged.
 
-Edit: These are updated automatically though
+I could even imagine an `allPackages` derivation that simply has all agda packages as build inputs and does nothing otherwise, and when reviewing one can simply build that locally to verify that nothing was broken.
