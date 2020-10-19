@@ -1,15 +1,26 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: fix itemization in the 20.09 release notes
-Date: Mon, 19 Oct 2020 20:26:36 +0000
-Message-ID: <101061.merged.1603139196@nixpkgs.nixlore.dev>
-In-Reply-To: <101061@nixpkgs.nixlore.dev>
-References: <101061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer: 2020-10-12 -> 2020-10-19
+Date: Mon, 19 Oct 2020 20:26:47 +0000
+Message-ID: <101081.r512132792@nixpkgs.nixlore.dev>
+In-Reply-To: <101081@nixpkgs.nixlore.dev>
+References: <101081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101061
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101081#pullrequestreview-512132792
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6317616bee8721915368ae6d2b5981617634e1e3.
+Approved.
+
+LGTM
+shows usage
+
+```
+https://github.com/NixOS/nixpkgs/pull/101081
+2 packages built:
+rust-analyzer rust-analyzer-unwrapped
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
