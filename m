@@ -1,31 +1,36 @@
-From: "Aaron Janse" <aaron@ajanse.me>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] use fetchzip
-Date: Mon, 19 Oct 2020 09:39:17 +0000
-Message-ID: <101057.patch.99176c09555c@nixpkgs.nixlore.dev>
-In-Reply-To: <101057@nixpkgs.nixlore.dev>
-References: <101057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coq: also install ocaml and findlib
+Date: Mon, 19 Oct 2020 09:57:17 +0000
+Message-ID: <101058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101057/commits/99176c09555cf94c66184c0953e9e85b9317feba
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101058
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/relibc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/relibc/default.nix b/pkgs/development/libraries/relibc/default.nix
-index 0d419a0207a8..f4c9e1e7117a 100644
---- a/pkgs/development/libraries/relibc/default.nix
-+++ b/pkgs/development/libraries/relibc/default.nix
-@@ -8,7 +8,7 @@ let
-   bootstrapCrossRust = stdenvNoCC.mkDerivation {
-     name = "binary-redox-rust";
- 
--    src = fetchTarball {
-+    src = buildPackages.fetchzip {
-       name = "redox-rust-toolchain.tar.gz";
-       url = "https://www.dropbox.com/s/qt7as0j7cwnin8z/redox-rust-toolchain.tar.gz?dl=1";
-       sha256 = "1g17qp2q6b88p04yclkw6amm374pqlakrmw9kd86vw8z4g70jkxm";
+Fix #34657.
+
+`native_compute` does not work without OCaml and findlib being installed in the user environment.
+By installing more packages, this may create installation conflicts, but I argued (in #34657) that these conflicts are fine because if a user has an incompatible OCaml version in scope, they may face even more surprising issues when trying to use `native_compute` or to build a plugin.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101058
+base-commit: 7ef527cff856ea7938dba20769a6d59ebc9575e6
