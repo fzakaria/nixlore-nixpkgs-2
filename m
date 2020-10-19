@@ -1,22 +1,27 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.hydrus: init at 413
-Date: Mon, 19 Oct 2020 01:36:13 +0000
-Message-ID: <101034.rc507327640@nixpkgs.nixlore.dev>
-In-Reply-To: <101034.rc507223845@nixpkgs.nixlore.dev>
-References: <101034@nixpkgs.nixlore.dev> <101034.rc507223845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: pyxdg: 0.26 -> 0.27
+Date: Mon, 19 Oct 2020 01:40:21 +0000
+Message-ID: <101045.rc507330564@nixpkgs.nixlore.dev>
+In-Reply-To: <101045.rc507324774@nixpkgs.nixlore.dev>
+References: <101045@nixpkgs.nixlore.dev> <101045.rc507324774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101034#discussion_r507327640
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101045#discussion_r507330564
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -2796,6 +2796,13 @@ in {
+> diff --git a/pkgs/development/python-modules/pyxdg/default.nix b/pkgs/development/python-modules/pyxdg/default.nix
+> @@ -6,24 +6,16 @@
+> [...]
+>    };
 >  
->    hydra-check = callPackage ../development/python-modules/hydra-check { };
+>    # error: invalid command 'test'
+>    doCheck = false;
 >  
-> +  hydrus = pkgs.libsForQt5.callPackage ../development/python-modules/hydrus {
+> -  patches = [
+> -    # see: https://gitlab.freedesktop.org/xdg/pyxdg/-/merge_requests/5
+> -    (fetchpatch {
 
-Settled on the initially suggested `pkgs/applications/graphics`
+Done
