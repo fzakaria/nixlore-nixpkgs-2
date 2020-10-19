@@ -1,57 +1,33 @@
-From: "Timothy Stott" <stott.timothy@gmail.com>
+From: "AluisioASG" <AluisioASG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] terraform: provider test
-Date: Mon, 19 Oct 2020 10:06:21 +0000
-Message-ID: <101060.patch.2cd0c74f0b37@nixpkgs.nixlore.dev>
-In-Reply-To: <101060@nixpkgs.nixlore.dev>
-References: <101060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/doc: fix itemization in the 20.09 release notes
+Date: Mon, 19 Oct 2020 10:34:53 +0000
+Message-ID: <101061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101060/commits/2cd0c74f0b37b9da53ccc6509ceb9bbb7d0d3441
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101061
+X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform/default.nix  | 24 ++++++++++++++++---
- 1 file changed, 21 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index b28910d440e3..1c659a056132 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -1,5 +1,6 @@
--{ stdenv, lib, buildEnv, buildGoPackage, fetchFromGitHub, makeWrapper, coreutils
--, runCommand, runtimeShell, writeText, terraform-providers, fetchpatch }:
-+{ pkgs, stdenv, lib, buildEnv, buildGoPackage, fetchFromGitHub, makeWrapper
-+, coreutils, runCommand, runtimeShell, writeText, terraform-providers
-+, fetchpatch, nixosTests }:
- 
- let
-   goPackagePath = "github.com/hashicorp/terraform";
-@@ -164,7 +165,24 @@ in rec {
-     version = "0.13.4";
-     sha256 = "1yvcz14q82v9jq4b9knn6wgnhlhrsz2ncvxv4lh9y1avn56chsqc";
-     patches = [ ./provider-path.patch ];
--    passthru = { inherit plugins; };
-+    passthru = {
-+      inherit plugins;
-+
-+      tests = {
-+        terraform-providers-init = let
-+          mainTf = writeText "main.tf" ''
-+            resource "random_id" "test" {}
-+          '';
-+          terraform = pkgs.terraform_0_13.withPlugins (p: [ p.random ]);
-+          test = runCommand "terraform-plugin-test" {
-+            buildInputs = [ terraform ];
-+          } ''
-+
-+            exit 3
-+          '';
-+        in test;
-+      };
-+    };
-   });
- 
-   # Tests that the plugins are being used. Terraform looks at the specific
+One of the items was stuck at the end of the previous one. At a quick glance that seems to be the only one.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101061
+base-commit: 7ef527cff856ea7938dba20769a6d59ebc9575e6
