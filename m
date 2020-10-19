@@ -1,33 +1,56 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "Patryk Wychowaniec" <wychowaniec.patryk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unifiBeta: init at 6.0.23
-Date: Mon, 19 Oct 2020 16:48:55 +0000
-Message-ID: <101080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unifiBeta: init at 6.0.23
+Date: Mon, 19 Oct 2020 16:48:56 +0000
+Message-ID: <101080.patch.07518da20478@nixpkgs.nixlore.dev>
+In-Reply-To: <101080@nixpkgs.nixlore.dev>
+References: <101080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101080/commits/07518da2047818b18764d2c034b1d6ddf4a281fc
 X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-UniFi 6.0.x has been available for quite some time now, as a beta version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101080
-base-commit: ffac55a0da5def807b2610ec013044fba3a5f33b
+ pkgs/servers/unifi/default.nix  | 7 ++++++-
+ pkgs/top-level/all-packages.nix | 3 ++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
+index a43f00973eda..bce539ec0f6f 100644
+--- a/pkgs/servers/unifi/default.nix
++++ b/pkgs/servers/unifi/default.nix
+@@ -34,7 +34,7 @@ let
+       description = "Controller for Ubiquiti UniFi access points";
+       license = licenses.unfree;
+       platforms = platforms.unix;
+-      maintainers = with maintainers; [ erictapen globin ];
++      maintainers = with maintainers; [ erictapen globin patryk27 ];
+     };
+   };
+ 
+@@ -52,4 +52,9 @@ in {
+     version = "5.14.23";
+     sha256 = "1aar05yjm3z5a30x505w4kakbyz35i7mk7xyg0wm4ml6h94d84pv";
+   };
++
++  unifiBeta = generic {
++    version = "6.0.23";
++    sha256 = "sha256-t/s0UEk0CgnAeydtLWTgpZjnAJqnyfyESNNVe1d5PHo=";
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a63bb6a9652d..a02d31998c06 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17252,7 +17252,8 @@ in
+ 
+   inherit (callPackages ../servers/unifi { })
+     unifiLTS
+-    unifiStable;
++    unifiStable
++    unifiBeta;
+   unifi = unifiStable;
+ 
+   urserver = callPackage ../servers/urserver { };
