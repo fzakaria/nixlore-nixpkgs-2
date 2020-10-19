@@ -1,56 +1,65 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastd: 19 -> 21
-Date: Mon, 19 Oct 2020 20:09:05 +0000
-Message-ID: <101091.patch.5a4385d4a9c6@nixpkgs.nixlore.dev>
-In-Reply-To: <101091@nixpkgs.nixlore.dev>
-References: <101091@nixpkgs.nixlore.dev>
+Subject: dolphinEmuMaster ui doesn't match the rest of my desktop
+Date: Mon, 19 Oct 2020 20:12:50 +0000
+Message-ID: <101092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101091/commits/5a4385d4a9c68dde8573e25a33951cc6180a79ea
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101092
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/fastd/default.nix | 17 ++++-------------
- 1 file changed, 4 insertions(+), 13 deletions(-)
+**Describe the bug**
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/tools/networking/fastd/default.nix b/pkgs/tools/networking/fastd/default.nix
-index 8c9a877b8f1e..864b57a0c383 100644
---- a/pkgs/tools/networking/fastd/default.nix
-+++ b/pkgs/tools/networking/fastd/default.nix
-@@ -1,29 +1,20 @@
--{ stdenv, fetchFromGitHub, cmake, bison, pkgconfig
-+{ stdenv, fetchFromGitHub, bison, meson, ninja, pkgconfig
- , libuecc, libsodium, libcap, json_c, openssl }:
- 
- stdenv.mkDerivation rec {
-   pname = "fastd";
--  version = "19";
-+  version = "21";
- 
-   src = fetchFromGitHub {
-     owner  = "Neoraider";
-     repo = "fastd";
-     rev = "v${version}";
--    sha256 = "1h3whjvy2n2cyvbkbg4y1z9vlrn790spzbdhj4glwp93xcykhz5i";
-+    sha256 = "1p4k50dk8byrghbr0fwmgwps8df6rlkgcd603r14i71m5g27z5gw";
-   };
- 
--  postPatch = ''
--    substituteInPlace src/crypto/cipher/CMakeLists.txt \
--      --replace 'add_subdirectory(aes128_ctr)' ""
--  '';
--
--  nativeBuildInputs = [ pkgconfig bison cmake ];
-+  nativeBuildInputs = [ pkgconfig bison meson ninja ];
-   buildInputs = [ libuecc libsodium libcap json_c openssl ];
- 
--  cmakeFlags = [
--    "-DENABLE_OPENSSL=true"
--  ];
--
-   enableParallelBuilding = true;
- 
-   meta = with stdenv.lib; {
+I have upgraded from `20.03` to `20.09-pre` and the `dolphinEmuMaster` `qt` ui doesn't look right anymore. See **Screenshots** section for how the ui looks. See **Expected behavior** for how the ui should look.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Upgrade to `20.09`
+2. Install `dolphinEmuMaster`
+3. Run `dolphin-emu-master` or `dolphin-emu` and look at the ui
+
+**Expected behavior**
+A clear and concise description of what you expected to happen.
+
+I would like the ui to look like the rest of my desktop. Like this:
+
+![Screenshot_20201019_160555](https://user-images.githubusercontent.com/7755101/96506061-fd233e00-1224-11eb-8b7e-6afbd0d4d9d1.png)
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+![Screenshot_20201019_155809](https://user-images.githubusercontent.com/7755101/96505502-35764c80-1224-11eb-9d29-d28f8f55d255.png)
+
+**Additional context**
+Add any other context about the problem here.
+
+I am guessing that the issue is in `top-level/all-packages.nix` `dolphinEmuMaster` is built with `qt5.callPackage` instead of `libsForQt5.callPackage`, because when I build with the latter the ui looks fine.
+
+**Notify maintainers**
+
+@MP2E @ashkitten or @ttuegel in case they are able to help :man_shrugging:
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.70, NixOS, 20.09pre-git (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixosUnstable-20.09pre242714.a31736120c5"`
+ - nixpkgs: `/nix/store/9pj63qfmvczn94wdas3vk3802hjm51m7-source`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: dolphinEmuMaster
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/101092
