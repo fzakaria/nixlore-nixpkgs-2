@@ -1,15 +1,17 @@
 From: "pickfire" <pickfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gtk+: refactor name
-Date: Mon, 19 Oct 2020 13:52:49 +0000
-Message-ID: <100947.c712171798@nixpkgs.nixlore.dev>
-In-Reply-To: <100947@nixpkgs.nixlore.dev>
-References: <100947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtk3: 3.24.21 -> 3.24.23
+Date: Mon, 19 Oct 2020 14:06:10 +0000
+Message-ID: <100621.c712180766@nixpkgs.nixlore.dev>
+In-Reply-To: <100621@nixpkgs.nixlore.dev>
+References: <100621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100947#issuecomment-712171798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100621#issuecomment-712180766
 X-GitHub-Login: pickfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But why should it rebuild? Isn't `name` the same as `pname-version`? I look at `passthru` but doesn't this means that we need to duplicate the stuff like `pname` and `version` twice?
+> Does this miss the hash update? And I guess it is large enough to go to staging?
+
+Hash update? Not sure what do you mean. Maybe large enough?
