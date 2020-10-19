@@ -1,35 +1,33 @@
-From: "Marc 'risson' Schmitt" <marc.schmitt@risson.space>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/initrd-network: fix /etc/resolv.conf when multiple dns servers from DHCP
-Date: Mon, 19 Oct 2020 22:53:19 +0000
-Message-ID: <101103.patch.d903c35eb35f@nixpkgs.nixlore.dev>
-In-Reply-To: <101103@nixpkgs.nixlore.dev>
-References: <101103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildGoModule: use optionalString
+Date: Mon, 19 Oct 2020 23:16:15 +0000
+Message-ID: <101104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101103/commits/d903c35eb35f681d8621e1007506f94052664c32
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101104
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marc 'risson' Schmitt <marc.schmitt@risson.space>
-(cherry picked from commit 9e6bede5abd882943e58d665ba6245c5b32d91e8)
----
- nixos/modules/system/boot/initrd-network.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/system/boot/initrd-network.nix b/nixos/modules/system/boot/initrd-network.nix
-index ec794d6eb014..2a7417ed3715 100644
---- a/nixos/modules/system/boot/initrd-network.nix
-+++ b/nixos/modules/system/boot/initrd-network.nix
-@@ -32,8 +32,8 @@ let
-         fi
-         if [ -n "$dns" ]; then
-           rm -f /etc/resolv.conf
--          for i in $dns; do
--            echo "nameserver $dns" >> /etc/resolv.conf
-+          for server in $dns; do
-+            echo "nameserver $server" >> /etc/resolv.conf
-           done
-         fi
-       fi
+More consistent with `buildGoPackage` and it's a bit easier to work with.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101104
+base-commit: 250fb4611fae9bfb7b5ee4e8ec691a99148c8745
