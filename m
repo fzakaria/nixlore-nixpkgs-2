@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "pickfire" <pickfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.hydrus: init at 413
-Date: Mon, 19 Oct 2020 16:13:32 +0000
-Message-ID: <101034.r511932315@nixpkgs.nixlore.dev>
-In-Reply-To: <101034@nixpkgs.nixlore.dev>
-References: <101034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtk3: 3.24.21 -> 3.24.23
+Date: Mon, 19 Oct 2020 16:16:06 +0000
+Message-ID: <100621.c712275780@nixpkgs.nixlore.dev>
+In-Reply-To: <100621@nixpkgs.nixlore.dev>
+References: <100621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101034#pullrequestreview-511932315
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100621#issuecomment-712275780
+X-GitHub-Login: pickfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 101034 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- hydrus
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Ah, I believe I did missed the hash update but how come the CI still passes?
