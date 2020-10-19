@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gfan: fails to build: setoper.h: No such file or directory
-Date: Mon, 19 Oct 2020 09:05:59 +0000
-Message-ID: <100622.closed.1603098359@nixpkgs.nixlore.dev>
-In-Reply-To: <100622@nixpkgs.nixlore.dev>
-References: <100622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.19.1 -> 1.19.3
+Date: Mon, 19 Oct 2020 09:59:36 +0000
+Message-ID: <101025.merged.1603101576@nixpkgs.nixlore.dev>
+In-Reply-To: <101025@nixpkgs.nixlore.dev>
+References: <101025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100622
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101025
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 902e0997c34f2f85d501a50160465b833bad270c.
