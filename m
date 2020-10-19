@@ -1,45 +1,32 @@
-From: "zanculmarktum" <zanculmarktum@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.libX11: use the absolute path of libXcursor.so.1
-Date: Mon, 19 Oct 2020 13:42:11 +0000
-Message-ID: <101064.c712165083@nixpkgs.nixlore.dev>
-In-Reply-To: <101064@nixpkgs.nixlore.dev>
-References: <101064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] onefetch: 2.4.0 -> 2.5.0
+Date: Mon, 19 Oct 2020 14:01:06 +0000
+Message-ID: <101074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101064#issuecomment-712165083
-X-GitHub-Login: zanculmarktum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101074
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Further test shows that my overlays work because I used the following:
+###### Motivation for this change
+update to 2.5.0
 
-```nix
-final: prev:
-{
-  xorg = prev.xorg // {
-    libX11 = prev.xorg.libX11.overrideAttrs (oldAttrs: {
-      postPatch = (oldAttrs.postPatch or "") + ''
-        substituteInPlace src/CrGlCur.c --replace "libXcursor.so.1" "${final.xorg.libXcursor}/lib/libXcursor.so.1"
-      '';
-    });
-  };
-}
-```
+###### Things done
 
-instead of:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```nix
-final: prev:
-{
-  xorg = prev.xorg.overrideScope' (self: super: {
-    libX11 = super.libX11.overrideAttrs (oldAttrs: {
-      postPatch = (oldAttrs.postPatch or "") + ''
-        substituteInPlace src/CrGlCur.c --replace "libXcursor.so.1" "${self.libXcursor}/lib/libXcursor.so.1"
-      '';
-    });
-  });
-}
-```
-
-The latter gave me infinite recursion.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101074
+base-commit: b615fa7b06146bd0554bd7e66e2eec2a4cba9dd6
