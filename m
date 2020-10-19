@@ -1,15 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix #98209. Test all agda packages
-Date: Mon, 19 Oct 2020 09:43:15 +0000
-Message-ID: <98214.c711942265@nixpkgs.nixlore.dev>
-In-Reply-To: <98214@nixpkgs.nixlore.dev>
-References: <98214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustscan: 1.8.0 -> 1.10.1
+Date: Mon, 19 Oct 2020 10:12:09 +0000
+Message-ID: <98410.merged.1603102329@nixpkgs.nixlore.dev>
+In-Reply-To: <98410@nixpkgs.nixlore.dev>
+References: <98410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98214#issuecomment-711942265
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98410
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They update the whole package set with cabal2nix at one time and then I guess build the whole thing manually and see what packages broke though I am not an expert
+Merged into master as 2ee6d466f5383bd0ec8c6d05485bbb9b3392304d.
