@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] audit: add patch to allow 0555 permissions
-Date: Sun, 18 Oct 2020 10:54:29 +0000
-Message-ID: <96626.rc507092076@nixpkgs.nixlore.dev>
+Date: Mon, 19 Oct 2020 06:55:48 +0000
+Message-ID: <96626.rc507512777@nixpkgs.nixlore.dev>
 In-Reply-To: <96626.rc479729018@nixpkgs.nixlore.dev>
 References: <96626@nixpkgs.nixlore.dev> <96626.rc479729018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96626#discussion_r507092076
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96626#discussion_r507512777
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  patches = stdenv.lib.optional stdenv.hostPlatform.isMusl [
 > +  patches = [ ./allowed-permissions.patch ] ++ stdenv.lib.optional stdenv.hostPlatform.isMusl [
 
-This still doesn't seem resolved.
+I don't think that there is any PR for linux-audit.
