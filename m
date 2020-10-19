@@ -1,27 +1,17 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] documentation: add documentation for buildMaven
-Date: Mon, 19 Oct 2020 20:53:32 +0000
-Message-ID: <100660.rc508055521@nixpkgs.nixlore.dev>
-In-Reply-To: <100660.rc506882854@nixpkgs.nixlore.dev>
-References: <100660@nixpkgs.nixlore.dev> <100660.rc506882854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperfine: 1.10.0 -> 1.11.0, use fetchCrate
+Date: Mon, 19 Oct 2020 21:17:34 +0000
+Message-ID: <100806.r512166498@nixpkgs.nixlore.dev>
+In-Reply-To: <100806@nixpkgs.nixlore.dev>
+References: <100806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100660#discussion_r508055521
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100806#pullrequestreview-512166498
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/maven.md b/doc/languages-frameworks/maven.md
-> @@ -0,0 +1,298 @@
-> [...]
-> +, maven ? pkgs.maven }:
-> +# pick a repository derivation from above
-> +let repository = ...;
-> +in stdenv.mkDerivation rec {
-> +  pname = "maven-demo";
-> +  version = "1.0";
-> +
-> +  src = lib.cleanSourceWith {
+Approved.
 
-Fixed
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
