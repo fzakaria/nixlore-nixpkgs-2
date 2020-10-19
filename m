@@ -1,51 +1,33 @@
-From: "ldeck" <ldeck@users.noreply.github.com>
+From: "hloeffler" <hloeffler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml: 1.2020.16 -> 1.2020.19
-Date: Mon, 19 Oct 2020 18:54:51 +0000
-Message-ID: <101084.c712375364@nixpkgs.nixlore.dev>
-In-Reply-To: <101084@nixpkgs.nixlore.dev>
-References: <101084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aide: update metadata
+Date: Mon, 19 Oct 2020 18:58:29 +0000
+Message-ID: <101086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101084#issuecomment-712375364
-X-GitHub-Login: ldeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101086
+X-GitHub-Login: hloeffler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI @bjornfor.
+###### Motivation for this change
 
-Perhaps too it’s worth considering (for future updates) configuring the plantuml derivation with the apache batik dependency so as to support the `-tpdf` option out of the box. 
+update metadata (only)
 
-```
-plantuml -tpdf test.txt
-java.lang.ClassNotFoundException: org.apache.batik.apps.rasterizer.SVGConverter
-	at java.net.URLClassLoader.findClass(URLClassLoader.java:382)
-	at java.lang.ClassLoader.loadClass(ClassLoader.java:424)
-	at sun.misc.Launcher$AppClassLoader.loadClass(Launcher.java:349)
-	at java.lang.ClassLoader.loadClass(ClassLoader.java:357)
-	at java.lang.Class.forName0(Native Method)
-	at java.lang.Class.forName(Class.java:264)
-	at net.sourceforge.plantuml.pdf.PdfConverter.convert(PdfConverter.java:57)
-	at net.sourceforge.plantuml.UmlDiagram.exportDiagramInternalPdf(UmlDiagram.java:316)
-	at net.sourceforge.plantuml.UmlDiagram.exportDiagramNow(UmlDiagram.java:169)
-	at net.sourceforge.plantuml.AbstractPSystem.exportDiagram(AbstractPSystem.java:140)
-	at net.sourceforge.plantuml.PSystemUtils.exportDiagramsCuca(PSystemUtils.java:233)
-	at net.sourceforge.plantuml.PSystemUtils.exportDiagrams(PSystemUtils.java:89)
-	at net.sourceforge.plantuml.SourceFileReaderAbstract.getGeneratedImages(SourceFileReaderAbstract.java:160)
-	at net.sourceforge.plantuml.Run.manageFileInternal(Run.java:538)
-	at net.sourceforge.plantuml.Run.processArgs(Run.java:422)
-	at net.sourceforge.plantuml.Run.manageAllFiles(Run.java:389)
-	at net.sourceforge.plantuml.Run.main(Run.java:198)
-Exception in thread "main" java.lang.UnsupportedOperationException
-	at net.sourceforge.plantuml.pdf.PdfConverter.convert(PdfConverter.java:76)
-	at net.sourceforge.plantuml.UmlDiagram.exportDiagramInternalPdf(UmlDiagram.java:316)
-	at net.sourceforge.plantuml.UmlDiagram.exportDiagramNow(UmlDiagram.java:169)
-	at net.sourceforge.plantuml.AbstractPSystem.exportDiagram(AbstractPSystem.java:140)
-	at net.sourceforge.plantuml.PSystemUtils.exportDiagramsCuca(PSystemUtils.java:233)
-	at net.sourceforge.plantuml.PSystemUtils.exportDiagrams(PSystemUtils.java:89)
-	at net.sourceforge.plantuml.SourceFileReaderAbstract.getGeneratedImages(SourceFileReaderAbstract.java:160)
-	at net.sourceforge.plantuml.Run.manageFileInternal(Run.java:538)
-	at net.sourceforge.plantuml.Run.processArgs(Run.java:422)
-	at net.sourceforge.plantuml.Run.manageAllFiles(Run.java:389)
-	at net.sourceforge.plantuml.Run.main(Run.java:198)
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101086
+base-commit: 92c96b799528442f6799f829d11602786689b28e
