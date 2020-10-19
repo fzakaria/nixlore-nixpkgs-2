@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mopidy-local: init at 3.1.1
-Date: Sun, 18 Oct 2020 18:31:13 +0000
-Message-ID: <93400.c711363435@nixpkgs.nixlore.dev>
-In-Reply-To: <93400@nixpkgs.nixlore.dev>
-References: <93400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/alsa: disable OSSEmulation
+Date: Mon, 19 Oct 2020 20:15:55 +0000
+Message-ID: <93372.r512125232@nixpkgs.nixlore.dev>
+In-Reply-To: <93372@nixpkgs.nixlore.dev>
+References: <93372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93400#issuecomment-711363435
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93372#pullrequestreview-512125232
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the `mopidy-local-{sqlite,images}` packages are broken on 20.09 I think this is worth backporting to `release-20.09`.
+This makes sense to me, but I guess the release note should be moved from `2009` to `2103` now
