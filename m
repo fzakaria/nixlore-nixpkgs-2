@@ -1,33 +1,33 @@
-From: "zanculmarktum" <zanculmarktum@users.noreply.github.com>
+From: "Azure Zanculmarktum" <zanculmarktum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xorg.libX11: use the absolute path of libXcursor.so.1
-Date: Mon, 19 Oct 2020 11:54:06 +0000
-Message-ID: <101064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xorg.libX11: use the absolute path of libXcursor.so.1
+Date: Mon, 19 Oct 2020 11:54:07 +0000
+Message-ID: <101064.patch.7934b3f77341@nixpkgs.nixlore.dev>
+In-Reply-To: <101064@nixpkgs.nixlore.dev>
+References: <101064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101064/commits/7934b3f773413a592c8bff3dba71bf4bcc286464
 X-GitHub-Login: zanculmarktum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#24137
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/NixOS/nixpkgs/issues/24137
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101064
-base-commit: 50ee62ae070c2ad702060b348c16ab55cafa42fe
+ pkgs/servers/x11/xorg/overrides.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 018b44a663dd..c636975f1bcd 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -95,6 +95,9 @@ self: super:
+     preConfigure = ''
+       sed 's,^as_dummy.*,as_dummy="\$PATH",' -i configure
+     '';
++    postPatch = ''
++      substituteInPlace src/CrGlCur.c --replace "libXcursor.so.1" "${self.libXcursor}/lib/libXcursor.so.1"
++    '';
+     postInstall =
+       ''
+         # Remove useless DocBook XML files.
