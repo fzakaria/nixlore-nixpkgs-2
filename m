@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pakcs: 2.2.0 -> 2.2.1
-Date: Mon, 19 Oct 2020 11:07:28 +0000
-Message-ID: <99888.c712065028@nixpkgs.nixlore.dev>
-In-Reply-To: <99888@nixpkgs.nixlore.dev>
-References: <99888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] routinator: 0.7.1 -> 0.8.0
+Date: Mon, 19 Oct 2020 13:07:50 +0000
+Message-ID: <99999.c712144018@nixpkgs.nixlore.dev>
+In-Reply-To: <99999@nixpkgs.nixlore.dev>
+References: <99999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99888#issuecomment-712065028
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99999#issuecomment-712144018
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 99999` [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/343
+  1 package built:
+
+- routinator
