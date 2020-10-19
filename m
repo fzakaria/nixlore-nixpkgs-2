@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "catern" <catern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kibi: 0.2.0 -> 0.2.1
-Date: Mon, 19 Oct 2020 12:40:10 +0000
-Message-ID: <100996.merged.1603111210@nixpkgs.nixlore.dev>
-In-Reply-To: <100996@nixpkgs.nixlore.dev>
-References: <100996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netevent: init at 20201018
+Date: Mon, 19 Oct 2020 12:43:05 +0000
+Message-ID: <101019.rc507714642@nixpkgs.nixlore.dev>
+In-Reply-To: <101019.rc507226735@nixpkgs.nixlore.dev>
+References: <101019@nixpkgs.nixlore.dev> <101019.rc507226735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100996
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101019#discussion_r507714642
+X-GitHub-Login: catern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc1b00acde9a2440cceac55a5d2d0221c7a5e2a9.
+> diff --git a/pkgs/tools/inputmethods/netevent/default.nix b/pkgs/tools/inputmethods/netevent/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    mv netevent $out/bin/
+> +
+> +    mkdir -p $man/share/man/man1
+> +    mv doc/netevent.1 $man/share/man/man1/netevent.1
+> +
+> +    mkdir -p $doc/share/doc/netevent
+> +    cp doc/netevent.rst $doc/share/doc/netevent/netevent.rst
+> +  '';
+
+From looking at the configure script, the directories seem fine if you just set prefix=$out. What's wrong concretely?
