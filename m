@@ -1,33 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] libsForQt5.qtwayland: use qtquickcontrols2
-Date: Mon, 19 Oct 2020 04:57:21 +0000
-Message-ID: <101050.patch.219aefd476c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] konquest: use qtquickcontrols2
+Date: Mon, 19 Oct 2020 04:57:22 +0000
+Message-ID: <101050.patch.a8e7af22a781@nixpkgs.nixlore.dev>
 In-Reply-To: <101050@nixpkgs.nixlore.dev>
 References: <101050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101050/commits/219aefd476c1074b96fcbe81b0c283fef5cb5707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101050/commits/a8e7af22a7813a6a48fbde626109b20e8c446d00
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-5/modules/qtwayland.nix | 4 ++--
+ pkgs/applications/kde/konquest.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtwayland.nix b/pkgs/development/libraries/qt-5/modules/qtwayland.nix
-index 01a52810e0f7..44ba4eebdf6e 100644
---- a/pkgs/development/libraries/qt-5/modules/qtwayland.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtwayland.nix
-@@ -1,8 +1,8 @@
--{ qtModule, qtbase, wayland, pkgconfig }:
-+{ qtModule, qtbase, qtquickcontrols2, wayland, pkgconfig }:
+diff --git a/pkgs/applications/kde/konquest.nix b/pkgs/applications/kde/konquest.nix
+index cfef018de6cc..54a692a0efd4 100644
+--- a/pkgs/applications/kde/konquest.nix
++++ b/pkgs/applications/kde/konquest.nix
+@@ -4,13 +4,13 @@
+ , kdoctools
+ , kdelibs4support
+ , libkdegames
+-, qtquickcontrols
++, qtquickcontrols2
+ }:
  
- qtModule {
-   name = "qtwayland";
--  qtInputs = [ qtbase ];
-+  qtInputs = [ qtbase qtquickcontrols2 ];
-   buildInputs = [ wayland ];
-   nativeBuildInputs = [ pkgconfig ];
-   outputs = [ "out" "dev" "bin" ];
+ mkDerivation {
+   name = "konquest";
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+-  buildInputs = [ kdelibs4support libkdegames qtquickcontrols ];
++  buildInputs = [ kdelibs4support libkdegames qtquickcontrols2 ];
+   meta = {
+     license = with lib.licenses; [ gpl2 ];
+     maintainers = with lib.maintainers; [ lheckemann ];
