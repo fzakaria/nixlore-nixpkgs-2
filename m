@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boost173 and boost174: Init both
-Date: Mon, 19 Oct 2020 07:44:08 +0000
-Message-ID: <100215.merged.1603093448@nixpkgs.nixlore.dev>
-In-Reply-To: <100215@nixpkgs.nixlore.dev>
-References: <100215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] julia-mono: 0.018 -> 0.022
+Date: Mon, 19 Oct 2020 08:31:47 +0000
+Message-ID: <100386.c711843626@nixpkgs.nixlore.dev>
+In-Reply-To: <100386@nixpkgs.nixlore.dev>
+References: <100386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100215
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100386#issuecomment-711843626
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0f62babfc93027e36d9d24fb8a4701c30efbc2e.
+@suhr Isn't a squash merge good enough? I already did some merges in from `master` and I'm afraid a rebase could cause issues.
