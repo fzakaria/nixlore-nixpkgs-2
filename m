@@ -1,35 +1,56 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "Tad Fisher" <tadfisher@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] plata-theme: 0.9.8 -> 0.9.9
-Date: Mon, 19 Oct 2020 20:28:19 +0000
-Message-ID: <101093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] plata-theme: Remove buildInputs; add GTK2 engines to path
+Date: Mon, 19 Oct 2020 20:28:20 +0000
+Message-ID: <101093.patch.cb39af3ebdf3@nixpkgs.nixlore.dev>
+In-Reply-To: <101093@nixpkgs.nixlore.dev>
+References: <101093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101093/commits/cb39af3ebdf37f2f8f7d8ea7e78ee84652706e1d
 X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Drop unneeded `buildInputs` as this derivation produces static files with no binary dependencies.
-- Add gtk2 and gtk-engine-murrine to `propagatedUserEnvPkgs` for GTK2 support at runtime.
-- Bump package version to `0.9.9`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101093
-base-commit: 4614bbbeffc8f4812e64f9ef03d9b0b99ebe09c5
+ pkgs/data/themes/plata/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/data/themes/plata/default.nix b/pkgs/data/themes/plata/default.nix
+index 69e6f0bb0d2e..d3a01d45c0a3 100644
+--- a/pkgs/data/themes/plata/default.nix
++++ b/pkgs/data/themes/plata/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitLab, autoreconfHook, pkg-config, parallel
+-, sassc, inkscape, libxml2, glib, gdk-pixbuf, librsvg, gtk-engine-murrine
++, sassc, inkscape, libxml2, glib, gtk2, gtk-engine-murrine
+ , cinnamonSupport ? true
+ , gnomeFlashbackSupport ? true
+ , gnomeShellSupport ? true
+@@ -28,8 +28,6 @@ stdenv.mkDerivation rec {
+     sha256 = "1sqmydvx36f6r4snw22s2q4dvcyg30jd7kg7dibpzqn3njfkkfag";
+   };
+ 
+-  preferLocalBuild = true;
+-
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
+@@ -42,13 +40,12 @@ stdenv.mkDerivation rec {
+   ++ lib.optionals mateSupport [ gtk3 marco ]
+   ++ lib.optional telegramSupport zip;
+ 
+-  buildInputs = [
+-    gdk-pixbuf
+-    librsvg
++  # GTK2 engines must be on the system path at runtime to be loaded.
++  propagatedUserEnvPkgs = [
++    gtk2
++    gtk-engine-murrine
+   ];
+ 
+-  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+-
+   postPatch = "patchShebangs .";
+ 
+   configureFlags =
