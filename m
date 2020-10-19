@@ -1,15 +1,17 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] agdaPackages.standard-library: 1.3 -> 1.4
-Date: Mon, 19 Oct 2020 07:38:18 +0000
-Message-ID: <98199.c711770075@nixpkgs.nixlore.dev>
-In-Reply-To: <98199@nixpkgs.nixlore.dev>
-References: <98199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.19.1 -> 1.19.2
+Date: Mon, 19 Oct 2020 07:50:24 +0000
+Message-ID: <98153.c711785466@nixpkgs.nixlore.dev>
+In-Reply-To: <98153@nixpkgs.nixlore.dev>
+References: <98153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98199#issuecomment-711770075
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98153#issuecomment-711785466
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me re-evaluate which packages are broken, and mark them broken. Both agda-categories and Generic have released compatible versions, I'll update.
+> Oh.. @saschagrunert this has totally gone under my radar. Sorry. Otherwise I would have not created a new PR, we could just bump this one to 1.19.3 :)
+
+No worries, let's just merge yours :)
