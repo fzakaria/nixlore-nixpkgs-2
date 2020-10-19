@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-router: 1.0.1 -> 1.1.0
-Date: Mon, 19 Oct 2020 01:04:56 +0000
-Message-ID: <100999.merged.1603069496@nixpkgs.nixlore.dev>
-In-Reply-To: <100999@nixpkgs.nixlore.dev>
-References: <100999@nixpkgs.nixlore.dev>
+Subject: Re: CMake not working with experimental `nix develop` command
+Date: Mon, 19 Oct 2020 01:14:25 +0000
+Message-ID: <100829.c711457578@nixpkgs.nixlore.dev>
+In-Reply-To: <100829@nixpkgs.nixlore.dev>
+References: <100829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100999
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100829#issuecomment-711457578
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d70c6aa3149570c6e6ed937ddb9a78c7e5520b4.
+Have you tried putting CMake into `nativeBuildInputs`?
