@@ -1,33 +1,39 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "Jack Kelly" <jack@jackkelly.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Aws sam cli bounds
-Date: Mon, 19 Oct 2020 23:27:35 +0000
-Message-ID: <101107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.aws-lambda-builders: 0.9.0 -> 1.1.0
+Date: Mon, 19 Oct 2020 23:27:36 +0000
+Message-ID: <101107.patch.2331dd68688d@nixpkgs.nixlore.dev>
+In-Reply-To: <101107@nixpkgs.nixlore.dev>
+References: <101107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101107/commits/2331dd68688d2a41b7401264df3ff5dbe73709f9
 X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-aws-sam-cli fails to build.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101107
-base-commit: 8545f5d1b80f02fec7f8d7cd4c0279ea6a4c881e
+ .../python-modules/aws-lambda-builders/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aws-lambda-builders/default.nix b/pkgs/development/python-modules/aws-lambda-builders/default.nix
+index fdce47b25946..804ad078acb7 100644
+--- a/pkgs/development/python-modules/aws-lambda-builders/default.nix
++++ b/pkgs/development/python-modules/aws-lambda-builders/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "aws-lambda-builders";
+-  version = "0.9.0";
++  version = "1.1.0";
+ 
+   # No tests available in PyPI tarball
+   src = fetchFromGitHub {
+     owner = "awslabs";
+     repo = "aws-lambda-builders";
+     rev = "v${version}";
+-    sha256 = "0cgb0hwf4xg5dmm32wwlxqy7a77jw6gpnj7v8rq5948hsy2sfrcp";
++    sha256 = "1r4939m5k1nj6l9bv972z4fkmkl0z5f5r29bq7588yk113kkqr0c";
+   };
+ 
+   # Package is not compatible with Python 3.5
