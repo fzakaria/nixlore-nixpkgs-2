@@ -1,15 +1,15 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mathematica 12 does not start
-Date: Mon, 19 Oct 2020 17:47:57 +0000
-Message-ID: <100861.c712333165@nixpkgs.nixlore.dev>
-In-Reply-To: <100861@nixpkgs.nixlore.dev>
-References: <100861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spooles: fix build on darwin
+Date: Mon, 19 Oct 2020 18:07:04 +0000
+Message-ID: <101031.merged.1603130824@nixpkgs.nixlore.dev>
+In-Reply-To: <101031@nixpkgs.nixlore.dev>
+References: <101031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100861#issuecomment-712333165
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101031
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wulfsta, I don't see how that is possible. That PR touches `installPhase` which most certainly contributes to the input hash.
+Merged into master as c873f13eac71f0e93240aa6c6c67857c6ceceab2.
