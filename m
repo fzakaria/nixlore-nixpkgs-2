@@ -1,27 +1,19 @@
-From: "catern" <catern@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netevent: init at 20201018
-Date: Mon, 19 Oct 2020 12:43:05 +0000
-Message-ID: <101019.rc507714642@nixpkgs.nixlore.dev>
-In-Reply-To: <101019.rc507226735@nixpkgs.nixlore.dev>
-References: <101019@nixpkgs.nixlore.dev> <101019.rc507226735@nixpkgs.nixlore.dev>
+Subject: Re: Visidata on macOS fails from ftpfs.py test
+Date: Mon, 19 Oct 2020 12:45:52 +0000
+Message-ID: <100595.c712131843@nixpkgs.nixlore.dev>
+In-Reply-To: <100595@nixpkgs.nixlore.dev>
+References: <100595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101019#discussion_r507714642
-X-GitHub-Login: catern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100595#issuecomment-712131843
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/netevent/default.nix b/pkgs/tools/inputmethods/netevent/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    mv netevent $out/bin/
-> +
-> +    mkdir -p $man/share/man/man1
-> +    mv doc/netevent.1 $man/share/man/man1/netevent.1
-> +
-> +    mkdir -p $doc/share/doc/netevent
-> +    cp doc/netevent.rst $doc/share/doc/netevent/netevent.rst
-> +  '';
+> I've not been able to test it as `nix-build -A python38Packages.fonttools` from the root nixpkg checkout fails:
 
-From looking at the configure script, the directories seem fine if you just set prefix=$out. What's wrong concretely?
+Is that on master? You might want to checkout `nixpkgs-unstable` - the problem you quote seems to be the main reason `nixpkgs-unstable` hasn't been bumped up to a more recent version yet.
+
+https://hydra.nixos.org/build/128672564/nixlog/1
