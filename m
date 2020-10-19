@@ -1,24 +1,37 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] python3Packages.pyhaversion: add missing semantic-version
-Date: Mon, 19 Oct 2020 15:14:31 +0000
-Message-ID: <101047.r511874395@nixpkgs.nixlore.dev>
-In-Reply-To: <101047@nixpkgs.nixlore.dev>
-References: <101047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.hydrus: init at 413
+Date: Mon, 19 Oct 2020 15:15:05 +0000
+Message-ID: <101034.rc507835235@nixpkgs.nixlore.dev>
+In-Reply-To: <101034.patch.91358d4c50d8@nixpkgs.nixlore.dev>
+References: <101034@nixpkgs.nixlore.dev> <101034.patch.91358d4c50d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101047#pullrequestreview-511874395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101034#discussion_r507835235
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
+> @@ -0,0 +1,112 @@
+> [...]
+> +    -e TestServer \
+> +  '';
+> +
+> +  extraOutputsToLink = [ "doc" ];
+> +
+> +  postPatch = ''
+> +    sed 's;os\.path\.join(\sHC\.BIN_DIR,.*;"${miniupnpc_2}/bin/upnpc";' \
+> +      -i ./hydrus/core/HydrusNATPunch.py
 
-LGTM
+```suggestion
+      -i ./hydrus/core/HydrusNATPunch.py
+```
+```
+Run ./bin/editorconfig-checker -disable-indentation \
+pkgs/applications/graphics/hydrus/default.nix:
+	82: Trailing whitespace
 
-Result of nixpkgs-review pr 101047 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python37Packages.pyhaversion
-- python38Packages.pyhaversion
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+1 errors found
+Error: Process completed with exit code 1.
+```
