@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] kdeFrameworks.plasma-framework: aligned with QtQuick 2.12
-Date: Mon, 19 Oct 2020 15:54:57 +0000
-Message-ID: <101078.c712262592@nixpkgs.nixlore.dev>
-In-Reply-To: <101078@nixpkgs.nixlore.dev>
-References: <101078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpeas: 1.26.0 -> 1.28.0
+Date: Mon, 19 Oct 2020 15:55:13 +0000
+Message-ID: <101079.c712262765@nixpkgs.nixlore.dev>
+In-Reply-To: <101079@nixpkgs.nixlore.dev>
+References: <101079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101078#issuecomment-712262592
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101079#issuecomment-712262765
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![Selection_045](https://user-images.githubusercontent.com/7673602/96475336-c16a8300-11e8-11eb-8dff-ac3b2c5b1e4d.png)
+Thanks. This is part of #98316. It is usually better to leave major updates of GNOME stack to single big PR because often the libraries depend on bumps of other libraries on the stack.
