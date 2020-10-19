@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iperf3: 3.8.1 -> 3.9
-Date: Mon, 19 Oct 2020 10:24:50 +0000
-Message-ID: <100744.merged.1603103090@nixpkgs.nixlore.dev>
-In-Reply-To: <100744@nixpkgs.nixlore.dev>
-References: <100744@nixpkgs.nixlore.dev>
+Subject: Re: glibc references /etc
+Date: Mon, 19 Oct 2020 10:37:57 +0000
+Message-ID: <101038.c712018839@nixpkgs.nixlore.dev>
+In-Reply-To: <101038@nixpkgs.nixlore.dev>
+References: <101038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100744
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101038#issuecomment-712018839
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ef527cff856ea7938dba20769a6d59ebc9575e6.
+This is intended behavior. We can't use e.g. `$out/etc` since then it would be impossible to change these configuration files without rebuilding the entire system. It would be nice if they could be overriden at runtime using an environment variable though.
