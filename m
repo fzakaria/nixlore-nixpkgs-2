@@ -1,27 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq: also install ocaml and findlib
-Date: Mon, 19 Oct 2020 12:50:20 +0000
-Message-ID: <101058.rc507719503@nixpkgs.nixlore.dev>
-In-Reply-To: <101058.patch.dae6d1b47943@nixpkgs.nixlore.dev>
-References: <101058@nixpkgs.nixlore.dev> <101058.patch.dae6d1b47943@nixpkgs.nixlore.dev>
+Subject: lcms2: fails to build on darwin
+Date: Mon, 19 Oct 2020 12:52:07 +0000
+Message-ID: <101068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101058#discussion_r507719503
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101068
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-> @@ -109,15 +109,18 @@ self = stdenv.mkDerivation {
-> [...]
->       then [ ocamlPackages.lablgtk3-sourceview3 glib gnome3.defaultIconTheme wrapGAppsHook ]
->       else [ ocamlPackages.lablgtk ]);
->  
-> -  propagatedBuildInputs = stdenv.lib.optional (versionAtLeast "8.12") ocamlPackages.num;
-> +  propagatedBuildInputs = [ ocamlPackages.ocaml ocamlPackages.findlib ]
-> +    ++ stdenv.lib.optional (versionAtLeast "8.12") ocamlPackages.num;
-> +
-> +  propagatedUserEnvPkgs = [ ocamlPackages.ocaml ocamlPackages.findlib ];
+nixpkgs-unstable seems to be blocked by lcms2 not building on darwin https://hydra.nixos.org/build/128672564/nixlog/1
 
-Where is this attribute documented? What’s the relation to `propagatedBuildInputs`? Why is its value different?
+I didn't see this tracked yet. Could someone add the "1.severity: channel blocker" to this issue (or to the existing issue if I missed it)?
+
+I don't have a mac myself so I don't think I can help hunting the problem down.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/101068
