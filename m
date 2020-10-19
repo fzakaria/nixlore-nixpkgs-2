@@ -1,30 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.yappi: 1.2.5 -> 1.3.0
-Date: Mon, 19 Oct 2020 15:26:25 +0000
-Message-ID: <101054.rc507843742@nixpkgs.nixlore.dev>
-In-Reply-To: <101054.patch.7b135df47fd4@nixpkgs.nixlore.dev>
-References: <101054@nixpkgs.nixlore.dev> <101054.patch.7b135df47fd4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.hydrus: init at 413
+Date: Mon, 19 Oct 2020 15:27:46 +0000
+Message-ID: <101034.rc507844841@nixpkgs.nixlore.dev>
+In-Reply-To: <101034.rc507835235@nixpkgs.nixlore.dev>
+References: <101034@nixpkgs.nixlore.dev> <101034.rc507835235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101054#discussion_r507843742
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101034#discussion_r507844841
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/yappi/default.nix b/pkgs/development/python-modules/yappi/default.nix
-> @@ -1,18 +1,22 @@
+> diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
+> @@ -0,0 +1,112 @@
 > [...]
->    };
->  
->    patches = [ ./tests.patch ];
-> -
-> -  checkInputs = [ nose ];
-> +  checkInputs = [ gevent ];
-> +  checkPhase = ''
-> +    ${python}/bin/python run_tests.py
+> +    -e TestServer \
+> +  '';
+> +
+> +  extraOutputsToLink = [ "doc" ];
+> +
+> +  postPatch = ''
+> +    sed 's;os\.path\.join(\sHC\.BIN_DIR,.*;"${miniupnpc_2}/bin/upnpc";' \
+> +      -i ./hydrus/core/HydrusNATPunch.py
 
-to support alternate python implementations
-```suggestion
-    ${python.interpreter} run_tests.py
-```
+Saw the checks last night and was too tired to update 😛 
+More surprised `nixpkgs-fmt` ignored this 🤔
