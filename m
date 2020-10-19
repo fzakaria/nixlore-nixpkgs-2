@@ -1,20 +1,25 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lcms2: fails to build on darwin
-Date: Mon, 19 Oct 2020 12:52:07 +0000
-Message-ID: <101068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq: also install ocaml and findlib
+Date: Mon, 19 Oct 2020 12:52:50 +0000
+Message-ID: <101058.c712135264@nixpkgs.nixlore.dev>
+In-Reply-To: <101058@nixpkgs.nixlore.dev>
+References: <101058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101068
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101058#issuecomment-712135264
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-unstable seems to be blocked by lcms2 not building on darwin https://hydra.nixos.org/build/128672564/nixlog/1
+Closure-size after:
+```
+$ nix path-info . -S coq
+/nix/store/a8zxmd6fn0mbnp5lafikk78yryw4nlz4-coq-8.11.2	 1307429840
+```
 
-I didn't see this tracked yet. Could someone add the "1.severity: channel blocker" to this issue (or to the existing issue if I missed it)?
-
-I don't have a mac myself so I don't think I can help hunting the problem down.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/101068
+Before:
+```
+$ nix path-info . -S coq
+/nix/store/xsjvvm0y8gswllhb6z8h4w366h0xfwq4-coq-8.11.2	 1307429136
+```
