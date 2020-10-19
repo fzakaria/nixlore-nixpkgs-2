@@ -1,36 +1,34 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "Marc 'risson' Schmitt" <marc.schmitt@risson.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/initrd-network: fix /etc/resolv.conf when multiple dns servers from DHCP
-Date: Mon, 19 Oct 2020 22:38:59 +0000
-Message-ID: <101099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/initrd-network: fix /etc/resolv.conf when multiple dns servers from DHCP
+Date: Mon, 19 Oct 2020 22:39:00 +0000
+Message-ID: <101099.patch.2461c6c45db6@nixpkgs.nixlore.dev>
+In-Reply-To: <101099@nixpkgs.nixlore.dev>
+References: <101099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101099/commits/2461c6c45db62b3a38234d47e9d573bb59b9800c
 X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently, when doing DNS resolution inside stage 1 when the DHCP server responded with multiple DNS servers, it fails because `/etc/resolv.conf` contains something like this:
-```
-nameserver 1.1.1.1 1.0.0.1
-nameserver 1.1.1.1 1.0.0.1
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Marc 'risson' Schmitt <marc.schmitt@risson.space>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101099
-base-commit: fba7eaeb63377bfebbadc38bc945ed95838edf3a
+ nixos/modules/system/boot/initrd-network.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/system/boot/initrd-network.nix b/nixos/modules/system/boot/initrd-network.nix
+index ec794d6eb014..2a7417ed3715 100644
+--- a/nixos/modules/system/boot/initrd-network.nix
++++ b/nixos/modules/system/boot/initrd-network.nix
+@@ -32,8 +32,8 @@ let
+         fi
+         if [ -n "$dns" ]; then
+           rm -f /etc/resolv.conf
+-          for i in $dns; do
+-            echo "nameserver $dns" >> /etc/resolv.conf
++          for server in $dns; do
++            echo "nameserver $server" >> /etc/resolv.conf
+           done
+         fi
+       fi
