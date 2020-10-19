@@ -1,33 +1,31 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "V" <v@anomalous.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpd: remove unused fetchpatch argument
-Date: Mon, 19 Oct 2020 13:01:07 +0000
-Message-ID: <101070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpd: remove unused fetchpatch argument
+Date: Mon, 19 Oct 2020 13:01:08 +0000
+Message-ID: <101070.patch.3c782416636b@nixpkgs.nixlore.dev>
+In-Reply-To: <101070@nixpkgs.nixlore.dev>
+References: <101070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101070/commits/3c782416636b4bfc580a900df845a3e0ae136694
 X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This argument is no longer referenced anywhere as of #93143.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101070
-base-commit: bc1b00acde9a2440cceac55a5d2d0221c7a5e2a9
+ pkgs/servers/mpd/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
+index e52e3ee664b5..c86f8b2f4df1 100644
+--- a/pkgs/servers/mpd/default.nix
++++ b/pkgs/servers/mpd/default.nix
+@@ -24,7 +24,6 @@
+ , python3Packages # for sphinx-build
+ # For tests
+ , gtest
+-, fetchpatch # used to fetch an upstream patch fixing a failing test
+ , zip
+ }:
+ 
