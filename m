@@ -1,37 +1,75 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add --rev to update-source-version, add a generic unstable updater
-Date: Mon, 19 Oct 2020 18:04:53 +0000
-Message-ID: <101083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] common-updater-scripts: add --rev to update-source-version
+Date: Mon, 19 Oct 2020 18:04:54 +0000
+Message-ID: <101083.patch.4d8e0f9b770d@nixpkgs.nixlore.dev>
+In-Reply-To: <101083@nixpkgs.nixlore.dev>
+References: <101083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101083/commits/4d8e0f9b770dbe5187ec4b64590531c30cab237d
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Unstable packages are tedious to keep up to date. You have to manually check the repository for new commits, update the version to HEAD's commit date, and update the revision to HEAD's sha.
-
-This patch adds a `--rev` parameter to `update-source-version` (necessary since in unstable packages version and rev are independent), and a generic unstable updater to handle the case described above.
-
-Finally, in the last commit, the updater is applied to a package, `qbe`, that benefits from it, and on which you can test the updater.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Adds a --rev=<revision> parameter to the script that makes it possible
+to explicitly specify a new revision.
+Useful to update unstable packages, where the version and revision may
+be independent.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101083
-base-commit: 8be3b7c1057d3cbc790c674b6f63d8a6019c1052
+ .../scripts/update-source-version             | 21 ++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/common-updater/scripts/update-source-version b/pkgs/common-updater/scripts/update-source-version
+index ba628fd2a445..181561242fc3 100755
+--- a/pkgs/common-updater/scripts/update-source-version
++++ b/pkgs/common-updater/scripts/update-source-version
+@@ -10,7 +10,7 @@ die() {
+ 
+ usage() {
+     echo "Usage: $scriptName <attr> <version> [<new-source-hash>] [<new-source-url>]"
+-    echo "                              [--version-key=<version-key>] [--system=<system>] [--file=<file-to-update>]"
++    echo "                              [--version-key=<version-key>] [--system=<system>] [--file=<file-to-update>] [--rev=<revision>]"
+     echo "                              [--ignore-same-hash] [--print-changes]"
+ }
+ 
+@@ -30,6 +30,9 @@ for arg in "$@"; do
+                 die "Could not find provided file $nixFile"
+             fi
+         ;;
++        --rev=*)
++            newRevision="${arg#*=}"
++        ;;
+         --ignore-same-hash)
+             ignoreSameHash="true"
+         ;;
+@@ -111,6 +114,13 @@ if [[ "$oldVersion" = "$newVersion" ]]; then
+     exit 0
+ fi
+ 
++if [[ -n "$newRevision" ]]; then
++    oldRevision=$(nix-instantiate $systemArg --eval -E "with import ./. {}; $attr.src.rev" | tr -d '"')
++    if [[ -z "$oldRevision" ]]; then
++        die "Couldn't evaluate source revision from '$attr.src'!"
++    fi
++fi
++
+ # Escape regex metacharacter that are allowed in store path names
+ oldVersionEscaped=$(echo "$oldVersion" | sed -re 's|[.+]|\\&|g')
+ oldUrlEscaped=$(echo "$oldUrl" | sed -re 's|[${}.+]|\\&|g')
+@@ -174,6 +184,15 @@ if cmp -s "$nixFile" "$nixFile.bak"; then
+     die "Failed to replace source hash of '$attr' to a temporary hash!"
+ fi
+ 
++# Replace new revision, if given
++if [[ -n "$newRevision" ]]; then
++    sed -i "$nixFile" -re "s|\"$oldRevision\"|\"$newRevision\"|"
++
++    if cmp -s "$nixFile" "$nixFile.bak"; then
++        die "Failed to replace source revision '$oldRevision' to '$newRevision' in '$attr'!"
++    fi
++fi
++
+ # If new hash not given on the command line, recalculate it ourselves.
+ if [[ -z "$newHash" ]]; then
+     nix-build $systemArg --no-out-link -A "$attr.src" 2>"$attr.fetchlog" >/dev/null || true
