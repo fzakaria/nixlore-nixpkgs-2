@@ -1,34 +1,27 @@
-From: "hloeffler" <hloeffler@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aide: update metadata
-Date: Mon, 19 Oct 2020 18:58:30 +0000
-Message-ID: <101086.patch.82b7ed4fcbc5@nixpkgs.nixlore.dev>
-In-Reply-To: <101086@nixpkgs.nixlore.dev>
-References: <101086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pysychonaut: init at 0.6.0
+Date: Mon, 19 Oct 2020 19:13:32 +0000
+Message-ID: <101063.rc508000586@nixpkgs.nixlore.dev>
+In-Reply-To: <101063.patch.0e9c5297fefa@nixpkgs.nixlore.dev>
+References: <101063@nixpkgs.nixlore.dev> <101063.patch.0e9c5297fefa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101086/commits/82b7ed4fcbc5698f2a0984c73d1d584be6281a2f
-X-GitHub-Login: hloeffler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101063#discussion_r508000586
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/aide/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pysychonaut/default.nix b/pkgs/development/python-modules/pysychonaut/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  propagatedBuildInputs = [ requests requests-cache beautifulsoup4 ];
+> +
+> +  pythonImportsCheck = [ "pysychonaut" ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Unofficial python api for Erowid, PsychonautWiki and AskTheCaterpillar";
+> +    homepage = "https://github.com/OpenJarbas/PySychonaut";
+> +    license = licenses.asl20;
 
-diff --git a/pkgs/tools/security/aide/default.nix b/pkgs/tools/security/aide/default.nix
-index 116ada633c6f..59b723207583 100644
---- a/pkgs/tools/security/aide/default.nix
-+++ b/pkgs/tools/security/aide/default.nix
-@@ -19,9 +19,9 @@ stdenv.mkDerivation rec {
-     ];
- 
-   meta = with stdenv.lib; {
--    homepage = "http://aide.sourceforge.net/";
-+    homepage = "https://aide.github.io/";
-     description = "A file and directory integrity checker";
--    license = licenses.free;
-+    license = licenses.gpl2Plus;
-     maintainers = [ maintainers.tstrobel ];
-     platforms = platforms.linux;
-   };
+please add yourself as maintainer
