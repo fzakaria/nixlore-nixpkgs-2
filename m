@@ -1,17 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix #98209. Test all agda packages
-Date: Mon, 19 Oct 2020 09:42:16 +0000
-Message-ID: <98214.c711939799@nixpkgs.nixlore.dev>
-In-Reply-To: <98214@nixpkgs.nixlore.dev>
-References: <98214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] agdaPackages.standard-library: 1.3 -> 1.4
+Date: Mon, 19 Oct 2020 09:42:26 +0000
+Message-ID: <98199.c711940228@nixpkgs.nixlore.dev>
+In-Reply-To: <98199@nixpkgs.nixlore.dev>
+References: <98199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98214#issuecomment-711939799
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98199#issuecomment-711940228
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe there is a standard way to check for breakages in downstream packages?
-
-How is it done in Haskell?
+Sure, can we rebase out the fix whitespace commit in any case
