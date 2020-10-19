@@ -1,120 +1,99 @@
 From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] nixos/apparmor: add test for apparmorRulesFromClosure
-Date: Mon, 19 Oct 2020 13:19:15 +0000
-Message-ID: <101071.patch.76887d750b04@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] nixos/apparmor: disable killUnconfinedConfinables by default
+Date: Mon, 19 Oct 2020 13:19:16 +0000
+Message-ID: <101071.patch.b42a0e205d56@nixpkgs.nixlore.dev>
 In-Reply-To: <101071@nixpkgs.nixlore.dev>
 References: <101071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101071/commits/76887d750b042796f4c3b054a2df4ba401194908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101071/commits/b42a0e205d567b96970386a7cd442dc4816bd840
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/apparmor.nix  | 82 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 83 insertions(+)
- create mode 100644 nixos/tests/apparmor.nix
+ nixos/doc/manual/release-notes/rl-2105.xml |  7 +++---
+ nixos/modules/profiles/hardened.nix        |  1 +
+ nixos/modules/security/apparmor.nix        | 29 +++++++++++++---------
+ 3 files changed, 21 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 1ce55e1eac4e..019b9c6223c4 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -25,6 +25,7 @@ in
-   acme = handleTest ./acme.nix {};
-   agda = handleTest ./agda.nix {};
-   ammonite = handleTest ./ammonite.nix {};
-+  apparmor = handleTest ./apparmor.nix {};
-   atd = handleTest ./atd.nix {};
-   avahi = handleTest ./avahi.nix {};
-   avahi-with-resolved = handleTest ./avahi.nix { networkd = true; };
-diff --git a/nixos/tests/apparmor.nix b/nixos/tests/apparmor.nix
-new file mode 100644
-index 000000000000..c6daa8e67de3
---- /dev/null
-+++ b/nixos/tests/apparmor.nix
-@@ -0,0 +1,82 @@
-+import ./make-test-python.nix ({ pkgs, ... } : {
-+  name = "apparmor";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ julm ];
-+  };
+diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
+index 6a7382140964..0384727ac252 100644
+--- a/nixos/doc/manual/release-notes/rl-2105.xml
++++ b/nixos/doc/manual/release-notes/rl-2105.xml
+@@ -869,10 +869,9 @@ environment.systemPackages = [
+      to provide a way to disable a profile
+      and to select whether to confine in enforce mode (default)
+      or in complain mode (see <literal>journalctl -b --grep apparmor</literal>).
+-     Before enabling this module, either directly
+-     or by importing <literal>&lt;nixpkgs/nixos/modules/profiles/hardened.nix&gt;</literal>,
+-     please be sure to read the documentation of <link linkend="opt-security.apparmor.enable">security.apparmor.enable</link>,
+-     and especially the part about <xref linkend="opt-security.apparmor.killUnconfinedConfinables"/>.
++     Security-minded users may also want to enable <xref linkend="opt-security.apparmor.killUnconfinedConfinables"/>,
++     at the cost of having some of their processes killed
++     when updating to a NixOS version introducing new AppArmor profiles.
+     </para>
+    </listitem>
+    <listitem>
+diff --git a/nixos/modules/profiles/hardened.nix b/nixos/modules/profiles/hardened.nix
+index 00aafc6831b2..3f8f78f012a7 100644
+--- a/nixos/modules/profiles/hardened.nix
++++ b/nixos/modules/profiles/hardened.nix
+@@ -36,6 +36,7 @@ with lib;
+   security.virtualisation.flushL1DataCache = mkDefault "always";
+ 
+   security.apparmor.enable = mkDefault true;
++  security.apparmor.killUnconfinedConfinables = mkDefault true;
+ 
+   boot.kernelParams = [
+     # Slab/slub sanity checks, redzoning, and poisoning
+diff --git a/nixos/modules/security/apparmor.nix b/nixos/modules/security/apparmor.nix
+index 68bc3f126cb9..9bd909aa50bc 100644
+--- a/nixos/modules/security/apparmor.nix
++++ b/nixos/modules/security/apparmor.nix
+@@ -30,16 +30,17 @@ in
+         If you're enabling this module on a running system,
+         note that a reboot will be required to activate AppArmor in the kernel.
+ 
+-        Also, beware that enabling this module will by default
+-        try to kill unconfined but confinable running processes,
+-        in order to obtain a confinement matching what is declared in the NixOS configuration.
+-        This will happen when upgrading to a NixOS revision
+-        introducing an AppArmor profile for the executable of a running process.
+-        This is because enabling an AppArmor profile for an executable
+-        can only confine new or already confined processes of that executable,
+-        but leaves already running processes unconfined.
+-        Set <link linkend="opt-security.apparmor.killUnconfinedConfinables">killUnconfinedConfinables</link>
+-        to <literal>false</literal> if you prefer to leave those processes running'';
++        Also, beware that enabling this module privileges stability over security
++        by not trying to kill unconfined but newly confinable running processes by default,
++        though it would be needed because AppArmor can only confine new
++        or already confined processes of an executable.
++        This killing would for instance be necessary when upgrading to a NixOS revision
++        introducing for the first time an AppArmor profile for the executable
++        of a running process.
 +
-+  machine =
-+    { lib, pkgs, config, ... }:
-+    with lib;
-+    {
-+      security.apparmor.enable = mkDefault true;
-+    };
++        Enable <xref linkend="opt-security.apparmor.killUnconfinedConfinables"/>
++        if you want this service to do such killing
++        by sending a <literal>SIGTERM</literal> to those running processes'';
+       policies = mkOption {
+         description = ''
+           AppArmor policies.
+@@ -78,10 +79,14 @@ in
+         Beware that AppArmor policies almost always contain Nix store paths,
+         and thus produce at each change of these paths
+         a new cached version accumulating in the cache'';
+-      killUnconfinedConfinables = mkDisableOption ''
++      killUnconfinedConfinables = mkEnableOption ''
+         killing of processes which have an AppArmor profile enabled
+-        (in <link linkend="opt-security.apparmor.policies">policies</link>)
++        (in <xref linkend="opt-security.apparmor.policies"/>)
+         but are not confined (because AppArmor can only confine new processes).
 +
-+  testScript =
-+    ''
-+      machine.wait_for_unit("multi-user.target")
++        This is only sending a gracious <literal>SIGTERM</literal> signal to the processes,
++        not a <literal>SIGKILL</literal>.
 +
-+      with subtest("AppArmor profiles are loaded"):
-+          machine.succeed("systemctl status apparmor.service")
-+
-+      # AppArmor securityfs
-+      with subtest("AppArmor securityfs is mounted"):
-+          machine.succeed("mountpoint -q /sys/kernel/security")
-+          machine.succeed("cat /sys/kernel/security/apparmor/profiles")
-+
-+      # Test apparmorRulesFromClosure by:
-+      # 1. Prepending a string of the relevant packages' name and version on each line.
-+      # 2. Sorting according to those strings.
-+      # 3. Removing those prepended strings.
-+      # 4. Using `diff` against the expected output.
-+      with subtest("apparmorRulesFromClosure"):
-+          machine.succeed(
-+              "${pkgs.diffutils}/bin/diff ${pkgs.writeText "expected.rules" ''
-+                  mr ${pkgs.bash}/lib/**.so*,
-+                  r ${pkgs.bash},
-+                  r ${pkgs.bash}/etc/**,
-+                  r ${pkgs.bash}/lib/**,
-+                  r ${pkgs.bash}/share/**,
-+                  x ${pkgs.bash}/foo/**,
-+                  mr ${pkgs.glibc}/lib/**.so*,
-+                  r ${pkgs.glibc},
-+                  r ${pkgs.glibc}/etc/**,
-+                  r ${pkgs.glibc}/lib/**,
-+                  r ${pkgs.glibc}/share/**,
-+                  x ${pkgs.glibc}/foo/**,
-+                  mr ${pkgs.libcap}/lib/**.so*,
-+                  r ${pkgs.libcap},
-+                  r ${pkgs.libcap}/etc/**,
-+                  r ${pkgs.libcap}/lib/**,
-+                  r ${pkgs.libcap}/share/**,
-+                  x ${pkgs.libcap}/foo/**,
-+                  mr ${pkgs.libcap.lib}/lib/**.so*,
-+                  r ${pkgs.libcap.lib},
-+                  r ${pkgs.libcap.lib}/etc/**,
-+                  r ${pkgs.libcap.lib}/lib/**,
-+                  r ${pkgs.libcap.lib}/share/**,
-+                  x ${pkgs.libcap.lib}/foo/**,
-+                  mr ${pkgs.libidn2.out}/lib/**.so*,
-+                  r ${pkgs.libidn2.out},
-+                  r ${pkgs.libidn2.out}/etc/**,
-+                  r ${pkgs.libidn2.out}/lib/**,
-+                  r ${pkgs.libidn2.out}/share/**,
-+                  x ${pkgs.libidn2.out}/foo/**,
-+                  mr ${pkgs.libunistring}/lib/**.so*,
-+                  r ${pkgs.libunistring},
-+                  r ${pkgs.libunistring}/etc/**,
-+                  r ${pkgs.libunistring}/lib/**,
-+                  r ${pkgs.libunistring}/share/**,
-+                  x ${pkgs.libunistring}/foo/**,
-+              ''} ${pkgs.runCommand "actual.rules" { preferLocalBuild = true; } ''
-+                  ${pkgs.gnused}/bin/sed -e 's:^[^ ]* ${builtins.storeDir}/[^,/-]*-\([^/,]*\):\1 \0:' ${
-+                      pkgs.apparmorRulesFromClosure {
-+                        name = "ping";
-+                        additionalRules = ["x $path/foo/**"];
-+                      } [ pkgs.libcap ]
-+                  } |
-+                  ${pkgs.coreutils}/bin/sort -n -k1 |
-+                  ${pkgs.gnused}/bin/sed -e 's:^[^ ]* ::' >$out
-+              ''}"
-+          )
-+    '';
-+})
+         Beware that due to a current limitation of AppArmor,
+         only profiles with exact paths (and no name) can enable such kills'';
+     };
