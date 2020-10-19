@@ -1,29 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.cassandra-driver: fix build by packaging new dependencies
-Date: Mon, 19 Oct 2020 15:24:33 +0000
-Message-ID: <100989.rc507842414@nixpkgs.nixlore.dev>
-In-Reply-To: <100989.patch.14b0dfd2fc09@nixpkgs.nixlore.dev>
-References: <100989@nixpkgs.nixlore.dev> <100989.patch.14b0dfd2fc09@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.yappi: 1.2.5 -> 1.3.0
+Date: Mon, 19 Oct 2020 15:26:25 +0000
+Message-ID: <101054.rc507843742@nixpkgs.nixlore.dev>
+In-Reply-To: <101054.patch.7b135df47fd4@nixpkgs.nixlore.dev>
+References: <101054@nixpkgs.nixlore.dev> <101054.patch.7b135df47fd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100989#discussion_r507842414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101054#discussion_r507843742
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gremlinpython/default.nix b/pkgs/development/python-modules/gremlinpython/default.nix
-> @@ -0,0 +1,50 @@
+> diff --git a/pkgs/development/python-modules/yappi/default.nix b/pkgs/development/python-modules/yappi/default.nix
+> @@ -1,18 +1,22 @@
 > [...]
-> +      --replace 'tornado>=4.4.1,<6.0' 'tornado' \
-> +      --replace 'PyHamcrest>=1.9.0,<2.0.0' 'PyHamcrest' \
-> +      --replace 'radish-bdd==0.8.6' 'radish-bdd' \
-> +      --replace 'mock>=3.0.5,<4.0.0' 'mock' \
-> +      --replace 'pytest>=4.6.4,<5.0.0' 'pytest'
-> +  '';
-> +
-> +  buildInputs = [ pytestrunner ];  # simply to placate requirements
+>    };
+>  
+>    patches = [ ./tests.patch ];
+> -
+> -  checkInputs = [ nose ];
+> +  checkInputs = [ gevent ];
+> +  checkPhase = ''
+> +    ${python}/bin/python run_tests.py
 
+to support alternate python implementations
 ```suggestion
-  nativeBuildInputs = [ pytestrunner ];  # simply to placate requirements
+    ${python.interpreter} run_tests.py
 ```
