@@ -1,15 +1,17 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] julia-mono: 0.018 -> 0.022
-Date: Mon, 19 Oct 2020 10:39:57 +0000
-Message-ID: <100386.c712021876@nixpkgs.nixlore.dev>
-In-Reply-To: <100386@nixpkgs.nixlore.dev>
-References: <100386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iortcw: init at 1.51c
+Date: Mon, 19 Oct 2020 11:07:29 +0000
+Message-ID: <100485.c712065050@nixpkgs.nixlore.dev>
+In-Reply-To: <100485@nixpkgs.nixlore.dev>
+References: <100485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100386#issuecomment-712021876
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100485#issuecomment-712065050
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased your branch into an another PR: https://github.com/NixOS/nixpkgs/pull/101062.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/343
