@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AluisioASG" <AluisioASG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Erlang: fix cross compilation
-Date: Mon, 19 Oct 2020 10:11:35 +0000
-Message-ID: <100835.c711980689@nixpkgs.nixlore.dev>
-In-Reply-To: <100835@nixpkgs.nixlore.dev>
-References: <100835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update unstable version naming conventions
+Date: Mon, 19 Oct 2020 10:21:04 +0000
+Message-ID: <100833.c711993364@nixpkgs.nixlore.dev>
+In-Reply-To: <100833@nixpkgs.nixlore.dev>
+References: <100833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100835#issuecomment-711980689
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100833#issuecomment-711993364
+X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+A bit of bikeshedding, but here's a rewording I find easier to follow:
 
-https://discourse.nixos.org/t/state-of-the-beam-ecosystem-in-nix/4202/19
+> If a package is not a release but a commit from a repository, then the version part of the name *must* be the date of that (fetched) commit in `"YYYY-MM-DD"` format, followed by `"-unstable"` — e.g., `"pkgname-2014-09-23-unstable"`.
