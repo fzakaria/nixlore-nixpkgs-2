@@ -1,33 +1,17 @@
-From: "Azure Zanculmarktum" <zanculmarktum@gmail.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.libX11: use the absolute path of libXcursor.so.1
-Date: Mon, 19 Oct 2020 11:54:07 +0000
-Message-ID: <101064.patch.7934b3f77341@nixpkgs.nixlore.dev>
-In-Reply-To: <101064@nixpkgs.nixlore.dev>
-References: <101064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] kubernetes: 1.19.1 -> 1.19.3
+Date: Mon, 19 Oct 2020 12:03:12 +0000
+Message-ID: <101059.r511686877@nixpkgs.nixlore.dev>
+In-Reply-To: <101059@nixpkgs.nixlore.dev>
+References: <101059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101064/commits/7934b3f773413a592c8bff3dba71bf4bcc286464
-X-GitHub-Login: zanculmarktum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101059#pullrequestreview-511686877
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/24137
----
- pkgs/servers/x11/xorg/overrides.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 018b44a663dd..c636975f1bcd 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -95,6 +95,9 @@ self: super:
-     preConfigure = ''
-       sed 's,^as_dummy.*,as_dummy="\$PATH",' -i configure
-     '';
-+    postPatch = ''
-+      substituteInPlace src/CrGlCur.c --replace "libXcursor.so.1" "${self.libXcursor}/lib/libXcursor.so.1"
-+    '';
-     postInstall =
-       ''
-         # Remove useless DocBook XML files.
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
