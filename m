@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ansible-lint: 4.2.0 -> 4.3.5
-Date: Mon, 19 Oct 2020 15:29:52 +0000
-Message-ID: <101021.r511889983@nixpkgs.nixlore.dev>
-In-Reply-To: <101021@nixpkgs.nixlore.dev>
-References: <101021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-lib: Create flipped version of haskell-lib
+Date: Mon, 19 Oct 2020 15:32:45 +0000
+Message-ID: <100732.c712248238@nixpkgs.nixlore.dev>
+In-Reply-To: <100732@nixpkgs.nixlore.dev>
+References: <100732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101021#pullrequestreview-511889983
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100732#issuecomment-712248238
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 101021 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- ansible-lint (python38Packages.ansible-lint)
-- python37Packages.ansible-lint
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I think that switching over everything in nixpkgs at once would be easier than using one-here one-there and having the stress that comes with that. However, I really don't want to distract or gate this PR on its possible application in nixpkgs, it certainly wasn't the intention! :)
