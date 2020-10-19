@@ -1,36 +1,42 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocksdb: support disabling building shared lib
-Date: Mon, 19 Oct 2020 08:55:11 +0000
-Message-ID: <101055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocksdb: support disabling building shared lib
+Date: Mon, 19 Oct 2020 08:55:12 +0000
+Message-ID: <101055.patch.d56b86a20576@nixpkgs.nixlore.dev>
+In-Reply-To: <101055@nixpkgs.nixlore.dev>
+References: <101055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101055/commits/d56b86a2057679369fbee37567b88f199f675123
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 This is needed to build `pkgsStatic.rocksdb`.
 
-(cherry picked from https://github.com/NixOS/nixpkgs/pull/100975 commit c6109efca6833ef5cdfaef296320493af0efbf99)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit c6109efca6833ef5cdfaef296320493af0efbf99)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101055
-base-commit: dfe0fba7abed5bacfbb5522516b70c106bcfc7b8
+ pkgs/development/libraries/rocksdb/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
+index 9bc3770f21e0..3e97c3f343f3 100644
+--- a/pkgs/development/libraries/rocksdb/default.nix
++++ b/pkgs/development/libraries/rocksdb/default.nix
+@@ -9,6 +9,7 @@
+ , zlib
+ , zstd
+ , enableLite ? false
++, enableShared ? true
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -58,7 +59,7 @@ stdenv.mkDerivation rec {
+         "-DFORCE_SSE42=1")
+     (stdenv.lib.optional enableLite "-DROCKSDB_LITE=1")
+     "-DFAIL_ON_WARNINGS=${if stdenv.hostPlatform.isMinGW then "NO" else "YES"}"
+-  ];
++  ] ++ stdenv.lib.optional (!enableShared) "-DROCKSDB_BUILD_SHARED=0";
+ 
+   # otherwise "cc1: error: -Wformat-security ignored without -Wformat [-Werror=format-security]"
+   hardeningDisable = stdenv.lib.optional stdenv.hostPlatform.isWindows "format";
