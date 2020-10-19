@@ -1,32 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] kdeFrameworks.plasma-framework: aligned with QtQuick 2.12
-Date: Mon, 19 Oct 2020 14:58:24 +0000
-Message-ID: <101078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdeFrameworks.plasma-framework: aligned with QtQuick 2.12
+Date: Mon, 19 Oct 2020 14:58:25 +0000
+Message-ID: <101078.patch.f868c68bba38@nixpkgs.nixlore.dev>
+In-Reply-To: <101078@nixpkgs.nixlore.dev>
+References: <101078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101078/commits/f868c68bba38be9fdb7447d45eedae3fbd80f2c1
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A less invasive remedy for #98536
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Aligned plasma-framework with qt5.12
+see https://github.com/NixOS/nixpkgs/issues/98536
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101078
-base-commit: d7f29f9389f2a6be1821a9c9b63a212da8e88c80
+ .../libraries/kde-frameworks/plasma-framework.nix           | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/libraries/kde-frameworks/plasma-framework.nix b/pkgs/development/libraries/kde-frameworks/plasma-framework.nix
+index 44005ec7d282..f0072c46d9b1 100644
+--- a/pkgs/development/libraries/kde-frameworks/plasma-framework.nix
++++ b/pkgs/development/libraries/kde-frameworks/plasma-framework.nix
+@@ -18,4 +18,10 @@ mkDerivation {
+     qtquickcontrols2
+   ];
+   propagatedBuildInputs = [ kpackage kservice qtbase ];
++  # align QtQuick usage with qt5.12, otherwise it will be unable to find certain components
++  # see https://github.com/NixOS/nixpkgs/issues/98536
++  postPatch = ''
++    substituteInPlace src/declarativeimports/plasmaextracomponents/qml/ExpandableListItem.qml \
++      --replace "import QtQuick 2.14" "import QtQuick 2.12"
++  '';
+ }
