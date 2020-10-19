@@ -1,27 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.pycairo: drop xlibs
-Date: Mon, 19 Oct 2020 01:53:14 +0000
-Message-ID: <101022.rc507340547@nixpkgs.nixlore.dev>
-In-Reply-To: <101022.patch.17739fa57026@nixpkgs.nixlore.dev>
-References: <101022@nixpkgs.nixlore.dev> <101022.patch.17739fa57026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: pyxdg: 0.26 -> 0.27
+Date: Mon, 19 Oct 2020 01:54:35 +0000
+Message-ID: <101045.rc507341800@nixpkgs.nixlore.dev>
+In-Reply-To: <101045.rc507326096@nixpkgs.nixlore.dev>
+References: <101045@nixpkgs.nixlore.dev> <101045.rc507326096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101022#discussion_r507340547
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101045#discussion_r507341800
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycairo/default.nix b/pkgs/development/python-modules/pycairo/default.nix
-> @@ -21,7 +21,6 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/pyxdg/default.nix b/pkgs/development/python-modules/pyxdg/default.nix
+> @@ -6,24 +6,16 @@
 >  
->    buildInputs = [
->      cairo
-> -    xlibsWrapper
->    ];
+>  buildPythonPackage rec {
+>    pname = "pyxdg";
+> -  version = "0.26";
+> +  version = "0.27";
 >  
->    checkInputs = [ pytest ];
+>    src = fetchPypi {
 
-```suggestion
-  checkInputs = [ pytestCheckHook ];
-```
+I used fetchFromGitLab, done
