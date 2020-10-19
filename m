@@ -1,44 +1,35 @@
-From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@inria.fr>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coq: propagate and install ocaml and findlib
-Date: Mon, 19 Oct 2020 09:57:18 +0000
-Message-ID: <101058.patch.dae6d1b47943@nixpkgs.nixlore.dev>
-In-Reply-To: <101058@nixpkgs.nixlore.dev>
-References: <101058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] kubernetes: 1.19.1 -> 1.19.3
+Date: Mon, 19 Oct 2020 10:03:19 +0000
+Message-ID: <101059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101058/commits/dae6d1b47943fa8b2292f222d2e7bf55362d548e
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101059
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix #34657.
----
- pkgs/applications/science/logic/coq/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+(cherry picked from commit c1fa77505860e78ec3ff0c742dd0739eddf47674)
+Backport of #101025
+Running tests locally first...
 
-diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-index 946cba41b143..9b7e007ce503 100644
---- a/pkgs/applications/science/logic/coq/default.nix
-+++ b/pkgs/applications/science/logic/coq/default.nix
-@@ -109,7 +109,7 @@ self = stdenv.mkDerivation {
-   nativeBuildInputs = [ pkgconfig ]
-   ++ stdenv.lib.optional (!versionAtLeast "8.6") gnumake42
-   ;
--  buildInputs = [ ncurses ocamlPackages.ocaml ocamlPackages.findlib ]
-+  buildInputs = [ ncurses ]
-   ++ stdenv.lib.optional (!versionAtLeast "8.10") ocamlPackages.camlp5
-   ++ stdenv.lib.optional (!versionAtLeast "8.12") ocamlPackages.num
-   ++ stdenv.lib.optionals buildIde
-@@ -117,7 +117,10 @@ self = stdenv.mkDerivation {
-      then [ ocamlPackages.lablgtk3-sourceview3 glib gnome3.defaultIconTheme wrapGAppsHook ]
-      else [ ocamlPackages.lablgtk ]);
- 
--  propagatedBuildInputs = stdenv.lib.optional (versionAtLeast "8.12") ocamlPackages.num;
-+  propagatedBuildInputs = [ ocamlPackages.ocaml ocamlPackages.findlib ]
-+    ++ stdenv.lib.optional (versionAtLeast "8.12") ocamlPackages.num;
-+
-+  propagatedUserEnvPkgs = [ ocamlPackages.ocaml ocamlPackages.findlib ];
- 
-   postPatch = ''
-     UNAME=$(type -tp uname)
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101059
+base-commit: dfe0fba7abed5bacfbb5522516b70c106bcfc7b8
