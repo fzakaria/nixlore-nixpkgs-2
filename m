@@ -1,15 +1,15 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CMake not working with experimental `nix develop` command
-Date: Mon, 19 Oct 2020 01:14:25 +0000
-Message-ID: <100829.c711457578@nixpkgs.nixlore.dev>
-In-Reply-To: <100829@nixpkgs.nixlore.dev>
-References: <100829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubespy: 0.5.1 -> 0.6.0
+Date: Mon, 19 Oct 2020 01:15:21 +0000
+Message-ID: <101004.merged.1603070121@nixpkgs.nixlore.dev>
+In-Reply-To: <101004@nixpkgs.nixlore.dev>
+References: <101004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100829#issuecomment-711457578
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101004
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tried putting CMake into `nativeBuildInputs`?
+Merged into master as e4eb70ec712297dbd3fc5dfa77b9e19afee4e9c4.
