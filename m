@@ -1,17 +1,17 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: terraform_0_13 providing wrong terraform version
-Date: Tue, 20 Oct 2020 09:08:26 +0000
-Message-ID: <101129.c712708641@nixpkgs.nixlore.dev>
-In-Reply-To: <101129@nixpkgs.nixlore.dev>
-References: <101129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Vagrant virtualbox image
+Date: Tue, 20 Oct 2020 09:09:12 +0000
+Message-ID: <101120.c712709109@nixpkgs.nixlore.dev>
+In-Reply-To: <101120@nixpkgs.nixlore.dev>
+References: <101120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101129#issuecomment-712708641
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101120#issuecomment-712709109
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:wave: @dmedinag, the terraform version at [`nixpkgs-21.03pre244772.502845c3e31`](https://github.com/nixos/nixpkgs/blob/502845c3e31ef3de0e424f3fcb09217df2ce6df6/pkgs/applications/networking/cluster/terraform/default.nix#L134-L136) is v0.13.3.
+Thanks for taking this to the finish line. I can see a few potential improvements but since this is working, let's get it merged first.
 
-The link to `default.nix` you have provided points to `nixos-unstable` latest, which is ahead of `nixpkgs-21.03pre244772.502845c3e31`
+@garbas was talking of releasing cloud images automatically in his talk at NixCon and this could be part of it once the setup is in place.
