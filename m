@@ -1,19 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: add config to passthru
-Date: Tue, 20 Oct 2020 07:57:07 +0000
-Message-ID: <101100.r512428501@nixpkgs.nixlore.dev>
-In-Reply-To: <101100@nixpkgs.nixlore.dev>
-References: <101100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add --rev to update-source-version, add a generic unstable updater
+Date: Tue, 20 Oct 2020 07:58:53 +0000
+Message-ID: <101083.rc508288347@nixpkgs.nixlore.dev>
+In-Reply-To: <101083.rc508056782@nixpkgs.nixlore.dev>
+References: <101083@nixpkgs.nixlore.dev> <101083.rc508056782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101100#pullrequestreview-512428501
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101083#discussion_r508288347
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/common-updater/unstable-updater.nix b/pkgs/common-updater/unstable-updater.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +}:
+> +
+> +let
+> +  updateScript = writeScript "unstable-update-script.sh" ''
+> +    #! ${stdenv.shell}
+> +    set -ex
+> +
+> +    attr_path="$1"
 
-ofBorg eval fails, but other than that looks good to me :+1:
-
-Reviewed-by: timokau <timokau@users.noreply.github.com>
+Is there a reason why genericUpdater takes it as an input?
