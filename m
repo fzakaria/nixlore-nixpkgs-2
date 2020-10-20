@@ -1,65 +1,33 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] lib/options.nix: Use merge-friendly inherit syntax
-Date: Tue, 20 Oct 2020 11:56:54 +0000
-Message-ID: <101139.patch.c9f8f66248dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] lib: Add lib.isFloat for consistency
+Date: Tue, 20 Oct 2020 11:56:55 +0000
+Message-ID: <101139.patch.9a4bed1a809b@nixpkgs.nixlore.dev>
 In-Reply-To: <101139@nixpkgs.nixlore.dev>
 References: <101139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101139/commits/c9f8f66248dde642e7a0eea52fe4c32ddb464796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101139/commits/9a4bed1a809b52626b3fa97095e4d96c67ab429e
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Unlike the other three is* functions in lib.trivial, it was only
+available as lib.trivial.isFloat
 ---
- lib/options.nix | 35 ++++++++++++++++++++++++++++++-----
- 1 file changed, 30 insertions(+), 5 deletions(-)
+ lib/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/options.nix b/lib/options.nix
-index 97bb2e77176c..87cd8b797969 100644
---- a/lib/options.nix
-+++ b/lib/options.nix
-@@ -3,12 +3,37 @@
- 
- let
-   inherit (lib)
--    isAttrs isBool isDerivation isFunction isInt isList isString
--    all collect concatMap concatLists elemAt filter foldl' head length mapAttrs optionals optional take
-+    all
-+    collect
-+    concatLists
-+    concatMap
-+    elemAt
-+    filter
-+    foldl'
-+    head
-+    isAttrs
-+    isBool
-+    isDerivation
-+    isFunction
-+    isInt
-+    isList
-+    isString
-+    length
-+    mapAttrs
-+    optional
-+    optionals
-+    take
-+    ;
-+  inherit (lib.attrsets)
-+    optionalAttrs
-+    ;
-+  inherit (lib.strings)
-+    concatMapStrings
-+    concatStringsSep
-+    ;
-+  inherit (lib.types)
-+    mkOptionType
-     ;
--  inherit (lib.attrsets) optionalAttrs;
--  inherit (lib.strings) concatMapStrings concatStringsSep;
--  inherit (lib.types) mkOptionType;
- in
- rec {
- 
+diff --git a/lib/default.nix b/lib/default.nix
+index 78566cceae83..956055b70a8f 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -65,7 +65,7 @@ let
+       lessThan listToAttrs pathExists readFile replaceStrings seq
+       stringLength sub substring tail;
+     inherit (self.trivial) id const pipe concat or and bitAnd bitOr bitXor
+-      bitNot boolToString mergeAttrs flip mapNullable inNixShell min max
++      bitNot boolToString mergeAttrs flip mapNullable inNixShell isFloat min max
+       importJSON importTOML warn info showWarnings nixpkgsVersion version mod compare
+       splitByAndCompare functionArgs setFunctionArgs isFunction toHexString toBaseDigits;
+     inherit (self.fixedPoints) fix fix' converge extends composeExtensions
