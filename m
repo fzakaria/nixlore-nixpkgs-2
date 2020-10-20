@@ -1,33 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib: Add listFilesRecursive function to filesystem
-Date: Tue, 20 Oct 2020 23:33:16 +0000
-Message-ID: <101096.c713198330@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2020 23:39:13 +0000
+Message-ID: <101096.c713200174@nixpkgs.nixlore.dev>
 In-Reply-To: <101096@nixpkgs.nixlore.dev>
 References: <101096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101096#issuecomment-713198330
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101096#issuecomment-713200174
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it is because you can’t know what is in the result of a build before you build it, but the evaluation is a distinct phase before any building happens.
+Ah that sounds like what @roberth was commenting at in another PR of mine at https://github.com/NixOS/nixpkgs/pull/100660#discussion_r508095458
 
-On Tue, Oct 20, 2020, at 7:28 PM, Farid Zakaria wrote:
->
+I had the impression that if you had the outPath interpolated then it must have built. I guess Nix is smart enough to discern between simply referencing the /nix/store entry and reading it. 
 
->> Note that:
-
->>> This is useful if you want to easily iterate or concatStringsSep the list offiles all found within a directory. (i.e. when constructing Java's CLASSPATH)
-
->> sounds likely to create accidental import from derivation.
-
-> Can you elaborate ? Is it because the returned lists are PATH and not string ?
-
->
-
-> —
-> You are receiving this because you commented.
-> Reply to this email directly, view it on GitHub <https://github.com/NixOS/nixpkgs/pull/101096#issuecomment-713196586>, or unsubscribe <https://github.com/notifications/unsubscribe-auth/AAASXLBCFURKPDJXLFJ2FWTSLYMIHANCNFSM4SWYGOPQ>.
->
+Thank you for the clarification.
