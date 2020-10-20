@@ -1,15 +1,15 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polkadot: 0.2.17 -> 0.8.24
-Date: Tue, 20 Oct 2020 13:20:51 +0000
-Message-ID: <98785.merged.1603200051@nixpkgs.nixlore.dev>
-In-Reply-To: <98785@nixpkgs.nixlore.dev>
-References: <98785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydra-unstable: 2020-09-02 -> 2020-10-20
+Date: Tue, 20 Oct 2020 15:03:19 +0000
+Message-ID: <98973.c712918649@nixpkgs.nixlore.dev>
+In-Reply-To: <98973@nixpkgs.nixlore.dev>
+References: <98973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98785
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98973#issuecomment-712918649
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dd059e344f7903e7aa0c9e19d60d2eb711e28e4.
+Now that  NixOS/hydra#815  is merged, this should be good to go :)
