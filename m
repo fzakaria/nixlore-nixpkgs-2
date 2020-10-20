@@ -1,48 +1,27 @@
-From: "V" <v@anomalous.eu>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] tecoc: fix indentation
-Date: Tue, 20 Oct 2020 08:07:46 +0000
-Message-ID: <101127.patch.4f2b3da40e6b@nixpkgs.nixlore.dev>
-In-Reply-To: <101127@nixpkgs.nixlore.dev>
-References: <101127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] haskellPackages.hindent: unbreak by fetching more recent source
+Date: Tue, 20 Oct 2020 08:15:00 +0000
+Message-ID: <101082.rc508298731@nixpkgs.nixlore.dev>
+In-Reply-To: <101082.rc508146239@nixpkgs.nixlore.dev>
+References: <101082@nixpkgs.nixlore.dev> <101082.rc508146239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101127/commits/4f2b3da40e6b03e29d8458cc0c9e9bfd5c359bb9
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101082#discussion_r508298731
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/tecoc/default.nix | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -630,14 +630,21 @@ self: super: {
+> [...]
+>    hindent = (overrideCabal super.hindent (drv: {
+> +    # 2020-10-19: needs MonadFail fix, see https://github.com/mihaimaruseac/hindent/issues/570
+> +    src = pkgs.fetchFromGitHub {
+> +      owner = "mihaimaruseac";
+> +      repo = "hindent";
+> +      rev = "085417feebf6f24ec211a05eee6f28c3d7cc1caf";
+> +      sha256 = "0336k34549ni3faz43fp5bpbgx85v6v4fjcincylwggwylfnnill";
+> +    };
 
-diff --git a/pkgs/applications/editors/tecoc/default.nix b/pkgs/applications/editors/tecoc/default.nix
-index d94b78ee0ac3..5fc2fb09f423 100644
---- a/pkgs/applications/editors/tecoc/default.nix
-+++ b/pkgs/applications/editors/tecoc/default.nix
-@@ -15,15 +15,16 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ ncurses ];
- 
--  makefile = if stdenv.hostPlatform.isDarwin
--  	     then "makefile.osx"
--	     else if stdenv.hostPlatform.isFreeBSD
--  	     then "makefile.bsd"
--  	     else if stdenv.hostPlatform.isOpenBSD
--  	     then "makefile.bsd"
--  	     else if stdenv.hostPlatform.isWindows
--  	     then "makefile.win"
--	     else "makefile.linux"; # I think Linux is a safe default...
-+  makefile =
-+    if stdenv.hostPlatform.isDarwin
-+      then "makefile.osx"
-+    else if stdenv.hostPlatform.isFreeBSD
-+      then "makefile.bsd"
-+    else if stdenv.hostPlatform.isOpenBSD
-+      then "makefile.bsd"
-+    else if stdenv.hostPlatform.isWindows
-+      then "makefile.win"
-+    else "makefile.linux"; # I think Linux is a safe default...
- 
-   makeFlags = [ "CC=${stdenv.cc}/bin/cc" "-C src/" ];
- 
+That's what I tried, but if fails due to changes to e.g. `travis.yml` files which are not present in the source fetched from hackage :sweat_smile:  Any ideas about that? :grin:
