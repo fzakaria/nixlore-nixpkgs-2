@@ -1,36 +1,30 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] firefox: 78.3.1esr -> 78.4.0esr
-Date: Tue, 20 Oct 2020 18:52:24 +0000
-Message-ID: <101206.patch.c9ffe3a12623@nixpkgs.nixlore.dev>
-In-Reply-To: <101206@nixpkgs.nixlore.dev>
-References: <101206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] autoPatchelfHook: optimize performance; better error handling
+Date: Tue, 20 Oct 2020 18:55:15 +0000
+Message-ID: <101142.rc508765978@nixpkgs.nixlore.dev>
+In-Reply-To: <101142.patch.05fa0f1a2ec5@nixpkgs.nixlore.dev>
+References: <101142@nixpkgs.nixlore.dev> <101142.patch.05fa0f1a2ec5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101206/commits/c9ffe3a126232980b58aec463ae921588f100ed1
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101142#discussion_r508765978
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 910a4bc162a3a2d884999d0ba3e65a454721f10a)
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+> @@ -1,9 +1,16 @@
+> [...]
+>  gatherLibraries() {
+>      autoPatchelfLibs+=("$1/lib")
+>  }
+>  
+> +# wrapper around patchelf to raise proper error messages
+> +# containing the tried file name and command
+> +runPatchelf() {
+> +  patchelf $@ || (echo "Command failed: patchelf $@" && exit 1)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index eb09b5dda542..068e31d8c640 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -35,10 +35,10 @@ rec {
- 
-   firefox-esr-78 = common rec {
-     pname = "firefox-esr";
--    ffversion = "78.3.1esr";
-+    ffversion = "78.4.0esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "10a7xfp396n81aj17fbl1b1jr8gbn5ild2ig5cfz6r5ff3wfbjs3x0iqrlwqnjfdqq2pw19k2yrv91iwymd8jwjj4p35xsfivgn0a0n";
-+      sha512 = "13640ssp1nq9dsfv8jqfw2paqk3wzwc4r47mvbhb4l9h990gzzb2chhlcjq066b7r3q9s0nq3iyk847vzi7z1yvhrhsnzfgk9g9gpnr";
-     };
- 
-     patches = [
+```suggestion
+  patchelf "$@" || (echo "Command failed: patchelf $*" && exit 1)
+```
+(at least it's better according to shellcheck)
