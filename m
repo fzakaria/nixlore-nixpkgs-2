@@ -1,36 +1,31 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualbox: fix overridden videoDrivers
-Date: Tue, 20 Oct 2020 13:30:59 +0000
-Message-ID: <101176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualbox: fix overridden videoDrivers
+Date: Tue, 20 Oct 2020 13:31:00 +0000
+Message-ID: <101176.patch.6f2f3dd15948@nixpkgs.nixlore.dev>
+In-Reply-To: <101176@nixpkgs.nixlore.dev>
+References: <101176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101176/commits/6f2f3dd15948e2e6989faa765109f87b4f6290de
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I needed nvidia working in a virtual environment, and was wondering why it wouldn't activate.
-It appeared, that if virtualbox guest is enabled, all other video drivers are getting disabled.
-I think the author of this line probably assumed that other video drivers will never be needed inside virtualbox, but this is not true.
-If PCI passthrough is set up, other driver are actually wanted.
-
-###### Things done
-append  videoDrivers instead of overriding them.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101176
-base-commit: 8dd059e344f7903e7aa0c9e19d60d2eb711e28e4
+ nixos/modules/virtualisation/virtualbox-guest.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/virtualbox-guest.nix b/nixos/modules/virtualisation/virtualbox-guest.nix
+index 486951983d30..096196628dd7 100644
+--- a/nixos/modules/virtualisation/virtualbox-guest.nix
++++ b/nixos/modules/virtualisation/virtualbox-guest.nix
+@@ -68,7 +68,7 @@ in
+         SUBSYSTEM=="misc", KERNEL=="vboxguest", TAG+="systemd"
+       '';
+   } (mkIf cfg.x11 {
+-    services.xserver.videoDrivers = mkOverride 50 [ "vmware" "virtualbox" "modesetting" ];
++    services.xserver.videoDrivers = [ "vmware" "virtualbox" "modesetting" ];
+ 
+     services.xserver.config =
+       ''
