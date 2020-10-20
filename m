@@ -1,25 +1,27 @@
-From: "Martin Hardselius" <martin@hardselius.dev>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages.fauna-shell: init at 0.11.5
-Date: Tue, 20 Oct 2020 21:28:49 +0000
-Message-ID: <101217.patch.fdb8cb598bef@nixpkgs.nixlore.dev>
-In-Reply-To: <101217@nixpkgs.nixlore.dev>
-References: <101217@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] unbound refactor the unit & add systemd support
+Date: Tue, 20 Oct 2020 21:56:48 +0000
+Message-ID: <101218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101217/commits/fdb8cb598bef090d12e4a40e0ddf2de0ba2e9385
-X-GitHub-Login: hardselius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101218
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+##### Motivation for this change
+
+This is motivated due to the current nasty state of the module and the uncertain startup state unbound might be in during boot-up on NixOS. It is somewhat related to #99901 as that might improve the situation around ACME during systemd switches (where the unbound unit was changed).
+
+###### Things to be done
+
+- [x] write a NixOS VM test to verify it still works
+- [x] add a symlink pointing to the conf at `/etc/unbound/unbound.conf`. This will improve the `unbound-control` usability, we won't need to explicitly point to the config through the `-c` arg.
+- [x] provide a module system option for the control socket (it should default to a root/unbound only unix socket; if configured)
+- [x] write changelog entries
+- [ ] remove the remaining FIXME's and squash some more.
+
 ---
- .../node-packages/node-packages.json          |    1 +
- .../node-packages/node-packages.nix           | 6520 ++++++++++-------
- 2 files changed, 3774 insertions(+), 2747 deletions(-)
-
-[nixlore: this patch is 551142 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/fdb8cb598bef090d12e4a40e0ddf2de0ba2e9385.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/101218
+base-commit: 5eaf0d0d33c9926a98984bb1f0c43f44e0db5100
