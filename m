@@ -1,17 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security/acme: order after nss-lookup.target
-Date: Tue, 20 Oct 2020 19:16:21 +0000
-Message-ID: <99901.c713081998@nixpkgs.nixlore.dev>
-In-Reply-To: <99901@nixpkgs.nixlore.dev>
-References: <99901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sublime-music: 0.11.7 -> 0.11.10
+Date: Tue, 20 Oct 2020 19:29:48 +0000
+Message-ID: <99663.c713089128@nixpkgs.nixlore.dev>
+In-Reply-To: <99663@nixpkgs.nixlore.dev>
+References: <99663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99901#issuecomment-713081998
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99663#issuecomment-713089128
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I saw them as well. This might be related to the DNS servers being "ready" before they actually are?
-
-This is likely not a complete fix for it but still IMHO a change that is worth carrying as the order is explicitly stated.
+@albakham when you have a chance.
