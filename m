@@ -1,19 +1,19 @@
-From: "trepetti" <trepetti@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gqrx: 2.12.1 -> 2.13
-Date: Tue, 20 Oct 2020 20:09:02 +0000
-Message-ID: <100956.r513092237@nixpkgs.nixlore.dev>
-In-Reply-To: <100956@nixpkgs.nixlore.dev>
-References: <100956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Implement splitString using builtins.split
+Date: Tue, 20 Oct 2020 20:12:32 +0000
+Message-ID: <100953.r513094697@nixpkgs.nixlore.dev>
+In-Reply-To: <100953@nixpkgs.nixlore.dev>
+References: <100953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100956#pullrequestreview-513092237
-X-GitHub-Login: trepetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100953#pullrequestreview-513094697
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested on Linux. Works well.
+Nice work!
 
-Reviewed-by: trepetti <trepetti@users.noreply.github.com>
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
