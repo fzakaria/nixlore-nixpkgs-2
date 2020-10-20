@@ -1,36 +1,31 @@
-From: "Aaron L. Zeng" <me@bcc32.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ocamlPackages.delimited_parsing: init at 0.13
-Date: Tue, 20 Oct 2020 07:02:09 +0000
-Message-ID: <101124.patch.50a3f4dd1873@nixpkgs.nixlore.dev>
-In-Reply-To: <101124@nixpkgs.nixlore.dev>
-References: <101124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apk-tools: fix build on darwin
+Date: Tue, 20 Oct 2020 07:04:46 +0000
+Message-ID: <101125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101124/commits/50a3f4dd187307fd6c2a860f87b55aca52af978c
-X-GitHub-Login: bcc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101125
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/janestreet/0.13.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/0.13.nix b/pkgs/development/ocaml-modules/janestreet/0.13.nix
-index 4266b499d17c..9ab45aa5b30d 100644
---- a/pkgs/development/ocaml-modules/janestreet/0.13.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/0.13.nix
-@@ -557,6 +557,13 @@ rec {
-     meta.description = "Core-flavoured wrapper around zarith's arbitrary-precision rationals";
-   };
- 
-+  delimited_parsing = janePackage {
-+    pname = "delimited_parsing";
-+    hash = "0siz746q28241wk0sv435lfvvips7sl151z5a1sbqanr3lm4s17w";
-+    propagatedBuildInputs = [ async core_extended ];
-+    meta.description = "Parsing of character (e.g., comma) separated and fixed-width values";
-+  };
-+
-   ### Packages at version 0.11, with dependencies at version 0.12
- 
-   configurator = janePackage {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101125
+base-commit: bdbcfb436060f46409a585c78335b1f75646695b
