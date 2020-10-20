@@ -1,19 +1,19 @@
-From: "pickfire" <pickfire@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtk3: 3.24.21 -> 3.24.23
-Date: Tue, 20 Oct 2020 01:47:56 +0000
-Message-ID: <100621.c712536406@nixpkgs.nixlore.dev>
-In-Reply-To: <100621@nixpkgs.nixlore.dev>
-References: <100621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update unstable version naming conventions
+Date: Tue, 20 Oct 2020 02:05:13 +0000
+Message-ID: <100833.c712541325@nixpkgs.nixlore.dev>
+In-Reply-To: <100833@nixpkgs.nixlore.dev>
+References: <100833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100621#issuecomment-712536406
-X-GitHub-Login: pickfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100833#issuecomment-712541325
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-  wanted: sha256-rupq58016D38dpm+cWUZ+u/KNGxi54TdGjfZ35TAj1I=
-  got:    sha256-XYZNJINXoiUVRbM4ezWULeX2bkxmAT8JYutctvja4rE=
-```
-error output not helpful, I need to run `nix-prefetch-url` to know what is it.
+Updated to include @jtojnar's suggestion.
+
+Rendered:
+
+![image](https://user-images.githubusercontent.com/4804/96531230-02d94d80-123e-11eb-904f-b6634a54486a.png)
