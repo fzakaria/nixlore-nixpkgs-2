@@ -1,27 +1,24 @@
-From: "ldenefle" <ldenefle@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitAndTools.git-chglog: init at 0.9.1
-Date: Tue, 20 Oct 2020 14:27:36 +0000
-Message-ID: <100582.rc508556686@nixpkgs.nixlore.dev>
-In-Reply-To: <100582.rc508538880@nixpkgs.nixlore.dev>
-References: <100582@nixpkgs.nixlore.dev> <100582.rc508538880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x265: fix build on aarch64
+Date: Tue, 20 Oct 2020 15:54:03 +0000
+Message-ID: <100807.rc508640789@nixpkgs.nixlore.dev>
+In-Reply-To: <100807.patch.99e25c33f8a7@nixpkgs.nixlore.dev>
+References: <100807@nixpkgs.nixlore.dev> <100807.patch.99e25c33f8a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100582#discussion_r508556686
-X-GitHub-Login: ldenefle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100807#discussion_r508640789
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-chglog/default.nix b/pkgs/applications/version-management/git-and-tools/git-chglog/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +    owner = "git-chglog";
-> +    repo = "git-chglog";
-> +    rev = version;
-> +    sha256 = "08x7w1jlvxxvwnz6pvkjmfd3nqayd8n15r9jbqi2amrp31z0gq0p";
-> +  };
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "CHANGELOG generator implemented in Go (Golang).";
+> diff --git a/pkgs/development/libraries/x265/default.nix b/pkgs/development/libraries/x265/default.nix
+> @@ -34,9 +34,13 @@ let
+>      sha256 = "1jzgv2hxhcwmsdf6sbgyzm88a46dp09ll1fqj92g9vckvh9a7dsn";
+>    };
+>  
+> +  patches = stdenv.lib.optionals stdenv.hostPlatform.isAarch64 [
 
-done
+patches shouldn't be conditional on a specific architecture - assuming the patch won't apply after a bump, this will lead to silent breakages.
+
+If this patch doesn't break other arches, it should just be applied independent of architecture
