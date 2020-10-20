@@ -1,13 +1,13 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] haskellPackages.hindent: unbreak by fetching more recent source
-Date: Tue, 20 Oct 2020 07:23:41 +0000
-Message-ID: <101082.rc508266684@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2020 07:40:48 +0000
+Message-ID: <101082.rc508276735@nixpkgs.nixlore.dev>
 In-Reply-To: <101082.rc508146239@nixpkgs.nixlore.dev>
 References: <101082@nixpkgs.nixlore.dev> <101082.rc508146239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101082#discussion_r508266684
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101082#discussion_r508276735
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +      sha256 = "0336k34549ni3faz43fp5bpbgx85v6v4fjcincylwggwylfnnill";
 > +    };
 
-@cdepillabout I tried the patch way, but after picking more than 3 prs from GitHub which are all necessary to fix this I gave up because there are still more changes required to fix hindent.
+As long as everything has been merged into `master`, you should be able to use a URL like the following:
 
-The last upload on hackage was on 2019-06-28T08:35:20Z so there are quite some changes compared to `master` unfortunately...
+https://github.com/mihaimaruseac/hindent/compare/5.3.1...75e6f1038dfbbe8ebd9481a5df51586b780a4e74.patch
+
+This generates a patch file between two arbitrary commits/branches/tags.  Is it possible to use something like this to get all the commits you need?
