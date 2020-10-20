@@ -1,21 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nginx: support basic auth in location blocks
-Date: Tue, 20 Oct 2020 22:17:27 +0000
-Message-ID: <101192.r513175872@nixpkgs.nixlore.dev>
-In-Reply-To: <101192@nixpkgs.nixlore.dev>
-References: <101192@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2020 22:20:48 +0000
+Message-ID: <101192.rc508874657@nixpkgs.nixlore.dev>
+In-Reply-To: <101192.patch.3361a037b9c2@nixpkgs.nixlore.dev>
+References: <101192@nixpkgs.nixlore.dev> <101192.patch.3361a037b9c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101192#pullrequestreview-513175872
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101192#discussion_r508874657
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-servers/nginx/location-options.nix b/nixos/modules/services/web-servers/nginx/location-options.nix
+> @@ -9,6 +9,31 @@ with lib;
+> [...]
+> +    };
+> +
+> +    basicAuthFile = mkOption {
+> +      type = types.nullOr types.path;
+> +      default = null;
+> +      description = ''
+> +        Basic Auth password file for a vhost.
+> +        Can be created via: <command>htpasswd -c &lt;filename&gt; &lt;username&gt;</command>
 
-Usually I'm a pretty big grump for passwords in the nix store, but if you're doing basic auth you probably aren't using it for real protection anyways... and I'm certainly guilty of having passwords in `httpd` configs under `/etc` that are world readable (on Debian, at least).
-
-I guess I should whip something together for the `httpd` module so I can stay keeping up with the Joneses...
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Maybe it should be mentioned that the hashes htpasswd produces by default and all the hashes nginx actually understands aren't really considered good for storing passwords anymore.
