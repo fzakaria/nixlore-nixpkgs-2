@@ -1,52 +1,36 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apk-tools: fix build on darwin
-Date: Tue, 20 Oct 2020 07:04:47 +0000
-Message-ID: <101125.patch.7e56c6b39ec7@nixpkgs.nixlore.dev>
-In-Reply-To: <101125@nixpkgs.nixlore.dev>
-References: <101125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] croc: add passthru.tests
+Date: Tue, 20 Oct 2020 07:08:45 +0000
+Message-ID: <101126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101125/commits/7e56c6b39ec722b3cf0ae77828f2f1b9527eac88
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101126
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/apk-tools/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Add simple test to check functionality.
 
-diff --git a/pkgs/tools/package-management/apk-tools/default.nix b/pkgs/tools/package-management/apk-tools/default.nix
-index 33c08636e44d..b9db6f01a5f6 100644
---- a/pkgs/tools/package-management/apk-tools/default.nix
-+++ b/pkgs/tools/package-management/apk-tools/default.nix
-@@ -10,9 +10,11 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-+
-   buildInputs = [ lua openssl zlib ];
- 
-   makeFlags = [
-+    "CC=cc"
-     "SBINDIR=$(out)/bin"
-     "LIBDIR=$(out)/lib"
-     "LUA_LIBDIR=$(out)/lib/lua/${lib.versions.majorMinor lua.version}"
-@@ -26,6 +28,17 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  patchPhase = lib.optionals stdenv.isDarwin ''
-+    substituteInPlace libfetch/common.c --replace 'MSG_NOSIGNAL' 'MSG_HAVEMORE'
-+    substituteInPlace src/archive.c --replace '#include <sys/sysmacros.h>' ""
-+    substituteInPlace src/archive.c --replace 'mknodat' "mknod"
-+    substituteInPlace src/common.c --replace 'malloc.h' "stdlib.h"
-+    substituteInPlace src/blob.c --replace 'malloc.h' "stdlib.h"
-+    substituteInPlace src/blob.c --replace 'memrchr' "memchr"
-+    substituteInPlace src/apk_defines.h --replace 'endian.h' "stdlib.h"
-+    substituteInPlace libfetch/http.c --replace 'strdupa' 'strdup'
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://gitlab.alpinelinux.org/alpine/apk-tools";
-     description = "Alpine Package Keeper";
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/pull/100909#pullrequestreview-511031061
+https://github.com/NixOS/nixpkgs/pull/101587
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 101126"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101126
+base-commit: a7e87bdd5834cb1da0247848506cc5e7899b6551
