@@ -1,15 +1,17 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 95: fuse-3.10.0: 1 advisory [6.5]
-Date: Tue, 20 Oct 2020 12:44:33 +0000
-Message-ID: <101153.closed.1603197873@nixpkgs.nixlore.dev>
-In-Reply-To: <101153@nixpkgs.nixlore.dev>
-References: <101153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] autoPatchelfHook: optimize performance; better error handling
+Date: Tue, 20 Oct 2020 12:44:54 +0000
+Message-ID: <101142.r512664960@nixpkgs.nixlore.dev>
+In-Reply-To: <101142@nixpkgs.nixlore.dev>
+References: <101142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101153
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101142#pullrequestreview-512664960
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: sugar700 <sugar700@users.noreply.github.com>
