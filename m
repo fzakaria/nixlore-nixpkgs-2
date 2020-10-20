@@ -1,53 +1,34 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "leemhenson" <leemhenson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Chromium: Fontconfig error: Cannot load default config file: No such file: (null)
-Date: Tue, 20 Oct 2020 20:13:27 +0000
-Message-ID: <101211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs-15_x: init at 15.0.0
+Date: Tue, 20 Oct 2020 20:21:03 +0000
+Message-ID: <101212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101211
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101212
+X-GitHub-Login: leemhenson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When i open Chromium in terminal, i see this error
 
-`Fontconfig error: Cannot load default config file: No such file: (null)`
+###### Motivation for this change
 
-even tho i have enabled Fontconfig
+https://github.com/nodejs/node/releases/tag/v15.0.0
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. ...
-2. ...
-3. ...
+###### Things done
 
-**Expected behavior**
-I guess that error should not appear?
-
-**Additional context**
-Here is my config: https://codeberg.org/davidak/nixos-config/src/commit/df95bdeef09bc510fe9de66b762a2e657ed79031/services/fonts/default.nix
-
-**Notify maintainers**
-@primeos 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.8.14, NixOS, 20.09beta1057.0b8799ecaaf (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"home-manager-20.09, nixos-20.09beta1057.0b8799ecaaf, nixos-hardware, nixos-unstable-21.03pre246062.420f89ceb26"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: chromium
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/101211
+GitHub: https://github.com/NixOS/nixpkgs/pull/101212
+base-commit: 7d9979ec1bed86e97038a2de58ae253e9fc9469f
