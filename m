@@ -1,17 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 95: opensc-0.20.0: 3 advisories [5.5]
-Date: Tue, 20 Oct 2020 14:45:55 +0000
-Message-ID: <101166.c712906468@nixpkgs.nixlore.dev>
-In-Reply-To: <101166@nixpkgs.nixlore.dev>
-References: <101166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox: 81.0.2 -> 82, firefox-esr: 78.3.1esr -> 78.4.0esr
+Date: Tue, 20 Oct 2020 14:47:31 +0000
+Message-ID: <101178.c712907567@nixpkgs.nixlore.dev>
+In-Reply-To: <101178@nixpkgs.nixlore.dev>
+References: <101178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101166#issuecomment-712906468
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101178#issuecomment-712907567
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2020-26571 doesn't seem to have a patch yet.
-
-The rest (for all mentioned branches) is going to be addressed in #101180.
+I'm currently rebasing this.
