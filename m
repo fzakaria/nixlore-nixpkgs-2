@@ -1,69 +1,33 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nginx: add a warning that nginx's basic auth isn't very good.
-Date: Tue, 20 Oct 2020 16:35:42 +0000
-Message-ID: <101192.patch.3361a037b9c2@nixpkgs.nixlore.dev>
-In-Reply-To: <101192@nixpkgs.nixlore.dev>
-References: <101192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skypeforlinux: 8.64.0.81 -> 8.65.0.78
+Date: Tue, 20 Oct 2020 16:40:22 +0000
+Message-ID: <101193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101192/commits/3361a037b9c29254b611de76dbc14bded60a3bd8
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101193
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/web-servers/nginx/location-options.nix        | 7 +++++--
- nixos/modules/services/web-servers/nginx/vhost-options.nix | 7 +++++--
- 2 files changed, 10 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/web-servers/nginx/location-options.nix b/nixos/modules/services/web-servers/nginx/location-options.nix
-index 793f29f09fb1..f2fc07255725 100644
---- a/nixos/modules/services/web-servers/nginx/location-options.nix
-+++ b/nixos/modules/services/web-servers/nginx/location-options.nix
-@@ -21,7 +21,7 @@ with lib;
-         Basic Auth protection for a vhost.
- 
-         WARNING: This is implemented to store the password in plain text in the
--        nix store.
-+        Nix store.
-       '';
-     };
- 
-@@ -30,7 +30,10 @@ with lib;
-       default = null;
-       description = ''
-         Basic Auth password file for a vhost.
--        Can be created via: <command>htpasswd -c &lt;filename&gt; &lt;username&gt;</command>
-+        Can be created via: <command>htpasswd -c &lt;filename&gt; &lt;username&gt;</command>.
-+
-+        WARNING: The generate file contains the users' passwords in a
-+        non-cryptographically-securely hashed way.
-       '';
-     };
- 
-diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-index 455854e2a965..cf211ea9a71b 100644
---- a/nixos/modules/services/web-servers/nginx/vhost-options.nix
-+++ b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-@@ -198,7 +198,7 @@ with lib;
-         Basic Auth protection for a vhost.
- 
-         WARNING: This is implemented to store the password in plain text in the
--        nix store.
-+        Nix store.
-       '';
-     };
- 
-@@ -207,7 +207,10 @@ with lib;
-       default = null;
-       description = ''
-         Basic Auth password file for a vhost.
--        Can be created via: <command>htpasswd -c &lt;filename&gt; &lt;username&gt;</command>
-+        Can be created via: <command>htpasswd -c &lt;filename&gt; &lt;username&gt;</command>.
-+
-+        WARNING: The generate file contains the users' passwords in a
-+        non-cryptographically-securely hashed way.
-       '';
-     };
- 
+Update to latest version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101193
+base-commit: afc8027dded5927a48f0c7469edf631a1978c9a5
