@@ -1,15 +1,15 @@
-From: "pickfire" <pickfire@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtk3: 3.24.21 -> 3.24.23
-Date: Tue, 20 Oct 2020 16:06:16 +0000
-Message-ID: <100621.c712960746@nixpkgs.nixlore.dev>
-In-Reply-To: <100621@nixpkgs.nixlore.dev>
-References: <100621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] apparmor: 2.13.4 -> 2.13.5
+Date: Tue, 20 Oct 2020 16:52:19 +0000
+Message-ID: <100842.c713000014@nixpkgs.nixlore.dev>
+In-Reply-To: <100842@nixpkgs.nixlore.dev>
+References: <100842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100621#issuecomment-712960746
-X-GitHub-Login: pickfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100842#issuecomment-713000014
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated
+Looks like there's some patching that should probably be done: https://gitlab.com/apparmor/apparmor/-/commit/145136f6041aba4fffbbf8d1a5df368998b81ca1
