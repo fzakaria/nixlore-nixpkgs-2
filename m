@@ -1,12 +1,12 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] haskellPackages.hindent: unbreak by fetching more recent source
-Date: Tue, 20 Oct 2020 00:58:17 +0000
-Message-ID: <101082.rc508146239@nixpkgs.nixlore.dev>
-In-Reply-To: <101082.patch.c4e09adb6ed8@nixpkgs.nixlore.dev>
-References: <101082@nixpkgs.nixlore.dev> <101082.patch.c4e09adb6ed8@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2020 01:01:24 +0000
+Message-ID: <101082.rc508147133@nixpkgs.nixlore.dev>
+In-Reply-To: <101082.rc508146239@nixpkgs.nixlore.dev>
+References: <101082@nixpkgs.nixlore.dev> <101082.rc508146239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101082#discussion_r508146239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101082#discussion_r508147133
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      sha256 = "0336k34549ni3faz43fp5bpbgx85v6v4fjcincylwggwylfnnill";
 > +    };
 
-Normally we try to apply patches from upstream rather than overwriting `src`.  This so that as soon as it it fixed upstream, the derivation starts failing to build (because the patches no longer apply), so we immediately know that the patches can be removed.
+Oh, also, is https://github.com/mihaimaruseac/hindent the new home of `hindent`?  The latest hackage package (https://hackage.haskell.org/package/hindent-5.3.1) lists https://github.com/commercialhaskell/hindent as the home... 
 
-If possible, can you rework this to apply whatever the patches from upstream that are needed for supporting later GHCs?
+which redirects to https://github.com/mihaimaruseac/hindent when you click on it...  Okay, ignore this question then!
