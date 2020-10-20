@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add --rev to update-source-version, add a generic unstable updater
-Date: Tue, 20 Oct 2020 11:49:06 +0000
-Message-ID: <101083.rc508434670@nixpkgs.nixlore.dev>
-In-Reply-To: <101083.rc508063178@nixpkgs.nixlore.dev>
-References: <101083@nixpkgs.nixlore.dev> <101083.rc508063178@nixpkgs.nixlore.dev>
+Subject: Re: lcms2: fails to build on darwin
+Date: Tue, 20 Oct 2020 11:49:18 +0000
+Message-ID: <101068.c712793768@nixpkgs.nixlore.dev>
+In-Reply-To: <101068@nixpkgs.nixlore.dev>
+References: <101068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101083#discussion_r508434670
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101068#issuecomment-712793768
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/common-updater/unstable-updater.nix b/pkgs/common-updater/unstable-updater.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +let
-> +  updateScript = writeScript "unstable-update-script.sh" ''
-> +    #! ${stdenv.shell}
-> +    set -ex
-> +
-> +    attr_path="$1"
-> +    url="$2"
-
-Yup. I allow that in the old `updateScript`s but only for backwards compatibility, not sure how valuable it really is.
+Fixed by https://github.com/NixOS/nixpkgs/pull/101044.
