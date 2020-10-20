@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jellyfin: add some systemd security options
-Date: Tue, 20 Oct 2020 20:44:33 +0000
-Message-ID: <98176.merged.1603226673@nixpkgs.nixlore.dev>
-In-Reply-To: <98176@nixpkgs.nixlore.dev>
-References: <98176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/babeld: lock down service
+Date: Tue, 20 Oct 2020 23:00:26 +0000
+Message-ID: <98187.c713187528@nixpkgs.nixlore.dev>
+In-Reply-To: <98187@nixpkgs.nixlore.dev>
+References: <98187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98176
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98187#issuecomment-713187528
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e25cd7827e8ba24d50bdc9e69b63d8239099ec6d.
+@andir How do we proceed here?
