@@ -1,35 +1,57 @@
-From: "Zak B. Elep" <zakame@zakame.net>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.LinuxInotify2: add description/license to meta
-Date: Tue, 20 Oct 2020 14:56:03 +0000
-Message-ID: <101182.patch.1d8c94333941@nixpkgs.nixlore.dev>
-In-Reply-To: <101182@nixpkgs.nixlore.dev>
-References: <101182@nixpkgs.nixlore.dev>
+Subject: Interrupt in command substitution exits interactive bash
+Date: Tue, 20 Oct 2020 14:58:48 +0000
+Message-ID: <101183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101182/commits/1d8c943339414ca6b1876641cd436018c6c12226
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101183
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 5d3303a15334..e19d881d1e37 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -11014,8 +11014,10 @@ let
-     };
-     propagatedBuildInputs = [ commonsense ];
- 
--    meta = with stdenv.lib; {
--      platforms = platforms.linux;
-+    meta = {
-+      description = "Scalable directory/file change notification for Perl on Linux";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+      platforms = stdenv.lib.platforms.linux;
-     };
-   };
- 
+Bash exits instead of interrupting the child process.
+
+**To Reproduce**
+```shell
+bash$ echo $(sleep 10)
+^C
+```
+This exits the bash process, typically causing terminal emulator windows to close. I've tested this in Konsole, xfce4-terminal, xterm and gnome-terminal.
+Interrupting `sleep 10` by itself works just fine.
+Variations with command substitution in a different 'role' produce the same outcome. For example `$(sleep 10)` by itself or `a=$(sleep 10)`.
+
+**Expected behavior**
+
+The child process is interrupted and the shell doesn't exit.
+
+**Additional context**
+
+Tested with `bashInteractive_5` version `5.0-p18` on master. Also affects regular `bash`4.4.23(1) in 20.03, possibly other versions too.
+
+Upstream confirms that the problem does not occur on Fedora 31 or macOS.
+Here's the upstream issue https://savannah.gnu.org/support/?110335
+
+**Notify maintainers**
+
+@peti
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - bash
+  - bash_5
+  - bashInteractive
+  - bashInteractive_5
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/101183
