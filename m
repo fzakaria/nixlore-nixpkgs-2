@@ -1,21 +1,30 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtk3: 3.24.21 -> 3.24.23
-Date: Tue, 20 Oct 2020 09:08:07 +0000
-Message-ID: <100621.c712708467@nixpkgs.nixlore.dev>
-In-Reply-To: <100621@nixpkgs.nixlore.dev>
-References: <100621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update unstable version naming conventions
+Date: Tue, 20 Oct 2020 10:40:06 +0000
+Message-ID: <100833.rc508394891@nixpkgs.nixlore.dev>
+In-Reply-To: <100833.rc508283775@nixpkgs.nixlore.dev>
+References: <100833@nixpkgs.nixlore.dev> <100833.rc508283775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100621#issuecomment-712708467
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100833#discussion_r508394891
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->```
->  wanted: sha256-rupq58016D38dpm+cWUZ+u/KNGxi54TdGjfZ35TAj1I=
->  got:    sha256-XYZNJINXoiUVRbM4ezWULeX2bkxmAT8JYutctvja4rE=
->```
->error output not helpful, I need to run `nix-prefetch-url` to know what is it.
+> diff --git a/doc/contributing/coding-conventions.xml b/doc/contributing/coding-conventions.xml
+> @@ -229,7 +229,12 @@ args.stdenv.mkDerivation (args // {
+>      </listitem>
+>      <listitem>
+>       <para>
+> -      If a package is not a release but a commit from a repository, then the version part of the name <emphasis>must</emphasis> be the date of that (fetched) commit. The date <emphasis>must</emphasis> be in <literal>"YYYY-MM-DD"</literal> format. Also append <literal>"unstable"</literal> to the name - e.g., <literal>"pkgname-unstable-2014-09-23"</literal>.
+> +      If a package is not a release but a commit from a repository, then the version part of the name <emphasis>must</emphasis> be the date of that (fetched) commit in <literal>"YYYY-MM-DD"</literal> format, followed by <literal>"-unstable"</literal>. For example, <literal>"pkgname-2014-09-23-unstable"</literal>.
 
-Well, the «got» line also contains a hash that was obtained, and which can be used to specify the hash in the Nix expression.
+> I liked it better at the beginning
+
+Here's one problem with having it at the beginning of the version:
+
+```
+builtins.parseDrvName "pname-unstable-2.0"
+{ name = "pname-unstable"; version = "2.0"; }
+```
