@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Aws sam cli bounds
-Date: Tue, 20 Oct 2020 16:02:34 +0000
-Message-ID: <101107.c712958415@nixpkgs.nixlore.dev>
-In-Reply-To: <101107@nixpkgs.nixlore.dev>
-References: <101107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Faust: fix build
+Date: Tue, 20 Oct 2020 16:06:04 +0000
+Message-ID: <101141.c712960617@nixpkgs.nixlore.dev>
+In-Reply-To: <101141@nixpkgs.nixlore.dev>
+References: <101141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101107#issuecomment-712958415
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101141#issuecomment-712960617
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this was only necessary because of a recent aws bump on master, 20.09 isn't affected https://github.com/NixOS/nixpkgs/pull/99276
+@doronbehar  OK, thanks!
