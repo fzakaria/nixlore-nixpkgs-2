@@ -1,41 +1,27 @@
-From: =?utf-8?q?Jean-Fran=C3=A7ois_Roche?= <jfroche@affinitic.be>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Package.python-markdown-math: remove support for python 2.7
-Date: Tue, 20 Oct 2020 20:48:51 +0000
-Message-ID: <101213.patch.01d6385665bb@nixpkgs.nixlore.dev>
-In-Reply-To: <101213@nixpkgs.nixlore.dev>
-References: <101213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliases.nix: always include attr name in error msg
+Date: Tue, 20 Oct 2020 20:58:13 +0000
+Message-ID: <101210.rc508834947@nixpkgs.nixlore.dev>
+In-Reply-To: <101210.patch.c7d6957c45ff@nixpkgs.nixlore.dev>
+References: <101210@nixpkgs.nixlore.dev> <101210.patch.c7d6957c45ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101213/commits/01d6385665bba36081357778f611c1d3ec861ba8
-X-GitHub-Login: jfroche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101210#discussion_r508834947
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As stated in its changelog [1], python 2.7 is no longer supported.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -5,110 +5,134 @@ with self;
+> [...]
+> -                     aliases;
+> -in
+> +    lib.mapAttrs (n: alias:
+> +      # Check if the alias' value is a string from `removedReason`; this helps
+> +      # avoid confusing errors:
+> +      #     https://github.com/NixOS/nixpkgs/pull/101098
+> +      if lib.isString alias then
+> +        throw "Attribute ${n} in <nixpkgs> has been removed; ${alias}"
 
-[1] https://github.com/mitya57/python-markdown-math/blob/master/changelog#L4
-
-(cherry picked from commit 8781030dfa7b5d36e58a2896fd7783e884073c45)
----
- .../development/python-modules/python-markdown-math/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/python-markdown-math/default.nix b/pkgs/development/python-modules/python-markdown-math/default.nix
-index ea08d7f902c4..6f18a47e13c7 100644
---- a/pkgs/development/python-modules/python-markdown-math/default.nix
-+++ b/pkgs/development/python-modules/python-markdown-math/default.nix
-@@ -2,11 +2,13 @@
- , buildPythonPackage
- , fetchPypi
- , markdown
-+, isPy27
- }:
- 
- buildPythonPackage rec {
-   pname = "python-markdown-math";
-   version = "0.7";
-+  disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
+`<nixpkgs>` might not always exist (e.g. in a flakes-based system). Maybe just `s/<nixpkgs>/Nixpkgs/`?
