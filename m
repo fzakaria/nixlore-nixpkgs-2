@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 78.3.2 -> 78.3.3
-Date: Tue, 20 Oct 2020 05:54:48 +0000
-Message-ID: <100808.merged.1603173288@nixpkgs.nixlore.dev>
-In-Reply-To: <100808@nixpkgs.nixlore.dev>
-References: <100808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update unstable version naming conventions
+Date: Tue, 20 Oct 2020 07:20:39 +0000
+Message-ID: <100833.c712649253@nixpkgs.nixlore.dev>
+In-Reply-To: <100833@nixpkgs.nixlore.dev>
+References: <100833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100808
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100833#issuecomment-712649253
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 176243b0596f2d8623586ba0c3914e1240b6fca3.
+I agree that "unstable" should not be in the pname.
+
+More bikeshedding: I liked it better at the beginning of the version because that's the most significant part, and it makes sense to first differentiate between stable and unstable, and then by the rest of the version.
+On the other hand, "unstable" is really just a tag/attribute, not part of the version number itself, so it's fine at the end too.
+edit: if `parseDrvName` will not be changed, I agree it's best to keep `unstable` at the end, so `pname`, `version`, and `parseDrvName` match.
+
+Overall strong +1!
