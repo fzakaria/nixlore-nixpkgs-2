@@ -1,66 +1,35 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: yed file dialogs (open/save) broken since moving to jre14
-Date: Tue, 20 Oct 2020 10:57:01 +0000
-Message-ID: <101135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustPlatform: fix darwin build failure
+Date: Tue, 20 Oct 2020 11:01:20 +0000
+Message-ID: <101136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101135
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101136
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit 48978fb8d0696d10e7bba6b3226358a682a2cb91 changed the default jre from jre8 to jre14.
+###### Motivation for this change
 
-Yed (`pkgs/applications/graphics/yed`) itself seems to work fine for the most part, but crashes when it wants to display a file dialog to open or save a file.
+Fix https://hydra.nixos.org/build/128509615/nixlog/2
 
-Switching back to jre8 fixes this issue, but doesn't sound like a long-term solution.
+Kind of reverts the clang changes in https://github.com/NixOS/nixpkgs/commit/b837bd4305144d04bdbb796507aa57691976336d.
 
-console output:
-```
-amdgpu: os_same_file_description couldn't determine if two DRM fds reference the same file description.
-If they do, bad things may happen!
-WARNING: An illegal reflective access operation has occurred
-WARNING: Illegal reflective access by com.jidesoft.swing.JideTabbedPane (file:/nix/store/x09mw2j8ji75b86mp0ksqw8z19d233qh-yEd-3.20.1/yed/yed.jar) to field javax.swing.JTabbedPane.visComp
-WARNING: Please consider reporting this to the maintainers of com.jidesoft.swing.JideTabbedPane
-WARNING: Use --illegal-access=warn to enable warnings of further illegal reflective access operations
-WARNING: All illegal access operations will be denied in a future release
+###### Things done
 
-(java:18567): GLib-GIO-ERROR **: 12:48:04.338: No GSettings schemas are installed on the system
-[1]    18567 trace trap (core dumped)  yed
-```
-
-The warnings show up right on start, but yed seems to continue just fine. java:18567 appears when I try to open a file.
-
-
-**To Reproduce**
-Steps to reproduce the behavior:
-1. run yed
-2. try to open a file (file/open)
-
-**Expected behavior**
-A dialog to browse the file system should appear
-
-**Additional context**
-I'm running almost no desktop environment (i3) which might be related to fancy file dialogs.
-However, other java applications like libreoffice work fine (although the look is a bit different).
-
-**Notify maintainers**
-@abbradar 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.9.0, NixOS, 21.03.git.8133b9cb5f7 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - nixpkgs: `/home/mathijs/Projects/nixpkgs`
-
-Maintainer information:
-```yaml
-attribute:
-- yed
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/101135
+GitHub: https://github.com/NixOS/nixpkgs/pull/101136
+base-commit: 507c588481f5c82d9965f60981d63b048117a25e
