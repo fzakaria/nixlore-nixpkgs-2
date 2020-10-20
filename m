@@ -1,67 +1,22 @@
-From: "DavHau" <hsngrmpf+github@gmail.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] improve things shellcheck complains about
-Date: Tue, 20 Oct 2020 12:30:19 +0000
-Message-ID: <101142.patch.05fa0f1a2ec5@nixpkgs.nixlore.dev>
-In-Reply-To: <101142@nixpkgs.nixlore.dev>
-References: <101142@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 95: ant-1.10.8: 1 advisory [7.5]
+Date: Tue, 20 Oct 2020 12:35:37 +0000
+Message-ID: <101143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101142/commits/05fa0f1a2ec5ad455e16a72bdb304f7c0e098b76
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101143
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/setup-hooks/auto-patchelf.sh | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+[search](https://search.nix.gsc.io/?q=ant&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=ant+in%3Apath&type=Code)
 
-diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-index f51f016c334d..49e84f84ceb3 100644
---- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
-+++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-@@ -57,7 +57,6 @@ populateCacheWithRecursiveDeps() {
-     local so found foundso
-     for so in "${autoPatchelfCachedDeps[@]}"; do
-         for found in $(getDepsFromSo "$so"); do
--            local libdir="${found%/*}"
-             local base="${found##*/}"
-             local soname="${base%.so*}"
-             for foundso in "${found%/*}/$soname".so*; do
-@@ -113,7 +112,8 @@ findDependency() {
- autoPatchelfFile() {
-     local dep rpath="" toPatch="$1"
- 
--    local interpreter="$(< "$NIX_CC/nix-support/dynamic-linker")"
-+    local interpreter
-+    interpreter="$(< "$NIX_CC/nix-support/dynamic-linker")"
-     if isExecutable "$toPatch"; then
-         runPatchelf --set-interpreter "$interpreter" "$toPatch"
-         if [ -n "$runtimeDependencies" ]; then
-@@ -129,7 +129,8 @@ autoPatchelfFile() {
-     # clear the RPATH first.
-     runPatchelf --remove-rpath "$toPatch"
- 
--    local missing="$(
-+    local missing
-+    missing="$(
-         ldd "$toPatch" 2> /dev/null | \
-             sed -n -e 's/^[\t ]*\([^ ]\+\) => not found.*/\1/p'
-     )"
-@@ -137,7 +138,6 @@ autoPatchelfFile() {
-     # This ensures that we get the output of all missing dependencies instead
-     # of failing at the first one, because it's more useful when working on a
-     # new package where you don't yet know its dependencies.
--    local -i depNotFound=0
- 
-     for dep in $missing; do
-         echo -n "  $dep -> " >&2
-@@ -220,7 +220,7 @@ autoPatchelf() {
-       # Jump file if patchelf is unable to parse it
-       # Some programs contain binary blobs for testing,
-       # which are identified as ELF but fail to be parsed by patchelf
--      patchelf $file || continue
-+      patchelf "$file" || continue
-       autoPatchelfFile "$file"
-     done < <(find "$@" ${norecurse:+-maxdepth 1} -type f -print0)
- 
+* [ ] [CVE-2020-11979](https://nvd.nist.gov/vuln/detail/CVE-2020-11979) CVSSv3=7.5 (nixos-20.09, nixos-unstable)
+
+Scanned versions: nixos-20.09: ba2ec4867d7; nixos-unstable: 8133b9cb5f7.
+
+Cc @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/101143
