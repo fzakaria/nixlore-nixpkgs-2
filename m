@@ -1,85 +1,69 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nginx: test basic auth
-Date: Tue, 20 Oct 2020 16:35:41 +0000
-Message-ID: <101192.patch.a4b86b2bf5bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nginx: add a warning that nginx's basic auth isn't very good.
+Date: Tue, 20 Oct 2020 16:35:42 +0000
+Message-ID: <101192.patch.3361a037b9c2@nixpkgs.nixlore.dev>
 In-Reply-To: <101192@nixpkgs.nixlore.dev>
 References: <101192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101192/commits/a4b86b2bf5bd85f1695a8b47bd07657758de1722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101192/commits/3361a037b9c29254b611de76dbc14bded60a3bd8
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix  |  1 +
- nixos/tests/nginx-auth.nix | 47 ++++++++++++++++++++++++++++++++++++++
- 2 files changed, 48 insertions(+)
- create mode 100644 nixos/tests/nginx-auth.nix
+ .../services/web-servers/nginx/location-options.nix        | 7 +++++--
+ nixos/modules/services/web-servers/nginx/vhost-options.nix | 7 +++++--
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 9ffeba27a7fe..4e4d8b5e6894 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -242,6 +242,7 @@ in
-   nfs4 = handleTest ./nfs { version = 4; };
-   nghttpx = handleTest ./nghttpx.nix {};
-   nginx = handleTest ./nginx.nix {};
-+  nginx-auth = handleTest ./nginx-auth.nix {};
-   nginx-etag = handleTest ./nginx-etag.nix {};
-   nginx-pubhtml = handleTest ./nginx-pubhtml.nix {};
-   nginx-sandbox = handleTestOn ["x86_64-linux"] ./nginx-sandbox.nix {};
-diff --git a/nixos/tests/nginx-auth.nix b/nixos/tests/nginx-auth.nix
-new file mode 100644
-index 000000000000..c0d24a20ddbc
---- /dev/null
-+++ b/nixos/tests/nginx-auth.nix
-@@ -0,0 +1,47 @@
-+import ./make-test-python.nix ({ pkgs, ... }: {
-+  name = "nginx-auth";
+diff --git a/nixos/modules/services/web-servers/nginx/location-options.nix b/nixos/modules/services/web-servers/nginx/location-options.nix
+index 793f29f09fb1..f2fc07255725 100644
+--- a/nixos/modules/services/web-servers/nginx/location-options.nix
++++ b/nixos/modules/services/web-servers/nginx/location-options.nix
+@@ -21,7 +21,7 @@ with lib;
+         Basic Auth protection for a vhost.
+ 
+         WARNING: This is implemented to store the password in plain text in the
+-        nix store.
++        Nix store.
+       '';
+     };
+ 
+@@ -30,7 +30,10 @@ with lib;
+       default = null;
+       description = ''
+         Basic Auth password file for a vhost.
+-        Can be created via: <command>htpasswd -c &lt;filename&gt; &lt;username&gt;</command>
++        Can be created via: <command>htpasswd -c &lt;filename&gt; &lt;username&gt;</command>.
 +
-+  nodes = {
-+    webserver = { pkgs, lib, ... }: {
-+      services.nginx = let
-+        root = pkgs.runCommand "testdir" {} ''
-+          mkdir "$out"
-+          echo hello world > "$out/index.html"
-+        '';
-+      in {
-+        enable = true;
++        WARNING: The generate file contains the users' passwords in a
++        non-cryptographically-securely hashed way.
+       '';
+     };
+ 
+diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+index 455854e2a965..cf211ea9a71b 100644
+--- a/nixos/modules/services/web-servers/nginx/vhost-options.nix
++++ b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+@@ -198,7 +198,7 @@ with lib;
+         Basic Auth protection for a vhost.
+ 
+         WARNING: This is implemented to store the password in plain text in the
+-        nix store.
++        Nix store.
+       '';
+     };
+ 
+@@ -207,7 +207,10 @@ with lib;
+       default = null;
+       description = ''
+         Basic Auth password file for a vhost.
+-        Can be created via: <command>htpasswd -c &lt;filename&gt; &lt;username&gt;</command>
++        Can be created via: <command>htpasswd -c &lt;filename&gt; &lt;username&gt;</command>.
 +
-+        virtualHosts.lockedroot = {
-+          inherit root;
-+          basicAuth.alice = "jane";
-+        };
-+
-+        virtualHosts.lockedsubdir = {
-+          inherit root;
-+          locations."/sublocation/" = {
-+            alias = "${root}/";
-+            basicAuth.bob = "john";
-+          };
-+        };
-+      };
-+    };
-+  };
-+
-+  testScript = ''
-+    webserver.wait_for_unit("nginx")
-+    webserver.wait_for_open_port(80)
-+
-+    webserver.fail("curl --fail --resolve lockedroot:80:127.0.0.1 http://lockedroot")
-+    webserver.succeed(
-+        "curl --fail --resolve lockedroot:80:127.0.0.1 http://alice:jane@lockedroot"
-+    )
-+
-+    webserver.succeed("curl --fail --resolve lockedsubdir:80:127.0.0.1 http://lockedsubdir")
-+    webserver.fail(
-+        "curl --fail --resolve lockedsubdir:80:127.0.0.1 http://lockedsubdir/sublocation/index.html"
-+    )
-+    webserver.succeed(
-+        "curl --fail --resolve lockedsubdir:80:127.0.0.1 http://bob:john@lockedsubdir/sublocation/index.html"
-+    )
-+  '';
-+})
++        WARNING: The generate file contains the users' passwords in a
++        non-cryptographically-securely hashed way.
+       '';
+     };
+ 
