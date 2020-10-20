@@ -1,19 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update unstable version naming conventions
-Date: Tue, 20 Oct 2020 18:43:56 +0000
-Message-ID: <100833.c713062586@nixpkgs.nixlore.dev>
-In-Reply-To: <100833@nixpkgs.nixlore.dev>
-References: <100833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cairo: fix build on darwin
+Date: Tue, 20 Oct 2020 18:53:45 +0000
+Message-ID: <100886.merged.1603220025@nixpkgs.nixlore.dev>
+In-Reply-To: <100886@nixpkgs.nixlore.dev>
+References: <100886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100833#issuecomment-713062586
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100886
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We need to distinguish them because otherwise, `nix-env` might upgrade to the unstable package.
-
-At least for me, that's the whole point.  If I run `nix-env -f'<nixpkgs>' -iA nixUnstable`, then I want the unstable version of nix, not the stable one.
-
-(I know about `nix-env -u`, of course.  But I typically use `nix-env` to install custom patched versions, e.g. where the PR hasn't hit the channels yet.  Using `nix-env -u` would completely defeat this purpose.)
+Merged into master as 8bdf7dc4abac2866b699ffb2d53f769a91355f25.
