@@ -1,28 +1,38 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ghostscript: 9.52 -> 9.53.3 and jbig2dec: 0.18 -> 0.19
-Date: Tue, 20 Oct 2020 21:21:10 +0000
-Message-ID: <101215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jbig2dec: 0.18 -> 0.19
+Date: Tue, 20 Oct 2020 21:21:11 +0000
+Message-ID: <101215.patch.d14be23a5621@nixpkgs.nixlore.dev>
+In-Reply-To: <101215@nixpkgs.nixlore.dev>
+References: <101215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101215/commits/d14be23a56218213ea26f319e65307b09d164d8c
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://github.com/ArtifexSoftware/jbig2dec/blob/0.19/CHANGES
-
-https://www.ghostscript.com/doc/9.53.3/News.htm
-
-https://github.com/NixOS/nixpkgs/pull/101207#issuecomment-713118125
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101215
-base-commit: 507a5e95dae135d22740a1282e5e6096e3e71ed7
+ pkgs/development/libraries/jbig2dec/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/jbig2dec/default.nix b/pkgs/development/libraries/jbig2dec/default.nix
+index a6eb56423954..4004c9f387ef 100644
+--- a/pkgs/development/libraries/jbig2dec/default.nix
++++ b/pkgs/development/libraries/jbig2dec/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "jbig2dec";
+-  version = "0.18";
++  version = "0.19";
+ 
+   src = fetchurl {
+-    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs952/${pname}-${version}.tar.gz";
+-    sha256 = "0pigfw2v0ppvr0lbysm69gx0zsa5q2q92yrb8af2j3im6x97f6cy";
++    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs9533/${pname}-${version}.tar.gz";
++    sha256 = "0dwa24kjqyg9hmm40fh048sdxfpnasz43l2rm8wlkw1qbdlpd517";
+   };
+ 
+   postPatch = ''
