@@ -1,17 +1,27 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensc: patch for CVE-2020-26570, CVE-2020-26572
-Date: Tue, 20 Oct 2020 15:35:20 +0000
-Message-ID: <101180.c712940867@nixpkgs.nixlore.dev>
-In-Reply-To: <101180@nixpkgs.nixlore.dev>
-References: <101180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vscode-extensions.vadimcn.vscode-lldb: 1.5.3 -> 1.6.1 and refactor
+Date: Tue, 20 Oct 2020 15:39:12 +0000
+Message-ID: <101179.rc508623029@nixpkgs.nixlore.dev>
+In-Reply-To: <101179.r512873477@nixpkgs.nixlore.dev>
+References: <101179@nixpkgs.nixlore.dev> <101179.r512873477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101180#issuecomment-712940867
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101179#discussion_r508623029
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported:
-`nixos-20.09` 4cdfa432fccf1b318b69a4c4652fc7e93adad46e
-`nixos-20.03` b94c22f717243da29a7ae4f7501e7fcaf884dab0
+> diff --git a/pkgs/misc/vscode-extensions/vscode-lldb/lldb/default.nix b/pkgs/misc/vscode-extensions/vscode-lldb/lldb/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  rev = "7f0cd38dae5cd77ac58adf97896ac0f41af759fc";
+> +  sha256 = "1z45wz0cfghirp2pwj6q8yqzpaafx5m7h206aj1wnqqb1k7qvwx4";
+> +
+> +  inherit (llvmPackages_8) llvm clang-unwrapped;
+> +
+> +in stdenv.mkDerivation {
+> +  name = "lldb-rust-enabled";
+> +  version = "git-${rev}";
+
+The version should be `unstable-2018-12-06` per the [nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#sec-package-naming).
