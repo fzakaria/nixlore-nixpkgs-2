@@ -1,198 +1,60 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nss_latest: init at 3.57
-Date: Tue, 20 Oct 2020 18:52:21 +0000
-Message-ID: <101206.patch.b17924169d53@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] firefox: suport newer NSS version for next firefox bump
+Date: Tue, 20 Oct 2020 18:52:22 +0000
+Message-ID: <101206.patch.9bba8841e0bf@nixpkgs.nixlore.dev>
 In-Reply-To: <101206@nixpkgs.nixlore.dev>
 References: <101206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101206/commits/b17924169d5314e32a859c95e2a7be6946867cc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101206/commits/9bba8841e0bf4f1434c9c0c986c59398f6f24923
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/nss/latest.nix | 160 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |   1 +
- 2 files changed, 161 insertions(+)
- create mode 100644 pkgs/development/libraries/nss/latest.nix
+ .../networking/browsers/firefox/common.nix             | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-new file mode 100644
-index 000000000000..4119abd48eec
---- /dev/null
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -0,0 +1,160 @@
-+{ stdenv, fetchurl, nspr, perl, zlib, sqlite, darwin, fixDarwinDylibNames, buildPackages, ninja }:
-+
-+let
-+  nssPEM = fetchurl {
-+    url = "http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz";
-+    sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
-+  };
-+  version = "3.57";
-+  underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
-+
-+in stdenv.mkDerivation rec {
-+  pname = "nss";
-+  inherit version;
-+
-+  src = fetchurl {
-+    url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
-+    sha256 = "10n3pncg6k81ikjz12la147rppwqn57bkrdl9gb820w6pq0nra2m";
-+  };
-+
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+
-+  nativeBuildInputs = [ perl ninja (buildPackages.python3.withPackages (ps: with ps; [ gyp ])) ]
-+    ++ stdenv.lib.optional stdenv.isDarwin darwin.cctools;
-+
-+  buildInputs = [ zlib sqlite ]
-+    ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
-+
-+  propagatedBuildInputs = [ nspr ];
-+
-+  prePatch = ''
-+    # strip the trailing whitespace from the patch line and the renamed CKO_NETSCAPE_ enum to CKO_NSS_
-+    xz -d < ${nssPEM} | sed \
-+       -e 's/-DIRS = builtins $/-DIRS = . builtins/g' \
-+       -e 's/CKO_NETSCAPE_/CKO_NSS_/g' \
-+       -e 's/CKT_NETSCAPE_/CKT_NSS_/g' \
-+       | patch -p1
-+
-+    patchShebangs nss
-+
-+    for f in nss/coreconf/config.gypi nss/build.sh nss/coreconf/config.gypi; do
-+      substituteInPlace "$f" --replace "/usr/bin/env" "${buildPackages.coreutils}/bin/env"
-+    done
-+
-+    substituteInPlace nss/coreconf/config.gypi --replace "/usr/bin/grep" "${buildPackages.coreutils}/bin/env grep"
-+  '';
-+
-+  patches =
-+    [
-+      # Based on http://patch-tracker.debian.org/patch/series/dl/nss/2:3.15.4-1/85_security_load.patch
-+      ./85_security_load.patch
-+      ./ckpem.patch
-+      ./fix-cross-compilation.patch
-+    ];
-+
-+  patchFlags = [ "-p0" ];
-+
-+  postPatch = stdenv.lib.optionalString stdenv.hostPlatform.isDarwin ''
-+     substituteInPlace nss/coreconf/Darwin.mk --replace '@executable_path/$(notdir $@)' "$out/lib/\$(notdir \$@)"
-+     substituteInPlace nss/coreconf/config.gypi --replace "'DYLIB_INSTALL_NAME_BASE': '@executable_path'" "'DYLIB_INSTALL_NAME_BASE': '$out/lib'"
-+   '';
-+
-+  outputs = [ "out" "dev" "tools" ];
-+
-+  preConfigure = "cd nss";
-+
-+  buildPhase = let
-+    getArch = platform: if platform.isx86_64 then "x64"
-+          else if platform.isx86_32 then "ia32"
-+          else if platform.isAarch32 then "arm"
-+          else if platform.isAarch64 then "arm64"
-+          else platform.parsed.cpu.name;
-+    # yes, this is correct. nixpkgs uses "host" for the platform the binary will run on whereas nss uses "host" for the platform that the build is running on
-+    target = getArch stdenv.hostPlatform;
-+    host = getArch stdenv.buildPlatform;
-+  in ''
-+    runHook preBuild
-+
-+    sed -i 's|nss_dist_dir="$dist_dir"|nss_dist_dir="'$out'"|;s|nss_dist_obj_dir="$obj_dir"|nss_dist_obj_dir="'$out'"|' build.sh
-+    ./build.sh -v --opt \
-+      --with-nspr=${nspr.dev}/include:${nspr.out}/lib \
-+      --system-sqlite \
-+      --enable-legacy-db \
-+      --target ${target} \
-+      -Dhost_arch=${host} \
-+      -Duse_system_zlib=1 \
-+      --enable-libpkix \
-+      ${stdenv.lib.optionalString stdenv.isDarwin "--clang"} \
-+      ${stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "--disable-tests"}
-+
-+    runHook postBuild
-+  '';
-+
-+  NIX_CFLAGS_COMPILE = "-Wno-error -DNIX_NSS_LIBDIR=\"${placeholder "out"}/lib/\"";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    rm -rf $out/private
-+    find $out -name "*.TOC" -delete
-+    mv $out/public $out/include
-+
-+    ln -s lib $out/lib64
-+
-+    # Upstream issue: https://bugzilla.mozilla.org/show_bug.cgi?id=530672
-+    # https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-libs/nss/files/nss-3.32-gentoo-fixups.patch?id=af1acce6c6d2c3adb17689261dfe2c2b6771ab8a
-+    NSS_MAJOR_VERSION=`grep "NSS_VMAJOR" lib/nss/nss.h | awk '{print $3}'`
-+    NSS_MINOR_VERSION=`grep "NSS_VMINOR" lib/nss/nss.h | awk '{print $3}'`
-+    NSS_PATCH_VERSION=`grep "NSS_VPATCH" lib/nss/nss.h | awk '{print $3}'`
-+    PREFIX="$out"
-+
-+    mkdir -p $out/lib/pkgconfig
-+    sed -e "s,%prefix%,$PREFIX," \
-+        -e "s,%exec_prefix%,$PREFIX," \
-+        -e "s,%libdir%,$PREFIX/lib64," \
-+        -e "s,%includedir%,$dev/include/nss," \
-+        -e "s,%NSS_VERSION%,$NSS_MAJOR_VERSION.$NSS_MINOR_VERSION.$NSS_PATCH_VERSION,g" \
-+        -e "s,%NSPR_VERSION%,4.16,g" \
-+        pkg/pkg-config/nss.pc.in > $out/lib/pkgconfig/nss.pc
-+    chmod 0644 $out/lib/pkgconfig/nss.pc
-+
-+    sed -e "s,@prefix@,$PREFIX," \
-+        -e "s,@MOD_MAJOR_VERSION@,$NSS_MAJOR_VERSION," \
-+        -e "s,@MOD_MINOR_VERSION@,$NSS_MINOR_VERSION," \
-+        -e "s,@MOD_PATCH_VERSION@,$NSS_PATCH_VERSION," \
-+        pkg/pkg-config/nss-config.in > $out/bin/nss-config
-+    chmod 0755 $out/bin/nss-config
-+  '';
-+
-+  postFixup = let
-+    isCross = stdenv.hostPlatform != stdenv.buildPlatform;
-+    nss = if isCross then buildPackages.nss.tools else "$out";
-+  in ''
-+    for libname in freebl3 nssdbm3 softokn3
-+    do '' +
-+    (if stdenv.isDarwin
-+     then ''
-+       libfile="$out/lib/lib$libname.dylib"
-+       DYLD_LIBRARY_PATH=$out/lib:${nspr.out}/lib \
-+     '' else ''
-+       libfile="$out/lib/lib$libname.so"
-+       LD_LIBRARY_PATH=$out/lib:${nspr.out}/lib \
-+     '') + ''
-+        ${nss}/bin/shlibsign -v -i "$libfile"
-+    done
-+
-+    moveToOutput bin "$tools"
-+    moveToOutput bin/nss-config "$dev"
-+    moveToOutput lib/libcrmf.a "$dev" # needed by firefox, for example
-+    rm -f "$out"/lib/*.a
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://developer.mozilla.org/en-US/docs/NSS";
-+    description = "A set of libraries for development of security-enabled client and server applications";
-+    license = licenses.mpl20;
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c6218829e865..e80d52a16ce7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14468,6 +14468,7 @@ in
-   };
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 5837ddd7efc5..8a302ca48100 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -15,6 +15,11 @@
  
-   nss = lowPrio (callPackage ../development/libraries/nss { });
-+  nss_latest = lowPrio (callPackage ../development/libraries/nss/latest.nix { });
-   nss_3_44 = lowPrio (callPackage ../development/libraries/nss/3.44.nix { });
-   nssTools = nss.tools;
+ ### optionals
  
++## backported libraries
++
++, nss_latest
++
++
+ ## optional libraries
+ 
+ , alsaSupport ? stdenv.isLinux, alsaLib
+@@ -87,6 +92,7 @@ let
+             then "/Applications/${binaryNameCapitalized}.app/Contents/MacOS"
+             else "/bin";
+ 
++  nss_pkg = if lib.versionAtLeast ffversion "82" then nss_latest else nss;
+ in
+ 
+ stdenv.mkDerivation ({
+@@ -125,7 +131,7 @@ stdenv.mkDerivation ({
+     # yasm can potentially be removed in future versions
+     # https://bugzilla.mozilla.org/show_bug.cgi?id=1501796
+     # https://groups.google.com/forum/#!msg/mozilla.dev.platform/o-8levmLU80/SM_zQvfzCQAJ
+-    nspr nss
++    nspr nss_pkg
+   ]
+   ++ lib.optional  alsaSupport alsaLib
+   ++ lib.optional  pulseaudioSupport libpulseaudio # only headers are needed
+@@ -139,7 +145,7 @@ stdenv.mkDerivation ({
+ 
+   NIX_CFLAGS_COMPILE = toString [
+     "-I${glib.dev}/include/gio-unix-2.0"
+-    "-I${nss.dev}/include/nss"
++    "-I${nss_pkg.dev}/include/nss"
+   ];
+ 
+   MACH_USE_SYSTEM_PYTHON = "1";
