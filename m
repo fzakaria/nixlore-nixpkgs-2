@@ -1,27 +1,17 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vscode-extensions.vadimcn.vscode-lldb: 1.5.3 -> 1.6.1 and refactor
-Date: Tue, 20 Oct 2020 15:39:12 +0000
-Message-ID: <101179.rc508623029@nixpkgs.nixlore.dev>
-In-Reply-To: <101179.r512873477@nixpkgs.nixlore.dev>
-References: <101179@nixpkgs.nixlore.dev> <101179.r512873477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lib: Use Nix's static scope checking, fix error message, optimize
+Date: Tue, 20 Oct 2020 15:42:32 +0000
+Message-ID: <101139.c712945625@nixpkgs.nixlore.dev>
+In-Reply-To: <101139@nixpkgs.nixlore.dev>
+References: <101139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101179#discussion_r508623029
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101139#issuecomment-712945625
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/vscode-lldb/lldb/default.nix b/pkgs/misc/vscode-extensions/vscode-lldb/lldb/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  rev = "7f0cd38dae5cd77ac58adf97896ac0f41af759fc";
-> +  sha256 = "1z45wz0cfghirp2pwj6q8yqzpaafx5m7h206aj1wnqqb1k7qvwx4";
-> +
-> +  inherit (llvmPackages_8) llvm clang-unwrapped;
-> +
-> +in stdenv.mkDerivation {
-> +  name = "lldb-rust-enabled";
-> +  version = "git-${rev}";
+Ironically my effort to select the attributes from the right `lib.*` attrsets can't be checked by the scope checking.
 
-The version should be `unstable-2018-12-06` per the [nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#sec-package-naming).
+Those inherits should be good now. If anyone is concerned if ofborg and me missed one, we could `inherit` from a single attrset per file like `inherit (lib // lib.trivial // ...) isFloat ...;` but that pattern smells a bit of tech debt. So I suggest using the current approach. I'll happily fix a wrong inherit if it comes up.
