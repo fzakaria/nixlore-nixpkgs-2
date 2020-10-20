@@ -1,15 +1,23 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 95: php-7.2.32: 2 advisories [6.5]
-Date: Tue, 20 Oct 2020 12:36:13 +0000
-Message-ID: <101167.c712817822@nixpkgs.nixlore.dev>
-In-Reply-To: <101167@nixpkgs.nixlore.dev>
-References: <101167@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 95: solr-8.4.1: 1 advisory [9.8]
+Date: Tue, 20 Oct 2020 12:36:14 +0000
+Message-ID: <101168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101167#issuecomment-712817822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101168
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #99823, #93253
+[search](https://search.nix.gsc.io/?q=solr&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=solr+in%3Apath&type=Code)
+
+* [ ] [CVE-2020-13957](https://nvd.nist.gov/vuln/detail/CVE-2020-13957) CVSSv3=9.8 (nixos-20.03)
+
+Scanned versions: nixos-20.03: d3784204ba1.
+
+Cc @aanderse
+Cc @domenkozar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/101168
