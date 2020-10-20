@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 95: electron-8.5.1: 2 advisories [7.5]
-Date: Tue, 20 Oct 2020 12:35:43 +0000
-Message-ID: <101148@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 95: electron-9.3.0: 2 advisories [7.5]
+Date: Tue, 20 Oct 2020 12:35:44 +0000
+Message-ID: <101149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101149
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Cc @prusnak
 Cc @travisbhartwell
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/101148
+GitHub: https://github.com/NixOS/nixpkgs/issues/101149
