@@ -1,33 +1,31 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freecad: Enable parallel building
-Date: Tue, 20 Oct 2020 18:11:28 +0000
-Message-ID: <101198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freecad: Enable parallel building
+Date: Tue, 20 Oct 2020 18:11:29 +0000
+Message-ID: <101198.patch.f281565c1ac0@nixpkgs.nixlore.dev>
+In-Reply-To: <101198@nixpkgs.nixlore.dev>
+References: <101198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101198/commits/f281565c1ac0cf84eeff6159180dd8b49d07ead3
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-FreeCAD is a large package which takes quite a while to build, even with parallelism. I have never had any trouble building it with paralellism enabled.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101198
-base-commit: 72ac8255dc57c8a58108351f0d0c2d0b33263183
+ pkgs/applications/graphics/freecad/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
+index f9322add5c09..6a9a7346b7d5 100644
+--- a/pkgs/applications/graphics/freecad/default.nix
++++ b/pkgs/applications/graphics/freecad/default.nix
+@@ -66,6 +66,8 @@ in mkDerivation rec {
+     mv $out/share/doc $out
+   '';
+ 
++  enableParallelBuilding = true;
++
+   meta = with stdenv.lib; {
+     description = "General purpose Open Source 3D CAD/MCAD/CAx/CAE/PLM modeler";
+     homepage = "https://www.freecadweb.org/";
