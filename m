@@ -1,75 +1,38 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/22] ghostscript: clean up
-Date: Tue, 20 Oct 2020 19:25:34 +0000
-Message-ID: <101207.patch.6b76a2d0043c@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/22] jbig2dec: 0.18 -> 0.19
+Date: Tue, 20 Oct 2020 19:25:35 +0000
+Message-ID: <101207.patch.d18c016c2a17@nixpkgs.nixlore.dev>
 In-Reply-To: <101207@nixpkgs.nixlore.dev>
 References: <101207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101207/commits/6b76a2d0043cb9ce7024d957e79394873dd86226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101207/commits/d18c016c2a1744ed6ae26d43a819a695a6fbbc5d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Do not use pkgconfig alias.
-* Move version & hash inline.
+https://github.com/ArtifexSoftware/jbig2dec/blob/0.19/CHANGES
 ---
- pkgs/misc/ghostscript/default.nix | 17 +++++------------
- 1 file changed, 5 insertions(+), 12 deletions(-)
+ pkgs/development/libraries/jbig2dec/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-index 573b7a80346f..5a7762640f73 100644
---- a/pkgs/misc/ghostscript/default.nix
-+++ b/pkgs/misc/ghostscript/default.nix
-@@ -1,4 +1,4 @@
--{ config, stdenv, lib, fetchurl, pkgconfig, zlib, expat, openssl, autoconf
-+{ config, stdenv, lib, fetchurl, pkg-config, zlib, expat, openssl, autoconf
- , libjpeg, libpng, libtiff, freetype, fontconfig, libpaper, jbig2dec
- , libiconv, ijs, lcms2, fetchpatch
- , cupsSupport ? config.ghostscript.cups or (!stdenv.isDarwin), cups ? null
-@@ -9,11 +9,6 @@ assert x11Support -> xlibsWrapper != null;
- assert cupsSupport -> cups != null;
+diff --git a/pkgs/development/libraries/jbig2dec/default.nix b/pkgs/development/libraries/jbig2dec/default.nix
+index a6eb56423954..4004c9f387ef 100644
+--- a/pkgs/development/libraries/jbig2dec/default.nix
++++ b/pkgs/development/libraries/jbig2dec/default.nix
+@@ -2,11 +2,11 @@
  
- let
--  version = "9.${ver_min}.${ver_patch}";
--  ver_min = "53";
--  ver_patch = "3";
--  sha512 = "2vif3vgxa5wma16yxvhhkymk4p309y5204yykarq94r5rk890556d2lj5w7acnaa2ymkym6y0zd4vq9sy9ca2346igg2c6dxqkjr0zb";
--
-   fonts = stdenv.mkDerivation {
-     name = "ghostscript-fonts";
- 
-@@ -38,11 +33,11 @@ let
- in
  stdenv.mkDerivation rec {
-   pname = "ghostscript";
--  inherit version;
-+  version = "9.53.3";
+   pname = "jbig2dec";
+-  version = "0.18";
++  version = "0.19";
  
    src = fetchurl {
--    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs9${ver_min}${ver_patch}/${pname}-${version}.tar.xz";
--    inherit sha512;
-+    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs9${lib.versions.minor version}${lib.versions.patch version}/${pname}-${version}.tar.xz";
-+    sha512 = "2vif3vgxa5wma16yxvhhkymk4p309y5204yykarq94r5rk890556d2lj5w7acnaa2ymkym6y0zd4vq9sy9ca2346igg2c6dxqkjr0zb";
+-    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs952/${pname}-${version}.tar.gz";
+-    sha256 = "0pigfw2v0ppvr0lbysm69gx0zsa5q2q92yrb8af2j3im6x97f6cy";
++    url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs9533/${pname}-${version}.tar.gz";
++    sha256 = "0dwa24kjqyg9hmm40fh048sdxfpnasz43l2rm8wlkw1qbdlpd517";
    };
  
-   patches = [
-@@ -58,7 +53,7 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  nativeBuildInputs = [ pkgconfig autoconf ];
-+  nativeBuildInputs = [ pkg-config autoconf ];
-   buildInputs =
-     [ zlib expat openssl
-       libjpeg libpng libtiff freetype fontconfig libpaper jbig2dec
-@@ -112,8 +107,6 @@ stdenv.mkDerivation rec {
-     install_name_tool -change libgs.dylib.${version} $out/lib/libgs.dylib.${version} $out/bin/gs
-   '';
- 
--  passthru = { inherit version; };
--
-   meta = {
-     homepage = "https://www.ghostscript.com/";
-     description = "PostScript interpreter (mainline version)";
+   postPatch = ''
