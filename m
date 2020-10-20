@@ -1,17 +1,19 @@
-From: "dukc" <dukc@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Dlang toolchain update
-Date: Tue, 20 Oct 2020 12:14:18 +0000
-Message-ID: <99392.c712806423@nixpkgs.nixlore.dev>
-In-Reply-To: <99392@nixpkgs.nixlore.dev>
-References: <99392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/captive-browser: make it work without a fixed interface
+Date: Tue, 20 Oct 2020 15:31:19 +0000
+Message-ID: <99355.c712938117@nixpkgs.nixlore.dev>
+In-Reply-To: <99355@nixpkgs.nixlore.dev>
+References: <99355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99392#issuecomment-712806423
-X-GitHub-Login: dukc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99355#issuecomment-712938117
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tilix is a terminal emulator that is written in D, that's why. I'm investigating, it seems that it's failing to link to a few Druntime library template instances.
+Good catch of the quoting @volth - we now quote individually. We could definitely inline the `iface` stuff but it just looks a lot neater (IMHO) without. You feel strongly about this? Another option is additional comments of course.
 
-But I don't have a Mac so investigating the Darwin problem is easier said than done. I have no experience about Darling, does it pay to try to troubleshoot Darwin builds with it?
+`nixpkgs-fmt` has made this PR a lot noisier than it otherwise should be so here is a link to it with white space changes ignored: https://github.com/NixOS/nixpkgs/pull/99355/files?w=1
+
+I'll try this out tomorrow morning where I know I'll be exposed to a portal.
