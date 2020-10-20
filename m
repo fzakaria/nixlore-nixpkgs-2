@@ -1,31 +1,33 @@
-From: "Raghav Sood" <r@raghavsood.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] polkadot: add RaghavSood as maintainer
-Date: Tue, 20 Oct 2020 16:30:34 +0000
-Message-ID: <101191.patch.6c5dc5e17e7f@nixpkgs.nixlore.dev>
-In-Reply-To: <101191@nixpkgs.nixlore.dev>
-References: <101191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nginx: support basic auth in location blocks
+Date: Tue, 20 Oct 2020 16:35:38 +0000
+Message-ID: <101192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101191/commits/6c5dc5e17e7fb2d13628c0e0bbdb2130049d0989
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101192
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/polkadot/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/blockchains/polkadot/default.nix b/pkgs/applications/blockchains/polkadot/default.nix
-index f9ebe9976bc8..45cecf7e9fb8 100644
---- a/pkgs/applications/blockchains/polkadot/default.nix
-+++ b/pkgs/applications/blockchains/polkadot/default.nix
-@@ -37,7 +37,7 @@ rustPlatform.buildRustPackage rec {
-     description = "Polkadot Node Implementation";
-     homepage = "https://polkadot.network";
-     license = licenses.gpl3;
--    maintainers = with maintainers; [ akru andresilva ];
-+    maintainers = with maintainers; [ akru andresilva RaghavSood ];
-     platforms = platforms.linux;
-   };
- }
+Extend the nginx support for basic auth to the location blocks.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101192
+base-commit: ba84f8b1ba641e51d03262881a9f1092d0d52d15
