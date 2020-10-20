@@ -1,18 +1,15 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Use the new zstd compression of kernel 5.9
-Date: Tue, 20 Oct 2020 00:19:32 +0000
-Message-ID: <101108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kepubify: 3.1.5 -> 3.1.6
+Date: Tue, 20 Oct 2020 00:30:16 +0000
+Message-ID: <101106.merged.1603153816@nixpkgs.nixlore.dev>
+In-Reply-To: <101106@nixpkgs.nixlore.dev>
+References: <101106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101108
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101106
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest major version 5.9 of the Linux kernel [brings us support for a zstd-compressed kernel and initrd image](https://kernelnewbies.org/Linux_5.9#Support_for_ZSTD_compressed_kernel.2C_ramdisk_and_initramfs). Apparently, zstd compressed things decompress much faster and can cut boot times substantially, hence it seems worthwhile for us to support this scheme. Currently we are using bzip2.
-
-Unfortunately, I probably won't find time to work on this myself, but thought to open this issue to track progress.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/101108
+Merged into master as 007126eef72271480cb7670e19e501a1ad2c1ff2.
