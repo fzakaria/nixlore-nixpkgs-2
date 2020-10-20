@@ -1,13 +1,13 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perlPackages.LinuxInotify2: add description/license to meta
-Date: Tue, 20 Oct 2020 18:45:23 +0000
-Message-ID: <101182.rc508760075@nixpkgs.nixlore.dev>
+Date: Tue, 20 Oct 2020 18:48:24 +0000
+Message-ID: <101182.rc508762096@nixpkgs.nixlore.dev>
 In-Reply-To: <101182.rc508755622@nixpkgs.nixlore.dev>
 References: <101182@nixpkgs.nixlore.dev> <101182.rc508755622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101182#discussion_r508760075
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101182#discussion_r508762096
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,10 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      description = "Scalable directory/file change notification for Perl on Linux";
 > +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 
-For MLEHMANN's modules he usually just says this under https://metacpan.org/source/MLEHMANN/Linux-Inotify2-2.2/COPYING
-
-```
-This module is licensed under the same terms as perl itself.
-```
-
-Similar with https://metacpan.org/release/AnyEvent ; I believe only Coro and EV have some exceptions.
+Thanks for clarifying
