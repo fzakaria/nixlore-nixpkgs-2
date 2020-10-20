@@ -1,24 +1,47 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use the new zstd compression of kernel 5.9
-Date: Tue, 20 Oct 2020 05:17:14 +0000
-Message-ID: <101108.c712595539@nixpkgs.nixlore.dev>
-In-Reply-To: <101108@nixpkgs.nixlore.dev>
-References: <101108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] haskellPackages.hindent: unbreak by fetching more recent source
+Date: Tue, 20 Oct 2020 05:21:29 +0000
+Message-ID: <101082.c712597176@nixpkgs.nixlore.dev>
+In-Reply-To: <101082@nixpkgs.nixlore.dev>
+References: <101082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101108#issuecomment-712595539
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101082#issuecomment-712597176
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've [probably] been using it through a xanmod patch, not recently since the 5.9 release though. What I have in my files are
+Yes makes sense, that's a better way. I will change this later today.
 
-```
-        # Kernel compression algorithm
-        KERNEL_XZ = mkForce no;
-        KERNEL_LZ4 = mkForce no;
-        KERNEL_ZSTD = mkForce yes;
-```
+On Tue, Oct 20, 2020, 03:01 Dennis Gosnell <notifications@github.com> wrote:
 
-and adding `zstd` to `nativeBuildInputs` of the kernel derivation
+> *@cdepillabout* commented on this pull request.
+> ------------------------------
+>
+> In pkgs/development/haskell-modules/configuration-common.nix
+> <https://github.com/NixOS/nixpkgs/pull/101082#discussion_r508147133>:
+>
+> > +    src = pkgs.fetchFromGitHub {
+> +      owner = "mihaimaruseac";
+> +      repo = "hindent";
+> +      rev = "085417feebf6f24ec211a05eee6f28c3d7cc1caf";
+> +      sha256 = "0336k34549ni3faz43fp5bpbgx85v6v4fjcincylwggwylfnnill";
+> +    };
+>
+> Oh, also, is https://github.com/mihaimaruseac/hindent the new home of
+> hindent? The latest hackage package (
+> https://hackage.haskell.org/package/hindent-5.3.1) lists
+> https://github.com/commercialhaskell/hindent as the home...
+>
+> which redirects to https://github.com/mihaimaruseac/hindent when you
+> click on it... Okay, ignore this question then!
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/101082#discussion_r508147133>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAEQNT7I6PKZ2IV5AOTK6ITSLTOPHANCNFSM4SWPCFDA>
+> .
+>
