@@ -1,17 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-utils: add missing dependencies
-Date: Mon, 19 Oct 2020 19:56:25 +0000
-Message-ID: <95675.r512111237@nixpkgs.nixlore.dev>
-In-Reply-To: <95675@nixpkgs.nixlore.dev>
-References: <95675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-utils: fix mailto-vulnerability
+Date: Tue, 20 Oct 2020 08:31:06 +0000
+Message-ID: <95758.c712687021@nixpkgs.nixlore.dev>
+In-Reply-To: <95758@nixpkgs.nixlore.dev>
+References: <95758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95675#pullrequestreview-512111237
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95758#issuecomment-712687021
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: raboof <raboof@users.noreply.github.com>
+I replaced it with a pull request now.
