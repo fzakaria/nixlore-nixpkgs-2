@@ -1,108 +1,32 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] lib/modules: Simplify inherits
-Date: Tue, 20 Oct 2020 11:56:56 +0000
-Message-ID: <101139.patch.f8ab5fcd8d15@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] lib: Add lib.trace for consistency
+Date: Tue, 20 Oct 2020 11:56:57 +0000
+Message-ID: <101139.patch.fe4a58eec078@nixpkgs.nixlore.dev>
 In-Reply-To: <101139@nixpkgs.nixlore.dev>
 References: <101139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101139/commits/f8ab5fcd8d15dd551dfc5c6e34f27a1e92d7b1f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101139/commits/fe4a58eec078489878a3b64aceeaed5118f18f39
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This puts it among the trace* family of functions derived from it.
 ---
- lib/modules.nix | 66 ++++++++++++++++++++++++-------------------------
- 1 file changed, 32 insertions(+), 34 deletions(-)
+ lib/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 37e2e23ec12d..6c4a8f7b3247 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -1,53 +1,51 @@
- { lib }:
- 
- let
--  inherit (lib.attrsets)
--    mapAttrsRecursiveCond
--    ;
--  inherit (lib.lists)
--    any all concatLists concatMap
--    count filter findFirst foldl foldl'
--    head imap1 length optional
--    reverseList sort
--    ;
--  inherit (lib.options)
--    isOption
--    mkOption
--    showDefs
--    showFiles
--    showOption
--    unknownModule
--    ;
--  inherit (lib.attrsets)
-+  inherit (lib)
-+    all
-+    any
-     attrByPath
-     attrNames
-     catAttrs
-+    concatLists
-+    concatMap
-+    count
-+    elem
-+    filter
-+    findFirst
-+    flip
-+    foldl
-+    foldl'
-     getAttrFromPath
-+    head
-+    id
-+    imap1
-+    isAttrs
-+    isBool
-+    isFunction
-+    isString
-+    length
-     mapAttrs
-     mapAttrsToList
-+    mapAttrsRecursiveCond
-+    min
-+    optional
-     optionalAttrs
-+    optionalString
-     recursiveUpdate
-+    reverseList sort
-     setAttrByPath
-     toList
--    ;
--  inherit (lib.types)
-     types
--    ;
--  inherit (lib.trivial)
--    flip
--    id
--    isBool
--    isFunction
--    isString
--    min
-     warn
-     ;
--  inherit (lib.strings)
--    optionalString
--    ;
--  inherit (lib)
--    elem
--    isAttrs
-+  inherit (lib.options)
-+    isOption
-+    mkOption
-+    showDefs
-+    showFiles
-+    showOption
-+    unknownModule
-     ;
- in
- 
+diff --git a/lib/default.nix b/lib/default.nix
+index 956055b70a8f..d2239d26eadf 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -63,7 +63,7 @@ let
+       deepSeq elem elemAt filter genericClosure genList getAttr
+       hasAttr head isAttrs isBool isInt isList isString length
+       lessThan listToAttrs pathExists readFile replaceStrings seq
+-      stringLength sub substring tail;
++      stringLength sub substring tail trace;
+     inherit (self.trivial) id const pipe concat or and bitAnd bitOr bitXor
+       bitNot boolToString mergeAttrs flip mapNullable inNixShell isFloat min max
+       importJSON importTOML warn info showWarnings nixpkgsVersion version mod compare
