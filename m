@@ -1,67 +1,85 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nginx: add basic auth support for locations
-Date: Tue, 20 Oct 2020 16:35:40 +0000
-Message-ID: <101192.patch.c7bf3828f04e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nginx: test basic auth
+Date: Tue, 20 Oct 2020 16:35:41 +0000
+Message-ID: <101192.patch.a4b86b2bf5bd@nixpkgs.nixlore.dev>
 In-Reply-To: <101192@nixpkgs.nixlore.dev>
 References: <101192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101192/commits/c7bf3828f04e512a6ef2691f7e48d527961f3692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101192/commits/a4b86b2bf5bd85f1695a8b47bd07657758de1722
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/web-servers/nginx/default.nix    |  1 +
- .../web-servers/nginx/location-options.nix    | 25 +++++++++++++++++++
- 2 files changed, 26 insertions(+)
+ nixos/tests/all-tests.nix  |  1 +
+ nixos/tests/nginx-auth.nix | 47 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 nixos/tests/nginx-auth.nix
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index ee1053698636..e9630d379f36 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -290,6 +290,7 @@ let
-       ${optionalString (config.return != null) "return ${config.return};"}
-       ${config.extraConfig}
-       ${optionalString (config.proxyPass != null && cfg.recommendedProxySettings) "include ${recommendedProxyConfig};"}
-+      ${mkBasicAuth "sublocation" config}
-     }
-   '') (sortProperties (mapAttrsToList (k: v: v // { location = k; }) locations)));
- 
-diff --git a/nixos/modules/services/web-servers/nginx/location-options.nix b/nixos/modules/services/web-servers/nginx/location-options.nix
-index 3d9e391ecf20..793f29f09fb1 100644
---- a/nixos/modules/services/web-servers/nginx/location-options.nix
-+++ b/nixos/modules/services/web-servers/nginx/location-options.nix
-@@ -9,6 +9,31 @@ with lib;
- 
- {
-   options = {
-+    basicAuth = mkOption {
-+      type = types.attrsOf types.str;
-+      default = {};
-+      example = literalExample ''
-+        {
-+          user = "password";
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 9ffeba27a7fe..4e4d8b5e6894 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -242,6 +242,7 @@ in
+   nfs4 = handleTest ./nfs { version = 4; };
+   nghttpx = handleTest ./nghttpx.nix {};
+   nginx = handleTest ./nginx.nix {};
++  nginx-auth = handleTest ./nginx-auth.nix {};
+   nginx-etag = handleTest ./nginx-etag.nix {};
+   nginx-pubhtml = handleTest ./nginx-pubhtml.nix {};
+   nginx-sandbox = handleTestOn ["x86_64-linux"] ./nginx-sandbox.nix {};
+diff --git a/nixos/tests/nginx-auth.nix b/nixos/tests/nginx-auth.nix
+new file mode 100644
+index 000000000000..c0d24a20ddbc
+--- /dev/null
++++ b/nixos/tests/nginx-auth.nix
+@@ -0,0 +1,47 @@
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "nginx-auth";
++
++  nodes = {
++    webserver = { pkgs, lib, ... }: {
++      services.nginx = let
++        root = pkgs.runCommand "testdir" {} ''
++          mkdir "$out"
++          echo hello world > "$out/index.html"
++        '';
++      in {
++        enable = true;
++
++        virtualHosts.lockedroot = {
++          inherit root;
++          basicAuth.alice = "jane";
 +        };
-+      '';
-+      description = ''
-+        Basic Auth protection for a vhost.
 +
-+        WARNING: This is implemented to store the password in plain text in the
-+        nix store.
-+      '';
++        virtualHosts.lockedsubdir = {
++          inherit root;
++          locations."/sublocation/" = {
++            alias = "${root}/";
++            basicAuth.bob = "john";
++          };
++        };
++      };
 +    };
++  };
 +
-+    basicAuthFile = mkOption {
-+      type = types.nullOr types.path;
-+      default = null;
-+      description = ''
-+        Basic Auth password file for a vhost.
-+        Can be created via: <command>htpasswd -c &lt;filename&gt; &lt;username&gt;</command>
-+      '';
-+    };
++  testScript = ''
++    webserver.wait_for_unit("nginx")
++    webserver.wait_for_open_port(80)
 +
-     proxyPass = mkOption {
-       type = types.nullOr types.str;
-       default = null;
++    webserver.fail("curl --fail --resolve lockedroot:80:127.0.0.1 http://lockedroot")
++    webserver.succeed(
++        "curl --fail --resolve lockedroot:80:127.0.0.1 http://alice:jane@lockedroot"
++    )
++
++    webserver.succeed("curl --fail --resolve lockedsubdir:80:127.0.0.1 http://lockedsubdir")
++    webserver.fail(
++        "curl --fail --resolve lockedsubdir:80:127.0.0.1 http://lockedsubdir/sublocation/index.html"
++    )
++    webserver.succeed(
++        "curl --fail --resolve lockedsubdir:80:127.0.0.1 http://bob:john@lockedsubdir/sublocation/index.html"
++    )
++  '';
++})
