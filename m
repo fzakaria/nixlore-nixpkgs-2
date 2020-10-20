@@ -1,65 +1,36 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pysideShiboken: use fetchFromGitHub
-Date: Tue, 20 Oct 2020 06:07:31 +0000
-Message-ID: <101121.patch.f753ebc42c52@nixpkgs.nixlore.dev>
-In-Reply-To: <101121@nixpkgs.nixlore.dev>
-References: <101121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] perlPackages.Linux*: disable on non-Linux platforms
+Date: Tue, 20 Oct 2020 06:09:48 +0000
+Message-ID: <101122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101121/commits/f753ebc42c5236c3700241f62c42ee1c3d25094e
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101122
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyside/shiboken.nix        | 25 ++++++++++---------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+Backport of https://github.com/NixOS/nixpkgs/pull/101012
+(cherry picked from commit b7e4ac43e4a486ce03ee5c0afb386ef4dd9ac734)
 
-diff --git a/pkgs/development/python-modules/pyside/shiboken.nix b/pkgs/development/python-modules/pyside/shiboken.nix
-index 29dba5e8f5ec..b0c3368e070b 100644
---- a/pkgs/development/python-modules/pyside/shiboken.nix
-+++ b/pkgs/development/python-modules/pyside/shiboken.nix
-@@ -1,29 +1,30 @@
--{ lib, fetchurl, buildPythonPackage
-+{ lib, fetchFromGitHub, buildPythonPackage
- , cmake
-+, isPy35
-+, isPy36
-+, isPy37
-+, isPy3k
- , libxml2
--, pkg-config
- , libxslt
-+, pkg-config
- , pysideApiextractor
- , pysideGeneratorrunner
- , python
--, sphinx
- , qt4
--, isPy3k
--, isPy35
--, isPy36
--, isPy37
-+, sphinx
- }:
- 
- buildPythonPackage rec {
-   pname = "pyside-shiboken";
-   version = "1.2.4";
--  disabled = !isPy3k;
--
-   format = "other";
-+  disabled = !isPy3k;
- 
--  src = fetchurl {
--    url = "https://github.com/PySide/Shiboken/archive/${version}.tar.gz";
--    sha256 = "1536f73a3353296d97a25e24f9554edf3e6a48126886f8d21282c3645ecb96a4";
-+  src = fetchFromGitHub {
-+    owner = "PySide";
-+    repo = "Shiboken";
-+    rev = version;
-+    sha256 = "0x2lyg52m6a0vn0665pgd1z1qrydglyfxxcggw6xzngpnngb6v5v";
-   };
- 
-   enableParallelBuilding = true;
+###### Motivation for this change
+
+ZHF 20.09 https://github.com/NixOS/nixpkgs/issues/97479
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101122
+base-commit: e3c3fb2109ea14b124b99be82d0d13e386a4227c
