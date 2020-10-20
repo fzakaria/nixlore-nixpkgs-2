@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ArchiSteamFarm: 4.3.0.6 -> 4.3.1.0
-Date: Tue, 20 Oct 2020 01:03:22 +0000
-Message-ID: <101090.c712524486@nixpkgs.nixlore.dev>
-In-Reply-To: <101090@nixpkgs.nixlore.dev>
-References: <101090@nixpkgs.nixlore.dev>
+Subject: Re: Json Query-All fails on MacOS
+Date: Tue, 20 Oct 2020 01:04:58 +0000
+Message-ID: <101094.reopened.1603155898@nixpkgs.nixlore.dev>
+In-Reply-To: <101094@nixpkgs.nixlore.dev>
+References: <101094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101090#issuecomment-712524486
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101094
+X-GitHub-Login: jeff-hykin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @gnidorah
+Reopened.
