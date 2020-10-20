@@ -1,31 +1,33 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] fixup: fix the build output name
-Date: Tue, 20 Oct 2020 04:33:17 +0000
-Message-ID: <101120.patch.a776c909c727@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] Update nixos/modules/virtualisation/vagrant-guest.nix
+Date: Tue, 20 Oct 2020 04:33:18 +0000
+Message-ID: <101120.patch.0fdad4ee81fc@nixpkgs.nixlore.dev>
 In-Reply-To: <101120@nixpkgs.nixlore.dev>
 References: <101120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101120/commits/a776c909c7276597d112c5752e9e64cef907e9bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101120/commits/0fdad4ee81fcb862880d092e1dc13b5d70fe01de
 X-GitHub-Login: joseph-long
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Jörg Thalheim <Mic92@users.noreply.github.com>
 ---
- nixos/modules/virtualisation/vagrant-virtualbox-image.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/virtualisation/vagrant-guest.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/vagrant-virtualbox-image.nix b/nixos/modules/virtualisation/vagrant-virtualbox-image.nix
-index d2696f47e9d1..b193b393ccd9 100644
---- a/nixos/modules/virtualisation/vagrant-virtualbox-image.nix
-+++ b/nixos/modules/virtualisation/vagrant-virtualbox-image.nix
-@@ -12,7 +12,7 @@
+diff --git a/nixos/modules/virtualisation/vagrant-guest.nix b/nixos/modules/virtualisation/vagrant-guest.nix
+index 4778fd318910..dff4ebb2049b 100644
+--- a/nixos/modules/virtualisation/vagrant-guest.nix
++++ b/nixos/modules/virtualisation/vagrant-guest.nix
+@@ -31,8 +31,7 @@
+     ];
+   };
  
-   # generate the box v1 format which is much easier to generate
-   # https://www.vagrantup.com/docs/boxes/format.html
--  system.build.virtualboxVagrant = pkgs.runCommand
-+  system.build.vagrantVirtualbox = pkgs.runCommand
-     "virtualbox-vagrant.box"
-     {}
-     ''
+-  security.sudo.configFile =
+-    ''
++  security.sudo.configFile = ''
+       Defaults:root,%wheel env_keep+=LOCALE_ARCHIVE
+       Defaults:root,%wheel env_keep+=NIX_PATH
+       Defaults:root,%wheel env_keep+=TERMINFO_DIRS
