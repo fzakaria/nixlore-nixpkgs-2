@@ -1,64 +1,36 @@
 From: "Aaron L. Zeng" <me@bcc32.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.bignum: init at 0.13
-Date: Tue, 20 Oct 2020 07:02:08 +0000
-Message-ID: <101124.patch.c8498f16de51@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ocamlPackages.delimited_parsing: init at 0.13
+Date: Tue, 20 Oct 2020 07:02:09 +0000
+Message-ID: <101124.patch.50a3f4dd1873@nixpkgs.nixlore.dev>
 In-Reply-To: <101124@nixpkgs.nixlore.dev>
 References: <101124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101124/commits/c8498f16de51b91f6d223b6ea7cd606214c51702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101124/commits/50a3f4dd187307fd6c2a860f87b55aca52af978c
 X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/janestreet/0.13.nix | 14 ++++++++++++++
- pkgs/top-level/ocaml-packages.nix                  |  2 +-
- 2 files changed, 15 insertions(+), 1 deletion(-)
+ pkgs/development/ocaml-modules/janestreet/0.13.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/development/ocaml-modules/janestreet/0.13.nix b/pkgs/development/ocaml-modules/janestreet/0.13.nix
-index 3bea83f0d2bd..4266b499d17c 100644
+index 4266b499d17c..9ab45aa5b30d 100644
 --- a/pkgs/development/ocaml-modules/janestreet/0.13.nix
 +++ b/pkgs/development/ocaml-modules/janestreet/0.13.nix
-@@ -6,6 +6,7 @@
- , ppxlib
- , re
- , openssl
-+, zarith
- }:
- 
- rec {
-@@ -543,6 +544,19 @@ rec {
-     meta.description = "S-expression swiss knife";
+@@ -557,6 +557,13 @@ rec {
+     meta.description = "Core-flavoured wrapper around zarith's arbitrary-precision rationals";
    };
  
-+  zarith_stubs_js = janePackage {
-+    pname = "zarith_stubs_js";
-+    hash = "0dldnf85rfyx8z63qjly9n8plj8nnkw4i5zrj5vbm7s2wjcfjzj1";
-+    meta.description = "Javascripts stubs for the Zarith library";
-+  };
-+
-+  bignum = janePackage {
-+    pname = "bignum";
-+    hash = "0qldyl5mhlffnyps7n9y8qykm0ylrdiw5ii8zlww82zmmpp8zv5x";
-+    propagatedBuildInputs = [ core_kernel zarith zarith_stubs_js ];
-+    meta.description = "Core-flavoured wrapper around zarith's arbitrary-precision rationals";
++  delimited_parsing = janePackage {
++    pname = "delimited_parsing";
++    hash = "0siz746q28241wk0sv435lfvvips7sl151z5a1sbqanr3lm4s17w";
++    propagatedBuildInputs = [ async core_extended ];
++    meta.description = "Parsing of character (e.g., comma) separated and fixed-width values";
 +  };
 +
    ### Packages at version 0.11, with dependencies at version 0.12
  
    configurator = janePackage {
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 250329573056..9b0dff7c70e3 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1029,7 +1029,7 @@ let
-     janeStreet =
-     if lib.versionOlder "4.08" ocaml.version
-     then import ../development/ocaml-modules/janestreet/0.13.nix {
--      inherit ctypes dune-configurator janePackage num octavius ppxlib re;
-+      inherit ctypes dune-configurator janePackage num octavius ppxlib re zarith;
-       inherit (pkgs) openssl;
-     }
-     else if lib.versionOlder "4.07" ocaml.version
