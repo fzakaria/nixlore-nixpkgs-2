@@ -1,25 +1,27 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] perlPackages.Linux*: disable on non-Linux platforms
-Date: Tue, 20 Oct 2020 14:27:36 +0000
-Message-ID: <101122.rc508556688@nixpkgs.nixlore.dev>
-In-Reply-To: <101122.rc508457565@nixpkgs.nixlore.dev>
-References: <101122@nixpkgs.nixlore.dev> <101122.rc508457565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add --rev to update-source-version, add a generic unstable updater
+Date: Tue, 20 Oct 2020 14:29:18 +0000
+Message-ID: <101083.rc508558104@nixpkgs.nixlore.dev>
+In-Reply-To: <101083.rc508056782@nixpkgs.nixlore.dev>
+References: <101083@nixpkgs.nixlore.dev> <101083.rc508056782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101122#discussion_r508556688
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101083#discussion_r508558104
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -10757,6 +10759,10 @@ let
->        sha256 = "0crlxmaa4lsgdjm5p9ib8rdxiy70qj1s68za3q3v57v8ll6s4hfx";
->      };
->      propagatedBuildInputs = [ commonsense ];
+> diff --git a/pkgs/common-updater/unstable-updater.nix b/pkgs/common-updater/unstable-updater.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +}:
 > +
-> +    meta = with stdenv.lib; {
-> +      platforms = platforms.linux;
-> +    };
+> +let
+> +  updateScript = writeScript "unstable-update-script.sh" ''
+> +    #! ${stdenv.shell}
+> +    set -ex
+> +
+> +    attr_path="$1"
 
-Yep, I'll go ahead and make that PR to master, thanks :muscle:
+Done
