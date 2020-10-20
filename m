@@ -1,51 +1,33 @@
-From: "Imran Hossain" <contact@imranhossa.in>
+From: "hardselius" <hardselius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] todoist-electron: Use desktop icon
-Date: Tue, 20 Oct 2020 21:26:21 +0000
-Message-ID: <101216.patch.8cfeba2bbca8@nixpkgs.nixlore.dev>
-In-Reply-To: <101216@nixpkgs.nixlore.dev>
-References: <101216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.fauna-shell: init at 0.11.5
+Date: Tue, 20 Oct 2020 21:28:48 +0000
+Message-ID: <101217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101216/commits/8cfeba2bbca84010ef9fa20800efe25d7024a708
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101217
+X-GitHub-Login: hardselius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/todoist-electron/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/todoist-electron/default.nix b/pkgs/applications/misc/todoist-electron/default.nix
-index 463aeac9349a..9e70bf881625 100644
---- a/pkgs/applications/misc/todoist-electron/default.nix
-+++ b/pkgs/applications/misc/todoist-electron/default.nix
-@@ -13,7 +13,9 @@ stdenv.mkDerivation rec {
- 
-   desktopItem = makeDesktopItem {
-     name = "Todoist";
--    exec = "todoist";
-+    exec = "todoist %U";
-+    icon = "todoist";
-+    comment = "Todoist for Linux";
-     desktopName = "Todoist";
-     categories = "Utility";
-   };
-@@ -35,6 +37,7 @@ stdenv.mkDerivation rec {
-   in ''
-     mkdir -p "$out/bin"
-     mv opt "$out/"
-+    mv usr/share "$out/share"
- 
-     # Patch binary
-     patchelf \
-@@ -48,7 +51,8 @@ stdenv.mkDerivation rec {
- 
-     # Desktop item
-     mkdir -p "$out/share"
--    ln -s "${desktopItem}/share/applications" "$out/share/applications"
-+    rm -r "$out/share/applications"
-+    cp -r "${desktopItem}/share/applications" "$out/share/applications"
-   '';
- 
-   meta = with lib; {
+I need `fauna-shell`. Naturally, as a Nix user, I want to avoid `brew` or `npm install -g`. This seemed like a good opportunity to make my first PR to nixpkgs.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101217
+base-commit: 13bc774904dc6d271b945b78575caaa26aff0f53
