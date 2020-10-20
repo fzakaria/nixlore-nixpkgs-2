@@ -1,33 +1,23 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php72: 7.2.32 -> 7.2.34
-Date: Tue, 20 Oct 2020 14:52:44 +0000
-Message-ID: <101181.patch.ed0d061c1942@nixpkgs.nixlore.dev>
-In-Reply-To: <101181@nixpkgs.nixlore.dev>
-References: <101181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: add passthru.tests
+Date: Tue, 20 Oct 2020 14:55:01 +0000
+Message-ID: <101126.rc508580350@nixpkgs.nixlore.dev>
+In-Reply-To: <101126.rc508577312@nixpkgs.nixlore.dev>
+References: <101126@nixpkgs.nixlore.dev> <101126.rc508577312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101181/commits/ed0d061c19429820cc83fea779d2687c2e928d6c
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101126#discussion_r508580350
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/croc/test-local-relay.nix b/pkgs/tools/networking/croc/test-local-relay.nix
+> @@ -0,0 +1,20 @@
+> +{ stdenv, croc }:
+> +
+> +stdenv.mkDerivation {
+> +  name = "croc-test-local-relay";
+> +  meta.timeout = 10;
 
-diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index c49713a4e53b..4151c54e4730 100644
---- a/pkgs/development/interpreters/php/default.nix
-+++ b/pkgs/development/interpreters/php/default.nix
-@@ -263,8 +263,8 @@ let
- 
- in {
-   php72 = generic {
--    version = "7.2.32";
--    sha256 = "19wqbpvsd6c6iaad00h0m0xnx4r8fj56pwfhki2cw5xdfi10lp3i";
-+    version = "7.2.34";
-+    sha256 = "1kxb4z0slm0sgm16qgr3qp1qdg9h0i1qrvwclsn19fx2d3b1cn0f";
- 
-     # https://bugs.php.net/bug.php?id=76826
-     extraPatches = optional stdenv.isDarwin ./php72-darwin-isfinite.patch;
+Changed.
