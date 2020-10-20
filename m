@@ -1,32 +1,32 @@
-From: "GuangTao" <gtrunsec@hardenedlinux.org>
+From: "Chili-Man" <Chili-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/misc/polar-bookshelf/default.nix
-Date: Tue, 20 Oct 2020 02:08:15 +0000
-Message-ID: <101113.patch.092f2a84d1a0@nixpkgs.nixlore.dev>
-In-Reply-To: <101113@nixpkgs.nixlore.dev>
-References: <101113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-okta: 1.0.4 -> 1.0.5
+Date: Tue, 20 Oct 2020 02:55:08 +0000
+Message-ID: <101114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101113/commits/092f2a84d1a07cfed85656101a83644b797d768f
-X-GitHub-Login: GTrunSec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101114
+X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Zak B. Elep <zakame@zakame.net>
----
- pkgs/applications/misc/polar-bookshelf/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+https://github.com/segmentio/aws-okta/releases/tag/v1.0.5
 
-diff --git a/pkgs/applications/misc/polar-bookshelf/default.nix b/pkgs/applications/misc/polar-bookshelf/default.nix
-index 00914b0ef256..496340e0d753 100644
---- a/pkgs/applications/misc/polar-bookshelf/default.nix
-+++ b/pkgs/applications/misc/polar-bookshelf/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   # fetching a .deb because there's no easy way to package this Electron app
-   src = fetchurl {
-     url = "https://github.com/burtonator/polar-bookshelf/releases/download/v${version}/polar-desktop-app-${version}-amd64.deb";
--    sha256 = "sha256-JyO71wyE6b0iHAYs/6/WbG+OdUVUUPpJla+ZUzg0Gng=";
-+    hash = "sha256-JyO71wyE6b0iHAYs/6/WbG+OdUVUUPpJla+ZUzg0Gng=";
-   };
- 
-   buildInputs = [
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101114
+base-commit: 007126eef72271480cb7670e19e501a1ad2c1ff2
