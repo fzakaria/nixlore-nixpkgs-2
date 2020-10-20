@@ -1,35 +1,36 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustPlatform: fix darwin build failure
-Date: Tue, 20 Oct 2020 11:01:20 +0000
-Message-ID: <101136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustPlatform: fix darwin build failure
+Date: Tue, 20 Oct 2020 11:01:21 +0000
+Message-ID: <101136.patch.346c47acb5ae@nixpkgs.nixlore.dev>
+In-Reply-To: <101136@nixpkgs.nixlore.dev>
+References: <101136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101136/commits/346c47acb5ae92b28d14a9d8ae9356822e7339dd
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix https://hydra.nixos.org/build/128509615/nixlog/2
-
-Kind of reverts the clang changes in https://github.com/NixOS/nixpkgs/commit/b837bd4305144d04bdbb796507aa57691976336d.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101136
-base-commit: 507c588481f5c82d9965f60981d63b048117a25e
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c74f2249fc89..c5bfc9416f81 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9661,11 +9661,11 @@ in
+   # So this commit doesn't remove the 1.45.2 release.
+   rust_1_45 = callPackage ../development/compilers/rust/1_45.nix {
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+-    llvmPackages = llvmPackages_10;
++    llvmPackages = if stdenv.cc.isClang then llvmPackages_5 else llvmPackages_10;
+   };
+   rust_1_46 = callPackage ../development/compilers/rust/1_46.nix {
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+-    llvmPackages = llvmPackages_10;
++    llvmPackages = if stdenv.cc.isClang then llvmPackages_5 else llvmPackages_10;
+   };
+   rust = rust_1_46;
+ 
