@@ -1,33 +1,108 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] lib: Add lib.isFloat for consistency
-Date: Tue, 20 Oct 2020 11:56:55 +0000
-Message-ID: <101139.patch.9a4bed1a809b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] lib/modules: Simplify inherits
+Date: Tue, 20 Oct 2020 11:56:56 +0000
+Message-ID: <101139.patch.f8ab5fcd8d15@nixpkgs.nixlore.dev>
 In-Reply-To: <101139@nixpkgs.nixlore.dev>
 References: <101139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101139/commits/9a4bed1a809b52626b3fa97095e4d96c67ab429e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101139/commits/f8ab5fcd8d15dd551dfc5c6e34f27a1e92d7b1f6
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unlike the other three is* functions in lib.trivial, it was only
-available as lib.trivial.isFloat
 ---
- lib/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/modules.nix | 66 ++++++++++++++++++++++++-------------------------
+ 1 file changed, 32 insertions(+), 34 deletions(-)
 
-diff --git a/lib/default.nix b/lib/default.nix
-index 78566cceae83..956055b70a8f 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -65,7 +65,7 @@ let
-       lessThan listToAttrs pathExists readFile replaceStrings seq
-       stringLength sub substring tail;
-     inherit (self.trivial) id const pipe concat or and bitAnd bitOr bitXor
--      bitNot boolToString mergeAttrs flip mapNullable inNixShell min max
-+      bitNot boolToString mergeAttrs flip mapNullable inNixShell isFloat min max
-       importJSON importTOML warn info showWarnings nixpkgsVersion version mod compare
-       splitByAndCompare functionArgs setFunctionArgs isFunction toHexString toBaseDigits;
-     inherit (self.fixedPoints) fix fix' converge extends composeExtensions
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 37e2e23ec12d..6c4a8f7b3247 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -1,53 +1,51 @@
+ { lib }:
+ 
+ let
+-  inherit (lib.attrsets)
+-    mapAttrsRecursiveCond
+-    ;
+-  inherit (lib.lists)
+-    any all concatLists concatMap
+-    count filter findFirst foldl foldl'
+-    head imap1 length optional
+-    reverseList sort
+-    ;
+-  inherit (lib.options)
+-    isOption
+-    mkOption
+-    showDefs
+-    showFiles
+-    showOption
+-    unknownModule
+-    ;
+-  inherit (lib.attrsets)
++  inherit (lib)
++    all
++    any
+     attrByPath
+     attrNames
+     catAttrs
++    concatLists
++    concatMap
++    count
++    elem
++    filter
++    findFirst
++    flip
++    foldl
++    foldl'
+     getAttrFromPath
++    head
++    id
++    imap1
++    isAttrs
++    isBool
++    isFunction
++    isString
++    length
+     mapAttrs
+     mapAttrsToList
++    mapAttrsRecursiveCond
++    min
++    optional
+     optionalAttrs
++    optionalString
+     recursiveUpdate
++    reverseList sort
+     setAttrByPath
+     toList
+-    ;
+-  inherit (lib.types)
+     types
+-    ;
+-  inherit (lib.trivial)
+-    flip
+-    id
+-    isBool
+-    isFunction
+-    isString
+-    min
+     warn
+     ;
+-  inherit (lib.strings)
+-    optionalString
+-    ;
+-  inherit (lib)
+-    elem
+-    isAttrs
++  inherit (lib.options)
++    isOption
++    mkOption
++    showDefs
++    showFiles
++    showOption
++    unknownModule
+     ;
+ in
+ 
