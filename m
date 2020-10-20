@@ -1,15 +1,19 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should dart and cache be made available when installing Flutter?
-Date: Tue, 20 Oct 2020 15:35:39 +0000
-Message-ID: <98405.c712941098@nixpkgs.nixlore.dev>
-In-Reply-To: <98405@nixpkgs.nixlore.dev>
-References: <98405@nixpkgs.nixlore.dev>
+Subject: Re: devilutionx fails to build on master and release-20.09
+Date: Tue, 20 Oct 2020 16:05:41 +0000
+Message-ID: <98242.c712960394@nixpkgs.nixlore.dev>
+In-Reply-To: <98242@nixpkgs.nixlore.dev>
+References: <98242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98405#issuecomment-712941098
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98242#issuecomment-712960394
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should work as said [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/flutter/flutter.nix#L60)
+I tried the latest master from devilutionx and it builds with dynamic SDL2, thx to this [commit](https://github.com/diasurgical/devilutionX/commit/432fbc8ef7b98e567b08e44ce91b198374a5ff01). 
+
+I tested it and everything seems to be working well.
+
+Is it ok if I create a PR that builds this version, referenced by this particular commit? Or should we wait for a new release of devilutionx?
