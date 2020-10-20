@@ -1,60 +1,57 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] firefox: suport newer NSS version for next firefox bump
-Date: Tue, 20 Oct 2020 18:52:22 +0000
-Message-ID: <101206.patch.9bba8841e0bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] firefox: 81.0.2 -> 82.0
+Date: Tue, 20 Oct 2020 18:52:23 +0000
+Message-ID: <101206.patch.2fa9c1a2371c@nixpkgs.nixlore.dev>
 In-Reply-To: <101206@nixpkgs.nixlore.dev>
 References: <101206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101206/commits/9bba8841e0bf4f1434c9c0c986c59398f6f24923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101206/commits/2fa9c1a2371cf0b1720f1fff5284c6929981f35a
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit df959d06c40af7f275741530ad7158faf0a46e1a)
 ---
- .../networking/browsers/firefox/common.nix             | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/firefox/common.nix   | 2 ++
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 5837ddd7efc5..8a302ca48100 100644
+index 8a302ca48100..4cea5ccc806b 100644
 --- a/pkgs/applications/networking/browsers/firefox/common.nix
 +++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -15,6 +15,11 @@
+@@ -11,6 +11,7 @@
+ , icu67, libpng, jemalloc, glib
+ , autoconf213, which, gnused, cargo, rustc, llvmPackages
+ , rust-cbindgen, nodejs, nasm, fetchpatch
++, gnum4
+ , debugBuild ? false
  
  ### optionals
+@@ -139,6 +140,7 @@ stdenv.mkDerivation ({
+   ++ lib.optional  gssSupport kerberos
+   ++ lib.optionals waylandSupport [ libxkbcommon ]
+   ++ lib.optionals pipewireSupport [ pipewire ]
++  ++ lib.optionals (lib.versionAtLeast ffversion "82") [ gnum4 ]
+   ++ lib.optionals stdenv.isDarwin [ CoreMedia ExceptionHandling Kerberos
+                                      AVFoundation MediaToolbox CoreLocation
+                                      Foundation libobjc AddressBook cups ];
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 147f6da44010..eb09b5dda542 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -7,10 +7,10 @@ in
+ rec {
+   firefox = common rec {
+     pname = "firefox";
+-    ffversion = "81.0.2";
++    ffversion = "82.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "1szsj7rwpn7ggiavvnc38a75ip0r3p5bgr2kvy2hq7519abzmr3z49jg4alpsy1ndkfylvh28zjw9h5xys0bvs40f33ps90j60z8gla";
++      sha512 = "3lbvlb6yggd5v0pkr0x6j350jc5dpclqz7bv4i06r97a5ijdgfc7c6y605966hvw24v17byxr120xc7a39ikl1wnls7a9gyzyqcwyw8";
+     };
  
-+## backported libraries
-+
-+, nss_latest
-+
-+
- ## optional libraries
- 
- , alsaSupport ? stdenv.isLinux, alsaLib
-@@ -87,6 +92,7 @@ let
-             then "/Applications/${binaryNameCapitalized}.app/Contents/MacOS"
-             else "/bin";
- 
-+  nss_pkg = if lib.versionAtLeast ffversion "82" then nss_latest else nss;
- in
- 
- stdenv.mkDerivation ({
-@@ -125,7 +131,7 @@ stdenv.mkDerivation ({
-     # yasm can potentially be removed in future versions
-     # https://bugzilla.mozilla.org/show_bug.cgi?id=1501796
-     # https://groups.google.com/forum/#!msg/mozilla.dev.platform/o-8levmLU80/SM_zQvfzCQAJ
--    nspr nss
-+    nspr nss_pkg
-   ]
-   ++ lib.optional  alsaSupport alsaLib
-   ++ lib.optional  pulseaudioSupport libpulseaudio # only headers are needed
-@@ -139,7 +145,7 @@ stdenv.mkDerivation ({
- 
-   NIX_CFLAGS_COMPILE = toString [
-     "-I${glib.dev}/include/gio-unix-2.0"
--    "-I${nss.dev}/include/nss"
-+    "-I${nss_pkg.dev}/include/nss"
-   ];
- 
-   MACH_USE_SYSTEM_PYTHON = "1";
+     patches = [
