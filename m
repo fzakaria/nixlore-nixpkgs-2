@@ -1,44 +1,25 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nvidia driver is not ready for Linux 5.9
-Date: Wed, 21 Oct 2020 15:40:18 +0000
-Message-ID: <101259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Add listFilesRecursive function to filesystem
+Date: Wed, 21 Oct 2020 15:44:51 +0000
+Message-ID: <101096.c713671012@nixpkgs.nixlore.dev>
+In-Reply-To: <101096@nixpkgs.nixlore.dev>
+References: <101096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101259
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101096#issuecomment-713671012
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-NVidia warns that they are not ready for kernel 5.9 yet.
+> No, it is because you can’t know what is in the result of a build before you build it, but the evaluation is a distinct phase before any building happens.
+> […](#)
+> On Tue, Oct 20, 2020, at 7:28 PM, Farid Zakaria wrote: > Note that: >> This is useful if you want to easily iterate or concatStringsSep the list offiles all found within a directory. (i.e. when constructing Java's CLASSPATH) > sounds likely to create accidental import from derivation. Can you elaborate ? Is it because the returned lists are PATH and not string ? — You are receiving this because you commented. Reply to this email directly, view it on GitHub <[#101096 (comment)](https://github.com/NixOS/nixpkgs/pull/101096#issuecomment-713196586)>, or unsubscribe <https://github.com/notifications/unsubscribe-auth/AAASXLBCFURKPDJXLFJ2FWTSLYMIHANCNFSM4SWYGOPQ>.
 
-https://forums.developer.nvidia.com/t/nvidia-driver-not-yet-supported-for-linux-kernel-5-9/157263
+For anyone curious about @grahamc feedback I wrote a little writeup on it https://fzakaria.com/2020/10/20/nix-parallelism-import-from-derivation.html
 
-**To Reproduce**
-Steps to reproduce the behavior:
-0. Be at nixos 21.03pre246543.24c9b05ac53.
-1. Upgrade nixos-unstable to 21.03pre248062.5265d49a36b, with:
-```
-{
-boot.kernelPackages = pkgs.linuxPackages_latest;
-}
-```
-on.
-2. Observe that no opengl application start anymore (such as alacritty, nvidia-smi, etc.)
-3. Reboot
-4. Same problem after boot.
+@edolstra I had the same intention as @Infinisil that the filtering can always happen afterwards on the full list.
+Happy to augment it though.
+Funny you mentioned `readTree` since that was my first draft of the function name before renaming it to `recursive` with feedback on this PR to match other parts of nixpkgs (mapAttrsRecursive); so even when trying to align names we fail ;)
 
-**Expected behavior**
-I would expect this incompatibility to be caught during nixos-rebuild, if kernel version is > 5.9 and nvidia driver version is < than 450.66 (current), and refuse to build.
-
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
-
-**Additional context**
-Add any other context about the problem here.
-
-**Notify maintainers**
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/101259
+Happy to make any changes we land on.
