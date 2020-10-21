@@ -1,23 +1,33 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis: 3.10.9 -> 3.14.16
-Date: Wed, 21 Oct 2020 07:56:24 +0000
-Message-ID: <101201.r513401604@nixpkgs.nixlore.dev>
-In-Reply-To: <101201@nixpkgs.nixlore.dev>
-References: <101201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix builds of my packages w/glibc-2.32
+Date: Wed, 21 Oct 2020 08:02:40 +0000
+Message-ID: <101240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101201#pullrequestreview-513401604
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101240
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-Hi. Thanks for the PR.
+Fix builds of some of my packages after #95089
 
-For QGIS, we try to stay to the LTR version since it is easier to maintain across releases.
+###### Things done
 
-The current LTR is 3.10.10. We could probably have a `qgis-head` that can try to track the most recent version, but this is way less convinient to handle.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I would really prefer to stay in the LTR branch if this is OK with you.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101240
+base-commit: 39e62d5d6e26668a818fdbdae46c4f571447f4e5
