@@ -1,25 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "storvik" <storvik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/babeld: lock down service
-Date: Wed, 21 Oct 2020 10:24:32 +0000
-Message-ID: <98187.rc509164766@nixpkgs.nixlore.dev>
-In-Reply-To: <98187.rc490962876@nixpkgs.nixlore.dev>
-References: <98187@nixpkgs.nixlore.dev> <98187.rc490962876@nixpkgs.nixlore.dev>
+Subject: Re: Should dart and cache be made available when installing Flutter?
+Date: Wed, 21 Oct 2020 15:57:16 +0000
+Message-ID: <98405.c713679211@nixpkgs.nixlore.dev>
+In-Reply-To: <98405@nixpkgs.nixlore.dev>
+References: <98405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98187#discussion_r509164766
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98405#issuecomment-713679211
+X-GitHub-Login: storvik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/babeld.nix b/nixos/modules/services/networking/babeld.nix
-> @@ -87,9 +87,38 @@ in
->        description = "Babel routing daemon";
->        after = [ "network.target" ];
->        wantedBy = [ "multi-user.target" ];
-> -      serviceConfig.ExecStart = "${pkgs.babeld}/bin/babeld -c ${configFile}";
-> +      serviceConfig = {
-> +        ExecStart = "${pkgs.babeld}/bin/babeld -c ${configFile} -I /run/babeld/babeld.pid -S /var/lib/babeld/state";
-> +        DeviceAllow = [ "/dev/null" "/dev/urandom" ];
+I have just updated my config to use the pull request. `flutter run` works without any issues for me. Note  that I'm running Nix on my Ubuntu box, and everything related to Android tools is downloaded through Android Studio and lies within `$home/Android/`. 
 
-Fair enough, I'll drop DeviceAllow completely then.
+However, @ericdallo, it seems like Dart is failing. For instance running `dart help` gives me the error: 
+> Unable to find DartDev snapshot.
+
+It this something you bumped into when working on this PR?
