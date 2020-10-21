@@ -1,49 +1,19 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xournalpp: 1.0.18 -> 1.0.19
-Date: Wed, 21 Oct 2020 22:41:12 +0000
-Message-ID: <101294.patch.0c2b72924be5@nixpkgs.nixlore.dev>
-In-Reply-To: <101294@nixpkgs.nixlore.dev>
-References: <101294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetype: 2.10.2 -> 2.10.4 (CVE-2020-15999)
+Date: Wed, 21 Oct 2020 22:56:23 +0000
+Message-ID: <101199.c713926374@nixpkgs.nixlore.dev>
+In-Reply-To: <101199@nixpkgs.nixlore.dev>
+References: <101199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101294/commits/0c2b72924be5d710035b70067d3664b42a17f516
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101199#issuecomment-713926374
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/xournalpp/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Qutebrowser dev [says](https://lists.schokokeks.org/pipermail/qutebrowser/2020-October/000813.html) that CVE-2020-15999 is already exploited in the wild. As there seems to be no patch available, I backported the bump:
+`nixos-20.09` a583a60bec7b57cebb3bf378c24c9fdad936334d
+`nixos-20.03` 3f8fd69df2fc517d8d774b501a20e8562f4d480b
 
-diff --git a/pkgs/applications/graphics/xournalpp/default.nix b/pkgs/applications/graphics/xournalpp/default.nix
-index ba396bfd92c5..da453b426786 100644
---- a/pkgs/applications/graphics/xournalpp/default.nix
-+++ b/pkgs/applications/graphics/xournalpp/default.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xournalpp";
--  version = "1.0.18";
-+  version = "1.0.19";
- 
-   src = fetchFromGitHub {
-     owner = "xournalpp";
-     repo = pname;
-     rev = version;
--    sha256 = "0a9ygbmd4dwgck3k8wsrm2grynqa0adb12wwspzmzvpisbadffjy";
-+    sha256 = "05nx4cmrka6hwdn7r91yy4h46qpa9k7iy9dkgaq3hrkh9z3fxlkq";
-   };
- 
-   nativeBuildInputs = [ cmake gettext pkgconfig wrapGAppsHook ];
-@@ -54,8 +54,8 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Xournal++ is a handwriting Notetaking software with PDF annotation support";
--    homepage    = "https://github.com/xournalpp/xournalpp";
--    license     = licenses.gpl2;
-+    homepage    = "https://xournalpp.github.io/";
-+    license     = licenses.gpl2Plus;
-     maintainers = with maintainers; [ andrew-d sikmir ];
-     platforms   = platforms.linux;
-   };
+Please shout at me if you think this was a bad idea.
