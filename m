@@ -1,33 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] unbound refactor the unit & add systemd support
-Date: Wed, 21 Oct 2020 09:41:43 +0000
-Message-ID: <101218.c713445507@nixpkgs.nixlore.dev>
-In-Reply-To: <101218@nixpkgs.nixlore.dev>
-References: <101218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetype: 2.10.2 -> 2.10.4 (CVE-2020-15999)
+Date: Wed, 21 Oct 2020 09:46:21 +0000
+Message-ID: <101199.c713448203@nixpkgs.nixlore.dev>
+In-Reply-To: <101199@nixpkgs.nixlore.dev>
+References: <101199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101218#issuecomment-713445507
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101199#issuecomment-713448203
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generally I agree with this approach - I'd personally prefer calling the library variant `libunbound`, and `unbound-systemd` `unbound` (like we do with `[lib]pulseaudio`).
-
-However, the test currently fails:
-```
-resolver: must succeed: drill  -t AAAA example.com @localhost
-resolver # Error: error sending query: General LDNS error
-resolver: output:
-error:
-Traceback (most recent call last):
-  File "/nix/store/isl6j0894s1kyp4l9y6wjpnmfdc1f7n5-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 901, in run_tests
-    exec(tests, globals())
-  File "<string>", line 1, in <module>
-  File "<string>", line 31, in <module>
-  File "<string>", line 17, in test
-  File "/nix/store/isl6j0894s1kyp4l9y6wjpnmfdc1f7n5-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 423, in succeed
-    raise Exception(
-Exception: command `drill  -t AAAA example.com @localhost` failed (exit code 1)
-cleaning up
-```
+Cool, it supports building with Meson now: https://sourceforge.net/projects/freetype/files/freetype2/2.10.3/
