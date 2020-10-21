@@ -1,32 +1,36 @@
-From: "nbke" <nbke@users.noreply.github.com>
+From: "Nicolai Kellerer" <nicolai@kellerer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.sqlalchemy: 1.3.19 -> 1.3.20
-Date: Wed, 21 Oct 2020 23:01:16 +0000
-Message-ID: <101295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.sqlalchemy: 1.3.19 -> 1.3.20
+Date: Wed, 21 Oct 2020 23:01:17 +0000
+Message-ID: <101295.patch.b71b55ee17d2@nixpkgs.nixlore.dev>
+In-Reply-To: <101295@nixpkgs.nixlore.dev>
+References: <101295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101295/commits/b71b55ee17d2388f816f8290df3bb6a98050058f
 X-GitHub-Login: nbke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://docs.sqlalchemy.org/en/13/changelog/changelog_13.html#change-1.3.20
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101295
-base-commit: a21e2522f18c0a7761cbd5b641fc27959062e907
+ pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
+index a4cb3bd6d734..05c501a2874f 100644
+--- a/pkgs/development/python-modules/sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy/default.nix
+@@ -6,11 +6,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "SQLAlchemy";
+-  version = "1.3.19";
++  version = "1.3.20";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "3bba2e9fbedb0511769780fe1d63007081008c5c2d7d715e91858c94dbaa260e";
++    sha256 = "18b9am7bsqc4nj3d2h5r93i002apczxfvpfpcqbd6f0385zmrwnj";
+   };
+ 
+   checkInputs = [
