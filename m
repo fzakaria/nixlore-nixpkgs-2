@@ -1,13 +1,13 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/babeld: lock down service
-Date: Wed, 21 Oct 2020 09:40:26 +0000
-Message-ID: <98187.rc509137334@nixpkgs.nixlore.dev>
-In-Reply-To: <98187.rc490964779@nixpkgs.nixlore.dev>
-References: <98187@nixpkgs.nixlore.dev> <98187.rc490964779@nixpkgs.nixlore.dev>
+Date: Wed, 21 Oct 2020 10:24:32 +0000
+Message-ID: <98187.rc509164766@nixpkgs.nixlore.dev>
+In-Reply-To: <98187.rc490962876@nixpkgs.nixlore.dev>
+References: <98187@nixpkgs.nixlore.dev> <98187.rc490962876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98187#discussion_r509137334
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98187#discussion_r509164766
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +      serviceConfig = {
 > +        ExecStart = "${pkgs.babeld}/bin/babeld -c ${configFile} -I /run/babeld/babeld.pid -S /var/lib/babeld/state";
 > +        DeviceAllow = [ "/dev/null" "/dev/urandom" ];
-> +        CapabilityBoundingSet = [ "CAP_NET_ADMIN" ];
 
-mhm okay :/
+Fair enough, I'll drop DeviceAllow completely then.
