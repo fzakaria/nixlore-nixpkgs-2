@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: system.copySystemConfiguration + flake = ThrownError
-Date: Wed, 21 Oct 2020 17:47:43 +0000
-Message-ID: <97252.c713745441@nixpkgs.nixlore.dev>
-In-Reply-To: <97252@nixpkgs.nixlore.dev>
-References: <97252@nixpkgs.nixlore.dev>
+Subject: Re: bazel: update to 3.5.0
+Date: Wed, 21 Oct 2020 22:24:00 +0000
+Message-ID: <97497.c713911366@nixpkgs.nixlore.dev>
+In-Reply-To: <97497@nixpkgs.nixlore.dev>
+References: <97497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97252#issuecomment-713745441
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97497#issuecomment-713911366
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-triaging my issue, I think it's enough that google can find it,
+3.7.0+ / 3.9999 / bazel_git PR https://github.com/NixOS/nixpkgs/pull/101292
