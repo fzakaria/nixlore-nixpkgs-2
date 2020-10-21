@@ -1,15 +1,16 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser doesn't start
-Date: Wed, 21 Oct 2020 12:03:15 +0000
-Message-ID: <101186.c713519523@nixpkgs.nixlore.dev>
-In-Reply-To: <101186@nixpkgs.nixlore.dev>
-References: <101186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Add listFilesRecursive function to filesystem
+Date: Wed, 21 Oct 2020 12:04:08 +0000
+Message-ID: <101096.c713520013@nixpkgs.nixlore.dev>
+In-Reply-To: <101096@nixpkgs.nixlore.dev>
+References: <101096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101186#issuecomment-713519523
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101096#issuecomment-713520013
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running unstable qutebrowser from 20.09 seems to work fine, so the problem could be in a recent mesa update.
+For filtering we can make it accept a `cleanSourceWith` result in addition to paths.
+I had that in mind when reviewing it, but I dismissed it because I couldn't think of a good place to document unimplemented features. I guess I could have suggested an inline comment.
