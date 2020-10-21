@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coq: also install ocaml and findlib
-Date: Wed, 21 Oct 2020 09:07:49 +0000
-Message-ID: <101058.c713425803@nixpkgs.nixlore.dev>
+Date: Wed, 21 Oct 2020 09:10:42 +0000
+Message-ID: <101058.c713427573@nixpkgs.nixlore.dev>
 In-Reply-To: <101058@nixpkgs.nixlore.dev>
 References: <101058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101058#issuecomment-713425803
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101058#issuecomment-713427573
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As this is a fix, should it be ported to 20.09? (I can do it).
+It is a fix, yes, but it introduces a slight incompatibility, so I would say no. (It is easy to workaround the problem anyway.)
