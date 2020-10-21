@@ -1,31 +1,23 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "lostnet" <lostnet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] haskellPackages.hindent: unbreak by fetching more recent source
-Date: Wed, 21 Oct 2020 06:23:46 +0000
-Message-ID: <101082.rc509017447@nixpkgs.nixlore.dev>
-In-Reply-To: <101082.rc508146239@nixpkgs.nixlore.dev>
-References: <101082@nixpkgs.nixlore.dev> <101082.rc508146239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc:8.10.2Binary bootstrap for 8.8 on aarch64 (NixOS#97407)
+Date: Wed, 21 Oct 2020 06:59:41 +0000
+Message-ID: <101214.c713354581@nixpkgs.nixlore.dev>
+In-Reply-To: <101214@nixpkgs.nixlore.dev>
+References: <101214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101082#discussion_r509017447
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101214#issuecomment-713354581
+X-GitHub-Login: lostnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -630,14 +630,21 @@ self: super: {
-> [...]
->    hindent = (overrideCabal super.hindent (drv: {
-> +    # 2020-10-19: needs MonadFail fix, see https://github.com/mihaimaruseac/hindent/issues/570
-> +    src = pkgs.fetchFromGitHub {
-> +      owner = "mihaimaruseac";
-> +      repo = "hindent";
-> +      rev = "085417feebf6f24ec211a05eee6f28c3d7cc1caf";
-> +      sha256 = "0336k34549ni3faz43fp5bpbgx85v6v4fjcincylwggwylfnnill";
-> +    };
+> Does "these versions of ghc" refer to ghc-8.8.4 and ghc-8.10.2? Or are you specifically referring to ghc8_10_2Binary?
 
-Great tip, I tried that but for some reason the downloaded patch from GitHub for the correct range does not work due to a line being changed twice and leading to patch rejections.
+ This refers to ghc-aarch of any current form. I think a bug fixed in 8.10.1 is the cause of the parallelbuilds segv being demonstrated with build time SEGVs in 8.6.5Binary (and non-Binary for me) which is why I trust that binary to back bootstrap over trying to bring a 8.8Binary in.
+ 
+> If they are experimental (and can have race conditions with parallel builds), then maybe we will have more problems than it is worth having Hydra build and distribute them?
 
-I manually fixed the patch and added it to the patches folder.
+I think it is worth having some official ghc release on aarch64, there are plenty of compilers that have bugs but are better than nothing. For 8.8, I hope it has less problems than 8.6.5, but I don't think it will be easy to quantify without some usage. The objection to moving the default to 8.10.2 is [stackage LTS](https://github.com/NixOS/nixpkgs/issues/97407#issuecomment-709357381).
 
-Thanks for the hints!
+I will try to address the comments with code comments. I think the libnuma fix is an example of bit rot caused by no bootstrap, when libnuma was added to fix the 8.10.2Binary, resulting binaries were not tested due to the segv and rts now needs to link libnuma on aarch64 binaries.
