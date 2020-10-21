@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] editorconfig-checker: 2.1.0 -> 2.2.0
-Date: Wed, 21 Oct 2020 00:50:23 +0000
-Message-ID: <101134.merged.1603241423@nixpkgs.nixlore.dev>
-In-Reply-To: <101134@nixpkgs.nixlore.dev>
-References: <101134@nixpkgs.nixlore.dev>
+Subject: Re: Json Query-All fails on MacOS
+Date: Wed, 21 Oct 2020 01:04:10 +0000
+Message-ID: <101094.c713226643@nixpkgs.nixlore.dev>
+In-Reply-To: <101094@nixpkgs.nixlore.dev>
+References: <101094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101134
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101094#issuecomment-713226643
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a920bf43082e35faad01a5cc43d5212dfc3c9f26.
+It's already fixed in unstable and 20.09. The error mentioned it's because you are pointing to the deprecated repository `nixpkgs-channels` https://github.com/NixOS/nixpkgs/issues/99257
