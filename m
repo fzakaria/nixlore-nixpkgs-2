@@ -1,69 +1,39 @@
-From: "makefu" <github@syntax-fehler.de>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pfsshell: init at 1.1.1
-Date: Wed, 21 Oct 2020 11:23:29 +0000
-Message-ID: <101248.patch.41bded79e700@nixpkgs.nixlore.dev>
-In-Reply-To: <101248@nixpkgs.nixlore.dev>
-References: <101248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dhcpcd: if disabled IPv6 don't solicit or accept IPv6
+Date: Wed, 21 Oct 2020 11:26:08 +0000
+Message-ID: <101249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101248/commits/41bded79e7009c4d1b405b8d7c9b635685b36832
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101249
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pfsshell/default.nix | 30 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/tools/misc/pfsshell/default.nix
+###### Motivation for this change
+Don't solicit or accept IPv6 Router Advertisements and DHCPv6 if `networking.enableIPv6 = false`
+And skip this logs:
+```
+dhcpcd[116395]: dev: loaded udev
+dhcpcd[116395]: DUID 00:04:80:ae:ba:...
+dhcpcd[116395]: eno1: IAID 67:...
+dhcpcd[116395]: ipv6_addaddr1: Permission denied
+dhcpcd[116395]: eno1: adding address fe80::21e:...
+```
+###### Things done
 
-diff --git a/pkgs/tools/misc/pfsshell/default.nix b/pkgs/tools/misc/pfsshell/default.nix
-new file mode 100644
-index 000000000000..e941cbd84c79
---- /dev/null
-+++ b/pkgs/tools/misc/pfsshell/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchFromGitHub, meson, ninja }:
-+
-+stdenv.mkDerivation rec {
-+  version = "1.1.1";
-+  pname = "pfsshell";
-+
-+  src = fetchFromGitHub {
-+    owner = "uyjulian";
-+    repo = "pfsshell";
-+    rev = "v${version}";
-+    sha256 = "0cr91al3knsbfim75rzl7rxdsglcc144x0nizn7q4jx5cad3zbn8";
-+  };
-+
-+  nativeBuildInputs = [ meson ninja ];
-+
-+  # Build errors since 1.1.1 when format hardening is enabled:
-+  #   cc1: error: '-Wformat-security' ignored without '-Wformat' [-Werror=format-security]
-+  hardeningDisable = [ "format" ];
-+
-+  meta = with stdenv.lib; {
-+    inherit (src.meta) homepage;
-+    description = "PFS (PlayStation File System) shell for POSIX-based systems";
-+    platforms = platforms.unix;
-+    license = with licenses; [
-+      gpl2Only # the pfsshell software itself
-+      afl20    # APA, PFS, and iomanX libraries which are compiled together with this package
-+    ];
-+    maintainers = with maintainers; [ makefu ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 55e8b830944b..0f6d918621dc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23171,6 +23171,8 @@ in
- 
-   pflask = callPackage ../os-specific/linux/pflask {};
- 
-+  pfsshell = callPackage ../tools/misc/pfsshell { };
-+
-   photoqt = libsForQt5.callPackage ../applications/graphics/photoqt { };
- 
-   photoflare = libsForQt5.callPackage ../applications/graphics/photoflare { };
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101249
+base-commit: aeb67f8bd2635ffb97e28090e7b55c49e82394d7
