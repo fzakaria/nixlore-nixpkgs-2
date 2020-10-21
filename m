@@ -1,25 +1,40 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Add listFilesRecursive function to filesystem
-Date: Wed, 21 Oct 2020 15:44:51 +0000
-Message-ID: <101096.c713671012@nixpkgs.nixlore.dev>
-In-Reply-To: <101096@nixpkgs.nixlore.dev>
-References: <101096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.certmgr: fix systemd test
+Date: Wed, 21 Oct 2020 15:47:39 +0000
+Message-ID: <101260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101096#issuecomment-713671012
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101260
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, it is because you can’t know what is in the result of a build before you build it, but the evaluation is a distinct phase before any building happens.
-> […](#)
-> On Tue, Oct 20, 2020, at 7:28 PM, Farid Zakaria wrote: > Note that: >> This is useful if you want to easily iterate or concatStringsSep the list offiles all found within a directory. (i.e. when constructing Java's CLASSPATH) > sounds likely to create accidental import from derivation. Can you elaborate ? Is it because the returned lists are PATH and not string ? — You are receiving this because you commented. Reply to this email directly, view it on GitHub <[#101096 (comment)](https://github.com/NixOS/nixpkgs/pull/101096#issuecomment-713196586)>, or unsubscribe <https://github.com/notifications/unsubscribe-auth/AAASXLBCFURKPDJXLFJ2FWTSLYMIHANCNFSM4SWYGOPQ>.
+###### Motivation for this change
 
-For anyone curious about @grahamc feedback I wrote a little writeup on it https://fzakaria.com/2020/10/20/nix-parallelism-import-from-derivation.html
+The `nixosTests.certmgr.systemd` test currently fails on `master` and `release-20.09`.
 
-@edolstra I had the same intention as @Infinisil that the filtering can always happen afterwards on the full list.
-Happy to augment it though.
-Funny you mentioned `readTree` since that was my first draft of the function name before renaming it to `recursive` with feedback on this PR to match other parts of nixpkgs (mapAttrsRecursive); so even when trying to align names we fail ;)
+The `nginx` service fails to start, because it can't read the generated certificate file. This happens because `PrivateTmp` is set for the service, which makes the system wide `/tmp` inaccessible.
 
-Happy to make any changes we land on.
+`master` build: https://hydra.nixos.org/build/128741218
+`release-20.09` build: https://hydra.nixos.org/build/128677093
+
+ZHF: #97479
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101260
+base-commit: 46fac2ff10730138f329109368810ada52988ff1
