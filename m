@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] octoprint: miscellaneous maintenance
-Date: Wed, 21 Oct 2020 07:22:22 +0000
-Message-ID: <101238.rc509045453@nixpkgs.nixlore.dev>
-In-Reply-To: <101238.patch.d6a1aff82026@nixpkgs.nixlore.dev>
-References: <101238@nixpkgs.nixlore.dev> <101238.patch.d6a1aff82026@nixpkgs.nixlore.dev>
+Date: Wed, 21 Oct 2020 07:25:02 +0000
+Message-ID: <101238.rc509046984@nixpkgs.nixlore.dev>
+In-Reply-To: <101238.rc509045453@nixpkgs.nixlore.dev>
+References: <101238@nixpkgs.nixlore.dev> <101238.rc509045453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101238#discussion_r509045453
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101238#discussion_r509046984
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      };
 > +
 
-```suggestion
-    };
-```
-
-Edit: The diff should remove theextra new line but it is not really displaying that.
+Fixed, thanks!
