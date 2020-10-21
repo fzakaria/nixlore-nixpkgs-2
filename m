@@ -1,40 +1,31 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.scrapy-fake-useragent: fix license
-Date: Wed, 21 Oct 2020 20:05:50 +0000
-Message-ID: <101278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.scrapy-fake-useragent: fix license
+Date: Wed, 21 Oct 2020 20:05:51 +0000
+Message-ID: <101278.patch.ea3c1403fa72@nixpkgs.nixlore.dev>
+In-Reply-To: <101278@nixpkgs.nixlore.dev>
+References: <101278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101278/commits/ea3c1403fa723d7858c8b49da1064db4d52eb1b1
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-change `meta.license` to `licenses.mit`
-
-###### Motivation for this change
-
-Upstream changed to MIT with alecxe/scrapy-fake-useragent@0ea7614 (so with Version 1.4.0, it seems), but looks like it got overlooked in b5d6f771c2636933757d85aeddc4992dc977bdbe, which entered `master` as part of PR #95609.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-  - [x] `meta.description` is capitalized
-  - [x] `meta.description` doesn't start with the package name
-  - [x] `meta.description` doesn't have a period at the end
-  - [x] `meta.license` is set and fits the upstream license
-  - [ ] `meta.maintainers` is set
-
+which upstream changed to MIT with alecxe/scrapy-fake-useragent@0ea7614
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101278
-base-commit: a3b1b42d32ef0ace52ba0a30dd155f6036b10a38
+ .../python-modules/scrapy-fake-useragent/default.nix            | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/scrapy-fake-useragent/default.nix b/pkgs/development/python-modules/scrapy-fake-useragent/default.nix
+index d3bf05b09655..eae17dff39aa 100644
+--- a/pkgs/development/python-modules/scrapy-fake-useragent/default.nix
++++ b/pkgs/development/python-modules/scrapy-fake-useragent/default.nix
+@@ -16,6 +16,6 @@ buildPythonPackage rec {
+   meta = with stdenv.lib; {
+     description = "Random User-Agent middleware based on fake-useragent";
+     homepage = "https://github.com/alecxe/scrapy-fake-useragent";
+-    license = licenses.bsd3;
++    license = licenses.mit;
+   };
+ }
