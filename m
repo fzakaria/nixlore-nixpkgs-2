@@ -1,27 +1,31 @@
-From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Json Query-All fails on MacOS
-Date: Wed, 21 Oct 2020 22:37:30 +0000
-Message-ID: <101094.c713916412@nixpkgs.nixlore.dev>
-In-Reply-To: <101094@nixpkgs.nixlore.dev>
-References: <101094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xournalpp: 1.0.18 -> 1.0.19
+Date: Wed, 21 Oct 2020 22:41:11 +0000
+Message-ID: <101294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101094#issuecomment-713916412
-X-GitHub-Login: jeff-hykin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101294
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, at a high level I'm not sure how the query system works
+###### Motivation for this change
+[Changelog](https://github.com/xournalpp/xournalpp/releases/tag/1.0.19)
 
-If 
-- every package was represented by a json file (just using a format I'm more familiar with)
-- and there was cli tool that downloaded the .tar.gz and extracted those package-json files (different packages for different queries)
-- if one package was malformed (corrupted json) 
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Couldn't the cli tool still get the info for all the packages that didn't have a problem? @vcunat 
-
-Wouldn't the corrupt package info be corrupt for everyone?
-
-
-I don't understand how serialized package information could be parsed for one OS but not another OS
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101294
+base-commit: af8a48c3c12fc731f96eaa85a4531bea013d13c8
