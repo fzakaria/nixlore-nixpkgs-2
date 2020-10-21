@@ -1,40 +1,36 @@
-From: "Pawel Kruszewski" <kruszewsky@gmail.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] timeular: 3.4.1 -> 3.5.1
-Date: Wed, 21 Oct 2020 07:16:36 +0000
-Message-ID: <101237.patch.1d2b283b0161@nixpkgs.nixlore.dev>
-In-Reply-To: <101237@nixpkgs.nixlore.dev>
-References: <101237@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] octoprint: miscellaneous maintenance
+Date: Wed, 21 Oct 2020 07:17:06 +0000
+Message-ID: <101238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101237/commits/1d2b283b0161ff4bf89a7379597d26c3b0f4cad9
-X-GitHub-Login: ktor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101238
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/timeular/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This is just more misc octoprint maintenance. Basically removing a long-abandoned and now incompatible plugin, and then bumping all other plugins.
 
-diff --git a/pkgs/applications/office/timeular/default.nix b/pkgs/applications/office/timeular/default.nix
-index f0fc5c3738cc..bc6fc3176d8c 100644
---- a/pkgs/applications/office/timeular/default.nix
-+++ b/pkgs/applications/office/timeular/default.nix
-@@ -6,13 +6,15 @@
- }:
- 
- let
--  version = "3.4.1";
-+  version = "3.5.1";
-   pname = "timeular";
-   name = "${pname}-${version}";
-+
-   src = fetchurl {
-     url = "https://s3.amazonaws.com/timeular-desktop-packages/linux/production/Timeular-${version}.AppImage";
--    sha256 = "1s5jjdl1nzq9yd582lqs904yl10mp0s25897zmifmcbw1vz38bar";
-+    sha256 = "1cdc81r901m3b1ns323dbp5skgj6kib63nlyxg20xr1isag883cx";
-   };
-+
-   appimageContents = appimageTools.extractType2 {
-     inherit name src;
-   };
+I also sorted the plugin file, and added a couple plugins I need.
+
+Regardless, it's pretty vanilla stuff.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101238
+base-commit: d95b8c33b4b076305cc3479885ff1cab54ca290c
