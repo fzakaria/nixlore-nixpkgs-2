@@ -1,59 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atlassian-cli: 9.3.0 -> 9.4.0
-Date: Wed, 21 Oct 2020 19:55:47 +0000
-Message-ID: <101277.patch.15c8338975fa@nixpkgs.nixlore.dev>
-In-Reply-To: <101277@nixpkgs.nixlore.dev>
-References: <101277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.scrapy-fake-useragent: fix license
+Date: Wed, 21 Oct 2020 20:05:50 +0000
+Message-ID: <101278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101277/commits/15c8338975fa9b0e488a5342484e49c06a02f06c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101278
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/atlassian-cli/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+change `meta.license` to `licenses.mit`
 
-diff --git a/pkgs/applications/office/atlassian-cli/default.nix b/pkgs/applications/office/atlassian-cli/default.nix
-index 3cc62aa9dc18..1140bb9bee20 100644
---- a/pkgs/applications/office/atlassian-cli/default.nix
-+++ b/pkgs/applications/office/atlassian-cli/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "atlassian-cli";
--  version = "9.3.0";
--  
-+  version = "9.4.0";
-+
-   src = fetchzip {
-     url  = "https://bobswift.atlassian.net/wiki/download/attachments/16285777/${pname}-${version}-distribution.zip";
--    sha256  = "1gsyxkkx04vhp8ii0xbln5h8wa8x3dj6xhh2fyjs4z0bil4hlf06";
-+    sha256  = "091dhjkx7fdn23cj7c4071swncsbmknpvidmmjzhc0355l3p4k2g";
-     extraPostFetch = "chmod go-w $out";
-   };
--  
-+
-   tools = [
-     "agile"
-     "bamboo"
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     "trello"
-     "upm"
-   ];
--  
-+
-   installPhase = ''
-     mkdir -p $out/{bin,share/doc/atlassian-cli}
-     cp -r lib $out/share/java
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-       chmod +x $out/bin/$tool
-     done
-   '';
--  
-+
-   meta = with stdenv.lib; {
-     description = "An integrated family of CLI’s for various Atlassian applications";
-     homepage = "https://bobswift.atlassian.net/wiki/spaces/ACLI/overview";
+###### Motivation for this change
+
+Upstream changed to MIT with alecxe/scrapy-fake-useragent@0ea7614 (so with Version 1.4.0, it seems), but looks like it got overlooked in b5d6f771c2636933757d85aeddc4992dc977bdbe, which entered `master` as part of PR #95609.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+  - [x] `meta.description` is capitalized
+  - [x] `meta.description` doesn't start with the package name
+  - [x] `meta.description` doesn't have a period at the end
+  - [x] `meta.license` is set and fits the upstream license
+  - [ ] `meta.maintainers` is set
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101278
+base-commit: a3b1b42d32ef0ace52ba0a30dd155f6036b10a38
