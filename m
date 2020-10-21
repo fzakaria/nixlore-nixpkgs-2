@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.dask-ml: 1.6.0 -> 1.7.0
-Date: Wed, 21 Oct 2020 03:37:24 +0000
-Message-ID: <100772.c713276644@nixpkgs.nixlore.dev>
-In-Reply-To: <100772@nixpkgs.nixlore.dev>
-References: <100772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rufo (Ruby formatter): init at 0.12.0
+Date: Wed, 21 Oct 2020 04:21:32 +0000
+Message-ID: <100663.rc508980640@nixpkgs.nixlore.dev>
+In-Reply-To: <100663.rc508519313@nixpkgs.nixlore.dev>
+References: <100663@nixpkgs.nixlore.dev> <100663.rc508519313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100772#issuecomment-713276644
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100663#discussion_r508980640
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/tools/rufo/default.nix b/pkgs/development/tools/rufo/default.nix
+> @@ -0,0 +1,16 @@
+> +{ bundlerEnv, bundlerUpdateScript, ruby, lib }:
+> +
+> +bundlerEnv {
 
-https://discourse.nixos.org/t/improve-a-pkgs-tests-for-nixpkgs-update/9530/14
+Yeah, I think `ruby.withPackages` is relatively new and hasn't taken off much yet, based on the [PR discussion](https://github.com/NixOS/nixpkgs/pull/61114).
