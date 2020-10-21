@@ -1,15 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 13.4.1 -> 13.5.0
-Date: Wed, 21 Oct 2020 11:16:31 +0000
-Message-ID: <101175.merged.1603278991@nixpkgs.nixlore.dev>
-In-Reply-To: <101175@nixpkgs.nixlore.dev>
-References: <101175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nanovna-saver: init at 0.3.7
+Date: Wed, 21 Oct 2020 11:17:34 +0000
+Message-ID: <101244.rc509194276@nixpkgs.nixlore.dev>
+In-Reply-To: <101244.patch.2a54c4f95058@nixpkgs.nixlore.dev>
+References: <101244@nixpkgs.nixlore.dev> <101244.patch.2a54c4f95058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101175
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101244#discussion_r509194276
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79b036b7dba3b3881f962c50725aeb875ff44113.
+> diff --git a/pkgs/applications/science/electronics/nanovna-saver/default.nix b/pkgs/applications/science/electronics/nanovna-saver/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  dontWrapGApps = true;
+> +  dontWrapQtApps = true;
+> +
+> +  postFixup = ''
+> +    wrapProgram $out/bin/NanoVNASaver \
+> +      "''${gappsWrapperArgs[@]}" \
+> +      "''${qtWrapperArgs[@]}"
+
+Can you add a comment why this is necessary? For me this is not logical.
