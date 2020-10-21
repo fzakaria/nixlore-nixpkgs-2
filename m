@@ -1,46 +1,17 @@
-From: "tjmcewan" <tjmcewan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microserver: init at 0.1.8
-Date: Wed, 21 Oct 2020 01:20:35 +0000
-Message-ID: <97748.c713231229@nixpkgs.nixlore.dev>
-In-Reply-To: <97748@nixpkgs.nixlore.dev>
-References: <97748@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_adwaita-qt:_dark_theme_for_Qt_applications_doesn=E2=80=99t_?= =?utf-8?q?work_on_NixOS_20.09?=
+Date: Wed, 21 Oct 2020 07:41:31 +0000
+Message-ID: <98009.c713375947@nixpkgs.nixlore.dev>
+In-Reply-To: <98009@nixpkgs.nixlore.dev>
+References: <98009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97748#issuecomment-713231229
-X-GitHub-Login: tjmcewan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98009#issuecomment-713375947
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-does not build for me. :(
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-macOS 10.15.7
-nix 2.3.7
-
-my default.nix file:
-```
-{ pkgs ? import <nixpkgs> { } }:
-
-pkgs.mkShell { buildInputs = [ pkgs.microserver ]; }
-```
-output:
-```
-   Compiling tempfile v3.1.0
-error: linking with `/nix/store/sw7b2gcklaj3iy5ikv7ag163bpry3ivb-clang-wrapper-7.1.0/bin/cc` failed: exit code: 1
-  |
-  = note: "/nix/store/sw7b2gcklaj3iy5ikv7ag163bpry3ivb-clang-wrapper-7.1.0/bin/cc" "-m64" "-L" "/nix/store/3rf1v07d5ikm14532qdwnrd34hnkqd7j-rustc-1.45.2/lib/rustlib/x86_64-apple-darwin/lib" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/build/mime_guess-2441a9ba05aecf8b/build_script_build-2441a9ba05aecf8b.build_script_build.1fverjuu-cgu.0.rcgu.o" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/build/mime_guess-2441a9ba05aecf8b/build_script_build-2441a9ba05aecf8b.build_script_build.1fverjuu-cgu.1.rcgu.o" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/build/mime_guess-2441a9ba05aecf8b/build_script_build-2441a9ba05aecf8b.build_script_build.1fverjuu-cgu.10.rcgu.o" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/build/mime_guess-2441a9ba05aecf8b/build_script_build-2441a9ba05aecf8b.build_script_build.1fverjuu-cgu.11.rcgu.o" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/build/mime_guess-2441a9ba05aecf8b/build_script_build-2441a9ba05aecf8b.build_script_build.1fverjuu-cgu.12.rcgu.o" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/build/mime_guess-2441a9ba05aecf8b/build_script_build-2441a9ba05aecf8b.build_script_build.1fverjuu-cgu.13.rcgu.o" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/build/mime_guess-2441a9ba05aecf8b/build_script_build-2441a9ba05aecf8b.build_script_build.1fverjuu-cgu.14.rcgu.o" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/build/mime_guess-2441a9ba05aecf8b/build_script_build-2441a9ba05aecf8b.build_script_build.1fverjuu-cgu.15.rcgu.o" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/build/mime_guess-2441a9ba05aecf8b/build_script_build-2441a9ba05aecf8b.build_script_build.1fverjuu-cgu.2.rcgu.o" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/build/mime_guess-2441a9ba05aecf8b/build_script_build-2441a9ba05aecf8b.build_script_build.1fverjuu-cgu.3.rcgu.o" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/build/mime_guess-2441a9ba05aecf8b/build_script_build-2441a9ba05aecf8b.build_script_build.1fverjuu-cgu.4.rcgu.o" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/build/mime_guess-2441a9ba05aecf8b/build_script_build-2441a9ba05aecf8b.build_script_build.1fverjuu-cgu.5.rcgu.o" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/build/mime_guess-2441a9ba05aecf8b/build_script_build-2441a9ba05aecf8b.build_script_build.1fverjuu-cgu.6.rcgu.o" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/build/mime_guess-2441a9ba05aecf8b/build_script_build-2441a9ba05aecf8b.build_script_build.1fverjuu-cgu.7.rcgu.o" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/build/mime_guess-2441a9ba05aecf8b/build_script_build-2441a9ba05aecf8b.build_script_build.1fverjuu-cgu.8.rcgu.o" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/build/mime_guess-2441a9ba05aecf8b/build_script_build-2441a9ba05aecf8b.build_script_build.1fverjuu-cgu.9.rcgu.o" "-o" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/build/mime_guess-2441a9ba05aecf8b/build_script_build-2441a9ba05aecf8b" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/build/mime_guess-2441a9ba05aecf8b/build_script_build-2441a9ba05aecf8b.1ip2hky8bm5fz0lz.rcgu.o" "-Wl,-dead_strip" "-nodefaultlibs" "-L" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/deps" "-L" "/nix/store/3rf1v07d5ikm14532qdwnrd34hnkqd7j-rustc-1.45.2/lib/rustlib/x86_64-apple-darwin/lib" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/deps/libphf_codegen-cc10978227834775.rlib" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/deps/libphf_generator-d19ba0836a99459e.rlib" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/deps/librand-c80278d89532d456.rlib" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/deps/librand_xorshift-a9e490ec3e54a30e.rlib" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/deps/librand_pcg-d374910d8ec9fe0d.rlib" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/deps/librand_hc-e7e7024367e450b1.rlib" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/deps/librand_chacha-0e0583ca9ec60169.rlib" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/deps/librand_isaac-c4fe828ee4c345ea.rlib" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/deps/librand_core-3dcf0e027f6ce744.rlib" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/deps/librand_os-9240339bdf4485ee.rlib" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/deps/librand_jitter-0f79a6f6ffdb4a4f.rlib" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/deps/liblibc-07960e5d6c915b82.rlib" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/deps/librand_core-eb1af1b55a172a20.rlib" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/deps/libphf_shared-6e4f8b4b399de620.rlib" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/deps/libunicase-ba4907bed8a636d3.rlib" "/private/var/folders/st/n_jym15x12jc_3pqkqb4t1_40000gn/T/nix-build-microserver-0.1.8.drv-0/source/target/release/deps/libsiphasher-8491031c776c5936.rlib" "/nix/store/3rf1v07d5ikm14532qdwnrd34hnkqd7j-rustc-1.45.2/lib/rustlib/x86_64-apple-darwin/lib/libstd-f900c16b5f7ca499.rlib" "/nix/store/3rf1v07d5ikm14532qdwnrd34hnkqd7j-rustc-1.45.2/lib/rustlib/x86_64-apple-darwin/lib/libpanic_unwind-a7261fee2449241a.rlib" "/nix/store/3rf1v07d5ikm14532qdwnrd34hnkqd7j-rustc-1.45.2/lib/rustlib/x86_64-apple-darwin/lib/libhashbrown-a6401e0a1e6e3dff.rlib" "/nix/store/3rf1v07d5ikm14532qdwnrd34hnkqd7j-rustc-1.45.2/lib/rustlib/x86_64-apple-darwin/lib/librustc_std_workspace_alloc-729ff2cbee9bdc23.rlib" "/nix/store/3rf1v07d5ikm14532qdwnrd34hnkqd7j-rustc-1.45.2/lib/rustlib/x86_64-apple-darwin/lib/libbacktrace-594b043cb032b706.rlib" "/nix/store/3rf1v07d5ikm14532qdwnrd34hnkqd7j-rustc-1.45.2/lib/rustlib/x86_64-apple-darwin/lib/libbacktrace_sys-ad779468bf515a8f.rlib" "/nix/store/3rf1v07d5ikm14532qdwnrd34hnkqd7j-rustc-1.45.2/lib/rustlib/x86_64-apple-darwin/lib/librustc_demangle-de8e9d4775e49d47.rlib" "/nix/store/3rf1v07d5ikm14532qdwnrd34hnkqd7j-rustc-1.45.2/lib/rustlib/x86_64-apple-darwin/lib/libunwind-caa8900842181a36.rlib" "/nix/store/3rf1v07d5ikm14532qdwnrd34hnkqd7j-rustc-1.45.2/lib/rustlib/x86_64-apple-darwin/lib/libcfg_if-115396c89bf540a3.rlib" "/nix/store/3rf1v07d5ikm14532qdwnrd34hnkqd7j-rustc-1.45.2/lib/rustlib/x86_64-apple-darwin/lib/liblibc-3cd5113a65ba2e5e.rlib" "/nix/store/3rf1v07d5ikm14532qdwnrd34hnkqd7j-rustc-1.45.2/lib/rustlib/x86_64-apple-darwin/lib/liballoc-a9b05e1f781b45d0.rlib" "/nix/store/3rf1v07d5ikm14532qdwnrd34hnkqd7j-rustc-1.45.2/lib/rustlib/x86_64-apple-darwin/lib/librustc_std_workspace_core-b883374262ffe063.rlib" "/nix/store/3rf1v07d5ikm14532qdwnrd34hnkqd7j-rustc-1.45.2/lib/rustlib/x86_64-apple-darwin/lib/libcore-5772b503d5985844.rlib" "/nix/store/3rf1v07d5ikm14532qdwnrd34hnkqd7j-rustc-1.45.2/lib/rustlib/x86_64-apple-darwin/lib/libcompiler_builtins-ff0db0c073b4042c.rlib" "-framework" "Security" "-lSystem" "-lresolv" "-lc" "-lm"
-  = note: ld: framework not found Security
-          clang-7: error: linker command failed with exit code 1 (use -v to see invocation)
-
-
-error: aborting due to previous error
-
-error: could not compile `mime_guess`.
-
-To learn more, run the command again with --verbose.
-warning: build failed, waiting for other jobs to finish...
-error: build failed
-builder for '/nix/store/fskac1md3dcf9n1lr59hq4r3hlgvnq0v-microserver-0.1.8.drv' failed with exit code 101
-error: build of '/nix/store/fskac1md3dcf9n1lr59hq4r3hlgvnq0v-microserver-0.1.8.drv' failed
-```
-please let me know if i'm doing something wrong.
+https://discourse.nixos.org/t/infinite-recursion-on-nixos-rebuilt-related-to-lxqt/9551/9
