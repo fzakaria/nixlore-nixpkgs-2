@@ -1,34 +1,34 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pfsshell: init at 1.1.1
-Date: Wed, 21 Oct 2020 11:23:27 +0000
-Message-ID: <101248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] licenses: Add Academic Free License version 2.0
+Date: Wed, 21 Oct 2020 11:23:28 +0000
+Message-ID: <101248.patch.a8de2e3fb51e@nixpkgs.nixlore.dev>
+In-Reply-To: <101248@nixpkgs.nixlore.dev>
+References: <101248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101248/commits/a8de2e3fb51ee88e529a437f365d6dc89db62911
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-init pfsshell, which is being used in the tutorial for https://nixos.wiki/wiki/Playstation2
-#79142
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101248
-base-commit: 1917e6fd9e793f8279c8e3b5e03b13355bbb3784
+ lib/licenses.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 850de29e7d13..6e7cd62515c1 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -18,6 +18,11 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
+     fullName = "Abstyles License";
+   };
+ 
++  afl20 = spdx {
++    spdxId = "AFL-2.0";
++    fullName = "Academic Free License v2.0";
++  };
++
+   afl21 = spdx {
+     spdxId = "AFL-2.1";
+     fullName = "Academic Free License v2.1";
