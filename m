@@ -1,97 +1,45 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.certmgr: fix systemd test
-Date: Wed, 21 Oct 2020 15:47:40 +0000
-Message-ID: <101260.patch.394e46836eb4@nixpkgs.nixlore.dev>
-In-Reply-To: <101260@nixpkgs.nixlore.dev>
-References: <101260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fmt: 6.2.1 -> 7.0.3
+Date: Wed, 21 Oct 2020 15:51:38 +0000
+Message-ID: <101251.c713675447@nixpkgs.nixlore.dev>
+In-Reply-To: <101251@nixpkgs.nixlore.dev>
+References: <101251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101260/commits/394e46836eb4993b2f8b526a7a1472ff029f98e2
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101251#issuecomment-713675447
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nginx fails to start, because it can't read the certificate file. This
-happens because PrivateTmp is set for the service, which makes the
-system wide /tmp inaccessible.
----
- nixos/tests/certmgr.nix | 30 +++++++++++++++++-------------
- 1 file changed, 17 insertions(+), 13 deletions(-)
+Result of `nixpkgs-review pr 101251` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/tests/certmgr.nix b/nixos/tests/certmgr.nix
-index ef32f54400e3..8f5b89487793 100644
---- a/nixos/tests/certmgr.nix
-+++ b/nixos/tests/certmgr.nix
-@@ -11,7 +11,7 @@ let
-       file = {
-         group = "nginx";
-         owner = "nginx";
--        path = "/tmp/${host}-ca.pem";
-+        path = "/var/ssl/${host}-ca.pem";
-       };
-       label = "www_ca";
-       profile = "three-month";
-@@ -20,13 +20,13 @@ let
-     certificate = {
-       group = "nginx";
-       owner = "nginx";
--      path = "/tmp/${host}-cert.pem";
-+      path = "/var/ssl/${host}-cert.pem";
-     };
-     private_key = {
-       group = "nginx";
-       mode = "0600";
-       owner = "nginx";
--      path = "/tmp/${host}-key.pem";
-+      path = "/var/ssl/${host}-key.pem";
-     };
-     request = {
-       CN = host;
-@@ -57,6 +57,8 @@ let
-         services.cfssl.enable = true;
-         systemd.services.cfssl.after = [ "cfssl-init.service" "networking.target" ];
- 
-+        systemd.tmpfiles.rules = [ "d /var/ssl 777 root root" ];
-+
-         systemd.services.cfssl-init = {
-           description = "Initialize the cfssl CA";
-           wantedBy    = [ "multi-user.target" ];
-@@ -87,8 +89,8 @@ let
-           enable = true;
-           virtualHosts = lib.mkMerge (map (host: {
-             ${host} = {
--              sslCertificate = "/tmp/${host}-cert.pem";
--              sslCertificateKey = "/tmp/${host}-key.pem";
-+              sslCertificate = "/var/ssl/${host}-cert.pem";
-+              sslCertificateKey = "/var/ssl/${host}-key.pem";
-               extraConfig = ''
-                 ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
-               '';
-@@ -124,16 +126,18 @@ in
-     };
-     testScript = ''
-       machine.wait_for_unit("cfssl.service")
--      machine.wait_until_succeeds("ls /tmp/decl.example.org-ca.pem")
--      machine.wait_until_succeeds("ls /tmp/decl.example.org-key.pem")
--      machine.wait_until_succeeds("ls /tmp/decl.example.org-cert.pem")
--      machine.wait_until_succeeds("ls /tmp/imp.example.org-ca.pem")
--      machine.wait_until_succeeds("ls /tmp/imp.example.org-key.pem")
--      machine.wait_until_succeeds("ls /tmp/imp.example.org-cert.pem")
-+      machine.wait_until_succeeds("ls /var/ssl/decl.example.org-ca.pem")
-+      machine.wait_until_succeeds("ls /var/ssl/decl.example.org-key.pem")
-+      machine.wait_until_succeeds("ls /var/ssl/decl.example.org-cert.pem")
-+      machine.wait_until_succeeds("ls /var/ssl/imp.example.org-ca.pem")
-+      machine.wait_until_succeeds("ls /var/ssl/imp.example.org-key.pem")
-+      machine.wait_until_succeeds("ls /var/ssl/imp.example.org-cert.pem")
-       machine.wait_for_unit("nginx.service")
-       assert 1 < int(machine.succeed('journalctl -u nginx | grep "Starting Nginx" | wc -l'))
--      machine.succeed("curl --cacert /tmp/imp.example.org-ca.pem https://imp.example.org")
--      machine.succeed("curl --cacert /tmp/decl.example.org-ca.pem https://decl.example.org")
-+      machine.succeed("curl --cacert /var/ssl/imp.example.org-ca.pem https://imp.example.org")
-+      machine.succeed(
-+          "curl --cacert /var/ssl/decl.example.org-ca.pem https://decl.example.org"
-+      )
-     '';
-   };
- 
+  2 packages failed to build:
+
+- gerbera
+- waybar
+
+  22 packages built:
+
+- adlplug
+- d-seams
+- fmt
+- kodi
+- kodi-gbm
+- kodi-wayland
+- kodiGBM
+- kodiPlain (kodiPlugins.kodi)
+- kodiPlainWayland
+- kodiPlugins.inputstream-adaptive
+- kodiPlugins.joystick
+- kodiPlugins.kodi-platform
+- kodiPlugins.pvr-hdhomerun
+- kodiPlugins.pvr-hts
+- kodiPlugins.pvr-iptvsimple
+- kodiPlugins.steam-controller
+- kodiPlugins.vfs-libarchive
+- kodiPlugins.vfs-sftp
+- mkvtoolnix
+- mkvtoolnix-cli
+- mpvScripts.convert
+- opnplug
