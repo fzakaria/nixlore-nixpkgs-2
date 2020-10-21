@@ -1,15 +1,25 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] libreoffice-qt: fix compilation
-Date: Wed, 21 Oct 2020 11:55:13 +0000
-Message-ID: <101020.merged.1603281313@nixpkgs.nixlore.dev>
-In-Reply-To: <101020@nixpkgs.nixlore.dev>
-References: <101020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] singularity: 3.6.2 -> 3.6.4
+Date: Wed, 21 Oct 2020 11:56:28 +0000
+Message-ID: <100896.rc509216398@nixpkgs.nixlore.dev>
+In-Reply-To: <100896.patch.7aa0ff7dfd3b@nixpkgs.nixlore.dev>
+References: <100896@nixpkgs.nixlore.dev> <100896.patch.7aa0ff7dfd3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100896#discussion_r509216398
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as ddf80b09c35e3c37de0914706e46e4ca7842de71.
+> diff --git a/pkgs/applications/virtualization/singularity/default.nix b/pkgs/applications/virtualization/singularity/default.nix
+> @@ -18,11 +18,11 @@ with lib;
+>  
+>  buildGoPackage rec {
+>    pname = "singularity";
+> -  version = "3.6.2";
+> +  version = "3.6.4";
+>  
+>    src = fetchurl {
+
+Just out of for curiousity, can it be downloaded via fetchFromGitHub?
