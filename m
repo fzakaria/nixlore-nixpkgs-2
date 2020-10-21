@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jenkins: switch to openjdk11 as openjdk14 is not supported
-Date: Mon, 19 Oct 2020 17:50:21 +0000
-Message-ID: <99541.merged.1603129821@nixpkgs.nixlore.dev>
-In-Reply-To: <99541@nixpkgs.nixlore.dev>
-References: <99541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rbutil: init at 1.4.1
+Date: Wed, 21 Oct 2020 10:21:52 +0000
+Message-ID: <99547.c713468182@nixpkgs.nixlore.dev>
+In-Reply-To: <99547@nixpkgs.nixlore.dev>
+References: <99547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99541
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99547#issuecomment-713468182
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46bd18fff6d4693c901f3e18447abf211ed6a5d0.
+@GrahamcOfBorg build rbutil
