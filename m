@@ -1,27 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wheelsandmetal" <wheelsandmetal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nanovna-saver: init at 0.3.7
-Date: Wed, 21 Oct 2020 11:17:34 +0000
-Message-ID: <101244.rc509194276@nixpkgs.nixlore.dev>
-In-Reply-To: <101244.patch.2a54c4f95058@nixpkgs.nixlore.dev>
-References: <101244@nixpkgs.nixlore.dev> <101244.patch.2a54c4f95058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nuraft: init at 1.1.2
+Date: Wed, 21 Oct 2020 11:20:19 +0000
+Message-ID: <101247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101244#discussion_r509194276
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101247
+X-GitHub-Login: wheelsandmetal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/nanovna-saver/default.nix b/pkgs/applications/science/electronics/nanovna-saver/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +  dontWrapGApps = true;
-> +  dontWrapQtApps = true;
-> +
-> +  postFixup = ''
-> +    wrapProgram $out/bin/NanoVNASaver \
-> +      "''${gappsWrapperArgs[@]}" \
-> +      "''${qtWrapperArgs[@]}"
+###### Motivation for this change
+Add nuraft lib
 
-Can you add a comment why this is necessary? For me this is not logical.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101247
+base-commit: 019fa5f6086b2744c5c0f3ce6a756f9a8aa70e74
