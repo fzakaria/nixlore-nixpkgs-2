@@ -1,15 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia driver is not ready for Linux 5.9
-Date: Wed, 21 Oct 2020 21:33:14 +0000
-Message-ID: <101259.c713890129@nixpkgs.nixlore.dev>
-In-Reply-To: <101259@nixpkgs.nixlore.dev>
-References: <101259@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.safepass:_2.0_=E2=86=92_3.0?=
+Date: Wed, 21 Oct 2020 21:34:07 +0000
+Message-ID: <101209.c713890503@nixpkgs.nixlore.dev>
+In-Reply-To: <101209@nixpkgs.nixlore.dev>
+References: <101209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101259#issuecomment-713890129
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101209#issuecomment-713890503
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works fine for general daily use, anything that uses nvidia-uvm is dead though. There are ways to make nvidia-uvm work but they won't be included into the repository.
+Merged into 20.09 as e3efb20e98bfeeb7e688a334f92db2698ec79958
