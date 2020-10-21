@@ -1,84 +1,81 @@
-From: "Felix Tenley" <dev@felschr.com>
+From: "Nick Braga" <nick.braga@bookbub.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mosquitto: add passwordFile and hashedPasswordFile options
+Subject: [PATCH 1/1] ssm-session-manager-plugin: add support for x86_64-darwin
 Date: Wed, 21 Oct 2020 16:36:07 +0000
-Message-ID: <101261.patch.30b1d77f1563@nixpkgs.nixlore.dev>
-In-Reply-To: <101261@nixpkgs.nixlore.dev>
-References: <101261@nixpkgs.nixlore.dev>
+Message-ID: <101262.patch.f4ed4a324d09@nixpkgs.nixlore.dev>
+In-Reply-To: <101262@nixpkgs.nixlore.dev>
+References: <101262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101261/commits/30b1d77f15634bb7574edf33087cd80f4e85a245
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101262/commits/f4ed4a324d09d524ccf1e96c701bec64b493307a
+X-GitHub-Login: nbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/mosquitto.nix | 36 +++++++++++++++++--
- 1 file changed, 34 insertions(+), 2 deletions(-)
+ .../ssm-session-manager-plugin/default.nix    | 40 ++++++++++++++-----
+ 1 file changed, 29 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/modules/services/networking/mosquitto.nix b/nixos/modules/services/networking/mosquitto.nix
-index d2feb93e2b72..4a85b3956dae 100644
---- a/nixos/modules/services/networking/mosquitto.nix
-+++ b/nixos/modules/services/networking/mosquitto.nix
-@@ -123,12 +123,33 @@ in
-               '';
-             };
+diff --git a/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix b/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix
+index 7c948fbcdfc7..eaa748a817e2 100644
+--- a/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix
++++ b/pkgs/applications/networking/cluster/ssm-session-manager-plugin/default.nix
+@@ -1,29 +1,47 @@
+-{ stdenv, lib, fetchurl, autoPatchelfHook, dpkg, awscli }:
++{ stdenv, lib, fetchurl, fetchzip, autoPatchelfHook, dpkg, awscli }:
+ stdenv.mkDerivation rec {
+   pname = "ssm-session-manager-plugin";
+   version = "1.1.61.0";
  
-+            passwordFile = mkOption {
-+              type = with types; uniq (nullOr str);
-+              example = "/path/to/file";
-+              default = null;
-+              description = ''
-+                Specifies the path to a file containing the
-+                clear text password for the MQTT user.
-+              '';
-+            };
+-  src = fetchurl {
+-    url =
+-      "https://s3.amazonaws.com/session-manager-downloads/plugin/${version}/ubuntu_64bit/session-manager-plugin.deb";
+-    sha256 = "0z59irrpwhjjhn379454xyraqs590hij2n6n6k25w5hh8ak7imfl";
+-  };
++  base_url = "https://s3.amazonaws.com/session-manager-downloads/plugin";
 +
-             hashedPassword = mkOption {
-               type = with types; uniq (nullOr str);
-               default = null;
-               description = ''
-                 Specifies the hashed password for the MQTT User.
--                <option>hashedPassword</option> overrides <option>password</option>.
-+                To generate hashed password install <literal>mosquitto</literal>
-+                package and use <literal>mosquitto_passwd</literal>.
-+              '';
-+            };
-+
-+            hashedPasswordFile = mkOption {
-+              type = with types; uniq (nullOr str);
-+              example = "/path/to/file";
-+              default = null;
-+              description = ''
-+                Specifies the path to a file containing the
-+                hashed password for the MQTT user.
-                 To generate hashed password install <literal>mosquitto</literal>
-                 package and use <literal>mosquitto_passwd</literal>.
-               '';
-@@ -190,6 +211,13 @@ in
++  src = if stdenv.isDarwin then
++    fetchzip rec {
++      name = "sessionmanager-bundle.zip";
++      url = "${base_url}/${version}/mac/${name}";
++      sha256 = "0i5kc9wkn3dv4jbkbmjqf4w581i2n2sfqi42gm3vq28i7dwf0axz";
++    }
++  else
++    fetchurl {
++      url = "${base_url}/${version}/ubuntu_64bit/session-manager-plugin.deb";
++      sha256 = "0z59irrpwhjjhn379454xyraqs590hij2n6n6k25w5hh8ak7imfl";
++    };
  
-   config = mkIf cfg.enable {
+-  nativeBuildInputs = [ autoPatchelfHook dpkg ];
++  nativeBuildInputs = stdenv.lib.optionals stdenv.hostPlatform.isLinux [
++    autoPatchelfHook
++    dpkg
++  ];
  
-+    assertions = mapAttrsToList (name: cfg: {
-+      assertion = length (filter (s: s != null) (with cfg; [
-+        password passwordFile hashedPassword hashedPasswordFile
-+      ])) <= 1;
-+      message = "Cannot set more than one password option";
-+    }) cfg.users;
-+
-     systemd.services.mosquitto = {
-       description = "Mosquitto MQTT Broker Daemon";
-       wantedBy = [ "multi-user.target" ];
-@@ -210,7 +238,11 @@ in
-         touch ${cfg.dataDir}/passwd
-       '' + concatStringsSep "\n" (
-         mapAttrsToList (n: c:
--          if c.hashedPassword != null then
-+          if c.hashedPasswordFile != null then
-+            "echo '${n}:'$(cat '${c.hashedPasswordFile}') >> ${cfg.dataDir}/passwd"
-+          else if c.passwordFile != null then
-+            "${pkgs.mosquitto}/bin/mosquitto_passwd -b ${cfg.dataDir}/passwd ${n} $(cat '${c.passwordFile}')"
-+          else if c.hashedPassword != null then
-             "echo '${n}:${c.hashedPassword}' >> ${cfg.dataDir}/passwd"
-           else optionalString (c.password != null)
-             "${pkgs.mosquitto}/bin/mosquitto_passwd -b ${cfg.dataDir}/passwd ${n} '${c.password}'"
+   buildInputs = [ awscli ];
+ 
+-  unpackPhase = "dpkg-deb -x $src .";
++  unpackPhase = stdenv.lib.optionalString stdenv.hostPlatform.isLinux ''
++    dpkg-deb -x $src .
++  '';
+ 
+-  installPhase =
+-    "install -m755 -D usr/local/sessionmanagerplugin/bin/session-manager-plugin $out/bin/session-manager-plugin";
++  installPhase = if stdenv.isDarwin then ''
++    ./install -i $out -b $out/bin/${pname}
++    addToSearchPath _PATH $out/bin
++  '' else ''
++    install -m755 -D usr/local/sessionmanagerplugin/bin/session-manager-plugin $out/bin/session-manager-plugin
++  '';
+ 
+   meta = with lib; {
+     homepage =
+       "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-install-plugin.html";
+     description = "Amazon SSM Session Manager Plugin";
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" ];
+     license = licenses.unfree;
++    changelog = "https://docs.aws.amazon.com/systems-manager/${version}/userguide/session-manager-working-with-install-plugin.html#plugin-version-history";
+     maintainers = with maintainers; [ mbaillie ];
+   };
+ }
