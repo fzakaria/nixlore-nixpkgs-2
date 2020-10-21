@@ -1,19 +1,32 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "nbke" <nbke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetype: 2.10.2 -> 2.10.4 (CVE-2020-15999)
-Date: Wed, 21 Oct 2020 22:56:23 +0000
-Message-ID: <101199.c713926374@nixpkgs.nixlore.dev>
-In-Reply-To: <101199@nixpkgs.nixlore.dev>
-References: <101199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.sqlalchemy: 1.3.19 -> 1.3.20
+Date: Wed, 21 Oct 2020 23:01:16 +0000
+Message-ID: <101295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101199#issuecomment-713926374
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101295
+X-GitHub-Login: nbke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Qutebrowser dev [says](https://lists.schokokeks.org/pipermail/qutebrowser/2020-October/000813.html) that CVE-2020-15999 is already exploited in the wild. As there seems to be no patch available, I backported the bump:
-`nixos-20.09` a583a60bec7b57cebb3bf378c24c9fdad936334d
-`nixos-20.03` 3f8fd69df2fc517d8d774b501a20e8562f4d480b
+###### Motivation for this change
+https://docs.sqlalchemy.org/en/13/changelog/changelog_13.html#change-1.3.20
 
-Please shout at me if you think this was a bad idea.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101295
+base-commit: a21e2522f18c0a7761cbd5b641fc27959062e907
