@@ -1,43 +1,31 @@
-From: "gravndal" <gravndal@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xserver fails to start with fonts.fontDir.enable = true;
-Date: Wed, 21 Oct 2020 12:09:48 +0000
-Message-ID: <101196.c713523098@nixpkgs.nixlore.dev>
-In-Reply-To: <101196@nixpkgs.nixlore.dev>
-References: <101196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skypeforlinux: 8.64.0.81 -> 8.65.0.78
+Date: Wed, 21 Oct 2020 12:12:57 +0000
+Message-ID: <101250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101196#issuecomment-713523098
-X-GitHub-Login: gravndal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101250
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing on master (with #101246 applied): As stated in the op, no, with the default fonts enabled this does not happen as then fonts.fonts include xorg.fontmiscmisc (which contains the font X is having trouble finding).
+###### Motivation for this change
 
-It similarly doesn't happen if you change fonts to:
-```
-  fonts = {
-    fonts = with pkgs; [
-      xorg.fontmiscmisc      
-      terminus_font
-    ];
+###### Things done
 
-    enableDefaultFonts = false;
-    fontDir.enable = true;
-  };
-```
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-What's odd to me is that this will work:
-```
-  fonts = {
-    fonts = with pkgs; [
-     liberation_ttf
-    ];
-
-    enableDefaultFonts = false;
-    fontDir.enable = true;
-  };
-```
-Or if terminus_font is replaced with tamsyn (another pcf.gz bitmap font).
-
-Both of which also, much like https://github.com/NixOS/nixpkgs/issues/101196#issuecomment-713507917, results in a fontDir lacking fixed (9x18-ISO8859-1.pcf.gz according to fc-match)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101250
+base-commit: aeb67f8bd2635ffb97e28090e7b55c49e82394d7
