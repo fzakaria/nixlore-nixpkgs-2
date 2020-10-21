@@ -1,15 +1,17 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubespy: 0.5.1 -> 0.6.0
-Date: Wed, 21 Oct 2020 00:39:51 +0000
-Message-ID: <101004.r513229840@nixpkgs.nixlore.dev>
-In-Reply-To: <101004@nixpkgs.nixlore.dev>
-References: <101004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.dask-ml: 1.6.0 -> 1.7.0
+Date: Wed, 21 Oct 2020 03:37:24 +0000
+Message-ID: <100772.c713276644@nixpkgs.nixlore.dev>
+In-Reply-To: <100772@nixpkgs.nixlore.dev>
+References: <100772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101004#pullrequestreview-513229840
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100772#issuecomment-713276644
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/improve-a-pkgs-tests-for-nixpkgs-update/9530/14
