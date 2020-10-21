@@ -1,15 +1,33 @@
-From: "EmilioPeJu" <EmilioPeJu@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xserver fails to start with fonts.fontDir.enable = true;
-Date: Wed, 21 Oct 2020 09:16:14 +0000
-Message-ID: <101196.c713430770@nixpkgs.nixlore.dev>
-In-Reply-To: <101196@nixpkgs.nixlore.dev>
-References: <101196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] unbound refactor the unit & add systemd support
+Date: Wed, 21 Oct 2020 09:41:43 +0000
+Message-ID: <101218.c713445507@nixpkgs.nixlore.dev>
+In-Reply-To: <101218@nixpkgs.nixlore.dev>
+References: <101218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101196#issuecomment-713430770
-X-GitHub-Login: EmilioPeJu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101218#issuecomment-713445507
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just let you know that I tested this with startx and I didn't have this problem, Could you please show your `.xinitrc` and the relevant part in `~/.xorg.log`?
+Generally I agree with this approach - I'd personally prefer calling the library variant `libunbound`, and `unbound-systemd` `unbound` (like we do with `[lib]pulseaudio`).
+
+However, the test currently fails:
+```
+resolver: must succeed: drill  -t AAAA example.com @localhost
+resolver # Error: error sending query: General LDNS error
+resolver: output:
+error:
+Traceback (most recent call last):
+  File "/nix/store/isl6j0894s1kyp4l9y6wjpnmfdc1f7n5-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 901, in run_tests
+    exec(tests, globals())
+  File "<string>", line 1, in <module>
+  File "<string>", line 31, in <module>
+  File "<string>", line 17, in test
+  File "/nix/store/isl6j0894s1kyp4l9y6wjpnmfdc1f7n5-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 423, in succeed
+    raise Exception(
+Exception: command `drill  -t AAAA example.com @localhost` failed (exit code 1)
+cleaning up
+```
