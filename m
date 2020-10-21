@@ -1,33 +1,36 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix kdeconnect
-Date: Wed, 21 Oct 2020 18:46:38 +0000
-Message-ID: <101272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kdeconnect: Use Qt 5.12
+Date: Wed, 21 Oct 2020 18:46:39 +0000
+Message-ID: <101272.patch.fa08ce096ef9@nixpkgs.nixlore.dev>
+In-Reply-To: <101272@nixpkgs.nixlore.dev>
+References: <101272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101272/commits/fa08ce096ef911f18b7a222f7e2389ecad1bc392
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Fixes #99951.
 
-Fixes #99951. Also bumps kdeconnect to 20.08.2 to fix an incorrect MIME type.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+  $ kdeconnect-app
+  Cannot mix incompatible Qt library (5.12.7) with this library (5.15.0)
+  Aborted (core dumped)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101272
-base-commit: 278d8641c8da8cea2fa506e7a887d887ba38b14c
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9534a53d612b..554aed1990ee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21596,7 +21596,7 @@ in
+ 
+   k4dirstat = libsForQt5.callPackage ../applications/misc/k4dirstat { };
+ 
+-  kdeconnect = libsForQt5.callPackage ../applications/misc/kdeconnect { };
++  kdeconnect = libsForQt512.callPackage ../applications/misc/kdeconnect { };
+ 
+   inherit (kdeFrameworks) kdesu;
+ 
