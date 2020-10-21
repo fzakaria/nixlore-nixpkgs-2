@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numix-solarized-gtk-theme: 20180913 -> 20200910
-Date: Wed, 21 Oct 2020 02:01:44 +0000
-Message-ID: <101075.merged.1603245704@nixpkgs.nixlore.dev>
-In-Reply-To: <101075@nixpkgs.nixlore.dev>
-References: <101075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] r-ryantm: first aid kit
+Date: Wed, 21 Oct 2020 02:05:32 +0000
+Message-ID: <101228.c713244694@nixpkgs.nixlore.dev>
+In-Reply-To: <101228@nixpkgs.nixlore.dev>
+References: <101228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101075
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101228#issuecomment-713244694
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b542b692e899eea946b670bf6090b12d714c2ba4.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/improve-a-pkgs-tests-for-nixpkgs-update/9530/1
