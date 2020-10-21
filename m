@@ -1,15 +1,15 @@
-From: "marcus7070" <marcus7070@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cq-editor: update to Spyder 4 and Python 3.8
-Date: Wed, 21 Oct 2020 00:36:27 +0000
-Message-ID: <100126.closed.1603240587@nixpkgs.nixlore.dev>
-In-Reply-To: <100126@nixpkgs.nixlore.dev>
-References: <100126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: move fixDarwinDylibNames to nativeBuildInputs
+Date: Wed, 21 Oct 2020 04:38:29 +0000
+Message-ID: <100388.c713297691@nixpkgs.nixlore.dev>
+In-Reply-To: <100388@nixpkgs.nixlore.dev>
+References: <100388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100126
-X-GitHub-Login: marcus7070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100388#issuecomment-713297691
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Rebased!
