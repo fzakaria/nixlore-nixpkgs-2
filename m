@@ -1,54 +1,33 @@
-From: "Imran Hossain" <contact@imranhossa.in>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.mkdx: init at 2020-10-12
-Date: Wed, 21 Oct 2020 04:38:54 +0000
-Message-ID: <101232.patch.07e49512aa1b@nixpkgs.nixlore.dev>
-In-Reply-To: <101232@nixpkgs.nixlore.dev>
-References: <101232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] klibc: fix cross-compilation
+Date: Wed, 21 Oct 2020 05:13:43 +0000
+Message-ID: <101233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101232/commits/07e49512aa1bea7730ebca10aa4a50a33cae34cd
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101233
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+Tested `pkgsCross.armv7l-hf-multiplatform.klibc`
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 14c05727e9c2..71ddc969a6f0 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2014,6 +2014,18 @@ let
-     meta.homepage = "https://github.com/vim-scripts/mayansmoke/";
-   };
- 
-+  mkdx = buildVimPluginFrom2Nix {
-+    pname = "mkdx";
-+    version = "2020-10-12";
-+    src = fetchFromGitHub {
-+      owner = "SidOfc";
-+      repo = "mkdx";
-+      rev = "65f343251d99c20db9f22e9c836b709f249129f6";
-+      sha256 = "06xz12h87wkcpn2w22k6m7gxshk5x75hg8ql9cmja89v0birsn0f";
-+    };
-+    meta.homepage = "https://github.com/SidOfc/mkdx/";
-+  };
-+
-   molokai = buildVimPluginFrom2Nix {
-     pname = "molokai";
-     version = "2015-11-11";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 2b1d6337f665..08c33093eff9 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -463,6 +463,7 @@ Shougo/vimproc.vim
- Shougo/vimshell.vim
- shumphrey/fugitive-gitlab.vim
- sickill/vim-pasta
-+SidOfc/mkdx
- simnalamburt/vim-mundo
- SirVer/ultisnips
- sjl/gundo.vim
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101233
+base-commit: 40e9a2340ab6b322f1aaf902f5c6cd0bf13667c6
