@@ -1,50 +1,31 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] octoprint.python.pkgs.bedlevelvisualizer: init at 0.1.15
-Date: Wed, 21 Oct 2020 07:17:19 +0000
-Message-ID: <101238.patch.d6a1aff82026@nixpkgs.nixlore.dev>
-In-Reply-To: <101238@nixpkgs.nixlore.dev>
-References: <101238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] octoprint: miscellaneous maintenance
+Date: Wed, 21 Oct 2020 07:22:22 +0000
+Message-ID: <101238.rc509045453@nixpkgs.nixlore.dev>
+In-Reply-To: <101238.patch.d6a1aff82026@nixpkgs.nixlore.dev>
+References: <101238@nixpkgs.nixlore.dev> <101238.patch.d6a1aff82026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101238/commits/d6a1aff820261eba7e84a2468f4cd415fc2631e5
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101238#discussion_r509045453
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/octoprint/plugins.nix | 21 ++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+> diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
+> @@ -13,132 +13,148 @@ self: super: let
+> [...]
+> -      license = licenses.gpl3;
+> -      maintainers = with maintainers; [ abbradar ];
+> +      description = "Displays 3D mesh of bed topography report";
+> +      homepage = "https://github.com/jneilliii/OctoPrint-BedLevelVisualizer";
+> +      license = licenses.agpl3;
+> +      maintainers = with maintainers; [ lovesegfault ];
+>      };
+> +
 
-diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
-index c258d8bbf3ad..366b3866dfd5 100644
---- a/pkgs/applications/misc/octoprint/plugins.nix
-+++ b/pkgs/applications/misc/octoprint/plugins.nix
-@@ -31,6 +31,27 @@ in {
-     };
-   };
- 
-+  bedlevelvisualizer = buildPlugin rec {
-+    pname = "BedLevelVisualizer";
-+    version = "0.1.15";
-+
-+    src = fetchFromGitHub {
-+      owner = "jneilliii";
-+      repo = "OctoPrint-${pname}";
-+      rev = version;
-+      sha256 = "1bq39fnarnpk8phxfbpx6l4n9anf358z1cgid5r89nadmn2a0cny";
-+    };
-+
-+    propagatedBuildInputs = with super; [ numpy ];
-+
-+    meta = with stdenv.lib; {
-+      description = "Displays 3D mesh of bed topography report";
-+      homepage = "https://github.com/jneilliii/OctoPrint-BedLevelVisualizer";
-+      license = licenses.agpl3;
-+      maintainers = with maintainers; [ lovesegfault ];
-+    };
-+  };
-+
-   curaenginelegacy = buildPlugin rec {
-     pname = "CuraEngineLegacy";
-     version = "1.1.1";
+```suggestion
+    };
+```
+
+Edit: The diff should remove theextra new line but it is not really displaying that.
