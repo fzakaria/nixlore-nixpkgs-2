@@ -1,30 +1,42 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix builds of my packages w/glibc-2.32
-Date: Wed, 21 Oct 2020 17:39:00 +0000
-Message-ID: <101240.c713740725@nixpkgs.nixlore.dev>
-In-Reply-To: <101240@nixpkgs.nixlore.dev>
-References: <101240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] wrap neovim but without its configuration file
+Date: Wed, 21 Oct 2020 17:44:23 +0000
+Message-ID: <101265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101240#issuecomment-713740725
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101265
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`openxray` seems fine now, `cdesktopenv` breaks with the following error:
 
-```
-cde> /nix/store/hiwz81i1g3fn3p0acjs042a4h5fri6dh-binutils-2.31.1/bin/ld: ./ksh93/lib/libast.a(fmterror.o): in function `fmterror':
-cde> /build/cde-2.3.2/programs/dtksh/ksh93/src/lib/libast/string/fmterror.c:102: undefined reference to `sys_nerr'
-cde> /nix/store/hiwz81i1g3fn3p0acjs042a4h5fri6dh-binutils-2.31.1/bin/ld: /build/cde-2.3.2/programs/dtksh/ksh93/src/lib/libast/string/fmterror.c:102: undefined reference to `sys_errlist'
-cde> collect2: error: ld returned 1 exit status
-cde> make[3]: *** [Makefile:793: dtksh] Error 1
-cde> make[3]: Leaving directory '/build/cde-2.3.2/programs/dtksh'
-cde> make[2]: *** [Makefile:737: all] Error 2
-cde> make[2]: Leaving directory '/build/cde-2.3.2/programs'
-cde> make[1]: *** [xmakefile:734: all] Error 2
-cde> make[1]: Leaving directory '/build/cde-2.3.2'
-cde> make: *** [Makefile:61: World] Error 2
-error: --- Error --- build-remote
-```
+###### Motivation for this change
+Follow up of https://github.com/NixOS/nixpkgs/pull/101100.
+
+Wrapping the init.vim has some sideeffects https://github.com/NixOS/nixpkgs/issues/55376 .
+This PR allows to call wrapNeovim without wrapping its configuration file. Makes sense for home-manager where it can just drop the init.vim in the correct position (also for hackers who would prefer `--cmd "source generatedinit.vim` instead of the current `-u generatedinit.vim`.
+
+I've tried to make commits valid on their own but if we agree on the architecture I can squash them:
+- first commit introduces neovimUtils.makeNeovimConfig which returns (mostly) { neovimRcContent (so that home-manager can choose where to write it), wrappedArgs (arguments to pass to the wrapper) }, these arguments can then be completed by the caller depending on the needs.
+- second commit introduces wrapNeovim2 (a lower level wrapper), and neovimUtils.legacyWrapper in order not to break older configurations.
+
+I haven't thoroughly tested the part with the manifest generation.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101265
+base-commit: 023abd4ffbb123961d355c79105a91652933ac97
