@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: environment.memoryAllocator may cause crashes
-Date: Wed, 21 Oct 2020 08:54:33 +0000
-Message-ID: <100799.c713417740@nixpkgs.nixlore.dev>
-In-Reply-To: <100799@nixpkgs.nixlore.dev>
-References: <100799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtk3: 3.24.21 -> 3.24.23
+Date: Wed, 21 Oct 2020 08:57:47 +0000
+Message-ID: <100621.c713419702@nixpkgs.nixlore.dev>
+In-Reply-To: <100621@nixpkgs.nixlore.dev>
+References: <100621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100799#issuecomment-713417740
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100621#issuecomment-713419702
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well... I don't think this preloading we have in `environment.memoryAllocator` is done very well.  Looking at `ldd result/lib/linux/libclang_rt.scudo-x86_64.so`, there's even libstdc++, so I suspect you force-override all these libraries in the packages you run.  Of course, in usual cases they will be the same but not always &ndash; Nix people are used to mixing versions sometimes.  IMHO memory allocator overrides are meant to just replace a few particular functions, not whole libc, libstdc++, etc.
-
-EDIT: still, I also don't know why runs in `nix-shell --pure` could be affected.
+Also I would not expect lxsession being last released in February to depend on GTK released in August or September.
