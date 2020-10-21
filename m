@@ -1,15 +1,17 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sslh: fix usage of the now removed ssl probe
-Date: Wed, 21 Oct 2020 19:35:37 +0000
-Message-ID: <101087.c713828079@nixpkgs.nixlore.dev>
-In-Reply-To: <101087@nixpkgs.nixlore.dev>
-References: <101087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcsvc-proto: fix cross-compilation
+Date: Wed, 21 Oct 2020 19:38:36 +0000
+Message-ID: <101234.r514117605@nixpkgs.nixlore.dev>
+In-Reply-To: <101234@nixpkgs.nixlore.dev>
+References: <101234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101087#issuecomment-713828079
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101234#pullrequestreview-514117605
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported as 2d6b0921b6d8960b3b1c617825fadb528557fe35
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
