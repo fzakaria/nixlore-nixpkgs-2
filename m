@@ -1,98 +1,116 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jabref: 3.8.1 -> 5.1
-Date: Wed, 21 Oct 2020 21:16:16 +0000
-Message-ID: <101287.patch.cfeca3278464@nixpkgs.nixlore.dev>
-In-Reply-To: <101287@nixpkgs.nixlore.dev>
-References: <101287@nixpkgs.nixlore.dev>
+Subject: x265: build of v3.4 failing on aarch64
+Date: Wed, 21 Oct 2020 21:17:56 +0000
+Message-ID: <101288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101287/commits/cfeca3278464cf6eff7d3620c921a8d238b44404
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101288
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/jabref/default.nix | 52 +++++++++++++++------
- 1 file changed, 39 insertions(+), 13 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/applications/office/jabref/default.nix b/pkgs/applications/office/jabref/default.nix
-index 7ab53b19ce04..03da2170b3d3 100644
---- a/pkgs/applications/office/jabref/default.nix
-+++ b/pkgs/applications/office/jabref/default.nix
-@@ -1,14 +1,17 @@
--{ stdenv, fetchurl, makeWrapper, makeDesktopItem, jdk, jre, wrapGAppsHook, gtk3, gsettings-desktop-schemas }:
-+{ stdenv, fetchurl, makeWrapper, makeDesktopItem, wrapGAppsHook, gtk3, gsettings-desktop-schemas
-+, zlib , libX11, libXext, libXi, libXrender, libXtst, libGL, alsaLib, libav, cairo, freetype, pango, gdk-pixbuf, glib }:
- 
- stdenv.mkDerivation rec {
--  version = "3.8.1";
-+  version = "5.1";
-   pname = "jabref";
- 
-   src = fetchurl {
--    url = "https://github.com/JabRef/jabref/releases/download/v${version}/JabRef-${version}.jar";
--    sha256 = "11asfym74zdq46i217z5n6vc79gylcx8xn7nvwacfqmym0bz79cg";
-+    url = "https://github.com/JabRef/jabref/releases/download/v${version}/JabRef-${version}-portable_linux.tar.gz";
-+    sha256 = "04f612byrq3agzy26byg1sgrjyhcpa8xfj0ssh8dl8d8vnhx9742";
-   };
- 
-+  preferLocalBuild = true;
-+
-   desktopItem = makeDesktopItem {
-     comment =  meta.description;
-     name = "jabref";
-@@ -19,21 +22,44 @@ stdenv.mkDerivation rec {
-     exec = "jabref";
-   };
- 
--  buildInputs = [ makeWrapper jdk wrapGAppsHook gtk3 gsettings-desktop-schemas ];
-+  nativeBuildInputs = [ makeWrapper wrapGAppsHook ];
-+  buildInputs = [ gsettings-desktop-schemas ] ++ systemLibs;
- 
--  dontUnpack = true;
-+  systemLibs = [ gtk3 zlib libX11 libXext libXi libXrender libXtst libGL alsaLib libav cairo freetype pango gdk-pixbuf glib ];
-+  systemLibPaths = stdenv.lib.makeLibraryPath systemLibs;
- 
-   installPhase = ''
--    mkdir -p $out/bin $out/share/java $out/share/icons
-+    mkdir -p $out/share/java $out/share/icons
- 
--    cp -r ${desktopItem}/share/applications $out/share/
-+    cp -r lib $out/lib
-+
-+    for f in $out/lib/runtime/bin/j*; do
-+      patchelf \
-+        --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-+        --set-rpath "${ stdenv.lib.makeLibraryPath [ zlib ]}:$out/lib/runtime/lib:$out/lib/runtime/lib/server" $f
-+    done
-+
-+    for f in $out/lib/runtime/lib/*.so; do
-+      patchelf \
-+        --set-rpath "${systemLibPaths}:$out/lib/runtime/lib:$out/lib/runtime/lib/server" $f
-+    done
- 
--    jar xf $src images/icons/JabRef-icon-mac.svg
--    cp images/icons/JabRef-icon-mac.svg $out/share/icons/jabref.svg
-+    # patching the libs in the JImage runtime image is quite impossible as there is no documented way
-+    # of rebuilding the image after it has been extracted
-+    # the image format itself is "intendedly not documented" - maybe one of the reasons the
-+    # devolpers constantly broke "jimage recreate" and dropped it in OpenJDK 9 Build 116 Early Access
-+    # so, for now just copy the image and provide our lib paths through the wrapper
-+
-+    makeWrapper $out/lib/runtime/bin/java $out/bin/jabref \
-+      --add-flags '-Djava.library.path=${systemLibPaths}' --add-flags "-p $out/lib/app -m org.jabref/org.jabref.JabRefLauncher" \
-+      --run 'export LD_LIBRARY_PATH=${systemLibPaths}:$LD_LIBRARY_PATH'
-+
-+    cp -r ${desktopItem}/share/applications $out/share/
- 
--    ln -s $src $out/share/java/jabref-${version}.jar
--    makeWrapper ${jre}/bin/java $out/bin/jabref \
--      --add-flags "-jar $out/share/java/jabref-${version}.jar"
-+    # we still need to unpack the runtime image to get the icon
-+    mkdir unpacked
-+    $out/lib/runtime/bin/jimage extract --dir=./unpacked lib/runtime/lib/modules
-+    cp unpacked/org.jabref/icons/jabref.svg $out/share/icons/jabref.svg
-   '';
- 
-   meta = with stdenv.lib; {
+This derivation - which is needed by the `ffmpeg-full` I use - has started failing in `nixos-unstable`, likely since the version bump from 3.2 to 3.4.
+
+**To Reproduce**
+
+Using https://nixos.org/channels/nixos-unstable, `nix-build '<nixpkgs>' -A x265` fails on an `aarch64` machine, or at least my Raspberri Pi 4.
+
+**Additional context**
+
+The exact failure cause is a bit hard to identify. The last portion of the output is:
+```
+[ 33%] Building CXX object encoder/CMakeFiles/encoder.dir/encoder.cpp.o
+/build/source/source/encoder/ratecontrol.cpp:2992:36: warning: '~' directive writing 1 byte into a region of size between 0 and 127 [-Wformat-overflow=]
+ 2992 |             sprintf(deltaPOC, "%s%d~", deltaPOC, rpsWriter->deltaPOC[i]);
+      |                                    ^
+In file included from /nix/store/2mr4j2cpi4x5piqzrsw37m1qa3i204ck-glibc-2.32-dev/include/stdio.h:866,
+                 from /nix/store/rl6fsizmhhbd2wvw1vs4z4dzrlcc6sf9-gcc-9.3.0/include/c++/9.3.0/cstdio:42,
+                 from /build/source/source/common/common.h:33,
+                 from /build/source/source/encoder/ratecontrol.cpp:30:
+/nix/store/2mr4j2cpi4x5piqzrsw37m1qa3i204ck-glibc-2.32-dev/include/bits/stdio2.h:38:34: note: '__builtin___sprintf_chk' output between 3 and 140 bytes into a destination of size 128
+   38 |   return __builtin___sprintf_chk (__s, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   39 |       __bos (__s), __fmt, __va_arg_pack ());
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/build/source/source/encoder/ratecontrol.cpp:2993:33: warning: '~' directive writing 1 byte into a region of size between 0 and 39 [-Wformat-overflow=]
+ 2993 |             sprintf(bUsed, "%s%d~", bUsed, rpsWriter->bUsed[i]);
+      |                                 ^
+In file included from /nix/store/2mr4j2cpi4x5piqzrsw37m1qa3i204ck-glibc-2.32-dev/include/stdio.h:866,
+                 from /nix/store/rl6fsizmhhbd2wvw1vs4z4dzrlcc6sf9-gcc-9.3.0/include/c++/9.3.0/cstdio:42,
+                 from /build/source/source/common/common.h:33,
+                 from /build/source/source/encoder/ratecontrol.cpp:30:
+/nix/store/2mr4j2cpi4x5piqzrsw37m1qa3i204ck-glibc-2.32-dev/include/bits/stdio2.h:38:34: note: '__builtin___sprintf_chk' output between 3 and 42 bytes into a destination of size 40
+   38 |   return __builtin___sprintf_chk (__s, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   39 |       __bos (__s), __fmt, __va_arg_pack ());
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 35%] Built target encoder
+make: *** [Makefile:149: all] Error 2
+builder for '/nix/store/xp2ac2qngcpr0a9zvafn730wy0cl42hx-libx265-12-3.4.drv' failed with exit code 2
+cannot build derivation '/nix/store/m6xys65bp1kdhzixgz5z934k2sx2yi9s-x265-3.4.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/m6xys65bp1kdhzixgz5z934k2sx2yi9s-x265-3.4.drv' failed
+```
+and a little above this is a mention of actual errors, which I *presume* are the real issue here:
+```
+<command-line>: error: 'x265_12bit_interp_8tap_horiz_ps_8x32_neon' was not declared in this scope; did you mean 'x265_interp_8tap_horiz_ps_8x32_neon'?
+/build/source/source/common/cpu.h:30:28: note: in definition of macro 'PFX3'
+   30 | #define PFX3(prefix, name) prefix ## _ ## name
+      |                            ^~~~~~
+/build/source/source/common/cpu.h:32:28: note: in expansion of macro 'PFX2'
+   32 | #define PFX(name)          PFX2(X265_NS, name)
+      |                            ^~~~
+/build/source/source/common/cpu.h:32:33: note: in expansion of macro 'X265_NS'
+   32 | #define PFX(name)          PFX2(X265_NS, name)
+      |                                 ^~~~~~~
+/build/source/source/common/aarch64/asm-primitives.cpp:161:37: note: in expansion of macro 'PFX'
+  161 |         p.pu[LUMA_8x32].luma_hps  = PFX(interp_8tap_horiz_ps_8x32_neon);
+      |                                     ^~~
+make[2]: *** [common/CMakeFiles/common.dir/build.make:82: common/CMakeFiles/common.dir/aarch64/asm-primitives.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+<command-line>: error: 'x265_12bit_interp_8tap_horiz_ps_12x16_neon' was not declared in this scope; did you mean 'x265_interp_8tap_horiz_ps_12x16_neon'?
+/build/source/source/common/cpu.h:30:28: note: in definition of macro 'PFX3'
+   30 | #define PFX3(prefix, name) prefix ## _ ## name
+      |                            ^~~~~~
+/build/source/source/common/cpu.h:32:28: note: in expansion of macro 'PFX2'
+   32 | #define PFX(name)          PFX2(X265_NS, name)
+      |                            ^~~~
+/build/source/source/common/cpu.h:32:33: note: in expansion of macro 'X265_NS'
+   32 | #define PFX(name)          PFX2(X265_NS, name)
+      |                                 ^~~~~~~
+/build/source/source/common/aarch64/asm-primitives.cpp:162:37: note: in expansion of macro 'PFX'
+  162 |         p.pu[LUMA_12x16].luma_hps = PFX(interp_8tap_horiz_ps_12x16_neon);
+      |                                     ^~~
+<command-line>: error: 'x265_12bit_interp_8tap_horiz_ps_24x32_neon' was not declared in this scope; did you mean 'x265_interp_8tap_horiz_ps_24x32_neon'?
+/build/source/source/common/cpu.h:30:28: note: in definition of macro 'PFX3'
+   30 | #define PFX3(prefix, name) prefix ## _ ## name
+      |                            ^~~~~~
+```
+**Notify maintainers**
+
+cc. recent committers @titouanco and @r-burns, and maintainer @codyopel.
+
+**Metadata**
+
+ - system: `"aarch64-linux"`
+ - host os: `Linux 4.19.118, NixOS, 21.03pre246543.24c9b05ac53 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-21.03pre248062.5265d49a36b"`
+ - channels(nixos): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - x265
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/101288
