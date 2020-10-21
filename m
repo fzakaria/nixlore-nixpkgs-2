@@ -1,36 +1,37 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kdeconnect: Use Qt 5.12
-Date: Wed, 21 Oct 2020 18:46:39 +0000
-Message-ID: <101272.patch.fa08ce096ef9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kdeconnect: 20.08.1 -> 20.08.2
+Date: Wed, 21 Oct 2020 18:46:40 +0000
+Message-ID: <101272.patch.42bf61811b1e@nixpkgs.nixlore.dev>
 In-Reply-To: <101272@nixpkgs.nixlore.dev>
 References: <101272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101272/commits/fa08ce096ef911f18b7a222f7e2389ecad1bc392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101272/commits/42bf61811b1e78d4bba2c644c38c50e756234ce3
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #99951.
-
-  $ kdeconnect-app
-  Cannot mix incompatible Qt library (5.12.7) with this library (5.15.0)
-  Aborted (core dumped)
+Fixes an invalid MIME type.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/misc/kdeconnect/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9534a53d612b..554aed1990ee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21596,7 +21596,7 @@ in
+diff --git a/pkgs/applications/misc/kdeconnect/default.nix b/pkgs/applications/misc/kdeconnect/default.nix
+index 31e919e37706..d042f011bb78 100644
+--- a/pkgs/applications/misc/kdeconnect/default.nix
++++ b/pkgs/applications/misc/kdeconnect/default.nix
+@@ -28,11 +28,11 @@
  
-   k4dirstat = libsForQt5.callPackage ../applications/misc/k4dirstat { };
+ mkDerivation rec {
+   pname = "kdeconnect";
+-  version = "20.08.1";
++  version = "20.08.2";
  
--  kdeconnect = libsForQt5.callPackage ../applications/misc/kdeconnect { };
-+  kdeconnect = libsForQt512.callPackage ../applications/misc/kdeconnect { };
+   src = fetchurl {
+     url = "https://download.kde.org/stable/release-service/${version}/src/${pname}-kde-${version}.tar.xz";
+-    sha256 = "0s76djgpx08jfmh99c7kx18mnr3w7bv4hdra120nicq89mmy7gwf";
++    sha256 = "0rzfnkgkv759d4pa16qk0sw87wqzwgkd99yzrzfy2zcq423f6hvd";
+   };
  
-   inherit (kdeFrameworks) kdesu;
- 
+   patches = [
