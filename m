@@ -1,21 +1,44 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser doesn't start
-Date: Wed, 21 Oct 2020 15:36:06 +0000
-Message-ID: <101186.c713665060@nixpkgs.nixlore.dev>
-In-Reply-To: <101186@nixpkgs.nixlore.dev>
-References: <101186@nixpkgs.nixlore.dev>
+Subject: Nvidia driver is not ready for Linux 5.9
+Date: Wed, 21 Oct 2020 15:40:18 +0000
+Message-ID: <101259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101186#issuecomment-713665060
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101259
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made a minimal config.nix, which builds and runs fine without ``nixpkgs=$NIXPKGS
-``. Except for the broken qutebrowser of course.
+**Describe the bug**
+NVidia warns that they are not ready for kernel 5.9 yet.
 
-When I try to build it with the previous version of mesa, it still triggers a massive build.
-I don't think this build will ever finish on my Intel i5-2520M with 8GB of RAM.
+https://forums.developer.nvidia.com/t/nvidia-driver-not-yet-supported-for-linux-kernel-5-9/157263
 
-Any ideas?
+**To Reproduce**
+Steps to reproduce the behavior:
+0. Be at nixos 21.03pre246543.24c9b05ac53.
+1. Upgrade nixos-unstable to 21.03pre248062.5265d49a36b, with:
+```
+{
+boot.kernelPackages = pkgs.linuxPackages_latest;
+}
+```
+on.
+2. Observe that no opengl application start anymore (such as alacritty, nvidia-smi, etc.)
+3. Reboot
+4. Same problem after boot.
+
+**Expected behavior**
+I would expect this incompatibility to be caught during nixos-rebuild, if kernel version is > 5.9 and nvidia driver version is < than 450.66 (current), and refuse to build.
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/101259
