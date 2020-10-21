@@ -1,33 +1,37 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] klibc: fix cross-compilation
-Date: Wed, 21 Oct 2020 05:13:43 +0000
-Message-ID: <101233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] klibc: fix cross-compilation
+Date: Wed, 21 Oct 2020 05:13:44 +0000
+Message-ID: <101233.patch.7c4b1b782ae5@nixpkgs.nixlore.dev>
+In-Reply-To: <101233@nixpkgs.nixlore.dev>
+References: <101233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101233/commits/7c4b1b782ae5de7e253ac742b829d6394c92dac3
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested `pkgsCross.armv7l-hf-multiplatform.klibc`
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Tested pkgsCross.armv7l-hf-multiplatform.klibc
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101233
-base-commit: 40e9a2340ab6b322f1aaf902f5c6cd0bf13667c6
+ pkgs/os-specific/linux/klibc/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/klibc/default.nix b/pkgs/os-specific/linux/klibc/default.nix
+index 55faa216a12c..ad5307f9e3a9 100644
+--- a/pkgs/os-specific/linux/klibc/default.nix
++++ b/pkgs/os-specific/linux/klibc/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, linuxHeaders, perl }:
++{ lib, stdenv, fetchurl, buildPackages, linuxHeaders, perl }:
+ 
+ let
+   commonMakeFlags = [
+@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./no-reinstall-kernel-headers.patch ];
+ 
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
+   nativeBuildInputs = [ perl ];
+ 
+   hardeningDisable = [ "format" "stackprotector" ];
