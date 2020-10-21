@@ -1,16 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser doesn't start
-Date: Wed, 21 Oct 2020 11:52:37 +0000
-Message-ID: <101186.c713514036@nixpkgs.nixlore.dev>
-In-Reply-To: <101186@nixpkgs.nixlore.dev>
-References: <101186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] mopidy-local: init at 3.1.1
+Date: Wed, 21 Oct 2020 11:52:41 +0000
+Message-ID: <101197.merged.1603281161@nixpkgs.nixlore.dev>
+In-Reply-To: <101197@nixpkgs.nixlore.dev>
+References: <101197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101186#issuecomment-713514036
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101197
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@IvarWithoutBones Does the workaround function for you as well? ``export QT_XCB_GL_INTEGRATION=none``
-Do you also get some pages rendered weirdly?
+Merged into release-20.09 as 50531288b8ad6b9d616c32f507a9efdd5f5a2cfa.
