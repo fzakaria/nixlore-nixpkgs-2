@@ -1,35 +1,49 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libtapi: fix build for linux
-Date: Wed, 21 Oct 2020 00:05:58 +0000
-Message-ID: <101226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libtapi: add homepage and description, use pname
+Date: Wed, 21 Oct 2020 00:05:59 +0000
+Message-ID: <101226.patch.6c8442667de2@nixpkgs.nixlore.dev>
+In-Reply-To: <101226@nixpkgs.nixlore.dev>
+References: <101226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101226/commits/6c8442667de270922bf6462c8f1339e483b3756c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-noticed when reviewing #101215
-```
-/nix/store/ajq5dfwn4hzlx1qf2xxwb6rj8a7s65nm-stdenv-linux/setup: line 81: install_name_tool: command not found
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101226
-base-commit: 5d03fe6ac4b2e5e4132bb6f893380544ae2cf008
+ pkgs/os-specific/darwin/libtapi/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/libtapi/default.nix b/pkgs/os-specific/darwin/libtapi/default.nix
+index 1f1e00d13f9a..a6bc16d42f91 100644
+--- a/pkgs/os-specific/darwin/libtapi/default.nix
++++ b/pkgs/os-specific/darwin/libtapi/default.nix
+@@ -1,7 +1,9 @@
+ { lib, stdenv, fetchFromGitHub, cmake, python3, ncurses }:
+ 
+-stdenv.mkDerivation {
+-  name = "libtapi-1000.10.8";
++stdenv.mkDerivation rec {
++  pname = "libtapi";
++  version = "1000.10.8"; # determined by looking at VERSION.txt
++
+   src = fetchFromGitHub {
+     owner = "tpoechtrager";
+     repo = "apple-libtapi";
+@@ -33,11 +35,13 @@ stdenv.mkDerivation {
+ 
+   installTargets = [ "install-libtapi" "install-tapi-headers" ];
+ 
+-  postInstall = ''
++  postInstall = lib.optionalString stdenv.isDarwin ''
+     install_name_tool -id $out/lib/libtapi.dylib $out/lib/libtapi.dylib
+   '';
+ 
+   meta = with lib; {
++    description = "Replaces the Mach-O Dynamic Library Stub files in Apple's SDKs to reduce the size";
++    homepage = "https://github.com/tpoechtrager/apple-libtapi";
+     license = licenses.apsl20;
+     maintainers = with maintainers; [ matthewbauer ];
+   };
