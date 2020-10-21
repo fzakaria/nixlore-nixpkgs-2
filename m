@@ -1,40 +1,97 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.certmgr: fix systemd test
-Date: Wed, 21 Oct 2020 15:47:39 +0000
-Message-ID: <101260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.certmgr: fix systemd test
+Date: Wed, 21 Oct 2020 15:47:40 +0000
+Message-ID: <101260.patch.394e46836eb4@nixpkgs.nixlore.dev>
+In-Reply-To: <101260@nixpkgs.nixlore.dev>
+References: <101260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101260/commits/394e46836eb4993b2f8b526a7a1472ff029f98e2
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `nixosTests.certmgr.systemd` test currently fails on `master` and `release-20.09`.
-
-The `nginx` service fails to start, because it can't read the generated certificate file. This happens because `PrivateTmp` is set for the service, which makes the system wide `/tmp` inaccessible.
-
-`master` build: https://hydra.nixos.org/build/128741218
-`release-20.09` build: https://hydra.nixos.org/build/128677093
-
-ZHF: #97479
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Nginx fails to start, because it can't read the certificate file. This
+happens because PrivateTmp is set for the service, which makes the
+system wide /tmp inaccessible.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101260
-base-commit: 46fac2ff10730138f329109368810ada52988ff1
+ nixos/tests/certmgr.nix | 30 +++++++++++++++++-------------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/tests/certmgr.nix b/nixos/tests/certmgr.nix
+index ef32f54400e3..8f5b89487793 100644
+--- a/nixos/tests/certmgr.nix
++++ b/nixos/tests/certmgr.nix
+@@ -11,7 +11,7 @@ let
+       file = {
+         group = "nginx";
+         owner = "nginx";
+-        path = "/tmp/${host}-ca.pem";
++        path = "/var/ssl/${host}-ca.pem";
+       };
+       label = "www_ca";
+       profile = "three-month";
+@@ -20,13 +20,13 @@ let
+     certificate = {
+       group = "nginx";
+       owner = "nginx";
+-      path = "/tmp/${host}-cert.pem";
++      path = "/var/ssl/${host}-cert.pem";
+     };
+     private_key = {
+       group = "nginx";
+       mode = "0600";
+       owner = "nginx";
+-      path = "/tmp/${host}-key.pem";
++      path = "/var/ssl/${host}-key.pem";
+     };
+     request = {
+       CN = host;
+@@ -57,6 +57,8 @@ let
+         services.cfssl.enable = true;
+         systemd.services.cfssl.after = [ "cfssl-init.service" "networking.target" ];
+ 
++        systemd.tmpfiles.rules = [ "d /var/ssl 777 root root" ];
++
+         systemd.services.cfssl-init = {
+           description = "Initialize the cfssl CA";
+           wantedBy    = [ "multi-user.target" ];
+@@ -87,8 +89,8 @@ let
+           enable = true;
+           virtualHosts = lib.mkMerge (map (host: {
+             ${host} = {
+-              sslCertificate = "/tmp/${host}-cert.pem";
+-              sslCertificateKey = "/tmp/${host}-key.pem";
++              sslCertificate = "/var/ssl/${host}-cert.pem";
++              sslCertificateKey = "/var/ssl/${host}-key.pem";
+               extraConfig = ''
+                 ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+               '';
+@@ -124,16 +126,18 @@ in
+     };
+     testScript = ''
+       machine.wait_for_unit("cfssl.service")
+-      machine.wait_until_succeeds("ls /tmp/decl.example.org-ca.pem")
+-      machine.wait_until_succeeds("ls /tmp/decl.example.org-key.pem")
+-      machine.wait_until_succeeds("ls /tmp/decl.example.org-cert.pem")
+-      machine.wait_until_succeeds("ls /tmp/imp.example.org-ca.pem")
+-      machine.wait_until_succeeds("ls /tmp/imp.example.org-key.pem")
+-      machine.wait_until_succeeds("ls /tmp/imp.example.org-cert.pem")
++      machine.wait_until_succeeds("ls /var/ssl/decl.example.org-ca.pem")
++      machine.wait_until_succeeds("ls /var/ssl/decl.example.org-key.pem")
++      machine.wait_until_succeeds("ls /var/ssl/decl.example.org-cert.pem")
++      machine.wait_until_succeeds("ls /var/ssl/imp.example.org-ca.pem")
++      machine.wait_until_succeeds("ls /var/ssl/imp.example.org-key.pem")
++      machine.wait_until_succeeds("ls /var/ssl/imp.example.org-cert.pem")
+       machine.wait_for_unit("nginx.service")
+       assert 1 < int(machine.succeed('journalctl -u nginx | grep "Starting Nginx" | wc -l'))
+-      machine.succeed("curl --cacert /tmp/imp.example.org-ca.pem https://imp.example.org")
+-      machine.succeed("curl --cacert /tmp/decl.example.org-ca.pem https://decl.example.org")
++      machine.succeed("curl --cacert /var/ssl/imp.example.org-ca.pem https://imp.example.org")
++      machine.succeed(
++          "curl --cacert /var/ssl/decl.example.org-ca.pem https://decl.example.org"
++      )
+     '';
+   };
+ 
