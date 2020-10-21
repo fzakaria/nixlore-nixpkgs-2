@@ -1,15 +1,26 @@
-From: "equirosa" <equirosa@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] croc: add passthru.tests
-Date: Wed, 21 Oct 2020 04:26:36 +0000
-Message-ID: <101126.c713293361@nixpkgs.nixlore.dev>
-In-Reply-To: <101126@nixpkgs.nixlore.dev>
-References: <101126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yamale: init at 3.0.4
+Date: Wed, 21 Oct 2020 04:34:13 +0000
+Message-ID: <101208.r513299502@nixpkgs.nixlore.dev>
+In-Reply-To: <101208@nixpkgs.nixlore.dev>
+References: <101208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101126#issuecomment-713293361
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101208#pullrequestreview-513299502
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM too :+1:
+Approved.
+
+LGTM
+shows usage
+
+```
+https://github.com/NixOS/nixpkgs/pull/101208
+2 packages built:
+python37Packages.yamale yamale
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
