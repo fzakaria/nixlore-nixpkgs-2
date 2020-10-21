@@ -1,94 +1,66 @@
 From: "Jonathan Strickland" <djanatyn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add djanatyn
-Date: Wed, 21 Oct 2020 02:59:28 +0000
-Message-ID: <101231.patch.74504e85270c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] peaclock: init at 0.4.3
+Date: Wed, 21 Oct 2020 02:59:29 +0000
+Message-ID: <101231.patch.c84ddc7bf448@nixpkgs.nixlore.dev>
 In-Reply-To: <101231@nixpkgs.nixlore.dev>
 References: <101231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101231/commits/74504e85270c6a803ccd6004b6beea8b1b09a915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101231/commits/c84ddc7bf448039a12757cb5cb18296662ab2ed3
 X-GitHub-Login: djanatyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: r-burns <52847440+r-burns@users.noreply.github.com>
 ---
- maintainers/maintainer-list.nix | 24 +++++++++++++++---------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+ pkgs/applications/misc/peaclock/default.nix | 24 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  4 ++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/misc/peaclock/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c0b1ae06abe5..5b06fe102f6f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1303,10 +1303,12 @@
-     name = "Vladimir Serov";
-     keys = [
-       # compare with https://keybase.io/cab404
--      { longkeyid = "1BB96810926F4E715DEF567E6BA7C26C3FDF7BB3";
-+      {
-+        longkeyid = "1BB96810926F4E715DEF567E6BA7C26C3FDF7BB3";
-         fingerprint = "rsa3072/0xCBDECF658C38079E";
-       }
--      { longkeyid = "1EBC648C64D6045463013B3EB7EFFC271D55DB8A";
-+      {
-+        longkeyid = "1EBC648C64D6045463013B3EB7EFFC271D55DB8A";
-         fingerprint = "ed25519/0xB7EFFC271D55DB8A";
-       }
-     ];
-@@ -1431,10 +1433,12 @@
-     githubId = 2054509;
-     name = "Constantine Evans";
-     keys = [
--      { longkeyid = "rsa4096/0xB67DB1D20A93A9F9";
-+      {
-+        longkeyid = "rsa4096/0xB67DB1D20A93A9F9";
-         fingerprint = "32B1 6EE7 DBA5 16DE 526E  4C5A B67D B1D2 0A93 A9F9";
-       }
--      { longkeyid = "rsa4096/0x1A1D58B86AE2AABD";
-+      {
-+        longkeyid = "rsa4096/0x1A1D58B86AE2AABD";
-         fingerprint = "669C 1D24 5A87 DB34 6BE4  3216 1A1D 58B8 6AE2 AABD";
-       }
-     ];
-@@ -4373,7 +4377,7 @@
-     name = "Jeff Zellner";
+diff --git a/pkgs/applications/misc/peaclock/default.nix b/pkgs/applications/misc/peaclock/default.nix
+new file mode 100644
+index 000000000000..e824bbaf583b
+--- /dev/null
++++ b/pkgs/applications/misc/peaclock/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchFromGitHub, cmake, libpthreadstubs, icu }:
++
++stdenv.mkDerivation rec {
++  pname = "peaclock";
++  version = "0.4.3";
++
++  src = fetchFromGitHub {
++    owner = "octobanana";
++    repo = pname;
++    rev = version;
++    sha256 = "1582vgslhpgbvcd7ipgf1d1razrvgpq1f93q069yr2bbk6xn8i16";
++  };
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ libpthreadstubs icu ];
++
++  meta = with stdenv.lib; {
++    description = "A clock, timer, and stopwatch for the terminal";
++    homepage = "https://octobanana.com/software/peaclock";
++    license = licenses.mit;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ djanatyn ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7997136ffb2a..0d369617ec76 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22755,6 +22755,10 @@ in
+     inherit (gst_all_1) gstreamer gst-plugins-base gst-plugins-good gst-libav;
    };
-   kaction = {
--    name  = "Dmitry Bogatov";
-+    name = "Dmitry Bogatov";
-     email = "KAction@disroot.org";
-     github = "kaction";
-     githubId = 44864956;
-@@ -7006,7 +7010,7 @@
-   purcell = {
-     email = "steve@sanityinc.com";
-     github = "purcell";
--    githubId =	5636;
-+    githubId = 5636;
-     name = "Steve Purcell";
-   };
-   puzzlewolf = {
-@@ -7275,10 +7279,12 @@
-     github = "rissson";
-     githubId = 18313093;
-     keys = [
--      { longkeyid = "rsa4096/0xF6FD87B15C263EC9";
-+      {
-+        longkeyid = "rsa4096/0xF6FD87B15C263EC9";
-         fingerprint = "8A0E 6A7C 08AB B9DE 67DE  2A13 F6FD 87B1 5C26 3EC9";
-       }
--      { longkeyid = "ed25519/0xBBB7A6801DF1E03F";
-+      {
-+        longkeyid = "ed25519/0xBBB7A6801DF1E03F";
-         fingerprint = "C0A7 A9BB 115B C857 4D75  EA99 BBB7 A680 1DF1 E03F";
-       }
-     ];
-@@ -9749,7 +9755,7 @@
-     name = "Asad Saeeduddin";
-   };
-   ngerstle = {
--    name  = "Nicholas Gerstle";
-+    name = "Nicholas Gerstle";
-     email = "ngerstle@gmail.com";
-     github = "ngerstle";
-     githubId = 1023752;
+ 
++  peaclock = callPackage ../applications/misc/peaclock {
++    stdenv = gccStdenv;
++  };
++
+   peek = callPackage ../applications/video/peek { };
+ 
+   pflask = callPackage ../os-specific/linux/pflask {};
