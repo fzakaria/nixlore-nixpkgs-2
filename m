@@ -1,12 +1,12 @@
 From: "Matt Wittmann" <mcwitt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscode-extensions.dhall.dhall-lang: init at 0.0.4
-Date: Wed, 21 Oct 2020 02:48:31 +0000
-Message-ID: <101230.patch.2938945229be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.dhall.vscode-dhall-lsp-server: init at 0.0.4
+Date: Wed, 21 Oct 2020 02:48:32 +0000
+Message-ID: <101230.patch.5681936aa96f@nixpkgs.nixlore.dev>
 In-Reply-To: <101230@nixpkgs.nixlore.dev>
 References: <101230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101230/commits/2938945229be5c34b3707a16d24c107678004702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101230/commits/5681936aa96f57f769f43c3bd2ded64113870e6f
 X-GitHub-Login: mcwitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 70c68abe313a..39e49d62229a 100644
+index 39e49d62229a..fdca05e27c3c 100644
 --- a/pkgs/misc/vscode-extensions/default.nix
 +++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -48,6 +48,16 @@ in
-     };
+@@ -58,6 +58,16 @@ in
+     meta = { license = stdenv.lib.licenses.mit; };
    };
  
-+  dhall.dhall-lang = buildVscodeMarketplaceExtension {
++  dhall.vscode-dhall-lsp-server = buildVscodeMarketplaceExtension {
 +    mktplcRef = {
-+      name = "dhall-lang";
++      name = "vscode-dhall-lsp-server";
 +      publisher = "dhall";
 +      version = "0.0.4";
-+      sha256 = "0sa04srhqmngmw71slnrapi2xay0arj42j4gkan8i11n7bfi1xpf";
++      sha256 = "1zin7s827bpf9yvzpxpr5n6mv0b5rhh3civsqzmj52mdq365d2js";
 +    };
 +    meta = { license = stdenv.lib.licenses.mit; };
 +  };
