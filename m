@@ -1,27 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] octoprint: miscellaneous maintenance
-Date: Wed, 21 Oct 2020 07:25:02 +0000
-Message-ID: <101238.rc509046984@nixpkgs.nixlore.dev>
-In-Reply-To: <101238.rc509045453@nixpkgs.nixlore.dev>
-References: <101238@nixpkgs.nixlore.dev> <101238.rc509045453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openmolcas: 19.11 -> 20.10
+Date: Wed, 21 Oct 2020 07:37:29 +0000
+Message-ID: <101065.merged.1603265849@nixpkgs.nixlore.dev>
+In-Reply-To: <101065@nixpkgs.nixlore.dev>
+References: <101065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101238#discussion_r509046984
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101065
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
-> @@ -13,132 +13,148 @@ self: super: let
-> [...]
-> -      license = licenses.gpl3;
-> -      maintainers = with maintainers; [ abbradar ];
-> +      description = "Displays 3D mesh of bed topography report";
-> +      homepage = "https://github.com/jneilliii/OctoPrint-BedLevelVisualizer";
-> +      license = licenses.agpl3;
-> +      maintainers = with maintainers; [ lovesegfault ];
->      };
-> +
-
-Fixed, thanks!
+Merged into master as 4eb5b1285cb8842799ffea00a01dadefa55e5779.
