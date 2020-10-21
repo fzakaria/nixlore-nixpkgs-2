@@ -1,20 +1,19 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update macOS SDK
-Date: Wed, 21 Oct 2020 08:52:49 +0000
-Message-ID: <101229.c713416657@nixpkgs.nixlore.dev>
-In-Reply-To: <101229@nixpkgs.nixlore.dev>
-References: <101229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: update kexAlgorithms, fix links
+Date: Wed, 21 Oct 2020 08:54:13 +0000
+Message-ID: <101222.r513451740@nixpkgs.nixlore.dev>
+In-Reply-To: <101222@nixpkgs.nixlore.dev>
+References: <101222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101229#issuecomment-713416657
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101222#pullrequestreview-513451740
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://en.wikipedia.org/wiki/MacOS_version_history#Releases
+Approved.
 
-* macOS 10.12 was EOL on October 2019 
-* macOS 10.13 will be EOL on November 30, 2020
+LGTM :+1:
 
-So I guess ditching 10.12 is fine
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
