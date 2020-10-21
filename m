@@ -1,33 +1,44 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rpcsvc-proto: fix cross-compilation
-Date: Wed, 21 Oct 2020 05:14:37 +0000
-Message-ID: <101234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rpcsvc-proto: fix cross-compilation
+Date: Wed, 21 Oct 2020 05:14:38 +0000
+Message-ID: <101234.patch.91493dfd8a7c@nixpkgs.nixlore.dev>
+In-Reply-To: <101234@nixpkgs.nixlore.dev>
+References: <101234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101234/commits/91493dfd8a7c9381487c4910520d314f92aacd2d
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested `pkgsCross.armv7l-hf-multiplatform.rpvscv-proto`
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Tested pkgsCross.armv7l-hf-multiplatform.rpvscv-proto
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101234
-base-commit: 278d8641c8da8cea2fa506e7a887d887ba38b14c
+ pkgs/tools/misc/rpcsvc-proto/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/rpcsvc-proto/default.nix b/pkgs/tools/misc/rpcsvc-proto/default.nix
+index 6406b6b20e2c..12885172080c 100644
+--- a/pkgs/tools/misc/rpcsvc-proto/default.nix
++++ b/pkgs/tools/misc/rpcsvc-proto/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, autoreconfHook }:
++{ stdenv, lib, fetchFromGitHub, autoreconfHook, buildPackages }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "rpcsvc-proto";
+@@ -13,8 +13,14 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "man" ];
+ 
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
+   nativeBuildInputs = [ autoreconfHook ];
+ 
++  postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
++    substituteInPlace rpcsvc/Makefile.am \
++      --replace '$(top_builddir)/rpcgen/rpcgen' '${buildPackages.rpcsvc-proto}/bin/rpcgen'
++  '';
++
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/thkukuk/rpcsvc-proto";
+     description = "This package contains rpcsvc proto.x files from glibc, which are missing in libtirpc";
