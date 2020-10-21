@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yamale: init at 3.0.4
-Date: Wed, 21 Oct 2020 04:34:13 +0000
-Message-ID: <101208.r513299502@nixpkgs.nixlore.dev>
-In-Reply-To: <101208@nixpkgs.nixlore.dev>
-References: <101208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtapi: fix build for linux
+Date: Wed, 21 Oct 2020 04:37:39 +0000
+Message-ID: <101226.c713297357@nixpkgs.nixlore.dev>
+In-Reply-To: <101226@nixpkgs.nixlore.dev>
+References: <101226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101208#pullrequestreview-513299502
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101226#issuecomment-713297357
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-shows usage
-
-```
-https://github.com/NixOS/nixpkgs/pull/101208
-2 packages built:
-python37Packages.yamale yamale
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+This package should be able to build on linux as well as darwin. Since the failure is in `postInstall`, it probably did build. Can we make the `postInstall` step conditional instead?
