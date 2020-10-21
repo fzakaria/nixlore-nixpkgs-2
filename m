@@ -1,32 +1,38 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "eyjhb" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitlbee-facebook: 1.2.0 -> 1.2.1
-Date: Wed, 21 Oct 2020 13:22:24 +0000
-Message-ID: <101253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitlbee-facebook: 1.2.0 -> 1.2.1
+Date: Wed, 21 Oct 2020 13:22:25 +0000
+Message-ID: <101253.patch.324ea5b54e56@nixpkgs.nixlore.dev>
+In-Reply-To: <101253@nixpkgs.nixlore.dev>
+References: <101253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101253/commits/324ea5b54e56c8304178c8112050c6d1d72741ef
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-Builds and runs on my own server, works with Facebook, no problems so far.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101253
-base-commit: d2b8b928655f1b5e80985e49555aef70818a9bdf
+ .../instant-messengers/bitlbee-facebook/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix b/pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix
+index 07e7b74a43c2..1a8110acacb9 100644
+--- a/pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix
++++ b/pkgs/applications/networking/instant-messengers/bitlbee-facebook/default.nix
+@@ -3,13 +3,13 @@
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   pname = "bitlbee-facebook";
+-  version = "1.2.0";
++  version = "1.2.1";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "bitlbee";
+     repo = "bitlbee-facebook";
+-    sha256 = "11068zhb1v55b1x0nhjc4f3p0glccxpcyk5c1630hfdzkj7vyqhn";
++    sha256 = "1yjhjhk3jzjip13lq009vlg84lm2lzwhac5jy0aq3vkcz6rp94rc";
+   };
+ 
+   nativeBuildInputs = [ autoconf automake libtool pkgconfig ];
