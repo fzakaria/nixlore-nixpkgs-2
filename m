@@ -1,17 +1,32 @@
-From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Json Query-All fails on MacOS
-Date: Wed, 21 Oct 2020 13:14:09 +0000
-Message-ID: <101094.c713560059@nixpkgs.nixlore.dev>
-In-Reply-To: <101094@nixpkgs.nixlore.dev>
-References: <101094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitlbee-facebook: 1.2.0 -> 1.2.1
+Date: Wed, 21 Oct 2020 13:22:24 +0000
+Message-ID: <101253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101094#issuecomment-713560059
-X-GitHub-Login: jeff-hykin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101253
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @marsam, I've pulled in the latest unstable which solved the issue when not using `-f`. I'm working on resolving #93327 but it requires searching archived channels.
+###### Motivation for this change
 
-Is there some alternative URL or something other method for searching archived channels?
+###### Things done
+Builds and runs on my own server, works with Facebook, no problems so far.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101253
+base-commit: d2b8b928655f1b5e80985e49555aef70818a9bdf
