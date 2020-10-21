@@ -1,91 +1,42 @@
-From: "andreisergiu98" <andreisergiu98@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Steam doesn't detect Xbox controllers when already running
-Date: Wed, 21 Oct 2020 20:19:16 +0000
-Message-ID: <101281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] python3Packages.scrapy-fake-useragent: fix license
+Date: Wed, 21 Oct 2020 20:28:27 +0000
+Message-ID: <101282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101281
-X-GitHub-Login: andreisergiu98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101282
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I'm trying to get Steam big picture to work with [xow](https://github.com/medusalix/xow), xbox wireless adapter and a couple of xbox controllers. But if Steam is already running and I turn on my controllers, they successfully connect to the dongle, but steam doesn't detect them. If i first turn on the controllers, and then i start Steam, it recognizes them and they work fine.
+(cherry picked from commit 44465f606ee0e32947509b38940a61ff761c94ec)
 
-xow:
-```
-  boot.kernelModules = [ "uinput" ];
-  environment.systemPackages = [ pkgs.xow ];
-  services.udev.packages = [ pkgs.xow ];
-  
-  systemd.services."xow" = {
-    enable = true;
-    description = "Xbox One Wireless Dongle Driver";
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig = {
-      Type="idle";
-      ExecStart="${pkgs.xow}/bin/xow";
-      DynamicUser = true;
-      Restart="on-success";
-    };
-  };
-```
-I couldn't use the service file provided by the package because it would never start. I read somewhere that systemd is picky with symlinks, so i defined it myself, now it's starting fine. I also had to blacklist `mt76x2u` else xow would crash.
+###### Motivation for this change
 
-Steam:
-```
-  hardware.opengl = {
-    enable = true;
-    driSupport32Bit = true;
-    extraPackages32 = with pkgs.pkgsi686Linux; [ libva ];
-  };
+backport of PR #101278
 
-  nixpkgs.config.allowBroken = true;
-  hardware.steam-hardware.enable = true;
-  hardware.pulseaudio.support32Bit = config.hardware.pulseaudio.enable;
-  environment.systemPackages = with pkgs; [ 
-    unstable.steam
-  ];
-```
+Upstream changed to MIT with alecxe/scrapy-fake-useragent@0ea7614 (so with Version 1.4.0, it seems), but looks like it got overlooked in b5d6f771c2636933757d85aeddc4992dc977bdbe, which entered `master` (before branch-off of `release-20.09`) as part of PR #95609.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Make sure xow is running fine
-2. Start Steam
-2. Turn on steam controllers
-3. Try to see if they work (they dont)
+###### Things done
 
-**Additional context**
-I think xow is working fine. I tried the latest version (0.5) and the last commit, importing udev rules from the package and adding them to services.udev.extraRules. 
-```
-Oct 21 21:37:16 olaphis systemd[1]: Started Xbox One Wireless Dongle Driver.
-Oct 21 21:37:21 olaphis xow[775]: 2020-10-21 21:37:21 INFO  - xow 0.5 ©Severin v. W.
-Oct 21 21:37:21 olaphis xow[775]: 2020-10-21 21:37:21 INFO  - Waiting for device...
-Oct 21 21:37:22 olaphis xow[775]: 2020-10-21 21:37:22 INFO  - Wireless address: 62:45:bd:03:0e:49
-Oct 21 21:37:22 olaphis xow[775]: 2020-10-21 21:37:22 INFO  - Dongle initialized
-Oct 21 21:37:53 olaphis xow[775]: 2020-10-21 21:37:53 INFO  - Controller '1' connected
-Oct 21 21:37:53 olaphis xow[775]: 2020-10-21 21:37:53 INFO  - Device announced, product id: 02dd
-Oct 21 21:37:53 olaphis xow[775]: 2020-10-21 21:37:53 INFO  - Serial number: 03980059953545
-Oct 21 21:37:55 olaphis xow[775]: 2020-10-21 21:37:55 INFO  - Battery level: 2
-```
-
-I also tried adding my user to the `input` group.
-It doesn't matter if steam is running in big picture or not, i also tried steam native, still not working.
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.70, NixOS, 20.03.3129.d3784204ba1 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.03.3129.d3784204ba1, nixos-unstable-21.03pre246543.24c9b05ac53"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Edit:
-Steam won't detect controllers even when using the wire. And also i tested the controllers with `jstest` and `evtest` and they work as expected. So i'm pretty sure the issue must be with steam.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+  - [x] `meta.description` is capitalized
+  - [x] `meta.description` doesn't start with the package name
+  - [x] `meta.description` doesn't have a period at the end
+  - [x] `meta.license` is set and fits the upstream license
+  - [ ] `meta.maintainers` is set
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/101281
+GitHub: https://github.com/NixOS/nixpkgs/pull/101282
+base-commit: 3870956dc14c0350dfb15b7b9a880286cd8883fc
