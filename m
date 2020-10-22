@@ -1,42 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-audit: 0.12.0 -> 0.12.1
-Date: Thu, 22 Oct 2020 12:02:04 +0000
-Message-ID: <101359.patch.30cee8a46cda@nixpkgs.nixlore.dev>
-In-Reply-To: <101359@nixpkgs.nixlore.dev>
-References: <101359@nixpkgs.nixlore.dev>
+Subject: Enabling pyobjc on python3Packages
+Date: Thu, 22 Oct 2020 12:02:09 +0000
+Message-ID: <101360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101359/commits/30cee8a46cda56c5deb95fb5b9d36b2f4d48e5cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101360
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/cargo-audit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+`pyobjc` fails to build when the `disabled = isPy3k;` line is removed and one attempts to build the package for Python 3. Currently, barely any packages in nixpkgs depend on `pyobjc` but making something like `swaglyrics` (which is a Python 3 application) buildable on macOS requires `pyobjc` as a dependency. It would be nice to investigate why the build fails and what can be done.
 
-diff --git a/pkgs/tools/package-management/cargo-audit/default.nix b/pkgs/tools/package-management/cargo-audit/default.nix
-index acd088177803..8fd5c38ed55a 100644
---- a/pkgs/tools/package-management/cargo-audit/default.nix
-+++ b/pkgs/tools/package-management/cargo-audit/default.nix
-@@ -1,16 +1,16 @@
- { stdenv, lib, rustPlatform, fetchFromGitHub, openssl, pkg-config, Security, libiconv }:
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-audit";
--  version = "0.12.0";
-+  version = "0.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "RustSec";
-     repo = "cargo-audit";
-     rev = "v${version}";
--    sha256 = "0zby9bd64bmrkb229ic7ckn2ycf9bpwsisx2a7z0id0j4mjaca4k";
-+    sha256 = "1rhwr2wp4rl2acx4is8aajxd12haph2mdarr8qiwaimsawndaxrw";
-   };
- 
--  cargoSha256 = "1w4618w5yj1205d7s2hq273fb35qfcd7cnxdwxn4pq8x3ahgy4kx";
-+  cargoSha256 = "0m8za771b14vj5w3i906qwhcz43233fjsywlikfl0iv9n5m9k1ab";
- 
-   buildInputs = [ openssl libiconv ] ++ lib.optionals stdenv.isDarwin [ Security ];
-   nativeBuildInputs = [ pkg-config ];
+**Snipped build log**
+```
+Finished executing setuptoolsBuildPhase
+installing
+Executing pipInstallPhase
+/private/var/folders/s1/sm71lqk553d1_f8drd3tz_5r0000gn/T/nix-build-python3.8-pyobjc-6.2.2.drv-0/pyobjc-6.2.2/dist /private/var/folders/s1/sm71lqk553d1_f8drd3tz_5r0000gn/T/nix-build-python3.8-pyobjc-6.2.2.drv-0/pyobjc-6.2.2
+Processing ./pyobjc-6.2.2-py3-none-any.whl
+ERROR: Could not find a version that satisfies the requirement pyobjc-framework-LinkPresentation==6.2.2; platform_release >= "19.0" (from pyobjc==6.2.2) (from versions: none)
+ERROR: No matching distribution found for pyobjc-framework-LinkPresentation==6.2.2; platform_release >= "19.0" (from pyobjc==6.2.2)
+```
+
+**To Reproduce**
+`nix-build -A python3Packages.pyobjc`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/101360
