@@ -1,70 +1,43 @@
 From: "Nicolai Kellerer" <nicolai@kellerer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.toolz: create Python 2 package
-Date: Thu, 22 Oct 2020 12:19:27 +0000
-Message-ID: <101363.patch.ad54e66cd652@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.toolz: 0.10.0 -> 0.11.1
+Date: Thu, 22 Oct 2020 12:19:28 +0000
+Message-ID: <101363.patch.6a66e1b9fd26@nixpkgs.nixlore.dev>
 In-Reply-To: <101363@nixpkgs.nixlore.dev>
 References: <101363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101363/commits/ad54e66cd65208458344f7e9bba47d9059ab126c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101363/commits/6a66e1b9fd268f816ee24b5d8a192f6dab3a48e7
 X-GitHub-Login: nbke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/toolz/2.nix | 28 +++++++++++++++++++++
- pkgs/top-level/python-packages.nix          |  5 +++-
- 2 files changed, 32 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/toolz/2.nix
+ pkgs/development/python-modules/toolz/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/toolz/2.nix b/pkgs/development/python-modules/toolz/2.nix
-new file mode 100644
-index 000000000000..8c8a64db3a5e
---- /dev/null
-+++ b/pkgs/development/python-modules/toolz/2.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, nose
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "toolz";
-+  version = "0.10.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "08fdd5ef7c96480ad11c12d472de21acd32359996f69a5259299b540feba4560";
-+  };
-+
-+  checkInputs = [ nose ];
-+
-+  checkPhase = ''
-+    nosetests toolz/tests
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/pytoolz/toolz";
-+    description = "List processing tools and functional utilities";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ fridh ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index acbc22efd3f0..b686afd939ca 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7175,7 +7175,10 @@ in {
+diff --git a/pkgs/development/python-modules/toolz/default.nix b/pkgs/development/python-modules/toolz/default.nix
+index e0039057d828..6100d2a7c53d 100644
+--- a/pkgs/development/python-modules/toolz/default.nix
++++ b/pkgs/development/python-modules/toolz/default.nix
+@@ -6,18 +6,16 @@
  
-   tomlkit = callPackage ../development/python-modules/tomlkit { };
+ buildPythonPackage rec {
+   pname = "toolz";
+-  version = "0.10.0";
++  version = "0.11.1";
  
--  toolz = callPackage ../development/python-modules/toolz { };
-+  toolz = if isPy3k then
-+    callPackage ../development/python-modules/toolz { }
-+  else
-+    callPackage ../development/python-modules/toolz/2.nix { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "08fdd5ef7c96480ad11c12d472de21acd32359996f69a5259299b540feba4560";
++    sha256 = "1grz3zvw5ixwqqlbv0n7j11mlcxb66cirh5i9x9zw8kqy0hpk967";
+   };
  
-   toposort = callPackage ../development/python-modules/toposort { };
+   checkInputs = [ nose ];
+ 
+   checkPhase = ''
+-    # https://github.com/pytoolz/toolz/issues/357
+-    rm toolz/tests/test_serialization.py
+     nosetests toolz/tests
+   '';
  
