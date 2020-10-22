@@ -1,39 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] use libsForQt512
-Date: Thu, 22 Oct 2020 19:23:31 +0000
-Message-ID: <101411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] okteta: use libsForQt512
+Date: Thu, 22 Oct 2020 19:23:32 +0000
+Message-ID: <101411.patch.01a0f963f246@nixpkgs.nixlore.dev>
+In-Reply-To: <101411@nixpkgs.nixlore.dev>
+References: <101411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101411/commits/01a0f963f246e0828336b1e432e2c3776e9e76a9
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Since upgrading to `20.09` I have noticed:
-- `okteta` crashes on startup
-- `k4dirstat` looks terrible
-- `dolphinEmuMaster` [looks terrible](https://github.com/NixOS/nixpkgs/issues/101092)
-
-These changes seem to fix the above issues.
-
-This needs a backport to `20.09`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101411
-base-commit: 4cada0cd315b1cf0c65815e5250ff308ed5c69e0
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ca265646555b..80e1710f5a3b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21620,7 +21620,7 @@ in
+     spectacle
+     yakuake;
+ 
+-  okteta = libsForQt5.callPackage ../applications/editors/okteta { };
++  okteta = libsForQt512.callPackage ../applications/editors/okteta { };
+ 
+   k4dirstat = libsForQt5.callPackage ../applications/misc/k4dirstat { };
+ 
