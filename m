@@ -1,19 +1,32 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah: 1.16.4 -> 1.16.5
-Date: Thu, 22 Oct 2020 14:13:50 +0000
-Message-ID: <101377.r514774155@nixpkgs.nixlore.dev>
-In-Reply-To: <101377@nixpkgs.nixlore.dev>
-References: <101377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] among-sus: init at 2020-10-22
+Date: Thu, 22 Oct 2020 14:17:16 +0000
+Message-ID: <101384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101377#pullrequestreview-514774155
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101384
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Not sure if this works on Mac OS X as well?
+I see no reason why it sholudn't.
 
-LGTM
+###### Things done
 
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101384
+base-commit: 38a394bdee2e76840df736007e03d2e7a7c24f33
