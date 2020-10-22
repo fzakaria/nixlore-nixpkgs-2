@@ -1,33 +1,37 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.python-rtmidi: 1.4.5 -> 1.4.6
-Date: Thu, 22 Oct 2020 20:05:14 +0000
-Message-ID: <101414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.python-rtmidi: 1.4.5 -> 1.4.6
+Date: Thu, 22 Oct 2020 20:05:15 +0000
+Message-ID: <101414.patch.d2ad87406a6c@nixpkgs.nixlore.dev>
+In-Reply-To: <101414@nixpkgs.nixlore.dev>
+References: <101414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101414/commits/d2ad87406a6c925c843db73d57acbc6db56676dc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101414
-base-commit: 4cada0cd315b1cf0c65815e5250ff308ed5c69e0
+ pkgs/development/python-modules/python-rtmidi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-rtmidi/default.nix b/pkgs/development/python-modules/python-rtmidi/default.nix
+index c2cced83509e..2b65a658f982 100644
+--- a/pkgs/development/python-modules/python-rtmidi/default.nix
++++ b/pkgs/development/python-modules/python-rtmidi/default.nix
+@@ -4,12 +4,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-rtmidi";
+-  version = "1.4.5";
++  version = "1.4.6";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "3dd1909d0f44f03a4191131f1829cac2ee6a94f5a4be2a9606354748e594e704";
++    sha256 = "1aqhsl9w3h0rwf3mhr8parjbxm2sb6sn5mac6725cvm535pqqyhz";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
