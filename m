@@ -1,42 +1,31 @@
-From: "Michael" <mickours@libr.fr>
+From: "pickfire" <pickfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker: Fix broken pipe on docker layer creation
-Date: Thu, 22 Oct 2020 17:44:06 +0000
-Message-ID: <101403.patch.24c505946802@nixpkgs.nixlore.dev>
-In-Reply-To: <101403@nixpkgs.nixlore.dev>
-References: <101403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ibus: fix typo in example
+Date: Thu, 22 Oct 2020 17:48:23 +0000
+Message-ID: <101404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101403/commits/24c5059468026eb8df4c77e98192567378656bc3
-X-GitHub-Login: mickours
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101404
+X-GitHub-Login: pickfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `-p` to the `tee` command to avoid exiting on breaking pipe due to
-tarsum finishing before tar which creating docker layers.
----
- pkgs/build-support/docker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 35382662cf81..ba76ce2b817d 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -340,7 +340,7 @@ rec {
-       # Tar up the layer and throw it into 'layer.tar'.
-       echo "Packing layer..."
-       mkdir $out
--      tarhash=$(tar -C layer --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=${toString uid} --group=${toString gid} -cf - . | tee $out/layer.tar | tarsum)
-+      tarhash=$(tar -C layer --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=${toString uid} --group=${toString gid} -cf - . | tee -p $out/layer.tar | tarsum)
- 
-       # Add a 'checksum' field to the JSON, with the value set to the
-       # checksum of the tarball.
-@@ -425,7 +425,7 @@ rec {
-         echo "Packing layer..."
-         mkdir -p $out
-         tarhash=$(tar -C layer --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" -cf - . |
--                    tee $out/layer.tar |
-+                    tee -p $out/layer.tar |
-                     ${tarsum}/bin/tarsum)
- 
-         cat ${baseJson} | jshon -s "$tarhash" -i checksum > $out/json
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101404
+base-commit: 186f24e81f12ff5c3c3a5b7cd50817dd43a9e301
