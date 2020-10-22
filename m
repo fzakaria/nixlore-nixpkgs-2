@@ -1,31 +1,50 @@
 From: "Stefan Schroeder" <ondekoza@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] Add new meta-attribute for screenshots.
-Date: Thu, 22 Oct 2020 21:46:48 +0000
-Message-ID: <101417.patch.f8a6d2f896f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] Added new meta-attributes for screenshots
+Date: Thu, 22 Oct 2020 21:46:49 +0000
+Message-ID: <101417.patch.a3592ec85cdb@nixpkgs.nixlore.dev>
 In-Reply-To: <101417@nixpkgs.nixlore.dev>
 References: <101417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101417/commits/f8a6d2f896f4279450b91dbee823667d50420f73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101417/commits/a3592ec85cdb58e37ee90f24a1e317e6c14b0ddf
 X-GitHub-Login: StefanSchroeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to https://github.com/NixOS/nixos-search/issues/211
+Addressing https://github.com/NixOS/nixos-search/issues/211#
 ---
- pkgs/games/pingus/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ doc/stdenv/meta.xml | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/pkgs/games/pingus/default.nix b/pkgs/games/pingus/default.nix
-index 81e22b90e97f..dfdf00edf8c1 100644
---- a/pkgs/games/pingus/default.nix
-+++ b/pkgs/games/pingus/default.nix
-@@ -18,5 +18,7 @@ stdenv.mkDerivation rec {
-     platforms = stdenv.lib.platforms.linux;
-     maintainers = [stdenv.lib.maintainers.raskin];
-     license = stdenv.lib.licenses.gpl3;
-+    screenshotThumb = "https://screenshots.debian.net/thumbnail/pingus";
-+    screenshotLarge = "https://screenshots.debian.net/screenshot/pingus";
-   };
- }
+diff --git a/doc/stdenv/meta.xml b/doc/stdenv/meta.xml
+index 9cef9360002c..1060ab11e0b7 100644
+--- a/doc/stdenv/meta.xml
++++ b/doc/stdenv/meta.xml
+@@ -289,6 +289,26 @@ meta.hydraPlatforms = [];
+      </para>
+     </listitem>
+    </varlistentry>
++   <varlistentry>
++    <term>
++     <varname>screenshotThumb</varname>
++    </term>
++    <listitem>
++     <para>
++      This optional entry can be used to refer (with a URL) to a thumbnail sized screenshot of the package's application.
++     </para>
++    </listitem>
++   </varlistentry>
++   <varlistentry>
++    <term>
++     <varname>screenshotLarge</varname>
++    </term>
++    <listitem>
++     <para>
++      This optional entry can be used to refer (with a URL) to a screenshot of the package's application.
++     </para>
++    </listitem>
++   </varlistentry>
+   </variablelist>
+  </section>
+  <section xml:id="sec-meta-license">
