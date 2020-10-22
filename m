@@ -1,76 +1,76 @@
-From: "Jonathan Strickland" <djanatyn@gmail.com>
+From: "djanatyn" <djanatyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pinboard: init at 2.1.8
-Date: Thu, 22 Oct 2020 17:08:35 +0000
-Message-ID: <101400.patch.2a022e4b5d95@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinboard: init at 2.1.8
+Date: Thu, 22 Oct 2020 17:09:17 +0000
+Message-ID: <101400.c714634609@nixpkgs.nixlore.dev>
 In-Reply-To: <101400@nixpkgs.nixlore.dev>
 References: <101400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101400/commits/2a022e4b5d95a87b38723c9c31250c6ecd7d3a7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101400#issuecomment-714634609
 X-GitHub-Login: djanatyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pinboard/default.nix       | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/pinboard/default.nix
+The tests are disabled as they require an API key:
+```
+running install tests
+============================= test session starts ==============================
+platform darwin -- Python 3.8.6, pytest-5.4.3, py-1.9.0, pluggy-0.13.1
+rootdir: /private/tmp/nix-build-python3.8-pinboard-2.1.8.drv-0/source
+collected 2 items
 
-diff --git a/pkgs/development/python-modules/pinboard/default.nix b/pkgs/development/python-modules/pinboard/default.nix
-new file mode 100644
-index 000000000000..af144e0a8669
---- /dev/null
-+++ b/pkgs/development/python-modules/pinboard/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchFromGitHub }:
-+
-+buildPythonPackage rec {
-+  pname = "pinboard";
-+  version = "2.1.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "lionheart";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0ppc3vwv48ahqx6n5c7d7066zhi31cjdik0ma9chq6fscq2idgdf";
-+  };
-+
-+  # tests require an API key
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "A Python wrapper for Pinboard.in";
-+    maintainers = with maintainers; [ djanatyn ];
-+    license = licenses.asl20;
-+    homepage = "http://github.com/lionheart/pinboard.py";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ca265646555b..5e74014cff7f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21257,6 +21257,8 @@ in
- 
-   musikcube = callPackage ../applications/audio/musikcube {};
- 
-+  pinboard = with python3Packages; toPythonApplication pinboard;
-+
-   pinboard-notes-backup = haskell.lib.overrideCabal
-     (haskell.lib.generateOptparseApplicativeCompletion "pnbackup"
-       haskellPackages.pinboard-notes-backup)
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 77174257a482..cd0a13abc442 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4494,6 +4494,8 @@ in {
- 
-   pims = callPackage ../development/python-modules/pims { };
- 
-+  pinboard = callPackage ../development/python-modules/pinboard { };
-+
-   pint = callPackage ../development/python-modules/pint { };
- 
-   pip = callPackage ../development/python-modules/pip { };
+test_pinboard.py FF                                                      [100%]
+
+=================================== FAILURES ===================================
+___________ TestPinboardAPIPropagation.test_add_tag_through_website ____________
+
+self = <test_pinboard.TestPinboardAPIPropagation testMethod=test_add_tag_through_website>
+
+    def setUp(self):
+>       self.pinboard = Pinboard(os.environ['PINBOARD_API_TOKEN'])
+
+test_pinboard.py:15:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = environ({'propagatedBuildInputs': '/nix/store/65gmh01007csxmd6bbkvas8zkhlw0k7n-python3-3.8.6', 'stdenv': '/nix/store/d...7531:0:0', 'PYTEST_CURRENT_TEST': 'test_pinboard.py::TestPinboardAPIPropagation::test_add_tag_through_website (call)'})
+key = 'PINBOARD_API_TOKEN'
+
+    def __getitem__(self, key):
+        try:
+            value = self._data[self.encodekey(key)]
+        except KeyError:
+            # raise KeyError with the original key value
+>           raise KeyError(key) from None
+E           KeyError: 'PINBOARD_API_TOKEN'
+
+/nix/store/65gmh01007csxmd6bbkvas8zkhlw0k7n-python3-3.8.6/lib/python3.8/os.py:675: KeyError
+__________ TestPinboardAPIPropagation.test_remove_tag_through_website __________
+
+self = <test_pinboard.TestPinboardAPIPropagation testMethod=test_remove_tag_through_website>
+
+    def setUp(self):
+>       self.pinboard = Pinboard(os.environ['PINBOARD_API_TOKEN'])
+
+test_pinboard.py:15:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = environ({'propagatedBuildInputs': '/nix/store/65gmh01007csxmd6bbkvas8zkhlw0k7n-python3-3.8.6', 'stdenv': '/nix/store/d...1:0:0', 'PYTEST_CURRENT_TEST': 'test_pinboard.py::TestPinboardAPIPropagation::test_remove_tag_through_website (call)'})
+key = 'PINBOARD_API_TOKEN'
+
+    def __getitem__(self, key):
+        try:
+            value = self._data[self.encodekey(key)]
+        except KeyError:
+            # raise KeyError with the original key value
+>           raise KeyError(key) from None
+E           KeyError: 'PINBOARD_API_TOKEN'
+
+/nix/store/65gmh01007csxmd6bbkvas8zkhlw0k7n-python3-3.8.6/lib/python3.8/os.py:675: KeyError
+=========================== short test summary info ============================
+FAILED test_pinboard.py::TestPinboardAPIPropagation::test_add_tag_through_website
+FAILED test_pinboard.py::TestPinboardAPIPropagation::test_remove_tag_through_website
+============================== 2 failed in 0.29s ===============================
+builder for '/nix/store/pf5sbl3w30mzhvygc9fgnfzs4lf1hv1m-python3.8-pinboard-2.1.8.drv' failed with exit code 1
+error: build of '/nix/store/pf5sbl3w30mzhvygc9fgnfzs4lf1hv1m-python3.8-pinboard-2.1.8.drv' failed
+```
