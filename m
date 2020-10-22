@@ -1,17 +1,19 @@
-From: "caleb" <caleb@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xmlsec does not build on macOS anymore after update to 1.2.30
-Date: Thu, 22 Oct 2020 03:10:28 +0000
-Message-ID: <101276.c714192790@nixpkgs.nixlore.dev>
-In-Reply-To: <101276@nixpkgs.nixlore.dev>
-References: <101276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stale bot: even more TL;DR
+Date: Thu, 22 Oct 2020 03:14:59 +0000
+Message-ID: <101320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101276#issuecomment-714192790
-X-GitHub-Login: caleb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101320
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a pretty big novice at nix, but this seemed like a good way to patch the test.
+Continuation of https://github.com/NixOS/nixpkgs/pull/100462 since I couldn't figure out how to make a PR against @blaggacao's repo.
 
-BTW, without ofborg, does that mean binary packages won't be generated on Darwin? Or was that used for testing?
+The goal here is to make the stale bot's message super short, and direct people to a documentation page that we can update over time.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101320
+base-commit: 1e03f690bbf3e2cf4894e72861888296f14bc118
