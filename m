@@ -1,64 +1,48 @@
-From: "S. Nordin Abouzahra" <abouzahra.9@wright.edu>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox: place alsaLib in lib search patch
-Date: Thu, 22 Oct 2020 01:57:19 +0000
-Message-ID: <101314.patch.8d00daa1b56b@nixpkgs.nixlore.dev>
-In-Reply-To: <101314@nixpkgs.nixlore.dev>
-References: <101314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boost: fix segfaults on ppc64
+Date: Thu, 22 Oct 2020 01:57:29 +0000
+Message-ID: <101315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101314/commits/8d00daa1b56b2e7d99522e143c4e037f263dc8c6
-X-GitHub-Login: S-NA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101315
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libcubeb has dlopened libraries for awhile now. In nixpkgs there was
-support for the PulseAudio backend doing this, however the ALSA backend
-support was missed and caused issue #79310 (no sound with ALSA). This
-gives ALSA users the ability to hear sound once again.
----
- pkgs/applications/networking/browsers/firefox/common.nix  | 1 +
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 4 +++-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+(Previous attempt: https://github.com/NixOS/nixpkgs/pull/98822)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 6c66c3ef8f5b..477ce731a1a7 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -332,6 +332,7 @@ buildStdenv.mkDerivation ({
-     version = ffversion;
-     isFirefox3Like = true;
-     gtk = gtk2;
-+    inherit alsaSupport;
-     inherit nspr;
-     inherit ffmpegSupport;
-     inherit gssSupport;
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 424c45d305e8..9c8625495b20 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -2,7 +2,7 @@
- 
- ## various stuff that can be plugged in
- , flashplayer, hal-flash
--, ffmpeg, xorg, libpulseaudio, libcanberra-gtk2, libglvnd
-+, ffmpeg, xorg, alsaLib, libpulseaudio, libcanberra-gtk2, libglvnd
- , gnome3/*.gnome-shell*/
- , browserpass, chrome-gnome-shell, uget-integrator, plasma-browser-integration, bukubrow
- , tridactyl-native
-@@ -39,6 +39,7 @@ let
-       enableAdobeFlash = cfg.enableAdobeFlash or false;
-       ffmpegSupport = browser.ffmpegSupport or false;
-       gssSupport = browser.gssSupport or false;
-+      alsaSupport = browser.alsaSupport or false;
- 
-       plugins =
-         let
-@@ -76,6 +77,7 @@ let
-             (with xorg; [ stdenv.cc libX11 libXxf86dga libXxf86vm libXext libXt alsaLib zlib ])
-             ++ lib.optional (enableAdobeFlash && (cfg.enableAdobeFlashDRM or false)) hal-flash
-             ++ lib.optional (config.pulseaudio or true) libpulseaudio
-+            ++ lib.optional alsaSupport alsaLib
-             ++ pkcs11Modules;
-       gtk_modules = [ libcanberra-gtk2 ];
- 
+Fixes https://github.com/NixOS/nix/issues/2517
+
+See also:
+https://github.com/boostorg/context/issues/72
+https://github.com/boostorg/fiber/issues/193
+
+These issues have been resolved by:
+https://github.com/boostorg/context/pull/106
+https://github.com/boostorg/context/commit/d4608a4e8ba2e8a0bdd45613243e6c53a23d23dc
+which is merged into boost as of v1.71.0.
+
+This feature was introduced (with the bug) in
+boost v1.61 and was fixed in v1.71. So we apply
+the patch to all versions in that range.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101315
+base-commit: bb0b872b61125b7b1785df72bf91d8f863aa39de
