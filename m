@@ -1,17 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "jdnixx" <jdnixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcbor: unstable-2019-07-25 -> 0.8.0
-Date: Thu, 22 Oct 2020 07:56:25 +0000
-Message-ID: <99021.c714306728@nixpkgs.nixlore.dev>
-In-Reply-To: <99021@nixpkgs.nixlore.dev>
-References: <99021@nixpkgs.nixlore.dev>
+Subject: Re: sddm-kcm doesn't install themes in the right folder
+Date: Thu, 22 Oct 2020 08:38:19 +0000
+Message-ID: <98997.c714331266@nixpkgs.nixlore.dev>
+In-Reply-To: <98997@nixpkgs.nixlore.dev>
+References: <98997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99021#issuecomment-714306728
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98997#issuecomment-714331266
+X-GitHub-Login: jdnixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As per the [changelog](https://libcbor.readthedocs.io/en/v0.8.0/changelog.html), we need `-DBUILD_SHARED_LIBS=on` in `cmakeFlags`. Also it looks like we no longer need to disable lto since 0.7.0.
+Would it be possible to somehow group themes in nixpkgs under a common category, to make finding them easier? Part of the appeal of KDE's themes for me was just checking out the screenshots in the UI and installing a bunch to try them out. I don't mind defining them declaratively by just checking in nixpkgs for the name of a cool one I see, but since there's no standard naming scheme for them (like with kdeApplications.xxxx [although I also never understood why there are still stragglers outside of kdeApplications]) it's hard to impossible to find what all available themes there _are_ without finding one in the system settings first and manually checking for each of them through nix search.
 
-Addresed in e8ba9cd295e033b4ed51f4c17c63577bc59cc95d
+EDIT: ah just found this: #70494 I still think there should be some kind of separation, even if only conceptual (i.e. encourage `theme-<name of theme>` naming or something similar) instead of functional
