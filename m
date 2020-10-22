@@ -1,42 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-release: 0.13.5 -> 0.13.8
-Date: Thu, 22 Oct 2020 15:54:09 +0000
-Message-ID: <101392.patch.1f4f05add06c@nixpkgs.nixlore.dev>
-In-Reply-To: <101392@nixpkgs.nixlore.dev>
-References: <101392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tektoncd-cli: 0.13.0 -> 0.13.1
+Date: Thu, 22 Oct 2020 15:57:06 +0000
+Message-ID: <101393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101392/commits/1f4f05add06c5c90419a7e458b2eea5b83951c50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101393
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/cargo-release/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/package-management/cargo-release/default.nix b/pkgs/tools/package-management/cargo-release/default.nix
-index b68a8208de1c..d24eb6950f36 100644
---- a/pkgs/tools/package-management/cargo-release/default.nix
-+++ b/pkgs/tools/package-management/cargo-release/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-release";
--  version = "0.13.5";
-+  version = "0.13.8";
- 
-   src = fetchFromGitHub {
-     owner = "sunng87";
-     repo = "cargo-release";
-     rev = "v${version}";
--    sha256 = "098p6yfq8nlfckr61j3pkimwzrg5xb2i34nxvk2hiv1njl1vrqng";
-+    sha256 = "16v93k8d1aq0as4ab1i972bjw410k07gb3s6xdzb1r019gxg2i2h";
-   };
- 
--  cargoSha256 = "07rmp4j4jpzd1rz59wsjmzmj2qkc2x4wrs9pafqrym58ypm8i4gx";
-+  cargoSha256 = "1jbp8jbpxnchzinjzv36crszdipxp1myknmrxn7r0ijfjdpigk9r";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ]
+Bump `tektoncd-cli`/`tkn` to `0.13.1`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS (x86_64)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101393
+base-commit: 7cf2a6d2846f8f8033e05ec9543f0a8dd73d514b
