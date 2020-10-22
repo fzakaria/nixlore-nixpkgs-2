@@ -1,19 +1,21 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "S-NA" <S-NA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc:8.10.2Binary bootstrap for 8.8 on aarch64 (NixOS#97407)
-Date: Thu, 22 Oct 2020 01:52:51 +0000
-Message-ID: <101214.c714170865@nixpkgs.nixlore.dev>
-In-Reply-To: <101214@nixpkgs.nixlore.dev>
-References: <101214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox: place alsaLib in lib search patch
+Date: Thu, 22 Oct 2020 01:57:18 +0000
+Message-ID: <101314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101214#issuecomment-714170865
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101314
+X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+###### Motivation for this change
+libcubeb has dlopened libraries for awhile now. In nixpkgs there was
+support for the PulseAudio backend doing this, however the ALSA backend
+support was missed and caused issue #79310 (no sound with ALSA). This
+gives ALSA users the ability to hear sound once again.
 
-@lostnet Thanks for taking the time to figure this out and documenting everything.
-
-I'll merge this in, but please try to keep an eye on Hydra the next couple days and see if it ends up being able to build Haskell packages on aarch64 again!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101314
+base-commit: 916401a2f7bb34e3347ff7ba28a59366d5e01e15
