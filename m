@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iortcw: init at 1.51c
-Date: Thu, 22 Oct 2020 10:53:55 +0000
-Message-ID: <100485.c714410686@nixpkgs.nixlore.dev>
-In-Reply-To: <100485@nixpkgs.nixlore.dev>
-References: <100485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains: updates
+Date: Thu, 22 Oct 2020 11:08:25 +0000
+Message-ID: <100087.c714418120@nixpkgs.nixlore.dev>
+In-Reply-To: <100087@nixpkgs.nixlore.dev>
+References: <100087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100485#issuecomment-714410686
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100087#issuecomment-714418120
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Thanks for review!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-testing-and-already-tested/9591/1
