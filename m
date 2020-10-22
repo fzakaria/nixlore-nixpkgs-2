@@ -1,34 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform_0_13: 0.13.4 -> 0.13.5
-Date: Thu, 22 Oct 2020 01:30:56 +0000
-Message-ID: <101313.patch.8b636137c229@nixpkgs.nixlore.dev>
-In-Reply-To: <101313@nixpkgs.nixlore.dev>
-References: <101313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bandwidth: 1.9.3 -> 1.9.4
+Date: Thu, 22 Oct 2020 01:33:17 +0000
+Message-ID: <101283.merged.1603330397@nixpkgs.nixlore.dev>
+In-Reply-To: <101283@nixpkgs.nixlore.dev>
+References: <101283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101313/commits/8b636137c22986bc9894c193f203f74ddbc54d05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101283
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hashicorp/terraform/releases/tag/v0.13.5
----
- pkgs/applications/networking/cluster/terraform/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index 6153eaa145c9..b73f24ed47d9 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -157,8 +157,8 @@ in rec {
-   });
- 
-   terraform_0_13 = pluggable (generic {
--    version = "0.13.4";
--    sha256 = "1yvcz14q82v9jq4b9knn6wgnhlhrsz2ncvxv4lh9y1avn56chsqc";
-+    version = "0.13.5";
-+    sha256 = "1fnydzm5h65pdy2gkq403sllx05cvpldkdzdpcy124ywljb4x9d8";
-     patches = [ ./provider-path.patch ];
-     passthru = { inherit plugins; };
-   });
+Merged into master as 54d943797eca0fce36e8c5486401082a016c5e0d.
