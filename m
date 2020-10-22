@@ -1,17 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcbor: unstable-2019-07-25 -> 0.8.0
-Date: Thu, 22 Oct 2020 00:44:30 +0000
-Message-ID: <99021.r514285326@nixpkgs.nixlore.dev>
-In-Reply-To: <99021@nixpkgs.nixlore.dev>
-References: <99021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: fix segfaults on ppc64
+Date: Thu, 22 Oct 2020 00:50:31 +0000
+Message-ID: <98822.c714084337@nixpkgs.nixlore.dev>
+In-Reply-To: <98822@nixpkgs.nixlore.dev>
+References: <98822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99021#pullrequestreview-514285326
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98822#issuecomment-714084337
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-As per the [changelog](https://libcbor.readthedocs.io/en/v0.8.0/changelog.html), we need `-DBUILD_SHARED_LIBS=on` in `cmakeFlags`. Also it looks like we no longer need to disable lto since 0.7.0.
+https://github.com/NixOS/nixpkgs/pull/100807#discussion_r508640789
+Hmm this seems like a good guideline to follow. It will cause many rebuilds though, so I'm going to rebase and reissue this vs. staging.
