@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgal_5: 5.0.3 -> 5.1
-Date: Thu, 22 Oct 2020 12:56:52 +0000
-Message-ID: <101321.merged.1603371412@nixpkgs.nixlore.dev>
-In-Reply-To: <101321@nixpkgs.nixlore.dev>
-References: <101321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kopia: fix broken permissions on Darwin
+Date: Thu, 22 Oct 2020 12:57:09 +0000
+Message-ID: <101331.merged.1603371429@nixpkgs.nixlore.dev>
+In-Reply-To: <101331@nixpkgs.nixlore.dev>
+References: <101331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101321
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101331
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a266e6c7d5b85366ec3f0c970bf3fe82812eb6d2.
+Merged into master as 604ccef15b9524390010b06936366bb5f8a0fd53.
