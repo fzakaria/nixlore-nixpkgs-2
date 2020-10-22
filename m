@@ -1,34 +1,97 @@
-From: "pickfire" <pickfire@users.noreply.github.com>
+From: "Ivan Tham" <pickfire@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtl8822ce: init at v5.9.0.3b
-Date: Thu, 22 Oct 2020 02:48:15 +0000
-Message-ID: <101317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtl8822ce: init at v5.9.0.3b
+Date: Thu, 22 Oct 2020 02:48:16 +0000
+Message-ID: <101317.patch.22f7012f434b@nixpkgs.nixlore.dev>
+In-Reply-To: <101317@nixpkgs.nixlore.dev>
+References: <101317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101317/commits/22f7012f434ba9670ed11bb5bdf62558a0d00271
 X-GitHub-Login: pickfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This is already available on newer kernels like zen.
-Note: build fails on newer kernels due to crc32, but either way never kernels should already have this.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101317
-base-commit: 01e2d901bb77d802126914bf952e4814cef2016f
+ maintainers/maintainer-list.nix              |  6 +++
+ pkgs/os-specific/linux/rtl8822ce/default.nix | 39 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 3 files changed, 47 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/rtl8822ce/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index eeb23378b6a2..ff9c03b58b70 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6711,6 +6711,12 @@
+     githubId = 627831;
+     name = "Hoang Xuan Phu";
+   };
++  pickfire = {
++    email = "pickfire@riseup.net";
++    github = "pickfire";
++    githubId = 4687791;
++    name = "Ivan Tham";
++  };
+   pierrechevalier83 = {
+     email = "pierrechevalier83@gmail.com";
+     github = "pierrechevalier83";
+diff --git a/pkgs/os-specific/linux/rtl8822ce/default.nix b/pkgs/os-specific/linux/rtl8822ce/default.nix
+new file mode 100644
+index 000000000000..005ee68e3b53
+--- /dev/null
++++ b/pkgs/os-specific/linux/rtl8822ce/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv, fetchFromGitHub, kernel, bc }:
++
++stdenv.mkDerivation rec {
++  # this is already available on newer kernels such as zen
++  name = "rtl8822ce";
++  version = "v5.9.0.3b";
++
++  src = fetchFromGitHub {
++    owner = "rtlwifi-linux";
++    repo = "rtk_wifi_driver_rtl8822ce";
++    rev = version;
++    sha256 = "0cplb37r9dzmzcs9h283478z4szqs7w9ypd8r8pdzhzaa5057fqx";
++  };
++
++  hardeningDisable = [ "pic" ];
++
++  nativeBuildInputs = [ bc ];
++  buildInputs = kernel.moduleBuildDependencies;
++
++  prePatch = ''
++    substituteInPlace ./Makefile \
++      --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
++      --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
++      --replace /sbin/depmod \# \
++      --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
++  '';
++
++  preInstall = ''
++    mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Realtek rtl8822ce driver";
++    homepage = "https://github.com/rtlwifi-linux/rtk_wifi_driver_rtl8822ce";
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ pickfire ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1b07bd0db037..54d96c400e87 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18000,6 +18000,8 @@ in
+ 
+     rtl8821cu = callPackage ../os-specific/linux/rtl8821cu { };
+ 
++    rtl8822ce = callPackage ../os-specific/linux/rtl8822ce { };
++
+     rtlwifi_new = callPackage ../os-specific/linux/rtlwifi_new { };
+ 
+     openafs = callPackage ../servers/openafs/1.6/module.nix { };
