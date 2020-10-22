@@ -1,15 +1,37 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: enable optional jemalloc support
-Date: Thu, 22 Oct 2020 13:50:33 +0000
-Message-ID: <101376.merged.1603374633@nixpkgs.nixlore.dev>
-In-Reply-To: <101376@nixpkgs.nixlore.dev>
-References: <101376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] thunderbird, thunderbird-bin: 78.3.2 -> 78.4.0 [High security fixes]
+Date: Thu, 22 Oct 2020 13:51:19 +0000
+Message-ID: <101380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101376
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101380
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f0ed2e0443cba2587cf7dfb339a26c67078dcea.
+###### Motivation for this change
+
+- High security fixes
+- Other fixes and updates.
+
+https://www.thunderbird.net/en-US/thunderbird/78.4.0/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2020-47/
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101380
+base-commit: 7f0ed2e0443cba2587cf7dfb339a26c67078dcea
