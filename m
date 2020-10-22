@@ -1,15 +1,15 @@
-From: "divanorama" <divanorama@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add bazel_git and protobuf-java packages
-Date: Thu, 22 Oct 2020 12:32:25 +0000
-Message-ID: <101292.c714461542@nixpkgs.nixlore.dev>
-In-Reply-To: <101292@nixpkgs.nixlore.dev>
-References: <101292@nixpkgs.nixlore.dev>
+Subject: Re: Update macOS SDK
+Date: Thu, 22 Oct 2020 12:37:01 +0000
+Message-ID: <101229.c714463947@nixpkgs.nixlore.dev>
+In-Reply-To: <101229@nixpkgs.nixlore.dev>
+References: <101229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101292#issuecomment-714461542
-X-GitHub-Login: divanorama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101229#issuecomment-714463947
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have a strong need for git version, but we'll anyway need some of those changes to build 3.8.0+ once it gets released. Can keep this in my fork and prepare 3.8.0 PR later though
+I located the URL for the 10.13 SDK, http://swcdn.apple.com/content/downloads/50/15/041-91747-A_WICZE7RNVZ/rayjnqf847xflt3tan8o8agod67eq88cav/DevSDK_macOS1013_Public.pkg
