@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bpytop: 1.0.42 -> 1.0.44
-Date: Thu, 22 Oct 2020 12:44:38 +0000
-Message-ID: <101366.patch.4f6bc704a69c@nixpkgs.nixlore.dev>
-In-Reply-To: <101366@nixpkgs.nixlore.dev>
-References: <101366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: Mention how to contribute to it
+Date: Thu, 22 Oct 2020 12:45:11 +0000
+Message-ID: <101364.rc510130256@nixpkgs.nixlore.dev>
+In-Reply-To: <101364.patch.7fb1e3af7722@nixpkgs.nixlore.dev>
+References: <101364@nixpkgs.nixlore.dev> <101364.patch.7fb1e3af7722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101366/commits/4f6bc704a69c2f5b91ce689c5803a01b75f17b97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101364#discussion_r510130256
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/bpytop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/README b/nixos/doc/manual/README
+> @@ -1,12 +0,0 @@
+> [...]
+> -
+> -When you have Nix on your system, in the root directory of the project
+> -(i.e., `nixpkgs`), run:
+> -
+> -    nix-build nixos/release.nix -A manual.x86_64-linux
+> -
+> -When this command successfully finishes, it will tell you where the
+> -manual got generated.
 
-diff --git a/pkgs/tools/system/bpytop/default.nix b/pkgs/tools/system/bpytop/default.nix
-index 677a24599451..8788080e998a 100644
---- a/pkgs/tools/system/bpytop/default.nix
-+++ b/pkgs/tools/system/bpytop/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bpytop";
--  version = "1.0.42";
-+  version = "1.0.44";
- 
-   src = fetchFromGitHub {
-     owner = "aristocratos";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "04xbzczrd85icld7azvwzw785kmb2c2q22ly21pbi7d89wkys9kh";
-+    sha256 = "1fb7n0p364sj8pzsg35lrgl5wga3v4d0b4nynkfs5g8rfnmb0rr0";
-   };
- 
-   buildInputs = [ makeWrapper ];
+I liked having the documentation right there, especially given it's not just a straightforward 'make'. Perhaps at least leave a link to the manual?
