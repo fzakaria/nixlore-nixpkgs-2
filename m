@@ -1,15 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.hangul: 1.5.3 -> 1.5.4
-Date: Thu, 22 Oct 2020 08:43:09 +0000
-Message-ID: <96322.merged.1603356189@nixpkgs.nixlore.dev>
-In-Reply-To: <96322@nixpkgs.nixlore.dev>
-References: <96322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add rtl_433 Prometheus exporter
+Date: Thu, 22 Oct 2020 10:20:03 +0000
+Message-ID: <96511.rc510047839@nixpkgs.nixlore.dev>
+In-Reply-To: <96511.patch.af28dac3ac66@nixpkgs.nixlore.dev>
+References: <96511@nixpkgs.nixlore.dev> <96511.patch.af28dac3ac66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96322
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96511#discussion_r510047839
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c40c0ace80b4497be35da47d57f8553a746a921.
+> diff --git a/pkgs/servers/monitoring/prometheus/rtl_433-exporter.nix b/pkgs/servers/monitoring/prometheus/rtl_433-exporter.nix
+> @@ -0,0 +1,24 @@
+> +{ lib, buildGoModule, fetchFromGitHub, pkgs }:
+
+```suggestion
+{ lib, buildGoModule, fetchFromGitHub, bash, nixosTests }:
+```
