@@ -1,32 +1,57 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] 3proxy: 0.8.13 -> 0.9.3
-Date: Thu, 22 Oct 2020 19:29:27 +0000
-Message-ID: <101412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] _3proxy: 0.8.13 -> 0.9.3
+Date: Thu, 22 Oct 2020 19:29:28 +0000
+Message-ID: <101412.patch.8a2b08dec571@nixpkgs.nixlore.dev>
+In-Reply-To: <101412@nixpkgs.nixlore.dev>
+References: <101412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101412/commits/8a2b08dec571b9b19f1f00da020ba1b33dcaaa99
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/z3APA3A/3proxy/releases/tag/0.9.3
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101412
-base-commit: 1f65211aa37adfc5a28c4849bbe73dcb2d2d1e2b
+ .../networking/3proxy/default.nix             | 20 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/3proxy/default.nix b/pkgs/applications/networking/3proxy/default.nix
+index a1e54b502289..6544b8a5a475 100644
+--- a/pkgs/applications/networking/3proxy/default.nix
++++ b/pkgs/applications/networking/3proxy/default.nix
+@@ -1,21 +1,27 @@
+-{ stdenv, fetchFromGitHub, coreutils }:
++{ stdenv, fetchFromGitHub, coreutils, nixosTests }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "3proxy";
+-  version = "0.8.13";
++  version = "0.9.3";
++
+   src = fetchFromGitHub {
+     owner = "z3APA3A";
+     repo = pname;
+     rev = version;
+-    sha256 = "1k5rqldiyakhwhplazlhswkgy3psdkpxhn85605ncwaqx49qy8vk";
++    sha256 = "0vx6cf3jdlg1h8755ryvfzqh9ld3r5i62ygw9vc6clzl5k1jkapm";
+   };
+-  makeFlags = [
+-    "INSTALL=${coreutils}/bin/install"
+-    "prefix=$(out)"
+-  ];
++
+   preConfigure = ''
+     ln -s Makefile.Linux Makefile
+   '';
++
++  installPhase = ''
++    mkdir -p $out/libexec
++    make INSTALL=${coreutils}/bin/install CHROOTDIR=$out prefix=$out man_prefix=$out install-bin install-man
++  '';
++
++  passthru.tests._3proxy = nixosTests._3proxy;
++
+   meta = with stdenv.lib; {
+     description = "Tiny free proxy server";
+     homepage = "https://github.com/z3APA3A/3proxy";
