@@ -1,19 +1,32 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cinnamon: Screenbrightness change does not work
-Date: Thu, 22 Oct 2020 09:16:21 +0000
-Message-ID: <101128.c714354532@nixpkgs.nixlore.dev>
-In-Reply-To: <101128@nixpkgs.nixlore.dev>
-References: <101128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 7.2.1 -> 7.2.2
+Date: Thu, 22 Oct 2020 09:16:35 +0000
+Message-ID: <101339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101128#issuecomment-714354532
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101339
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issues  seems csd-backlight-helper binary missing, link target does not exist
+###### Motivation for this change
+https://github.com/grafana/grafana/releases/tag/v7.2.2
 
-```
-lrwxrwxrwx 2 root root 103  1. Jan 1970  /run/current-system/sw/bin/cinnamon-settings-daemon/csd-backlight-helper -> /nix/store/8b21dx7aqcq3pq74k205rdcavqwvriql-cinnamon-settings-daemon-4.6.4/libexec/csd-backlight-helper
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101339
+base-commit: 89351525faecc79b5ad3764b44c9ca7735c449ec
