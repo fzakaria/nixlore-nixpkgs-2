@@ -1,34 +1,49 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocksdb: enable optional jemalloc support
-Date: Thu, 22 Oct 2020 13:45:14 +0000
-Message-ID: <101378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocksdb: enable optional jemalloc support
+Date: Thu, 22 Oct 2020 13:45:15 +0000
+Message-ID: <101378.patch.58aea2fed9d5@nixpkgs.nixlore.dev>
+In-Reply-To: <101378@nixpkgs.nixlore.dev>
+References: <101378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101378/commits/58aea2fed9d52af0d94e4f1e4eec269961e06e25
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-(cherry picked from https://github.com/NixOS/nixpkgs/pull/101376 commit f2b8a45cdecb86be690ff119d48a055dd9300c30)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit f2b8a45cdecb86be690ff119d48a055dd9300c30)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101378
-base-commit: 9397611d6d79be01ad3dde0084a18a957fa55d72
+ pkgs/development/libraries/rocksdb/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
+index 3e97c3f343f3..5f023da49f32 100644
+--- a/pkgs/development/libraries/rocksdb/default.nix
++++ b/pkgs/development/libraries/rocksdb/default.nix
+@@ -8,6 +8,7 @@
+ , snappy
+ , zlib
+ , zstd
++, enableJemalloc ? false, jemalloc
+ , enableLite ? false
+ , enableShared ? true
+ }:
+@@ -25,7 +26,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ninja ];
+ 
+-  buildInputs = [ bzip2 lz4 snappy zlib zstd ];
++  buildInputs = [ bzip2 lz4 snappy zlib zstd ] ++ stdenv.lib.optional enableJemalloc jemalloc;
+ 
+   patches = [
+     # Without this change private dependencies are exported.
+@@ -41,7 +42,7 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [
+     "-DPORTABLE=1"
+-    "-DWITH_JEMALLOC=0"
++    "-DWITH_JEMALLOC=${if enableJemalloc then "1" else "0"}"
+     "-DWITH_JNI=0"
+     "-DWITH_BENCHMARK_TOOLS=0"
+     "-DWITH_TESTS=1"
