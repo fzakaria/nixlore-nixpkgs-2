@@ -1,8 +1,8 @@
 From: "nbke" <nbke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.sqlalchemy: 1.3.19 -> 1.3.20
-Date: Thu, 22 Oct 2020 09:05:56 +0000
-Message-ID: <101295.closed.1603357556@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2020 09:05:59 +0000
+Message-ID: <101295.reopened.1603357559@nixpkgs.nixlore.dev>
 In-Reply-To: <101295@nixpkgs.nixlore.dev>
 References: <101295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
