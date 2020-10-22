@@ -1,13 +1,13 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] gstreamer: 1.16.2 -> 1.18.0
-Date: Thu, 22 Oct 2020 10:31:17 +0000
-Message-ID: <99345.rc510054627@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2020 10:33:11 +0000
+Message-ID: <99345.rc510055678@nixpkgs.nixlore.dev>
 In-Reply-To: <99345.rc509841507@nixpkgs.nixlore.dev>
 References: <99345@nixpkgs.nixlore.dev> <99345.rc509841507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99345#discussion_r510054627
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99345#discussion_r510055678
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    gst-devtools
 >    ]);
 
-On 20.03 it works but not on 20.09/master, see:
-
-See https://github.com/NixOS/nixpkgs/issues/89691#issuecomment-714398705
+Sounds like pitivi needs `strictDeps = false;`. I thought I already added that :woman_shrugging:
