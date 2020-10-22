@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Added out-of-date package reports to github templates
-Date: Thu, 22 Oct 2020 18:59:06 +0000
-Message-ID: <100482.c714696243@nixpkgs.nixlore.dev>
-In-Reply-To: <100482@nixpkgs.nixlore.dev>
-References: <100482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fido2luks: 0.2.3 -> 0.2.15
+Date: Thu, 22 Oct 2020 19:24:57 +0000
+Message-ID: <100418.c714710431@nixpkgs.nixlore.dev>
+In-Reply-To: <100418@nixpkgs.nixlore.dev>
+References: <100418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100482#issuecomment-714696243
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100418#issuecomment-714710431
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I am thinking we could add `report outdated` link to nixos package search, that would use this template with correct values of maintainers pre-filled.
+@pltanton The correct name is `pkg-config`, not `pkgconfig`, please revert this change.
