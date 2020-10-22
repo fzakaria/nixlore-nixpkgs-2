@@ -1,26 +1,33 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add a bunch of Jane Street OCaml packages at 0.13
-Date: Thu, 22 Oct 2020 06:14:00 +0000
-Message-ID: <101124.rc509903134@nixpkgs.nixlore.dev>
-In-Reply-To: <101124@nixpkgs.nixlore.dev>
-References: <101124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opa: build with OCaml 4.03
+Date: Thu, 22 Oct 2020 06:15:52 +0000
+Message-ID: <101324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101124#discussion_r509903134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101324
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/sexp/default.nix b/pkgs/tools/misc/sexp/default.nix
-> @@ -0,0 +1,19 @@
-> +{ ocamlPackages }:
-> +
-> +with ocamlPackages;
-> +
-> +janePackage {
-> +  pname = "sexp";
-> +  hash = "0cqp6syc4ap2nxgg1mvwwz2pmib48kp3gigzpjwh20wr38qq0p1r";
-> +  propagatedBuildInputs = [
+###### Motivation for this change
 
-Why are these propagated?
+Recent versions of `cryptokit`, on which `opa` depends, are no longer compatible with OCaml 4.02.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101324
+base-commit: 59433db7e334666357278c3b1c006baea6514f07
