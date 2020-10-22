@@ -1,35 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kopia: drop vendor workaround
-Date: Thu, 22 Oct 2020 13:34:52 +0000
-Message-ID: <101374.patch.6c24b2345cf7@nixpkgs.nixlore.dev>
-In-Reply-To: <101374@nixpkgs.nixlore.dev>
-References: <101374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: Mention how to contribute to it
+Date: Thu, 22 Oct 2020 13:34:59 +0000
+Message-ID: <101364.rc510166006@nixpkgs.nixlore.dev>
+In-Reply-To: <101364.rc510130256@nixpkgs.nixlore.dev>
+References: <101364@nixpkgs.nixlore.dev> <101364.rc510130256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101374/commits/6c24b2345cf78adba8cb00f46da46dff6200c682
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101364#discussion_r510166006
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/kopia/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+> diff --git a/nixos/doc/manual/README b/nixos/doc/manual/README
+> @@ -1,12 +0,0 @@
+> [...]
+> -
+> -When you have Nix on your system, in the root directory of the project
+> -(i.e., `nixpkgs`), run:
+> -
+> -    nix-build nixos/release.nix -A manual.x86_64-linux
+> -
+> -When this command successfully finishes, it will tell you where the
+> -manual got generated.
 
-diff --git a/pkgs/tools/backup/kopia/default.nix b/pkgs/tools/backup/kopia/default.nix
-index 47d9dc1b3787..bcf51372f6c5 100644
---- a/pkgs/tools/backup/kopia/default.nix
-+++ b/pkgs/tools/backup/kopia/default.nix
-@@ -24,12 +24,6 @@ buildGoModule rec {
-   '';
- 
-   postConfigure = ''
--    # make 'vendor' writable
--    cp -L -r vendor tmp-vendor
--    rm -rf vendor
--    chmod -R u+w tmp-vendor
--    mv tmp-vendor vendor
--
-     # speakeasy hardcodes /bin/stty https://github.com/bgentry/speakeasy/issues/22
-     substituteInPlace vendor/github.com/bgentry/speakeasy/speakeasy_unix.go \
-       --replace "/bin/stty" "${coreutils}/bin/stty"
+Yes, I think it's nice to have a reminder of the command close at hand when you're at the CLI already. Could also be a link to the docbook to reduce duplication, though.
