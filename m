@@ -1,33 +1,35 @@
 From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-providers.github: 2.8.0 -> 3.1.0
-Date: Thu, 22 Oct 2020 21:48:52 +0000
-Message-ID: <101418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-providers.github: 2.8.0 -> 3.1.0
+Date: Thu, 22 Oct 2020 21:48:53 +0000
+Message-ID: <101418.patch.c603dae70db1@nixpkgs.nixlore.dev>
+In-Reply-To: <101418@nixpkgs.nixlore.dev>
+References: <101418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101418/commits/c603dae70db1902365292fb55a3e26c7e494c36f
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Prior versions only support orgs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101418
-base-commit: b4349c13a6d0ae0e82269332effe4b6a56572840
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index c49f4cd2b1ba..aebc2cc94a00 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -328,9 +328,9 @@
+   "github": {
+     "owner": "terraform-providers",
+     "repo": "terraform-provider-github",
+-    "rev": "v2.8.0",
+-    "sha256": "11aw9wqnayl786hvbgnb9ijijaipaggj18vkn5y0kcj2v4dwq4wg",
+-    "version": "2.8.0"
++    "rev": "v3.1.0",
++    "sha256": "1xl4fd1lfbn1vnrdmg2xljnv8hy6rmf0iv7g8pzbnzbvj2pi7w3b",
++    "version": "3.1.0"
+   },
+   "gitlab": {
+     "owner": "terraform-providers",
