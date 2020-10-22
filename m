@@ -1,32 +1,35 @@
-From: "nbke" <nbke@users.noreply.github.com>
+From: "Nicolai Kellerer" <nicolai@kellerer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.ndjson: init at 0.3.1
-Date: Thu, 22 Oct 2020 11:15:40 +0000
-Message-ID: <101355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add nbke
+Date: Thu, 22 Oct 2020 11:15:41 +0000
+Message-ID: <101355.patch.754922e5bb0a@nixpkgs.nixlore.dev>
+In-Reply-To: <101355@nixpkgs.nixlore.dev>
+References: <101355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101355/commits/754922e5bb0aea97e79dd00ba69f544d9a687a81
 X-GitHub-Login: nbke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-labelbox 2.4.6 depends on ndjson
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101355
-base-commit: 166ab9d237409c4b74b1f8ca31476ead35e8fe53
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index eeb23378b6a2..0f1e77025305 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6109,6 +6109,12 @@
+     githubId = 818502;
+     name = "Nathan Yong";
+   };
++  nbke = {
++    email = "nicolai@kellerer.me";
++    github = "nbke";
++    githubId = 8681657;
++    name = "Nicolai Kellerer";
++  };
+   nckx = {
+     email = "github@tobias.gr";
+     github = "nckx";
