@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdvlk: 2020.Q3.6 -> 2020.Q4.1
-Date: Thu, 22 Oct 2020 20:34:51 +0000
-Message-ID: <101241.c714745973@nixpkgs.nixlore.dev>
-In-Reply-To: <101241@nixpkgs.nixlore.dev>
-References: <101241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srt: 1.4.1 -> 1.4.2
+Date: Thu, 22 Oct 2020 20:35:52 +0000
+Message-ID: <101308.merged.1603398952@nixpkgs.nixlore.dev>
+In-Reply-To: <101308@nixpkgs.nixlore.dev>
+References: <101308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101241#issuecomment-714745973
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101308
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Flakebi things are a bit busy around here. Will try to review tomorrow if nobody else gets to it.
+Merged into master as 8f8e6dcd6b3c663d8e51a0f98644dc0fd9f189f5.
