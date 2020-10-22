@@ -1,15 +1,24 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.mirage-crypto*:_0.8.5_=E2=86=92_0?= =?utf-8?q?.8.6?=
-Date: Thu, 22 Oct 2020 09:01:11 +0000
-Message-ID: <101291.merged.1603357271@nixpkgs.nixlore.dev>
-In-Reply-To: <101291@nixpkgs.nixlore.dev>
-References: <101291@nixpkgs.nixlore.dev>
+Subject: The ghostscript build is broken on release-20.09
+Date: Thu, 22 Oct 2020 09:03:29 +0000
+Message-ID: <101337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101291
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101337
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afd289a8b752447317cf4084f9675bb1ac03784d.
+https://hydra.nixos.org/build/128863226/nixlog/1
+
+https://hydra.nixos.org/build/128863226
+
+https://hydra.nixos.org/job/nixos/release-20.09/nixpkgs.ghostscript.x86_64-linux
+
+This breaks some other stuff including google-chrome, cassandra, graphicsmagick, signal-cli.
+
+cc maintainer @viric
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/101337
