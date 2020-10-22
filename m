@@ -1,17 +1,17 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-meta.nix: Fix message for `nix build` users as well
-Date: Thu, 22 Oct 2020 18:20:02 +0000
-Message-ID: <101367.c714673574@nixpkgs.nixlore.dev>
-In-Reply-To: <101367@nixpkgs.nixlore.dev>
-References: <101367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/dbus: re-add a dummy socketActivated option
+Date: Thu, 22 Oct 2020 18:27:00 +0000
+Message-ID: <101409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101367#issuecomment-714673574
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101409
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It depends on what you define as "proper". The use case I had in mind, (which was not specific enough indeed) is testing updates via e.g `nix build .#zoom-us` or `nix profile install nixpkgs#zoom-us`. I've adjusted the trace message according to your recommendation - it recommends not using `--impure` and it mentions it's an issue specific to `#` flakes syntax.
+An alternative to #101408. Also see #97801.
 
-You can easily avoid flakes by using `nix build -f . zoom-us` instead. Flakes are experimental and I would say they should be avoided for now.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101409
+base-commit: abcdffb6a272de657c3d1a423dda44f9037229b3
