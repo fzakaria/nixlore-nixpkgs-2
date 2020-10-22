@@ -1,31 +1,38 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "JesusMtnez" <jesusmartinez93@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keepassxc: 2.6.1 -> 2.6.2
-Date: Thu, 22 Oct 2020 04:22:14 +0000
-Message-ID: <101323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keepassxc: 2.6.1 -> 2.6.2
+Date: Thu, 22 Oct 2020 04:22:15 +0000
+Message-ID: <101323.patch.36d9171f48f5@nixpkgs.nixlore.dev>
+In-Reply-To: <101323@nixpkgs.nixlore.dev>
+References: <101323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101323/commits/36d9171f48f58b0a96711a76b443599ab03e5766
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101323
-base-commit: 01e2d901bb77d802126914bf952e4814cef2016f
+ pkgs/applications/misc/keepassx/community.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
+index f0131712b237..f718ab4d8047 100644
+--- a/pkgs/applications/misc/keepassx/community.nix
++++ b/pkgs/applications/misc/keepassx/community.nix
+@@ -40,13 +40,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "keepassxc";
+-  version = "2.6.1";
++  version = "2.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "keepassxreboot";
+     repo = "keepassxc";
+     rev = version;
+-    sha256 = "0wgn0glmcxaa670bpxh7n7abjlxcx4h1rl1169cmah0ddxnxnxpq";
++    sha256 = "032dzywvwpclhsl3n1pq2m9gyxqpg0gkci6axbvbs7bn82wznc4h";
+   };
+ 
+   NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.cc.isClang [
