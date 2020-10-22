@@ -1,15 +1,33 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser doesn't start
-Date: Thu, 22 Oct 2020 20:23:45 +0000
-Message-ID: <101186.c714740171@nixpkgs.nixlore.dev>
-In-Reply-To: <101186@nixpkgs.nixlore.dev>
-References: <101186@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_cryptoverif:_2.01pl1_=E2=86=92_2.03pl1?=
+Date: Thu, 22 Oct 2020 20:28:02 +0000
+Message-ID: <101415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101186#issuecomment-714740171
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101415
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@piotr-szegda Yes I did.
+##### Motivation for this change
+
+Fixes & improvements.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101415
+base-commit: 4cada0cd315b1cf0c65815e5250ff308ed5c69e0
