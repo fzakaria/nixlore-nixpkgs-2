@@ -1,17 +1,16 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "Danielle Lancashire" <dani@builds.terrible.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tailscale: Include version in build flags
-Date: Thu, 22 Oct 2020 20:53:49 +0000
-Message-ID: <101416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tailscale: Include version in build flags
+Date: Thu, 22 Oct 2020 20:53:50 +0000
+Message-ID: <101416.patch.7526ae55d760@nixpkgs.nixlore.dev>
+In-Reply-To: <101416@nixpkgs.nixlore.dev>
+References: <101416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101416/commits/7526ae55d760294b8e93f87e5f541ce8e0501296
 X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 This commit adds the user-facing version to the tailscale version
 output.
@@ -24,26 +23,32 @@ helpful when wanting to e.g check to see if you have a version that is
 compatible with a feature like [magic dns][magic-dns].
 
 E.g:
+
 ```
 [nixpkgs(dani/tailscale-version)] $ ./result/bin/tailscale version
 1.0.5
 ```
+
 [magic-dns]: https://tailscale.com/kb/1081/magic-dns
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101416
-base-commit: 8f8e6dcd6b3c663d8e51a0f98644dc0fd9f189f5
+ pkgs/servers/tailscale/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+index 32c0c84dd087..2e14b0fe7f8d 100644
+--- a/pkgs/servers/tailscale/default.nix
++++ b/pkgs/servers/tailscale/default.nix
+@@ -21,6 +21,13 @@ buildGoModule rec {
+ 
+   subPackages = [ "cmd/tailscale" "cmd/tailscaled" ];
+ 
++  preBuild = ''
++    export buildFlagsArray=(
++      -tags="xversion"
++      -ldflags="-X tailscale.com/version.LONG=${version} -X tailscale.com/version.SHORT=${version}"
++    )
++  '';
++
+   postInstall = ''
+     wrapProgram $out/bin/tailscaled --prefix PATH : ${
+       lib.makeBinPath [ iproute iptables ]
