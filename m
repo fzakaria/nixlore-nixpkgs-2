@@ -1,43 +1,35 @@
-From: "Nicolai Kellerer" <nicolai@kellerer.me>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.toolz: 0.10.0 -> 0.11.1
-Date: Thu, 22 Oct 2020 12:19:28 +0000
-Message-ID: <101363.patch.6a66e1b9fd26@nixpkgs.nixlore.dev>
-In-Reply-To: <101363@nixpkgs.nixlore.dev>
-References: <101363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/doc: Mention how to contribute to it
+Date: Thu, 22 Oct 2020 12:20:56 +0000
+Message-ID: <101364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101363/commits/6a66e1b9fd268f816ee24b5d8a192f6dab3a48e7
-X-GitHub-Login: nbke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101364
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/toolz/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/toolz/default.nix b/pkgs/development/python-modules/toolz/default.nix
-index e0039057d828..6100d2a7c53d 100644
---- a/pkgs/development/python-modules/toolz/default.nix
-+++ b/pkgs/development/python-modules/toolz/default.nix
-@@ -6,18 +6,16 @@
- 
- buildPythonPackage rec {
-   pname = "toolz";
--  version = "0.10.0";
-+  version = "0.11.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "08fdd5ef7c96480ad11c12d472de21acd32359996f69a5259299b540feba4560";
-+    sha256 = "1grz3zvw5ixwqqlbv0n7j11mlcxb66cirh5i9x9zw8kqy0hpk967";
-   };
- 
-   checkInputs = [ nose ];
- 
-   checkPhase = ''
--    # https://github.com/pytoolz/toolz/issues/357
--    rm toolz/tests/test_serialization.py
-     nosetests toolz/tests
-   '';
- 
+A follow up for https://github.com/NixOS/nixpkgs/pull/98563 (cc @raboof).
+
+###### Things done
+
+Copied nixpkgs' "how to contribute" file into NixOS' and adjusted it accordingly.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101364
+base-commit: 77fd054bc25bb2567c040e9955fd1c26411ec1cf
