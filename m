@@ -1,15 +1,23 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polar-bookshelf: 1.13.10 -> 2.0.42
-Date: Thu, 22 Oct 2020 11:35:35 +0000
-Message-ID: <101113.merged.1603366535@nixpkgs.nixlore.dev>
-In-Reply-To: <101113@nixpkgs.nixlore.dev>
-References: <101113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lib: Use Nix's static scope checking, fix error message, optimize
+Date: Thu, 22 Oct 2020 11:35:48 +0000
+Message-ID: <101139.rc510089387@nixpkgs.nixlore.dev>
+In-Reply-To: <101139.rc510068703@nixpkgs.nixlore.dev>
+References: <101139@nixpkgs.nixlore.dev> <101139.rc510068703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101113
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101139#discussion_r510089387
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5a8ea23bd94436ea8e6a75bd53f06ea1d4f2263.
+> diff --git a/lib/default.nix b/lib/default.nix
+> @@ -65,7 +65,7 @@ let
+>        lessThan listToAttrs pathExists readFile replaceStrings seq
+>        stringLength sub substring tail;
+>      inherit (self.trivial) id const pipe concat or and bitAnd bitOr bitXor
+> -      bitNot boolToString mergeAttrs flip mapNullable inNixShell min max
+> +      bitNot boolToString mergeAttrs flip mapNullable inNixShell isFloat min max
+
+`lib.trivial` only, unlike the other three `lib.trivial.is*`
