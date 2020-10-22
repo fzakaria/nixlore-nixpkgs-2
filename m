@@ -1,24 +1,19 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: The ghostscript build is broken on release-20.09
-Date: Thu, 22 Oct 2020 09:03:29 +0000
-Message-ID: <101337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srt: 1.4.1 -> 1.4.2
+Date: Thu, 22 Oct 2020 09:04:20 +0000
+Message-ID: <101308.r514511583@nixpkgs.nixlore.dev>
+In-Reply-To: <101308@nixpkgs.nixlore.dev>
+References: <101308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101337
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101308#pullrequestreview-514511583
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/128863226/nixlog/1
+Approved.
 
-https://hydra.nixos.org/build/128863226
+Did not see anything suspicious in changelog.
 
-https://hydra.nixos.org/job/nixos/release-20.09/nixpkgs.ghostscript.x86_64-linux
-
-This breaks some other stuff including google-chrome, cassandra, graphicsmagick, signal-cli.
-
-cc maintainer @viric
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/101337
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
