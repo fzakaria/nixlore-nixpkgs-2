@@ -1,33 +1,46 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildBazelPackage: build name from pname/version
-Date: Thu, 22 Oct 2020 13:45:24 +0000
-Message-ID: <101379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildBazelPackage: build name from pname/version
+Date: Thu, 22 Oct 2020 13:45:25 +0000
+Message-ID: <101379.patch.6752eadfd664@nixpkgs.nixlore.dev>
+In-Reply-To: <101379@nixpkgs.nixlore.dev>
+References: <101379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101379/commits/6752eadfd6640d190cfa6f94a5606d58053a4272
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 and updated bazel-remote accordingly.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101379
-base-commit: 166ab9d237409c4b74b1f8ca31476ead35e8fe53
+ pkgs/build-support/build-bazel-package/default.nix              | 2 +-
+ .../tools/build-managers/bazel/bazel-remote/default.nix         | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
+index 4d22a329e416..10a331bcc9e7 100644
+--- a/pkgs/build-support/build-bazel-package/default.nix
++++ b/pkgs/build-support/build-bazel-package/default.nix
+@@ -9,7 +9,7 @@ let
+ in
+ 
+ args@{
+-  name
++  name ? "${args.pname}-${args.version}"
+ , bazel ? bazelPkg
+ , bazelFlags ? []
+ , bazelBuildFlags ? []
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix b/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
+index 4cde308b8359..0c9f4d7c50a0 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
+@@ -7,7 +7,7 @@
+ }:
+ 
+ buildBazelPackage rec {
+-  name = "bazel-remote-${version}";
++  pname = "bazel-remote";
+   version = "1.0.0";
+ 
+   src = fetchFromGitHub {
