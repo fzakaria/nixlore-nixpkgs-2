@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kube3d: 3.0.2 -> 3.1.0 -> 3.1.1 -> 3.1.2 -> 3.1.3 -> 3.1.4 -> 3.1.5
-Date: Thu, 22 Oct 2020 09:03:13 +0000
-Message-ID: <99725.c714346585@nixpkgs.nixlore.dev>
-In-Reply-To: <99725@nixpkgs.nixlore.dev>
-References: <99725@nixpkgs.nixlore.dev>
+Subject: Re: kdeconnect is broken in 20.09
+Date: Thu, 22 Oct 2020 09:18:39 +0000
+Message-ID: <99951.closed.1603358319@nixpkgs.nixlore.dev>
+In-Reply-To: <99951@nixpkgs.nixlore.dev>
+References: <99951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99725#issuecomment-714346585
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99951
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've rebased on master & corrected my mistake with the k3sVersion having the `v` attached, also version bumped again
+Closed.
