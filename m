@@ -1,15 +1,17 @@
-From: "juliendehos" <juliendehos@users.noreply.github.com>
+From: "babariviere" <babariviere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: 9.900.3 -> 10.1.0
-Date: Thu, 22 Oct 2020 06:36:18 +0000
-Message-ID: <101307.c714266422@nixpkgs.nixlore.dev>
-In-Reply-To: <101307@nixpkgs.nixlore.dev>
-References: <101307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform_0_13: 0.13.4 -> 0.13.5
+Date: Thu, 22 Oct 2020 06:39:05 +0000
+Message-ID: <101313.r514401230@nixpkgs.nixlore.dev>
+In-Reply-To: <101313@nixpkgs.nixlore.dev>
+References: <101313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101307#issuecomment-714266422
-X-GitHub-Login: juliendehos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101313#pullrequestreview-514401230
+X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested. LGTM.
+Approved.
+
+Reviewed-by: babariviere <babariviere@users.noreply.github.com>
