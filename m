@@ -1,15 +1,36 @@
 From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia-mono: 0.018 -> 0.022
-Date: Thu, 22 Oct 2020 15:34:10 +0000
-Message-ID: <101062.c714577202@nixpkgs.nixlore.dev>
-In-Reply-To: <101062@nixpkgs.nixlore.dev>
-References: <101062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] julia-mono: update sha256
+Date: Thu, 22 Oct 2020 15:35:21 +0000
+Message-ID: <101390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101062#issuecomment-714577202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101390
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xaverdh weird, it worked for me 3 days ago. I'll submit a fix
+###### Motivation for this change
+
+fixes sha that used to work in #101062
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/101390)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101390
+base-commit: 02e4a0e65f80654e94833cc9dfeae6c314a52ff9
