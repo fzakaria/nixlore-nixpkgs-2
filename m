@@ -1,15 +1,15 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Firefox 82 and firefox-bin 82 do not run under Wayland when LTO is enabled
-Date: Thu, 22 Oct 2020 23:58:25 +0000
-Message-ID: <101429.c714824897@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2020 23:59:21 +0000
+Message-ID: <101429.c714825125@nixpkgs.nixlore.dev>
 In-Reply-To: <101429@nixpkgs.nixlore.dev>
 References: <101429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101429#issuecomment-714824897
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101429#issuecomment-714825125
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I unset DISPLAY then I get the same error for `GDK_BACKEND=wayland`, just with an empty display. I have no idea where this is coming from. This is probably a NixOS thing since Firefox runs perfectly fine in Wayland under arch
+I am currently rebuilding firefox without LTO as that is also something that recently changed on unstable.
