@@ -1,17 +1,18 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Added out-of-date package reports to github templates
-Date: Thu, 22 Oct 2020 19:54:41 +0000
-Message-ID: <100482.c714725602@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2020 20:03:32 +0000
+Message-ID: <100482.c714730031@nixpkgs.nixlore.dev>
 In-Reply-To: <100482@nixpkgs.nixlore.dev>
 References: <100482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100482#issuecomment-714725602
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100482#issuecomment-714730031
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, I am thinking we could add `report outdated` link to nixos package search, that would use this template with correct values of maintainers pre-filled.
+We can pre-fill the issue text using URL parameters: https://github.com/isaacs/github/issues/99#issuecomment-24584307
 
-Like on AUR? That would be a very good idea.
+
+We could add links to https://github.com/NixOS/nixos-search
