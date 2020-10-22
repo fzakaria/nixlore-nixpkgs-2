@@ -1,33 +1,32 @@
-From: "fmarier" <fmarier@users.noreply.github.com>
+From: "Francois Marier" <francois@fmarier.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update upstream git repository for safe-rm
-Date: Thu, 22 Oct 2020 14:50:41 +0000
-Message-ID: <101386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] safe-rm: Update git repository
+Date: Thu, 22 Oct 2020 14:50:42 +0000
+Message-ID: <101386.patch.85e8819555ed@nixpkgs.nixlore.dev>
+In-Reply-To: <101386@nixpkgs.nixlore.dev>
+References: <101386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101386/commits/85e8819555edd4b547fcfde0afae15bf12708564
 X-GitHub-Login: fmarier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Gitorious is long gone and the upstream repository is now on Launchpad: https://code.launchpad.net/safe-rm
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101386
-base-commit: eb86687de94beec0365e7679f27eb6c044240967
+ pkgs/tools/system/safe-rm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/system/safe-rm/default.nix b/pkgs/tools/system/safe-rm/default.nix
+index 571f70e0756c..e163396acac5 100644
+--- a/pkgs/tools/system/safe-rm/default.nix
++++ b/pkgs/tools/system/safe-rm/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   version = "0.12";
+ 
+   src = fetchgit {
+-    url = "https://gitorious.org/safe-rm/mainline.git";
++    url = "https://git.launchpad.net/safe-rm";
+     rev = "refs/tags/${pname}-${version}";
+     sha256 = "0zkmwxyl1870ar6jr9h537vmqgkckqs9jd1yv6m4qqzdsmg5gdbq";
+   };
