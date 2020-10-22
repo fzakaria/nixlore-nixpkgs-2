@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rspamd: add passthru.tests
-Date: Thu, 22 Oct 2020 11:34:54 +0000
-Message-ID: <101305.merged.1603366494@nixpkgs.nixlore.dev>
-In-Reply-To: <101305@nixpkgs.nixlore.dev>
-References: <101305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polar-bookshelf: 1.13.10 -> 2.0.42
+Date: Thu, 22 Oct 2020 11:35:35 +0000
+Message-ID: <101113.merged.1603366535@nixpkgs.nixlore.dev>
+In-Reply-To: <101113@nixpkgs.nixlore.dev>
+References: <101113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101305
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101113
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3b2380252f226d3bb5430cc8dce49c8e0cab2b2.
+Merged into master as f5a8ea23bd94436ea8e6a75bd53f06ea1d4f2263.
