@@ -1,33 +1,38 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cinnamon.cinnamon-settings-daemon: fix csd-backlight-helper build, fixes #101128
-Date: Thu, 22 Oct 2020 16:00:17 +0000
-Message-ID: <101394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cinnamon.cinnamon-settings-daemon: fix csd-backlight-helper build, fixes #101128
+Date: Thu, 22 Oct 2020 16:00:18 +0000
+Message-ID: <101394.patch.6e0f7d5bcf54@nixpkgs.nixlore.dev>
+In-Reply-To: <101394@nixpkgs.nixlore.dev>
+References: <101394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101394/commits/6e0f7d5bcf54e0bd63533a60df11236c836c30f1
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:100: points for @worldofpeace, this fixes the compile issue with csd-backlight-helper
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101394
-base-commit: 7cf2a6d2846f8f8033e05ec9543f0a8dd73d514b
+ pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix b/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix
+index 418107673a35..4788af897312 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix
+@@ -28,6 +28,7 @@
+ , fontconfig
+ , tzdata
+ , nss
++, libgudev
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -83,6 +84,7 @@ stdenv.mkDerivation rec {
+     xorg.libXfixes
+     fontconfig
+     nss
++    libgudev
+   ];
+ 
+   nativeBuildInputs = [
