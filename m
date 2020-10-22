@@ -1,17 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rspamd: 2.5 -> 2.6
-Date: Thu, 22 Oct 2020 00:39:49 +0000
-Message-ID: <100207.c714071343@nixpkgs.nixlore.dev>
-In-Reply-To: <100207@nixpkgs.nixlore.dev>
-References: <100207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stale bot: TL;DR
+Date: Thu, 22 Oct 2020 03:16:54 +0000
+Message-ID: <100462.c714194735@nixpkgs.nixlore.dev>
+In-Reply-To: <100462@nixpkgs.nixlore.dev>
+References: <100462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100207#issuecomment-714071343
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100462#issuecomment-714194735
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you add the rspamd vm test to `passthru.tests`?
-
-@mweinelt PR #101305
+@blaggacao Please review https://github.com/NixOS/nixpkgs/pull/101320 I made the stale bot message even shorter, renamed the markdown file and edited your text.
