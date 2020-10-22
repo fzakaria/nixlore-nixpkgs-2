@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.neuron-vim: ihsanturk/neuron.vim -> fiatjaf/neuron.vim
-Date: Thu, 22 Oct 2020 14:51:33 +0000
-Message-ID: <101385.rc510226787@nixpkgs.nixlore.dev>
-In-Reply-To: <101385.patch.f767fd39c0ec@nixpkgs.nixlore.dev>
-References: <101385@nixpkgs.nixlore.dev> <101385.patch.f767fd39c0ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers: vultr 1.3.0 -> 1.4.1
+Date: Thu, 22 Oct 2020 14:55:40 +0000
+Message-ID: <101375.merged.1603378540@nixpkgs.nixlore.dev>
+In-Reply-To: <101375@nixpkgs.nixlore.dev>
+References: <101375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101385#discussion_r510226787
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101375
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-> @@ -157,7 +157,6 @@ iamcco/coc-vimlsp
->  ianks/vim-tsx
->  idanarye/vim-merginal
->  idris-hackers/idris-vim
-> -ihsanturk/neuron.vim
-
-This is unrelated to this commit, right?
+Merged into master as 67496d2bb5a60bed9e4481c50043fb81e2226b03.
