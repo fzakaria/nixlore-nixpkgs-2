@@ -1,37 +1,37 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.time: init at 0.6.0
-Date: Thu, 22 Oct 2020 18:02:18 +0000
-Message-ID: <101406.patch.f7cf7ed51dc7@nixpkgs.nixlore.dev>
-In-Reply-To: <101406@nixpkgs.nixlore.dev>
-References: <101406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] less: 551 -> 563
+Date: Thu, 22 Oct 2020 18:03:54 +0000
+Message-ID: <101407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101406/commits/f7cf7ed51dc7d9c72ed50c416a3b2945e37fb543
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101407
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json | 8 ++++++++
- 1 file changed, 8 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index c49f4cd2b1ba..ecbf0b5ea223 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -934,6 +934,14 @@
-     "sha256": "1cl83afm00fflsd3skynjvncid3r74fkxfznrs1v8qypcg1j79g1",
-     "version": "0.18.0"
-   },
-+  "time": {
-+    "owner": "hashicorp",
-+    "provider-source-address": "registry.terraform.io/hashicorp/time",
-+    "repo": "terraform-provider-time",
-+    "rev": "v0.6.0",
-+    "sha256": "0fb81hisjicib9rzbn51jqfrchyjd3hzq98adnf22cbra8wlnxlm",
-+    "version": "0.6.0"
-+  },
-   "tls": {
-     "owner": "hashicorp",
-     "provider-source-address": "registry.terraform.io/hashicorp/tls",
+New general release!
+
+Notes from 551 -> 563:
+
+http://greenwoodsoftware.com/less/news.563.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101407
+base-commit: 01792594081936db495c5c7ab1e4b83d56709788
