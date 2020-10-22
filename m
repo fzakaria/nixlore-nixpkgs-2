@@ -1,18 +1,19 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perldevel: 5.33.2 -> 5.33.3, perl-cross: f59d2b6 -> 65e06e2
-Date: Thu, 22 Oct 2020 14:02:22 +0000
-Message-ID: <101336.c714516107@nixpkgs.nixlore.dev>
-In-Reply-To: <101336@nixpkgs.nixlore.dev>
-References: <101336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.cinnamon-menus: 4.6.0 -> 4.6.1
+Date: Thu, 22 Oct 2020 14:07:32 +0000
+Message-ID: <101371.r514767478@nixpkgs.nixlore.dev>
+In-Reply-To: <101371@nixpkgs.nixlore.dev>
+References: <101371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101336#issuecomment-714516107
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101371#pullrequestreview-514767478
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cross non-devel perl:
+Approved.
 
-@GrahamcOfBorg build pkgsCross.aarch64-multiplatform.perl
-@GrahamcOfBorg build pkgsCross.armv7l-hf-multiplatform.perl
+No big changes upstream, VM tested locally and working, merging
+
+Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>
