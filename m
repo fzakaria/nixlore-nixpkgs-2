@@ -1,17 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] tzdata: 2019c -> 2020c
-Date: Thu, 22 Oct 2020 00:02:43 +0000
-Message-ID: <99976.c714023079@nixpkgs.nixlore.dev>
-In-Reply-To: <99976@nixpkgs.nixlore.dev>
-References: <99976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kube3d: 3.0.2 -> 3.1.0 -> 3.1.1 -> 3.1.2 -> 3.1.3 -> 3.1.4 -> 3.1.5
+Date: Thu, 22 Oct 2020 09:03:13 +0000
+Message-ID: <99725.c714346585@nixpkgs.nixlore.dev>
+In-Reply-To: <99725@nixpkgs.nixlore.dev>
+References: <99725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99976#issuecomment-714023079
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99725#issuecomment-714346585
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perfect timing, [2020d](https://mm.icann.org/pipermail/tz-announce/2020-October/000062.html) just got released.
-
-Then again, it only moves DST in Palestine around by a week. Assuming we have any users in that timezone, they'll probably just have to live with that.
+I've rebased on master & corrected my mistake with the k3sVersion having the `v` attached, also version bumped again
