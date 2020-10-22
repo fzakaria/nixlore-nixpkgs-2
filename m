@@ -1,62 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "aditsachde" <aditsachde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-remote: 1.0.0 -> 2.0.1
-Date: Thu, 22 Oct 2020 20:08:24 +0000
-Message-ID: <98983.c714732429@nixpkgs.nixlore.dev>
-In-Reply-To: <98983@nixpkgs.nixlore.dev>
-References: <98983@nixpkgs.nixlore.dev>
+Subject: Re: nixos/k3s: dns not working (reply from unexpected source)
+Date: Thu, 22 Oct 2020 20:57:05 +0000
+Message-ID: <98766.c714757707@nixpkgs.nixlore.dev>
+In-Reply-To: <98766@nixpkgs.nixlore.dev>
+References: <98766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98983#issuecomment-714732429
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98766#issuecomment-714757707
+X-GitHub-Login: aditsachde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sry to hijack the thread a bit but I've tried to upgrade to 1.2.0 in an overlay
-```
-  bazel-remote = super.bazel-remote.overrideAttrs(oa: rec {
-    version = "1.2.0";
-    name = "bazel-remote-1.2.0";
-    # oa
-    nativeBuildInputs = oa.nativeBuildInputs ++ [ self.python ];
-    src = self.fetchFromGitHub {
-      owner = "buchgr";
-      repo = "bazel-remote";
-      rev = "v${version}";
-      sha256 = "1ycffgm5p4xx7dnx2k1bfalwn0s1468849601s4x7fbwmnyp8sjz";
-    };
-    # bazel deps are a derivation themselves
-    deps = oa.deps.overrideAttrs(depsOa: {
-      name = "${name}-deps.tar.gz";
+There's actually a couple of issues with networking and the k3s package.
 
-      nativeBuildInputs = depsOa.nativeBuildInputs ++ [ self.python ];
-      outputHash =   "sha256-cY9WyrnvGhY0wphC3v6JUvFf7BpnMgJ6dy5HOsCq7tQ=";
-    });
-    # patches = oa.patches ++ [ ./bazel-remote/force-download.patch ];
-  });
-```
-but when running it I get
-```
-^M^MLoading: 0 packages loaded
-    Fetching @pip_deps; fetching 7s
-^M^MLoading: 0 packages loaded
-    Fetching @pip_deps; fetching 8s
-^M^MINFO: Repository pip_deps instantiated at:
-  no stack (--record_rule_instantiation_callstack not enabled)
-Repository rule pip_import defined at:
-  /build/output/external/rules_python/python/pip.bzl:42:29: in <toplevel>
-Loading: 0 packages loaded
-    Fetching @pip_deps; fetching 8s
-^M^MERROR: An error occurred during the fetch of repository 'pip_deps':
-   pip_import failed: Collecting six==1.11.0 (from -r /build/output/external/io_bazel_rules_docker/repositories/requirements-pip.txt (line 2))
- (  Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.VerifiedHTTPSConnection object at 0x7ffff698d2d0>: Failed to establish a new connection: [Errno -2] Name or service not known',)': /simple/six/
-  Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.VerifiedHTTPSConnection object at 0x7ffff698d610>: Failed to establish a new connection: [Errno -2] Name or service not known',)': /simple/six/
-  Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.VerifiedHTTPSConnection object at 0x7ffff698d790>: Failed to establish a new connection: [Errno -2] Name or service not known',)': /simple/six/
-  Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.VerifiedHTTPSConnection object at 0x7ffff698d910>: Failed to establish a new connection: [Errno -2] Name or service not known',)': /simple/six/
-  Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.VerifiedHTTPSConnection object at 0x7ffff698da90>: Failed to establish a new connection: [Errno -2] Name or service not known',)': /simple/six/
-  Could not find a version that satisfies the requirement six==1.11.0 (from -r /build/output/external/io_bazel_rules_docker/repositories/requirements-pip.txt (line 2)) (from versions: )
-No matching distribution found for six==1.11.0 (from -r /build/output/external/io_bazel_rules_docker/repositories/requirements-pip.txt (line 2))
-```
-and I have no idea why. I tried callPackage on your default.nix and the build went fine. My overlay uses the same buildBazelPackage implementation and all I dont know what I am missing.
+1. The issue reported above, which is solved by `modprobe br_netfilter`. This needs to be added to `boot.kernelModules`.
 
-Feel free to ignore the question though, it's just that I dont get it :/
+2. If the firewall is off, `ip_conntrack` is not automatically loaded. k3s tries to activate it but can fail. @DavHau provided a fix in #98743. (It might also be useful to add `iptables` to the list of dependencies, as having the iptables utility makes networking much easier to debug, and if the firewall is disabled, it is uninstalled.)
+
+3. The k3s logs have messages about kube-proxy wanting to activate `ip_vs`, `ip_vs_rr`, `ip_vs_wrr`, and `ip_vs_sh`, with messages similar to `Failed to load kernel module ip_vs with modprobe. You can ignore this message when kube-proxy is running inside container without mounting /lib/modules`. I activated these just in case, as k3s does not run kube-proxy inside a container.
+
+4. Finally, when I tried to use the prebuilt k3s binary, I also had to `modprobe overlay`, as containerd depended on it. I **think** this isn't an issue here, as containerd seems to correctly activate it, but I added it to my `boot.kernelModules` regardless, just in case.
+
+The k3s derivation as a whole and works nicely and is much better than naively using the prebuilt k3s binary. There are just a couple edge cases with networking that mostly boil down to kernel module issues. 
+
+/cc @euank
