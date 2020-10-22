@@ -1,38 +1,43 @@
 From: "Nicolai Kellerer" <nicolai@kellerer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.numpy: 1.19.1 -> 1.19.2
-Date: Thu, 22 Oct 2020 13:26:45 +0000
-Message-ID: <101372.patch.7f66955d579f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.numpy: set license to bsd3
+Date: Thu, 22 Oct 2020 13:26:46 +0000
+Message-ID: <101372.patch.0e0f40463918@nixpkgs.nixlore.dev>
 In-Reply-To: <101372@nixpkgs.nixlore.dev>
 References: <101372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101372/commits/7f66955d579f211d8b0324fa0da0a951de2a1805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101372/commits/0e0f404639186c4c768acc0c699aad9c543864eb
 X-GitHub-Login: nbke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/numpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/numpy/1.16.nix    | 1 +
+ pkgs/development/python-modules/numpy/default.nix | 1 +
+ 2 files changed, 2 insertions(+)
 
+diff --git a/pkgs/development/python-modules/numpy/1.16.nix b/pkgs/development/python-modules/numpy/1.16.nix
+index 6fa77d8fa907..ab4991cad145 100644
+--- a/pkgs/development/python-modules/numpy/1.16.nix
++++ b/pkgs/development/python-modules/numpy/1.16.nix
+@@ -92,6 +92,7 @@ in buildPythonPackage rec {
+   meta = {
+     description = "Scientific tools for Python";
+     homepage = "https://numpy.org/";
++    license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ fridh ];
+   };
+ }
 diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-index 9502cdc5b0a0..1e4885845784 100644
+index 1e4885845784..9ae63b119d69 100644
 --- a/pkgs/development/python-modules/numpy/default.nix
 +++ b/pkgs/development/python-modules/numpy/default.nix
-@@ -39,13 +39,13 @@ let
+@@ -95,6 +95,7 @@ in buildPythonPackage rec {
+   meta = {
+     description = "Scientific tools for Python";
+     homepage = "https://numpy.org/";
++    license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ fridh ];
    };
- in buildPythonPackage rec {
-   pname = "numpy";
--  version = "1.19.1";
-+  version = "1.19.2";
-   format = "pyproject.toml";
- 
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "b8456987b637232602ceb4d663cb34106f7eb780e247d51a260b84760fd8f491";
-+    sha256 = "0k28m123rc0jy9srg6f9wk80bdwpc5rxwzddcmq554z7w4q0fc8d";
-   };
- 
-   nativeBuildInputs = [ gfortran pytest cython setuptoolsBuildHook ];
+ }
