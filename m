@@ -1,38 +1,35 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] buildGoModule: copy vendor instead of symlinking
-Date: Thu, 22 Oct 2020 13:34:51 +0000
-Message-ID: <101374.patch.effec85e9244@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kopia: drop vendor workaround
+Date: Thu, 22 Oct 2020 13:34:52 +0000
+Message-ID: <101374.patch.6c24b2345cf7@nixpkgs.nixlore.dev>
 In-Reply-To: <101374@nixpkgs.nixlore.dev>
 References: <101374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101374/commits/effec85e924438ad33669151e9101d7d6fe131e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101374/commits/6c24b2345cf78adba8cb00f46da46dff6200c682
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow the second phase to modify the contents of the vendor directory.
 ---
- pkgs/development/go-modules/generic/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/backup/kopia/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-index 1549c83234a8..7180ab7bf967 100644
---- a/pkgs/development/go-modules/generic/default.nix
-+++ b/pkgs/development/go-modules/generic/default.nix
-@@ -136,10 +136,10 @@ let
-       export GOSUMDB=off
-       export GOPROXY=off
-       cd "$modRoot"
--      if [ -n "${go-modules}" ]; then
--          rm -rf vendor
--          ln -s ${go-modules} vendor
--      fi
-+    '' + lib.optionalString (go-modules != "") ''
-+      rm -rf vendor
-+      cp -r --reflink=auto ${go-modules} vendor
-+    '' + ''
+diff --git a/pkgs/tools/backup/kopia/default.nix b/pkgs/tools/backup/kopia/default.nix
+index 47d9dc1b3787..bcf51372f6c5 100644
+--- a/pkgs/tools/backup/kopia/default.nix
++++ b/pkgs/tools/backup/kopia/default.nix
+@@ -24,12 +24,6 @@ buildGoModule rec {
+   '';
  
-       runHook postConfigure
-     '';
+   postConfigure = ''
+-    # make 'vendor' writable
+-    cp -L -r vendor tmp-vendor
+-    rm -rf vendor
+-    chmod -R u+w tmp-vendor
+-    mv tmp-vendor vendor
+-
+     # speakeasy hardcodes /bin/stty https://github.com/bgentry/speakeasy/issues/22
+     substituteInPlace vendor/github.com/bgentry/speakeasy/speakeasy_unix.go \
+       --replace "/bin/stty" "${coreutils}/bin/stty"
