@@ -1,27 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: Mention how to contribute to it
-Date: Thu, 22 Oct 2020 12:52:54 +0000
-Message-ID: <101364.rc510135465@nixpkgs.nixlore.dev>
-In-Reply-To: <101364.rc510130256@nixpkgs.nixlore.dev>
-References: <101364@nixpkgs.nixlore.dev> <101364.rc510130256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd: fix build without documentation feature
+Date: Thu, 22 Oct 2020 12:55:09 +0000
+Message-ID: <101352.merged.1603371309@nixpkgs.nixlore.dev>
+In-Reply-To: <101352@nixpkgs.nixlore.dev>
+References: <101352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101364#discussion_r510135465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101352
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/README b/nixos/doc/manual/README
-> @@ -1,12 +0,0 @@
-> [...]
-> -
-> -When you have Nix on your system, in the root directory of the project
-> -(i.e., `nixpkgs`), run:
-> -
-> -    nix-build nixos/release.nix -A manual.x86_64-linux
-> -
-> -When this command successfully finishes, it will tell you where the
-> -manual got generated.
-
-Sorry, I don't understand. Are you missing the README?
+Merged into master as 2b39a8e5072e0c747099c25ae0ac87dc5891e6d1.
