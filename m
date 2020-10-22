@@ -1,63 +1,42 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/18] drumstick: Define in libsForQt5 scope.
-Date: Thu, 22 Oct 2020 13:05:10 +0000
-Message-ID: <101369.patch.3ce9e203c3d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/18] packagekit-qt: Move to libsForQt5 scope.
+Date: Thu, 22 Oct 2020 13:05:11 +0000
+Message-ID: <101369.patch.9f9bdaba9722@nixpkgs.nixlore.dev>
 In-Reply-To: <101369@nixpkgs.nixlore.dev>
 References: <101369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101369/commits/3ce9e203c3d0e4f38d14a894d1313d3cb62d998b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101369/commits/9f9bdaba97221afb86dbaf3f7288378a37455156
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since it is used in minuet and kde's metronome and kmetronome, it's
-safer this way to make sure the same qt version is used there.
+Since it's a dependency of kde's "discover", it's best to define it
+there to avoid a possible mixed qt5 versions usage (#101369).
 ---
- pkgs/development/libraries/drumstick/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                  | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/drumstick/default.nix b/pkgs/development/libraries/drumstick/default.nix
-index 0d3e2913ce8e..7cd826b1fe39 100644
---- a/pkgs/development/libraries/drumstick/default.nix
-+++ b/pkgs/development/libraries/drumstick/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, alsaLib, cmake, docbook_xsl, docbook_xml_dtd_45, doxygen
--, fluidsynth, pkgconfig, qt5
-+, fluidsynth, pkgconfig, qtbase, qtsvg
- }:
- 
- stdenv.mkDerivation rec {
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake pkgconfig docbook_xsl docbook_xml_dtd_45 docbook_xml_dtd_45 ];
-   buildInputs = [
--    alsaLib doxygen fluidsynth qt5.qtbase qt5.qtsvg
-+    alsaLib doxygen fluidsynth qtbase qtsvg
-   ];
- 
-   meta = with stdenv.lib; {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 22f23571a3b5..bb74671de32a 100644
+index bb74671de32a..254258dbf131 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8751,8 +8751,6 @@ in
+@@ -6216,8 +6216,6 @@ in
  
-   dotty = callPackage ../development/compilers/scala/dotty.nix { jre = jre8;};
+   packagekit = callPackage ../tools/package-management/packagekit { };
  
--  drumstick = callPackage ../development/libraries/drumstick { };
+-  packagekit-qt = libsForQt5.callPackage ../tools/package-management/packagekit/qt.nix { };
 -
-   ecl = callPackage ../development/compilers/ecl { };
-   ecl_16_1_2 = callPackage ../development/compilers/ecl/16.1.2.nix { };
+   packetdrill = callPackage ../tools/networking/packetdrill { };
  
-@@ -15240,6 +15238,8 @@ in
+   pacman = callPackage ../tools/package-management/pacman { };
+@@ -15274,6 +15272,8 @@ in
  
-     dxflib = callPackage ../development/libraries/dxflib {};
+     libopenshot = callPackage ../applications/video/openshot-qt/libopenshot.nix { };
  
-+    drumstick = callPackage ../development/libraries/drumstick { };
++    packagekit-qt = callPackage ../tools/package-management/packagekit/qt.nix { };
 +
-     fcitx-qt5 = callPackage ../tools/inputmethods/fcitx/fcitx-qt5.nix { };
+     libopenshot-audio = callPackage ../applications/video/openshot-qt/libopenshot-audio.nix { };
  
-     qgpgme = callPackage ../development/libraries/gpgme { };
+     libqglviewer = callPackage ../development/libraries/libqglviewer {
