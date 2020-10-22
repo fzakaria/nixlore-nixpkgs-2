@@ -1,27 +1,33 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: Mention how to contribute to it
-Date: Thu, 22 Oct 2020 13:34:59 +0000
-Message-ID: <101364.rc510166006@nixpkgs.nixlore.dev>
-In-Reply-To: <101364.rc510130256@nixpkgs.nixlore.dev>
-References: <101364@nixpkgs.nixlore.dev> <101364.rc510130256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers: vultr 1.3.0 -> 1.4.1
+Date: Thu, 22 Oct 2020 13:35:37 +0000
+Message-ID: <101375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101364#discussion_r510166006
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101375
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/README b/nixos/doc/manual/README
-> @@ -1,12 +0,0 @@
-> [...]
-> -
-> -When you have Nix on your system, in the root directory of the project
-> -(i.e., `nixpkgs`), run:
-> -
-> -    nix-build nixos/release.nix -A manual.x86_64-linux
-> -
-> -When this command successfully finishes, it will tell you where the
-> -manual got generated.
+###### Motivation for this change
+Update vultr terraform provider to the latest release. Tiny piece of https://github.com/NixOS/nixpkgs/pull/98760.
+The override can be removed once https://github.com/vultr/terraform-provider-vultr/pull/67 is incorporated in a newer (>1.4.1) release.
 
-Yes, I think it's nice to have a reminder of the command close at hand when you're at the CLI already. Could also be a link to the docbook to reduce duplication, though.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101375
+base-commit: 166ab9d237409c4b74b1f8ca31476ead35e8fe53
