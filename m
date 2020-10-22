@@ -1,32 +1,45 @@
-From: "nbke" <nbke@users.noreply.github.com>
+From: "Nicolai Kellerer" <nicolai@kellerer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] pythonPackages.attrs: 19.3.0 -> 20.2.0
-Date: Thu, 22 Oct 2020 09:40:25 +0000
-Message-ID: <101344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.attrs: 19.3.0 -> 20.2.0
+Date: Thu, 22 Oct 2020 09:40:26 +0000
+Message-ID: <101344.patch.f2a1890140da@nixpkgs.nixlore.dev>
+In-Reply-To: <101344@nixpkgs.nixlore.dev>
+References: <101344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101344/commits/f2a1890140da2d61938dff6075be14e510c20069
 X-GitHub-Login: nbke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/python-attrs/attrs/releases/tag/20.2.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101344
-base-commit: a21e2522f18c0a7761cbd5b641fc27959062e907
+ pkgs/development/python-modules/attrs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/attrs/default.nix b/pkgs/development/python-modules/attrs/default.nix
+index 0e0606a3ead5..1f0b6170522c 100644
+--- a/pkgs/development/python-modules/attrs/default.nix
++++ b/pkgs/development/python-modules/attrs/default.nix
+@@ -3,11 +3,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "attrs";
+-  version = "19.3.0";
++  version = "20.2.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "f7b7ce16570fe9965acd6d30101a28f62fb4a7f9e926b3bbc9b61f8b04247e72";
++    sha256 = "152m77pcxkfwi0l8r0iwn859jx6gsqvxss1nbm6x7qcypgdlvd96";
+   };
+ 
+   # macOS needs clang for testing
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Python attributes without boilerplate";
+-    homepage = "https://github.com/hynek/attrs";
++    homepage = "https://github.com/python-attrs/attrs";
+     license = licenses.mit;
+   };
+ }
