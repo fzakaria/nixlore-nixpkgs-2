@@ -1,31 +1,31 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-meta.nix: Fix message for `nix build` users as well
-Date: Thu, 22 Oct 2020 13:33:26 +0000
-Message-ID: <101367.c714497285@nixpkgs.nixlore.dev>
-In-Reply-To: <101367@nixpkgs.nixlore.dev>
-References: <101367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildGoModule: copy vendor instead of symlinking
+Date: Thu, 22 Oct 2020 13:34:50 +0000
+Message-ID: <101374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101367#issuecomment-714497285
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101374
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think nixpkgs should point flakes users to `--impure` as this breaks caching. It is convenient for sure, but it isn't a proper solution.
+###### Motivation for this change
 
-Instead you may consider defining a flake that is nixpkgs which is configured to allow unfree packages. This isn't ideal, but well, there is a good reason why `nixUnstable` is in fact unstable :).
+###### Things done
 
-```nix
-{
-  inputs.nixpkgs.url = "https://nixos.org/channels/nixos-20.09/nixexprs.tar.xz";
-  outputs = { self, nixpkgs }: {
-    defaultPackage.x86_64-linux = import nixpkgs {
-      system = "x86_64-linux";
-      config.allowUnfree = true;
-    };
-  };
-}
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-It's also possible to avoid flakes entirely which avoids the issue.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101374
+base-commit: 816ba1ec7f0fce64097668e467880ef5b0c99557
