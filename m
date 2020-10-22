@@ -1,31 +1,38 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildGoModule: copy vendor instead of symlinking
-Date: Thu, 22 Oct 2020 13:34:50 +0000
-Message-ID: <101374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildGoModule: copy vendor instead of symlinking
+Date: Thu, 22 Oct 2020 13:34:51 +0000
+Message-ID: <101374.patch.effec85e9244@nixpkgs.nixlore.dev>
+In-Reply-To: <101374@nixpkgs.nixlore.dev>
+References: <101374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101374/commits/effec85e924438ad33669151e9101d7d6fe131e1
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Allow the second phase to modify the contents of the vendor directory.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101374
-base-commit: 816ba1ec7f0fce64097668e467880ef5b0c99557
+ pkgs/development/go-modules/generic/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+index 1549c83234a8..7180ab7bf967 100644
+--- a/pkgs/development/go-modules/generic/default.nix
++++ b/pkgs/development/go-modules/generic/default.nix
+@@ -136,10 +136,10 @@ let
+       export GOSUMDB=off
+       export GOPROXY=off
+       cd "$modRoot"
+-      if [ -n "${go-modules}" ]; then
+-          rm -rf vendor
+-          ln -s ${go-modules} vendor
+-      fi
++    '' + lib.optionalString (go-modules != "") ''
++      rm -rf vendor
++      cp -r --reflink=auto ${go-modules} vendor
++    '' + ''
+ 
+       runHook postConfigure
+     '';
