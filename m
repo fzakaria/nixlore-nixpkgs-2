@@ -1,22 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam doesn't detect Xbox controllers when already running
-Date: Thu, 22 Oct 2020 21:25:36 +0000
-Message-ID: <101281.c714771258@nixpkgs.nixlore.dev>
-In-Reply-To: <101281@nixpkgs.nixlore.dev>
-References: <101281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildah: 1.16.4 -> 1.16.5
+Date: Thu, 22 Oct 2020 21:28:25 +0000
+Message-ID: <101377.merged.1603402105@nixpkgs.nixlore.dev>
+In-Reply-To: <101377@nixpkgs.nixlore.dev>
+References: <101377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101281#issuecomment-714771258
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101377
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be an upstream problem with `xow`, have you tried using it on a non NixOS system?
-
-I also maintain `xpadneo` (a kernel driver for Xbox controllers) and I don't have this problem with Steam. Maybe try to test if there's still a problem on your system with xpadneo?
-```nix
-{
-  hardware.xpadneo.enable = true;
-}
-```
+Merged into master as b4349c13a6d0ae0e82269332effe4b6a56572840.
