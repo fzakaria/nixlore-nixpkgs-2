@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] portmod: init at 2.0_beta7
-Date: Thu, 22 Oct 2020 12:12:14 +0000
-Message-ID: <98093.merged.1603368734@nixpkgs.nixlore.dev>
-In-Reply-To: <98093@nixpkgs.nixlore.dev>
-References: <98093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] agdaPackages.standard-library: 1.3 -> 1.4
+Date: Thu, 22 Oct 2020 12:19:10 +0000
+Message-ID: <98199.c714454348@nixpkgs.nixlore.dev>
+In-Reply-To: <98199@nixpkgs.nixlore.dev>
+References: <98199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98093
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98199#issuecomment-714454348
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44dd65ffcafab602630ace4a66e9a18254d590b4.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/255
