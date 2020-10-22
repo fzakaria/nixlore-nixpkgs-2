@@ -1,33 +1,38 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tektoncd-cli: 0.13.0 -> 0.13.1
-Date: Thu, 22 Oct 2020 15:57:06 +0000
-Message-ID: <101393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tektoncd-cli: 0.13.0 -> 0.13.1
+Date: Thu, 22 Oct 2020 15:57:07 +0000
+Message-ID: <101393.patch.a7c1563b03cd@nixpkgs.nixlore.dev>
+In-Reply-To: <101393@nixpkgs.nixlore.dev>
+References: <101393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101393/commits/a7c1563b03cd9df0f3f28ab1752a958da84bb1cd
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump `tektoncd-cli`/`tkn` to `0.13.1`
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS (x86_64)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101393
-base-commit: 7cf2a6d2846f8f8033e05ec9543f0a8dd73d514b
+ pkgs/applications/networking/cluster/tektoncd-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
+index 8c1eea64061a..1e2a21d46679 100644
+--- a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
++++ b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "tektoncd-cli";
+-  version = "0.13.0";
++  version = "0.13.1";
+ 
+   src = fetchFromGitHub {
+     owner = "tektoncd";
+     repo = "cli";
+     rev = "v${version}";
+-    sha256 = "01kcz5pj7hl2wfcqj3kcssj1c589vqqh1r4yc0agb67rm6q7xl06";
++    sha256 = "0cjih8h64wwdp022pn70xqxafdk34z2y2ipxb86dlf2zdrf9xv53";
+   };
+ 
+   vendorSha256 = null;
