@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-meta.nix: Fix message for `nix build` users as well
-Date: Thu, 22 Oct 2020 12:51:34 +0000
-Message-ID: <101367.c714472186@nixpkgs.nixlore.dev>
-In-Reply-To: <101367@nixpkgs.nixlore.dev>
-References: <101367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: Mention how to contribute to it
+Date: Thu, 22 Oct 2020 12:52:54 +0000
+Message-ID: <101364.rc510135465@nixpkgs.nixlore.dev>
+In-Reply-To: <101364.rc510130256@nixpkgs.nixlore.dev>
+References: <101364@nixpkgs.nixlore.dev> <101364.rc510130256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101367#issuecomment-714472186
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101364#discussion_r510135465
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/doc/manual/README b/nixos/doc/manual/README
+> @@ -1,12 +0,0 @@
+> [...]
+> -
+> -When you have Nix on your system, in the root directory of the project
+> -(i.e., `nixpkgs`), run:
+> -
+> -    nix-build nixos/release.nix -A manual.x86_64-linux
+> -
+> -When this command successfully finishes, it will tell you where the
+> -manual got generated.
 
-https://discourse.nixos.org/t/why-isnt-config-nixpkgs-config-nix-evaluated-for-nix-build/9579/4
+Sorry, I don't understand. Are you missing the README?
