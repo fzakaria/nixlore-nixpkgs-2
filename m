@@ -1,17 +1,27 @@
 From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] documentation: add documentation for buildMaven
-Date: Thu, 22 Oct 2020 16:42:56 +0000
-Message-ID: <100660.c714619522@nixpkgs.nixlore.dev>
-In-Reply-To: <100660@nixpkgs.nixlore.dev>
-References: <100660@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2020 16:49:43 +0000
+Message-ID: <100660.rc510312236@nixpkgs.nixlore.dev>
+In-Reply-To: <100660.rc510152863@nixpkgs.nixlore.dev>
+References: <100660@nixpkgs.nixlore.dev> <100660.rc510152863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100660#issuecomment-714619522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100660#discussion_r510312236
 X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I notice you use a lot `_` instead of a ``` where I'd use the later. Why?
+> diff --git a/doc/languages-frameworks/maven.md b/doc/languages-frameworks/maven.md
+> @@ -0,0 +1,351 @@
+> [...]
+> +
+> +Regardless of which strategy is chosen above, the step to build the derivation is the same.
+> +
+> +```nix
+> +{ pkgs ? import <nixpkgs> { }, stdenv ? pkgs.stdenv, lib ? pkgs.lib
+> +, maven ? pkgs.maven, callPackage ? pkgs.callPackage }:
+> +# pick a repository derivation, here we will use buildMaven
+> +let repository = callPackage ./build-maven-repository.nix { };
 
-I think you mean `*`; it might be a habit I picked up from running [prettier](https://github.com/prettier/prettier) (an opinionated formatter).
+:+1:
