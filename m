@@ -1,15 +1,15 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: 2.6.1 -> 2.6.2
-Date: Thu, 22 Oct 2020 11:27:03 +0000
-Message-ID: <101323.closed.1603366023@nixpkgs.nixlore.dev>
-In-Reply-To: <101323@nixpkgs.nixlore.dev>
-References: <101323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshd: update kexAlgorithms, fix links
+Date: Thu, 22 Oct 2020 11:27:47 +0000
+Message-ID: <101222.merged.1603366067@nixpkgs.nixlore.dev>
+In-Reply-To: <101222@nixpkgs.nixlore.dev>
+References: <101222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101323
-X-GitHub-Login: JesusMtnez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101222
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 98170761a8a2d9b8ea1912743410e1859a4d2345.
