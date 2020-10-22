@@ -1,15 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Preisschild" <Preisschild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinnamon.cinnamon-settings-daemon: fix csd-backlight-helper build, fixes #101128
-Date: Thu, 22 Oct 2020 16:20:29 +0000
-Message-ID: <101394.c714605993@nixpkgs.nixlore.dev>
-In-Reply-To: <101394@nixpkgs.nixlore.dev>
-References: <101394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/kubernetes: add metrics port to dns addon service
+Date: Thu, 22 Oct 2020 16:24:02 +0000
+Message-ID: <101396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101394#issuecomment-714605993
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101396
+X-GitHub-Login: Preisschild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-omg it's a circular dependency because cinnamon-session needs cinnamon-settings-daemon and so on :rofl:
+###### Motivation for this change
+this is needed so the metrics can be consumed by the prometheus operator
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101396
+base-commit: d08d8fdd1c3107ea9c00003b03972c35fb6ab175
