@@ -1,19 +1,27 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update macOS SDK
-Date: Thu, 22 Oct 2020 11:55:41 +0000
-Message-ID: <101229.c714442266@nixpkgs.nixlore.dev>
-In-Reply-To: <101229@nixpkgs.nixlore.dev>
-References: <101229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lib: Use Nix's static scope checking, fix error message, optimize
+Date: Thu, 22 Oct 2020 11:58:43 +0000
+Message-ID: <101139.rc510102128@nixpkgs.nixlore.dev>
+In-Reply-To: <101139.rc510067316@nixpkgs.nixlore.dev>
+References: <101139@nixpkgs.nixlore.dev> <101139.rc510067316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101229#issuecomment-714442266
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101139#discussion_r510102128
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general how long are we comfortable using EOL'd SDKs? Are there security implications?
+> diff --git a/lib/sources.nix b/lib/sources.nix
+> @@ -1,16 +1,33 @@
+> [...]
+> +    ;
+> +  inherit (lib)
+> +    filter
+> +    getAttr
+> +    isString
+> +    pathExists
+> +    split
+> +    ;
 
-Related:
-#90273 (tintin)
-#73744 (closed PR updating SDK to 10.13)
+This only applies to `readFile`, which I've just done. I'd like to leave adding more builtins to lib out of scope for this PR.
