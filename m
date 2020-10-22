@@ -1,19 +1,20 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Sharrisii" <Sharrisii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Added out-of-date package reports to github templates
-Date: Thu, 22 Oct 2020 13:12:34 +0000
-Message-ID: <100482.r514709379@nixpkgs.nixlore.dev>
-In-Reply-To: <100482@nixpkgs.nixlore.dev>
-References: <100482@nixpkgs.nixlore.dev>
+Subject: Re: TAZ optional usb stick packages
+Date: Thu, 22 Oct 2020 13:33:53 +0000
+Message-ID: <100217.c714497519@nixpkgs.nixlore.dev>
+In-Reply-To: <100217@nixpkgs.nixlore.dev>
+References: <100217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100482#pullrequestreview-514709379
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100217#issuecomment-714497519
+X-GitHub-Login: Sharrisii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yes, it's Gentoo-based and focused on making it as light-weight as possible (runs from RAM) and making it still practical for everyday use.
+https://github.com/Sharrisii/TAZ/blob/master/README.md
+https://github.com/Sharrisii/TAZ/blob/master/live_cd_overview.txt
 
-This looks good to me now, but I think we should have at least one more committer approve this, since it is an important change. Maybe @jtojnar can look again?
-
-Reviewed-by: ryantm <ryantm@users.noreply.github.com>
+The idea here however is just allow NixOS to use some of its special features
+https://github.com/Sharrisii/TAZ_optional_usb_stick
