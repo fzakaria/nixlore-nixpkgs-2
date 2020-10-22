@@ -1,38 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluez-alsa: 2.1.0 -> 3.0.0
-Date: Thu, 22 Oct 2020 11:02:32 +0000
-Message-ID: <101351.patch.e7234a508f17@nixpkgs.nixlore.dev>
-In-Reply-To: <101351@nixpkgs.nixlore.dev>
-References: <101351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpd: fix build without documentation feature
+Date: Thu, 22 Oct 2020 11:06:08 +0000
+Message-ID: <101352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101351/commits/e7234a508f17989feb2c8caf34d5b23f76240c05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101352
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/bluetooth/bluez-alsa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/bluetooth/bluez-alsa/default.nix b/pkgs/tools/bluetooth/bluez-alsa/default.nix
-index 09f5471de483..588049cb976b 100644
---- a/pkgs/tools/bluetooth/bluez-alsa/default.nix
-+++ b/pkgs/tools/bluetooth/bluez-alsa/default.nix
-@@ -13,13 +13,13 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "bluez-alsa";
--  version = "2.1.0";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "Arkq";
-     repo = "bluez-alsa";
-     rev = "v${version}";
--    sha256 = "112dfqxc144a61jqil2s3181gngfw5vz7yy10ml4f5a1nd90qnci";
-+    sha256 = "1jlsgxyqfhncfhx1sy3ry0dp6p95kd4agh7g2b7g51h0c4cv74h8";
-   };
- 
-   nativeBuildInputs = [ pkgconfig autoreconfHook ];
+###### Motivation for this change
+
+The `mpd-small` build currently fails with a
+```
+builder for '/nix/store/r…k-mpd-0.22.1.drv' failed to produce output path '/nix/store/i…b-mpd-0.22.1-man'
+```
+error, because the man pages are only generated when the `documentation` feature is activated (sphinx is found). Otherwise no files are installed in `$man` and the output is not created.
+
+https://hydra.nixos.org/build/128742309
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101352
+base-commit: d4ed405167c53491a53c450bfb5f1a4456568e7a
