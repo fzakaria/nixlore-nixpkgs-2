@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nbke" <nbke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-audit: 0.12.0 -> 0.12.1
-Date: Thu, 22 Oct 2020 13:47:28 +0000
-Message-ID: <101359.merged.1603374448@nixpkgs.nixlore.dev>
-In-Reply-To: <101359@nixpkgs.nixlore.dev>
-References: <101359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.ndjson: init at 0.3.1
+Date: Thu, 22 Oct 2020 13:48:33 +0000
+Message-ID: <101355.c714506967@nixpkgs.nixlore.dev>
+In-Reply-To: <101355@nixpkgs.nixlore.dev>
+References: <101355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101359
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101355#issuecomment-714506967
+X-GitHub-Login: nbke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e722907dec74c2f0b607968bd0e649c3abfdf6b.
+Version 0.3.1 includes a typo fix (PR https://github.com/rhgrant10/ndjson/pull/3). No code was changed between v0.3.0 and v0.3.1.
+I can switch to v0.3.0 if preferred.
