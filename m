@@ -1,37 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] less: 551 -> 563
-Date: Thu, 22 Oct 2020 18:03:54 +0000
-Message-ID: <101407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] less: 551 -> 563
+Date: Thu, 22 Oct 2020 18:03:55 +0000
+Message-ID: <101407.patch.e3adc9d7b0a4@nixpkgs.nixlore.dev>
+In-Reply-To: <101407@nixpkgs.nixlore.dev>
+References: <101407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101407/commits/e3adc9d7b0a4b8118d68199684d7e7da6ba3240d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New general release!
-
-Notes from 551 -> 563:
-
 http://greenwoodsoftware.com/less/news.563.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101407
-base-commit: 01792594081936db495c5c7ab1e4b83d56709788
+ pkgs/tools/misc/less/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/less/default.nix b/pkgs/tools/misc/less/default.nix
+index 9b1aa0dc5906..4ffbf8634a8e 100644
+--- a/pkgs/tools/misc/less/default.nix
++++ b/pkgs/tools/misc/less/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "less";
+-  version = "551";
++  version = "563";
+ 
+   src = fetchurl {
+     url = "http://www.greenwoodsoftware.com/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "0ggyjl3yzn7c450zk1rixi9ls6asdhgqynhk34zsd0ckhmsm45pz";
++    sha256 = "16lsvk88vwjwp5ax1wnll44wxwnzs8lb2fn90xx2si64kwmnsnyf";
+   };
+ 
+   configureFlags = [ "--sysconfdir=/etc" ] # Look for ‘sysless’ in /etc.
