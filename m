@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Giara init
-Date: Wed, 21 Oct 2020 16:53:34 +0000
-Message-ID: <99188.c713714467@nixpkgs.nixlore.dev>
-In-Reply-To: <99188@nixpkgs.nixlore.dev>
-References: <99188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gstreamer: 1.16.2 -> 1.18.0
+Date: Thu, 22 Oct 2020 01:48:56 +0000
+Message-ID: <99345.c714169821@nixpkgs.nixlore.dev>
+In-Reply-To: <99345@nixpkgs.nixlore.dev>
+References: <99345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99188#issuecomment-713714467
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99345#issuecomment-714169821
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/status awaiting_changes
+@GrahamcOfBorg build gst_all_1 fractal pitivi
