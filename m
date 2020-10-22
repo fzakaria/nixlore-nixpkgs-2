@@ -1,56 +1,73 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] nixos/sddm: Use libsForQt514.sddm if needed (for lxqt)
-Date: Thu, 22 Oct 2020 13:05:15 +0000
-Message-ID: <101369.patch.77e081bb2b82@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] kile: some slight improvements/fixes
+Date: Thu, 22 Oct 2020 13:05:16 +0000
+Message-ID: <101369.patch.09fd4270d7cc@nixpkgs.nixlore.dev>
 In-Reply-To: <101369@nixpkgs.nixlore.dev>
 References: <101369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101369/commits/77e081bb2b82a412b901abffb347ca4eb2e75eec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101369/commits/09fd4270d7cc8f1ea408d40a37e79f57dcb2eb3a
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently lxqt is a desktop environment that's compiled against qt514.
-To avoid possible issues (#101369), we (hopefully) use the same qt
-version as the desktop environment at hand. LXQT should move to qt515,
-and for the long term the correct qt version should be inherited by the
-sddm module.
----
- nixos/modules/services/x11/display-managers/sddm.nix | 7 ++++++-
- pkgs/top-level/all-packages.nix                      | 3 ++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+Use `buildInputs` instead of `propagatedBuildInputs` - should reduce
+closure size a bit. Don't wrap executables twice. Move `kdoctools` to
+native. Use libsForQt5 - default version (works).
 
-diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
-index 4040b903426b..a39bb55b38c4 100644
---- a/nixos/modules/services/x11/display-managers/sddm.nix
-+++ b/nixos/modules/services/x11/display-managers/sddm.nix
-@@ -9,7 +9,12 @@ let
-   cfg = dmcfg.sddm;
-   xEnv = config.systemd.services.display-manager.environment;
+Co-authored-by: Frederik Rietdijk <fridh@fridh.nl>
+---
+ pkgs/applications/editors/kile/default.nix | 13 ++++++++++---
+ pkgs/top-level/all-packages.nix            |  2 +-
+ 2 files changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/editors/kile/default.nix b/pkgs/applications/editors/kile/default.nix
+index 1f1e43d196ce..6819c4337f4c 100644
+--- a/pkgs/applications/editors/kile/default.nix
++++ b/pkgs/applications/editors/kile/default.nix
+@@ -29,14 +29,17 @@ mkDerivation rec {
+     sha256 = "BEmSEv/LJPs6aCkUmnyuTGrV15WYXwgIANbfcviMXfA=";
+   };
  
--  inherit (pkgs) sddm;
-+  sddm = if config.services.xserver.desktopManager.lxqt.enable then
-+    # TODO: Move lxqt to libsForQt515
-+    pkgs.libsForQt514.sddm
-+  else
-+    pkgs.libsForQt5.sddm
-+  ;
+-  nativeBuildInputs = [ extra-cmake-modules wrapGAppsHook ];
++  nativeBuildInputs = [
++    extra-cmake-modules
++    wrapGAppsHook
++    kdoctools
++  ];
  
-   xserverWrapper = pkgs.writeScript "xserver-wrapper" ''
-     #!/bin/sh
+-  propagatedBuildInputs = [
++  buildInputs = [
+     kconfig
+     kcrash
+     kdbusaddons
+     kdelibs4support
+-    kdoctools
+     kguiaddons
+     kiconthemes
+     kinit
+@@ -48,6 +51,10 @@ mkDerivation rec {
+     poppler
+     qtscript
+   ];
++  dontWrapGApps = true;
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
+ 
+   propagatedUserEnvPkgs = [ konsole ];
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ac1911cbab9..93a0f316b1b7 100644
+index 93a0f316b1b7..554847673eb9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -25901,7 +25901,8 @@ in
-   lumina = recurseIntoAttrs (callPackage ../desktops/lumina { });
+@@ -21778,7 +21778,7 @@ in
  
-   lxqt = recurseIntoAttrs (import ../desktops/lxqt {
--    # TODO: Update these to qt515 at some point
-+    # TODO: Update these to qt515 at some point. When doing it, please remove
-+    # the choice of libsForQt5*.sddm in sddm's module.
-     qt5 = qt514;
-     libsForQt5 = libsForQt514;
-     inherit pkgs;
+   kid3 = libsForQt5.callPackage ../applications/audio/kid3 { };
+ 
+-  kile = libsForQt514.callPackage ../applications/editors/kile { };
++  kile = libsForQt5.callPackage ../applications/editors/kile { };
+ 
+   kino = callPackage ../applications/video/kino {
+     inherit (gnome2) libglade;
