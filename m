@@ -1,15 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah: 1.16.4 -> 1.16.5
-Date: Thu, 22 Oct 2020 21:28:25 +0000
-Message-ID: <101377.merged.1603402105@nixpkgs.nixlore.dev>
-In-Reply-To: <101377@nixpkgs.nixlore.dev>
-References: <101377@nixpkgs.nixlore.dev>
+Subject: Re: Steam doesn't detect Xbox controllers when already running
+Date: Thu, 22 Oct 2020 21:29:53 +0000
+Message-ID: <101281.c714773107@nixpkgs.nixlore.dev>
+In-Reply-To: <101281@nixpkgs.nixlore.dev>
+References: <101281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101377
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101281#issuecomment-714773107
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4349c13a6d0ae0e82269332effe4b6a56572840.
+You might also want to try enabling xow using the NixOS module instead of writing a custom service:
+```nix
+{
+  services.hardware.xow.enable = true;
+}
+```
