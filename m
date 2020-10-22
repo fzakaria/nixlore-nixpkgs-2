@@ -1,56 +1,56 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] sddm: Move to libsForQt5*
-Date: Thu, 22 Oct 2020 13:05:14 +0000
-Message-ID: <101369.patch.a728279d7050@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] nixos/sddm: Use libsForQt514.sddm if needed (for lxqt)
+Date: Thu, 22 Oct 2020 13:05:15 +0000
+Message-ID: <101369.patch.77e081bb2b82@nixpkgs.nixlore.dev>
 In-Reply-To: <101369@nixpkgs.nixlore.dev>
 References: <101369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101369/commits/a728279d7050bad8e45f5ff64b7e660a74cda3cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101369/commits/77e081bb2b82a412b901abffb347ca4eb2e75eec
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #101369: Inherit it in aliases.nix, for backwards compatibility.
+Currently lxqt is a desktop environment that's compiled against qt514.
+To avoid possible issues (#101369), we (hopefully) use the same qt
+version as the desktop environment at hand. LXQT should move to qt515,
+and for the long term the correct qt version should be inherited by the
+sddm module.
 ---
- pkgs/top-level/aliases.nix      | 3 +++
- pkgs/top-level/all-packages.nix | 5 +++--
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ nixos/modules/services/x11/display-managers/sddm.nix | 7 ++++++-
+ pkgs/top-level/all-packages.nix                      | 3 ++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 50aa36745ddc..2655ecbfe305 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -802,5 +802,8 @@ mapAliases ({
-     kwin-tiling
-     krohnkite
-   ;
-+  inherit (libsForQt5)
-+    sddm
+diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
+index 4040b903426b..a39bb55b38c4 100644
+--- a/nixos/modules/services/x11/display-managers/sddm.nix
++++ b/nixos/modules/services/x11/display-managers/sddm.nix
+@@ -9,7 +9,12 @@ let
+   cfg = dmcfg.sddm;
+   xEnv = config.systemd.services.display-manager.environment;
+ 
+-  inherit (pkgs) sddm;
++  sddm = if config.services.xserver.desktopManager.lxqt.enable then
++    # TODO: Move lxqt to libsForQt515
++    pkgs.libsForQt514.sddm
++  else
++    pkgs.libsForQt5.sddm
 +  ;
  
- })
+   xserverWrapper = pkgs.writeScript "xserver-wrapper" ''
+     #!/bin/sh
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 254258dbf131..4ac1911cbab9 100644
+index 4ac1911cbab9..93a0f316b1b7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15344,6 +15344,9 @@ in
+@@ -25901,7 +25901,8 @@ in
+   lumina = recurseIntoAttrs (callPackage ../desktops/lumina { });
  
-     qtwebkit-plugins = callPackage ../development/libraries/qtwebkit-plugins { };
- 
-+    # Not a library, but we do want it to be built for every qt version there
-+    # is, to allow users to choose the right build if needed.
-+    sddm = callPackage ../applications/display-managers/sddm { };
-   };
- 
-   qtEnv = qt5.env;
-@@ -23485,8 +23488,6 @@ in
- 
-   robustirc-bridge = callPackage ../servers/irc/robustirc-bridge { };
- 
--  sddm = libsForQt514.callPackage ../applications/display-managers/sddm { };
--
-   skrooge = libsForQt514.callPackage ../applications/office/skrooge {};
- 
-   smartgithg = callPackage ../applications/version-management/smartgithg {
+   lxqt = recurseIntoAttrs (import ../desktops/lxqt {
+-    # TODO: Update these to qt515 at some point
++    # TODO: Update these to qt515 at some point. When doing it, please remove
++    # the choice of libsForQt5*.sddm in sddm's module.
+     qt5 = qt514;
+     libsForQt5 = libsForQt514;
+     inherit pkgs;
