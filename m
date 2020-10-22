@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.manual: introduce Wayland section
-Date: Thu, 22 Oct 2020 11:10:03 +0000
-Message-ID: <98938.c714418961@nixpkgs.nixlore.dev>
-In-Reply-To: <98938@nixpkgs.nixlore.dev>
-References: <98938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-manual: link to sources
+Date: Thu, 22 Oct 2020 11:11:17 +0000
+Message-ID: <98563.c714419576@nixpkgs.nixlore.dev>
+In-Reply-To: <98563@nixpkgs.nixlore.dev>
+References: <98563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98938#issuecomment-714418961
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98563#issuecomment-714419576
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+never mind I guess
