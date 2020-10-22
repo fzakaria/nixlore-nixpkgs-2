@@ -1,19 +1,32 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser doesn't start
-Date: Thu, 22 Oct 2020 19:23:45 +0000
-Message-ID: <101186.c714709799@nixpkgs.nixlore.dev>
-In-Reply-To: <101186@nixpkgs.nixlore.dev>
-References: <101186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] 3proxy: 0.8.13 -> 0.9.3
+Date: Thu, 22 Oct 2020 19:29:27 +0000
+Message-ID: <101412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101186#issuecomment-714709799
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101412
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, it seems some commit in [the new nixos-unstable](https://github.com/NixOS/nixpkgs/commit/007126eef72271480cb7670e19e501a1ad2c1ff2) fixed it for me.
+###### Motivation for this change
+https://github.com/z3APA3A/3proxy/releases/tag/0.9.3
 
-Either that, or it was the ``/home/bart/.nix-profile/bin/qutebrowser``  I still had hanging around.... :sweat_smile: 
+###### Things done
 
-@IvarWithoutBones  @piotr-szegda Did you try to upgrade to the new nixos-unstable already?
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101412
+base-commit: 1f65211aa37adfc5a28c4849bbe73dcb2d2d1e2b
