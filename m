@@ -1,32 +1,38 @@
-From: "nbke" <nbke@users.noreply.github.com>
+From: "Nicolai Kellerer" <nicolai@kellerer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.numpy: 1.19.1 -> 1.19.2
-Date: Thu, 22 Oct 2020 13:26:44 +0000
-Message-ID: <101372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.numpy: 1.19.1 -> 1.19.2
+Date: Thu, 22 Oct 2020 13:26:45 +0000
+Message-ID: <101372.patch.7f66955d579f@nixpkgs.nixlore.dev>
+In-Reply-To: <101372@nixpkgs.nixlore.dev>
+References: <101372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101372/commits/7f66955d579f211d8b0324fa0da0a951de2a1805
 X-GitHub-Login: nbke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://numpy.org/devdocs/release/1.19.2-notes.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101372
-base-commit: a21e2522f18c0a7761cbd5b641fc27959062e907
+ pkgs/development/python-modules/numpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+index 9502cdc5b0a0..1e4885845784 100644
+--- a/pkgs/development/python-modules/numpy/default.nix
++++ b/pkgs/development/python-modules/numpy/default.nix
+@@ -39,13 +39,13 @@ let
+   };
+ in buildPythonPackage rec {
+   pname = "numpy";
+-  version = "1.19.1";
++  version = "1.19.2";
+   format = "pyproject.toml";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     extension = "zip";
+-    sha256 = "b8456987b637232602ceb4d663cb34106f7eb780e247d51a260b84760fd8f491";
++    sha256 = "0k28m123rc0jy9srg6f9wk80bdwpc5rxwzddcmq554z7w4q0fc8d";
+   };
+ 
+   nativeBuildInputs = [ gfortran pytest cython setuptoolsBuildHook ];
