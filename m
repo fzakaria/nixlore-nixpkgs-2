@@ -1,8 +1,8 @@
 From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetbrains: updates
-Date: Thu, 22 Oct 2020 08:29:10 +0000
-Message-ID: <100087.closed.1603355350@nixpkgs.nixlore.dev>
+Date: Thu, 22 Oct 2020 08:29:14 +0000
+Message-ID: <100087.reopened.1603355354@nixpkgs.nixlore.dev>
 In-Reply-To: <100087@nixpkgs.nixlore.dev>
 References: <100087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
