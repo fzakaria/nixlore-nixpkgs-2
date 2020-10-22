@@ -1,29 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xdg-desktop-portal 1.8.0 crashing (under Sway?)
-Date: Thu, 22 Oct 2020 00:20:18 +0000
-Message-ID: <101297.c714042665@nixpkgs.nixlore.dev>
-In-Reply-To: <101297@nixpkgs.nixlore.dev>
-References: <101297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetype: 2.10.2 -> 2.10.4 (CVE-2020-15999)
+Date: Thu, 22 Oct 2020 00:20:37 +0000
+Message-ID: <101199.c714042807@nixpkgs.nixlore.dev>
+In-Reply-To: <101199@nixpkgs.nixlore.dev>
+References: <101199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101297#issuecomment-714042665
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101199#issuecomment-714042807
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can have debug symbols by merging something like this into your config:
-
-```nix
-{
-  environment.systemPackages = [
-    pkgs.xdg-desktop-portal # install debug symbols globally for gdb to find
-  ];
-  environment.enableDebugInfo = true;
-  nixpkgs.overlays = [
-    (final: prev: {
-      xdg-desktop-portal = prev.enableDebugging prev.xdg-desktop-portal;
-    })
-  ];
-}
-```
+@erictapen, you might need to backport https://github.com/NixOS/nixpkgs/pull/101215 as well.
