@@ -1,10 +1,12 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] check-meta.nix: Fix message for `nix build` users as well
-Date: Thu, 22 Oct 2020 12:51:20 +0000
-Message-ID: <101367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] check-meta.nix: Fix message for `nix build` users as well
+Date: Thu, 22 Oct 2020 12:51:21 +0000
+Message-ID: <101367.patch.e8b62f43f802@nixpkgs.nixlore.dev>
+In-Reply-To: <101367@nixpkgs.nixlore.dev>
+References: <101367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101367/commits/e8b62f43f8024b6feb5f17e9ccadd0709910245c
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,23 +17,27 @@ https://discourse.nixos.org/t/why-isnt-config-nixpkgs-config-nix-evaluated-for-n
 
 It's a bit nontrivial that `nix build` needs the `--impure` flag in
 order to evaluate ~/.config/nixpkgs/config.nix.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101367
-base-commit: 253de1fcdb3b82a74a0bf128a7ae2a7b2fed0932
+ pkgs/stdenv/generic/check-meta.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 160ca5d4e068..ab6199401625 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -130,9 +130,14 @@ let
+         { nixpkgs.config.allow${allow_attr} = true; }
+       in configuration.nix to override this.
+       ${rebuild_amendment attrs}
+-      c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
++      c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command* you can add
+         { allow${allow_attr} = true; }
+       to ~/.config/nixpkgs/config.nix.
++
++      *: If you use nixUnstable's flakes syntax (e.g `nix profile install nixpkgs#<package>`),
++         and, you have set in your config `allow${allow_attr}`, it will fail unless you use
++         `--impure`. Note that this is not recommended as a proper solution, as it breaks
++         caching.
+     '';
+ 
+   remediate_insecure = attrs:
