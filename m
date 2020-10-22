@@ -1,35 +1,17 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pitivi: Fix .svg loading at startup, see #56943 #89691
-Date: Thu, 22 Oct 2020 16:39:01 +0000
-Message-ID: <101398.patch.4bf0061d28ea@nixpkgs.nixlore.dev>
-In-Reply-To: <101398@nixpkgs.nixlore.dev>
-References: <101398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia-mono: 0.018 -> 0.022
+Date: Thu, 22 Oct 2020 16:53:15 +0000
+Message-ID: <101062.c714625607@nixpkgs.nixlore.dev>
+In-Reply-To: <101062@nixpkgs.nixlore.dev>
+References: <101062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101398/commits/4bf0061d28ea121ff3bef45e00f2f4068f68022e
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101062#issuecomment-714625607
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/pitivi/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> @xaverdh weird, it worked for me 3 days ago. I'll submit a fix
 
-diff --git a/pkgs/applications/video/pitivi/default.nix b/pkgs/applications/video/pitivi/default.nix
-index b1c1dd285e20..ee07a5c7cc89 100644
---- a/pkgs/applications/video/pitivi/default.nix
-+++ b/pkgs/applications/video/pitivi/default.nix
-@@ -147,6 +147,12 @@ in python3Packages.buildPythonApplication rec {
-     mv data/org.pitivi.Pitivi-mime.xml data/org.pitivi.Pitivi-mime.xml.in
-   '';
- 
-+  # Fixes error
-+  #     Couldn’t recognize the image file format for file ".../share/pitivi/pixmaps/asset-proxied.svg"
-+  # at startup, see https://github.com/NixOS/nixpkgs/issues/56943
-+  # and https://github.com/NixOS/nixpkgs/issues/89691#issuecomment-714398705.
-+  strictDeps = false;
-+
-   passthru = {
-     updateScript = gnome3.updateScript {
-       packageName = "pitivi";
+That probably means the output is nondeterministic, so just updating the hash will not be enough..
