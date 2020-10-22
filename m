@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kube3d: 3.0.2 -> 3.1.0 -> 3.1.1 -> 3.1.2 -> 3.1.3 -> 3.1.4 -> 3.1.5
-Date: Thu, 22 Oct 2020 11:28:10 +0000
-Message-ID: <99725.c714428516@nixpkgs.nixlore.dev>
-In-Reply-To: <99725@nixpkgs.nixlore.dev>
-References: <99725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] tzdata: 2019c -> 2020c
+Date: Thu, 22 Oct 2020 11:35:38 +0000
+Message-ID: <99976.c714432503@nixpkgs.nixlore.dev>
+In-Reply-To: <99976@nixpkgs.nixlore.dev>
+References: <99976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99725#issuecomment-714428516
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99976#issuecomment-714432503
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@06kellyjac go for it, better to have more maintainers :-)
+Let's just do the update and not assume where and when our users are.
