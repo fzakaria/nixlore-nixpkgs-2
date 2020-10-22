@@ -1,36 +1,31 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "Rok Garbas" <rok@garbas.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] julia-mono: update sha256
-Date: Thu, 22 Oct 2020 15:35:21 +0000
-Message-ID: <101390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] julia-mono: update sha256
+Date: Thu, 22 Oct 2020 15:35:22 +0000
+Message-ID: <101390.patch.92cb4e843c03@nixpkgs.nixlore.dev>
+In-Reply-To: <101390@nixpkgs.nixlore.dev>
+References: <101390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101390/commits/92cb4e843c037a032931c6aa5a85ce6b25ddf236
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fixes sha that used to work in #101062
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/101390)
+ pkgs/data/fonts/julia-mono/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/101390
-base-commit: 02e4a0e65f80654e94833cc9dfeae6c314a52ff9
+diff --git a/pkgs/data/fonts/julia-mono/default.nix b/pkgs/data/fonts/julia-mono/default.nix
+index 485693103664..8774913c83cc 100644
+--- a/pkgs/data/fonts/julia-mono/default.nix
++++ b/pkgs/data/fonts/julia-mono/default.nix
+@@ -5,7 +5,7 @@ let
+ in fetchzip {
+   name = "JuliaMono-${version}";
+   url = "https://github.com/cormullion/juliamono/releases/download/v${version}/JuliaMono.zip";
+-  sha256 = "1v4a9qbvjlszamvqrj0g65z1nhahfmf1fzkgjwzkmsrdqn909dic";
++  sha256 = "sha256-/MVT6n842sSiuPZNYxN3q1vn6yvMvmcTEDyvAd2GikA=";
+ 
+   postFetch = ''
+     mkdir -p $out/share/fonts/truetype
