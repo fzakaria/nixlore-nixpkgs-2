@@ -1,19 +1,442 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinnamon.cinnamon-desktop: 4.6.1 -> 4.6.4
-Date: Thu, 22 Oct 2020 13:03:38 +0000
-Message-ID: <101365.r514700910@nixpkgs.nixlore.dev>
-In-Reply-To: <101365@nixpkgs.nixlore.dev>
-References: <101365@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] kdeApplications: Use latest qt515 by default
+Date: Thu, 22 Oct 2020 13:04:59 +0000
+Message-ID: <101369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101365#pullrequestreview-514700910
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101369
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-No big changes upstream, VM tested locally and working, merging
+Fix https://github.com/NixOS/nixpkgs/issues/100707 , Fix #102167 , Fix #100854 , Fix #98268. (cc @ttuegel ).
 
-Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>
+###### Things done
+
+- [ ] Iterate all qt applications affected and make sure they work.
+
+In order to do that, before building, one can verify whether incompatible versions are used using the following steps:
+
+1. Download this script: https://paste.sr.ht/~jorsn/307bd7a99855c7d6f34923ebe2f41a9f2d0f6f8a and save it as `dep-ver-consistent.nix`.
+2. Run the following to test for incompatible versions with `$pkg` substituted for the attribute path you want to test:
+```sh
+$(nix-build --no-out-link -A nixUnstable)/bin/nix eval --impure  --expr \
+  'with import ./. {}; import ./dep-ver-consistent.nix lib false 4 "qtbase" '$pkg
+```
+You can use `1` or `2` or any other number instead of `4` in the command above to adjust the depth for which inputs of inputs will be checked. The command will print `true` if no issues are found, and `false` + a trace, if there _are _ incompatible qt versions used.
+
+Given a list of attributes in a file you can iterate them all with:
+```sh
+cat broken-for-sure | while read pkg; do
+ $(nix-build --no-out-link -A nixUnstable)/bin/nix eval --impure --expr 'with import ./. {}; import ./dep-ver-consistent.nix lib false 4 "qtbase" '$pkg
+done
+```
+I think all of affected packages now have no mismatched versions used together, up to depth 4. Upcoming ofborg evals may tell differently.
+
+Here's the current list of affected packages, `kdeFrameworks.` and `kdeApplications.` prefixes were cut in favor of maintaining uniqueness.
+
+   - [ ] akonadi
+   - [ ] akonadi-calendar
+   - [ ] akonadiconsole
+   - [ ] akonadi-contacts
+   - [ ] akonadi-import-wizard
+   - [ ] akonadi-mime
+   - [ ] akonadi-notes
+   - [ ] akonadi-search
+   - [ ] akregator
+   - [ ] alkimia
+   - [ ] amarok
+   - [ ] amarok-kf5
+   - [ ] antimicroX
+   - [ ] ark
+   - [ ] attica
+   - [ ] baloo
+   - [ ] baloo-widgets
+   - [ ] bcompare
+   - [ ] bluedevil
+   - [ ] bluez-qt
+   - [ ] bomber
+   - [ ] bovo
+   - [ ] breeze-gtk
+   - [ ] breeze-icons
+   - [ ] breeze-plymouth
+   - [ ] breeze-qt5
+   - [ ] calamares
+   - [ ] calendarsupport
+   - [ ] calligra
+   - [ ] colord-kde
+   - [ ] digikam
+   - [ ] discover
+   - [ ] dolphin
+   - [ ] dolphin-plugins
+   - [ ] dragon
+   - [ ] drawpile
+   - [ ] drawpile-server-headless
+   - [ ] elisa
+   - [ ] espanso
+   - [ ] eventviews
+   - [ ] extra-cmake-modules
+   - [ ] falkon
+   - [ ] fcitx
+   - [ ] fcitx-configtool
+   - [ ] fcitx-engines.anthy
+   - [ ] fcitx-engines.chewing
+   - [ ] fcitx-engines.cloudpinyin
+   - [ ] fcitx-engines.hangul
+   - [ ] fcitx-engines.libpinyin
+   - [ ] fcitx-engines.m17n
+   - [ ] fcitx-engines.mozc
+   - [ ] fcitx-engines.rime
+   - [ ] fcitx-engines.skk
+   - [ ] fcitx-engines.table-extra
+   - [ ] fcitx-engines.table-other
+   - [ ] fcitx-engines.unikey
+   - [ ] fcitx-qt5
+   - [ ] ffmpegthumbs
+   - [ ] filelight
+   - [ ] flat-remix-icon-theme
+   - [ ] frameworkintegration
+   - [ ] gmic-qt-krita
+   - [ ] granatier
+   - [ ] grantleetheme
+   - [ ] gwenview
+   - [ ] heaptrack
+   - [ ] hotspot
+   - [ ] incidenceeditor
+   - [ ] k3b
+   - [x] k4dirstat
+   - [ ] k9copy
+   - [ ] kactivities
+   - [ ] kactivities-stats
+   - [ ] kactivitymanagerd
+   - [ ] kaddressbook
+   - [ ] kalarm
+   - [ ] kalarmcal
+   - [ ] kalzium
+   - [ ] kapidox
+   - [ ] kapman
+   - [ ] kapptemplate
+   - [ ] karchive
+   - [ ] kate
+   - [ ] katomic
+   - [ ] kauth
+   - [ ] kblackbox
+   - [ ] kblocks
+   - [ ] kbookmarks
+   - [ ] kbounce
+   - [ ] kbreakout
+   - [x] kcachegrind
+   - [ ] kcalc
+   - [ ] kcalendarcore
+   - [ ] kcalutils
+   - [ ] kcharselect
+   - [ ] kcmutils
+   - [ ] kcodecs
+   - [ ] kcolorchooser
+   - [ ] kcompletion
+   - [ ] kconfig
+   - [ ] kconfigwidgets
+   - [ ] kcontacts
+   - [ ] kcoreaddons
+   - [ ] kcrash
+   - [ ] kdav
+   - [ ] kdb
+   - [ ] kdbg
+   - [ ] kdbusaddons
+   - [ ] kde2-decoration
+   - [ ] kdebugsettings
+   - [ ] kdeclarative
+   - [ ] kde-cli-tools
+   - [ ] kdeconnect
+   - [ ] kdecoration
+   - [ ] kded
+   - [ ] kdegraphics-mobipocket
+   - [ ] kdegraphics-thumbnailers
+   - [ ] kde-gtk-config
+   - [ ] kdelibs4support
+   - [ ] kdenetwork-filesharing
+   - [ ] kdenlive
+   - [ ] kdepim-addons
+   - [ ] kdepim-apps-libs
+   - [ ] kdepim-runtime
+   - [ ] kdeplasma-addons
+   - [ ] kdesignerplugin
+   - [ ] kdesu
+   - [ ] kdevelop
+   - [ ] kdevelop-pg-qt
+   - [ ] kdevelop-unwrapped
+   - [ ] kdev-php
+   - [ ] kdev-python
+   - [ ] kdewebkit
+   - [ ] kdf
+   - [ ] kdiagram
+   - [ ] kdialog
+   - [ ] kdiamond
+   - [ ] kdiff3
+   - [ ] kdnssd
+   - [ ] kdoctools
+   - [ ] keditbookmarks
+   - [ ] kemoticons
+   - [ ] kexi
+   - [ ] keysmith
+   - [ ] kf5gpgmepp
+   - [ ] kfilemetadata
+   - [ ] kfind
+   - [ ] kfloppy
+   - [ ] kgamma5
+   - [ ] kgeography
+   - [ ] kget
+   - [ ] kglobalaccel
+   - [ ] kgpg
+   - [ ] kgraphviewer
+   - [ ] kguiaddons
+   - [ ] khelpcenter
+   - [ ] kholidays
+   - [ ] khotkeys
+   - [ ] khtml
+   - [ ] ki18n
+   - [ ] kiconthemes
+   - [ ] kid3
+   - [ ] kidentitymanagement
+   - [ ] kidletime
+   - [ ] kig
+   - [ ] kigo
+   - [x] kile
+   - [ ] killbots
+   - [ ] kimageformats
+   - [ ] kimap
+   - [ ] kinfocenter
+   - [ ] kinit
+   - [ ] kio
+   - [ ] kio-extras
+   - [ ] kipi-plugins
+   - [ ] kirigami2
+   - [ ] kitemmodels
+   - [ ] kitemviews
+   - [ ] kitinerary
+   - [ ] kjobwidgets
+   - [ ] kjs
+   - [ ] kjsembed
+   - [ ] kldap
+   - [ ] kleopatra
+   - [ ] klettres
+   - [ ] klines
+   - [ ] kmag
+   - [ ] kmahjongg
+   - [ ] kmail
+   - [ ] kmail-account-wizard
+   - [ ] kmailtransport
+   - [ ] kmbox
+   - [ ] kmediaplayer
+   - [ ] kmenuedit
+   - [ ] kmime
+   - [ ] kmines
+   - [ ] kmix
+   - [ ] kmplayer
+   - [ ] kmplot
+   - [ ] kmymoney
+   - [ ] knavalbattle
+   - [ ] knetwalk
+   - [ ] knewstuff
+   - [ ] knights
+   - [ ] knotes
+   - [ ] knotifications
+   - [ ] knotifyconfig
+   - [ ] kolf
+   - [ ] kollision
+   - [ ] kolourpaint
+   - [ ] kompare
+   - [ ] konqueror
+   - [ ] konquest
+   - [ ] konsole
+   - [ ] kontact
+   - [ ] kontactinterface
+   - [ ] konversation
+   - [ ] korganizer
+   - [ ] kpackage
+   - [ ] kparts
+   - [ ] kpat
+   - [ ] kpeople
+   - [ ] kpeoplevcard
+   - [ ] kpimtextedit
+   - [ ] kpkpass
+   - [ ] kplotting
+   - [ ] kpmcore
+   - [ ] kproperty
+   - [ ] kpty
+   - [ ] kpurpose
+   - [ ] kqtquickcharts
+   - [ ] kquickcharts
+   - [ ] krdc
+   - [ ] krename
+   - [ ] kreport
+   - [ ] kreversi
+   - [ ] krfb
+   - [ ] krita
+   - [ ] krohnkite
+   - [ ] kronometer
+   - [ ] kross
+   - [ ] kruler
+   - [ ] krunner
+   - [ ] krunner-pass
+   - [ ] krusader
+   - [ ] kscreen
+   - [ ] kscreenlocker
+   - [ ] kservice
+   - [ ] kshisen
+   - [ ] ksmoothdock
+   - [ ] ksmtp
+   - [ ] kspaceduel
+   - [ ] ksquares
+   - [ ] ksshaskpass
+   - [ ] kstars
+   - [ ] ksudoku
+   - [ ] ksysguard
+   - [ ] ksystemlog
+   - [ ] kteatime
+   - [ ] ktexteditor
+   - [ ] ktextwidgets
+   - [ ] ktimer
+   - [ ] ktimetracker
+   - [ ] ktnef
+   - [ ] ktorrent
+   - [ ] ktouch
+   - [ ] kturtle
+   - [ ] kunitconversion
+   - [ ] kwallet
+   - [ ] kwalletcli
+   - [ ] kwalletmanager
+   - [ ] kwallet-pam
+   - [ ] kwave
+   - [ ] kwayland
+   - [ ] kwayland-integration
+   - [ ] kwidgetsaddons
+   - [ ] kwin
+   - [ ] kwindowsystem
+   - [ ] kwin-dynamic-workspaces
+   - [ ] kwin-tiling
+   - [ ] kwrited
+   - [ ] kxmlgui
+   - [ ] kxmlrpcclient
+   - [ ] latte-dock
+   - [ ] libgravatar
+   - [ ] libkcddb
+   - [ ] libkdcraw
+   - [ ] libkdegames
+   - [ ] libkdepim
+   - [ ] libkexiv2
+   - [ ] libkgapi
+   - [ ] libkipi
+   - [ ] libkleo
+   - [ ] libkmahjongg
+   - [ ] libkomparediff2
+   - [ ] libksane
+   - [ ] libkscreen
+   - [ ] libksieve
+   - [ ] libksysguard
+   - [ ] libktorrent
+   - [ ] libqtav
+   - [ ] libreoffice-qt
+   - [ ] luna-icons
+   - [ ] lxqt.lxqt-config
+   - [ ] maia-icon-theme
+   - [ ] mailcommon
+   - [ ] mailimporter
+   - [ ] marble
+   - [ ] massif-visualizer
+   - [ ] mbox-importer
+   - [ ] messagelib
+   - [ ] milou
+   - [ ] minitube
+   - [ ] minuet
+   - [ ] mlterm
+   - [ ] modemmanager-qt
+   - [ ] networkmanager-qt
+   - [x] okteta
+   - [x] okular
+   - [ ] oxygen
+   - [ ] oxygen-icons5
+   - [ ] papirus-icon-theme
+   - [ ] papirus-maia-icon-theme
+   - [ ] partition-manager
+   - [ ] peruse
+   - [ ] phonon
+   - [ ] phonon-backend-gstreamer
+   - [ ] phonon-backend-vlc
+   - [ ] photoqt
+   - [ ] picmi
+   - [ ] pimcommon
+   - [ ] pim-data-exporter
+   - [ ] pim-sieve-editor
+   - [ ] plasma-applet-caffeine-plus
+   - [ ] plasma-applet-volumewin7mixer
+   - [ ] plasma-browser-integration
+   - [ ] plasma-desktop
+   - [ ] plasma-framework
+   - [ ] plasma-integration
+   - [ ] plasma-nm
+   - [ ] plasma-pa
+   - [ ] plasma-vault
+   - [ ] plasma-wayland-protocols
+   - [ ] plasma-workspace
+   - [ ] plasma-workspace-wallpapers
+   - [ ] playbar2
+   - [ ] polkit-kde-agent
+   - [ ] pop-icon-theme
+   - [ ] powerdevil
+   - [ ] print-manager
+   - [ ] prison
+   - [ ] pulseaudio-qt
+   - [ ] qqc2-desktop-style
+   - [ ] qstopmotion
+   - [ ] qtcurve
+   - [ ] quassel
+   - [ ] quasselClient
+   - [ ] redshift-plasma-applet
+   - [ ] rocs
+   - [ ] rsibreak
+   - [ ] sddm
+   - [ ] sddm-kcm
+   - [ ] skanlite
+   - [ ] skrooge
+   - [ ] solid
+   - [ ] sonnet
+   - [ ] soundkonverter
+   - [ ] spectacle
+   - [ ] syncthingtray
+   - [ ] syndication
+   - [ ] syntax-highlighting
+   - [ ] systemsettings
+   - [ ] tellico
+   - [ ] threadweaver
+   - [ ] tora
+   - [ ] trojita
+   - [ ] user-manager
+   - [ ] virt-manager-qt
+   - [ ] wacomtablet
+   - [ ] x2goclient
+   - [ ] xdg-desktop-portal-kde
+   - [ ] yakuake
+   - [ ] zafiro-icons
+   - [ ] zanshin
+   - [ ] zeal
+   - [ ] zombietrackergps
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101369
+base-commit: 858e014efcadb3814b1e0a834de17dfbcd5de403
