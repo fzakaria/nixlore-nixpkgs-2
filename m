@@ -1,17 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecl: 16.1.3 -> 20.4.24, eql-git: fix build
-Date: Thu, 22 Oct 2020 23:07:09 +0000
-Message-ID: <101422.r515178745@nixpkgs.nixlore.dev>
-In-Reply-To: <101422@nixpkgs.nixlore.dev>
-References: <101422@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser doesn't start
+Date: Thu, 22 Oct 2020 23:14:20 +0000
+Message-ID: <101186.c714812302@nixpkgs.nixlore.dev>
+In-Reply-To: <101186@nixpkgs.nixlore.dev>
+References: <101186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101422#pullrequestreview-515178745
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101186#issuecomment-714812302
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @IvarWithoutBones Does the workaround function for you as well? export QT_XCB_GL_INTEGRATION=none 
+Do you also get some pages rendered weirdly?
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+It does, the application starts now. Have not found any broken pages yet.
+
+> @IvarWithoutBones @piotr-szegda Die you try to upgrade to the new nixos-unstable already?
+
+I did. With my users channel being `nixpkgs-unstable`, and my system channel being `nixos-unstable`. The error seems to be exactly the same as before, I've rebooted already as well.
