@@ -1,29 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] wrap neovim but without its configuration file
-Date: Fri, 23 Oct 2020 12:53:45 +0000
-Message-ID: <101265.rc510862656@nixpkgs.nixlore.dev>
-In-Reply-To: <101265.rc509611977@nixpkgs.nixlore.dev>
-References: <101265@nixpkgs.nixlore.dev> <101265.rc509611977@nixpkgs.nixlore.dev>
+Subject: Re: KDE network settings don't work in 20.09
+Date: Fri, 23 Oct 2020 13:04:23 +0000
+Message-ID: <101460.c715327904@nixpkgs.nixlore.dev>
+In-Reply-To: <101460@nixpkgs.nixlore.dev>
+References: <101460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101265#discussion_r510862656
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101460#issuecomment-715327904
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
-> @@ -0,0 +1,178 @@
-> [...]
-> +}:
-> +let
-> +  # vimWithRC pass it args
-> +  # need a function that generates wrapperArgs + customRC and then one can create its own package from that.
-> +  # should let the user write its own file.
-> +  makeNeovimConfig =
-> +    {
-> +    withPython ? false
-
-in fact I should make it even lower level, like just accept a pythonEnv and if null assume python is disabled.
-
-EDIT: may be an issue when adding dependencies from the vim plugin packages, so maybe I can't do it after all
+Hm, okay, this is weird, I checked another computer I have which also uses 20.09beta1346, but no issues here. I think I will need to do some debugging myself to figure out why it happens on one computer but not another.
