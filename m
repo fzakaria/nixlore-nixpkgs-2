@@ -1,17 +1,19 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fiche: init at version 0.9.1
-Date: Fri, 23 Oct 2020 17:44:40 +0000
-Message-ID: <101469.c715482311@nixpkgs.nixlore.dev>
-In-Reply-To: <101469@nixpkgs.nixlore.dev>
-References: <101469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixos-build-vms: use `pkgs.qemu` for virtualisation
+Date: Fri, 23 Oct 2020 17:49:44 +0000
+Message-ID: <101473.c715486985@nixpkgs.nixlore.dev>
+In-Reply-To: <101473@nixpkgs.nixlore.dev>
+References: <101473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101469#issuecomment-715482311
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101473#issuecomment-715486985
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yup that's cool. I also found it but looks I didin't have to point it out https://github.com/NixOS/nixpkgs/pull/101469#discussion_r510972076
+It's intended to be a testing tool as it only starts a QEMU user session just like the NixOS testing framework.
 
-:+1: good work on this. It will probably take a few days for committers to merge this because they're quite overloaded with PRs so please be patient.
+> In any case, I think it would be better if testing-python.nix would take an interactive option, to make more obvious what's going on.
+
+Not sure if having another option doing (usually) the exact same thing is an actual benefit. Improving the option's description may be better.
