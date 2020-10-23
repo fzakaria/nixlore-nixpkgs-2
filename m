@@ -1,20 +1,25 @@
-From: "arapov" <arapov@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] uboot: init (firmwareOdroidC2/C4, ubootOdroidC4) Hardkernel's Odroid C4 and Odroid C2 board support, drop Armbian dependency
-Date: Fri, 23 Oct 2020 13:20:20 +0000
-Message-ID: <101454.c715336418@nixpkgs.nixlore.dev>
-In-Reply-To: <101454@nixpkgs.nixlore.dev>
-References: <101454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: ran ./maintainers/scripts/update_redirected_urls.sh
+Date: Fri, 23 Oct 2020 13:20:57 +0000
+Message-ID: <101464.rc510878736@nixpkgs.nixlore.dev>
+In-Reply-To: <101464.patch.a6b3bb24e4ba@nixpkgs.nixlore.dev>
+References: <101464@nixpkgs.nixlore.dev> <101464.patch.a6b3bb24e4ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101454#issuecomment-715336418
-X-GitHub-Login: arapov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101464#discussion_r510878736
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> fyi, booting from eMMC on OdroidC2 is failing for me in u-boot v2020.07 and v2020.10. Though works flawlessly in v2020.04. I am triaging it and working on a fix right now.
+> diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+> @@ -89724,7 +89724,7 @@ in
+>      buildInputs = globalBuildInputs;
+>      meta = {
+>        description = "Production process manager for Node.JS applications with a built-in load balancer.";
+> -      homepage = http://pm2.keymetrics.io/;
+> +      homepage = https://pm2.keymetrics.io/;
 
-this is the commit which breaks eMMC for OdroidC2:
-https://gitlab.denx.de/u-boot/u-boot/-/commit/dd5f2351e99aad8fcbedbc1305b8b51b09952336
-
-looking into...
+```suggestion
+      homepage = "https://pm2.keymetrics.io/";
+```
