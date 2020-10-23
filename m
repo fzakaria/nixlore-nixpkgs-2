@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "pniedzwiedzinski" <pniedzwiedzinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] documentation: add documentation for buildMaven
-Date: Fri, 23 Oct 2020 07:54:03 +0000
-Message-ID: <100660.c715110670@nixpkgs.nixlore.dev>
-In-Reply-To: <100660@nixpkgs.nixlore.dev>
-References: <100660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.12.112 -> 1.15.76
+Date: Fri, 23 Oct 2020 08:52:56 +0000
+Message-ID: <100685.r515469993@nixpkgs.nixlore.dev>
+In-Reply-To: <100685@nixpkgs.nixlore.dev>
+References: <100685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100660#issuecomment-715110670
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100685#pullrequestreview-515469993
+X-GitHub-Login: pniedzwiedzinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fzakaria I hope my review isn't to harsh :). I just want to make it clear for everyone in the future. Thanks for doing this anyway!
+Approved.
+
+Reviewed-by: pniedzwiedzinski <pniedzwiedzinski@users.noreply.github.com>
