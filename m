@@ -1,33 +1,51 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "Marcos Benevides" <marcos.schonfinkel@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.imutils: refactor
-Date: Fri, 23 Oct 2020 23:40:41 +0000
-Message-ID: <101513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.imutils: refactor
+Date: Fri, 23 Oct 2020 23:40:42 +0000
+Message-ID: <101513.patch.2f19a83ca71b@nixpkgs.nixlore.dev>
+In-Reply-To: <101513@nixpkgs.nixlore.dev>
+References: <101513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101513/commits/2f19a83ca71b1fe0d0296fc2966503e13c66bdf7
 X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make sure imutils can be built with both opencv3 and opencv4. This would also close an [old issue of mine](https://github.com/NixOS/nixpkgs/issues/74914).
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101513
-base-commit: d699505277b99e4698d90563c5eb1b62ba5ba0ea
+ pkgs/development/python-modules/imutils/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/imutils/default.nix b/pkgs/development/python-modules/imutils/default.nix
+index 9a0797f095f6..cd293558572b 100644
+--- a/pkgs/development/python-modules/imutils/default.nix
++++ b/pkgs/development/python-modules/imutils/default.nix
+@@ -2,6 +2,8 @@
+ , buildPythonPackage
+ , fetchPypi
+ , opencv3
++, opencv4
++, withOpenCV3 ? false
+ }:
+ 
+ buildPythonPackage rec {
+@@ -13,15 +15,17 @@ buildPythonPackage rec {
+     sha256 = "857af6169d90e4a0a814130b9b107f5d611150ce440107e1c1233521c6fb1e2b";
+   };
+ 
+-  propagatedBuildInputs = [ opencv3 ];
++  propagatedBuildInputs = [ (if withOpenCV3 then opencv3 else opencv4) ];
+ 
+   # no tests
+   doCheck = false;
+ 
++  pythonImportsCheck = [ "imutils" ];
++
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/jrosebr1/imutils";
+     description = "A series of convenience functions to make basic image processing functions";
+     license = licenses.mit;
+-    maintainers = [ maintainers.costrouc ];
++    maintainers = with maintainers; [ costrouc mtrsk ];
+   };
+ }
