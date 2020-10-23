@@ -1,66 +1,36 @@
 From: "Lucas Savva" <lucas@m1cr0man.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/acme: lego run whenen account is missing
-Date: Fri, 23 Oct 2020 18:10:37 +0000
-Message-ID: <101482.patch.76401c9a3b95@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/acme: Add data.email to othersHash in nixos > 20.09
+Date: Fri, 23 Oct 2020 18:10:38 +0000
+Message-ID: <101482.patch.79ecf069f5d7@nixpkgs.nixlore.dev>
 In-Reply-To: <101482@nixpkgs.nixlore.dev>
 References: <101482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101482/commits/76401c9a3b9525032958f10843090a6737abc91e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101482/commits/79ecf069f5d71fb151b895b7de5f3d0fae7ce32a
 X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/acme.nix |  3 ++-
- nixos/modules/security/acme.xml | 24 ++++++++++++++++++++++++
- 2 files changed, 26 insertions(+), 1 deletion(-)
+ nixos/modules/security/acme.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-index 5732620f2908..3734a06c3fa4 100644
+index 3734a06c3fa4..69f5a4e4cae9 100644
 --- a/nixos/modules/security/acme.nix
 +++ b/nixos/modules/security/acme.nix
-@@ -253,7 +253,8 @@ let
-         echo '${domainHash}' > domainhash.txt
+@@ -104,7 +104,12 @@ let
+     mkHash = with builtins; val: substring 0 20 (hashString "sha256" val);
+     certDir = mkHash hashData;
+     domainHash = mkHash "${concatStringsSep " " extraDomains} ${data.domain}";
+-    othersHash = mkHash "${toString acmeServer} ${data.keyType}";
++    othersHash = mkHash (
++      "${toString acmeServer} ${data.keyType}"
++      + (
++        optionalString (versionOlder "20.09" config.system.stateVersion) data.email
++      )
++    );
+     accountDir = "/var/lib/acme/.lego/accounts/" + othersHash;
  
-         # Check if we can renew
--        if [ -e 'certificates/${keyName}.key' -a -e 'certificates/${keyName}.crt' ]; then
-+        # Certificates and account credentials must exist
-+        if [ -e 'certificates/${keyName}.key' -a -e 'certificates/${keyName}.crt' -a "$(ls -1 accounts)" ]; then
- 
-           # When domains are updated, there's no need to do a full
-           # Lego run, but it's likely renew won't work if days is too low.
-diff --git a/nixos/modules/security/acme.xml b/nixos/modules/security/acme.xml
-index 17e94bc12fb2..517162d1a7bf 100644
---- a/nixos/modules/security/acme.xml
-+++ b/nixos/modules/security/acme.xml
-@@ -263,4 +263,28 @@ chmod 400 /var/lib/secrets/certs.secret
-    ones.
-   </para>
-  </section>
-+ <section xml:id="module-security-acme-fix-jws">
-+  <title>Fixing JWS Verification error</title>
-+
-+  <para>
-+   It is possible that your account credentials file may become corrupt and need
-+   to be regnerated. In this scenario lego will produce the error <literal>JWS verification error</literal>.
-+   The solution is to simply delete the associated accounts file and
-+   re-run the affected service(s).
-+  </para>
-+
-+<programlisting>
-+# Find the accounts folder for the certificate
-+systemctl cat acme-example.com.service | grep -Po 'accounts/[^:]*'
-+export accountdir="$(!!)"
-+# Move this folder to some place else
-+mv /var/lib/acme/.lego/$accountdir{,.bak}
-+# Recreate the folder using systemd-tmpfiles
-+systemd-tmpfiles --create
-+# Get a new account and reissue certificates
-+# Note: Do this for all certs that share the same account email address
-+systemctl start acme-example.com.service
-+</programlisting>
-+
-+ </section>
- </chapter>
+     protocolOpts = if useDns then (
