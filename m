@@ -1,13 +1,13 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] radeon-profile-daemon: init at 20190603
-Date: Fri, 23 Oct 2020 10:11:21 +0000
-Message-ID: <101450.rc510780340@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2020 10:19:46 +0000
+Message-ID: <101450.rc510784931@nixpkgs.nixlore.dev>
 In-Reply-To: <101450.rc510773650@nixpkgs.nixlore.dev>
 References: <101450@nixpkgs.nixlore.dev> <101450.rc510773650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101450#discussion_r510780340
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101450#discussion_r510784931
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-Sorry, but what changed?  Even github says that "no changes were made to the code".
+I mean to remove the new line in line 30.
