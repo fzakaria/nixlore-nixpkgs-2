@@ -1,33 +1,29 @@
 From: "nglen" <nglen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] nixos/pipewire: add transparent ALSA/PulseAudio/JACK support
-Date: Fri, 23 Oct 2020 19:39:23 +0000
-Message-ID: <93725.rc511114620@nixpkgs.nixlore.dev>
-In-Reply-To: <93725.rc510557469@nixpkgs.nixlore.dev>
-References: <93725@nixpkgs.nixlore.dev> <93725.rc510557469@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2020 19:40:22 +0000
+Message-ID: <93725.rc511115443@nixpkgs.nixlore.dev>
+In-Reply-To: <93725.rc510563056@nixpkgs.nixlore.dev>
+References: <93725@nixpkgs.nixlore.dev> <93725.rc510563056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93725#discussion_r511114620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93725#discussion_r511115443
 X-GitHub-Login: nglen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
-> @@ -5,8 +5,18 @@ with lib;
+> diff --git a/pkgs/development/libraries/pipewire/alsa-profiles-use-libdir.patch b/pkgs/development/libraries/pipewire/alsa-profiles-use-libdir.patch
+> @@ -0,0 +1,13 @@
 > [...]
-> +  jack-libs = pkgs.runCommand "jack-libs" {} ''
-> +    mkdir -p "$out/lib"
-> +    ln -s "${pkgs.pipewire.jack}/lib" "$out/lib/pipewire"
-> +  '';
-> +  pulse-libs = pkgs.runCommand "pulse-libs" {} ''
-> +    mkdir -p "$out/lib"
-> +    ln -s "${pkgs.pipewire.pulse}/lib" "$out/lib/pipewire"
-> +  '';
+> +--- a/meson.build
+> ++++ b/meson.build
+> +@@ -53,7 +53,7 @@ endif
+> + 
+> + spa_plugindir = join_paths(pipewire_libdir, spa_name)
+> + 
+> +-alsadatadir = join_paths(pipewire_datadir, 'alsa-card-profile', 'mixer')
+> ++alsadatadir = join_paths(pipewire_libdir, '..', 'share', 'alsa-card-profile', 'mixer')
 
-There are two reasons I didn't do that. One is that I don't like the package output should depend on module internals. That seems like a potential backwards compatibility issue in the future. We probably want to change the module eventually to avoid using `LD_LIBRARY_PATH` once a way is setup (and the inevitable mass recompilation acceptable). The second is that currently the output can be used as an override on FHS and wrapper style packages, the exact ones that tend to cause problems with this setup. For example the following works:
+This directory is actually used by the SPA plugin and not the compatibility layer. The reason it was moved to `pipewire_libdir` is that there is a direct dependency link to which was causing cyclic dependencies. It might make more since to move it to `$lib/lib/spa-0.2/alsa/mixer` to make it more obvious.
 
-  ```nix
-  pkgs.tor-browser-bundle-bin.override { libpulseaudio = pkgs.pipewire.pulse; }
-  ```
-
-This is, of course, only valid when development information like headers aren't required.
+The compatibility layer directories are `$lib/lib/alsa-lib` and `$out/share/alsa`. These could be moved to a separate output but are quite small and wouldn't remove the dependency on `alsaLib` due to the previously mentioned SPA plugin. I am open to this if it is preferred though.
