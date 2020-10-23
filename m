@@ -1,15 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytest-timeout: 1.3.3 -> 1.4.2
-Date: Fri, 23 Oct 2020 20:52:54 +0000
-Message-ID: <101497.closed.1603486374@nixpkgs.nixlore.dev>
-In-Reply-To: <101497@nixpkgs.nixlore.dev>
-References: <101497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixos-build-vms: use `pkgs.qemu` for virtualisation
+Date: Fri, 23 Oct 2020 20:53:02 +0000
+Message-ID: <101473.c715584587@nixpkgs.nixlore.dev>
+In-Reply-To: <101473@nixpkgs.nixlore.dev>
+References: <101473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101497
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101473#issuecomment-715584587
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@andir I can take care of it as well here :) Not sure if I can get to it tonight though.
