@@ -1,20 +1,19 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nomad: 0.12.3 -> 0.12.7, bump default to 0.12.x
-Date: Fri, 23 Oct 2020 17:31:25 +0000
-Message-ID: <97918.c715475989@nixpkgs.nixlore.dev>
-In-Reply-To: <97918@nixpkgs.nixlore.dev>
-References: <97918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-timeout: 1.3.3 -> 1.4.2
+Date: Fri, 23 Oct 2020 20:53:54 +0000
+Message-ID: <97621.r516004293@nixpkgs.nixlore.dev>
+In-Reply-To: <97621@nixpkgs.nixlore.dev>
+References: <97621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97918#issuecomment-715475989
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97621#pullrequestreview-516004293
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 97918` [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+looks great, thanks for refactoring
 
-- nomad
-- nomad_0_11
+Reviewed-by: makefu <makefu@users.noreply.github.com>
