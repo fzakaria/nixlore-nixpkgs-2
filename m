@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] pitivi: Fix .svg loading at startup, see #56943 #89691
-Date: Fri, 23 Oct 2020 01:52:59 +0000
-Message-ID: <101435.merged.1603417979@nixpkgs.nixlore.dev>
-In-Reply-To: <101435@nixpkgs.nixlore.dev>
-References: <101435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: disable LTO by default due to segfaults with wayland
+Date: Fri, 23 Oct 2020 01:58:08 +0000
+Message-ID: <101434.c714858969@nixpkgs.nixlore.dev>
+In-Reply-To: <101434@nixpkgs.nixlore.dev>
+References: <101434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101435
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101434#issuecomment-714858969
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 1d10a2af91d31e0da00b3259cc976c7c0033ba85.
+Pining @S-NA as he introduced LTO. Maybe he can have a look at this.
