@@ -1,34 +1,35 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blugon: fix build on darwin
-Date: Fri, 23 Oct 2020 23:57:56 +0000
-Message-ID: <101515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blugon: fix build on darwin
+Date: Fri, 23 Oct 2020 23:57:57 +0000
+Message-ID: <101515.patch.cab74f745869@nixpkgs.nixlore.dev>
+In-Reply-To: <101515@nixpkgs.nixlore.dev>
+References: <101515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101515/commits/cab74f7458690da8df0d6c3c411da7cd69f4abda
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-ZHF 20.09 https://github.com/NixOS/nixpkgs/issues/97479
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101515
-base-commit: 579daedfca6cd4e4cb79fbaf703f84e79960de98
+ pkgs/applications/misc/blugon/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/applications/misc/blugon/default.nix b/pkgs/applications/misc/blugon/default.nix
+index 896daa27f7cb..9aa8d3da39a0 100644
+--- a/pkgs/applications/misc/blugon/default.nix
++++ b/pkgs/applications/misc/blugon/default.nix
+@@ -13,6 +13,12 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ python3 libX11 libXrandr ];
+ 
++  # Remove at next release
++  # https://github.com/jumper149/blugon/commit/d262cd05
++  postPatch = ''
++    sed -i 's,CC = gcc,CC ?= gcc,g' backends/scg/Makefile
++  '';
++
+   makeFlags = [ "PREFIX=$(out)" ];
+ 
+   meta = with stdenv.lib; {
