@@ -1,15 +1,18 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] salt: 3001.1 -> 3002 and change maintainer
-Date: Fri, 23 Oct 2020 22:31:42 +0000
-Message-ID: <101480.merged.1603492302@nixpkgs.nixlore.dev>
-In-Reply-To: <101480@nixpkgs.nixlore.dev>
-References: <101480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.hydrus: 413 -> 414
+Date: Fri, 23 Oct 2020 22:32:18 +0000
+Message-ID: <101506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101480
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101506
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c90450014f1b1b140cfd09e3734f27f010a8f9c3.
+###### Motivation for this change
+Hydrus [Version 414](https://github.com/hydrusnetwork/hydrus/releases/tag/v414) has been released.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101506
+base-commit: c90450014f1b1b140cfd09e3734f27f010a8f9c3
