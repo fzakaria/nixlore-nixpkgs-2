@@ -1,34 +1,27 @@
-From: =?utf-8?q?Jean-Fran=C3=A7ois_Roche?= <jfroche@affinitic.be>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix 32 bit mysql mariadb test using MyRocks
-Date: Fri, 23 Oct 2020 22:08:42 +0000
-Message-ID: <101504.patch.897cd77e6ea3@nixpkgs.nixlore.dev>
-In-Reply-To: <101504@nixpkgs.nixlore.dev>
-References: <101504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redshift-plasma-applet: add patch for compatibility with redshift 1.12 update
+Date: Fri, 23 Oct 2020 22:10:20 +0000
+Message-ID: <101471.rc511176948@nixpkgs.nixlore.dev>
+In-Reply-To: <101471.patch.d274ef1aa4d5@nixpkgs.nixlore.dev>
+References: <101471@nixpkgs.nixlore.dev> <101471.patch.d274ef1aa4d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101504/commits/897cd77e6ea31d00c9e8336b1e91d65774cbd2e7
-X-GitHub-Login: jfroche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101471#discussion_r511176948
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As stated in [1], MyRocks requires 64 bit platform to compile
+> diff --git a/pkgs/applications/misc/redshift-plasma-applet/default.nix b/pkgs/applications/misc/redshift-plasma-applet/default.nix
+> @@ -1,24 +1,33 @@
+> [...]
+> -    repo = "plasma-applet-redshift-control";
+> -    rev = "v${version}";
+> -    sha256 = "122nnbafa596rxdxlfshxk45lzch8c9342bzj7kzrsjkjg0xr9pq";
+> +  src = fetchgit {
+> +      url = "https://invent.kde.org/plasma/plasma-redshift-control.git";
+> +      rev = "8b889f48988ede33ab28a7215e70ab2bdf1d0235";
+> +      sha256 = "1i8rhn4jdkhcfcia866d171j4251f9yn9a3577kli8v2wmfpcpn6";
+>    };
 
-[1] https://mariadb.com/kb/en/building-myrocks-in-mariadb/
----
- nixos/tests/mysql/mysql.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/tests/mysql/mysql.nix b/nixos/tests/mysql/mysql.nix
-index 5437a2860437..bb1efd99985b 100644
---- a/nixos/tests/mysql/mysql.nix
-+++ b/nixos/tests/mysql/mysql.nix
-@@ -171,7 +171,7 @@ import ./../make-test-python.nix ({ pkgs, ...} : {
-     mariadb.succeed(
-         "echo 'use testdb; select test_id from tests;' | sudo -u testuser mysql -u testuser -N | grep 42"
-     )
--
-+  '' + pkgs.stdenv.lib.optionalString pkgs.stdenv.is64bit ''
-     # Check if RocksDB plugin works
-     mariadb.succeed(
-         "echo 'use testdb; create table rocksdb (test_id INT, PRIMARY KEY (test_id)) ENGINE = RocksDB;' | sudo -u testuser mysql -u testuser"
+changing the source but not the version is incorrect. Generally, we shouldn't use a non released version of something when there are official releases. I do see from kotelnik/** it was moved under the KDE umbrella, but still no new release. Please see the manual on `unstable` and `YYYY-MM-DD` versioning
