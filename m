@@ -1,26 +1,15 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stale bot: even more TL;DR
-Date: Fri, 23 Oct 2020 23:45:28 +0000
-Message-ID: <101320.rc511199347@nixpkgs.nixlore.dev>
-In-Reply-To: <101320.patch.27510ad13fa4@nixpkgs.nixlore.dev>
-References: <101320@nixpkgs.nixlore.dev> <101320.patch.27510ad13fa4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libressl_3_2: init at 3.2.5, libressl_3_1: 3.1.4 -> 3.1.5
+Date: Fri, 23 Oct 2020 23:47:16 +0000
+Message-ID: <101510.c715634943@nixpkgs.nixlore.dev>
+In-Reply-To: <101510@nixpkgs.nixlore.dev>
+References: <101510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101320#discussion_r511199347
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101510#issuecomment-715634943
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/STALE-BOT.md b/.github/STALE-BOT.md
-> @@ -0,0 +1,36 @@
-> +# Stale bot information
-> +
-> +- Thank you so much for your contribution!
-> +- If you would like the bot to remove the label, simply leave a comment.
-> +- _How to find the right people to ping?_ &rarr; [`git blame`](https://git-scm.com/docs/git-blame) to the rescue or GitHub's history button!
-> +- You can always ask for help on [our Discourse Forum](https://discourse.nixos.org/) or on the [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
-
-```suggestion
-- You can always ask for help on [our Discourse Forum](https://discourse.nixos.org/) or on the [#nixos IRC channel](https://webchat.freenode.net/#nixos).
-```
+Builds successfully on darwin.
