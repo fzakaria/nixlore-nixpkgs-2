@@ -1,10 +1,12 @@
-From: "jfroche" <jfroche@users.noreply.github.com>
+From: =?utf-8?q?Jean-Fran=C3=A7ois_Roche?= <jfroche@affinitic.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/certmgr: fix certificate location
-Date: Fri, 23 Oct 2020 21:24:23 +0000
-Message-ID: <101502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/certmgr: fix certificate location
+Date: Fri, 23 Oct 2020 21:24:24 +0000
+Message-ID: <101502.patch.c93ac4c9b16e@nixpkgs.nixlore.dev>
+In-Reply-To: <101502@nixpkgs.nixlore.dev>
+References: <101502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101502/commits/c93ac4c9b16e0585f7506d743593ae4689b135ad
 X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +19,89 @@ in `/etc/ssl/certs` enable nginx to access them.
 
 More details about the `PrivateTmp` here:
 https://www.freedesktop.org/software/systemd/man/systemd.exec.html#PrivateTmp=
-
-ZHF: #97479
-Fixes: https://hydra.nixos.org/build/128915442
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101502
-base-commit: 228b835dd71a67e1772f20817d70b45788806cf7
+ nixos/tests/certmgr.nix | 34 +++++++++++++++++++---------------
+ 1 file changed, 19 insertions(+), 15 deletions(-)
+
+diff --git a/nixos/tests/certmgr.nix b/nixos/tests/certmgr.nix
+index ef32f54400e3..9d7376cd25d6 100644
+--- a/nixos/tests/certmgr.nix
++++ b/nixos/tests/certmgr.nix
+@@ -11,7 +11,7 @@ let
+       file = {
+         group = "nginx";
+         owner = "nginx";
+-        path = "/tmp/${host}-ca.pem";
++        path = "/etc/ssl/certs/${host}-ca.pem";
+       };
+       label = "www_ca";
+       profile = "three-month";
+@@ -20,13 +20,13 @@ let
+     certificate = {
+       group = "nginx";
+       owner = "nginx";
+-      path = "/tmp/${host}-cert.pem";
++      path = "/etc/ssl/certs/${host}-cert.pem";
+     };
+     private_key = {
+       group = "nginx";
+       mode = "0600";
+       owner = "nginx";
+-      path = "/tmp/${host}-key.pem";
++      path = "/etc/ssl/certs/${host}-key.pem";
+     };
+     request = {
+       CN = host;
+@@ -87,8 +87,8 @@ let
+           enable = true;
+           virtualHosts = lib.mkMerge (map (host: {
+             ${host} = {
+-              sslCertificate = "/tmp/${host}-cert.pem";
+-              sslCertificateKey = "/tmp/${host}-key.pem";
++              sslCertificate = "/etc/ssl/certs/${host}-cert.pem";
++              sslCertificateKey = "/etc/ssl/certs/${host}-key.pem";
+               extraConfig = ''
+                 ssl_protocols TLSv1 TLSv1.1 TLSv1.2;
+               '';
+@@ -124,27 +124,31 @@ in
+     };
+     testScript = ''
+       machine.wait_for_unit("cfssl.service")
+-      machine.wait_until_succeeds("ls /tmp/decl.example.org-ca.pem")
+-      machine.wait_until_succeeds("ls /tmp/decl.example.org-key.pem")
+-      machine.wait_until_succeeds("ls /tmp/decl.example.org-cert.pem")
+-      machine.wait_until_succeeds("ls /tmp/imp.example.org-ca.pem")
+-      machine.wait_until_succeeds("ls /tmp/imp.example.org-key.pem")
+-      machine.wait_until_succeeds("ls /tmp/imp.example.org-cert.pem")
++      machine.wait_until_succeeds("ls /etc/ssl/certs/decl.example.org-ca.pem")
++      machine.wait_until_succeeds("ls /etc/ssl/certs/decl.example.org-key.pem")
++      machine.wait_until_succeeds("ls /etc/ssl/certs/decl.example.org-cert.pem")
++      machine.wait_until_succeeds("ls /etc/ssl/certs/imp.example.org-ca.pem")
++      machine.wait_until_succeeds("ls /etc/ssl/certs/imp.example.org-key.pem")
++      machine.wait_until_succeeds("ls /etc/ssl/certs/imp.example.org-cert.pem")
+       machine.wait_for_unit("nginx.service")
+       assert 1 < int(machine.succeed('journalctl -u nginx | grep "Starting Nginx" | wc -l'))
+-      machine.succeed("curl --cacert /tmp/imp.example.org-ca.pem https://imp.example.org")
+-      machine.succeed("curl --cacert /tmp/decl.example.org-ca.pem https://decl.example.org")
++      machine.succeed(
++          "curl --cacert /etc/ssl/certs/imp.example.org-ca.pem https://imp.example.org"
++      )
++      machine.succeed(
++          "curl --cacert /etc/ssl/certs/decl.example.org-ca.pem https://decl.example.org"
++      )
+     '';
+   };
+ 
+   command = mkCertmgrTest {
+     svcManager = "command";
+     specs = {
+-      test = mkSpec { host = "command.example.org"; action = "touch /tmp/command.executed"; };
++      test = mkSpec { host = "command.example.org"; action = "touch /etc/ssl/certs/command.executed"; };
+     };
+     testScript = ''
+       machine.wait_for_unit("cfssl.service")
+-      machine.wait_until_succeeds("stat /tmp/command.executed")
++      machine.wait_until_succeeds("stat /etc/ssl/certs/command.executed")
+     '';
+   };
+ 
