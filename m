@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker: use upstream repo for containerd
-Date: Fri, 23 Oct 2020 10:53:36 +0000
-Message-ID: <101453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker: use upstream repo for containerd
+Date: Fri, 23 Oct 2020 10:53:37 +0000
+Message-ID: <101453.patch.b5b7faf243ad@nixpkgs.nixlore.dev>
+In-Reply-To: <101453@nixpkgs.nixlore.dev>
+References: <101453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101453/commits/b5b7faf243ad95c4b43d7aed91fc5eb50fa68b9d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +16,20 @@ http://github.com/docker/containerd is archived and redirects to
 https://github.com/docker-archive/containerd.
 
 To make updates easier track the upstream repo which Docker uses.
-
-###### Motivation for this change
-
-Make updates easier and IRC.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101453
-base-commit: b36db49ae73db879fe00f73f2777077f33a68745
+ pkgs/applications/virtualization/docker/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index a1d48b0588a6..3dbfd8f5bb1c 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -33,7 +33,7 @@ rec {
+       name = "docker-containerd-${version}";
+       inherit version;
+       src = fetchFromGitHub {
+-        owner = "docker";
++        owner = "containerd";
+         repo = "containerd";
+         rev = containerdRev;
+         sha256 = containerdSha256;
