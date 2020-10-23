@@ -1,26 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libinput module failing to load, wanted `GLIBC_2.32` but have `glibc 2.31`
-Date: Fri, 23 Oct 2020 15:34:32 +0000
-Message-ID: <101457.c715416278@nixpkgs.nixlore.dev>
-In-Reply-To: <101457@nixpkgs.nixlore.dev>
-References: <101457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fiche: init at version 0.9.1
+Date: Fri, 23 Oct 2020 15:36:22 +0000
+Message-ID: <101469.rc510970349@nixpkgs.nixlore.dev>
+In-Reply-To: <101469.rc510945838@nixpkgs.nixlore.dev>
+References: <101469@nixpkgs.nixlore.dev> <101469.rc510945838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101457#issuecomment-715416278
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101469#discussion_r510970349
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be the same channel AFAIK
+> diff --git a/pkgs/servers/fiche/default.nix b/pkgs/servers/fiche/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  src = fetchurl {
+> +    url = "https://github.com/solusipse/${pname}/archive/${version}.tar.gz";
+> +    sha256 = "TODO";
+> +  };
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    mv fiche $out/bin
 
-```bash
-$ sudo nix-channel --list && echo "---" && nix-channel --list
-[sudo] password for jk:
-home-manager https://github.com/rycee/home-manager/archive/master.tar.gz
-nixos https://nixos.org/channels/nixos-unstable
-nixos-hardware https://github.com/NixOS/nixos-hardware/archive/master.tar.gz
----
-
-$
-```
+I have pushed a commit with the suggested changes
