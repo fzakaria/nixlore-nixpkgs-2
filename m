@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] mariadb: 10.4.14 -> 10.4.15 (CVE-2020-15180)
-Date: Fri, 23 Oct 2020 16:00:20 +0000
-Message-ID: <101463.c715430533@nixpkgs.nixlore.dev>
-In-Reply-To: <101463@nixpkgs.nixlore.dev>
-References: <101463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p4: 2020.1.1991450 -> 2020.1.2007551
+Date: Fri, 23 Oct 2020 16:02:22 +0000
+Message-ID: <101470.r515806323@nixpkgs.nixlore.dev>
+In-Reply-To: <101470@nixpkgs.nixlore.dev>
+References: <101470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101463#issuecomment-715430533
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101470#pullrequestreview-515806323
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-better question would be, why is mariadb causing kde rebuilds?
+Approved.
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>
