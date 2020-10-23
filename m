@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pango: 1.45.3 -> 1.47.0
-Date: Fri, 23 Oct 2020 21:56:44 +0000
-Message-ID: <101500.c715607967@nixpkgs.nixlore.dev>
-In-Reply-To: <101500@nixpkgs.nixlore.dev>
-References: <101500@nixpkgs.nixlore.dev>
+Subject: Re: youtube-dl is broken due to DMCA takedown
+Date: Fri, 23 Oct 2020 21:57:40 +0000
+Message-ID: <101496.c715608250@nixpkgs.nixlore.dev>
+In-Reply-To: <101496@nixpkgs.nixlore.dev>
+References: <101496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101500#issuecomment-715607967
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101496#issuecomment-715608250
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for reviewing!
+how much we have to wait, then? Three days?
