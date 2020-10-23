@@ -1,26 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: youtube-dl is broken due to DMCA takedown
-Date: Fri, 23 Oct 2020 21:39:38 +0000
-Message-ID: <101496.c715602269@nixpkgs.nixlore.dev>
-In-Reply-To: <101496@nixpkgs.nixlore.dev>
-References: <101496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pango: 1.45.3 -> 1.47.0
+Date: Fri, 23 Oct 2020 21:40:46 +0000
+Message-ID: <101500.rc511167547@nixpkgs.nixlore.dev>
+In-Reply-To: <101500.rc511164798@nixpkgs.nixlore.dev>
+References: <101500@nixpkgs.nixlore.dev> <101500.rc511164798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101496#issuecomment-715602269
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101500#discussion_r511167547
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would it be viable to use an unofficial fork?
-> Otherwise, is it possible to instruct users to do a simple override?
-> 
-> ```
-> youtube-dl.overrideAttrs (_: {
->   src = pkgs.fetchgit {
->     ...
->   };
-> })
-> ```
+> diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
+> @@ -50,6 +39,8 @@ in stdenv.mkDerivation rec {
+>  
+>    mesonFlags = [
+>      "-Dgtk_doc=${if stdenv.isDarwin then "false" else "true"}"
+> +    # Needs to be disabled explicitly, for some reason
 
-Generally, it's not a good idea to put an unofficial fork of something that, github has already taken down the official, and to use something unofficial in a package collection like nixpkgs. If GitHub has to comply to these hostilities every fork is going to get flagged as well
+Thank you, I'm not familiar with meson.
