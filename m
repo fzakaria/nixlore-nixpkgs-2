@@ -1,15 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libressl_3_2: init at 3.2.5, libressl_3_1: 3.1.4 -> 3.1.5
-Date: Fri, 23 Oct 2020 23:47:16 +0000
-Message-ID: <101510.c715634943@nixpkgs.nixlore.dev>
-In-Reply-To: <101510@nixpkgs.nixlore.dev>
-References: <101510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluffychat: init at v0.20.0 [major wip]
+Date: Fri, 23 Oct 2020 23:47:32 +0000
+Message-ID: <101514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101510#issuecomment-715634943
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101514
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds successfully on darwin.
+##### Motivation for this change
+
+Fixes #101111. Major WIP. I don't think there's any Flutter packages in tree, I think due to SDK freedom issues. (Another case where getting some things from Robotnix into nixpkgs might be useful? Or a new "flake-flutter" or "flake-android" with these tools available?)
+
+status: probably not even close to building, probably needs someone familiar with Flutter to help fix this.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101514
+base-commit: 579daedfca6cd4e4cb79fbaf703f84e79960de98
