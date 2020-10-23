@@ -1,65 +1,52 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nasm: 2.14.02 -> 2.15.05
-Date: Fri, 23 Oct 2020 22:24:04 +0000
-Message-ID: <101505.patch.3b7f2b006eed@nixpkgs.nixlore.dev>
-In-Reply-To: <101505@nixpkgs.nixlore.dev>
-References: <101505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openjdk15-bootstrap: fix i686 build
+Date: Fri, 23 Oct 2020 22:28:21 +0000
+Message-ID: <101474.c715617005@nixpkgs.nixlore.dev>
+In-Reply-To: <101474@nixpkgs.nixlore.dev>
+References: <101474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101505/commits/3b7f2b006eed39d14213470fec54350a96d694bd
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101474#issuecomment-715617005
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nasm.us/doc/nasmdocc.html
-https://nvd.nist.gov/vuln/detail/CVE-2019-6290
-https://nvd.nist.gov/vuln/detail/CVE-2019-6291
-https://nvd.nist.gov/vuln/detail/CVE-2019-8343
-https://nvd.nist.gov/vuln/detail/CVE-2019-14248
-https://nvd.nist.gov/vuln/detail/CVE-2019-20334
----
- pkgs/development/compilers/nasm/default.nix | 20 +++++++++-----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+Just tried to build this via `pkgsi686Linux.openjdk14` but the build is failing like this:
 
-diff --git a/pkgs/development/compilers/nasm/default.nix b/pkgs/development/compilers/nasm/default.nix
-index 67665c3bab18..89217db6818f 100644
---- a/pkgs/development/compilers/nasm/default.nix
-+++ b/pkgs/development/compilers/nasm/default.nix
-@@ -1,27 +1,25 @@
--{ stdenv, fetchFromRepoOrCz, autoreconfHook, perl, asciidoc, xmlto, docbook_xml_dtd_45, docbook_xsl }:
-+{ stdenv, fetchurl, perl }:
- 
- stdenv.mkDerivation rec {
-   pname = "nasm";
--  version = "2.14.02";
-+  version = "2.15.05";
- 
--  src = fetchFromRepoOrCz {
--    repo = "nasm";
--    rev = "${pname}-${version}";
--    sha256 = "15z6ybnzlsrqs2964h6czqhpmr7vc3ln4y4h0z9vrznk4mqcwbsa";
-+  src = fetchurl {
-+    url = "https://www.nasm.us/pub/nasm/releasebuilds/${version}/${pname}-${version}.tar.xz";
-+    sha256 = "0gqand86b0r86k3h46dh560lykxmxqqywz5m55kgjfq7q4lngbrw";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook perl asciidoc xmlto docbook_xml_dtd_45 docbook_xsl ];
-+  nativeBuildInputs = [ perl ];
- 
--  postBuild = "make manpages";
-+  enableParallelBuilding = true;
- 
-   doCheck = true;
- 
-   checkPhase = ''
--    make golden && make test
-+    make golden
-+    make test
-   '';
- 
--  NIX_CFLAGS_COMPILE="-Wno-error=attributes";
--
-   meta = with stdenv.lib; {
-     homepage = "https://www.nasm.us/";
-     description = "An 80x86 and x86-64 assembler designed for portability and modularity";
+```
+=== Output from failing command(s) repeated here ===
+* For target jdk_modules_java.xml__the.java.xml_batch:
+* For target jdk_modules_jdk.compiler__the.jdk.compiler_batch:
+* For target jdk_modules_jdk.localedata__the.jdk.localedata_batch:
+* For target jdk_modules_jdk.scripting.nashorn__the.jdk.scripting.nashorn_batch:
+* For target jdk_modules_jdk.security.auth__the.jdk.security.auth_batch:
+IOException caught during compilation: Connection reset
+* For target support_docs__javadoc_JDK_API_exec:
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGSEGV (0xb) at pc=0xf7505503, pid=4876, tid=6220
+#
+# JRE version: OpenJDK Runtime Environment (12.0.2) (build 12.0.2+0-adhoc..jdk12u-jdk-12.0.2-ga)
+# Java VM: OpenJDK Server VM (12.0.2+0-adhoc..jdk12u-jdk-12.0.2-ga, mixed mode, tiered, g1 gc, linux-x86)
+# Problematic frame:
+# V  [libjvm.so+0x5f3503]  HeapRegion::block_size(HeapWord const*) const+0x113
+#
+# Core dump will be written. Default location: Core dumps may be processed with "/nix/store/f6r3yar1zx1zrll52wmf300h8k8gibk8-systemd-246/lib/systemd/systemd-coredump %P %u %g %s %t %c %h" (or dumping to /build/jdk13u-jdk-13.0.2-ga/make/core.4876)
+#
+   ... (rest of output omitted)
+
+* All command lines available in /build/jdk13u-jdk-13.0.2-ga/build/linux-x86-server-release/make-support/failure-logs.
+=== End of repeated output ===
+
+No indication of failed target found.
+Hint: Try searching the build log for '] Error'.
+Hint: See doc/building.html#troubleshooting for assistance.
+
+make[1]: *** [/build/jdk13u-jdk-13.0.2-ga/make/Init.gmk:312: main] Error 2
+make: *** [/build/jdk13u-jdk-13.0.2-ga/make/Init.gmk:186: all] Error 2
+builder for '/nix/store/k1a4cb64ym78ykx3hgm52nmlkvxdp3fw-openjdk-headless-13.0.2-ga.drv' failed with exit code 2
+cannot build derivation '/nix/store/rqvl0h51v0ysgixpclz0s629dl0ycgf6-openjdk-14.0.2-ga.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/rqvl0h51v0ysgixpclz0s629dl0ycgf6-openjdk-14.0.2-ga.drv' failed
+```
