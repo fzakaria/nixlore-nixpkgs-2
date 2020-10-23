@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: youtube-dl is broken due to DMCA takedown
-Date: Fri, 23 Oct 2020 21:59:32 +0000
-Message-ID: <101496.c715608819@nixpkgs.nixlore.dev>
-In-Reply-To: <101496@nixpkgs.nixlore.dev>
-References: <101496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cozy-audiobooks: 0.6.7 -> 0.7.2
+Date: Fri, 23 Oct 2020 21:59:45 +0000
+Message-ID: <101481.merged.1603490385@nixpkgs.nixlore.dev>
+In-Reply-To: <101481@nixpkgs.nixlore.dev>
+References: <101481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101496#issuecomment-715608819
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101481
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-shouldn't the current source tarball be available in tarballs.nixos.org anyways?
+Merged into master as 582f622f6c82e8db2efc4d490e5945db177ed597.
