@@ -1,34 +1,58 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "Masanori Ogino" <167209+omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libressl_3_2: init at 3.2.5, libressl_3_1: 3.1.4 -> 3.1.5
-Date: Fri, 23 Oct 2020 23:01:37 +0000
-Message-ID: <101510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libressl_3_2: init at 3.2.5, libressl_3_1: 3.1.4 -> 3.1.5
+Date: Fri, 23 Oct 2020 23:01:38 +0000
+Message-ID: <101510.patch.59617f748e51@nixpkgs.nixlore.dev>
+In-Reply-To: <101510@nixpkgs.nixlore.dev>
+References: <101510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101510/commits/59617f748e513796e82bbfa4ec654229c75cf25c
 X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This change updates `libressl` to the latest stable release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-  - `foundationdb60` fails with or without this change. See https://github.com/NixOS/nixpkgs/issues/101509 for details.
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Masanori Ogino <167209+omasanori@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101510
-base-commit: f137bcd5c92906ae0f924769a95b8c8e6602f90b
+ pkgs/development/libraries/libressl/default.nix | 9 +++++++--
+ pkgs/top-level/all-packages.nix                 | 5 +++--
+ 2 files changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
+index b7724d27a060..3dffccf5f41d 100644
+--- a/pkgs/development/libraries/libressl/default.nix
++++ b/pkgs/development/libraries/libressl/default.nix
+@@ -64,7 +64,12 @@ let
+ 
+ in {
+   libressl_3_1 = generic {
+-    version = "3.1.4";
+-    sha256 = "1dnbbnr43jashxivnafmh9gnn57c7ayva788ba03z633k6f18k21";
++    version = "3.1.5";
++    sha256 = "1504a1sf43frw43j14pij0q1f48rm5q86ggrlxxhw708qp7ds4rc";
++  };
++
++  libressl_3_2 = generic {
++    version = "3.2.5";
++    sha256 = "1zkwrs3b19s1ybz4q9hrb7pqsbsi8vxcs44qanfy11fkc7ynb2kr";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index af8f9ef559fb..551238568bc1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16410,11 +16410,12 @@ in
+   openvdb = callPackage ../development/libraries/openvdb {};
+ 
+   inherit (callPackages ../development/libraries/libressl { })
+-    libressl_3_1;
++    libressl_3_1
++    libressl_3_2;
+ 
+   # Please keep this pointed to the latest version. See also
+   # https://discourse.nixos.org/t/nixpkgs-policy-regarding-libraries-available-in-multiple-versions/7026/2
+-  libressl = libressl_3_1;
++  libressl = libressl_3_2;
+ 
+   boringssl = callPackage ../development/libraries/boringssl { };
+ 
