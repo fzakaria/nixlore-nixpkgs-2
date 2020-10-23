@@ -1,25 +1,25 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-build-vms: use `pkgs.qemu` for virtualisation
-Date: Fri, 23 Oct 2020 20:45:55 +0000
-Message-ID: <101473.c715581671@nixpkgs.nixlore.dev>
-In-Reply-To: <101473@nixpkgs.nixlore.dev>
-References: <101473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mumble: 1.3.2 -> 1.3.3 (security)
+Date: Fri, 23 Oct 2020 20:47:08 +0000
+Message-ID: <101498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101473#issuecomment-715581671
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101498
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @rnhmjoj with a command like this:
-> 
-> ```
-> $ cat foo.nix
-> { vm = {}; }
-> $ nixos-build-vms -I nixpkgs=`pwd` foo.nix
-> ```
-> 
-> @andir not sure if I'm missing something, but using `driverInteractive` doesn't open a QEMU window.
+###### Motivation for this change
+https://github.com/mumble-voip/mumble/releases/tag/1.3.3
 
-Oh yeah I see the issue now. I somehow did expect that the driver script was the only place that required the variable qemu parameter. I'll have to pass it down the module system eval as well. I'll get to work on fixing that right away.
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101498
+base-commit: 228b835dd71a67e1772f20817d70b45788806cf7
