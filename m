@@ -1,27 +1,37 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] wrap neovim but without its configuration file
-Date: Fri, 23 Oct 2020 12:47:55 +0000
-Message-ID: <101265.rc510859489@nixpkgs.nixlore.dev>
-In-Reply-To: <101265.rc509613078@nixpkgs.nixlore.dev>
-References: <101265@nixpkgs.nixlore.dev> <101265.rc509613078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] mariadb: 10.4.14 -> 10.4.15 (CVE-2020-15180)
+Date: Fri, 23 Oct 2020 12:49:40 +0000
+Message-ID: <101463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101265#discussion_r510859489
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101463
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
-> @@ -0,0 +1,178 @@
-> [...]
-> +, nodejs
-> +, neovim-unwrapped
-> +, bundlerEnv
-> +, ruby
-> +, pythonPackages
-> +, python3Packages
-> +, writeText
-> +, wrapNeovim2
+Fixes CVE-2020-15180
 
-What do you propose `wrapNeovimNext` ? `wrapNeovimLowLevel` (since it is intended to be less restrictive) ?
+https://mariadb.com/kb/en/mariadb-10415-release-notes/
+
+Backport of https://github.com/NixOS/nixpkgs/pull/101452
+
+@NixOS/nixos-release-managers
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101463
+base-commit: 70b255f98f082df975b49513d4a3f05ee1b4b0c0
