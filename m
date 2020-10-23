@@ -1,37 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redshift-plasma-applet: add patch for compatibility with redshift 1.12 update
-Date: Fri, 23 Oct 2020 23:09:06 +0000
-Message-ID: <101471.rc511191894@nixpkgs.nixlore.dev>
-In-Reply-To: <101471.rc511176948@nixpkgs.nixlore.dev>
-References: <101471@nixpkgs.nixlore.dev> <101471.rc511176948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix 32 bit mysql mariadb test using MyRocks
+Date: Fri, 23 Oct 2020 23:18:44 +0000
+Message-ID: <101504.rc511194003@nixpkgs.nixlore.dev>
+In-Reply-To: <101504.patch.897cd77e6ea3@nixpkgs.nixlore.dev>
+References: <101504@nixpkgs.nixlore.dev> <101504.patch.897cd77e6ea3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101471#discussion_r511191894
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101504#discussion_r511194003
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/redshift-plasma-applet/default.nix b/pkgs/applications/misc/redshift-plasma-applet/default.nix
-> @@ -1,24 +1,33 @@
-> [...]
-> -    repo = "plasma-applet-redshift-control";
-> -    rev = "v${version}";
-> -    sha256 = "122nnbafa596rxdxlfshxk45lzch8c9342bzj7kzrsjkjg0xr9pq";
-> +  src = fetchgit {
-> +      url = "https://invent.kde.org/plasma/plasma-redshift-control.git";
-> +      rev = "8b889f48988ede33ab28a7215e70ab2bdf1d0235";
-> +      sha256 = "1i8rhn4jdkhcfcia866d171j4251f9yn9a3577kli8v2wmfpcpn6";
->    };
+> diff --git a/nixos/tests/mysql/mysql.nix b/nixos/tests/mysql/mysql.nix
+> @@ -185,7 +185,6 @@ import ./../make-test-python.nix ({ pkgs, ...} : {
+>      mariadb.succeed(
+>          "echo 'use testdb; drop table rocksdb;' | sudo -u testuser mysql -u testuser"
+>      )
+> -  '' + pkgs.stdenv.lib.optionalString pkgs.stdenv.isx86_64 ''
 
-You can actually just patch the source instead of updating
-```
-patches = [
-  (fetchpatch {
-    url = "https://invent.kde.org/plasma/plasma-redshift-control/-/commit/898c3a4cfc6c317915f1e664078d8606497c4049.patch";
-   sha256 = ...
-  })
-];
-```
-
-see the nixpkgs manual on fetchpatch
+readd this line
