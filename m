@@ -1,32 +1,59 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pango: 1.45.3 -> 1.47.0
-Date: Fri, 23 Oct 2020 20:54:45 +0000
-Message-ID: <101500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pango: 1.45.3 -> 1.47.0
+Date: Fri, 23 Oct 2020 20:54:46 +0000
+Message-ID: <101500.patch.a89b8422713e@nixpkgs.nixlore.dev>
+In-Reply-To: <101500@nixpkgs.nixlore.dev>
+References: <101500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101500/commits/a89b8422713e1b77f5bd5482e9b53f23d6c9d62d
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump with a bugfix, see https://github.com/NixOS/nixpkgs/issues/101458
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS (aarch64-linux, x86_64-linux, i686-linux)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101500
-base-commit: de32261d9f1bf17ae726e3332ab43ae0983414af
+ pkgs/development/libraries/pango/default.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
+index e3bdba9b3b1b..45edbee1be49 100644
+--- a/pkgs/development/libraries/pango/default.nix
++++ b/pkgs/development/libraries/pango/default.nix
+@@ -9,26 +9,15 @@ with stdenv.lib;
+ 
+ let
+   pname = "pango";
+-  version = "1.45.3";
++  version = "1.47.0";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0zg6gvzk227q997jf1c9p7j5ra87nm008hlgq6q8na9xmgmw2x8z";
++    sha256 = "0ry3j9n0lvdfmjwi2w7wa4gkalnip56kghqq6bh8hcf45xjvh3bk";
+   };
+ 
+-  patches = [
+-    # Fix issue with Pango loading unsupported formats that
+-    # breaks mixed x11/opentype font packages.
+-    # See https://gitlab.gnome.org/GNOME/pango/issues/457
+-    # Remove on next release.
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/pango/commit/fe1ee773310bac83d8e5d3c062b13a51fb5fb4ad.patch";
+-      sha256 = "1px66g31l2jx4baaqi4md59wlmvw0ywgspn6zr919fxl4h1kkh0h";
+-    })
+-  ];
+-
+   # FIXME: docs fail on darwin
+   outputs = [ "bin" "dev" "out" ] ++ optional (!stdenv.isDarwin) "devdoc";
+ 
+@@ -50,6 +39,7 @@ in stdenv.mkDerivation rec {
+ 
+   mesonFlags = [
+     "-Dgtk_doc=${if stdenv.isDarwin then "false" else "true"}"
++    "-Dlibthai=disabled" # Not packaged in Nixpkgs
+   ];
+ 
+   enableParallelBuilding = true;
