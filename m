@@ -1,33 +1,40 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] direnv: 2.23.0 -> 2.23.1
-Date: Fri, 23 Oct 2020 18:39:16 +0000
-Message-ID: <101487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] direnv: 2.23.0 -> 2.23.1
+Date: Fri, 23 Oct 2020 18:39:17 +0000
+Message-ID: <101487.patch.67907cef2ffb@nixpkgs.nixlore.dev>
+In-Reply-To: <101487@nixpkgs.nixlore.dev>
+References: <101487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101487/commits/67907cef2ffbd8025af46f5907458e0062d8e82b
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-update !
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101487
-base-commit: ffdeb02eb4762e709282aadd9d790734212faf24
+ pkgs/tools/misc/direnv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/direnv/default.nix b/pkgs/tools/misc/direnv/default.nix
+index e24d8611a433..f0c7aefc69ab 100644
+--- a/pkgs/tools/misc/direnv/default.nix
++++ b/pkgs/tools/misc/direnv/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "direnv";
+-  version = "2.23.0";
++  version = "2.23.1";
+ 
+   vendorSha256 = null;
+ 
+@@ -10,7 +10,7 @@ buildGoModule rec {
+     owner = "direnv";
+     repo = "direnv";
+     rev = "v${version}";
+-    sha256 = "0m42mg4z04880dwl3iyppq2nda9v883jaxl8221d0xcpkjfm8hjm";
++    sha256 = "02b27imda9pg65z5xw2q398p2281d5d46vgs3i9mrwcfsbpl5s6d";
+   };
+ 
+   # we have no bash at the moment for windows
