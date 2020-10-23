@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/postgresql: fix several issues
-Date: Sat, 17 Oct 2020 19:05:49 +0000
-Message-ID: <94454.c711066037@nixpkgs.nixlore.dev>
-In-Reply-To: <94454@nixpkgs.nixlore.dev>
-References: <94454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firmwareLinuxNonFree: 2020-05-19 -> 2020-07-21
+Date: Fri, 23 Oct 2020 08:29:25 +0000
+Message-ID: <94133.c715173675@nixpkgs.nixlore.dev>
+In-Reply-To: <94133@nixpkgs.nixlore.dev>
+References: <94133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94454#issuecomment-711066037
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94133#issuecomment-715173675
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra I *hope* I have sufficiently addressed your concerns [here](https://github.com/NixOS/nixpkgs/pull/95294#discussion_r506973706). Please let me know, one way or the other.
+This should be closed.
