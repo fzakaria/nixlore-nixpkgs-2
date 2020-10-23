@@ -1,35 +1,15 @@
-From: "Alireza Meskin" <alireza.meskin@gmail.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add alirezameskin.
-Date: Fri, 23 Oct 2020 14:00:02 +0000
-Message-ID: <101468.patch.609fd365cf07@nixpkgs.nixlore.dev>
-In-Reply-To: <101468@nixpkgs.nixlore.dev>
-References: <101468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonar-scanner-bin: rename to sonar-scanner-cli, 3.3.0.1492 -> 4.5.0.2216
+Date: Fri, 23 Oct 2020 14:04:12 +0000
+Message-ID: <101465.c715362934@nixpkgs.nixlore.dev>
+In-Reply-To: <101465@nixpkgs.nixlore.dev>
+References: <101465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101468/commits/609fd365cf0701ae6cce7eea46086de7ab47611a
-X-GitHub-Login: alirezameskin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101465#issuecomment-715362934
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3454dc71997c..4282e8d6718d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -378,6 +378,12 @@
-     githubId = 2822871;
-     name = "Alistair Bill";
-   };
-+  alirezameskin = {
-+    email = "alireza.meskin@gmail.com";
-+    github = "alirezameskin";
-+    githubId = 36147;
-+    name = "Alireza Meskin";
-+  };
-   alkeryn = {
-     email = "plbraundev@gmail.com";
-     github = "Alkeryn";
+@SuperSandro2000 I don't think so. I just merged the bin one so this is an unstable only change.
