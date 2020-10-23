@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonar-scanner-bin: rename to sonar-scanner-cli, 3.3.0.1492 -> 4.5.0.2216
-Date: Fri, 23 Oct 2020 16:51:41 +0000
-Message-ID: <101465.r515841601@nixpkgs.nixlore.dev>
-In-Reply-To: <101465@nixpkgs.nixlore.dev>
-References: <101465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redshift-plasma-applet: add patch for compatibility with redshift 1.12 update
+Date: Fri, 23 Oct 2020 16:51:53 +0000
+Message-ID: <101471.rc511013970@nixpkgs.nixlore.dev>
+In-Reply-To: <101471.patch.d274ef1aa4d5@nixpkgs.nixlore.dev>
+References: <101471@nixpkgs.nixlore.dev> <101471.patch.d274ef1aa4d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101465#pullrequestreview-515841601
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101471#discussion_r511013970
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/redshift-plasma-applet/default.nix b/pkgs/applications/misc/redshift-plasma-applet/default.nix
+> @@ -1,24 +1,32 @@
+> [...]
+>    inherit version;
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "kotelnik";
+> -    repo = "plasma-applet-redshift-control";
+> -    rev = "v${version}";
+> -    sha256 = "122nnbafa596rxdxlfshxk45lzch8c9342bzj7kzrsjkjg0xr9pq";
+> +  src = builtins.fetchGit {
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Use `fetchgit`. That's why you have an ofborg error.
