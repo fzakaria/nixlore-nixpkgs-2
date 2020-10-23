@@ -1,19 +1,16 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tectonic: 0.1.17 -> 0.2.0
-Date: Fri, 23 Oct 2020 20:38:23 +0000
-Message-ID: <101478.r515996066@nixpkgs.nixlore.dev>
-In-Reply-To: <101478@nixpkgs.nixlore.dev>
-References: <101478@nixpkgs.nixlore.dev>
+Subject: youtube-dl is broken due to DMCA takedown
+Date: Fri, 23 Oct 2020 20:38:53 +0000
+Message-ID: <101496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101478#pullrequestreview-515996066
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101496
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The source URL for the youtube-dl package redirects to GitHub, which due to https://github.com/github/dmca/blob/master/2020/10/2020-10-23-RIAA.md now returns: `ERROR 451: Unavailable for Legal Reasons.`
 
-Passes nixpkgs-review on macos 10.14
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/101496
