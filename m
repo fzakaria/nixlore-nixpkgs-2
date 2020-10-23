@@ -1,21 +1,31 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-build-vms: use `pkgs.qemu` for virtualisation
-Date: Fri, 23 Oct 2020 18:49:06 +0000
-Message-ID: <101473.c715518953@nixpkgs.nixlore.dev>
-In-Reply-To: <101473@nixpkgs.nixlore.dev>
-References: <101473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: 2.29.0 -> 2.29.1
+Date: Fri, 23 Oct 2020 18:50:17 +0000
+Message-ID: <101488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101473#issuecomment-715518953
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101488
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's intended to be a testing tool as it only starts a QEMU user session just like the NixOS testing framework.
-> 
-> > In any case, I think it would be better if testing-python.nix would take an interactive option, to make more obvious what's going on.
-> 
-> Not sure if having another option doing (usually) the exact same thing is an actual benefit. Improving the option's description may be better.
+###### Motivation for this change
 
-Actually, the change I did in #49403 adds the `driverInteractive` attribute that will use the full-blown QEMU for local test execution (including sdl, audio, gtk, …).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101488
+base-commit: 3e01d383eed06fd4d86ea9385a2795000baab80c
