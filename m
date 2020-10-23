@@ -1,19 +1,25 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tintin failing to build on darwin
-Date: Fri, 23 Oct 2020 02:00:03 +0000
-Message-ID: <90273.c714859480@nixpkgs.nixlore.dev>
-In-Reply-To: <90273@nixpkgs.nixlore.dev>
-References: <90273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] byobu: add screen backend
+Date: Fri, 23 Oct 2020 03:01:56 +0000
+Message-ID: <90430.rc510567499@nixpkgs.nixlore.dev>
+In-Reply-To: <90430.rc510530674@nixpkgs.nixlore.dev>
+References: <90430@nixpkgs.nixlore.dev> <90430.rc510530674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90273#issuecomment-714859480
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90430#discussion_r510567499
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what I can tell the _open_memstream is available in libsystem_c only starting macOS 10.14.
+> diff --git a/pkgs/development/libraries/newt/default.nix b/pkgs/development/libraries/newt/default.nix
+> @@ -27,6 +36,13 @@ stdenv.mkDerivation rec {
+>      "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
+>    ];
+>  
+> +  outputs = [ "out" ] ++ lib.optional pythonSupport "python";
 
-Perhaps tintin can be patched to work with some independent implementations
-* https://www.piumarta.com/software/memstream/
-* https://github.com/tmm1/fmemopen
+A quick `rg -F '.python;'` gives a few results in `pkgs/top-level/python-packages.nix`.
+I copied this from an older PR #22774 opened for Byobu and changed it from `.py` to `.python`.
+
+There is no instance of `.pythonLibrary`in the entirety of nixpkgs.
