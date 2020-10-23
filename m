@@ -1,17 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Lucus16" <Lucus16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-build-vms: use `pkgs.qemu` for virtualisation
-Date: Fri, 23 Oct 2020 17:16:23 +0000
-Message-ID: <101473.c715468969@nixpkgs.nixlore.dev>
-In-Reply-To: <101473@nixpkgs.nixlore.dev>
-References: <101473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghdl: fix llvm backend, add passthru.tests
+Date: Fri, 23 Oct 2020 17:17:09 +0000
+Message-ID: <101423.rc511027041@nixpkgs.nixlore.dev>
+In-Reply-To: <101423.patch.123ec3463804@nixpkgs.nixlore.dev>
+References: <101423@nixpkgs.nixlore.dev> <101423.patch.123ec3463804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101473#issuecomment-715468969
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101423#discussion_r511027041
+X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not too familiar with this tool. Is `nixos-build-vms`  purpose to build testing machines or any network of NixOS VMs (in production)? If it's the latter, then perhaps it shouldn't be using `nixos/lib/testing-python.nix`.
+> diff --git a/pkgs/development/compilers/ghdl/test-simple.nix b/pkgs/development/compilers/ghdl/test-simple.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +        $ghdlcmd -a --workdir=ghdlwork --ieee=synopsys simple.vhd simple-tb.vhd
+> +        $ghdlcmd -e --workdir=ghdlwork --ieee=synopsys -o sim-simple tb
+> +        if [[ "${ghdl.pname}" = "ghdl-llvm" ]]; then
+> +            ./sim-simple --assert-level=warning > output.txt
+> +        elif [[ "${ghdl.pname}" = "ghdl-mcode" ]]; then
+> +            $ghdlcmd -r --workdir=ghdlwork --ieee=synopsys tb > output.txt
+> +        fi
+> +        cp ${./.}/expected-output.txt .
 
-In any case, I think it would be better if `testing-python.nix` would take an `interactive` option, to make more obvious what's going on.
+The result of this copy is not used.
