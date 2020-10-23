@@ -1,15 +1,32 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE network settings don't work in 20.09
-Date: Fri, 23 Oct 2020 13:04:23 +0000
-Message-ID: <101460.c715327904@nixpkgs.nixlore.dev>
-In-Reply-To: <101460@nixpkgs.nixlore.dev>
-References: <101460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: ran ./maintainers/scripts/update_redirected_urls.sh
+Date: Fri, 23 Oct 2020 13:07:11 +0000
+Message-ID: <101464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101460#issuecomment-715327904
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101464
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, okay, this is weird, I checked another computer I have which also uses 20.09beta1346, but no issues here. I think I will need to do some debugging myself to figure out why it happens on one computer but not another.
+###### Motivation for this change
+Automatically updated a few urls
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101464
+base-commit: bd1de18f6ce345596c87e305c1976180b6784537
