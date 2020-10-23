@@ -1,15 +1,17 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.12.112 -> 1.15.76
-Date: Fri, 23 Oct 2020 15:31:55 +0000
-Message-ID: <100685.merged.1603467115@nixpkgs.nixlore.dev>
-In-Reply-To: <100685@nixpkgs.nixlore.dev>
-References: <100685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update unstable version naming conventions
+Date: Fri, 23 Oct 2020 15:37:41 +0000
+Message-ID: <100833.c715418055@nixpkgs.nixlore.dev>
+In-Reply-To: <100833@nixpkgs.nixlore.dev>
+References: <100833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100685
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100833#issuecomment-715418055
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cbef452b09e808002a4ec010936c7a21a8624d4.
+> I would like to hear from @edolstra first, as he was vaguely opposed to this IIRC.
+
+(He did recently mention the marker should be on the pname rather than the version (https://logs.nix.samueldr.com/nixos-dev/2020-10-20#1603187825-1603189874;), but I'm not sure if he was expressing a preference or just the status-quo)
