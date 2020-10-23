@@ -1,15 +1,17 @@
-From: "glittershark" <glittershark@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undervolt: expose power limits as Nixopts
-Date: Thu, 22 Oct 2020 22:31:14 +0000
-Message-ID: <95011.c714798557@nixpkgs.nixlore.dev>
-In-Reply-To: <95011@nixpkgs.nixlore.dev>
-References: <95011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 2.0.2 -> 2.0.7, eliminate risky alias scheme
+Date: Fri, 23 Oct 2020 14:39:45 +0000
+Message-ID: <94913.c715383581@nixpkgs.nixlore.dev>
+In-Reply-To: <94913@nixpkgs.nixlore.dev>
+References: <94913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95011#issuecomment-714798557
-X-GitHub-Login: glittershark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94913#issuecomment-715383581
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/status needs_merger
+> Now I want a bot that will remind me next Thursday
+
+Probably too late but I hope it is better than never, @7c6f434c?
