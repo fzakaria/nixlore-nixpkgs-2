@@ -1,23 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: update unstable version naming conventions
-Date: Fri, 23 Oct 2020 14:29:51 +0000
-Message-ID: <100833.rc510924413@nixpkgs.nixlore.dev>
-In-Reply-To: <100833.rc508283775@nixpkgs.nixlore.dev>
-References: <100833@nixpkgs.nixlore.dev> <100833.rc508283775@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2020 14:30:43 +0000
+Message-ID: <100833.c715378485@nixpkgs.nixlore.dev>
+In-Reply-To: <100833@nixpkgs.nixlore.dev>
+References: <100833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100833#discussion_r510924413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100833#issuecomment-715378485
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/coding-conventions.xml b/doc/contributing/coding-conventions.xml
-> @@ -229,7 +229,12 @@ args.stdenv.mkDerivation (args // {
->      </listitem>
->      <listitem>
->       <para>
-> -      If a package is not a release but a commit from a repository, then the version part of the name <emphasis>must</emphasis> be the date of that (fetched) commit. The date <emphasis>must</emphasis> be in <literal>"YYYY-MM-DD"</literal> format. Also append <literal>"unstable"</literal> to the name - e.g., <literal>"pkgname-unstable-2014-09-23"</literal>.
-> +      If a package is not a release but a commit from a repository, then the version part of the name <emphasis>must</emphasis> be the date of that (fetched) commit in <literal>"YYYY-MM-DD"</literal> format, followed by <literal>"-unstable"</literal>. For example, <literal>"pkgname-2014-09-23-unstable"</literal>.
-
-I resolved this by adding the word "commit" one more time.
+I updated this to remove the pname part for now, since it needs more thought.
