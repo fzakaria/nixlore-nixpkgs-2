@@ -1,33 +1,40 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "wedens" <kirill.wedens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radeon-profile: 20190903 -> 20200824
-Date: Fri, 23 Oct 2020 09:34:16 +0000
-Message-ID: <101449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radeon-profile: 20190903 -> 20200824
+Date: Fri, 23 Oct 2020 09:34:17 +0000
+Message-ID: <101449.patch.0c8ede64460a@nixpkgs.nixlore.dev>
+In-Reply-To: <101449@nixpkgs.nixlore.dev>
+References: <101449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101449/commits/0c8ede64460ab225f987c5a69f98af0ab9cb5edd
 X-GitHub-Login: wedens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-bump radeon-profile version
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101449
-base-commit: 4b8f3aee6f7d278eee3d0c293a92b45e6c592003
+ pkgs/tools/misc/radeon-profile/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/radeon-profile/default.nix b/pkgs/tools/misc/radeon-profile/default.nix
+index 852c46b6d005..acadda5c549b 100644
+--- a/pkgs/tools/misc/radeon-profile/default.nix
++++ b/pkgs/tools/misc/radeon-profile/default.nix
+@@ -5,7 +5,7 @@
+ mkDerivation rec {
+ 
+   pname = "radeon-profile";
+-  version = "20190903";
++  version = "20200824";
+ 
+   nativeBuildInputs = [ qmake ];
+   buildInputs = [ qtbase qtcharts libXrandr libdrm ];
+@@ -14,7 +14,7 @@ mkDerivation rec {
+     owner  = "marazmista";
+     repo   = "radeon-profile";
+     rev    = version;
+-    sha256 = "0ax5417q03xjwi3pn7yyjdb90ssaygdprfgb1pz9nkyk6773ckx5";
++    sha256 = "0z6a9w79s5wiy8cvwcdp5wmgf6702d0wzw95f6176yhp4cwy4cq2";
+   }) + "/radeon-profile";
+ 
+   preConfigure = ''
