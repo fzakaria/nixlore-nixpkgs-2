@@ -1,15 +1,15 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdal: 2.1.0 -> 2.2.0
-Date: Fri, 23 Oct 2020 21:37:54 +0000
-Message-ID: <101432.c715601654@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2020 21:37:58 +0000
+Message-ID: <101432.merged.1603489078@nixpkgs.nixlore.dev>
 In-Reply-To: <101432@nixpkgs.nixlore.dev>
 References: <101432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101432#issuecomment-715601654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101432
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg built CloudCompare successfully, merging.
+Merged into master as 036a415cf6744ceef86f03f49c88d0d13d785190.
