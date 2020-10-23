@@ -1,43 +1,44 @@
 From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] salt: remove aneeshusa and add Flakebi as maintainer
-Date: Fri, 23 Oct 2020 17:54:47 +0000
-Message-ID: <101480.patch.e0ea4826f4ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] salt: 3001.1 -> 3002
+Date: Fri, 23 Oct 2020 17:54:48 +0000
+Message-ID: <101480.patch.a0d8dd832034@nixpkgs.nixlore.dev>
 In-Reply-To: <101480@nixpkgs.nixlore.dev>
 References: <101480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101480/commits/e0ea4826f4ec9cb7da46ee16b4f1878d7d7b36ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101480/commits/a0d8dd832034f214e071a6760f7e3e519959ac6c
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/admin/salt/master.nix | 2 +-
- pkgs/tools/admin/salt/default.nix            | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/salt/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/admin/salt/master.nix b/nixos/modules/services/admin/salt/master.nix
-index c6b1b0cc0bd8..cb803d323bbd 100644
---- a/nixos/modules/services/admin/salt/master.nix
-+++ b/nixos/modules/services/admin/salt/master.nix
-@@ -59,5 +59,5 @@ in
-     };
-   };
- 
--  meta.maintainers = with lib.maintainers; [ aneeshusa ];
-+  meta.maintainers = with lib.maintainers; [ Flakebi ];
- }
 diff --git a/pkgs/tools/admin/salt/default.nix b/pkgs/tools/admin/salt/default.nix
-index 83b69b12fea1..344e6f8a064a 100644
+index 344e6f8a064a..3796ec31d6a4 100644
 --- a/pkgs/tools/admin/salt/default.nix
 +++ b/pkgs/tools/admin/salt/default.nix
-@@ -41,7 +41,7 @@ python3.pkgs.buildPythonApplication rec {
+@@ -7,11 +7,11 @@
+ }:
+ python3.pkgs.buildPythonApplication rec {
+   pname = "salt";
+-  version = "3001.1";
++  version = "3002";
+ 
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "1g2sdcibir0zhldmngv1iyzlhh2adq9dqjc73grap3df5zcv9sz9";
++    sha256 = "tiLJ3p/eVx25a/1lmhg76lU90m5xyshWWTh+k3IhquY=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -40,6 +40,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
    meta = with lib; {
      homepage = "https://saltstack.com/";
++    changelog = "https://docs.saltstack.com/en/latest/topics/releases/${version}.html";
      description = "Portable, distributed, remote execution and configuration management system";
--    maintainers = with maintainers; [ aneeshusa ];
-+    maintainers = with maintainers; [ Flakebi ];
+     maintainers = with maintainers; [ Flakebi ];
      license = licenses.asl20;
-   };
- }
