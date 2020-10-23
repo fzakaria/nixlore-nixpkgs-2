@@ -1,35 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libraw: 0.20.0 -> 0.20.2 (CVE-2020-15365 CVE-2020-15503 CVE-2020-24890)
-Date: Fri, 23 Oct 2020 23:42:55 +0000
-Message-ID: <101508.rc511198802@nixpkgs.nixlore.dev>
-In-Reply-To: <101508.patch.0594e27df323@nixpkgs.nixlore.dev>
-References: <101508@nixpkgs.nixlore.dev> <101508.patch.0594e27df323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stale bot: even more TL;DR
+Date: Fri, 23 Oct 2020 23:45:27 +0000
+Message-ID: <101320.rc511199342@nixpkgs.nixlore.dev>
+In-Reply-To: <101320.patch.27510ad13fa4@nixpkgs.nixlore.dev>
+References: <101320@nixpkgs.nixlore.dev> <101320.patch.27510ad13fa4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101508#discussion_r511198802
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101320#discussion_r511199342
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libraw/default.nix b/pkgs/development/libraries/libraw/default.nix
-> @@ -1,19 +1,23 @@
-> [...]
->  
-> -  nativeBuildInputs = [ pkgconfig ];
-> +  nativeBuildInputs = [ autoreconfHook pkgconfig ];
+> diff --git a/.github/STALE-BOT.md b/.github/STALE-BOT.md
+> @@ -0,0 +1,36 @@
+> +# Stale bot information
 > +
-> +  enableParallelBuilding = true;
->  
->    meta = {
->      description = "Library for reading RAW files obtained from digital photo cameras (CRW/CR2, NEF, RAF, DNG, and others)";
+> +- Thank you so much for your contribution!
+> +- If you would like the bot to remove the label, simply leave a comment.
+> +- _How to find the right people to ping?_ &rarr; [`git blame`](https://git-scm.com/docs/git-blame) to the rescue or GitHub's history button!
 
 ```suggestion
-  meta = with stdenv.lib; {
-    description = "Library for reading RAW files obtained from digital photo cameras (CRW/CR2, NEF, RAF, DNG, and others)";
-    homepage = "https://www.libraw.org/";
-    license = licenses.gpl2Plus;
-    platforms = platforms.unix;
+- _How to find the right people to ping?_ &rarr; [`git blame`](https://git-scm.com/docs/git-blame) to the rescue! (or GitHub's history and blame buttons.)
 ```
-
-GitHub didn't allow me to include the other three lines...
