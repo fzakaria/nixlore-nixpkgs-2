@@ -1,31 +1,63 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openscenegraph: enable on darwin
-Date: Fri, 23 Oct 2020 18:28:00 +0000
-Message-ID: <101485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openscenegraph: enable on darwin
+Date: Fri, 23 Oct 2020 18:28:01 +0000
+Message-ID: <101485.patch.4b545daec4c3@nixpkgs.nixlore.dev>
+In-Reply-To: <101485@nixpkgs.nixlore.dev>
+References: <101485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101485/commits/4b545daec4c35c64ab632b9f661906cf4a53a88d
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Enable on darwin.
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101485
-base-commit: 7c76eafdb7c1c76bb4ce7fb4b4a7a817479b2bdb
+ pkgs/development/libraries/openscenegraph/default.nix | 4 +++-
+ pkgs/top-level/all-packages.nix                       | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openscenegraph/default.nix b/pkgs/development/libraries/openscenegraph/default.nix
+index 4ded4770fc81..e2a52a933333 100644
+--- a/pkgs/development/libraries/openscenegraph/default.nix
++++ b/pkgs/development/libraries/openscenegraph/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, lib, fetchFromGitHub, cmake, pkgconfig, doxygen,
+   libX11, libXinerama, libXrandr, libGLU, libGL,
+   glib, ilmbase, libxml2, pcre, zlib,
++  AGL, Carbon, Cocoa, Foundation,
+   jpegSupport ? true, libjpeg,
+   exrSupport ? false, openexr,
+   gifSupport ? true, giflib,
+@@ -60,6 +61,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optional sdlSupport SDL2
+     ++ lib.optionals restSupport [ asio boost ]
+     ++ lib.optionals withExamples [ fltk wxGTK ]
++    ++ lib.optionals stdenv.isDarwin [ AGL Carbon Cocoa Foundation ]
+   ;
+ 
+   cmakeFlags = lib.optional (!withApps) "-DBUILD_OSG_APPLICATIONS=OFF" ++ lib.optional withExamples "-DBUILD_OSG_EXAMPLES=ON";
+@@ -68,7 +70,7 @@ stdenv.mkDerivation rec {
+     description = "A 3D graphics toolkit";
+     homepage = "http://www.openscenegraph.org/";
+     maintainers = with maintainers; [ aanderse raskin ];
+-    platforms = platforms.linux;
++    platforms = with platforms; linux ++ darwin;
+     license = "OpenSceneGraph Public License - free LGPL-based license";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1b07bd0db037..ec008b60c2fc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14779,7 +14779,9 @@ in
+ 
+   opensaml-cpp = callPackage ../development/libraries/opensaml-cpp { };
+ 
+-  openscenegraph = callPackage ../development/libraries/openscenegraph { };
++  openscenegraph = callPackage ../development/libraries/openscenegraph {
++    inherit (darwin.apple_sdk.frameworks) AGL Carbon Cocoa Foundation;
++  };
+ 
+   openslp = callPackage ../development/libraries/openslp {};
+ 
