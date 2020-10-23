@@ -1,24 +1,33 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stale bot: even more TL;DR
-Date: Fri, 23 Oct 2020 23:40:18 +0000
-Message-ID: <101320.rc511198333@nixpkgs.nixlore.dev>
-In-Reply-To: <101320.patch.27510ad13fa4@nixpkgs.nixlore.dev>
-References: <101320@nixpkgs.nixlore.dev> <101320.patch.27510ad13fa4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.imutils: refactor
+Date: Fri, 23 Oct 2020 23:40:41 +0000
+Message-ID: <101513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101320#discussion_r511198333
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101513
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/STALE-BOT.md b/.github/STALE-BOT.md
-> @@ -0,0 +1,36 @@
-> +# Stale bot information
-> +
-> +- Thank you so much for your contribution!
-> +- If you would like the bot to remove the label, simply leave a comment.
+Make sure imutils can be built with both opencv3 and opencv4. This would also close an [old issue of mine](https://github.com/NixOS/nixpkgs/issues/74914).
 
-```suggestion
-- To remove the stale label, just leave a new comment.
-```
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101513
+base-commit: d699505277b99e4698d90563c5eb1b62ba5ba0ea
