@@ -1,29 +1,17 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] valgrind: disable on darwin
-Date: Fri, 23 Oct 2020 06:12:37 +0000
-Message-ID: <101442.patch.c635f8f15688@nixpkgs.nixlore.dev>
-In-Reply-To: <101442@nixpkgs.nixlore.dev>
-References: <101442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surf: 2.0 -> unstable-2019-02-08
+Date: Fri, 23 Oct 2020 06:20:58 +0000
+Message-ID: <101430.c714946488@nixpkgs.nixlore.dev>
+In-Reply-To: <101430@nixpkgs.nixlore.dev>
+References: <101430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101442/commits/c635f8f156886ca712ec89c431a50ee9bdea4bda
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101430#issuecomment-714946488
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/valgrind/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> @SuperSandro2000 Can you update the description to replace `Surf` → `surf` and `WebKit/GTK` → `WebKitGTK`?
 
-diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
-index 2e485b3ed67b..60d3a7c5ebc9 100644
---- a/pkgs/development/tools/analysis/valgrind/default.nix
-+++ b/pkgs/development/tools/analysis/valgrind/default.nix
-@@ -86,5 +86,6 @@ stdenv.mkDerivation rec {
-       "riscv32-linux" "riscv64-linux"
-       "alpha-linux"
-     ];
-+    broken = stdenv.isDarwin; # https://hydra.nixos.org/build/128521440/nixlog/2
-   };
- }
+Changed that.
