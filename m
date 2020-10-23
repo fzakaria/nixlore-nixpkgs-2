@@ -1,33 +1,40 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mariadb: 10.4.14 -> 10.4.15 (CVE-2020-15180)
-Date: Fri, 23 Oct 2020 10:27:21 +0000
-Message-ID: <101452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb: 10.4.14 -> 10.4.15
+Date: Fri, 23 Oct 2020 10:27:22 +0000
+Message-ID: <101452.patch.2929f5edb9a1@nixpkgs.nixlore.dev>
+In-Reply-To: <101452@nixpkgs.nixlore.dev>
+References: <101452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101452/commits/2929f5edb9a1c097011d084c3a66bc806a7dda27
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes CVE-2020-15180
-
-https://mariadb.com/kb/en/mariadb-10415-release-notes/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101452
-base-commit: b36db49ae73db879fe00f73f2777077f33a68745
+ pkgs/servers/sql/mariadb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 3ba4e367312c..0b91e2d4fd21 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -23,14 +23,14 @@ mariadb = server // {
+ };
+ 
+ common = rec { # attributes common to both builds
+-  version = "10.4.14";
++  version = "10.4.15";
+ 
+   src = fetchurl {
+     urls = [
+       "https://downloads.mariadb.org/f/mariadb-${version}/source/mariadb-${version}.tar.gz"
+       "https://downloads.mariadb.com/MariaDB/mariadb-${version}/source/mariadb-${version}.tar.gz"
+     ];
+-    sha256 = "1z469j39chq7d3dp39cljjbzcz0wl1g7rii85x46290jw1cwsbzr";
++    sha256 = "0cdfzr768cb7n9ag9gqahr8c6igfn513md67xn4rf98ajmnxg0r7";
+     name   = "mariadb-${version}.tar.gz";
+   };
+ 
