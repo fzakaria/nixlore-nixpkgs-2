@@ -1,15 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add new meta-attributes to stdenv to permit URLs for screenshots
+Subject: Re: Pidgin crashing with Pango error on URL mouseover in conversation history
 Date: Fri, 23 Oct 2020 15:33:18 +0000
-Message-ID: <101417.c715415565@nixpkgs.nixlore.dev>
-In-Reply-To: <101417@nixpkgs.nixlore.dev>
-References: <101417@nixpkgs.nixlore.dev>
+Message-ID: <101458.c715415558@nixpkgs.nixlore.dev>
+In-Reply-To: <101458@nixpkgs.nixlore.dev>
+References: <101458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101417#issuecomment-715415565
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101458#issuecomment-715415558
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An alternative approach would be relying on the appstream data (https://github.com/NixOS/nixpkgs/issues/15932), cc @matthewbauer.
+If you're asking because I made the PR for Pango 1.45.3, sure I can try but I'm not familiar with the GTK ecosystem.
+I'm probably going to need help myself in testing the update.
