@@ -1,17 +1,15 @@
 From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brave: 1.12.112 -> 1.15.76
-Date: Fri, 23 Oct 2020 15:31:46 +0000
-Message-ID: <100685.r515781390@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2020 15:31:55 +0000
+Message-ID: <100685.merged.1603467115@nixpkgs.nixlore.dev>
 In-Reply-To: <100685@nixpkgs.nixlore.dev>
 References: <100685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100685#pullrequestreview-515781390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100685
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kevincox <kevincox@users.noreply.github.com>
+Merged into master as 6cbef452b09e808002a4ec010936c7a21a8624d4.
