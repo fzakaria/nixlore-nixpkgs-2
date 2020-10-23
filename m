@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Added out-of-date package reports to github templates
-Date: Fri, 23 Oct 2020 13:04:01 +0000
-Message-ID: <100482.c715327730@nixpkgs.nixlore.dev>
-In-Reply-To: <100482@nixpkgs.nixlore.dev>
-References: <100482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pcsx2: multiple improvements
+Date: Fri, 23 Oct 2020 14:48:45 +0000
+Message-ID: <100162.merged.1603464525@nixpkgs.nixlore.dev>
+In-Reply-To: <100162@nixpkgs.nixlore.dev>
+References: <100162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100482#issuecomment-715327730
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100162
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No need to assign the bot or me to it. If this starts being a good source of update info we can try wiring it in though!
+Merged into master as 972ba804fd347c86db110837788157679b3815f0.
