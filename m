@@ -1,37 +1,37 @@
 From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.greenlet: 0.4.16 -> 0.4.17
-Date: Fri, 23 Oct 2020 03:21:55 +0000
-Message-ID: <101440.patch.2ad0c25e1392@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.gevent: 20.5.2 -> 20.9.0
+Date: Fri, 23 Oct 2020 03:21:56 +0000
+Message-ID: <101440.patch.980716bddbde@nixpkgs.nixlore.dev>
 In-Reply-To: <101440@nixpkgs.nixlore.dev>
 References: <101440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101440/commits/2ad0c25e13928f5fc0a754af91f7c46d7d41da7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101440/commits/980716bddbdea56d52b233753c0cd0c6c4299324
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/greenlet/default.nix | 4 ++--
+ pkgs/development/python-modules/gevent/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/greenlet/default.nix b/pkgs/development/python-modules/greenlet/default.nix
-index c325c9652491..9d00e93739c3 100644
---- a/pkgs/development/python-modules/greenlet/default.nix
-+++ b/pkgs/development/python-modules/greenlet/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/gevent/default.nix b/pkgs/development/python-modules/gevent/default.nix
+index 4eb5c7cdbb9f..bf066f519065 100644
+--- a/pkgs/development/python-modules/gevent/default.nix
++++ b/pkgs/development/python-modules/gevent/default.nix
+@@ -4,12 +4,12 @@
  
  buildPythonPackage rec {
-   pname = "greenlet";
--  version = "0.4.16";
-+  version = "0.4.17";
-   disabled = isPyPy;  # builtin for pypy
+   pname = "gevent";
+-  version = "20.5.2";
++  version = "20.9.0";
+   format = "pyproject";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6e06eac722676797e8fce4adb8ad3dc57a1bb3adfb0dd3fdf8306c055a38456c";
-+    sha256 = "0swdhrcq13bdszv3yz5645gi4ijbzmmhxpb6whcfg3d7d5f87n21";
+-    sha256 = "2756de36f56b33c46f6cc7146a74ba65afcd1471922c95b6771ce87b279d689c";
++    sha256 = "13aw9x6imsy3b369kfjblqiwfni69pp32m4r13n62r9k3l2lhvaz";
    };
  
-   propagatedBuildInputs = [ six ];
+   buildInputs = [ libev ];
