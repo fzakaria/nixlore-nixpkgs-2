@@ -1,15 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] junixsocket: 1.3 -> 2.3.4
-Date: Fri, 23 Oct 2020 07:28:27 +0000
-Message-ID: <98130.c715065495@nixpkgs.nixlore.dev>
-In-Reply-To: <98130@nixpkgs.nixlore.dev>
-References: <98130@nixpkgs.nixlore.dev>
+Subject: Re: Qt applications use Windows style regardless of style selected in KDE settings
+Date: Fri, 23 Oct 2020 15:42:34 +0000
+Message-ID: <98268.c715420723@nixpkgs.nixlore.dev>
+In-Reply-To: <98268@nixpkgs.nixlore.dev>
+References: <98268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98130#issuecomment-715065495
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98268#issuecomment-715420723
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, thanks for reminding. Updated.
+I'm rather sure this should be fixed by https://github.com/NixOS/nixpkgs/pull/101369. Please help me test packages there.
