@@ -1,27 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] documentation: add documentation for buildMaven
-Date: Fri, 23 Oct 2020 05:33:21 +0000
-Message-ID: <100660.rc510616035@nixpkgs.nixlore.dev>
-In-Reply-To: <100660.r515356714@nixpkgs.nixlore.dev>
-References: <100660@nixpkgs.nixlore.dev> <100660.r515356714@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.yaml:_2.0.1_=E2=86=92_2.1.0?=
+Date: Fri, 23 Oct 2020 06:33:53 +0000
+Message-ID: <100705.merged.1603434833@nixpkgs.nixlore.dev>
+In-Reply-To: <100705@nixpkgs.nixlore.dev>
+References: <100705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100660#discussion_r510616035
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100705
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/maven.md b/doc/languages-frameworks/maven.md
-> @@ -0,0 +1,360 @@
-> [...]
-> +
-> +### buildMaven with NixOS/mvn2nix-maven-plugin
-> +
-> +> ⚠️ Although _buildMaven_ is the "blessed" way within nixpkgs, as of 2020, it hasn't seen much activity in quite a while.
-> +
-> +_buildMaven_ is an alternative method that tries to follow similar patterns of other programming languages by generating a lock file. It relies on the maven plugin [mvn2nix-maven-plugin](https://github.com/NixOS/mvn2nix-maven-plugin).
-> +
-> +First you generate a _project-info.json_ file using the maven plugin.
-
-Here as well.
+Merged into master as 283f53073bb1a5ba601d5d256485170741733cd7.
