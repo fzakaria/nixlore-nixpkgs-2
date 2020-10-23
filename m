@@ -1,42 +1,53 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.re: use released source rather than a git snapshot
-Date: Fri, 23 Oct 2020 19:34:25 +0000
-Message-ID: <101494.patch.a15cffc4a8fa@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.ocp-build:_1.99.19-beta_=E2=86=92_1.9?= =?utf-8?q?9.21-beta?=
+Date: Fri, 23 Oct 2020 19:34:26 +0000
+Message-ID: <101494.patch.e208b51c463f@nixpkgs.nixlore.dev>
 In-Reply-To: <101494@nixpkgs.nixlore.dev>
 References: <101494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101494/commits/a15cffc4a8fa660c5b816bb1b4d465510787eed7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101494/commits/e208b51c463f9de4ff10ea93a2e7aeb474d4ba37
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the version information in the META file
 ---
- pkgs/development/ocaml-modules/re/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../tools/ocaml/ocp-build/default.nix           | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/re/default.nix b/pkgs/development/ocaml-modules/re/default.nix
-index 8881821490ab..ca3cf1e82675 100644
---- a/pkgs/development/ocaml-modules/re/default.nix
-+++ b/pkgs/development/ocaml-modules/re/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchzip, buildDunePackage, ocaml, ounit, seq }:
-+{ lib, fetchurl, buildDunePackage, ocaml, ounit, seq }:
+diff --git a/pkgs/development/tools/ocaml/ocp-build/default.nix b/pkgs/development/tools/ocaml/ocp-build/default.nix
+index 4ebea6766211..57db51612245 100644
+--- a/pkgs/development/tools/ocaml/ocp-build/default.nix
++++ b/pkgs/development/tools/ocaml/ocp-build/default.nix
+@@ -1,24 +1,19 @@
+-{ stdenv, fetchpatch, fetchFromGitHub, ocaml, findlib, ncurses }:
++{ stdenv, fetchFromGitHub, ocaml, findlib, ncurses, cmdliner, re }:
+ let
+-  version = "1.99.19-beta";
++  version = "1.99.21";
+ in
+ stdenv.mkDerivation {
  
- buildDunePackage rec {
-   pname = "re";
-@@ -6,9 +6,9 @@ buildDunePackage rec {
+-  name = "ocaml${ocaml.version}-ocp-build-${version}";
++  name = "ocaml${ocaml.version}-ocp-build-${version}-beta";
  
-   minimumOCamlVersion = "4.02";
- 
--  src = fetchzip {
--    url = "https://github.com/ocaml/ocaml-re/archive/${version}.tar.gz";
--    sha256 = "07ycb103mr4mrkxfd63cwlsn023xvcjp0ra0k7n2gwrg0mwxmfss";
-+  src = fetchurl {
-+    url = "https://github.com/ocaml/ocaml-re/releases/download/${version}/re-${version}.tbz";
-+    sha256 = "1gas4ky49zgxph3870nffzkr6y41kkpqp4nj38pz1gh49zcf12aj";
+   src = fetchFromGitHub {
+     owner = "OCamlPro";
+     repo = "ocp-build";
+-    rev = version;
+-    sha256 = "162k5l0cxyqanxlml5v8mqapdq5qbqc9m4b8wdjq7mf523b3h2zj";
++    rev = "v${version}";
++    sha256 = "1641xzik98c7xnjwxpacijd6d9jzx340fmdn6i372z8h554jjlg9";
    };
  
-   buildInputs = lib.optional doCheck ounit;
+-  patches = stdenv.lib.optional (stdenv.lib.versionAtLeast ocaml.version "4.08") (fetchpatch {
+-    url = "https://raw.githubusercontent.com/ocaml/opam-repository/master/packages/ocp-pp/ocp-pp.1.99.19-beta/files/0001-Fix-ocp-pp-for-changes-in-compiler-libs.patch";
+-    sha256 = "0s0s2hh4d7cmwd6i7ixjgb79vij0r1v54m0vwwi26b3fips09qyn";
+-  });
+-
+-  buildInputs = [ ocaml findlib ];
++  buildInputs = [ ocaml findlib cmdliner re ];
+   propagatedBuildInputs = [ ncurses ];
+   preInstall = "mkdir -p $out/bin";
+   preConfigure = ''
