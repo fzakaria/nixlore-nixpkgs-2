@@ -1,17 +1,17 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Rework androidenv package list generation
-Date: Thu, 22 Oct 2020 15:29:38 +0000
-Message-ID: <89775.c714574383@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2020 10:35:28 +0000
+Message-ID: <89775.c715258313@nixpkgs.nixlore.dev>
 In-Reply-To: <89775@nixpkgs.nixlore.dev>
 References: <89775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89775#issuecomment-714574383
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89775#issuecomment-715258313
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a working CI build of an Android app for all four architectures with passing end-to-end tests and manual testing done by me and our QA team in https://github.com/status-im/status-react/pull/11325.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-As far as I can tell this works just fine. Waiting for this to be merged to merge mine.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/348
