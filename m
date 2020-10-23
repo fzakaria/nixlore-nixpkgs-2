@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt applications use Windows style regardless of style selected in KDE settings
-Date: Fri, 23 Oct 2020 15:42:34 +0000
-Message-ID: <98268.c715420723@nixpkgs.nixlore.dev>
-In-Reply-To: <98268@nixpkgs.nixlore.dev>
-References: <98268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] GNOME 3.38
+Date: Fri, 23 Oct 2020 16:58:40 +0000
+Message-ID: <98316.c715460313@nixpkgs.nixlore.dev>
+In-Reply-To: <98316@nixpkgs.nixlore.dev>
+References: <98316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98268#issuecomment-715420723
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98316#issuecomment-715460313
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm rather sure this should be fixed by https://github.com/NixOS/nixpkgs/pull/101369. Please help me test packages there.
+After upgrading Pipewire I can no longer reproduce the crash, I guess we can do a hopefully final rebase after someone double checks my changes.
