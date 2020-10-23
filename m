@@ -1,16 +1,16 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] parallel: fix calculation of max line length
-Date: Fri, 23 Oct 2020 15:19:09 +0000
-Message-ID: <101472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] parallel: fix calculation of max line length
+Date: Fri, 23 Oct 2020 15:19:10 +0000
+Message-ID: <101472.patch.2873c4d20c55@nixpkgs.nixlore.dev>
+In-Reply-To: <101472@nixpkgs.nixlore.dev>
+References: <101472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101472/commits/2873c4d20c5584f35e545d0839720dca620b718f
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 parallel >= 20200822 uses /bin/echo to calculate the max allowed line
 length. Patch it to a correct path, so that it doesn't (silently) fail
@@ -25,21 +25,57 @@ After:
   131063
 
 Fixes: 16ca8725ff ("parallel: 20200722 -> 20200822")
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101472
-base-commit: 972ba804fd347c86db110837788157679b3815f0
+ pkgs/tools/misc/parallel/default.nix            | 10 +++++++++-
+ .../parallel/fix-max-line-length-allowed.diff   | 17 +++++++++++++++++
+ 2 files changed, 26 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/misc/parallel/fix-max-line-length-allowed.diff
+
+diff --git a/pkgs/tools/misc/parallel/default.nix b/pkgs/tools/misc/parallel/default.nix
+index e99f2aa12d5f..2f3ca5afd5a4 100644
+--- a/pkgs/tools/misc/parallel/default.nix
++++ b/pkgs/tools/misc/parallel/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, perl, makeWrapper, procps }:
++{ fetchurl, stdenv, perl, makeWrapper, procps, coreutils }:
+ 
+ stdenv.mkDerivation rec {
+   name = "parallel-20200822";
+@@ -8,6 +8,14 @@ stdenv.mkDerivation rec {
+     sha256 = "02dy46g6f05p7s2qs8h6yg20p1zl3flxxf77n5jw74l3h1m24m4n";
+   };
+ 
++  patches = [
++    ./fix-max-line-length-allowed.diff
++  ];
++
++  postPatch = ''
++    substituteInPlace src/parallel --subst-var-by coreutils ${coreutils}
++  '';
++
+   outputs = [ "out" "man" ];
+ 
+   nativeBuildInputs = [ makeWrapper ];
+diff --git a/pkgs/tools/misc/parallel/fix-max-line-length-allowed.diff b/pkgs/tools/misc/parallel/fix-max-line-length-allowed.diff
+new file mode 100644
+index 000000000000..c6d501ecb22a
+--- /dev/null
++++ b/pkgs/tools/misc/parallel/fix-max-line-length-allowed.diff
+@@ -0,0 +1,17 @@
++Correct path to coreutils echo to fix parallel --max-line-length-allowed.
++
++Author: Bjørn Forsman
++
++diff --git a/src/parallel b/src/parallel
++index a047fd94..9fc5f671 100755
++--- a/src/parallel
+++++ b/src/parallel
++@@ -11580,7 +11580,7 @@ sub is_acceptable_command_line_length($$) {
++ 	$len += length $Global::parallel_env;
++     }
++     # Force using non-built-in command
++-    ::qqx("/bin/echo ".${string}x(($len-length "/bin/echo ")/length $string));
+++    ::qqx("@coreutils@/bin/echo ".${string}x(($len-length "@coreutils@/bin/echo ")/length $string));
++     ::debug("init", "$len=$? ");
++     return not $?;
++ }
