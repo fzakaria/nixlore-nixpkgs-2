@@ -1,65 +1,56 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libraw: 0.20.0 -> 0.20.2
-Date: Fri, 23 Oct 2020 22:51:22 +0000
-Message-ID: <101508.patch.0594e27df323@nixpkgs.nixlore.dev>
-In-Reply-To: <101508@nixpkgs.nixlore.dev>
-References: <101508@nixpkgs.nixlore.dev>
+Subject: foundationdb60: flow/Knobs.cpp:131:63: error: 'log' was not declared in this scope
+Date: Fri, 23 Oct 2020 22:57:27 +0000
+Message-ID: <101509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101508/commits/0594e27df32346d3953d3f025d283451bfd7561a
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101509
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/LibRaw/LibRaw/blob/0.20.2/Changelog.txt
-https://nvd.nist.gov/vuln/detail/CVE-2020-15365
-https://nvd.nist.gov/vuln/detail/CVE-2020-15503
-https://nvd.nist.gov/vuln/detail/CVE-2020-24890
----
- pkgs/development/libraries/libraw/default.nix | 22 +++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+**Describe the bug**
+Building `foundationdb60` fails with the following messages:
+```
+flow/Knobs.cpp: In constructor 'FlowKnobs::FlowKnobs(bool, bool)':
+flow/Knobs.cpp:131:63: error: 'log' was not declared in this scope
+  init( METRIC_LEVEL_DIVISOR,                             log(4) );
+                                                               ^
+flow/Knobs.cpp:26:45: note: in definition of macro 'init'
+ #define init( knob, value ) initKnob( knob, value, #knob )
+```
 
-diff --git a/pkgs/development/libraries/libraw/default.nix b/pkgs/development/libraries/libraw/default.nix
-index b190d36acb52..f59f63c38ac7 100644
---- a/pkgs/development/libraries/libraw/default.nix
-+++ b/pkgs/development/libraries/libraw/default.nix
-@@ -1,25 +1,29 @@
--{ stdenv, fetchurl, lcms2, pkgconfig }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, lcms2, pkgconfig }:
- 
- stdenv.mkDerivation rec {
-   pname = "libraw";
--  version = "0.20.0";
-+  version = "0.20.2";
- 
--  src = fetchurl {
--    url = "https://www.libraw.org/data/LibRaw-${version}.tar.gz";
--    sha256 = "18wlsvj6c1rv036ph3695kknpgzc3lk2ikgshy8417yfl8ykh2hz";
-+  src = fetchFromGitHub {
-+    owner = "LibRaw";
-+    repo = "LibRaw";
-+    rev = version;
-+    sha256 = "16nm4r2l5501c9zvz25pzajq5id592jhn068scjxhr8np2cblybc";
-   };
- 
-   outputs = [ "out" "lib" "dev" "doc" ];
- 
-   propagatedBuildInputs = [ lcms2 ];
- 
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ autoreconfHook pkgconfig ];
- 
--  meta = {
-+  enableParallelBuilding = true;
-+
-+  meta = with stdenv.lib; {
-     description = "Library for reading RAW files obtained from digital photo cameras (CRW/CR2, NEF, RAF, DNG, and others)";
-     homepage = "https://www.libraw.org/";
--    license = stdenv.lib.licenses.gpl2Plus;
--    platforms = stdenv.lib.platforms.unix;
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.unix;
-   };
- }
- 
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-build . -A foundationdb60`
+
+**Expected behavior**
+It builds successfully.
+
+**Notify maintainers**
+@thoughtpolice 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.128-microsoft-standard, Ubuntu, 20.04.1 LTS (Focal Fossa)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.8`
+ - channels(omasanori): `"nixpkgs-21.03pre246624.cfed29bfcb2"`
+ - nixpkgs: `/home/omasanori/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - foundationdb60
+  - python27Packages.foundationdb60
+  - python37Packages.foundationdb60
+  - python38Packages.foundationdb60
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/101509
