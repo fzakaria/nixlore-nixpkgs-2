@@ -1,34 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pyobjc: remove sauyon from maintainers
-Date: Fri, 23 Oct 2020 00:50:09 +0000
-Message-ID: <101433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyobjc: remove sauyon from maintainers
+Date: Fri, 23 Oct 2020 00:50:10 +0000
+Message-ID: <101433.patch.4fc05c6d044e@nixpkgs.nixlore.dev>
+In-Reply-To: <101433@nixpkgs.nixlore.dev>
+References: <101433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101433/commits/4fc05c6d044e6469c23843d35f94fd3a3237d85e
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/issues/101360#issuecomment-714829723
-cc @sauyon
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101433
-base-commit: 924e5f5cbac08bce7f2e89d35c944686baaade94
+ pkgs/development/python-modules/pyobjc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/pyobjc/default.nix b/pkgs/development/python-modules/pyobjc/default.nix
+index d66425fa369e..a9acf1e5586a 100644
+--- a/pkgs/development/python-modules/pyobjc/default.nix
++++ b/pkgs/development/python-modules/pyobjc/default.nix
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "A bridge between the Python and Objective-C programming languages";
+     license = stdenv.lib.licenses.mit;
+-    maintainers = with stdenv.lib.maintainers; [ sauyon ];
++    maintainers = with stdenv.lib.maintainers; [ ];
+     homepage = "https://pythonhosted.org/pyobjc/";
+   };
+ }
