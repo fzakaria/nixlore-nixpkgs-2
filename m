@@ -1,19 +1,23 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] birdtray: 1.8.1 -> 1.9.0
-Date: Fri, 23 Oct 2020 21:35:06 +0000
-Message-ID: <101483.c715600633@nixpkgs.nixlore.dev>
-In-Reply-To: <101483@nixpkgs.nixlore.dev>
-References: <101483@nixpkgs.nixlore.dev>
+Subject: Re: youtube-dl is broken due to DMCA takedown
+Date: Fri, 23 Oct 2020 21:36:09 +0000
+Message-ID: <101496.c715601005@nixpkgs.nixlore.dev>
+In-Reply-To: <101496@nixpkgs.nixlore.dev>
+References: <101496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101483#issuecomment-715600633
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101496#issuecomment-715601005
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 101483` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- birdtray
+Would it be viable to use an unofficial fork?
+Otherwise, is it possible to instruct users to do a simple override?
+```
+youtube-dl.overrideAttrs (_: {
+  src = pkgs.fetchgit {
+    ...
+  };
+})
+```
