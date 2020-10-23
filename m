@@ -1,30 +1,19 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "aquarial" <aquarial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fiche: init at version 0.9.1
-Date: Fri, 23 Oct 2020 15:33:21 +0000
-Message-ID: <101469.rc510968403@nixpkgs.nixlore.dev>
-In-Reply-To: <101469.rc510945838@nixpkgs.nixlore.dev>
-References: <101469@nixpkgs.nixlore.dev> <101469.rc510945838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redshift-plasma-applet: add patch for compatibility with redshift 1.12 update
+Date: Fri, 23 Oct 2020 15:34:03 +0000
+Message-ID: <101471.c715415964@nixpkgs.nixlore.dev>
+In-Reply-To: <101471@nixpkgs.nixlore.dev>
+References: <101471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101469#discussion_r510968403
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101471#issuecomment-715415964
+X-GitHub-Login: aquarial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/fiche/default.nix b/pkgs/servers/fiche/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "https://github.com/solusipse/${pname}/archive/${version}.tar.gz";
-> +    sha256 = "TODO";
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    mv fiche $out/bin
+@benley 
 
-So just replace those two lines with this?
-```
-install -m 0755 fiche $out/bin
-```
+Does this patch look right? 
+
+Can you start borg for the new src remote? I am not a trusted user
