@@ -1,23 +1,33 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixos-build-vms: use `pkgs.qemu` for virtualisation
-Date: Fri, 23 Oct 2020 19:26:38 +0000
-Message-ID: <101473.c715537379@nixpkgs.nixlore.dev>
-In-Reply-To: <101473@nixpkgs.nixlore.dev>
-References: <101473@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.ocp-build:_1.99.19-beta_=E2=86=92_1.9?= =?utf-8?q?9.21-beta?=
+Date: Fri, 23 Oct 2020 19:34:24 +0000
+Message-ID: <101494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101473#issuecomment-715537379
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101494
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj with a command like this:
+###### Motivation for this change
 
-```
-$ cat foo.nix
-{ vm = {}; }
-$ nixos-build-vms -I nixpkgs=`pwd` foo.nix
-```
+Fix build with OCaml 4.11
 
-@andir not sure if I'm missing something, but using `driverInteractive` doesn't open a QEMU window.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101494
+base-commit: 7eddff6821c399ad17a9bd9eb125488a3d59edb4
