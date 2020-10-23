@@ -1,47 +1,35 @@
-From: "remimimimimi" <remimimimimi@users.noreply.github.com>
+From: "Magicloud" <Magicloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: riscv-pk build error
-Date: Fri, 23 Oct 2020 19:14:28 +0000
-Message-ID: <101492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualbox: 6.1.14 -> 6.1.16
+Date: Fri, 23 Oct 2020 19:15:08 +0000
+Message-ID: <101493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101492
-X-GitHub-Login: remimimimimi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101493
+X-GitHub-Login: Magicloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I have riscv64 compatible gcc compiler but build file use standard x86 version
+6.1.16 is the latest release of Virtualbox. And it is necessary to have it when using Linux 5.9 kernel.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. ```nix-env -iA nixos.riscv-pk```
+###### Motivation for this change
 
-**Expected behavior**
-Normal installation
+Latest kernel has been updated to 5.9 in unstable channel. Virtualbox before 6.1.16 version cannot be built on it.
 
-**Screenshots**
-![image](https://user-images.githubusercontent.com/33205215/97044151-515b5480-157c-11eb-8ffd-6a0a66112fcc.png)
+###### Things done
 
-**Notify maintainers**
-@shlevy 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.72, NixOS, 20.03.3158.7c2a362b58a (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(remi): `"home-manager-20.03"`
- - channels(root): `"nixos-20.03.3158.7c2a362b58a, nixos-unstable-21.03pre248170.007126eef72"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixos modules affected by the problem
-module:
-    spike
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/101492
+GitHub: https://github.com/NixOS/nixpkgs/pull/101493
+base-commit: ffdeb02eb4762e709282aadd9d790734212faf24
