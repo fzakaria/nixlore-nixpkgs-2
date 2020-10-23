@@ -1,35 +1,28 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blugon: fix build on darwin
-Date: Fri, 23 Oct 2020 23:57:57 +0000
-Message-ID: <101515.patch.cab74f745869@nixpkgs.nixlore.dev>
-In-Reply-To: <101515@nixpkgs.nixlore.dev>
-References: <101515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stale bot: even more TL;DR
+Date: Fri, 23 Oct 2020 23:59:21 +0000
+Message-ID: <101320.rc511201889@nixpkgs.nixlore.dev>
+In-Reply-To: <101320.patch.27510ad13fa4@nixpkgs.nixlore.dev>
+References: <101320@nixpkgs.nixlore.dev> <101320.patch.27510ad13fa4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101515/commits/cab74f7458690da8df0d6c3c411da7cd69f4abda
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101320#discussion_r511201889
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/blugon/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/.github/STALE-BOT.md b/.github/STALE-BOT.md
+> @@ -0,0 +1,36 @@
+> +# Stale bot information
+> +
+> +- Thank you so much for your contribution!
+> +- If you would like the bot to remove the label, simply leave a comment.
+> +- _How to find the right people to ping?_ &rarr; [`git blame`](https://git-scm.com/docs/git-blame) to the rescue or GitHub's history button!
+> +- You can always ask for help on [our Discourse Forum](https://discourse.nixos.org/) or on the [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+> +
+> +## PR author suggestions
 
-diff --git a/pkgs/applications/misc/blugon/default.nix b/pkgs/applications/misc/blugon/default.nix
-index 896daa27f7cb..9aa8d3da39a0 100644
---- a/pkgs/applications/misc/blugon/default.nix
-+++ b/pkgs/applications/misc/blugon/default.nix
-@@ -13,6 +13,12 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ python3 libX11 libXrandr ];
- 
-+  # Remove at next release
-+  # https://github.com/jumper149/blugon/commit/d262cd05
-+  postPatch = ''
-+    sed -i 's,CC = gcc,CC ?= gcc,g' backends/scg/Makefile
-+  '';
-+
-   makeFlags = [ "PREFIX=$(out)" ];
- 
-   meta = with stdenv.lib; {
+```suggestion
+## Suggestions for PRs
+```
