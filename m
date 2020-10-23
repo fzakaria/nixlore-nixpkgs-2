@@ -1,27 +1,31 @@
-From: "nglen" <nglen@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] nixos/pipewire: add transparent ALSA/PulseAudio/JACK support
-Date: Fri, 23 Oct 2020 19:17:51 +0000
-Message-ID: <93725.rc511097846@nixpkgs.nixlore.dev>
-In-Reply-To: <93725.rc510559320@nixpkgs.nixlore.dev>
-References: <93725@nixpkgs.nixlore.dev> <93725.rc510559320@nixpkgs.nixlore.dev>
+Date: Fri, 23 Oct 2020 19:35:37 +0000
+Message-ID: <93725.rc511112156@nixpkgs.nixlore.dev>
+In-Reply-To: <93725.rc510564882@nixpkgs.nixlore.dev>
+References: <93725@nixpkgs.nixlore.dev> <93725.rc510564882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93725#discussion_r511097846
-X-GitHub-Login: nglen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93725#discussion_r511112156
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
-> @@ -25,17 +35,78 @@ in {
+> diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+> @@ -33,18 +37,37 @@ let
 > [...]
-> +        playback_mode "-1"
-> +        capture_mode "-1"
-> +      }
-> +    '';
-> +    environment.etc."alsa/conf.d/50-pipewire.conf" = mkIf cfg.alsa.enable {
-> +      source = "${pkgs.pipewire}/share/alsa/alsa.conf.d/50-pipewire.conf";
-> +    };
-> +    environment.sessionVariables.LD_LIBRARY_PATH = [ "/run/current-system/sw/lib/pipewire" ];
+> +    # Break up a dependency cycle between outputs.
+> +    ./alsa-profiles-use-libdir.patch
+> +    # Move installed tests into their own output.
+> +    ./installed-tests-path.patch
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace meson.build --subst-var-by installed_tests_dir "$installedTests"
 
-Good idea, done.
+I cherry-picked these into GNOME branch with the suggestion applied:
+
+https://github.com/NixOS/nixpkgs/commit/59445069e60746af7939911d58137c3e8ce649ae
+https://github.com/NixOS/nixpkgs/commit/8c21e43c9c22a74bcb735483b0906127274f2724
+https://github.com/NixOS/nixpkgs/commit/c838006f6076d770170b3cce2db25eb78ee0ce35
