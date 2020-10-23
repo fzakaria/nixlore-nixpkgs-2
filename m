@@ -1,26 +1,36 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aspellDicts: force grep to treat dictionaries as text files
-Date: Fri, 23 Oct 2020 04:12:59 +0000
-Message-ID: <101194.r515263462@nixpkgs.nixlore.dev>
-In-Reply-To: <101194@nixpkgs.nixlore.dev>
-References: <101194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruby: fix build on darwin
+Date: Fri, 23 Oct 2020 04:14:59 +0000
+Message-ID: <101441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101194#pullrequestreview-515263462
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101441
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Diff LGTM. Had to comment out `aspellDicts.en-science` in my home config, so hopefully this gets merged soon and makes it into a `nixos-unstable` bump!
+###### Motivation for this change
+cc-tools 949.0.1 added a warning on linking which ruby misinterprets as
+an error with LDFLAGS.
+fixes https://github.com/NixOS/nixpkgs/issues/101330
+cc: @r-burns
 
-```
-[10 built, 161 copied (1868.3 MiB), 592.0 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/101194
-4 packages built:
-aspellDicts.en-computers aspellDicts.en-science paperwork retext
-```
+###### Things done
 
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101441
+base-commit: 2f31499703891b404f8bf875e24ab9df26f44663
