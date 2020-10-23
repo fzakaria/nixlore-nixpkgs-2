@@ -1,33 +1,64 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] angle-grinder: init at 0.15.0
-Date: Fri, 23 Oct 2020 22:02:56 +0000
-Message-ID: <101503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] angle-grinder: init at 0.15.0
+Date: Fri, 23 Oct 2020 22:02:57 +0000
+Message-ID: <101503.patch.b622f7fe80f8@nixpkgs.nixlore.dev>
+In-Reply-To: <101503@nixpkgs.nixlore.dev>
+References: <101503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101503/commits/b622f7fe80f8f0b7799e821abc345df1403a99e3
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-> Angle-grinder allows you to parse, aggregate, sum, average, min/max, percentile, and sort your data. You can see it, live-updating, in your terminal. Angle grinder is designed for when, for whatever reason, you don't have your data in graphite/honeycomb/kibana/sumologic/splunk/etc. but still want to be able to do sophisticated analytics.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101503
-base-commit: 582f622f6c82e8db2efc4d490e5945db177ed597
+ pkgs/tools/text/angle-grinder/default.nix | 25 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/text/angle-grinder/default.nix
+
+diff --git a/pkgs/tools/text/angle-grinder/default.nix b/pkgs/tools/text/angle-grinder/default.nix
+new file mode 100644
+index 000000000000..a8702553c4b3
+--- /dev/null
++++ b/pkgs/tools/text/angle-grinder/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv
++, fetchFromGitHub
++, rustPlatform
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "angle-grinder";
++  version = "0.15.0";
++
++  src = fetchFromGitHub {
++    owner = "rcoh";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1m5yj9412kjlnqi1nwh44i627ip0kqcbhvwgh87gl5vgd2a0m091";
++  };
++
++  cargoSha256 = "0y4c1gja0i3h2whjpm74yf3z1y85pkwmpmrl2fjsyy0mn493hzv8";
++
++  meta = with stdenv.lib; {
++    description = "Slice and dice logs on the command line";
++    homepage = "https://github.com/rcoh/angle-grinder";
++    license = licenses.mit;
++    maintainers = with maintainers; [ bbigras ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fd731dd97561..bebd7a29698b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -701,6 +701,8 @@ in
+ 
+   analog = callPackage ../tools/admin/analog {};
+ 
++  angle-grinder = callPackage ../tools/text/angle-grinder {};
++
+   ansifilter = callPackage ../tools/text/ansifilter {};
+ 
+   antora = callPackage ../development/tools/documentation/antora {};
