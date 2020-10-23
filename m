@@ -1,15 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cozy-audiobooks: 0.6.7 -> 0.7.2
-Date: Fri, 23 Oct 2020 21:59:45 +0000
-Message-ID: <101481.merged.1603490385@nixpkgs.nixlore.dev>
-In-Reply-To: <101481@nixpkgs.nixlore.dev>
-References: <101481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stale bot: even more TL;DR
+Date: Fri, 23 Oct 2020 22:02:46 +0000
+Message-ID: <101320.c715609861@nixpkgs.nixlore.dev>
+In-Reply-To: <101320@nixpkgs.nixlore.dev>
+References: <101320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101481
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101320#issuecomment-715609861
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 582f622f6c82e8db2efc4d490e5945db177ed597.
+I'll try to double-dip some build time to look at it this evening :)
+
+**Edit**: I didn't explain most of these, but feel free to haggle or ask for reasoning.
