@@ -1,17 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nixos-build-vms: use `pkgs.qemu` for virtualisation
-Date: Fri, 23 Oct 2020 15:42:44 +0000
-Message-ID: <101473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nixos-build-vms: use `pkgs.qemu` for virtualisation
+Date: Fri, 23 Oct 2020 15:42:45 +0000
+Message-ID: <101473.patch.aab534b894c6@nixpkgs.nixlore.dev>
+In-Reply-To: <101473@nixpkgs.nixlore.dev>
+References: <101473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101473/commits/aab534b894c60e69199aba4cc57b8b3f8fd1a8c2
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 When I test a change e.g. in the module system manually, I usually use
 `nixos-build-vms(8)` which also gives me a QEMU window where I can play
@@ -24,21 +23,39 @@ decision for our CI tests, I think that you really want a QEMU window of
 the VM by default when using `nixos-build-vms(8)`.
 
 [1] bc2188b083dfbbe749a221023e2960b60d4c8951
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101473
-base-commit: 6cbef452b09e808002a4ec010936c7a21a8624d4
+ .../modules/installer/tools/nixos-build-vms/build-vms.nix  | 7 ++++++-
+ nixos/modules/testing/test-instrumentation.nix             | 2 +-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix b/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix
+index 0c9f8522cc12..199e5f9206b1 100644
+--- a/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix
++++ b/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix
+@@ -6,7 +6,12 @@
+ let
+   nodes = builtins.mapAttrs (vm: module: {
+     _file = "${networkExpr}@node-${vm}";
+-    imports = [ module ];
++    imports = [
++      module
++      ({ pkgs, ... }: {
++        virtualisation.qemu.package = pkgs.qemu;
++      })
++    ];
+   }) (import networkExpr);
+ in
+ 
+diff --git a/nixos/modules/testing/test-instrumentation.nix b/nixos/modules/testing/test-instrumentation.nix
+index e9f5eac7f5f4..2986bd4c4e31 100644
+--- a/nixos/modules/testing/test-instrumentation.nix
++++ b/nixos/modules/testing/test-instrumentation.nix
+@@ -53,7 +53,7 @@ with import ../../lib/qemu-flags.nix { inherit pkgs; };
+     #       or declare virtualisation.qemu.console option in a module that's always imported
+     virtualisation.qemu = {
+       consoles = lib.optional (options ? virtualisation.qemu.consoles) qemuSerialDevice;
+-      package  = pkgs.qemu_test;
++      package  = lib.mkDefault pkgs.qemu_test;
+     };
+ 
+     boot.initrd.preDeviceCommands =
