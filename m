@@ -1,32 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] goreleaser: init at 0.145.0
-Date: Fri, 23 Oct 2020 07:08:07 +0000
-Message-ID: <101049.rc510678156@nixpkgs.nixlore.dev>
-In-Reply-To: <101049.patch.0e195e526216@nixpkgs.nixlore.dev>
-References: <101049@nixpkgs.nixlore.dev> <101049.patch.0e195e526216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] documentation: add documentation for buildMaven
+Date: Fri, 23 Oct 2020 07:49:08 +0000
+Message-ID: <100660.rc510698567@nixpkgs.nixlore.dev>
+In-Reply-To: <100660.r515356714@nixpkgs.nixlore.dev>
+References: <100660@nixpkgs.nixlore.dev> <100660.r515356714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101049#discussion_r510678156
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100660#discussion_r510698567
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/goreleaser/default.nix b/pkgs/tools/misc/goreleaser/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/doc/languages-frameworks/maven.md b/doc/languages-frameworks/maven.md
+> @@ -0,0 +1,360 @@
 > [...]
-> +    "-ldflags="
-> +    "-s"
-> +    "-w"
-> +    "-X main.version=${version}"
-> +    "-X main.builtBy=nixpkgs"
-> +  ];
+> +If your package uses _SNAPSHOT_ dependencies or _version ranges_; there is a strong likelihood that over-time your output hash will change since the resolved dependencies may change. Hence this method is less recommended then using `buildMaven`.
 > +
-> +  doCheck = false;
+> +## Building a JAR
+> +
+> +Regardless of which strategy is chosen above, the step to build the derivation is the same.
+> +
+> +```nix
+> +{ pkgs ? import <nixpkgs> { }, stdenv ? pkgs.stdenv, lib ? pkgs.lib
 
-```suggestion
-  # tests expect the source files to be a build repo
-  doCheck = false;
-```
-
-Or something similar.
+It's confusing to see the defaults (`?`) in here, IMO. Because I think most readers will just want to use the methods presented here to contribute packages, and in that case that is bad practice.
