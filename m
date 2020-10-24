@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] kdeApplications: Use latest qt515 by default
-Date: Sat, 24 Oct 2020 08:47:54 +0000
-Message-ID: <101369.c715882925@nixpkgs.nixlore.dev>
-In-Reply-To: <101369@nixpkgs.nixlore.dev>
-References: <101369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-workspace: add glib-networking and gstreamer as dependancies (for environment variable)
+Date: Sat, 24 Oct 2020 08:49:26 +0000
+Message-ID: <101477.c715883120@nixpkgs.nixlore.dev>
+In-Reply-To: <101477@nixpkgs.nixlore.dev>
+References: <101477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101369#issuecomment-715882925
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101477#issuecomment-715883120
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given the similarity between Qt and Python, I think we should take the approach as with Python: put all Qt libraries (KDE frameworks, plasma, ...) in `libsForQt5`. That means e.g. Plasma gets build for all Qt versions. We will have to disable some builds because they will fail, but at least this way you have consistency.
+It is a plasma extension written in QML2. I haven't spend a lot of time looking at this to see if I could dynamically load QT library or set environment variable, but it is clearly using only an interpreted, domain specific language. This language is QT specific.
