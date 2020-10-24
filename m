@@ -1,27 +1,30 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stale bot: even more TL;DR
-Date: Sat, 24 Oct 2020 00:59:40 +0000
-Message-ID: <101320.rc511220683@nixpkgs.nixlore.dev>
-In-Reply-To: <101320.rc511217562@nixpkgs.nixlore.dev>
-References: <101320@nixpkgs.nixlore.dev> <101320.rc511217562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] GNOME polishing from Q.A findings
+Date: Sat, 24 Oct 2020 01:00:31 +0000
+Message-ID: <101516.rc511221130@nixpkgs.nixlore.dev>
+In-Reply-To: <101516.patch.39d159976728@nixpkgs.nixlore.dev>
+References: <101516@nixpkgs.nixlore.dev> <101516.patch.39d159976728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101320#discussion_r511220683
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101516#discussion_r511221130
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/STALE-BOT.md b/.github/STALE-BOT.md
-> @@ -0,0 +1,36 @@
+> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix
+> @@ -9,7 +9,15 @@ with lib;
 > [...]
-> +5. If all you need is a merge, check the git history to find and [request reviews](https://docs.github.com/en/github/collaborating-with-issues-and-pull-requests/requesting-a-pull-request-review) from people who usually merge related contributions.
+> -  services.xserver.desktopManager.gnome3.enable = true;
+> +  services.xserver.desktopManager.gnome3 = {
+> +    enable = true;
 > +
-> +## Issue author suggestions
-> +
-> +1. If it is resolved (either for you personally, or in general), please consider closing it.
-> +2. If this might still be an issue, but you are not interested in promoting its resolution, please consider closing it while encouraging others to take over and reopen an issue if they care enough.
-> +3. If you still have interest in resolving it, try to ping somebody who you believe might have an interest in the topic. Consider discussing the problem in [our Discourse Forum](https://discourse.nixos.org/).
-> +4. As with all open source projects, your best option is to submit a Pull Request that addresses this issue. We :heart: this attitude!
+> +    # Add firefox to shell favorites
+> +    extraGSettingsOverrides = ''
+> +      [ org.gnome.shell ]
+> +      favorite-apps=[ 'firefox.desktop' 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Software.desktop' ]
 
-I missed your first comment about merging tomorrow; I'll try to find something bright to say in the morning ;)
+```suggestion
+      [org.gnome.shell]
+      favorite-apps=[ 'firefox.desktop', 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Software.desktop' ]
+```
