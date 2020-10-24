@@ -1,30 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] GNOME polishing from Q.A findings
-Date: Sat, 24 Oct 2020 01:00:31 +0000
-Message-ID: <101516.rc511221130@nixpkgs.nixlore.dev>
-In-Reply-To: <101516.patch.39d159976728@nixpkgs.nixlore.dev>
-References: <101516@nixpkgs.nixlore.dev> <101516.patch.39d159976728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] udig: init at 2.0.0
+Date: Sat, 24 Oct 2020 01:01:12 +0000
+Message-ID: <101520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101516#discussion_r511221130
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101520
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix
-> @@ -9,7 +9,15 @@ with lib;
-> [...]
-> -  services.xserver.desktopManager.gnome3.enable = true;
-> +  services.xserver.desktopManager.gnome3 = {
-> +    enable = true;
-> +
-> +    # Add firefox to shell favorites
-> +    extraGSettingsOverrides = ''
-> +      [ org.gnome.shell ]
-> +      favorite-apps=[ 'firefox.desktop' 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Software.desktop' ]
+###### Motivation for this change
+User-friendly Desktop Internet GIS (uDig) (http://udig.refractions.net/).
 
-```suggestion
-      [org.gnome.shell]
-      favorite-apps=[ 'firefox.desktop', 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Software.desktop' ]
-```
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101520
+base-commit: 7aef69e1564aefdf4e62639e3db43508601dd217
