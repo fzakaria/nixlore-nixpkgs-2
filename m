@@ -1,31 +1,35 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] .github/workflows/editorconfig.yml: disable for release branches
-Date: Sat, 24 Oct 2020 05:37:58 +0000
-Message-ID: <101530.patch.287ee615c08a@nixpkgs.nixlore.dev>
-In-Reply-To: <101530@nixpkgs.nixlore.dev>
-References: <101530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sentencepiece: 0.1.93 -> 0.1.94
+Date: Sat, 24 Oct 2020 06:01:29 +0000
+Message-ID: <101531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101530/commits/287ee615c08ac5fafa955d95272a1fc12daa4b7d
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101531
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/editorconfig.yml | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
-index 962f3ced398b..be7a4ba02b61 100644
---- a/.github/workflows/editorconfig.yml
-+++ b/.github/workflows/editorconfig.yml
-@@ -2,6 +2,8 @@ name: "Checking EditorConfig"
- 
- on:
-   pull_request:
-+    branches-ignore:
-+      - 'release-**'
- 
- jobs:
-   tests:
+Changelog:
+
+https://github.com/google/sentencepiece/releases/tag/v0.1.94
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101531
+base-commit: ce89dd6819805b5dfdcbdadb1b896680af7e30b6
