@@ -1,34 +1,35 @@
-From: "addict3d" <addict3d@users.noreply.github.com>
+From: "Nick Bathum" <nickbathum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.diagrams: init at 0.17.0
-Date: Sat, 24 Oct 2020 06:51:06 +0000
-Message-ID: <101533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add addict3d
+Date: Sat, 24 Oct 2020 06:51:07 +0000
+Message-ID: <101533.patch.1827b73b35dc@nixpkgs.nixlore.dev>
+In-Reply-To: <101533@nixpkgs.nixlore.dev>
+References: <101533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101533/commits/1827b73b35dc1b2c0187d968e3d0da07edcd10d7
 X-GitHub-Login: addict3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add python diagrams library. Generate nice architecture diagrams
-with python code, allowing for rapid iteration.
-
-The images are rendered using dot from graphviz. It outputs your choice of `[png jpg svg pdf]`
-
-Closes #101532
-
-###### Things done
-I generated some diagrams using this library, with both of the following shell expressions. There are [many examples](https://diagrams.mingrammer.com/docs/getting-started/examples) on the project's website.
-```
-nix-shell -I nixpkgs=./ -p python3 python3Packages.diagrams python3Packages.graphviz
-```
-```
-nix-shell -I nixpkgs=./ -E 'with import <nixpkgs> {}; (python3.withPackages (ps: [ps.diagrams ps.graphviz])).env'
-```
-The closure size is ~150M.
-The library itself has ~20M in images.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101533
-base-commit: e253de2218640b9832710b8c7f3c38c400296638
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 498fa7589042..c8a81de9ccc9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -176,6 +176,12 @@
+     githubId = 1773511;
+     name = "Adrien Devresse";
+   };
++  addict3d = {
++    email = "nickbathum@gmail.com";
++    github = "addict3d";
++    githubId = 49227;
++    name = "Nick Bathum";
++  };
+   adisbladis = {
+     email = "adis@blad.is";
+     github = "adisbladis";
