@@ -1,17 +1,28 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: youtube-dl is broken due to DMCA takedown
-Date: Sat, 24 Oct 2020 00:32:53 +0000
-Message-ID: <101496.c715643505@nixpkgs.nixlore.dev>
-In-Reply-To: <101496@nixpkgs.nixlore.dev>
-References: <101496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stale bot: even more TL;DR
+Date: Sat, 24 Oct 2020 00:36:55 +0000
+Message-ID: <101320.rc511213755@nixpkgs.nixlore.dev>
+In-Reply-To: <101320.patch.27510ad13fa4@nixpkgs.nixlore.dev>
+References: <101320@nixpkgs.nixlore.dev> <101320.patch.27510ad13fa4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101496#issuecomment-715643505
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101320#discussion_r511213755
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres AFAIK they have to put in a counter-notice as was done with Popcorn Time, and then if the other party does not respond within some timeframe (1 month?), GitHub should put it back up. In any case, I think 3 days is way too optimistic.
+> diff --git a/.github/STALE-BOT.md b/.github/STALE-BOT.md
+> @@ -0,0 +1,36 @@
+> [...]
+> +3. If you still have interest in resolving it, try to ping somebody who you believe might have an interest in the topic. Consider discussing the problem in [our Discourse Forum](https://discourse.nixos.org/).
+> +4. As with all open source projects, your best option is to submit a Pull Request that addresses this issue. We :heart: this attitude!
+> +
+> +**Memorandum on closing issues**
+> +
+> +- Closed issues are still around, and people _do_ search closed issues, so nothing is lost.
+> +- They can be reopened at any time, for example, once you've gained renewed interest in the issue.
+> +- So, when in doubt, closing issues mostly helps people deal with the large number of issues.
 
-IMO nixpkgs also ought to be moved off of GitHub, since it would be catastrophic if some copyright troll brought it down for such a long period.
+```suggestion
+```
