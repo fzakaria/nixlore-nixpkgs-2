@@ -1,34 +1,56 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gtk3: Use tracker3 for search
-Date: Sat, 24 Oct 2020 12:23:45 +0000
-Message-ID: <101537.rc511427496@nixpkgs.nixlore.dev>
-In-Reply-To: <101537.patch.48234fdefa3d@nixpkgs.nixlore.dev>
-References: <101537@nixpkgs.nixlore.dev> <101537.patch.48234fdefa3d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] phpPackages and phpExtensions updates
+Date: Sat, 24 Oct 2020 12:25:31 +0000
+Message-ID: <101535.c715907609@nixpkgs.nixlore.dev>
+In-Reply-To: <101535@nixpkgs.nixlore.dev>
+References: <101535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101537#discussion_r511427496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101535#issuecomment-715907609
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-> @@ -32,6 +32,8 @@
->  , sassc
->  , x11Support ? stdenv.isLinux
->  , waylandSupport ? stdenv.isLinux
-> +, trackerSupport ? stdenv.isLinux
-> +, tracker
->  , mesa
->  , wayland
->  , wayland-protocols
+Result of `nixpkgs-review pr 101535` [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-, mesa
-, wayland
-, wayland-protocols
-, trackerSupport ? stdenv.isLinux
-, tracker
-```
+  18 packages failed to build:
 
-Probably nicer to keep the wayland things together.
+- adminer
+- php73Extensions.couchbase
+- php73Extensions.igbinary
+- php73Extensions.mailparse
+- php73Extensions.mongodb
+- php73Extensions.protobuf
+- php73Extensions.redis
+- php73Extensions.xdebug
+- php73Extensions.yaml
+- phpExtensions.ast (php74Extensions.ast)
+- phpExtensions.couchbase (php74Extensions.couchbase)
+- phpExtensions.event (php74Extensions.event)
+- phpExtensions.igbinary (php74Extensions.igbinary)
+- phpExtensions.mailparse (php74Extensions.mailparse)
+- phpExtensions.protobuf (php74Extensions.protobuf)
+- phpExtensions.redis (php74Extensions.redis)
+- phpExtensions.xdebug (php74Extensions.xdebug)
+- phpExtensions.yaml (php74Extensions.yaml)
+
+  15 packages built:
+
+- php73Extensions.ast
+- php73Extensions.event
+- php73Packages.composer
+- php73Packages.php-parallel-lint
+- php73Packages.phpcbf
+- php73Packages.phpcs
+- php73Packages.phpstan
+- php73Packages.psysh
+- phpExtensions.mongodb (php74Extensions.mongodb)
+- phpPackages.composer (php74Packages.composer)
+- phpPackages.php-parallel-lint (php74Packages.php-parallel-lint)
+- phpPackages.phpcbf (php74Packages.phpcbf)
+- phpPackages.phpcs (php74Packages.phpcs)
+- phpPackages.phpstan (php74Packages.phpstan)
+- phpPackages.psysh (php74Packages.psysh)
+
+Edit: Not sure why those build fails.. If I built them alone everything works...
