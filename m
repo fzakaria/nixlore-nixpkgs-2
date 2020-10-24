@@ -1,40 +1,36 @@
-From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lightdm: make lightdm user shell bash
-Date: Sat, 24 Oct 2020 15:29:04 +0000
-Message-ID: <101563.patch.c134f6443a6a@nixpkgs.nixlore.dev>
-In-Reply-To: <101563@nixpkgs.nixlore.dev>
-References: <101563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbeaver: 7.2.2 -> 7.2.3
+Date: Sat, 24 Oct 2020 15:35:27 +0000
+Message-ID: <101564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101563/commits/c134f6443a6a595b665f749fb79df8cd2519c029
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101564
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In https://github.com/NixOS/nixpkgs/issues/100119 pantheon's greeter
-has g-s-d running which allows brightness controls via pkexec.
-This is changed in newer versions of g-s-d (pantheon uses a fork currently),
-but whenever brightness is changed with a shell of `shadow` we get
-```
-Oct 10 23:51:44 kirXps pkexec[18722]: lightdm: Executing command [USER=root] [TTY=unknown] [CWD=/var/lib/lightdm] [COMMAND=/run/current-system/sw/bin/elementary-settings-daemon/gsd-backlight-helper /sys/devices/pci0000:00/0000:00:02.0/drm/card0/card0-eDP-1/intel_backlight 65587]
-```
+###### Motivation for this change
+New upstream release https://dbeaver.io/2020/10/18/dbeaver-7-2-3/
 
-I'm not sure this should be strictly needed, so we should try to
-revert later on when pantheon's g-s-d is updated.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+```
+/nix/store/4dr33l9rik4ns7qy31a5491apg58wmri-dbeaver-ce-7.2.2	 1480303664
+/nix/store/rqdjdxzs64ynh2n3caihjh50fwvdyfd0-dbeaver-ce-7.2.3	 1480319704
+```
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/x11/display-managers/lightdm.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
-index 143785db0b4f..2dafee9e36e3 100644
---- a/nixos/modules/services/x11/display-managers/lightdm.nix
-+++ b/nixos/modules/services/x11/display-managers/lightdm.nix
-@@ -308,6 +308,7 @@ in
-       home = "/var/lib/lightdm";
-       group = "lightdm";
-       uid = config.ids.uids.lightdm;
-+      shell = pkgs.bash;
-     };
- 
-     systemd.tmpfiles.rules = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/101564
+base-commit: 7ecdf141d2cac7ead207c0d0a65613a4dc8463d8
