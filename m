@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iozone: 3.471 -> 3.490
-Date: Sat, 24 Oct 2020 12:42:32 +0000
-Message-ID: <101495.merged.1603543352@nixpkgs.nixlore.dev>
-In-Reply-To: <101495@nixpkgs.nixlore.dev>
-References: <101495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixos-build-vms: use `pkgs.qemu` for virtualisation
+Date: Sat, 24 Oct 2020 12:43:15 +0000
+Message-ID: <101473.c715909623@nixpkgs.nixlore.dev>
+In-Reply-To: <101473@nixpkgs.nixlore.dev>
+References: <101473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101495
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101473#issuecomment-715909623
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49701c3bf81550ffb2897d840ad641debefec753.
+Yes, just merge this. This is good from my point of view.
