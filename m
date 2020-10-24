@@ -1,17 +1,17 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stale bot: even more TL;DR
-Date: Sat, 24 Oct 2020 15:54:46 +0000
-Message-ID: <101320.c715952722@nixpkgs.nixlore.dev>
-In-Reply-To: <101320@nixpkgs.nixlore.dev>
-References: <101320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] test-driver.py: remove bufsize=1 from Popen calls
+Date: Sat, 24 Oct 2020 15:56:29 +0000
+Message-ID: <101538.r516287570@nixpkgs.nixlore.dev>
+In-Reply-To: <101538@nixpkgs.nixlore.dev>
+References: <101538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101320#issuecomment-715952722
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101538#pullrequestreview-516287570
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abathur Thanks for your rewordings. Spot on.
+Approved.
 
-@ryantm I really like the conciseness of just linking to the help. It feels like being consequent about TL;DR and people will respect that (and find respecfulness within it).
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
