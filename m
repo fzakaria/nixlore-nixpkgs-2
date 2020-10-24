@@ -1,63 +1,33 @@
-From: =?utf-8?q?Kier=C3=A1n_Meinhardt?= <kmein@posteo.de>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimv: init at unstable-2019-10-31
-Date: Sat, 24 Oct 2020 12:23:37 +0000
-Message-ID: <101548.patch.ea0d88824249@nixpkgs.nixlore.dev>
-In-Reply-To: <101548@nixpkgs.nixlore.dev>
-References: <101548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.flat: unbreak
+Date: Sat, 24 Oct 2020 12:37:17 +0000
+Message-ID: <101549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101548/commits/ea0d8882424909705c85e514fb8ed4316a56ed8b
-X-GitHub-Login: kmein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101549
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/vimv/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/tools/misc/vimv/default.nix
+flat builds fine again as is.
 
-diff --git a/pkgs/tools/misc/vimv/default.nix b/pkgs/tools/misc/vimv/default.nix
-new file mode 100644
-index 000000000000..023d3384ed68
---- /dev/null
-+++ b/pkgs/tools/misc/vimv/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, bash, fetchFromGitHub }:
-+stdenv.mkDerivation {
-+  pname = "vimv";
-+  version = "unstable-2019-10-31";
-+  src = fetchFromGitHub {
-+    owner = "thameera";
-+    repo = "vimv";
-+    rev = "4152496c1946f68a13c648fb7e583ef23dac4eb8";
-+    sha256 = "1fsrfx2gs6bqx7wk7pgcji2i2x4alqpsi66aif4kqvnpqfhcfzjd";
-+  };
-+  phases = [ "installPhase" ];
-+  installPhase = ''
-+    install -d $out/bin
-+    install $src/vimv $out/bin/vimv
-+    patchShebangs $out/bin/vimv
-+  '';
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/thameera/vimv";
-+    description = "Batch-rename files using Vim";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.kmein ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 26f04573ddef..29590617fc3d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23823,6 +23823,8 @@ in
- 
-   vimacs = callPackage ../applications/editors/vim/vimacs.nix { };
- 
-+  vimv = callPackage ../tools/misc/vimv/default.nix { };
-+
-   qpdfview = libsForQt514.callPackage ../applications/misc/qpdfview {};
- 
-   qtile = callPackage ../applications/window-managers/qtile {
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101549
+base-commit: 2f781e9513591794214c4f933bb97d53fe71875c
