@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bacula: fix build on darwin
-Date: Sat, 24 Oct 2020 12:16:42 +0000
-Message-ID: <101526.r516273311@nixpkgs.nixlore.dev>
-In-Reply-To: <101526@nixpkgs.nixlore.dev>
-References: <101526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redkite: 1.0.3 -> 1.1.0
+Date: Sat, 24 Oct 2020 12:20:50 +0000
+Message-ID: <101546.r516273572@nixpkgs.nixlore.dev>
+In-Reply-To: <101546@nixpkgs.nixlore.dev>
+References: <101546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101526#pullrequestreview-516273311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101546#pullrequestreview-516273572
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
