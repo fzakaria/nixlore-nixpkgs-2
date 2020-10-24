@@ -1,27 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marker: init at 2020.04.04
-Date: Sat, 24 Oct 2020 02:35:31 +0000
-Message-ID: <100653.rc511267521@nixpkgs.nixlore.dev>
-In-Reply-To: <100653.rc511188638@nixpkgs.nixlore.dev>
-References: <100653@nixpkgs.nixlore.dev> <100653.rc511188638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] goreleaser: init at 0.145.0
+Date: Sat, 24 Oct 2020 09:04:22 +0000
+Message-ID: <101049.r516262634@nixpkgs.nixlore.dev>
+In-Reply-To: <101049@nixpkgs.nixlore.dev>
+References: <101049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100653#discussion_r511267521
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101049#pullrequestreview-516262634
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/marker/default.nix b/pkgs/applications/editors/marker/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    "--prefix=${placeholder "out"}"
-> +  ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://fabiocolacio.github.io/Marker/";
-> +    description = "Markdown editor for the Linux desktop";
-> +    maintainers = with maintainers; [ trepetti ];
-> +    license = licenses.gpl3Only;
+Approved.
 
-I think the 3+ part is clear, the source files all appear to all say GNU Library General Public License version 3 or later. My confusion is just that the toplevel LICENSE.md is the regular (non-library) type. Thanks for opening the issue, will stay tuned
+Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
