@@ -1,15 +1,15 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.TestPerlTidy: 20200412 -> 20200930
-Date: Sat, 24 Oct 2020 14:47:06 +0000
-Message-ID: <101550.c715925401@nixpkgs.nixlore.dev>
-In-Reply-To: <101550@nixpkgs.nixlore.dev>
-References: <101550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.{canary,dev}: 4.2.0.13 -> 4.2.0.14
+Date: Sat, 24 Oct 2020 14:47:42 +0000
+Message-ID: <101555.c715925465@nixpkgs.nixlore.dev>
+In-Reply-To: <101555@nixpkgs.nixlore.dev>
+References: <101555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101550#issuecomment-715925401
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101555#issuecomment-715925465
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stigtsp done :muscle:
+@primeos
