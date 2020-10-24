@@ -1,17 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] nixosTests.ferm: fix network timeout
-Date: Sat, 24 Oct 2020 21:56:52 +0000
-Message-ID: <101574.r516309797@nixpkgs.nixlore.dev>
-In-Reply-To: <101574@nixpkgs.nixlore.dev>
-References: <101574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.trifecta: dontCheck on darwin
+Date: Sat, 24 Oct 2020 21:58:55 +0000
+Message-ID: <101602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101574#pullrequestreview-516309797
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101602
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://hydra.nixos.org/build/129070963/nixlog/1
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+This unblocks `nixpkgs-unstable` while we're trying to get the `cctools` problems resolved.
+
+https://github.com/NixOS/nixpkgs/pull/101442
+https://github.com/NixOS/nixpkgs/pull/101441
+https://github.com/NixOS/nixpkgs/issues/101330
+
+Built shellcheck (and pandoc) on darwin.
+
+cc @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101602
+base-commit: a020c1b5910fbcb7fa0c0f3084cf3784ab5c7a53
