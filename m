@@ -1,15 +1,15 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "Bad file descriptor" and "Too many open files"
-Date: Sat, 24 Oct 2020 16:01:44 +0000
-Message-ID: <101459.c715957070@nixpkgs.nixlore.dev>
-In-Reply-To: <101459@nixpkgs.nixlore.dev>
-References: <101459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coursier: 2.0.4 -> 2.0.5
+Date: Sat, 24 Oct 2020 16:08:17 +0000
+Message-ID: <101541.merged.1603555697@nixpkgs.nixlore.dev>
+In-Reply-To: <101541@nixpkgs.nixlore.dev>
+References: <101541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101459#issuecomment-715957070
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101541
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also have this issue. Possible related; I switched to flakes today. I also had the issue while building texlive. The exact texlive package that fails appears to be random.
+Merged into master as 8733608fde85cd76e7c7727ddfa2d992bc6fb177.
