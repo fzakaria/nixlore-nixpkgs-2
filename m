@@ -1,31 +1,50 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.flat: unbreak
-Date: Sat, 24 Oct 2020 12:37:18 +0000
-Message-ID: <101549.patch.963e2cb3817f@nixpkgs.nixlore.dev>
-In-Reply-To: <101549@nixpkgs.nixlore.dev>
-References: <101549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotify-cli-linux: init at 1.6.0
+Date: Sat, 24 Oct 2020 12:45:57 +0000
+Message-ID: <101547.rc511436167@nixpkgs.nixlore.dev>
+In-Reply-To: <101547.patch.8d830311ecd5@nixpkgs.nixlore.dev>
+References: <101547@nixpkgs.nixlore.dev> <101547.patch.8d830311ecd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101549/commits/963e2cb3817f88fc3f0f47ed8ef8ec42d6893133
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101547#discussion_r511436167
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-flat builds fine again as is.
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/lyricwikia/default.nix b/pkgs/development/python-modules/lyricwikia/default.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/enricobacis/lyricwikia";
+> +    maintainers = [ maintainers.kmein ];
+> +    description = "LyricWikia API for song lyrics";
+> +    license = licenses.mit;
+> +    platforms = platforms.all;
+> +  };
+> +}
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 8a2e787038db..b1e11b464d51 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -5066,7 +5066,6 @@ broken-packages:
-   - flamethrower
-   - flamingra
-   - flashblast
--  - flat
-   - flat-maybe
-   - flatbuffers
-   - flay
+```suggestion
+{ stdenv, fetchPypi, buildPythonPackage, pytestrunner, six, beautifulsoup4, requests }:
+buildPythonPackage rec {
+  pname = "lyricwikia";
+  version = "0.1.11";
+
+  src = fetchPypi {
+    inherit pname version;
+    sha256 = "0l5lkvr3299x79i7skdiggp67rzgax3s00psd1zqkxfysq27jvc8";
+  };
+
+  buildInputs = [ pytestrunner ];
+  propagatedBuildInputs = [ six beautifulsoup4 requests ];
+  doCheck = false;
+
+  meta = with stdenv.lib; {
+    homepage = "https://github.com/enricobacis/lyricwikia";
+    maintainers = [ maintainers.kmein ];
+    description = "LyricWikia API for song lyrics";
+    license = licenses.mit;
+    platforms = platforms.all;
+  };
+}
+```
