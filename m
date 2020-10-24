@@ -1,24 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] perlPackages.TestPerlTidy: 20200412 -> 20200930
-Date: Sat, 24 Oct 2020 15:16:18 +0000
-Message-ID: <101550.c715929131@nixpkgs.nixlore.dev>
+Date: Sat, 24 Oct 2020 15:27:00 +0000
+Message-ID: <101550.c715935865@nixpkgs.nixlore.dev>
 In-Reply-To: <101550@nixpkgs.nixlore.dev>
 References: <101550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101550#issuecomment-715929131
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101550#issuecomment-715935865
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build one darwin:
+Build on NixOS:
 
 Result of `nixpkgs-review pr 101550` [1](https://github.com/Mic92/nixpkgs-review)
 
-  27 packages built:
+  30 packages built:
 
 - freecell-solver
+- gnome3.aisleriot
+- kdeApplications.kpat
 - perl530Packages.CLIHelpers
 - perl530Packages.DistZillaPluginBundleTestingMania
 - perl530Packages.DistZillaPluginTestCompile
@@ -37,7 +39,7 @@ Result of `nixpkgs-review pr 101550` [1](https://github.com/Mic92/nixpkgs-review
 - perl532Packages.DistZillaPluginTestCompile
 - perl532Packages.DistZillaPluginTestMinimumVersion
 - perl532Packages.DistZillaPluginTestPerlCritic
-- perl532Packages.PerlCritic
+- perlcritic (perl532Packages.PerlCritic)
 - perl532Packages.PerlCriticMoose
 - perl532Packages.PerlMinimumVersion
 - perl532Packages.PerlTidy
@@ -45,3 +47,4 @@ Result of `nixpkgs-review pr 101550` [1](https://github.com/Mic92/nixpkgs-review
 - perl532Packages.TestMinimumVersion
 - perl532Packages.TestPerlCritic
 - perl532Packages.TestPerlTidy
+- pysolfc
