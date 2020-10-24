@@ -1,32 +1,61 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wordgrinder: 0.7.2 -> 0.8
-Date: Sat, 24 Oct 2020 10:36:02 +0000
-Message-ID: <101539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wordgrinder: 0.7.2 -> 0.8
+Date: Sat, 24 Oct 2020 10:36:03 +0000
+Message-ID: <101539.patch.f6bfc2c38be8@nixpkgs.nixlore.dev>
+In-Reply-To: <101539@nixpkgs.nixlore.dev>
+References: <101539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101539/commits/f6bfc2c38be89d26f2aa60823656355049ffe621
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://github.com/davidgiven/wordgrinder/releases/tag/0.8
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101539
-base-commit: 2bb011032c865109e0fcf14a5982aa314c6997ae
+ pkgs/applications/office/wordgrinder/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/office/wordgrinder/default.nix b/pkgs/applications/office/wordgrinder/default.nix
+index 6438bed48285..e50e319f319c 100644
+--- a/pkgs/applications/office/wordgrinder/default.nix
++++ b/pkgs/applications/office/wordgrinder/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wordgrinder";
+-  version = "0.7.2";
++  version = "0.8";
+ 
+   src = fetchFromGitHub {
+     repo = "wordgrinder";
+     owner = "davidgiven";
+     rev = version;
+-    sha256 = "08lnq5wmspfqdjmqm15gizcq0xr7mg4h62qhvwj63v0sd6ks1cal";
++    sha256 = "124d1bnn2aqs6ik8pdazzni6a0583prz9lfdjrbwyb97ipqga9pm";
+   };
+ 
+   makeFlags = [
+@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
+ 
+   dontUseNinjaBuild = true;
+   dontUseNinjaInstall = true;
++  dontConfigure = true;
+ 
+   nativeBuildInputs = [
+     pkgconfig
+@@ -33,11 +34,12 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    libXft
+     lua52Packages.lua
+     ncurses
+     readline
+     zlib
++  ] ++ stdenv.lib.optionals stdenv.isLinux [
++    libXft
+   ];
+ 
+   # To be able to find <Xft.h>
