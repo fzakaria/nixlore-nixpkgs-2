@@ -1,15 +1,35 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lispPackages: more stuff (for Nyxt)
-Date: Sat, 24 Oct 2020 17:11:22 +0000
-Message-ID: <101576.merged.1603559482@nixpkgs.nixlore.dev>
-In-Reply-To: <101576@nixpkgs.nixlore.dev>
-References: <101576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon.wingpanel-indicator-session: 2.2.8 -> 2020-09-13
+Date: Sat, 24 Oct 2020 17:19:53 +0000
+Message-ID: <101579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101576
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101579
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a41d154ced2273ec8d5e73ece230c087e8d6ec12.
+Lots of bugfixes but mostly https://github.com/elementary/wingpanel-indicator-session/pull/126
+which fixes https://github.com/NixOS/nixpkgs/issues/95658
+
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/issues/95658
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101579
+base-commit: d9eafeb9ae213fe6ad68c7a8a9f7e6a66eaacd9b
