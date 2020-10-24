@@ -1,56 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] phpPackages and phpExtensions updates
-Date: Sat, 24 Oct 2020 12:25:31 +0000
-Message-ID: <101535.c715907609@nixpkgs.nixlore.dev>
-In-Reply-To: <101535@nixpkgs.nixlore.dev>
-References: <101535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opustags: init at 1.3.0
+Date: Sat, 24 Oct 2020 12:30:24 +0000
+Message-ID: <101536.rc511429937@nixpkgs.nixlore.dev>
+In-Reply-To: <101536.patch.af0eab7a7958@nixpkgs.nixlore.dev>
+References: <101536@nixpkgs.nixlore.dev> <101536.patch.af0eab7a7958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101535#issuecomment-715907609
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101536#discussion_r511429937
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 101535` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/audio/opustags/default.nix b/pkgs/applications/audio/opustags/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    owner = "fmang";
+> +    repo = "opustags";
+> +    rev = version;
+> +    sha256 = "09z0cdg20algaj2yyhfz3hxh1biwjjvzx1pc2vdc64n8lkswqsc1";
+> +  };
+> +
+> +  cmakeFlags = [
+> +    "-DCMAKE_INSTALL_PREFIX=$out"
 
-  18 packages failed to build:
-
-- adminer
-- php73Extensions.couchbase
-- php73Extensions.igbinary
-- php73Extensions.mailparse
-- php73Extensions.mongodb
-- php73Extensions.protobuf
-- php73Extensions.redis
-- php73Extensions.xdebug
-- php73Extensions.yaml
-- phpExtensions.ast (php74Extensions.ast)
-- phpExtensions.couchbase (php74Extensions.couchbase)
-- phpExtensions.event (php74Extensions.event)
-- phpExtensions.igbinary (php74Extensions.igbinary)
-- phpExtensions.mailparse (php74Extensions.mailparse)
-- phpExtensions.protobuf (php74Extensions.protobuf)
-- phpExtensions.redis (php74Extensions.redis)
-- phpExtensions.xdebug (php74Extensions.xdebug)
-- phpExtensions.yaml (php74Extensions.yaml)
-
-  15 packages built:
-
-- php73Extensions.ast
-- php73Extensions.event
-- php73Packages.composer
-- php73Packages.php-parallel-lint
-- php73Packages.phpcbf
-- php73Packages.phpcs
-- php73Packages.phpstan
-- php73Packages.psysh
-- phpExtensions.mongodb (php74Extensions.mongodb)
-- phpPackages.composer (php74Packages.composer)
-- phpPackages.php-parallel-lint (php74Packages.php-parallel-lint)
-- phpPackages.phpcbf (php74Packages.phpcbf)
-- phpPackages.phpcs (php74Packages.phpcs)
-- phpPackages.phpstan (php74Packages.phpstan)
-- phpPackages.psysh (php74Packages.psysh)
-
-Edit: Not sure why those build fails.. If I built them alone everything works...
+Not needed here, cmake hook will add it for you:
+https://github.com/NixOS/nixpkgs/blob/a6d56b9df9e822413fd4fa9f1e2564b3926d88f9/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L34
