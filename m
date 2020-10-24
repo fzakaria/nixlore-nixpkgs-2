@@ -1,78 +1,79 @@
 From: "Matt Votava" <mvnetbiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.zigpy: 0.22.2 -> 0.26.0, add tests
-Date: Sat, 24 Oct 2020 14:42:08 +0000
-Message-ID: <101557.patch.6315b008797f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.zigpy-cc: 0.5.1 -> 0.5.2, add tests
+Date: Sat, 24 Oct 2020 14:42:09 +0000
+Message-ID: <101557.patch.f5d94570f3bb@nixpkgs.nixlore.dev>
 In-Reply-To: <101557@nixpkgs.nixlore.dev>
 References: <101557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101557/commits/6315b008797fe2fd8d8d44a37008bc5cca77576c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101557/commits/f5d94570f3bb3eb0ec5085bd254c037f8a3e9335
 X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zigpy/default.nix          | 46 ++++++++++++++-----
- 1 file changed, 35 insertions(+), 11 deletions(-)
+ .../python-modules/zigpy-cc/default.nix       | 46 ++++++++++++++-----
+ 1 file changed, 34 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
-index e85784e51ad4..54f0df340169 100644
---- a/pkgs/development/python-modules/zigpy/default.nix
-+++ b/pkgs/development/python-modules/zigpy/default.nix
-@@ -1,20 +1,44 @@
+diff --git a/pkgs/development/python-modules/zigpy-cc/default.nix b/pkgs/development/python-modules/zigpy-cc/default.nix
+index 76887e399207..79b9d910053a 100644
+--- a/pkgs/development/python-modules/zigpy-cc/default.nix
++++ b/pkgs/development/python-modules/zigpy-cc/default.nix
+@@ -1,22 +1,44 @@
 -{ stdenv, buildPythonPackage, fetchPypi
--, aiohttp, crccheck, pycryptodome, pycrypto, voluptuous
--, pytest, pytest-asyncio, asynctest }:
+-, pyserial, pyserial-asyncio, zigpy
+-, asynctest, pytest, pytest-asyncio }:
 +{ lib
-+, aiohttp
 +, asynctest
 +, buildPythonPackage
-+, crccheck
 +, fetchFromGitHub
-+, pycrypto
-+, pycryptodome
-+, pytest-aiohttp
++, pyserial
++, pyserial-asyncio
 +, pytest-asyncio
 +, pytestCheckHook
-+, tox
-+, voluptuous }:
++, pythonOlder
++, zigpy }:
  
  buildPythonPackage rec {
-   pname = "zigpy";
--  version = "0.22.2";
-+  version = "0.26.0";
+   pname = "zigpy-cc";
+-  version = "0.5.1";
++  version = "0.5.2";
++  # https://github.com/Martiusweb/asynctest/issues/152
++  # broken by upstream python bug with asynctest and
++  # is used exclusively by home-assistant with python 3.8
++  disabled = pythonOlder "3.8";
  
--  propagatedBuildInputs = [ aiohttp crccheck pycrypto pycryptodome voluptuous ];
--  checkInputs = [ pytest pytest-asyncio asynctest ];
+-  propagatedBuildInputs = [ pyserial pyserial-asyncio zigpy ];
+-  checkInputs = [ asynctest pytest pytest-asyncio ];
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "a43129932c6e4af0d2d57542218faf7695e2424ce18a5a8915d016e1303f5e44";
+-    sha256 = "06759615b28c45beaa5f03e594769a373d41674b96aeafefccd5c4e1c67e25ca";
 +  src = fetchFromGitHub {
 +    owner = "zigpy";
-+    repo = "zigpy";
++    repo = "zigpy-cc";
 +    rev = version;
-+    sha256 = "ba8Ru6RCbFOHhctFtklnrxVD3uEpxF4XDvO5RMgXPBs=";
++    sha256 = "U3S8tQ3zPlexZDt5GvCd+rOv7CBVeXJJM1NGe7nRl2o=";
    };
  
 -  meta = with stdenv.lib; {
 +  propagatedBuildInputs = [
-+    aiohttp
-+    crccheck
-+    pycrypto
-+    pycryptodome
-+    voluptuous
++    pyserial
++    pyserial-asyncio
++    zigpy
 +  ];
 +
 +  checkInputs = [
 +    asynctest
-+    pytest-aiohttp
 +    pytest-asyncio
 +    pytestCheckHook
 +  ];
 +
 +  meta = with lib; {
-     description = "Library implementing a ZigBee stack";
-     homepage = "https://github.com/zigpy/zigpy";
+     description = "A library which communicates with Texas Instruments CC2531 radios for zigpy";
+-    homepage = "http://github.com/sanyatuning/zigpy-cc";
++    homepage = "https://github.com/zigpy/zigpy-cc";
      license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ etu mvnetbiz ];
+     platforms = platforms.linux;
