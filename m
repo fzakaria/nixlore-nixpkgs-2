@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CoreCtrl
-Date: Sat, 24 Oct 2020 14:32:55 +0000
-Message-ID: <100157.c715923483@nixpkgs.nixlore.dev>
-In-Reply-To: <100157@nixpkgs.nixlore.dev>
-References: <100157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] gnome3.mutter334: 3.34.5 -> 3.34.6, update patches
+Date: Sat, 24 Oct 2020 15:32:06 +0000
+Message-ID: <100225.merged.1603553526@nixpkgs.nixlore.dev>
+In-Reply-To: <100225@nixpkgs.nixlore.dev>
+References: <100225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100157#issuecomment-715923483
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100225
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I will do what I can do. I am not a huge user and packager of such graphical things, but it looks an interesting project to take on.
-
-I will do some research.
+Merged into release-20.09 as 87a8e5052910150122d2bf521aae93bc9dd2cbaa.
