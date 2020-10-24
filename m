@@ -1,34 +1,39 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "Zak B. Elep" <zakame@zakame.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] perlPackages.TestPerlTidy: 20200412 -> 20200930
-Date: Sat, 24 Oct 2020 13:11:22 +0000
-Message-ID: <101550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.TestPerlTidy: 20200412 -> 20200930
+Date: Sat, 24 Oct 2020 13:11:23 +0000
+Message-ID: <101550.patch.31825fdef3ae@nixpkgs.nixlore.dev>
+In-Reply-To: <101550@nixpkgs.nixlore.dev>
+References: <101550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101550/commits/31825fdef3aecfc96e8d32573a4826450d25c2e2
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://metacpan.org/release/SHLOMIF/Test-PerlTidy-20200930
-https://metacpan.org/release/SHANCOCK/Perl-Tidy-20201001
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101550
-base-commit: 7ecdf141d2cac7ead207c0d0a65613a4dc8463d8
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 0c117ba47fd3..8c82e5bbb9d9 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -20168,12 +20168,12 @@ let
+     propagatedBuildInputs = [ MCE PerlCritic ];
+   };
+ 
+-  TestPerlTidy = buildPerlModule {
++  TestPerlTidy = buildPerlModule rec {
+     pname = "Test-PerlTidy";
+-    version = "20200412";
++    version = "20200930";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/Test-PerlTidy-20200412.tar.gz";
+-      sha256 = "905240447edb1930192000db659556cbf5ad5710f4376bb0a5abcd8716a4592c";
++      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/Test-PerlTidy-${version}.tar.gz";
++      sha256 = "1djpfi57s1j6mqb0ii2ca1sj3ym7jjab018inp6vdmsyfjcnhvwz";
+     };
+     propagatedBuildInputs = [ PathTiny PerlTidy TextDiff ];
+     meta = {
