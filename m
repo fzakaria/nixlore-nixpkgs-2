@@ -1,25 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] use libsForQt512
-Date: Sat, 24 Oct 2020 12:49:35 +0000
-Message-ID: <101411.c715910335@nixpkgs.nixlore.dev>
-In-Reply-To: <101411@nixpkgs.nixlore.dev>
-References: <101411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ptcollab: init at 0.3.4.1
+Date: Sat, 24 Oct 2020 12:49:37 +0000
+Message-ID: <101446.rc511437646@nixpkgs.nixlore.dev>
+In-Reply-To: <101446.patch.ec38b50c6779@nixpkgs.nixlore.dev>
+References: <101446@nixpkgs.nixlore.dev> <101446.patch.ec38b50c6779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101411#issuecomment-715910335
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101446#discussion_r511437646
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your feedback @doronbehar. I'll remove `okteta` and `k4dirstat` from this PR.
+> diff --git a/pkgs/applications/audio/ptcollab/default.nix b/pkgs/applications/audio/ptcollab/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    homepage = "https://yuxshao.github.io/ptcollab/";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ OPNA2608 ];
+> +    platforms = platforms.all;
+> +    # Requires Qt5.15
+> +    broken = stdenv.hostPlatform.isDarwin;
+> +  };
+> +}
 
-For reference I have built `dolphinEmuMaster` 3 ways on/against `20.09` to see the ui:
-```
-nix-build -E 'with import <nixpkgs> {}; libsForQt512.callPackage <nixpkgs/pkgs/misc/emulators/dolphin-emu/master.nix> { CoreBluetooth = null; ForceFeedback = null; IOKit = null; OpenGL = null; }'
-nix-build -E 'with import <nixpkgs> {}; libsForQt514.callPackage <nixpkgs/pkgs/misc/emulators/dolphin-emu/master.nix> { CoreBluetooth = null; ForceFeedback = null; IOKit = null; OpenGL = null; }'
-nix-build -E 'with import <nixpkgs> {}; libsForQt515.callPackage <nixpkgs/pkgs/misc/emulators/dolphin-emu/master.nix> { CoreBluetooth = null; ForceFeedback = null; IOKit = null; OpenGL = null; }'
-```
-Only building against `libsForQt512` looked correct. When I build `dolphinEmuMaster` on `unstable` the ui also looks bad.
-
-So do you agree I should keep this PR, but only the `dolphinEmuMaster` commit (dropping the other 2) and then backport to `20.09`?
+(just a pet peeve, [in nixpkgs files should end with a newline](https://github.com/NixOS/nixpkgs/blob/303e7d6ef419230eeadcca63f42c32ba96536284/.editorconfig#L7))
