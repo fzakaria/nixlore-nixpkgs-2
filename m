@@ -1,47 +1,32 @@
-From: "quyse" <quyse@users.noreply.github.com>
+From: "Alexander Bich" <quyse0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open-sans: fix revision: remove URL encoding
-Date: Sat, 24 Oct 2020 19:22:14 +0000
-Message-ID: <101586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-sans: fix revision
+Date: Sat, 24 Oct 2020 19:22:15 +0000
+Message-ID: <101586.patch.6078bad0458e@nixpkgs.nixlore.dev>
+In-Reply-To: <101586@nixpkgs.nixlore.dev>
+References: <101586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101586/commits/6078bad0458e079ca5a2c6d0f26e46fdd722048b
 X-GitHub-Login: quyse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix fetching `open-sans` by removing unwanted URL encoding of `rev`.
-
-###### Motivation for this change
-
-Currently `fetchFromGitLab` call in `open-sans` package fails. Apparently `fetchFromGitLab` doesn't need `rev` to be pre-URL-encoded anymore. I don't know if it ever did. With current `master`, building `open-sans` results in the following error (note revision in the final URL is double-encoded):
-```bash
-# nix-build -A open-sans --no-link --check
-checking outputs of '/nix/store/4d4jcvhgwp896g71anr9jb3kwlin1zj7-open-sans-1.11.drv'...
-
-trying https://salsa.debian.org/api/v4/projects/fonts-team%2Ffonts-open-sans/repository/archive.tar.gz?sha=debian%252F1.11-1
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404
-error: cannot download open-sans-1.11 from any mirror
-builder for '/nix/store/4d4jcvhgwp896g71anr9jb3kwlin1zj7-open-sans-1.11.drv' failed with exit code 1
-error: build of '/nix/store/4d4jcvhgwp896g71anr9jb3kwlin1zj7-open-sans-1.11.drv' failed
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Remove URL encoding of revision, it results in double encoding.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101586
-base-commit: 002c63433929e1eb115a5e64d77f1d344b59c8f4
+ pkgs/data/fonts/open-sans/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/data/fonts/open-sans/default.nix b/pkgs/data/fonts/open-sans/default.nix
+index e92f75802521..ecca50537f1d 100644
+--- a/pkgs/data/fonts/open-sans/default.nix
++++ b/pkgs/data/fonts/open-sans/default.nix
+@@ -9,7 +9,7 @@ in fetchFromGitLab {
+   domain = "salsa.debian.org";
+   owner = "fonts-team";
+   repo = "fonts-open-sans";
+-  rev = "debian%2F1.11-1"; # URL-encoded form of "debian/1.11-1" tag
++  rev = "debian/1.11-1";
+   postFetch = ''
+     tar xf $downloadedFile --strip=1
+     mkdir -p $out/share/fonts/truetype
