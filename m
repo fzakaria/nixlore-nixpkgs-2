@@ -1,32 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [20.09] nixos/tools: add desktopConfiguration option (to seed configuration into configuration.nix)
-Date: Sat, 24 Oct 2020 15:37:19 +0000
-Message-ID: <101565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/tools: don't mention pinentryFlavor
+Date: Sat, 24 Oct 2020 15:37:20 +0000
+Message-ID: <101565.patch.ce1f2a6d5a2f@nixpkgs.nixlore.dev>
+In-Reply-To: <101565@nixpkgs.nixlore.dev>
+References: <101565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101565/commits/ce1f2a6d5a2f0cf8c709766ab3e5288e9ed8062d
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backports https://github.com/NixOS/nixpkgs/pull/100199
+We don't need to actually set this as it find a good
+default automatically. This could confuse the user into thinking they need
+to set it themselves.
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 12825bc21f153333bab67cd1df794c418fc62907)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101565
-base-commit: 87a8e5052910150122d2bf521aae93bc9dd2cbaa
+ nixos/modules/installer/tools/tools.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+index 666a1eff0e62..dd7d586780db 100644
+--- a/nixos/modules/installer/tools/tools.nix
++++ b/nixos/modules/installer/tools/tools.nix
+@@ -140,7 +140,6 @@ in
+         # programs.gnupg.agent = {
+         #   enable = true;
+         #   enableSSHSupport = true;
+-        #   pinentryFlavor = "gnome3";
+         # };
+ 
+         # List services that you want to enable:
