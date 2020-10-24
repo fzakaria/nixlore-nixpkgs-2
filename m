@@ -1,34 +1,57 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bacula: fix build on darwin
-Date: Sat, 24 Oct 2020 03:36:05 +0000
-Message-ID: <101526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bacula: fix build on darwin
+Date: Sat, 24 Oct 2020 03:36:06 +0000
+Message-ID: <101526.patch.ea1c57754b09@nixpkgs.nixlore.dev>
+In-Reply-To: <101526@nixpkgs.nixlore.dev>
+References: <101526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101526/commits/ea1c57754b09b7c5bb105944d45164781aba683b
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-ZHF 20.09 https://github.com/NixOS/nixpkgs/issues/97479
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101526
-base-commit: 1e03f690bbf3e2cf4894e72861888296f14bc118
+ pkgs/tools/backup/bacula/default.nix | 8 +++++++-
+ pkgs/top-level/all-packages.nix      | 4 +++-
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/backup/bacula/default.nix b/pkgs/tools/backup/bacula/default.nix
+index 8bf253a7b121..faae85f3ec40 100644
+--- a/pkgs/tools/backup/bacula/default.nix
++++ b/pkgs/tools/backup/bacula/default.nix
+@@ -1,4 +1,6 @@
+-{ stdenv, fetchurl, sqlite, postgresql, zlib, acl, ncurses, openssl, readline }:
++{ stdenv, fetchurl, sqlite, postgresql, zlib, acl, ncurses, openssl, readline
++, CoreFoundation, IOKit
++}:
+ 
+ stdenv.mkDerivation rec {
+   name = "bacula-9.6.5";
+@@ -9,6 +11,10 @@ stdenv.mkDerivation rec {
+   };
+ 
+   buildInputs = [ postgresql sqlite zlib ncurses openssl readline ]
++    ++ stdenv.lib.optionals stdenv.hostPlatform.isDarwin [
++      CoreFoundation
++      IOKit
++    ]
+     # acl relies on attr, which I can't get to build on darwin
+     ++ stdenv.lib.optional (!stdenv.isDarwin) acl;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bf27e2b75cee..bff186e926e7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2563,7 +2563,9 @@ in
+     inherit (llvmPackages) openmp;
+   };
+ 
+-  bacula = callPackage ../tools/backup/bacula { };
++  bacula = callPackage ../tools/backup/bacula {
++    inherit (darwin.apple_sdk.frameworks) CoreFoundation IOKit;
++  };
+ 
+   bareos = callPackage ../tools/backup/bareos { };
+ 
