@@ -1,64 +1,33 @@
-From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/gnome3: add favoriteAppsOverride option
-Date: Sat, 24 Oct 2020 00:23:05 +0000
-Message-ID: <101516.patch.9cee7772e67c@nixpkgs.nixlore.dev>
-In-Reply-To: <101516@nixpkgs.nixlore.dev>
-References: <101516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stale bot: even more TL;DR
+Date: Sat, 24 Oct 2020 00:23:06 +0000
+Message-ID: <101320.rc511209028@nixpkgs.nixlore.dev>
+In-Reply-To: <101320.patch.27510ad13fa4@nixpkgs.nixlore.dev>
+References: <101320@nixpkgs.nixlore.dev> <101320.patch.27510ad13fa4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101516/commits/9cee7772e67c4e081c4d6f40d711dff108d7b9be
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101320#discussion_r511209028
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rather messy and only needed for the installation cd, so it's
-an internal option.
----
- .../services/x11/desktop-managers/gnome3.nix  | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+> diff --git a/.github/stale.yml b/.github/stale.yml
+> @@ -1,41 +1,9 @@
+> [...]
+> -    The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
+> -
+> -    If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
+> -
+> -    Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+> -
+> -# Comment to post when closing a stale issue. Set to `false` to disable
+> +markComment: inactive 180 days → stale; I will not close. New to stale bot? See [Nixpkgs stale bot info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md).
 
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index cade13296b59..e4380cfb92bc 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -17,6 +17,11 @@ let
-     '';
-   };
- 
-+  defaultFavoriteAppsOverride = ''
-+    [org.gnome.shell]
-+    favorite-apps=[ 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop' ]
-+  '';
-+
-   nixos-gsettings-desktop-schemas = let
-     defaultPackages = with pkgs; [ gsettings-desktop-schemas gnome3.gnome-shell ];
-   in
-@@ -42,8 +47,7 @@ let
-        [org.gnome.desktop.screensaver]
-        picture-uri='file://${pkgs.nixos-artwork.wallpapers.simple-dark-gray-bottom.gnomeFilePath}'
- 
--       [org.gnome.shell]
--       favorite-apps=[ 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop' ]
-+       ${cfg.favoriteAppsOverride}
- 
-        ${cfg.extraGSettingsOverrides}
-      EOF
-@@ -123,6 +127,17 @@ in
-         apply = list: list ++ [ pkgs.gnome3.gnome-shell pkgs.gnome3.gnome-shell-extensions ];
-       };
- 
-+      favoriteAppsOverride = mkOption {
-+        internal = true; # this is messy
-+        default = defaultFavoriteAppsOverride;
-+        type = types.lines;
-+        example = literalExample ''
-+          [org.gnome.shell]
-+          favorite-apps=[ 'firefox.desktop', 'org.gnome.Calendar.desktop' ]
-+        '';
-+        description = "List of desktop files to put as favorite apps into gnome-shell. These need to be installed somehow globally.";
-+      };
-+
-       extraGSettingsOverrides = mkOption {
-         default = "";
-         type = types.lines;
+```suggestion
+markComment: When an issue or PR is inactive for 180 days, I label it stale. I will not close it, and I'll remove the label if anyone replies. Need help? Read my [recommendations for stale Nixpkgs issues & PRs](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md).
+```
+Hopefully this is a bit of a Goldilocks zone? I'm trying to hit a few things:
+- friendly and helpful
+- to-the-point
+- not requiring a click for the PR/issue fountain-of-youth (it seems possible you're very-intentionally trying to make them click for this, though--so it may be worth haggling over! :)
