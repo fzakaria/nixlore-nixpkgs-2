@@ -1,40 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cproto: 4.7p -> 4.7q
-Date: Sat, 24 Oct 2020 19:47:17 +0000
-Message-ID: <101591.patch.41f85c384ad2@nixpkgs.nixlore.dev>
-In-Reply-To: <101591@nixpkgs.nixlore.dev>
-References: <101591@nixpkgs.nixlore.dev>
+Subject: Organization of GNOME in nixpkgs
+Date: Sat, 24 Oct 2020 19:52:34 +0000
+Message-ID: <101592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101591/commits/41f85c384ad2ee22459344c252ebd05d9b03f46d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101592
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/cproto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+We've been moving GNOME programs out of pkgs/desktops/gnome-3 to other places (like libraries) around nixpkgs.
+This was nice because it calls things from all-packages.nix so there's no `gnome3.*` attribute. But this has another issue, there's no one place to find GNOME packages. 
 
-diff --git a/pkgs/development/tools/misc/cproto/default.nix b/pkgs/development/tools/misc/cproto/default.nix
-index ef0e2cab7771..e18196fe595f 100644
---- a/pkgs/development/tools/misc/cproto/default.nix
-+++ b/pkgs/development/tools/misc/cproto/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cproto";
--  version = "4.7p";
-+  version = "4.7q";
- 
-   src = fetchurl {
-     urls = [
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-       # No version listings and apparently no versioned tarball over http(s).
-       "ftp://ftp.invisible-island.net/cproto/cproto-${version}.tgz"
-     ];
--    sha256 = "0vm1784yw8gax1r7bzgq0chjgfzwxvmkala2awghmd3zyi7k60nj";
-+    sha256 = "138n5j6lkanbbdcs63irzxny4nfgp0zk66z621xjbnybf920svpk";
-   };
- 
-   # patch made by Joe Khoobyar copied from gentoo bugs
+I would purpose that we: 
+* move everything to being called top-level (so no `gnome3.*`) 
+* but still organized under gnome-3.
+* inherit these attributes for backwards compat under `gnome3.*`
+
+We still need the `gnome3.*` because of we want the `updateScript` tool to work on `--argstr path gnome3`.
+
+I plan to do a similar thing with Pantheon. Things all being in one place is really useful because there's no "tagging" system or something similar. 
+
+What do you think @jtojnar ? I know we've been a bit confused on whether things should be moved to top-level, but I think it's the right way to go **if** things are still centrally organized in the tree. This will also give us a chance to fixup the directories in `gnome-3`, since some software has been moved around "categorically" (like World or Attic).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/101592
