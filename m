@@ -1,38 +1,15 @@
-From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] installation-cd-graphical-gnome: add firefox to favorite-apps
-Date: Sat, 24 Oct 2020 00:23:07 +0000
-Message-ID: <101516.patch.39d159976728@nixpkgs.nixlore.dev>
-In-Reply-To: <101516@nixpkgs.nixlore.dev>
-References: <101516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] valgrind: disable on darwin
+Date: Sat, 24 Oct 2020 00:24:46 +0000
+Message-ID: <101442.c715642079@nixpkgs.nixlore.dev>
+In-Reply-To: <101442@nixpkgs.nixlore.dev>
+References: <101442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101516/commits/39d15997672831054d13c10e0eb1a6823d2526a2
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101442#issuecomment-715642079
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../installer/cd-dvd/installation-cd-graphical-gnome.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix
-index 8c98691116dc..803bae4212ef 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix
-@@ -9,7 +9,14 @@ with lib;
- 
-   isoImage.edition = "gnome";
- 
--  services.xserver.desktopManager.gnome3.enable = true;
-+  services.xserver.desktopManager.gnome3 = {
-+    # Add firefox to favorite-apps
-+    favoriteAppsOverride = ''
-+      [org.gnome.shell]
-+      favorite-apps=[ 'firefox.desktop', 'org.gnome.Geary.desktop', 'org.gnome.Calendar.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop' ]
-+    '';
-+    enable = true;
-+  };
- 
-   services.xserver.displayManager = {
-     gdm = {
+Pushed a cleaned up version of this to staging: https://github.com/NixOS/nixpkgs/commit/d126f0b8c6a8b50786d21ed0da0b7343779a6e00
