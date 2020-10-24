@@ -1,15 +1,15 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.idris2-vim: init at 2020-05-25
-Date: Sat, 24 Oct 2020 13:04:16 +0000
-Message-ID: <93021.c715912126@nixpkgs.nixlore.dev>
-In-Reply-To: <93021@nixpkgs.nixlore.dev>
-References: <93021@nixpkgs.nixlore.dev>
+Subject: Re: Add several missing lisp packages for nyxt-browser
+Date: Sat, 24 Oct 2020 18:50:40 +0000
+Message-ID: <92763.c716038585@nixpkgs.nixlore.dev>
+In-Reply-To: <92763@nixpkgs.nixlore.dev>
+References: <92763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93021#issuecomment-715912126
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/92763#issuecomment-716038585
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer it's updated again. hope it works now.
+Do we close it now?
