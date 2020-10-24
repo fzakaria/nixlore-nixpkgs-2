@@ -1,17 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuspell: 3.1.2 -> 4.0.0, fix license
-Date: Sat, 24 Oct 2020 10:49:28 +0000
-Message-ID: <101512.c715897093@nixpkgs.nixlore.dev>
-In-Reply-To: <101512@nixpkgs.nixlore.dev>
-References: <101512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.composer2: 2.0.0RC-1 -> 2.0.0
+Date: Sat, 24 Oct 2020 11:01:37 +0000
+Message-ID: <101540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101512#issuecomment-715897093
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101540
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000 That's just ruby failing to build, take a look at #101330. I'll give this a go with my hacky -Wl,-w workaround for ruby.
+###### Motivation for this change
 
-Oh yeah, we need to fix ruby asap.
+https://blog.packagist.com/composer-2-0-is-now-available/
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101540
+base-commit: 2bb011032c865109e0fcf14a5982aa314c6997ae
