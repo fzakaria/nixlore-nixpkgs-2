@@ -1,26 +1,15 @@
-From: "nova-nowiz" <nova-nowiz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Code - OSS
-Date: Sat, 24 Oct 2020 07:08:49 +0000
-Message-ID: <101534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 78.3.2 -> 78.4.0 [High security fixes]
+Date: Sat, 24 Oct 2020 07:18:09 +0000
+Message-ID: <101380.merged.1603523889@nixpkgs.nixlore.dev>
+In-Reply-To: <101380@nixpkgs.nixlore.dev>
+References: <101380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101534
-X-GitHub-Login: nova-nowiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101380
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Open source code editor developed by Microsoft for Windows, Linux and macOS. It includes support for debugging, embedded Git control, syntax highlighting, intelligent code completion, snippets, and code refactoring. It is also customizable, so users can change the editor's theme, keyboard shortcuts, and preferences.
-
-_This is not to be confused with the microsoft licensed vscode product which is already packaged._
-
-**Metadata**
-
-* homepage URL: https://github.com/microsoft/vscode/
-* source URL: https://github.com/microsoft/vscode/
-* license: mit
-* platforms: unix, linux, darwin, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/101534
+Merged into master as c0a646edd027eff321054f24a2701ba13d3c889a.
