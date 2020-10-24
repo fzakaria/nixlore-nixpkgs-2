@@ -1,22 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctags: fix sha256
-Date: Sat, 24 Oct 2020 20:08:38 +0000
-Message-ID: <101590.c716048579@nixpkgs.nixlore.dev>
-In-Reply-To: <101590@nixpkgs.nixlore.dev>
-References: <101590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add omasanori to the list
+Date: Sat, 24 Oct 2020 20:09:49 +0000
+Message-ID: <101593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101590#issuecomment-716048579
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101593
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something is really broken here:
+###### Motivation for this change
 
-```
-Exported revision 816.
-hash mismatch in fixed-output derivation '/nix/store/dvrx54bbzkjjrgb14gk6pq4g1j5xy6hw-code-r816':
-  wanted: sha256:0g9pgnrawf10c26y0xn832skf2ff30scdk3gj12ky0lhg1sa9bfm
-  got:    sha256:0jmbkrmscbl64j71qffcc39x005jrmphx8kirs1g2ws44wil39hf
-```
+To prepare to help the maintainance of some packages in the future.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101593
+base-commit: 88ebc5e7ad3def65d767d347d48cbc9f069098cb
