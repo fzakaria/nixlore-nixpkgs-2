@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.mirage-{kv,fs}: init at 3.0.1
-Date: Sat, 24 Oct 2020 10:25:03 +0000
-Message-ID: <100810.merged.1603535103@nixpkgs.nixlore.dev>
-In-Reply-To: <100810@nixpkgs.nixlore.dev>
-References: <100810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.cassandra-driver: fix build by packaging new dependencies
+Date: Sat, 24 Oct 2020 11:36:02 +0000
+Message-ID: <100989.c715902340@nixpkgs.nixlore.dev>
+In-Reply-To: <100989@nixpkgs.nixlore.dev>
+References: <100989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100810
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100989#issuecomment-715902340
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7be0ab82496da2568988fda6989b65f6f1f4f90c.
+Hmmyes. There's no tagged release for the 3.8 fix, but I might just pull it in as a patch...
