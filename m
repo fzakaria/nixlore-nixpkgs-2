@@ -1,36 +1,78 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "Matt Votava" <mvnetbiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] home-assistant: pythonPackages.zigpy-znp: init at 0.2.2; pythonPackages.zigpy: 0.22.2 -> 0.26.0; pythonPackages.zigpy-cc: 0.5.1 -> 0.5.2; pythonPackages.zigpy-xbee: 0.12.1 -> 0.13.0; pythonPackages.zigpy-zigate: 0.6.1 -> 0.6.2
-Date: Sat, 24 Oct 2020 14:42:07 +0000
-Message-ID: <101557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.zigpy: 0.22.2 -> 0.26.0, add tests
+Date: Sat, 24 Oct 2020 14:42:08 +0000
+Message-ID: <101557.patch.6315b008797f@nixpkgs.nixlore.dev>
+In-Reply-To: <101557@nixpkgs.nixlore.dev>
+References: <101557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101557/commits/6315b008797fe2fd8d8d44a37008bc5cca77576c
 X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Home Assistant update broke ZHA component by adding a new zigpy module zigpy-znp.
-
-###### Things done
-Init package pythonPackages.zigpy-znp.
-This requires updating zigpy, and the other zigpy python modules.
-
-I have checked to make sure this works on my H-A server.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101557
-base-commit: 0dcd6423cf3ebaaa674422de443a73100ba0e963
+ .../python-modules/zigpy/default.nix          | 46 ++++++++++++++-----
+ 1 file changed, 35 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
+index e85784e51ad4..54f0df340169 100644
+--- a/pkgs/development/python-modules/zigpy/default.nix
++++ b/pkgs/development/python-modules/zigpy/default.nix
+@@ -1,20 +1,44 @@
+-{ stdenv, buildPythonPackage, fetchPypi
+-, aiohttp, crccheck, pycryptodome, pycrypto, voluptuous
+-, pytest, pytest-asyncio, asynctest }:
++{ lib
++, aiohttp
++, asynctest
++, buildPythonPackage
++, crccheck
++, fetchFromGitHub
++, pycrypto
++, pycryptodome
++, pytest-aiohttp
++, pytest-asyncio
++, pytestCheckHook
++, tox
++, voluptuous }:
+ 
+ buildPythonPackage rec {
+   pname = "zigpy";
+-  version = "0.22.2";
++  version = "0.26.0";
+ 
+-  propagatedBuildInputs = [ aiohttp crccheck pycrypto pycryptodome voluptuous ];
+-  checkInputs = [ pytest pytest-asyncio asynctest ];
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "a43129932c6e4af0d2d57542218faf7695e2424ce18a5a8915d016e1303f5e44";
++  src = fetchFromGitHub {
++    owner = "zigpy";
++    repo = "zigpy";
++    rev = version;
++    sha256 = "ba8Ru6RCbFOHhctFtklnrxVD3uEpxF4XDvO5RMgXPBs=";
+   };
+ 
+-  meta = with stdenv.lib; {
++  propagatedBuildInputs = [
++    aiohttp
++    crccheck
++    pycrypto
++    pycryptodome
++    voluptuous
++  ];
++
++  checkInputs = [
++    asynctest
++    pytest-aiohttp
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
+     description = "Library implementing a ZigBee stack";
+     homepage = "https://github.com/zigpy/zigpy";
+     license = licenses.gpl3Plus;
