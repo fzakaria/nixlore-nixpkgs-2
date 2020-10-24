@@ -1,31 +1,37 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "yanganto" <yanganto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stale bot: even more TL;DR
-Date: Sat, 24 Oct 2020 02:19:56 +0000
-Message-ID: <101320.rc511259863@nixpkgs.nixlore.dev>
-In-Reply-To: <101320.rc511209028@nixpkgs.nixlore.dev>
-References: <101320@nixpkgs.nixlore.dev> <101320.rc511209028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-folder2channel: init
+Date: Sat, 24 Oct 2020 02:28:37 +0000
+Message-ID: <101524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101320#discussion_r511259863
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101524
+X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/stale.yml b/.github/stale.yml
-> @@ -1,41 +1,9 @@
-> [...]
-> -    The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-> -
-> -    If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-> -
-> -    Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
-> -
-> -# Comment to post when closing a stale issue. Set to `false` to disable
-> +markComment: inactive 180 days → stale; I will not close. New to stale bot? See [Nixpkgs stale bot info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md).
+add nix-folder2channel script to make the nixpkgs into a channel in developing nix packages.
 
-I'm almost wondering if we shouldn't put anything in the comment but a link to the Markdown doc. Like:
+###### Motivation for this change
+Some developers and I are confusing about make the source code into a channel when developing nix packages.
+It is trival, but friendly for a new developer to contribute on the nix.
+I lack of deep knowledge about nix, and am willing to get any better suggestion and take time to work on this.  
+If you have any comment or suggestion on this script, I am appreciated.
+Fix #14698
 
-```suggestion
-markComment: [Nixpkgs stale bot info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md).
-```
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101524
+base-commit: bfbccde17065cdc9bc7e3844935545a997045314
