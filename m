@@ -1,15 +1,19 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] blugon: fix build on darwin
-Date: Sat, 24 Oct 2020 18:25:31 +0000
-Message-ID: <101523.c716035304@nixpkgs.nixlore.dev>
-In-Reply-To: <101523@nixpkgs.nixlore.dev>
-References: <101523@nixpkgs.nixlore.dev>
+Subject: Re: youtube-dl is broken due to DMCA takedown
+Date: Sat, 24 Oct 2020 18:34:26 +0000
+Message-ID: <101496.c716036469@nixpkgs.nixlore.dev>
+In-Reply-To: <101496@nixpkgs.nixlore.dev>
+References: <101496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101523#issuecomment-716035304
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101496#issuecomment-716036469
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's fair, I guess I was thinking it could work for anyone running sessions in XQuartz, but I don't know how common that workflow is in practice. Disabling darwin seems fine especially if it's not an intended platform, so maybe I should close this and backport platforms.linux + platforms.bsd?
+When there will be a problem that *we* have to handle, we can open an issue (or a PR).
+
+For the time being, nothing differs for us: we are still waiting for upstream for updates, whether they come from GitHub or elsewhere.
+
+We're already fetching from their source tarball download rather than directly from GitHub, and they are now serving downloads from elsewhere. So no need for an issue that would be open "just in case".
