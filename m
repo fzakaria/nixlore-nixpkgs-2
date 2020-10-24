@@ -1,38 +1,38 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchfossil: Depend on cacert
-Date: Sat, 24 Oct 2020 11:21:03 +0000
-Message-ID: <101542.patch.4eb42a4f1d1f@nixpkgs.nixlore.dev>
-In-Reply-To: <101542@nixpkgs.nixlore.dev>
-References: <101542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libreswan: Unbreak the package
+Date: Sat, 24 Oct 2020 11:25:49 +0000
+Message-ID: <101543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101542/commits/4eb42a4f1d1f45d8715775fa38e31946ae95e21c
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101543
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without it, it'll not able to verify SSL certificates, rendering
-it mostly useless
----
- pkgs/build-support/fetchfossil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On current unstable, libreswan compiles but then doesn't run because of an ABI
+change in NSS.
 
-diff --git a/pkgs/build-support/fetchfossil/default.nix b/pkgs/build-support/fetchfossil/default.nix
-index 27933b47178a..3a4876bc5de3 100644
---- a/pkgs/build-support/fetchfossil/default.nix
-+++ b/pkgs/build-support/fetchfossil/default.nix
-@@ -1,11 +1,11 @@
--{stdenv, fossil}:
-+{stdenv, fossil, cacert}:
- 
- {name ? null, url, rev, sha256}:
- 
- stdenv.mkDerivation {
-   name = "fossil-archive" + (if name != null then "-${name}" else "");
-   builder = ./builder.sh;
--  nativeBuildInputs = [fossil];
-+  nativeBuildInputs = [fossil cacert];
- 
-   # Envvar docs are hard to find. A link for the future:
-   # https://www.fossil-scm.org/index.html/doc/trunk/www/env-opts.md
+There is an easy fix which is to land in the next version of libreswan, see
+https://github.com/libreswan/libreswan/issues/334; in the meantime, we can copy
+this fix so that libreswan works again on unstable.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101543
+base-commit: 2bb011032c865109e0fcf14a5982aa314c6997ae
