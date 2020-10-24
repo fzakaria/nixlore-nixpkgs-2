@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gamin: Fix cross compiling issues
-Date: Tue, 20 Oct 2020 19:22:38 +0000
-Message-ID: <96903.merged.1603221758@nixpkgs.nixlore.dev>
-In-Reply-To: <96903@nixpkgs.nixlore.dev>
-References: <96903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] transmission: use freeformType on settings and various fixes
+Date: Sat, 24 Oct 2020 03:25:34 +0000
+Message-ID: <96655.rc511289650@nixpkgs.nixlore.dev>
+In-Reply-To: <96655.rc483055791@nixpkgs.nixlore.dev>
+References: <96655@nixpkgs.nixlore.dev> <96655.rc483055791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96903
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96655#discussion_r511289650
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 507a5e95dae135d22740a1282e5e6096e3e71ed7.
+> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+> @@ -27,45 +32,140 @@ in
+> [...]
+> +          for documentation of settings not explicitely covered by this module.
+>          '';
+> +        default = {};
+> +        type = types.submodule {
+> +          freeformType = with types;
+> +            (attrsOf (nullOr (oneOf [str int bool]))) // {
+> +              description = "setting option";
+> +            };
+
+Nice, I've switched to that, thanks. Note that the formatting is done anyway by `jq` when adding secrets in `ExecStartPre=` and in`transmission-daemon` which overwrites its config.
