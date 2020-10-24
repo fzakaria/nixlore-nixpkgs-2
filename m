@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] birdtray: 1.8.1 -> 1.9.0
-Date: Sat, 24 Oct 2020 18:24:29 +0000
-Message-ID: <101483.c716035175@nixpkgs.nixlore.dev>
-In-Reply-To: <101483@nixpkgs.nixlore.dev>
-References: <101483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radeon-profile: 20190903 -> 20200824
+Date: Sat, 24 Oct 2020 18:24:30 +0000
+Message-ID: <101449.c716035179@nixpkgs.nixlore.dev>
+In-Reply-To: <101449@nixpkgs.nixlore.dev>
+References: <101449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101483#issuecomment-716035175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101449#issuecomment-716035179
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
