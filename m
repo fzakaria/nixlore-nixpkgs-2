@@ -1,47 +1,62 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "quyse" <quyse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos-build-vms: use the driverInteractive attribute instead
-Date: Sat, 24 Oct 2020 20:40:16 +0000
-Message-ID: <101598.patch.d4fb7daafdc6@nixpkgs.nixlore.dev>
-In-Reply-To: <101598@nixpkgs.nixlore.dev>
-References: <101598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctags: fix sha256
+Date: Sat, 24 Oct 2020 20:49:18 +0000
+Message-ID: <101590.c716053261@nixpkgs.nixlore.dev>
+In-Reply-To: <101590@nixpkgs.nixlore.dev>
+References: <101590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101598/commits/d4fb7daafdc694d01befebe7d941bfd729568ccb
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101590#issuecomment-716053261
+X-GitHub-Login: quyse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit aab534b894c60e69199aba4cc57b8b3f8fd1a8c2 & uses the
-driverInteractive attribute for the test driver instead.
+Ok, building the derivation with `nix-build` and using `nix-prefetch-svn` actually return different hashes and store paths.
+nix-build indeed calculates current (pre-PR) hash `0jmbkrmscbl64j71qffcc39x005jrmphx8kirs1g2ws44wil39hf` and `/nix/store/dvrx54bbzkjjrgb14gk6pq4g1j5xy6hw-code-r816`.
+nix-prefetch-svn returns hash `0g9pgnrawf10c26y0xn832skf2ff30scdk3gj12ky0lhg1sa9bfm` and `/nix/store/ix0i60ah9r07vf60l94cgbfd20lg728w-code-r816`.
 
-This has the same effect but removes the extra module in the
-nixos-build-vms code.
----
- .../installer/tools/nixos-build-vms/build-vms.nix        | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+Diffing paths returns (excerpt):
+```diff
+diff -r -U3 /nix/store/dvrx54bbzkjjrgb14gk6pq4g1j5xy6hw-code-r816/Eiffel/external_addressing.e /nix/store/ix0i60ah9r07vf60l94cgbfd20lg728w-code-r816/Eiffel/external_addressing.e
+--- /nix/store/dvrx54bbzkjjrgb14gk6pq4g1j5xy6hw-code-r816/Eiffel/external_addressing.e  1970-01-01 03:00:01.000000000 +0300
++++ /nix/store/ix0i60ah9r07vf60l94cgbfd20lg728w-code-r816/Eiffel/external_addressing.e  1970-01-01 03:00:01.000000000 +0300
+@@ -2,7 +2,7 @@
+ 
+        description: "Compiler-dependent external addressing of objects"
+        revision: "$Revision: 189 $"
+-       date: "$Date: 2002-08-26 03:16:52 +0000 (Mon, 26 Aug 2002) $"
++       date: "$Date: 2002-08-26 07:16:52 +0400 (Mon, 26 Aug 2002) $"
+        copyright: "Copyright 2002 Darren Hiebert and others"
+        license: "Eiffel Forum License, version 1"
+ 
+diff -r -U3 /nix/store/dvrx54bbzkjjrgb14gk6pq4g1j5xy6hw-code-r816/Eiffel/tag_entry.e /nix/store/ix0i60ah9r07vf60l94cgbfd20lg728w-code-r816/Eiffel/tag_entry.e
+--- /nix/store/dvrx54bbzkjjrgb14gk6pq4g1j5xy6hw-code-r816/Eiffel/tag_entry.e    1970-01-01 03:00:01.000000000 +0300
++++ /nix/store/ix0i60ah9r07vf60l94cgbfd20lg728w-code-r816/Eiffel/tag_entry.e    1970-01-01 03:00:01.000000000 +0300
+@@ -2,7 +2,7 @@
+ 
+        description: "Describes a single entry in a tag file."
+        revision: "$Revision: 195 $"
+-       date: "$Date: 2002-08-28 04:49:14 +0000 (Wed, 28 Aug 2002) $"
++       date: "$Date: 2002-08-28 08:49:14 +0400 (Wed, 28 Aug 2002) $"
+        copyright: "Copyright 2002 Darren Hiebert and others"
+        license: "Eiffel Forum License, version 1"
+ 
+diff -r -U3 /nix/store/dvrx54bbzkjjrgb14gk6pq4g1j5xy6hw-code-r816/Eiffel/tag_extension_fields.e /nix/store/ix0i60ah9r07vf60l94cgbfd20lg728w-code-r816/Eiffel/tag_extension_fields.e
+--- /nix/store/dvrx54bbzkjjrgb14gk6pq4g1j5xy6hw-code-r816/Eiffel/tag_extension_fields.e 1970-01-01 03:00:01.000000000 +0300
++++ /nix/store/ix0i60ah9r07vf60l94cgbfd20lg728w-code-r816/Eiffel/tag_extension_fields.e 1970-01-01 03:00:01.000000000 +0300
+@@ -2,7 +2,7 @@
+ 
+        description: "Variable extension fields for tag file entry."
+        revision: "$Revision: 189 $"
+-       date: "$Date: 2002-08-26 03:16:52 +0000 (Mon, 26 Aug 2002) $"
++       date: "$Date: 2002-08-26 07:16:52 +0400 (Mon, 26 Aug 2002) $"
+        copyright: "Copyright 2002 Darren Hiebert and others"
+        license: "Eiffel Forum License, version 1"
 
-diff --git a/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix b/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix
-index 199e5f9206b1..e49ceba24245 100644
---- a/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix
-+++ b/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix
-@@ -6,12 +6,7 @@
- let
-   nodes = builtins.mapAttrs (vm: module: {
-     _file = "${networkExpr}@node-${vm}";
--    imports = [
--      module
--      ({ pkgs, ... }: {
--        virtualisation.qemu.package = pkgs.qemu;
--      })
--    ];
-+    imports = [ module ];
-   }) (import networkExpr);
- in
- 
-@@ -20,4 +15,4 @@ with import ../../../../lib/testing-python.nix {
-   pkgs = import ../../../../.. { inherit system config; };
- };
- 
--(makeTest { inherit nodes; testScript = ""; }).driver
-+(makeTest { inherit nodes; testScript = ""; }).driverInteractive
+... 
+```
+
+So apparently the difference is due to Subversion's keyword substitution of `$Date$`: it uses UTC or local time zone, depending on the tool.
+
+So my PR is invalid, sorry about that.
