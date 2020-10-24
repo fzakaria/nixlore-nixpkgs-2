@@ -1,37 +1,34 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] nixosTests.ferm: fix network timeout
-Date: Sat, 24 Oct 2020 16:19:54 +0000
-Message-ID: <101574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.ferm: fix network timeout
+Date: Sat, 24 Oct 2020 16:19:55 +0000
+Message-ID: <101574.patch.609c2b61b761@nixpkgs.nixlore.dev>
+In-Reply-To: <101574@nixpkgs.nixlore.dev>
+References: <101574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101574/commits/609c2b61b7616a50cb01c84fb98da65067ad293c
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The subtests could start before the server has configured it's IP
+addresses and therefore timeout.
 
-backport of #101258
-
-ZHF: #97479
-
-cc @NixOS/nixos-release-managers
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 253954232ec67e8e8bc974f9c2746a54eaa1e6db)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101574
-base-commit: 7c847c8f9b3bd693422cf7045c421c80691701e7
+ nixos/tests/ferm.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/tests/ferm.nix b/nixos/tests/ferm.nix
+index a73c9ce739cf..112b5f19a7de 100644
+--- a/nixos/tests/ferm.nix
++++ b/nixos/tests/ferm.nix
+@@ -56,6 +56,7 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+       start_all()
+ 
+       client.wait_for_unit("network-online.target")
++      server.wait_for_unit("network-online.target")
+       server.wait_for_unit("ferm.service")
+       server.wait_for_unit("nginx.service")
+       server.wait_until_succeeds("ss -ntl | grep -q 80")
