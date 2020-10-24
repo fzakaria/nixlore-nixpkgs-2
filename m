@@ -1,55 +1,37 @@
-From: "Pamplemousse" <xav.maso@gmail.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] radare2-cutter: Support Python plugins
-Date: Sat, 24 Oct 2020 16:11:52 +0000
-Message-ID: <101571.patch.f9716740ce43@nixpkgs.nixlore.dev>
-In-Reply-To: <101571@nixpkgs.nixlore.dev>
-References: <101571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] nixosTests.certmgr: fix systemd test
+Date: Sat, 24 Oct 2020 16:14:15 +0000
+Message-ID: <101572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101571/commits/f9716740ce434d758e2c2a717ff7464670bed87d
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101572
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Pamplemousse <xav.maso@gmail.com>
----
- .../tools/analysis/radare2/cutter.nix            | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/analysis/radare2/cutter.nix b/pkgs/development/tools/analysis/radare2/cutter.nix
-index d4c554f8ff63..d4a102ac097b 100644
---- a/pkgs/development/tools/analysis/radare2/cutter.nix
-+++ b/pkgs/development/tools/analysis/radare2/cutter.nix
-@@ -30,18 +30,28 @@ mkDerivation rec {
-       --replace "include(lib_radare2.pri)" ""
-   '';
- 
--  nativeBuildInputs = [ qmake pkgconfig ];
--  buildInputs = [ qtbase qtsvg qtwebengine r2-for-cutter python3 wrapQtAppsHook ];
-+  nativeBuildInputs = [ qmake pkgconfig python3 wrapQtAppsHook ];
-+  propagatedBuildInputs = [ python3.pkgs.pyside2 ];
-+  buildInputs = [ qtbase qtsvg qtwebengine r2-for-cutter python3 ];
- 
--  qmakeFlags = [
-+  qmakeFlags = with python3.pkgs; [
-     "CONFIG+=link_pkgconfig"
-     "PKGCONFIG+=r_core"
-     # Leaving this enabled doesn't break build but generates errors
-     # at runtime (to console) about being unable to load needed bits.
-     # Disable until can be looked at.
-     "CUTTER_ENABLE_JUPYTER=false"
-+    # Enable support for Python plugins
-+    "CUTTER_ENABLE_PYTHON=true"
-+    "CUTTER_ENABLE_PYTHON_BINDINGS=true"
-+    "SHIBOKEN_EXTRA_OPTIONS+=-I${r2-for-cutter}/include/libr"
-   ];
- 
-+  preBuild = ''
-+    export NIX_LDFLAGS="$NIX_LDFLAGS $(pkg-config --libs python3-embed)"
-+    qtWrapperArgs+=(--prefix PYTHONPATH : "$PYTHONPATH")
-+  '';
-+
-   enableParallelBuilding = true;
- 
-   meta = with lib; {
+backport of #101260
+
+ZHF: #97479
+
+cc @NixOS/nixos-release-managers
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101572
+base-commit: 89d75bc74391fd5cebf8380f91bafe59178122b9
