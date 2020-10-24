@@ -1,35 +1,47 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "quyse" <quyse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ephemeralpg: 3.0 -> 3.1
-Date: Sat, 24 Oct 2020 19:14:04 +0000
-Message-ID: <101585.patch.62ca5390e880@nixpkgs.nixlore.dev>
-In-Reply-To: <101585@nixpkgs.nixlore.dev>
-References: <101585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-sans: fix revision: remove URL encoding
+Date: Sat, 24 Oct 2020 19:22:14 +0000
+Message-ID: <101586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101585/commits/62ca5390e880cf6740b77883b36f1eaf0c098040
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101586
+X-GitHub-Login: quyse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/ephemeralpg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fix fetching `open-sans` by removing unwanted URL encoding of `rev`.
 
-diff --git a/pkgs/development/tools/database/ephemeralpg/default.nix b/pkgs/development/tools/database/ephemeralpg/default.nix
-index 53f3c1df628d..8fbb6ff789bf 100644
---- a/pkgs/development/tools/database/ephemeralpg/default.nix
-+++ b/pkgs/development/tools/database/ephemeralpg/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, fetchurl, postgresql, getopt, makeWrapper }:
- stdenv.mkDerivation rec {
-   pname = "ephemeralpg";
--  version = "3.0";
-+  version = "3.1";
-   src = fetchurl {
-     url = "http://ephemeralpg.org/code/${pname}-${version}.tar.gz";
--    sha256 = "1j0g7g114ma7y7sadbng5p1ss1zsm9zpicm77qspym6565733vvh";
-+    sha256 = "1ap22ki8yz6agd0qybcjgs4b9izw1rwwcgpxn3jah2ccfyax34s6";
-   };
-   buildInputs = [ makeWrapper ];
-   installPhase = ''
+###### Motivation for this change
+
+Currently `fetchFromGitLab` call in `open-sans` package fails. Apparently `fetchFromGitLab` doesn't need `rev` to be pre-URL-encoded anymore. I don't know if it ever did. With current `master`, building `open-sans` results in the following error (note revision in the final URL is double-encoded):
+```bash
+# nix-build -A open-sans --no-link --check
+checking outputs of '/nix/store/4d4jcvhgwp896g71anr9jb3kwlin1zj7-open-sans-1.11.drv'...
+
+trying https://salsa.debian.org/api/v4/projects/fonts-team%2Ffonts-open-sans/repository/archive.tar.gz?sha=debian%252F1.11-1
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404
+error: cannot download open-sans-1.11 from any mirror
+builder for '/nix/store/4d4jcvhgwp896g71anr9jb3kwlin1zj7-open-sans-1.11.drv' failed with exit code 1
+error: build of '/nix/store/4d4jcvhgwp896g71anr9jb3kwlin1zj7-open-sans-1.11.drv' failed
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101586
+base-commit: 002c63433929e1eb115a5e64d77f1d344b59c8f4
