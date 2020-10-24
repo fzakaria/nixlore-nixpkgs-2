@@ -1,26 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.imutils: refactor
-Date: Sat, 24 Oct 2020 00:10:25 +0000
-Message-ID: <101513.rc511203782@nixpkgs.nixlore.dev>
-In-Reply-To: <101513.patch.2f19a83ca71b@nixpkgs.nixlore.dev>
-References: <101513@nixpkgs.nixlore.dev> <101513.patch.2f19a83ca71b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] GNOME polishing from Q.A findings
+Date: Sat, 24 Oct 2020 00:23:01 +0000
+Message-ID: <101516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101513#discussion_r511203782
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101516
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/imutils/default.nix b/pkgs/development/python-modules/imutils/default.nix
-> @@ -2,8 +2,14 @@
->  , buildPythonPackage
->  , fetchPypi
->  , opencv3
-> +, opencv4
-> +, withOpenCV3 ? false
-> +, withOpenCV4 ? true
+###### Motivation for this change
+Some stuff I thought to fixup when rereading https://github.com/NixOS/nixpkgs/issues/99648
 
-I think we should choose one or other.
+Especially the thing about allowing DE modules to register a flatpak GUI that will be installed automatically.
+Though, it's of question if there should be an option to disable that?
 
-If there is a compelling use case, we should just have one flag to toggle to the non-default case. And just have the default case use opencv4
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101516
+base-commit: 7ecdf141d2cac7ead207c0d0a65613a4dc8463d8
