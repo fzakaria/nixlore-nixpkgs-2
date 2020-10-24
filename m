@@ -1,39 +1,34 @@
-From: "Ingo Blechschmidt" <iblech@speicherleck.de>
+From: "Ingo Blechschmidt" <iblech@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libreswan: Unbreak the package
-Date: Sat, 24 Oct 2020 11:25:50 +0000
-Message-ID: <101543.patch.975db4fb866a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libreswan: remove darwin from list of supported platforms
+Date: Sat, 24 Oct 2020 11:25:51 +0000
+Message-ID: <101543.patch.eff847932aad@nixpkgs.nixlore.dev>
 In-Reply-To: <101543@nixpkgs.nixlore.dev>
 References: <101543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101543/commits/975db4fb866ab8cd4976dc95fa310cadbc4a9735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101543/commits/eff847932aada7fcf6d4dd374a6ceaf09b9659dc
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On current unstable, libreswan compiles but then doesn't run because of an ABI
-change in NSS.
-
-There is an easy fix which is to land in the next version of libreswan, see
-https://github.com/libreswan/libreswan/issues/334; in the meantime, we can copy
-this fix so that libreswan works again on unstable.
+See discussion at https://github.com/NixOS/nixpkgs/pull/101543. Currently,
+this build depends on iproute2 which is not available on darwin. This might be
+fixed in the future by employing iproute2mac.
 ---
- pkgs/tools/networking/libreswan/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/tools/networking/libreswan/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/libreswan/default.nix b/pkgs/tools/networking/libreswan/default.nix
-index 3e7719c40d41..630459f93a9a 100644
+index 630459f93a9a..7e6f2c475ca5 100644
 --- a/pkgs/tools/networking/libreswan/default.nix
 +++ b/pkgs/tools/networking/libreswan/default.nix
-@@ -29,6 +29,10 @@ stdenv.mkDerivation rec {
-     "-Wno-error=format-truncation"
-     "-Wno-error=pointer-compare"
-     "-Wno-error=stringop-truncation"
-+    # The following flag allows libreswan v3.32 to work with NSS 3.22, see
-+    # https://github.com/libreswan/libreswan/issues/334.
-+    # This flag should not be needed for libreswan v3.33 (which is not yet released).
-+    "-DNSS_PKCS11_2_0_COMPAT=1"
-   ];
- 
-   nativeBuildInputs = [ makeWrapper pkgconfig ];
+@@ -86,7 +86,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     homepage = "https://libreswan.org";
+     description = "A free software implementation of the VPN protocol based on IPSec and the Internet Key Exchange";
+-    platforms = platforms.linux ++ platforms.darwin ++ platforms.freebsd;
++    platforms = platforms.linux ++ platforms.freebsd;
+     license = licenses.gpl2;
+     maintainers = [ maintainers.afranchuk ];
+   };
