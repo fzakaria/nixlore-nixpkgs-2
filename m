@@ -1,26 +1,26 @@
 From: "Matt Votava" <mvnetbiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.zigpy-xbee: 0.12.1 -> 0.13.0, add tests
-Date: Sat, 24 Oct 2020 14:42:10 +0000
-Message-ID: <101557.patch.871aee2f91e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.zigpy-zigate: 0.6.1 -> 0.6.2, add tests
+Date: Sat, 24 Oct 2020 14:42:11 +0000
+Message-ID: <101557.patch.b9a82c26a3c5@nixpkgs.nixlore.dev>
 In-Reply-To: <101557@nixpkgs.nixlore.dev>
 References: <101557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101557/commits/871aee2f91e9089ed38d1b5e0306dca6b4831cab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101557/commits/b9a82c26a3c5674923bca8283e184fd0cbb852ca
 X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zigpy-xbee/default.nix     | 44 ++++++++++++++-----
- 1 file changed, 33 insertions(+), 11 deletions(-)
+ .../python-modules/zigpy-zigate/default.nix   | 46 ++++++++++++++-----
+ 1 file changed, 34 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy-xbee/default.nix b/pkgs/development/python-modules/zigpy-xbee/default.nix
-index 702666448018..697ae5bb92d3 100644
---- a/pkgs/development/python-modules/zigpy-xbee/default.nix
-+++ b/pkgs/development/python-modules/zigpy-xbee/default.nix
-@@ -1,20 +1,42 @@
+diff --git a/pkgs/development/python-modules/zigpy-zigate/default.nix b/pkgs/development/python-modules/zigpy-zigate/default.nix
+index 43f291841ffc..a906ff4f4195 100644
+--- a/pkgs/development/python-modules/zigpy-zigate/default.nix
++++ b/pkgs/development/python-modules/zigpy-zigate/default.nix
+@@ -1,22 +1,44 @@
 -{ stdenv, buildPythonPackage, fetchPypi
 -, pyserial, pyserial-asyncio, zigpy
 -, pytest }:
@@ -36,9 +36,9 @@ index 702666448018..697ae5bb92d3 100644
 +, zigpy }:
  
  buildPythonPackage rec {
-   pname = "zigpy-xbee";
--  version = "0.12.1";
-+  version = "0.13.0";
+   pname = "zigpy-zigate";
+-  version = "0.6.1";
++  version = "0.6.2";
 +  # https://github.com/Martiusweb/asynctest/issues/152
 +  # broken by upstream python bug with asynctest and
 +  # is used exclusively by home-assistant with python 3.8
@@ -49,12 +49,12 @@ index 702666448018..697ae5bb92d3 100644
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "09488hl27qjv8shw38iiyzvzwcjkc0k4n00l2bfn1ac443xzw0vh";
+-    sha256 = "0xxqv65drrr96b9ncwsx9ayd369lpwimj1jjb0d7j6l9lil0wmf5";
 +  src = fetchFromGitHub {
 +    owner = "zigpy";
-+    repo = "zigpy-xbee";
++    repo = "zigpy-zigate";
 +    rev = version;
-+    sha256 = "Krdqb9bYKwUC2cdNppB2+tLwWjzmzIHhXnQ1KRduofU=";
++    sha256 = "EV6DV+BytUcPMtzYVKDnq/Uv2efg3stjL5uVlL62II4=";
    };
  
 -  meta = with stdenv.lib; {
@@ -71,6 +71,9 @@ index 702666448018..697ae5bb92d3 100644
 +  ];
 +
 +  meta = with lib; {
-     description = "A library which communicates with XBee radios for zigpy";
-     homepage = "http://github.com/zigpy/zigpy-xbee";
+     description = "A library which communicates with ZiGate radios for zigpy";
+-    homepage = "http://github.com/doudz/zigpy-zigate";
++    homepage = "https://github.com/zigpy/zigpy-zigate";
      license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ etu mvnetbiz ];
+     platforms = platforms.linux;
