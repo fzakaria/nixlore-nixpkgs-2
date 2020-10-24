@@ -1,12 +1,12 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] gnome3.gnome-software: do not depend on full sysprof
-Date: Sat, 24 Oct 2020 04:14:14 +0000
-Message-ID: <101528.patch.932c4df710fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] gnome3.mutter: do not depend on full sysprof
+Date: Sat, 24 Oct 2020 04:14:15 +0000
+Message-ID: <101528.patch.56b944156340@nixpkgs.nixlore.dev>
 In-Reply-To: <101528@nixpkgs.nixlore.dev>
 References: <101528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101528/commits/932c4df710fbcfe56505b3b17e10db7e7e6dd48e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101528/commits/56b944156340a6e1967143887165f2119ebd17bb
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 It just wants libsysprof-capture.
 ---
- pkgs/desktops/gnome-3/core/gnome-software/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/core/mutter/3.34/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/mutter/default.nix      | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-software/default.nix b/pkgs/desktops/gnome-3/core/gnome-software/default.nix
-index c83f3e3268e0..71744ab84a3c 100644
---- a/pkgs/desktops/gnome-3/core/gnome-software/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-software/default.nix
-@@ -2,7 +2,7 @@
- , glib, appstream-glib, libsoup, polkit, isocodes, gspell, libxslt, gobject-introspection, flatpak, fwupd
- , gtk3, gsettings-desktop-schemas, gnome-desktop, libxmlb, gnome-online-accounts
- , json-glib, libsecret, valgrind-light, docbook_xsl, docbook_xml_dtd_42, docbook_xml_dtd_43, gtk-doc, desktop-file-utils
--, sysprof }:
-+, libsysprof-capture }:
- 
- let
- 
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-     gtk3 glib packagekit appstream-glib libsoup
-     gsettings-desktop-schemas gnome-desktop
-     gspell json-glib libsecret ostree
--    polkit flatpak libxmlb gnome-online-accounts sysprof
-+    polkit flatpak libxmlb gnome-online-accounts libsysprof-capture
-   ] ++ stdenv.lib.optionals withFwupd [
-     fwupd
-   ];
+diff --git a/pkgs/desktops/gnome-3/core/mutter/3.34/default.nix b/pkgs/desktops/gnome-3/core/mutter/3.34/default.nix
+index 6afded766716..0581695d288a 100644
+--- a/pkgs/desktops/gnome-3/core/mutter/3.34/default.nix
++++ b/pkgs/desktops/gnome-3/core/mutter/3.34/default.nix
+@@ -35,7 +35,7 @@
+ , xorgserver
+ , python3
+ , wrapGAppsHook
+-, sysprof
++, libsysprof-capture
+ , desktop-file-utils
+ , libcap_ng
+ , egl-wayland
+@@ -96,7 +96,7 @@ stdenv.mkDerivation rec {
+     libxkbfile
+     pango
+     pipewire_0_2 # TODO: backport pipewire 0.3 support
+-    sysprof
++    libsysprof-capture
+     upower
+     xkeyboard_config
+     xwayland
+diff --git a/pkgs/desktops/gnome-3/core/mutter/default.nix b/pkgs/desktops/gnome-3/core/mutter/default.nix
+index 35d2822e8fb0..f57bb4812ce5 100644
+--- a/pkgs/desktops/gnome-3/core/mutter/default.nix
++++ b/pkgs/desktops/gnome-3/core/mutter/default.nix
+@@ -32,7 +32,7 @@
+ , xorgserver
+ , python3
+ , wrapGAppsHook
+-, sysprof
++, libsysprof-capture
+ , desktop-file-utils
+ , libcap_ng
+ , egl-wayland
+@@ -110,7 +110,7 @@ let self = stdenv.mkDerivation rec {
+     libxkbfile
+     pango
+     pipewire
+-    sysprof
++    libsysprof-capture
+     xkeyboard_config
+     xwayland
+     wayland-protocols
