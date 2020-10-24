@@ -1,21 +1,21 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "moben" <moben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_zen: 5.8.13 -> 5.9.3
-Date: Sat, 24 Oct 2020 14:27:20 +0000
-Message-ID: <100645.rc511470868@nixpkgs.nixlore.dev>
-In-Reply-To: <100645.rc511456201@nixpkgs.nixlore.dev>
-References: <100645@nixpkgs.nixlore.dev> <100645.rc511456201@nixpkgs.nixlore.dev>
+Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
+Date: Sat, 24 Oct 2020 14:43:30 +0000
+Message-ID: <100655.c715924914@nixpkgs.nixlore.dev>
+In-Reply-To: <100655@nixpkgs.nixlore.dev>
+References: <100655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100645#discussion_r511470868
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-715924914
+X-GitHub-Login: moben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
-> @@ -12,12 +12,12 @@ buildLinux (args // {
->      owner = "zen-kernel";
->      repo = "zen-kernel";
->      rev = "v${version}-zen1";
+Progress:
 
-Yup, it works on -zen2
+The error above is from running the actual `proton` script. As an test, I replaced it with a bash script, which results in bash failing to find `libtinfo.so.6`. The interesting part here is that the NixOS bash doesn't link against that but the one in soldier does.
+
+So binaries are run from the runtime but the libraries aren't present.
+
+Edit: `/lib64/ld-linux-x86-64.so.2` is the one from the host. I think it's likely that this is due to the "reverse usrmerge", as @smcv suspected, as pressure-vessel mounts `/usr` but the binaries still hardcode `/lib64`. I think it makes sense to see if that can be switched in the NixOS wrapper for steam because it's unlikely that the binaries will change as the runtime is debian-based if I understand correctly.
