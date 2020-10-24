@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/powerdns: use upstream systemd unit
-Date: Sat, 24 Oct 2020 22:47:44 +0000
-Message-ID: <100063.merged.1603579664@nixpkgs.nixlore.dev>
-In-Reply-To: <100063@nixpkgs.nixlore.dev>
-References: <100063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-xmpp-alerts: 0.4.2 -> 0.5.1; apply RFC 42
+Date: Sat, 24 Oct 2020 22:50:41 +0000
+Message-ID: <100274.c716065355@nixpkgs.nixlore.dev>
+In-Reply-To: <100274@nixpkgs.nixlore.dev>
+References: <100274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100063
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100274#issuecomment-716065355
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a160fa008d586b322e4eb0931557578bf696e8a9.
+While we are waiting for upstream and/or the required fixes you can probably start adding a nixos module based on https://github.com/andir/infra/blob/e078bda5b9dafbfff2216a8e9131ce180196c362/config/servers/mon/xmpp-alerts.nix.
