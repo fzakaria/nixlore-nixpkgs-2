@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fava: 1.15 -> 1.16
-Date: Sun, 25 Oct 2020 02:34:34 +0000
-Message-ID: <101613.r516319984@nixpkgs.nixlore.dev>
-In-Reply-To: <101613@nixpkgs.nixlore.dev>
-References: <101613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kind: 0.8.1 -> 0.9.0
+Date: Sun, 25 Oct 2020 02:50:30 +0000
+Message-ID: <101577.merged.1603594230@nixpkgs.nixlore.dev>
+In-Reply-To: <101577@nixpkgs.nixlore.dev>
+References: <101577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101613#pullrequestreview-516319984
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101577
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Build on darwin:
-
-Result of `nixpkgs-review pr 101613` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- fava
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as b37c1985a62ef9c1ea9fe0aba0029b8340b782a1.
