@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.awkward1: 0.2.35 -> 0.2.38
-Date: Sun, 25 Oct 2020 09:10:43 +0000
-Message-ID: <101636.patch.841886bb12c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.aws-adfs: 1.24.4 -> 1.24.5
+Date: Sun, 25 Oct 2020 09:10:44 +0000
+Message-ID: <101636.patch.8c872d656716@nixpkgs.nixlore.dev>
 In-Reply-To: <101636@nixpkgs.nixlore.dev>
 References: <101636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/841886bb12c638cb7be664807fb9be700c275775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/8c872d6567167a9c98387e9ae415ac368dd7ed7e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/awkward1/default.nix | 4 ++--
+ pkgs/development/python-modules/aws-adfs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/awkward1/default.nix b/pkgs/development/python-modules/awkward1/default.nix
-index 927d620948ca..591035461857 100644
---- a/pkgs/development/python-modules/awkward1/default.nix
-+++ b/pkgs/development/python-modules/awkward1/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/aws-adfs/default.nix b/pkgs/development/python-modules/aws-adfs/default.nix
+index cb014896d294..ce4c6f789263 100644
+--- a/pkgs/development/python-modules/aws-adfs/default.nix
++++ b/pkgs/development/python-modules/aws-adfs/default.nix
+@@ -4,12 +4,12 @@
  
  buildPythonPackage rec {
-   pname = "awkward1";
--  version = "0.2.35";
-+  version = "0.2.38";
+   pname = "aws-adfs";
+-  version = "1.24.4";
++  version = "1.24.5";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "563868f0f2d0cb398ce3616ee3f9734cc68cee9a612d35cab830ec5c728f1474";
-+    sha256 = "f25db4920677029a92e92b994f1056902724b6a947549254c1446bdc6e388671";
+-    sha256 = "601b056fa8ba4b615289def3b1aa49aa58f1f4aa6b89f3cf7cf1e0aee9f2291c";
++    sha256 = "6a78bd31477ea9988166215ae86abcbfe1413bee20373ecdf0dd170b7290db55";
    };
  
-   nativeBuildInputs = [ cmake ];
+   # Relax version constraint
