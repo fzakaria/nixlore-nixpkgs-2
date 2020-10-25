@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python3Packages.atlassian-python-api: 1.17.5 -> 1.17.6
-Date: Sun, 25 Oct 2020 09:10:42 +0000
-Message-ID: <101636.patch.a77a6a9bd75f@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python3Packages.awkward1: 0.2.35 -> 0.2.38
+Date: Sun, 25 Oct 2020 09:10:43 +0000
+Message-ID: <101636.patch.841886bb12c6@nixpkgs.nixlore.dev>
 In-Reply-To: <101636@nixpkgs.nixlore.dev>
 References: <101636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/a77a6a9bd75fa34e40e3f36d73357762702411ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/841886bb12c638cb7be664807fb9be700c275775
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/atlassian-python-api/default.nix           | 4 ++--
+ pkgs/development/python-modules/awkward1/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/atlassian-python-api/default.nix b/pkgs/development/python-modules/atlassian-python-api/default.nix
-index 5161f85a4c10..8942b5e59130 100755
---- a/pkgs/development/python-modules/atlassian-python-api/default.nix
-+++ b/pkgs/development/python-modules/atlassian-python-api/default.nix
-@@ -16,11 +16,11 @@
+diff --git a/pkgs/development/python-modules/awkward1/default.nix b/pkgs/development/python-modules/awkward1/default.nix
+index 927d620948ca..591035461857 100644
+--- a/pkgs/development/python-modules/awkward1/default.nix
++++ b/pkgs/development/python-modules/awkward1/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "atlassian-python-api";
--  version = "1.17.5";
-+  version = "1.17.6";
+   pname = "awkward1";
+-  version = "0.2.35";
++  version = "0.2.38";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "cbd7941fa7e1eb6f63e12724277894350298745480297658da912e07234314cc";
-+    sha256 = "c54ebb385eeb18c6275091687ad1f21e5e91613b6aca31b6727e880a678d16c2";
+-    sha256 = "563868f0f2d0cb398ce3616ee3f9734cc68cee9a612d35cab830ec5c728f1474";
++    sha256 = "f25db4920677029a92e92b994f1056902724b6a947549254c1446bdc6e388671";
    };
  
-   checkInputs = [ pytestrunner pytest ];
+   nativeBuildInputs = [ cmake ];
