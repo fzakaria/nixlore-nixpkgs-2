@@ -1,19 +1,19 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdesktop: 2.3.0 -> 2.4.3 and enable webrtc
-Date: Sun, 25 Oct 2020 18:26:11 +0000
-Message-ID: <100450.c716190166@nixpkgs.nixlore.dev>
-In-Reply-To: <100450@nixpkgs.nixlore.dev>
-References: <100450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noaa-apt: 1.2.0 -> 1.3.0
+Date: Sun, 25 Oct 2020 19:11:34 +0000
+Message-ID: <100510.r516388678@nixpkgs.nixlore.dev>
+In-Reply-To: <100510@nixpkgs.nixlore.dev>
+References: <100510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100450#issuecomment-716190166
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100510#pullrequestreview-516388678
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@volth 
-> 2.4.3 segfaults in 5-10 minutes after start :(
+Approved.
 
-More information like nixpkgs git revision and stderr output?
-I use it every day but never see it crashes.
+Works on darwin too. LGTM
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
