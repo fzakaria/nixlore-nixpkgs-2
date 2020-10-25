@@ -1,30 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "utsl42" <utsl42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.diagrams: init at 0.17.0
-Date: Sun, 25 Oct 2020 15:13:04 +0000
-Message-ID: <101533.r516368396@nixpkgs.nixlore.dev>
-In-Reply-To: <101533@nixpkgs.nixlore.dev>
-References: <101533@nixpkgs.nixlore.dev>
+Subject: Re: ld.gold crashes or produces broken executables
+Date: Sun, 25 Oct 2020 15:15:41 +0000
+Message-ID: <101490.c716164199@nixpkgs.nixlore.dev>
+In-Reply-To: <101490@nixpkgs.nixlore.dev>
+References: <101490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101533#pullrequestreview-516368396
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101490#issuecomment-716164199
+X-GitHub-Login: utsl42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+The reason for the difference between VM's and bare metal is that the bare metal machines are on ZFS, which doesn't support `fallocate`.
 
-That looks pretty good already. 
-
-It is customary for python packages to get the `checkPhase` running. Currently no tests are being found, even though upstream has tests. This is because the PyPi Package doesn't include any.
-
-```
-----------------------------------------------------------------------
-Ran 0 tests in 0.001s
-```
-
-Also the default `checkPhase` might not work for this package. To find out how the test suite is run it is usually helpful to check how their CI is set up.
-
-https://github.com/mingrammer/diagrams/blob/master/.github/workflows/test.yml#L35
-
-Please try and get the tests running.
+It appears that the fix in https://sourceware.org/bugzilla/show_bug.cgi?id=22540 is not working for some reason on Musl.
