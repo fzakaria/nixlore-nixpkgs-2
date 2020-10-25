@@ -1,36 +1,47 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xkeyboard-config: 2.27 -> 2.31
-Date: Sun, 25 Oct 2020 21:26:34 +0000
-Message-ID: <101695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xkeyboard-config: 2.27 -> 2.31
+Date: Sun, 25 Oct 2020 21:26:35 +0000
+Message-ID: <101695.patch.3cf12aa9c601@nixpkgs.nixlore.dev>
+In-Reply-To: <101695@nixpkgs.nixlore.dev>
+References: <101695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101695/commits/3cf12aa9c601514be923a5a1b5f5d1675a585c5d
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-upstream minor version. New layouts, e. g. French AFNOR Azerty
-
-###### Things done
-
-Functionally tested on one of my workstations w/ gnome3 and x11.extra-layouts.
-
-Targeted staging because there are a lot of transitive referers
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101695
-base-commit: 8be875622e9189cba2a17de66cf1fa3591b16d79
+ pkgs/servers/x11/xorg/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 81ce111ecacc..37858983220f 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -2522,16 +2522,19 @@ lib.makeScope newScope (self: with self; {
+     meta.platforms = stdenv.lib.platforms.unix;
+   }) {};
+ 
+-  xkeyboardconfig = callPackage ({ stdenv, pkgconfig, fetchurl, libX11, xorgproto }: stdenv.mkDerivation {
+-    name = "xkeyboard-config-2.27";
++  xkeyboardconfig = callPackage ({ stdenv, python3, pkgconfig, fetchurl, libX11, xorgproto }: stdenv.mkDerivation {
++    name = "xkeyboard-config-2.31";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = "mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.27.tar.bz2";
+-      sha256 = "07wh443lhwv1j0q6xnxnji7f7ahh7xphxj90fv02cdd6zv4aw3b9";
++      url = "mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.31.tar.bz2";
++      sha256 = "18xddaxh83zm698syh50w983jg6b7b8zgv0dfaf7ha485hgihi6s";
+     };
+     hardeningDisable = [ "bindnow" "relro" ];
+-    nativeBuildInputs = [ pkgconfig ];
++    nativeBuildInputs = [ pkgconfig python3 ];
+     buildInputs = [ libX11 xorgproto ];
++    prePatch = ''
++      patchShebangs rules/merge.py
++    '';
+     meta.platforms = stdenv.lib.platforms.unix;
+   }) {};
+ 
