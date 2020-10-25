@@ -1,42 +1,33 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.feedparser: run tests at build time
-Date: Sun, 25 Oct 2020 08:50:29 +0000
-Message-ID: <101635.patch.9aea33faeed4@nixpkgs.nixlore.dev>
-In-Reply-To: <101635@nixpkgs.nixlore.dev>
-References: <101635@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Python packages set: patch updates
+Date: Sun, 25 Oct 2020 09:10:33 +0000
+Message-ID: <101636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101635/commits/9aea33faeed4bde0b251f4b4a03589c81932238f
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally we would use tox, but upstream doesn't seem to include tox.ini
-in their sdist at the moment.
----
- pkgs/development/python-modules/feedparser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+```
+$ maintainers/scripts/update-python-libraries --use-pkgs-prefix --commit --target=patch pkgs/development/python-modules/**/*.nix
+```
+###### Things done
 
-diff --git a/pkgs/development/python-modules/feedparser/default.nix b/pkgs/development/python-modules/feedparser/default.nix
-index 68236f007aa6..1fd2af562f3f 100644
---- a/pkgs/development/python-modules/feedparser/default.nix
-+++ b/pkgs/development/python-modules/feedparser/default.nix
-@@ -3,6 +3,7 @@
- , fetchPypi
- , isPy3k
- , sgmllib3k
-+, tox
- }:
- 
- buildPythonPackage rec {
-@@ -18,8 +19,7 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ sgmllib3k ];
- 
--  # lots of networking failures
--  doCheck = false;
-+  checkPhase = "python tests/runtests.py";
- 
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/kurtmckee/feedparser";
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101636
+base-commit: 372f32f009497c98446530e37f567e0b252108a8
