@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-cbindgen: 0.14.4 -> 0.15.0
-Date: Sun, 25 Oct 2020 18:28:45 +0000
-Message-ID: <101326.c716190553@nixpkgs.nixlore.dev>
-In-Reply-To: <101326@nixpkgs.nixlore.dev>
-References: <101326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xournalpp: 1.0.18 -> 1.0.19
+Date: Sun, 25 Oct 2020 18:34:21 +0000
+Message-ID: <101294.merged.1603650861@nixpkgs.nixlore.dev>
+In-Reply-To: <101294@nixpkgs.nixlore.dev>
+References: <101294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101326#issuecomment-716190553
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101294
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Luckily I have a few log instances for the very same derivation (logs downloaded from those Hydra.nixos.org links), so for reference here's one: [45aby83kdjlsphifd91zwbns52k87vrq-firefox-esr-unwrapped-78.4.0esr.log](https://github.com/NixOS/nixpkgs/files/5435633/45aby83kdjlsphifd91zwbns52k87vrq-firefox-esr-unwrapped-78.4.0esr.log)
+Merged into master as d2a28d3b38ece08992a892c8d4b1dcb45bc2588a.
