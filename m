@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.amazon_kclpy: 1.5.0 -> 1.5.1
-Date: Sun, 25 Oct 2020 09:10:38 +0000
-Message-ID: <101636.patch.6a9d91dc358a@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python3Packages.amply: 0.1.2 -> 0.1.4
+Date: Sun, 25 Oct 2020 09:10:39 +0000
+Message-ID: <101636.patch.495f158b29e7@nixpkgs.nixlore.dev>
 In-Reply-To: <101636@nixpkgs.nixlore.dev>
 References: <101636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/6a9d91dc358aa09674b9f64269bb62ae9215f9b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/495f158b29e7549483902c9ea47cd1662b17ac25
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/amazon_kclpy/default.nix | 4 ++--
+ pkgs/development/python-modules/amply/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/amazon_kclpy/default.nix b/pkgs/development/python-modules/amazon_kclpy/default.nix
-index f18b5e59e34f..47a62cd2afce 100644
---- a/pkgs/development/python-modules/amazon_kclpy/default.nix
-+++ b/pkgs/development/python-modules/amazon_kclpy/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/amply/default.nix b/pkgs/development/python-modules/amply/default.nix
+index e0e9100f7924..ddb75d592b81 100644
+--- a/pkgs/development/python-modules/amply/default.nix
++++ b/pkgs/development/python-modules/amply/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "amazon_kclpy";
--  version = "1.5.0";
-+  version = "1.5.1";
+   pname = "amply";
+-  version = "0.1.2";
++  version = "0.1.4";
  
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "amazon-kinesis-client-python";
-     rev = "v${version}";
--    sha256 = "1qg86y9172gm5592ja7lr6w7kfnx668j99bf3ijklpk5yshxwr9m";
-+    sha256 = "0jjqh9hq0hx2wr7wlqjr6cixpygragwlk4pz7rkqg2gkbhazmnq3";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1j2dqdz1y1nbyw33qq89v0f5rkmqfbga72d9hax909vpcapm6pbf";
++    sha256 = "cb12dcb49d16b168c02be128a1527ecde50211e4bd94af76ff4e67707f5a2d38";
    };
  
-   # argparse is just required for python2.6
+   buildInputs = [ setuptools_scm ];
