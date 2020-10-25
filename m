@@ -1,38 +1,37 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `nixos-rebuild build --flake` and `nixos-rebuild build --flake .` produce different results
-Date: Sun, 25 Oct 2020 04:51:29 +0000
-Message-ID: <101648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-bin: fix update.nix freezing
+Date: Sun, 25 Oct 2020 04:52:00 +0000
+Message-ID: <101624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101648
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101624
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+For some reason,  `update.nix` freeze at `echo "$shasums"`. https://github.com/NixOS/nixpkgs/pull/98338#issuecomment-716070078
 
-**Steps To Reproduce**
+This fix the issue but I don't know why.
 
-```
-❯ nixos-rebuild build --flake
-❯ echo $?
-1
-# no idea what happened, but it wasn't good
-```
+cc: @andir, @stigtsp, @Atemu
 
-```
-❯ nixos-rebuild build --flake .                               
-building the system configuration...
-error: --- Error --------------------------------------------------------------------------------------------------------- nix
-flake 'git+file:///home/cole/code/nixos-flake-example?ref=master&rev=72f39dbc313b395437e892f722d270a50e9c995b' does not provide attribute 'packages.x86_64-linux.nixosConfigurations."slynux".config.system.build.toplevel', 'legacyPackages.x86_64-linux.nixosConfigurations."slynux".config.system.build.toplevel' or 'nixosConfigurations."slynux".config.system.build.toplevel'
-```
+###### Motivation for this change
 
-**Expected behavior**
+###### Things done
 
-I expected them to do the same thing, or the former to throw an error.
-
-`nix (Nix) 3.0pre20200829_f156513`
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/101648
+GitHub: https://github.com/NixOS/nixpkgs/pull/101624
+base-commit: 605b1ecb0cd19048615f7d8b5dc7015303a13f28
