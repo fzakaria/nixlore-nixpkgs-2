@@ -1,32 +1,56 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav M" <dywedir@gra.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slurp: 1.2.0 -> 1.3.0
-Date: Sun, 25 Oct 2020 09:23:26 +0000
-Message-ID: <101638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slurp: 1.2.0 -> 1.3.0
+Date: Sun, 25 Oct 2020 09:23:27 +0000
+Message-ID: <101638.patch.2f74dff8664b@nixpkgs.nixlore.dev>
+In-Reply-To: <101638@nixpkgs.nixlore.dev>
+References: <101638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101638/commits/2f74dff8664b0258c34abb9ab9037dfa8c3bf8fa
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Changelog](https://github.com/emersion/slurp/compare/v1.2.0...v1.3.0)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101638
-base-commit: 8e17389a56530f6f55812b2beb7447d2a753aae7
+ pkgs/tools/misc/slurp/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/misc/slurp/default.nix b/pkgs/tools/misc/slurp/default.nix
+index dbec2324674b..bdbea7367b81 100644
+--- a/pkgs/tools/misc/slurp/default.nix
++++ b/pkgs/tools/misc/slurp/default.nix
+@@ -1,27 +1,28 @@
+-{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig
+-, cairo, wayland, wayland-protocols
++{ stdenv, fetchFromGitHub, meson, ninja, pkg-config
++, cairo, libxkbcommon, wayland, wayland-protocols
+ , buildDocs ? true, scdoc
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "slurp";
+-  version = "1.2.0";
++  version = "1.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "emersion";
+     repo = "slurp";
+     rev = "v${version}";
+-    sha256 = "0580m6kaiilgsrcj608r837r37sl6a25y7w21p7d6ij20fs3gvg1";
++    sha256 = "191yjn909dax8z66ks58wjadrycpbwryirkfjcy99dhq7dijg9fh";
+   };
+ 
+   nativeBuildInputs = [
+     meson
+     ninja
+-    pkgconfig
++    pkg-config
+   ] ++ stdenv.lib.optional buildDocs scdoc;
+ 
+   buildInputs = [
+     cairo
++    libxkbcommon
+     wayland
+     wayland-protocols
+   ];
