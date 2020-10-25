@@ -1,15 +1,27 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/acme: 20.03 -> 20.09 regression with opensmtpd
-Date: Sun, 25 Oct 2020 13:47:45 +0000
-Message-ID: <101389.c716151267@nixpkgs.nixlore.dev>
-In-Reply-To: <101389@nixpkgs.nixlore.dev>
-References: <101389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vscode-extensions.vadimcn.vscode-lldb: 1.5.3 -> 1.6.1 and refactor
+Date: Sun, 25 Oct 2020 14:15:15 +0000
+Message-ID: <101179.rc511602561@nixpkgs.nixlore.dev>
+In-Reply-To: <101179.patch.f3022889189d@nixpkgs.nixlore.dev>
+References: <101179@nixpkgs.nixlore.dev> <101179.patch.f3022889189d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101389#issuecomment-716151267
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101179#discussion_r511602561
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that copying to another directory seems to work for me. Thanks!
+> diff --git a/pkgs/misc/vscode-extensions/vscode-lldb/build-deps/package.json b/pkgs/misc/vscode-extensions/vscode-lldb/build-deps/package.json
+> @@ -1,24 +1,25 @@
+> [...]
+> -		"vscode-debugadapter-testsupport": "^1.35.0",
+> -		"vscode-debugprotocol": "^1.35.0",
+> -		"webpack": "^4.39.1",
+> -		"webpack-cli": "^3.3.7",
+> -		"yauzl": "^2.10.0"
+> -	}
+> +  "name": "vscode-lldb",
+> +  "version": "1.5.3",
+
+Shouldn't this be bumped too?
