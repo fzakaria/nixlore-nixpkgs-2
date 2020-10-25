@@ -1,15 +1,27 @@
-From: "frlan" <frlan@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geany: 1.36.0 -> 1.37.0
-Date: Sun, 25 Oct 2020 19:59:05 +0000
-Message-ID: <101674.c716203072@nixpkgs.nixlore.dev>
-In-Reply-To: <101674@nixpkgs.nixlore.dev>
-References: <101674@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild build --flake` and `nixos-rebuild build --flake .` produce different results
+Date: Sun, 25 Oct 2020 19:59:49 +0000
+Message-ID: <101648.c716203165@nixpkgs.nixlore.dev>
+In-Reply-To: <101648@nixpkgs.nixlore.dev>
+References: <101648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101674#issuecomment-716203072
-X-GitHub-Login: frlan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101648#issuecomment-716203165
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000  It's ok with me -- nevermind ;)
+(edit: thanks for moving the Issue)
+
+from that script:
+
+```
+# Use /etc/nixos/flake.nix if it exists. It can be a symlink to the
+# actual flake.
+if [[ -z $flake && -e /etc/nixos/flake.nix ]]; then
+    flake="$(dirname "$(readlink -f /etc/nixos/flake.nix)")"
+fi
+```
+
+That makes me think it should've gone ahead and used the flake.nix that was in `/etc/nixos` ? But from what I pasted, it didn't?
