@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python3Packages.codecov: 2.1.9 -> 2.1.10
-Date: Sun, 25 Oct 2020 09:10:52 +0000
-Message-ID: <101636.patch.c4523121e35d@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python3Packages.colorama: 0.4.3 -> 0.4.4
+Date: Sun, 25 Oct 2020 09:10:53 +0000
+Message-ID: <101636.patch.ac12f5de5fda@nixpkgs.nixlore.dev>
 In-Reply-To: <101636@nixpkgs.nixlore.dev>
 References: <101636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/c4523121e35d29cab85bbb345254808a8af865fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/ac12f5de5fda5d7c6f8ae7fac4b26bfcb5ebe055
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/codecov/default.nix | 4 ++--
+ pkgs/development/python-modules/colorama/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/codecov/default.nix b/pkgs/development/python-modules/codecov/default.nix
-index 8424a560d260..455888c447da 100644
---- a/pkgs/development/python-modules/codecov/default.nix
-+++ b/pkgs/development/python-modules/codecov/default.nix
+diff --git a/pkgs/development/python-modules/colorama/default.nix b/pkgs/development/python-modules/colorama/default.nix
+index d22f93d47f17..063491845827 100644
+--- a/pkgs/development/python-modules/colorama/default.nix
++++ b/pkgs/development/python-modules/colorama/default.nix
 @@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "codecov";
--  version = "2.1.9";
-+  version = "2.1.10";
+   pname = "colorama";
+-  version = "0.4.3";
++  version = "0.4.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "355fc7e0c0b8a133045f0d6089bde351c845e7b52b99fec5903b4ea3ab5f6aab";
-+    sha256 = "d30ad6084501224b1ba699cbf018a340bb9553eb2701301c14133995fdd84f33";
+-    sha256 = "e96da0d330793e2cb9485e9ddfd918d456036c7149416295932478192f4436a1";
++    sha256 = "5941b2b48a20143d2267e95b1c2a7603ce057ee39fd88e7329b0c292aa16869b";
    };
  
-   checkInputs = [ unittest2 ]; # Tests only
+   # No tests in archive
