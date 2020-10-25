@@ -1,31 +1,19 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers scripts: Fix shebang
-Date: Sun, 25 Oct 2020 21:48:01 +0000
-Message-ID: <101699.patch.cf36a4fea87f@nixpkgs.nixlore.dev>
-In-Reply-To: <101699@nixpkgs.nixlore.dev>
-References: <101699@nixpkgs.nixlore.dev>
+Subject: Re: ecl: fails to build on MacOS
+Date: Sun, 25 Oct 2020 21:52:40 +0000
+Message-ID: <101615.c716218131@nixpkgs.nixlore.dev>
+In-Reply-To: <101615@nixpkgs.nixlore.dev>
+References: <101615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101699/commits/cf36a4fea87f6f4bb61d748fdaee50a1d614b277
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101615#issuecomment-716218131
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes:
-error: syntax error, unexpected $undefined, at (string):1:94
----
- maintainers/scripts/hydra-eval-failures.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Did you check if there is any difference in build instructions between macOS and Linux upstream?
 
-diff --git a/maintainers/scripts/hydra-eval-failures.py b/maintainers/scripts/hydra-eval-failures.py
-index 0f738c5427bd..b7518b128574 100755
---- a/maintainers/scripts/hydra-eval-failures.py
-+++ b/maintainers/scripts/hydra-eval-failures.py
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i python3 -p 'python3.withPackages(ps: with ps; [ requests pyquery click ])'
-+#!nix-shell -i python3 -p "python3.withPackages(ps: with ps; [ requests pyquery click ])"
- 
- # To use, just execute this script with --help to display help.
- 
+There are no differences in instructions, but I think some assumptions are made based on the host system. For example, the Nix `stdenv` on Darwin uses `clang` instead of `gcc`, so one thing I tried was switching to `gccStdenv` explicitly, just in case `gcc` was assumed: this then fails because some of the Apple core header files are needed, and only clang on Mac has them. So apparently `clang` is assumed on MacOS.
+
+But, an idea: hey @dkochmanski, do you have a guess at what might be happening here, based on the info in the issue above?
