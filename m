@@ -1,15 +1,15 @@
-From: "alunduil" <alunduil@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs-replicate: 1.1.14 -> 1.2.3
-Date: Sun, 25 Oct 2020 16:15:30 +0000
-Message-ID: <101605.c716172529@nixpkgs.nixlore.dev>
-In-Reply-To: <101605@nixpkgs.nixlore.dev>
-References: <101605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobuster: 3.0.1 -> 3.1.0
+Date: Sun, 25 Oct 2020 16:19:08 +0000
+Message-ID: <101653.merged.1603642748@nixpkgs.nixlore.dev>
+In-Reply-To: <101653@nixpkgs.nixlore.dev>
+References: <101653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101605#issuecomment-716172529
-X-GitHub-Login: alunduil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101653
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm no worries.  I'm just glad it landed. I'll get the backport pull request setup ASAP so it can unblock my upgrade to 20.09.
+Merged into master as f262382e01636317bd5caf09c17e3883155545dd.
