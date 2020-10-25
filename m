@@ -1,32 +1,38 @@
-From: "frlan" <frlan@users.noreply.github.com>
+From: "Frank Lanitz" <frank@frank.uvena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geany: 1.36.0 -> 1.37.0
-Date: Sun, 25 Oct 2020 18:22:33 +0000
-Message-ID: <101674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geany: 1.36.0 -> 1.37.0
+Date: Sun, 25 Oct 2020 18:22:34 +0000
+Message-ID: <101674.patch.b1b7551cb05a@nixpkgs.nixlore.dev>
+In-Reply-To: <101674@nixpkgs.nixlore.dev>
+References: <101674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101674/commits/b1b7551cb05a29f6898b42242673eb2e2c37203c
 X-GitHub-Login: frlan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-New upstream release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101674
-base-commit: d2a28d3b38ece08992a892c8d4b1dcb45bc2588a
+ pkgs/applications/editors/geany/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/geany/default.nix b/pkgs/applications/editors/geany/default.nix
+index d3cc36244193..d56e5acc71bf 100644
+--- a/pkgs/applications/editors/geany/default.nix
++++ b/pkgs/applications/editors/geany/default.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "geany";
+-  version = "1.36";
++  version = "1.37";
+ 
+   outputs = [ "out" "dev" "doc" "man" ];
+ 
+   src = fetchurl {
+     url = "https://download.geany.org/${pname}-${version}.tar.bz2";
+-    sha256 = "0gnm17cr4rf3pmkf0axz4a0fxwnvp55ji0q0lzy88yqbshyxv14i";
++    sha256 = "dde52584823b769c56704c27dbedddb7a6bbaf4eacb9587d10bbc387816e3d51";
+   };
+ 
+   nativeBuildInputs = [
