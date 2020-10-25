@@ -1,15 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "utsl42" <utsl42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] test-driver.py: remove bufsize=1 from Popen calls
-Date: Sun, 25 Oct 2020 15:41:10 +0000
-Message-ID: <101538.merged.1603640470@nixpkgs.nixlore.dev>
-In-Reply-To: <101538@nixpkgs.nixlore.dev>
-References: <101538@nixpkgs.nixlore.dev>
+Subject: Re: ld.gold crashes or produces broken executables
+Date: Sun, 25 Oct 2020 15:44:49 +0000
+Message-ID: <101490.c716168311@nixpkgs.nixlore.dev>
+In-Reply-To: <101490@nixpkgs.nixlore.dev>
+References: <101490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101538
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101490#issuecomment-716168311
+X-GitHub-Login: utsl42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4254fba4f27cbbafd6ed889dfe21b6e7f3bec6b.
+`fallocate` returns -1 and sets errno, but the error handling code in `output.cc` added in that binutils bug doesn't check errno. This keeps it from ever getting to the `ftruncate`. Probably not helped by `posix_fallocate` and `fallocate` having different error return conventions. Worse, glibc appears to be handling this differently.
