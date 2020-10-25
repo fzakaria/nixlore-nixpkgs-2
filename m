@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.browser-cookie3: 0.11.1 -> 0.11.3
-Date: Sun, 25 Oct 2020 09:10:50 +0000
-Message-ID: <101636.patch.b25737a56d71@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.cffi: 1.14.2 -> 1.14.3
+Date: Sun, 25 Oct 2020 09:10:51 +0000
+Message-ID: <101636.patch.9cac3582c037@nixpkgs.nixlore.dev>
 In-Reply-To: <101636@nixpkgs.nixlore.dev>
 References: <101636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/b25737a56d71e1e9ec0008c4a52769603cb5d0cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/9cac3582c0374279ddb3fb3f2a5ea8237a967cd9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/browser-cookie3/default.nix | 4 ++--
+ pkgs/development/python-modules/cffi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/browser-cookie3/default.nix b/pkgs/development/python-modules/browser-cookie3/default.nix
-index 61e50246a139..3cc99de2aa11 100644
---- a/pkgs/development/python-modules/browser-cookie3/default.nix
-+++ b/pkgs/development/python-modules/browser-cookie3/default.nix
-@@ -1,11 +1,11 @@
- { lib, fetchPypi, buildPythonPackage, isPy3k, keyring, pbkdf2, pyaes}:
- buildPythonPackage rec {
-   pname = "browser-cookie3";
--  version = "0.11.1";
-+  version = "0.11.3";
+diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
+index c4e14c0e7fba..cee7a7fe8a18 100644
+--- a/pkgs/development/python-modules/cffi/default.nix
++++ b/pkgs/development/python-modules/cffi/default.nix
+@@ -2,11 +2,11 @@
+ 
+ if isPyPy then null else buildPythonPackage rec {
+   pname = "cffi";
+-  version = "1.14.2";
++  version = "1.14.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "5d1f825fc9cc6f98fe0ee3f97cdb4947c22d59ac8a11643da5837ebd8c873f05";
-+    sha256 = "d4435cd0fdad358f8522ed72294b7c3c02f86b24b6d1c6bb1e7f0a53413d3bd3";
+-    sha256 = "ae8f34d50af2c2154035984b8b5fc5d9ed63f32fe615646ab435b05b132ca91b";
++    sha256 = "f92f789e4f9241cd262ad7a555ca2c648a98178a953af117ef7fad46aa1d5591";
    };
  
-   disabled = !isPy3k;
+   outputs = [ "out" "dev" ];
