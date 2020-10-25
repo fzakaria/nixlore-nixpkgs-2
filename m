@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-abrmd: 2.3.2 -> 2.3.3
-Date: Sun, 25 Oct 2020 08:40:36 +0000
-Message-ID: <96198.merged.1603615236@nixpkgs.nixlore.dev>
-In-Reply-To: <96198@nixpkgs.nixlore.dev>
-References: <96198@nixpkgs.nixlore.dev>
+Subject: Re: NixOS Tests broken in master and staging
+Date: Sun, 25 Oct 2020 21:59:21 +0000
+Message-ID: <96197.c716218946@nixpkgs.nixlore.dev>
+In-Reply-To: <96197@nixpkgs.nixlore.dev>
+References: <96197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96198
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96197#issuecomment-716218946
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c88f981f806bd6a0f3fc7b026e2876c76550f126.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/fixing-the-staging-staging-next-workflow/9643/1
