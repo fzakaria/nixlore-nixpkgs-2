@@ -1,36 +1,33 @@
-From: "Maxwell L-T" <maxwell.lt@live.com>
+From: "zopieux" <zopieux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mullvad-vpn: 2020.5 -> 2020.6
-Date: Sun, 25 Oct 2020 17:33:25 +0000
-Message-ID: <101668.patch.ab0faef05f2d@nixpkgs.nixlore.dev>
-In-Reply-To: <101668@nixpkgs.nixlore.dev>
-References: <101668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nxdomain: init at 1.0.1
+Date: Sun, 25 Oct 2020 17:42:22 +0000
+Message-ID: <101669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101668/commits/ab0faef05f2d7fa64e048d70bea0f5c8b70e747b
-X-GitHub-Login: Maxwell-lt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101669
+X-GitHub-Login: zopieux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mullvad-vpn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
-index aa7aaab29ac2..52adbca18b17 100644
---- a/pkgs/applications/networking/mullvad-vpn/default.nix
-+++ b/pkgs/applications/networking/mullvad-vpn/default.nix
-@@ -41,11 +41,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "mullvad-vpn";
--  version = "2020.5";
-+  version = "2020.6";
- 
-   src = fetchurl {
-     url = "https://www.mullvad.net/media/app/MullvadVPN-${version}_amd64.deb";
--    sha256 = "131z6qlpjwxcn5a62f1f147f2z1xg185jmr0vbin8h0dwa1182vn";
-+    sha256 = "0d9rv874avx86jppl1dky0nfq1633as0z8yz3h3f69nhmcbwhlr3";
-   };
- 
-   nativeBuildInputs = [
+nxdomain is a small tool to generate DNS block lists, available on PyPi and GitHub under GPLv3+.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101669
+base-commit: f08a5cc832809dd28ac95be1cf94db19c8f53ba6
