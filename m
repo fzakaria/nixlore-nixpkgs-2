@@ -1,15 +1,19 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] apparmor: try again to fix and improve
-Date: Sun, 25 Oct 2020 04:00:10 +0000
-Message-ID: <101071.c716090456@nixpkgs.nixlore.dev>
-In-Reply-To: <101071@nixpkgs.nixlore.dev>
-References: <101071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacula: fix build on darwin
+Date: Sun, 25 Oct 2020 04:04:05 +0000
+Message-ID: <101526.r516323179@nixpkgs.nixlore.dev>
+In-Reply-To: <101526@nixpkgs.nixlore.dev>
+References: <101526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101071#issuecomment-716090456
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101526#pullrequestreview-516323179
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @bqv, I've rebased to merge with `iputils` changes in 0a55c5dada75480342ee9b58932d612438793302
+Approved.
+
+Builds on x86_64-darwin
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
