@@ -1,19 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stale bot: even more TL;DR
-Date: Sun, 25 Oct 2020 06:35:21 +0000
-Message-ID: <101320.r516328616@nixpkgs.nixlore.dev>
-In-Reply-To: <101320@nixpkgs.nixlore.dev>
-References: <101320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez: 5.54 -> 5.55
+Date: Sun, 25 Oct 2020 06:48:29 +0000
+Message-ID: <101387.r516329235@nixpkgs.nixlore.dev>
+In-Reply-To: <101387@nixpkgs.nixlore.dev>
+References: <101387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101320#pullrequestreview-516328616
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101387#pullrequestreview-516329235
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Good to merge!
+Changelog looks okay: https://git.kernel.org/pub/scm/bluetooth/bluez.git/commit/?h=5.55&id=5a180f2ec9edfacafd95e5fed20d36fe8e077f07
 
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
