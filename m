@@ -1,26 +1,27 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vscode-extensions.vadimcn.vscode-lldb: 1.5.3 -> 1.6.1 and refactor
-Date: Sun, 25 Oct 2020 14:27:43 +0000
-Message-ID: <101179.rc511603986@nixpkgs.nixlore.dev>
-In-Reply-To: <101179@nixpkgs.nixlore.dev>
-References: <101179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.diagrams: init at 0.17.0
+Date: Sun, 25 Oct 2020 15:08:23 +0000
+Message-ID: <101533.rc511609050@nixpkgs.nixlore.dev>
+In-Reply-To: <101533.patch.0fcd1f63d529@nixpkgs.nixlore.dev>
+References: <101533@nixpkgs.nixlore.dev> <101533.patch.0fcd1f63d529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101179#discussion_r511603986
-X-GitHub-Login: ggreif
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101533#discussion_r511609050
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/vscode-lldb/lldb/default.nix b/pkgs/misc/vscode-extensions/vscode-lldb/lldb/default.nix
-> @@ -0,0 +1,56 @@
-> +{ stdenv, fetchFromGitHub, llvmPackages_8, cmake, python3, swig, libedit, breakpointHook }:
+> diff --git a/pkgs/development/python-modules/diagrams/default.nix b/pkgs/development/python-modules/diagrams/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +}:
 > +
-> +let
-> +  version = "2018-12-06";
-> +  rev = "7f0cd38dae5cd77ac58adf97896ac0f41af759fc";
-> +  sha256 = "1z45wz0cfghirp2pwj6q8yqzpaafx5m7h206aj1wnqqb1k7qvwx4";
+> +buildPythonPackage rec {
+> +  pname = "diagrams";
+> +  version = "0.17.0";
+> +  disabled = ! isPy3k;
 > +
-> +  inherit (llvmPackages_8) llvm clang-unwrapped;
+> +  # TODO consider packaging from Github: https://github.com/mingrammer/diagrams
 
-why not `llvmPackages_latest`?
+This should be easy. Use `fetchFromGitHub` instead of `fetchPypi` and set `format = "pyproject";`. I assume we would then have the `tests/` directory.
