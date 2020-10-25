@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-cbindgen: 0.14.4 -> 0.15.0
-Date: Sun, 25 Oct 2020 22:44:28 +0000
-Message-ID: <101326.c716224814@nixpkgs.nixlore.dev>
-In-Reply-To: <101326@nixpkgs.nixlore.dev>
-References: <101326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Staging next
+Date: Sun, 25 Oct 2020 22:49:47 +0000
+Message-ID: <101207.c716225452@nixpkgs.nixlore.dev>
+In-Reply-To: <101207@nixpkgs.nixlore.dev>
+References: <101207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101326#issuecomment-716224814
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101207#issuecomment-716225452
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose so.  But I see it just as a way to buy more time.
+Alternatively trash this PR, rewind staging-next to the last commit before this mess, merge from master and then cherry-pick the commits from this PR and overwrite the history of staging-next with that. That way we get to keep the proper commit data.
