@@ -1,29 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] home-assistant: pythonPackages.zigpy-znp: init at 0.2.2; pythonPackages.zigpy: 0.22.2 -> 0.26.0; pythonPackages.zigpy-cc: 0.5.1 -> 0.5.2; pythonPackages.zigpy-xbee: 0.12.1 -> 0.13.0; pythonPackages.zigpy-zigate: 0.6.1 -> 0.6.2
-Date: Sun, 25 Oct 2020 12:25:35 +0000
-Message-ID: <101557.r516353760@nixpkgs.nixlore.dev>
-In-Reply-To: <101557@nixpkgs.nixlore.dev>
-References: <101557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpscorrelate: wrap to avoid crashing due to lack of schemas
+Date: Sun, 25 Oct 2020 12:32:27 +0000
+Message-ID: <101644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101557#pullrequestreview-516353760
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101644
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+`gpscorrelate-gui` crashes when trying to add photos or choose gps data:
+```bash
+(gpscorrelate-gui:30432): Gtk-WARNING **: 15:28:57.629: Could not load a pixbuf from /org/gtk/libgtk/theme/Adwaita/assets/check-symbolic.svg.
+This may indicate that pixbuf loaders or the mime database could not be found.
 
-I kinda expected tests to be present in all those packages and didn't verify that before, since `checkInputs` were given and the build passed. But all of these packages show 
-
+(gpscorrelate-gui:30432): GLib-GIO-ERROR **: 15:28:59.403: No GSettings schemas are installed on the system
+bash: 'result/bin/gpscorrelate-gui' terminated by signal SIGTRAP (Trace or breakpoint trap)
 ```
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-```
 
-and they also don't have a `pythonImportsCheck` set up, which is so helpful, since python code can break so easily at runtime. So my recommendation is:
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-1. Try to get tests working
-2. If they are not packaged in PyPi fetch from Git instead
-3. If there are no tests or they don't work at all, set `doCheck = false;`
-4. Set up `pythonImportsCheck` instead
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101644
+base-commit: aa7977af2c0468eb4ab91cf9144564a70a1f08c8
