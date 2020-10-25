@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.graspy: rename to python3Packages.graspologic
-Date: Sun, 25 Oct 2020 09:18:02 +0000
-Message-ID: <99183.c716117069@nixpkgs.nixlore.dev>
-In-Reply-To: <99183@nixpkgs.nixlore.dev>
-References: <99183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.protobuf: fix cross-compilation
+Date: Sun, 25 Oct 2020 09:50:15 +0000
+Message-ID: <99141.merged.1603619415@nixpkgs.nixlore.dev>
+In-Reply-To: <99141@nixpkgs.nixlore.dev>
+References: <99141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99183#issuecomment-716117069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99141
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I typically prefer not to have aliases, which is a bit against the general rule I think.
+Merged into master as 50277ebdd2202b0cfedc04610097c5be38bcb88c.
