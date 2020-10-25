@@ -1,23 +1,28 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-cbindgen: 0.14.4 -> 0.15.0
-Date: Sun, 25 Oct 2020 18:21:13 +0000
-Message-ID: <101326.c716189516@nixpkgs.nixlore.dev>
-In-Reply-To: <101326@nixpkgs.nixlore.dev>
-References: <101326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vscode-extensions.vadimcn.vscode-lldb: 1.5.3 -> 1.6.1 and refactor
+Date: Sun, 25 Oct 2020 18:21:38 +0000
+Message-ID: <101179.rc511631070@nixpkgs.nixlore.dev>
+In-Reply-To: <101179.rc511603986@nixpkgs.nixlore.dev>
+References: <101179@nixpkgs.nixlore.dev> <101179.rc511603986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101326#issuecomment-716189516
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101179#discussion_r511631070
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at https://hydra.nixos.org/build/128739018 it only timed out at the the install checks:
+> diff --git a/pkgs/misc/vscode-extensions/vscode-lldb/lldb/default.nix b/pkgs/misc/vscode-extensions/vscode-lldb/lldb/default.nix
+> @@ -0,0 +1,56 @@
+> +{ stdenv, fetchFromGitHub, llvmPackages_8, cmake, python3, swig, libedit, breakpointHook }:
+> +
+> +let
+> +  version = "2018-12-06";
+> +  rev = "7f0cd38dae5cd77ac58adf97896ac0f41af759fc";
+> +  sha256 = "1z45wz0cfghirp2pwj6q8yqzpaafx5m7h206aj1wnqqb1k7qvwx4";
+> +
+> +  inherit (llvmPackages_8) llvm clang-unwrapped;
 
-```
-checking for references to /build/ in /nix/store/f6jpcqz1rp82bhlnazdavsw4la9ypbfw-firefox-esr-unwrapped-78.4.0esr...
-running install tests
-Mozilla Firefox 78.4.0esr
-```
+I added a comment about this.
 
-According to our expression this looks like what I'd expect. Maybe Nix on those "hash" machines (which are probably all managed the same way) is a newer/different version with some bug?
+https://github.com/NixOS/nixpkgs/blob/083c45e5c465b21d168eb58679c4f0bcc7cd7879/pkgs/misc/vscode-extensions/vscode-lldb/lldb/default.nix#L8-L10
