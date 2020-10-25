@@ -1,20 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-cbindgen: 0.14.4 -> 0.15.0
-Date: Sun, 25 Oct 2020 12:50:45 +0000
-Message-ID: <101326.c716143120@nixpkgs.nixlore.dev>
-In-Reply-To: <101326@nixpkgs.nixlore.dev>
-References: <101326@nixpkgs.nixlore.dev>
+Subject: Re: nixos/acme: 20.03 -> 20.09 regression with opensmtpd
+Date: Sun, 25 Oct 2020 12:52:26 +0000
+Message-ID: <101389.c716143335@nixpkgs.nixlore.dev>
+In-Reply-To: <101389@nixpkgs.nixlore.dev>
+References: <101389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101326#issuecomment-716143120
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101389#issuecomment-716143335
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is most likely the change that now "causes" build failures on Hydra for `thunderbird`, `firefox` and `firefox-esr`.  I haven't managed to reproduce it locally, but there have been many failures on Hydra, e.g. https://hydra.nixos.org/build/128742086#tabs-buildsteps
+I'd also propose copying them to another directory for now, outside of the acme module.
 
-The several logs I've seen all stop somewhere when compiling `[libloading 0.5.2]` &ndash; and then they time out after 2h of silence.  _(For these cases it's a bit unfortunate that Nix and Hydra can't keep more than one log for any `*.drv`.)_
+Once systemd 247 has landed, this should probably be revisited. It [adds `LoadCredential`](https://github.com/systemd/systemd/blob/a0223c308e869b51e4142c82f365ceb17b086adb/NEWS#L320), which can be used to pass around credentials to processes without them having access to the bare files themselves.
 
+Then, files [will be made readable by the process that runs the service](https://github.com/systemd/systemd/blob/a0223c308e869b51e4142c82f365ceb17b086adb/man/systemd.exec.xml#L2695):
 
-@andir: perhaps we can revert for now, but overall I'm not sure what to do next (e.g. how to debug it).
+> The data is accessible from the unit's processes via the file system, at a read-only
+> location that (if possible and permitted) is backed by non-swappable memory. The data is only
+> accessible to the user associated with the unit, via the
+> <varname>User=</varname>/<varname>DynamicUser=</varname> settings (as well as the superuser). […]
+
+This will probably be `root`, at least currently, as we run `opensmtpd.service` take care of changing to a less privileged user.
+
+In the more long-term, it might be a good idea to go into discussions with upstream of running opensmtpd, as a less-privileged user, and provide the necessary capabilities to bind on low ports, like we do with `nginx`.
