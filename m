@@ -1,37 +1,28 @@
-From: "Justin Evankovich" <justinevankovich@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/samba: fix race between network-online and winbindd
-Date: Sun, 25 Oct 2020 14:27:32 +0000
-Message-ID: <101652.patch.574b555d5522@nixpkgs.nixlore.dev>
-In-Reply-To: <101652@nixpkgs.nixlore.dev>
-References: <101652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python packages set: patch updates
+Date: Sun, 25 Oct 2020 14:41:36 +0000
+Message-ID: <101636.c716159086@nixpkgs.nixlore.dev>
+In-Reply-To: <101636@nixpkgs.nixlore.dev>
+References: <101636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101652/commits/574b555d552263af7c3b690cc2bd026b39db002f
-X-GitHub-Login: jevankovich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636#issuecomment-716159086
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On startup, if winbindd starts before the network is up, name resolution will fail until winbindd is restarted.
-
-See more: https://bugs.launchpad.net/ubuntu/+source/samba/+bug/1789097
----
- nixos/modules/services/network-filesystems/samba.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
-index d6e2904b3c36..76ec990e02fa 100644
---- a/nixos/modules/services/network-filesystems/samba.nix
-+++ b/nixos/modules/services/network-filesystems/samba.nix
-@@ -39,7 +39,10 @@ let
-   daemonService = appName: args:
-     { description = "Samba Service Daemon ${appName}";
- 
--      after = [ (mkIf (cfg.enableNmbd && "${appName}" == "smbd") "samba-nmbd.service") ];
-+      after = [
-+        (mkIf (cfg.enableNmbd && "${appName}" == "smbd") "samba-nmbd.service")
-+        (mkIf ("${appName}" == "winbindd") "network-online.target")
-+      ];
-       requiredBy = [ "samba.target" ];
-       partOf = [ "samba.target" ];
- 
+```
+builder for '/nix/store/zg8jl91486n45sz196s2z3zmxs74g36m-python3.8-amply-0.1.4.drv' failed with exit code 1; last 10 log lines:
+  patching script interpreter paths in /nix/store/c81cvqg9yjzhvf3ff5b25kgxwzc0g8l2-python3.8-amply-0.1.4
+  checking for references to /build/ in /nix/store/c81cvqg9yjzhvf3ff5b25kgxwzc0g8l2-python3.8-amply-0.1.4...
+  Executing pythonRemoveTestsDir
+  Finished executing pythonRemoveTestsDir
+  running install tests
+  Traceback (most recent call last):
+    File "tests/test_amply.py", line 4, in <module>
+      import pytest
+  ModuleNotFoundError: No module named 'pytest'
+  builder for '/nix/store/zg8jl91486n45sz196s2z3zmxs74g36m-python3.8-amply-0.1.4.drv' failed with exit code 1
+```
+https://github.com/willu47/amply/blame/v0.1.4/tests/test_amply.py#L4
