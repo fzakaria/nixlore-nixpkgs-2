@@ -1,37 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.aws-adfs: 1.24.4 -> 1.24.5
-Date: Sun, 25 Oct 2020 09:10:44 +0000
-Message-ID: <101636.patch.8c872d656716@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.bayespy: 0.5.19 -> 0.5.20
+Date: Sun, 25 Oct 2020 09:10:45 +0000
+Message-ID: <101636.patch.7a80631a8bc6@nixpkgs.nixlore.dev>
 In-Reply-To: <101636@nixpkgs.nixlore.dev>
 References: <101636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/8c872d6567167a9c98387e9ae415ac368dd7ed7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/7a80631a8bc6425138842ba9323a6ba51895cf62
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aws-adfs/default.nix | 4 ++--
+ pkgs/development/python-modules/bayespy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aws-adfs/default.nix b/pkgs/development/python-modules/aws-adfs/default.nix
-index cb014896d294..ce4c6f789263 100644
---- a/pkgs/development/python-modules/aws-adfs/default.nix
-+++ b/pkgs/development/python-modules/aws-adfs/default.nix
-@@ -4,12 +4,12 @@
+diff --git a/pkgs/development/python-modules/bayespy/default.nix b/pkgs/development/python-modules/bayespy/default.nix
+index 0532e0e022ef..ef3dfa095184 100644
+--- a/pkgs/development/python-modules/bayespy/default.nix
++++ b/pkgs/development/python-modules/bayespy/default.nix
+@@ -4,7 +4,7 @@
  
  buildPythonPackage rec {
-   pname = "aws-adfs";
--  version = "1.24.4";
-+  version = "1.24.5";
-   disabled = isPy27;
+   pname = "bayespy";
+-  version = "0.5.19";
++  version = "0.5.20";
+ 
+   # Python 2 not supported and not some old Python 3 because MPL doesn't support
+   # them properly.
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "601b056fa8ba4b615289def3b1aa49aa58f1f4aa6b89f3cf7cf1e0aee9f2291c";
-+    sha256 = "6a78bd31477ea9988166215ae86abcbfe1413bee20373ecdf0dd170b7290db55";
+-    sha256 = "24e1327ce241a0113abf217fbaf41ac25e04f5a01f9ed606610f2f1f2d82d34f";
++    sha256 = "8c16cdc73bbcd9a1124a0495056065b7ce938dbe6c2c780dc330c83fb4d2640a";
    };
  
-   # Relax version constraint
+   checkInputs = [ pytest nose glibcLocales ];
