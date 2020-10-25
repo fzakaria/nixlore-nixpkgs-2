@@ -1,24 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] use libsForQt512
-Date: Sun, 25 Oct 2020 13:31:05 +0000
-Message-ID: <101411.c716148725@nixpkgs.nixlore.dev>
-In-Reply-To: <101411@nixpkgs.nixlore.dev>
-References: <101411@nixpkgs.nixlore.dev>
+Subject: Re: libnvidia-container-1.0.6.drv fails to build: missing rpcgen
+Date: Sun, 25 Oct 2020 13:31:35 +0000
+Message-ID: <101517.c716148795@nixpkgs.nixlore.dev>
+In-Reply-To: <101517@nixpkgs.nixlore.dev>
+References: <101517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101411#issuecomment-716148725
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101517#issuecomment-716148795
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes we should.
+> The issue is related to #95089. I tried using the recommended approach of settings `NIX_CFLAGS_COMPILE` + `NIX_LDFLAGS` but that doesn't work because no matter what `libnvidia-container` wants to build and install every target. Even with a patch, it's not clear if `nvidia-docker` needs all of the build outputs of `libnvidia-container` or just the shared libraries.
 
-On Oct 25 2020, at 12:08 pm, Aaron Andersen <notifications@github.com> wrote:
->
->
-> Thanks for letting me know. Will that PR get back ported to 20.09? It looks massive...
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub (https://github.com/NixOS/nixpkgs/pull/101411#issuecomment-716122354), or unsubscribe (https://github.com/notifications/unsubscribe-auth/ACT5IMZB3TZKCU5YH67RUILSMP2KTANCNFSM4S3T7XXA).
->
+> Looks like `nvidia-docker` definitely needs the `nvidia-container-cli` binary :(
+
+As I understand it, you investigated whether it was possible to skip the phase that required rpcgen or not, correct ?
+Thanks for doing that 👍 
+
+> Ok, I was able to get a successful build of `nvidia-docker` by using a sort-of-gross patch to the `libnvidia-container` top-level `Makefile`.
+
+Could you please share your finding ? It could help either propose a fix or find the root cause.
