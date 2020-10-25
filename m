@@ -1,36 +1,15 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] python3Packages.parver: 0.3.0 -> 0.3.1
-Date: Sun, 25 Oct 2020 09:11:41 +0000
-Message-ID: <101636.patch.10472cd288df@nixpkgs.nixlore.dev>
-In-Reply-To: <101636@nixpkgs.nixlore.dev>
-References: <101636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dar: 2.6.10 -> 2.6.12
+Date: Sun, 25 Oct 2020 09:11:42 +0000
+Message-ID: <101578.merged.1603617102@nixpkgs.nixlore.dev>
+In-Reply-To: <101578@nixpkgs.nixlore.dev>
+References: <101578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/10472cd288df800b20df1118c60a0574665d1ec7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101578
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/parver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/parver/default.nix b/pkgs/development/python-modules/parver/default.nix
-index a51f1c003274..268e90020100 100644
---- a/pkgs/development/python-modules/parver/default.nix
-+++ b/pkgs/development/python-modules/parver/default.nix
-@@ -11,11 +11,11 @@
- 
- buildPythonPackage rec {
-   pname = "parver";
--  version = "0.3.0";
-+  version = "0.3.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0a6jp17c1ag6b9yp5xgy9wvznk3g0v2f8gpwkcwxpyc9ygk98zdm";
-+    sha256 = "c902e0653bcce927cc156a7fd9b3a51924cbce3bf3d0bfd49fc282bfd0c5dfd3";
-   };
- 
-   propagatedBuildInputs = [ six attrs arpeggio ];
+Merged into master as b7fdb27f7310a20df1b1a6f467ad3f081496e115.
