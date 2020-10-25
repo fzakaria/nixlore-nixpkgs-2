@@ -1,42 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cust0dian-old" <cust0dian-old@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio-client: 2020-08-08T02-33-58Z -> 2020-10-03T02-54-56Z
-Date: Sun, 25 Oct 2020 21:27:36 +0000
-Message-ID: <101696.patch.e1739b1924ad@nixpkgs.nixlore.dev>
-In-Reply-To: <101696@nixpkgs.nixlore.dev>
-References: <101696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pueue: 0.7.1 -> 0.8.1
+Date: Sun, 25 Oct 2020 21:28:29 +0000
+Message-ID: <101697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101696/commits/e1739b1924ad35c3eb7e9ae9d0de7066abd27237
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101697
+X-GitHub-Login: cust0dian-old
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/minio-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+https://github.com/Nukesor/pueue/releases/tag/v0.8.0
 
-diff --git a/pkgs/tools/networking/minio-client/default.nix b/pkgs/tools/networking/minio-client/default.nix
-index 505ecc4c2224..ba715571000f 100644
---- a/pkgs/tools/networking/minio-client/default.nix
-+++ b/pkgs/tools/networking/minio-client/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "minio-client";
--  version = "2020-08-08T02-33-58Z";
-+  version = "2020-10-03T02-54-56Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "mc";
-     rev = "RELEASE.${version}";
--    sha256 = "15bkl3q0jidrwy04l0cdmha43r9wlxmlqkhmwz98b57rjrq6grql";
-+    sha256 = "0pc08w0xdkk9w8xya0q7d1601wprshq852419pwpi8hd7y3q381h";
-   };
- 
--  vendorSha256 = "1fsx8zl2qkyf1gx3s6giccd86xawx9d1h4jdnyn1m36clsq9jkpc";
-+  vendorSha256 = "0bkidqcdfjyqjlzxy9w564c6s3vw850wgq6ksx5y1p8f5r4plzxs";
- 
-   doCheck = false;
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101697
+base-commit: c7b9a25365b3d90f1d34ddab43e4e218c61e388e
