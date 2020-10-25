@@ -1,37 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pwntools: 4.2.1 -> 4.2.2
-Date: Sun, 25 Oct 2020 04:16:06 +0000
-Message-ID: <101621.patch.955a263474ed@nixpkgs.nixlore.dev>
-In-Reply-To: <101621@nixpkgs.nixlore.dev>
-References: <101621@nixpkgs.nixlore.dev>
+Subject: Unify nixos version suffixes across flake and non-flake builds to demonstrate flakes
+Date: Sun, 25 Oct 2020 04:32:03 +0000
+Message-ID: <101622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101621/commits/955a263474ed3a868336eb936ed848a0226305f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101622
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pwntools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
-index 623140546e1d..fa4e4cc94191 100644
---- a/pkgs/development/python-modules/pwntools/default.nix
-+++ b/pkgs/development/python-modules/pwntools/default.nix
-@@ -24,12 +24,12 @@
- }:
- 
- buildPythonPackage rec {
--  version = "4.2.1";
-+  version = "4.2.2";
-   pname = "pwntools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1fh7sq9wrcfvn44qryln9cyg99pilvyq9bp80758lgdd6ss6hdqd";
-+    sha256 = "0iv802v67x2fy35q7m27j6xnz94l3w509z8c1286schgav1dw7f4";
-   };
- 
-   # Upstream has set an upper bound on unicorn because of https://github.com/Gallopsled/pwntools/issues/1538,
+I am trying to build a small repo to demonstrate a bare minimal `flake.nix` for use with a NixOS system.
+
+However, I get different version suffixes, and thus different systems, from flake and non-flake builds.
+
+Is there a way to avoid this, can we fix this in nixpkgs so that this demo will work? 
+
+https://github.com/colemickens/nixos-flake-example
+
+The important part of the repo is that:
+
+```
+nixos-rebuild build --flake '.#mysystem'
+readlink -f result
+/nix/store/0imi716z1qd04pfh4zdw6mb0gnxmakjs-nixos-system-nixos-21.03.20201020.007126e
+```
+and 
+
+```
+export NIX_PATH=nixos-config=$(pwd)/configuration.nix:nixpkgs=https://github.com/nixos/nixpkgs/archive/nixos-unstable.tar.gz
+/nix/store/zidq625i13hvbbs8alkklj8k6a191xix-nixos-system-nixos-21.03pre-git
+```
+
+produce different version suffixes, and thus build products
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/101622
