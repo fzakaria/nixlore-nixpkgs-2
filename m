@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3Packages.eventlet: 0.28.0 -> 0.28.1
-Date: Sun, 25 Oct 2020 09:11:04 +0000
-Message-ID: <101636.patch.4ee5695d7f34@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python3Packages.Faker: 4.1.2 -> 4.1.8
+Date: Sun, 25 Oct 2020 09:11:05 +0000
+Message-ID: <101636.patch.9f24ef5798fe@nixpkgs.nixlore.dev>
 In-Reply-To: <101636@nixpkgs.nixlore.dev>
 References: <101636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/4ee5695d7f349129383b1d84956f7105552ba6a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/9f24ef5798feaca46cd465c02b17da307ba19078
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/eventlet/default.nix | 4 ++--
+ pkgs/development/python-modules/faker/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eventlet/default.nix b/pkgs/development/python-modules/eventlet/default.nix
-index abd279d6c33c..a712b1491380 100644
---- a/pkgs/development/python-modules/eventlet/default.nix
-+++ b/pkgs/development/python-modules/eventlet/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/faker/default.nix b/pkgs/development/python-modules/faker/default.nix
+index 102f506b6a69..4cc3c86aab68 100644
+--- a/pkgs/development/python-modules/faker/default.nix
++++ b/pkgs/development/python-modules/faker/default.nix
+@@ -17,11 +17,11 @@ assert pythonOlder "3.3" -> ipaddress != null;
  
  buildPythonPackage rec {
-   pname = "eventlet";
--  version = "0.28.0";
-+  version = "0.28.1";
+   pname = "Faker";
+-  version = "4.1.2";
++  version = "4.1.8";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9c7c63e8a80c7d02d692b2cf308312402fa4777335fd3de5da45097383301ff3";
-+    sha256 = "55eef68e39473d6a58d28c4cf388cb8b7d29bab76568e7124d7df98d9365ab35";
+-    sha256 = "ff188c416864e3f7d8becd8f9ee683a4b4101a2a2d2bcdcb3e84bb1bdd06eaae";
++    sha256 = "179418909da04b04000eab5463c403895faed2849d36ef8d9cbda72cc44797a0";
    };
  
-   propagatedBuildInputs = [ dnspython greenlet monotonic six ]
+   nativeBuildInputs = [ pytestrunner ];
