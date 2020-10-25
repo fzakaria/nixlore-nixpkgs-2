@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kube3d: 3.0.2 -> 3.1.0 -> 3.1.1 -> 3.1.2 -> 3.1.3 -> 3.1.4 -> 3.1.5
-Date: Sun, 25 Oct 2020 20:52:52 +0000
-Message-ID: <99725.c716210312@nixpkgs.nixlore.dev>
-In-Reply-To: <99725@nixpkgs.nixlore.dev>
-References: <99725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg: put libexec tools (eg. gpg-preset-passphrase) in PATH
+Date: Sun, 25 Oct 2020 21:39:51 +0000
+Message-ID: <100031.merged.1603661991@nixpkgs.nixlore.dev>
+In-Reply-To: <100031@nixpkgs.nixlore.dev>
+References: <100031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99725#issuecomment-716210312
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100031
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, I'll pop that in tomorrow morning
+Merged into staging as 309ce3f8a1127a5dff1dcc2512777122d49529d4.
