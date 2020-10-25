@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] croc: add passthru.tests
-Date: Sun, 25 Oct 2020 09:51:50 +0000
-Message-ID: <101126.merged.1603619510@nixpkgs.nixlore.dev>
-In-Reply-To: <101126@nixpkgs.nixlore.dev>
-References: <101126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mosquitto: add passwordFile and hashedPasswordFile options
+Date: Sun, 25 Oct 2020 09:52:01 +0000
+Message-ID: <101261.r516341654@nixpkgs.nixlore.dev>
+In-Reply-To: <101261@nixpkgs.nixlore.dev>
+References: <101261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101126
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101261#pullrequestreview-516341654
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 166a0642d4117efb804cac270c41e6385de31ce3.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
