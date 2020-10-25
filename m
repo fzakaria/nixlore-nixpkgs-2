@@ -1,27 +1,33 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qemu: use shared libslirp instead of vendored
-Date: Sun, 25 Oct 2020 13:20:08 +0000
-Message-ID: <101608.c716147193@nixpkgs.nixlore.dev>
-In-Reply-To: <101608@nixpkgs.nixlore.dev>
-References: <101608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: remove periods from end of package descriptions (part 2)
+Date: Sun, 25 Oct 2020 13:20:24 +0000
+Message-ID: <101649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101608#issuecomment-716147193
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101649
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was being serious when I said "I've got other things to do rather than argue" but I see that this is now being discussed on discourse so I will respond. I'm not going to open an account on discourse.
+###### Motivation for this change
 
-> I am not trying to pick on you but I am trying to make sure everything I handle follows a good style.
+Part of #97685 until we get automatic checks in ofborg/GitHub actions. The PR #97835 managed to fix this for 260+ packages however there were still some remaining ones that had multiline/unusual descriptions. This PR fixes that.
 
-If you want people to follow a style, find a way for it to be enforced consistently tree-wide. Otherwise it isn't anything except unsustainable pedantry.
+###### Things done
 
-> We even have that documented in the [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#writing-good-commit-messages)
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-As we don't even enforce `format the commit messages in the following way` from `CONTRIBUTING` I'm actually kind of annoyed by `writing good commit messages` being used as some sort of justification here.
-
-> During a review that I did today a contributor decided to close their PR 
-
-s/contributor/committer/
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101649
+base-commit: cc254086523b5337dd57a850928860e650ea8e3a
