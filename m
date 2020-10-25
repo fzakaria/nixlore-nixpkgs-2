@@ -1,33 +1,40 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "Lucas Ransan" <lucas@ransan.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ssh-chat: 1.9 -> 1.10
-Date: Sun, 25 Oct 2020 13:28:09 +0000
-Message-ID: <101650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ssh-chat: 1.9 -> 1.10
+Date: Sun, 25 Oct 2020 13:28:10 +0000
+Message-ID: <101650.patch.62bf611a326f@nixpkgs.nixlore.dev>
+In-Reply-To: <101650@nixpkgs.nixlore.dev>
+References: <101650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101650/commits/62bf611a326f1ec709297482b879c58dc4ba3b1c
 X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update ssh-chat
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101650
-base-commit: cc254086523b5337dd57a850928860e650ea8e3a
+ .../networking/instant-messengers/ssh-chat/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/ssh-chat/default.nix b/pkgs/applications/networking/instant-messengers/ssh-chat/default.nix
+index 5806a269104b..e964c654c708 100644
+--- a/pkgs/applications/networking/instant-messengers/ssh-chat/default.nix
++++ b/pkgs/applications/networking/instant-messengers/ssh-chat/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "ssh-chat";
+-  version = "1.9";
++  version = "1.10";
+ 
+   goPackagePath = "github.com/shazow/ssh-chat";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner = "shazow";
+     repo = "ssh-chat";
+     rev = "v${version}";
+-    sha256 = "04yszan6a7x9498s80xymf7wd10530yjrxcdw4czbplyhjdigxlg";
++    sha256 = "e4COAyheY+mE5zltR1Ms2OJ3I8iG/N1CZ6D7I9PDW5U=";
+   };
+ 
+   goDeps = ./deps.nix;
