@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-cbindgen: 0.14.4 -> 0.15.0
-Date: Sun, 25 Oct 2020 12:56:08 +0000
-Message-ID: <101326.c716143847@nixpkgs.nixlore.dev>
-In-Reply-To: <101326@nixpkgs.nixlore.dev>
-References: <101326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.dhall.{dhall-lang,vscode-dhall-lsp-server}: init at 0.0.4
+Date: Sun, 25 Oct 2020 13:08:28 +0000
+Message-ID: <101230.r516357424@nixpkgs.nixlore.dev>
+In-Reply-To: <101230@nixpkgs.nixlore.dev>
+References: <101230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101326#issuecomment-716143847
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101230#pullrequestreview-516357424
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess the best step forward would be to reproduce it on some interactive machine.  So far I've done these builds only on one (and successfully), now I'm trying another one.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
