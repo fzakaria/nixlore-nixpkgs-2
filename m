@@ -1,32 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [20.09] GNOME polishing from Q.A findings
-Date: Sun, 25 Oct 2020 22:43:48 +0000
-Message-ID: <101704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/gnome3: don't put epiphany in favorite apps
+Date: Sun, 25 Oct 2020 22:43:49 +0000
+Message-ID: <101704.patch.6e4e94d96929@nixpkgs.nixlore.dev>
+In-Reply-To: <101704@nixpkgs.nixlore.dev>
+References: <101704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101704/commits/6e4e94d969290d3a8dfb279aad544846b58bc447
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-backports #101516
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 70dc25abd9a63ca3839c08bba8cba9e7bc974b04)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101704
-base-commit: 7da4553df66f90dcd5531ea67f625b37270ddd8f
+ nixos/modules/services/x11/desktop-managers/gnome3.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+index 97eb74991abf..9291500c62fc 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+@@ -43,7 +43,7 @@ let
+        picture-uri='file://${pkgs.nixos-artwork.wallpapers.simple-dark-gray-bottom.gnomeFilePath}'
+ 
+        [org.gnome.shell]
+-       favorite-apps=[ 'org.gnome.Epiphany.desktop', 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Software.desktop' ]
++       favorite-apps=[ 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Software.desktop' ]
+ 
+        ${cfg.extraGSettingsOverrides}
+      EOF
