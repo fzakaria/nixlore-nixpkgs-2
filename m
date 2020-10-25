@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.trimesh: 3.8.11 -> 3.8.12
-Date: Sun, 25 Oct 2020 05:55:30 +0000
-Message-ID: <101619.r516327055@nixpkgs.nixlore.dev>
-In-Reply-To: <101619@nixpkgs.nixlore.dev>
-References: <101619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.trifecta: dontCheck on darwin
+Date: Sun, 25 Oct 2020 05:59:21 +0000
+Message-ID: <101602.c716099241@nixpkgs.nixlore.dev>
+In-Reply-To: <101602@nixpkgs.nixlore.dev>
+References: <101602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101619#pullrequestreview-516327055
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101602#issuecomment-716099241
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 101619 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- cura
-- python27Packages.trimesh
-- python37Packages.trimesh
-- python38Packages.trimesh
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Whoops, I missed the notification that it was approved. I've tested pandoc and shellcheck locally.
