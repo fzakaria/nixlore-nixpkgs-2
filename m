@@ -1,39 +1,33 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.pywbem: 1.0.2 -> 1.0.3
-Date: Sun, 25 Oct 2020 09:12:13 +0000
-Message-ID: <101636.patch.990360cf29e4@nixpkgs.nixlore.dev>
-In-Reply-To: <101636@nixpkgs.nixlore.dev>
-References: <101636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] darling-dmg: 1.0.4+git20180914 -> 1.0.4+git20200427
+Date: Sun, 25 Oct 2020 09:15:33 +0000
+Message-ID: <101637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/990360cf29e45b50551a75c36f4c51997000f80b
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101637
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pywbem/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update darling-dmg to the latest git version, enable LZFSE support to be able to decompress DMGs compressed with LZFSE and add myself as maintainer.
+I tried to execute the test built into darling-dmg but that would have added boost as a build-time-dependency, which is huge. Adding such a large dependency for a single test is not worth it in my opinion.
 
-diff --git a/pkgs/development/python-modules/pywbem/default.nix b/pkgs/development/python-modules/pywbem/default.nix
-index 345908031ccf..e944f693503e 100644
---- a/pkgs/development/python-modules/pywbem/default.nix
-+++ b/pkgs/development/python-modules/pywbem/default.nix
-@@ -5,14 +5,14 @@
- 
- buildPythonPackage rec {
-   pname = "pywbem";
--  version = "1.0.2";
-+  version = "1.0.3";
- 
-   # Support added in master https://github.com/pywbem/pywbem/commit/b2f2f1a151a30355bbc6652dca69a7b30bfe941e awaiting release
-   disabled = isPy37;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "66d8ec82d30f2b95d8b4bd51659429066c2879d3f46292561f5fdbc7fed10f3d";
-+    sha256 = "a6c53d9426326e0e722a5b1af3a1d55810259cb3afa92ca5e4029a6d533cab37";
-   };
- 
-   propagatedBuildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101637
+base-commit: ef92fe9c43f0538ce009f77b132a1f5f1d7a21ac
