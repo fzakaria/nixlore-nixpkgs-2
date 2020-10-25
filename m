@@ -1,32 +1,56 @@
-From: "utsl42" <utsl42@users.noreply.github.com>
+From: "Nathan Hawkins" <utsl@utsl.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] binutils: fix an error handling bug in the Gold linker
-Date: Sun, 25 Oct 2020 17:10:37 +0000
-Message-ID: <101666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] binutils: fix an error handling bug in the Gold linker that breaks linking on musl with some filesystems
+Date: Sun, 25 Oct 2020 17:10:38 +0000
+Message-ID: <101666.patch.43c411d4fd92@nixpkgs.nixlore.dev>
+In-Reply-To: <101666@nixpkgs.nixlore.dev>
+References: <101666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101666/commits/43c411d4fd92471a547b091f58df24d9e37ce321
 X-GitHub-Login: utsl42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #101490, a bug found in gold error handling, that causes gold to fail to link at all if built for musl, and the filesystem used doesn't support `fallocate`. (ZFS, for example.)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101666
-base-commit: ab0d8405757654bc7dea0265748a62f0913136f1
+ pkgs/development/tools/misc/binutils/default.nix    |  6 ++++++
+ .../tools/misc/binutils/gold-fix-fallocate.patch    | 13 +++++++++++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/binutils/gold-fix-fallocate.patch
+
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index b352e63a27cc..821cf9502b86 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -69,6 +69,12 @@ stdenv.mkDerivation {
+     # cross-compiling.
+     ./always-search-rpath.patch
+ 
++    # Gold has an error handling bug calling fallocate. Triggers with Musl on a ZFS
++    # filesystem. Glibc has a hack in posix_fallocate that Musl rejects:
++    # https://www.openwall.com/lists/musl/2018/04/26/4
++    # which explains why it only shows up on Musl.
++    ./gold-fix-fallocate.patch
++
+   ] ++ lib.optionals (!stdenv.targetPlatform.isVc4)
+   [
+     # https://sourceware.org/bugzilla/show_bug.cgi?id=22868
+diff --git a/pkgs/development/tools/misc/binutils/gold-fix-fallocate.patch b/pkgs/development/tools/misc/binutils/gold-fix-fallocate.patch
+new file mode 100644
+index 000000000000..3195e7fbee3e
+--- /dev/null
++++ b/pkgs/development/tools/misc/binutils/gold-fix-fallocate.patch
+@@ -0,0 +1,13 @@
++--- a/gold/output.cc	2020-10-25 15:19:55.610685570 +0000
+++++ b/gold/output.cc	2020-10-25 15:56:24.124019659 +0000
++@@ -142,8 +142,8 @@
++ #ifdef HAVE_FALLOCATE
++   {
++     int err = ::fallocate(o, 0, offset, len);
++-    if (err != EINVAL && err != ENOSYS && err != EOPNOTSUPP)
++-      return err;
+++    if (err && (errno != EINVAL && errno != ENOSYS && errno != EOPNOTSUPP))
+++      return errno;
++   }
++ #endif // defined(HAVE_FALLOCATE)
++ 
