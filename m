@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.configparser: 5.0.0 -> 5.0.1
-Date: Sun, 25 Oct 2020 09:10:54 +0000
-Message-ID: <101636.patch.8841dd8a2868@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.cornice: 5.0.2 -> 5.0.3
+Date: Sun, 25 Oct 2020 09:10:55 +0000
+Message-ID: <101636.patch.3b64aa3d8053@nixpkgs.nixlore.dev>
 In-Reply-To: <101636@nixpkgs.nixlore.dev>
 References: <101636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/8841dd8a2868bd83c74d415950b36a4012f81b0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/3b64aa3d8053afe6c5cb1bd907752d2ba3e089b3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/configparser/default.nix | 4 ++--
+ pkgs/development/python-modules/cornice/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/configparser/default.nix b/pkgs/development/python-modules/configparser/default.nix
-index 7322a6891cd8..ad9a13c28bf0 100644
---- a/pkgs/development/python-modules/configparser/default.nix
-+++ b/pkgs/development/python-modules/configparser/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/cornice/default.nix b/pkgs/development/python-modules/cornice/default.nix
+index 9897115353f3..d09cffb31d64 100644
+--- a/pkgs/development/python-modules/cornice/default.nix
++++ b/pkgs/development/python-modules/cornice/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "configparser";
--  version = "5.0.0";
-+  version = "5.0.1";
+   pname = "cornice";
+-  version = "5.0.2";
++  version = "5.0.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "2ca44140ee259b5e3d8aaf47c79c36a7ab0d5e94d70bd4105c03ede7a20ea5a1";
-+    sha256 = "005c3b102c96f4be9b8f40dafbd4997db003d07d1caa19f37808be8031475f2a";
+-    sha256 = "4fcf3be295514e7e20fdd602fea8d204127bb02da2ff6bdbc8b6fba859ac9fd0";
++    sha256 = "f971831e90343374b21c0c97d523e23eb09cec41a2a8fc2e85bb5c2585348576";
    };
  
-   # No tests available
+   propagatedBuildInputs = [ pyramid simplejson six venusian ];
