@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "alunduil" <alunduil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: 4.3.0 -> 4.4.0
-Date: Sun, 25 Oct 2020 09:47:44 +0000
-Message-ID: <100711.merged.1603619264@nixpkgs.nixlore.dev>
-In-Reply-To: <100711@nixpkgs.nixlore.dev>
-References: <100711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs-replicate: 1.1.14 -> 1.2.0
+Date: Sun, 25 Oct 2020 09:52:14 +0000
+Message-ID: <100811.c716120649@nixpkgs.nixlore.dev>
+In-Reply-To: <100811@nixpkgs.nixlore.dev>
+References: <100811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100711
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100811#issuecomment-716120649
+X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a14611b9415d279ec2d19adbe08252b3bdd97dbf.
+This is identical to the referenced commit but must still be ported to stable.  How do we go about that?  Do I need to mark the other pull request as this one has been?
