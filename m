@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zopieux" <zopieux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geany: 1.36.0 -> 1.37.0
-Date: Sun, 25 Oct 2020 18:28:05 +0000
-Message-ID: <101674.c716190458@nixpkgs.nixlore.dev>
-In-Reply-To: <101674@nixpkgs.nixlore.dev>
-References: <101674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nxdomain: init at 1.0.1
+Date: Sun, 25 Oct 2020 18:31:25 +0000
+Message-ID: <101669.rc511632104@nixpkgs.nixlore.dev>
+In-Reply-To: <101669.rc511630835@nixpkgs.nixlore.dev>
+References: <101669@nixpkgs.nixlore.dev> <101669.rc511630835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101674#issuecomment-716190458
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101669#discussion_r511632104
+X-GitHub-Login: zopieux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~``platforms = platforms.all;`` can be removed. That is the default.~~
+> diff --git a/pkgs/tools/networking/nxdomain/default.nix b/pkgs/tools/networking/nxdomain/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  postCheck = ''
+> +    echo example.org > simple.list
+> +    python -m nxdomain --format dnsmasq --out dnsmasq.conf --simple ./simple.list
+> +    grep -q 'address=/example.org/' dnsmasq.conf
+> +  '';
+> +
+> +  meta = with lib; {
 
-Can you update the commit message to use a lowercase g?
-
-Also builds fine on darwin.
+Done, thanks.
