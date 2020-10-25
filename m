@@ -1,31 +1,23 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] django_lts: fix evaluation
-Date: Sun, 25 Oct 2020 12:09:53 +0000
-Message-ID: <101643.patch.166d67c29c69@nixpkgs.nixlore.dev>
-In-Reply-To: <101643@nixpkgs.nixlore.dev>
-References: <101643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/tests: follow-up to the closure reduction PR
+Date: Sun, 25 Oct 2020 12:10:20 +0000
+Message-ID: <101598.c716137719@nixpkgs.nixlore.dev>
+In-Reply-To: <101598@nixpkgs.nixlore.dev>
+References: <101598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101643/commits/166d67c29c69c0198937e8a632109ae996276b9a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101598#issuecomment-716137719
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Oh yeah indeed. The small jobset is failing with the same eval error here:
+```
+hydra-eval-jobs returned exit code 1:
+error: "error: --- ThrownError --- hydra-eval-jobs\nThe option `virtualisation.qemu' does not exist. Definition values:\n- In `/nix/store/c9mv62dd7r442yiigamw4q1xwx73pfi0-source/nixos/modules/testing/test-instrumentation.nix':\n    {\n      consoles = [ ];\n      package = {\n        _type = \"override\";\n        content = <derivation /nix/store/q72h2cdcb9zjgiay5gdgzwddjkbjr7xq-qemu-host-cpu-only-for-vm-tests-5.1.0.drv>;\n    ..."
+error: [json.exception.type_error.302] type must be string, but is null
+```
+I managed to reproduce it locally with this command: `nix-instantiate nixos/release-small.nix -A nixos.tests.boot.biosCdrom.x86_64-linux`.
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5aca07da615d..e81424375789 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1662,7 +1662,7 @@ in {
- 
-   django-logentry-admin = callPackage ../development/python-modules/django-logentry-admin { };
- 
--  django_lts = self.django_2_2;
-+  django_lts = self.django_2;
- 
-   django-mailman3 = callPackage ../development/python-modules/django-mailman3 { };
- 
+I'll have a look why this test is complaining while others are just fine.
