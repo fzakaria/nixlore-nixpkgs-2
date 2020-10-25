@@ -1,42 +1,45 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] golangci-lint: 1.31.0 -> 1.32.0
-Date: Sun, 25 Oct 2020 14:59:03 +0000
-Message-ID: <101654.patch.1920b371c870@nixpkgs.nixlore.dev>
-In-Reply-To: <101654@nixpkgs.nixlore.dev>
-References: <101654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ruby: make the build reproducible
+Date: Sun, 25 Oct 2020 15:00:26 +0000
+Message-ID: <101655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101654/commits/1920b371c870f4e939e1e73ee83db9d8b6e0b217
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101655
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/golangci-lint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
-index 1eaa00e80864..743247d6014e 100644
---- a/pkgs/development/tools/golangci-lint/default.nix
-+++ b/pkgs/development/tools/golangci-lint/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "golangci-lint";
--  version = "1.31.0";
-+  version = "1.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "golangci";
-     repo = "golangci-lint";
-     rev = "v${version}";
--    sha256 = "10divgsc095jiw7n3gwzikbgvsd0hdwjyv469vq939zm7rqq3acy";
-+    sha256 = "157sqpwhb2984yri7w6x6pzp53ql56svv8bvbigcih3syrngxspr";
-   };
- 
--  vendorSha256 = "1pa99jfz6i696x6v06aq56r0kmxmz4khb1hw7pvxds0bn16a4swr";
-+  vendorSha256 = "1caf0flmq032azxwyfq6dvhw757nncxigfkf32s2a6g3jmqr1g3y";
- 
-   doCheck = false;
- 
+ext/io/console/io-console.gemspec was embedding a timestamp which made
+the build not reproducible. Gems respect SOURCE_DATE_EPOCH so it's
+enough to just delete that line if it exists.
+
+This file has been fixed in
+https://github.com/ruby/io-console/commit/679a941d05d869f5e575730f6581c027203b7b26#diff-d8422f096931c58d4463e2489f62a228b0f24f0492950ba88c8c89a0d741cfe6
+And then ruby regularly merges that gem into their own repository. Ruby
+master is fixed but none of the ruby releases have been fixed yet.
+
+lib/ruby/gems/2.6.0/specifications/default/io-console-0.4.7.gemspec now
+contains:
+
+    s.date = "1980-01-01"
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101655
+base-commit: 8b98955451a7175e61b2a0aa2f289acbc98ad10a
