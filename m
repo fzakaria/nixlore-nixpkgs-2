@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nar-serve: init at 0.3.0
-Date: Sat, 24 Oct 2020 18:21:18 +0000
-Message-ID: <95420.c716034707@nixpkgs.nixlore.dev>
-In-Reply-To: <95420@nixpkgs.nixlore.dev>
-References: <95420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sourcetrail: 2019.3.46 -> 2020.2.43
+Date: Sun, 25 Oct 2020 15:41:10 +0000
+Message-ID: <95530.c716167795@nixpkgs.nixlore.dev>
+In-Reply-To: <95530@nixpkgs.nixlore.dev>
+References: <95530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95420#issuecomment-716034707
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95530#issuecomment-716167795
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's because the NixOS test is not being executed by ofborg.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
