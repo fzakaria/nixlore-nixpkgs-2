@@ -1,15 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python packages set: patch updates
-Date: Sun, 25 Oct 2020 14:14:34 +0000
-Message-ID: <101636.c716155088@nixpkgs.nixlore.dev>
-In-Reply-To: <101636@nixpkgs.nixlore.dev>
-References: <101636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debianutils: 4.11.1 -> 4.11.2
+Date: Sun, 25 Oct 2020 14:19:37 +0000
+Message-ID: <101575.c716155893@nixpkgs.nixlore.dev>
+In-Reply-To: <101575@nixpkgs.nixlore.dev>
+References: <101575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636#issuecomment-716155088
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101575#issuecomment-716155893
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The zipgy updates collide with #101557 and I'd like the maintainer to work on test integration in that pull request. They also require an update to home-assistants `component-packages.nix`, so I'd appreciate if you could drop them here.
+Result of `nixpkgs-review pr 101575` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- debianutils
