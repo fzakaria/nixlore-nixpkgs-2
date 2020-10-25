@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE "Switch User" menu item and lock screen button no longer present after systemd 246 update
-Date: Sun, 25 Oct 2020 23:15:24 +0000
-Message-ID: <98141.c716228972@nixpkgs.nixlore.dev>
-In-Reply-To: <98141@nixpkgs.nixlore.dev>
-References: <98141@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] plasma5: printer dialog not working
+Date: Sun, 25 Oct 2020 23:15:26 +0000
+Message-ID: <98536.c716228982@nixpkgs.nixlore.dev>
+In-Reply-To: <98536@nixpkgs.nixlore.dev>
+References: <98536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98141#issuecomment-716228972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98536#issuecomment-716228982
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
