@@ -1,40 +1,17 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] azure-cli: pin sshtunnel
-Date: Sun, 25 Oct 2020 06:34:59 +0000
-Message-ID: <101630.patch.0bf5f2debc34@nixpkgs.nixlore.dev>
-In-Reply-To: <101630@nixpkgs.nixlore.dev>
-References: <101630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signumone-ks: init at 3.1.2
+Date: Sun, 25 Oct 2020 06:36:46 +0000
+Message-ID: <101607.c716101901@nixpkgs.nixlore.dev>
+In-Reply-To: <101607@nixpkgs.nixlore.dev>
+References: <101607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101630/commits/0bf5f2debc34971c7a5984dc4ff15369118efe38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101607#issuecomment-716101901
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/azure-cli/python-packages.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Hey @andir, I have performed the updates as requested. It's my first time creating a new package for Nixpkgs, so I had to guide myself with other packages to make this work.
 
-diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
-index f13e37d89e97..ca094137d7f8 100644
---- a/pkgs/tools/admin/azure-cli/python-packages.nix
-+++ b/pkgs/tools/admin/azure-cli/python-packages.nix
-@@ -411,6 +411,17 @@ let
-         };
-       });
- 
-+      sshtunnel = super.sshtunnel.overridePythonAttrs(oldAttrs: rec {
-+        name = "sshtunnel-${version}";
-+        version = "0.1.5";
-+
-+        src = super.fetchPypi {
-+          inherit (oldAttrs) pname;
-+          inherit version;
-+          sha256 = "0jcjppp6mdfsqrbfc3ddfxg1ybgvkjv7ri7azwv3j778m36zs4y8";
-+        };
-+      });
-+
-       websocket_client = super.websocket_client.overridePythonAttrs(oldAttrs: rec {
-         version = "0.56.0";
- 
+Please let me know if something needs to be done.
