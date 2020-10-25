@@ -1,42 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpd-mpris: 0.2.4 -> 0.3.0
-Date: Sun, 25 Oct 2020 22:35:09 +0000
-Message-ID: <101703.patch.6ad02be2f119@nixpkgs.nixlore.dev>
-In-Reply-To: <101703@nixpkgs.nixlore.dev>
-References: <101703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy-musicbox-webclient: 2.4.0 -> 3.1.0
+Date: Sun, 25 Oct 2020 22:41:50 +0000
+Message-ID: <101702.r516404490@nixpkgs.nixlore.dev>
+In-Reply-To: <101702@nixpkgs.nixlore.dev>
+References: <101702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101703/commits/6ad02be2f119ed358993914269737845e0f6b501
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101702#pullrequestreview-516404490
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/mpd-mpris/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Should be set ``platforms.unix``.
 
-diff --git a/pkgs/tools/audio/mpd-mpris/default.nix b/pkgs/tools/audio/mpd-mpris/default.nix
-index 79387d9ad1f9..c66a12dadd3a 100644
---- a/pkgs/tools/audio/mpd-mpris/default.nix
-+++ b/pkgs/tools/audio/mpd-mpris/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "mpd-mpris";
--  version = "0.2.4";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "natsukagami";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1cr5j2z2ynj1hwkjzi5amcg59vmgazsci41v6vpsj119g7psjmzm";
-+    sha256 = "1kzjbv04b2garb99l64wdq8yksnm4pbhkgyzh89j5j3gb9k55zal";
-   };
- 
--  vendorSha256 = "108yjymp64iqx1b2wqjbkmbm2w199wq46g7hrmqhcziv6f4aqljp";
-+  vendorSha256 = "1ggrqwd3h602rav1dc3amsf4wxsq8mdq4ijkdsg759sqhpzl6rqs";
- 
-   doCheck = false;
- 
+```
+Project name: gst-plugins-bad
+  Project version: 1.16.2
+  Using 'CC_FOR_BUILD' from environment with value: 'clang'
+
+  meson.build:1:0: ERROR: Compiler clang can not compile programs.
+
+  A full log can be found at /private/var/folders/r4/k85s52jx3555ckj0wty615s00000gp/T/nix-build-gst-plugins-bad-1.16.2.drv-0/gst-plugins-bad-1.16.2/build/meson-logs/meson-log.txt
+cannot build derivation '/nix/store/3mkhrp4njhm64z4amkfz0965r43sv8if-mopidy-3.0.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/8q7pgahzsxzqx7ypn0v95dkxxqa4zwdl-mopidy-musicbox-webclient-3.1.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/yaf4hwf5wvqf54c6cs98azrhwldas48d-env.drv': 1 dependencies couldn't be built
+```
