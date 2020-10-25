@@ -1,25 +1,25 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qemu: use shared libslirp instead of vendored
-Date: Sun, 25 Oct 2020 13:41:46 +0000
-Message-ID: <101608.c716150362@nixpkgs.nixlore.dev>
-In-Reply-To: <101608@nixpkgs.nixlore.dev>
-References: <101608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-chat: 1.9 -> 1.10
+Date: Sun, 25 Oct 2020 13:44:11 +0000
+Message-ID: <101650.r516360472@nixpkgs.nixlore.dev>
+In-Reply-To: <101650@nixpkgs.nixlore.dev>
+References: <101650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101608#issuecomment-716150362
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101650#pullrequestreview-516360472
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yet again I did not mean to offend you.
+Approved.
 
-You made me think about my approach. Maybe I am expecting too much? That is
-why I wanted to state my view on it and invite everyone to state theirs.
-Discourse is, even thought I would prefer a proper ML, the discussion
-platform that is currently established in our community. Thus that seemed
-the the reasonable place to bring this up.
+Run on darwin:
 
-Also I am thinking about contributors as super class of everyone that
-contributes to the project , including committers. This includes you and
-everyone that once had or still has commit access to the repo.
+Result of `nixpkgs-review pr 101650` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ssh-chat
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
