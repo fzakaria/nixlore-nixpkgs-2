@@ -1,13 +1,13 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "kmein" <kmein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimv: init at unstable-2019-10-31
-Date: Sun, 25 Oct 2020 13:57:14 +0000
-Message-ID: <101548.rc511600573@nixpkgs.nixlore.dev>
-In-Reply-To: <101548.patch.ea0d88824249@nixpkgs.nixlore.dev>
-References: <101548@nixpkgs.nixlore.dev> <101548.patch.ea0d88824249@nixpkgs.nixlore.dev>
+Date: Sun, 25 Oct 2020 14:14:56 +0000
+Message-ID: <101548.rc511602499@nixpkgs.nixlore.dev>
+In-Reply-To: <101548.rc511600573@nixpkgs.nixlore.dev>
+References: <101548@nixpkgs.nixlore.dev> <101548.rc511600573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101548#discussion_r511600573
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101548#discussion_r511602499
+X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation {
 > +  pname = "vimv";
 
-uhm, there should be a version :D
+if there isn't one upstream, should i use the date of the last commit or the beginning of the commit hash?
