@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python3Packages.dulwich: 0.20.5 -> 0.20.6
-Date: Sun, 25 Oct 2020 09:11:03 +0000
-Message-ID: <101636.patch.249b263128b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python3Packages.eventlet: 0.28.0 -> 0.28.1
+Date: Sun, 25 Oct 2020 09:11:04 +0000
+Message-ID: <101636.patch.4ee5695d7f34@nixpkgs.nixlore.dev>
 In-Reply-To: <101636@nixpkgs.nixlore.dev>
 References: <101636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/249b263128b0a52e9d0bb4322074da1c65f68e96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101636/commits/4ee5695d7f349129383b1d84956f7105552ba6a6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dulwich/default.nix | 4 ++--
+ pkgs/development/python-modules/eventlet/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
-index de0d6f4c3e29..caf584d84f7c 100644
---- a/pkgs/development/python-modules/dulwich/default.nix
-+++ b/pkgs/development/python-modules/dulwich/default.nix
-@@ -4,12 +4,12 @@
- , git, glibcLocales }:
+diff --git a/pkgs/development/python-modules/eventlet/default.nix b/pkgs/development/python-modules/eventlet/default.nix
+index abd279d6c33c..a712b1491380 100644
+--- a/pkgs/development/python-modules/eventlet/default.nix
++++ b/pkgs/development/python-modules/eventlet/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
--  version = "0.20.5";
-+  version = "0.20.6";
-   pname = "dulwich";
+   pname = "eventlet";
+-  version = "0.28.0";
++  version = "0.28.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "98484ede022da663c96b54bc8dcdb4407072cb50efd5d20d58ca4e7779931305";
-+    sha256 = "e593f514b8ac740b4ceeb047745b4719bfc9f334904245c6edcb3a9d002f577b";
+-    sha256 = "9c7c63e8a80c7d02d692b2cf308312402fa4777335fd3de5da45097383301ff3";
++    sha256 = "55eef68e39473d6a58d28c4cf388cb8b7d29bab76568e7124d7df98d9365ab35";
    };
  
-   LC_ALL = "en_US.UTF-8";
+   propagatedBuildInputs = [ dnspython greenlet monotonic six ]
