@@ -1,37 +1,65 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] pythonPackages.feedparser: 5.2.1 -> 6.0.1
-Date: Sun, 25 Oct 2020 08:50:22 +0000
-Message-ID: <101635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.sgmllib3k: init at 1.0.0
+Date: Sun, 25 Oct 2020 08:50:23 +0000
+Message-ID: <101635.patch.1f4449aaf543@nixpkgs.nixlore.dev>
+In-Reply-To: <101635@nixpkgs.nixlore.dev>
+References: <101635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101635/commits/1f4449aaf543596cc53ab8eafdc55aa74e064420
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Feedparser 6.0.1 was released on Sept 15. The 6.x branch is not compatible with Python 2.x anymore.
-
-I found two packages in nixpkgs that do not work with 6.x at this point, with no upstream fix for either of them. To minimize breakage, I've kept feedparser 5.2.1 (current version) in nixpkgs as `pythonPackages.feedparser5`. I don't feel strongly about this (anything that doesn't have a plan to support Py3k in 2020 is probably not actively maintained anyway...), let me know if you'd rather me remove the relevant commits and break the reverse dependencies.
-
-I've also fixed the derivation to add a checkPhase.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101635
-base-commit: cc254086523b5337dd57a850928860e650ea8e3a
+ .../python-modules/sgmllib3k/default.nix      | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sgmllib3k/default.nix
+
+diff --git a/pkgs/development/python-modules/sgmllib3k/default.nix b/pkgs/development/python-modules/sgmllib3k/default.nix
+new file mode 100644
+index 000000000000..7ced29c93900
+--- /dev/null
++++ b/pkgs/development/python-modules/sgmllib3k/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, isPy3k
++}:
++
++buildPythonPackage rec {
++  pname = "sgmllib3k";
++  version = "1.0.0";
++
++  disabled = !isPy3k;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1s8jm3dgqabgf8x96931scji679qkhvczlv3qld4qxpsicfgns3q";
++  };
++
++  doCheck = false;  # No tests.
++
++  meta = with stdenv.lib; {
++    homepage = "https://pypi.org/project/sgmllib3k/";
++    description = "Py3k port of sgmllib";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ delroth ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index bcbc6a9ba987..dc99b2233702 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6527,6 +6527,8 @@ in {
+ 
+   sfepy = callPackage ../development/python-modules/sfepy { };
+ 
++  sgmllib3k = callPackage ../development/python-modules/sgmllib3k { };
++
+   shamir-mnemonic = callPackage ../development/python-modules/shamir-mnemonic { };
+ 
+   shapely = callPackage ../development/python-modules/shapely { };
