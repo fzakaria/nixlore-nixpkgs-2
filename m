@@ -1,29 +1,22 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "NeoTheFox" <NeoTheFox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] darling-dmg: add Luflosi as maintainer
-Date: Sun, 25 Oct 2020 09:15:36 +0000
-Message-ID: <101637.patch.7087cf925f9f@nixpkgs.nixlore.dev>
-In-Reply-To: <101637@nixpkgs.nixlore.dev>
-References: <101637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] implement fscrypt for PAM
+Date: Sun, 25 Oct 2020 09:18:19 +0000
+Message-ID: <101604.rc511569870@nixpkgs.nixlore.dev>
+In-Reply-To: <101604.rc511528968@nixpkgs.nixlore.dev>
+References: <101604@nixpkgs.nixlore.dev> <101604.rc511528968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101637/commits/7087cf925f9fbc8563f03a5a3a5c0a36831ac118
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101604#discussion_r511569870
+X-GitHub-Login: NeoTheFox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/darling-dmg/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+> @@ -841,6 +872,7 @@ in
+>          vlock = {};
+>          xlock = {};
+>          xscreensaver = {};
+> +	fscrypt = {};
 
-diff --git a/pkgs/tools/filesystems/darling-dmg/default.nix b/pkgs/tools/filesystems/darling-dmg/default.nix
-index 0dd41335b648..42853eb8ff97 100644
---- a/pkgs/tools/filesystems/darling-dmg/default.nix
-+++ b/pkgs/tools/filesystems/darling-dmg/default.nix
-@@ -24,5 +24,6 @@ stdenv.mkDerivation rec {
-     description = "Darling lets you open macOS dmgs on Linux";
-     platforms = platforms.linux;
-     license = licenses.gpl3;
-+    maintainers = with maintainers; [ Luflosi ];
-   };
- }
+I removed all tabs
