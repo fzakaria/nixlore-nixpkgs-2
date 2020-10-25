@@ -1,17 +1,20 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "NikolayTach" <NikolayTach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signumone-ks: init at 3.1.2
-Date: Sun, 25 Oct 2020 06:36:46 +0000
-Message-ID: <101607.c716101901@nixpkgs.nixlore.dev>
-In-Reply-To: <101607@nixpkgs.nixlore.dev>
-References: <101607@nixpkgs.nixlore.dev>
+Subject: Thank you for indexing these packages
+Date: Sun, 25 Oct 2020 06:58:06 +0000
+Message-ID: <101631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101607#issuecomment-716101901
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101631
+X-GitHub-Login: NikolayTach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @andir, I have performed the updates as requested. It's my first time creating a new package for Nixpkgs, so I had to guide myself with other packages to make this work.
+```
+nixpkgs-channels: Enumerating objects: 1014819
+nixpkgs-channels: Enumerating objects: 1014819
+nixpkgs-channels: Enumerating objects: 49583, done
+```
 
-Please let me know if something needs to be done.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/101631
