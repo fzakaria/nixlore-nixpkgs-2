@@ -1,25 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aflplusplus: standardize description
-Date: Sun, 25 Oct 2020 11:56:59 +0000
-Message-ID: <101634.rc511586690@nixpkgs.nixlore.dev>
-In-Reply-To: <101634.rc511580037@nixpkgs.nixlore.dev>
-References: <101634@nixpkgs.nixlore.dev> <101634.rc511580037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/tests: follow-up to the closure reduction PR
+Date: Sun, 25 Oct 2020 12:00:14 +0000
+Message-ID: <101598.c716136417@nixpkgs.nixlore.dev>
+In-Reply-To: <101598@nixpkgs.nixlore.dev>
+References: <101598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101634#discussion_r511586690
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101598#issuecomment-716136417
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/aflplusplus/default.nix b/pkgs/tools/security/aflplusplus/default.nix
-> @@ -123,9 +123,9 @@ let
->      };
->  
->      meta = {
-> -      description = ''
-> -        AFL++ is a heavily enhanced version of AFL, incorporating many features and
-> -        improvements from the community.
-> +      description = "
+> @andir yes, but do you think that `driverInteractive` is more explicit that `virtualisation.qemu.package = pkgs.qemu;`? From this line alone it's not clear what's going on.
 
-Oops! Editor must have messed up quotes 😅
+You might have a good point there. So would it be clearer if we switched the `nixos-build-vms` expression to `driverInteractive` and just remove the explicit override in the `nix-build-vms` module?
