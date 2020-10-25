@@ -1,47 +1,17 @@
-From: "yshym" <yshym@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: clang-7: error: linker command failed with exit code 1
-Date: Sun, 25 Oct 2020 11:40:22 +0000
-Message-ID: <101642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/tests: follow-up to the closure reduction PR
+Date: Sun, 25 Oct 2020 11:41:11 +0000
+Message-ID: <101598.c716133973@nixpkgs.nixlore.dev>
+In-Reply-To: <101598@nixpkgs.nixlore.dev>
+References: <101598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101642
-X-GitHub-Login: yshym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101598#issuecomment-716133973
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Linker issues while trying to build some packages: `ld: file/library/framework not found`
+> error: "error: --- ThrownError --- hydra-eval-jobs\nThe option `virtualisation.qemu' does not exist. Definition values:\n- In `/nix/store/zp8k91zbq2rpj5ky8r629zw2z85s3rw4-source/nixos/modules/testing/test-instrumentation.nix':\n    {\n      consoles = [ ];\n      package = {\n        _type = \"override\";\n        content = <derivation /nix/store/q72h2cdcb9zjgiay5gdgzwddjkbjr7xq-qemu-host-cpu-only-for-vm-tests-5.1.0.drv>;\n    ..."
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-shell -p <any package mentioned below>`
-
-**Expected behavior**
-A package should be successfully build
-
-**Notify maintainers**
-@zimbatm @ebzzry @copumpkin @vdemeester @atkinschang @Chili-Man @raskin @zaninime @ma27
-
-**Metadata**
- - system: `"x86_64-darwin"`
- - host os: `Darwin 20.1.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.8`
- - channels(yevhenshymotiuk): `"darwin, home-manager, nixpkgs-21.03pre246624.cfed29bfcb2"`
- - nixpkgs: `/Users/yevhenshymotiuk/.nix-defexpr/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- direnv
-- minikube
-- nixfmt
-- octave
-- ripgrep-all
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/101642
+(from https://hydra.nixos.org/jobset/nixos/unstable-small#tabs-errors)
