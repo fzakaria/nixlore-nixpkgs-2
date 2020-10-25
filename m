@@ -1,21 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Chili-Man" <Chili-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: AWS AMI 20.09
-Date: Sun, 25 Oct 2020 21:24:10 +0000
-Message-ID: <101694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: 1.14.0 -> 1.14.1
+Date: Sun, 25 Oct 2020 21:24:23 +0000
+Message-ID: <101693.r516398277@nixpkgs.nixlore.dev>
+In-Reply-To: <101693@nixpkgs.nixlore.dev>
+References: <101693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101694
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101693#pullrequestreview-516398277
+X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Add AMI's for 20.09 https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/ec2-amis.nix
+Approved.
 
-cc @AmineChikhaoui 
-
-We release NixOS 20.09 on Monday.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/101694
+Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>
