@@ -1,27 +1,32 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "frlan" <frlan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nxdomain: init at 1.0.1
-Date: Sun, 25 Oct 2020 18:19:42 +0000
-Message-ID: <101669.rc511630835@nixpkgs.nixlore.dev>
-In-Reply-To: <101669.patch.c7f2086af5f8@nixpkgs.nixlore.dev>
-References: <101669@nixpkgs.nixlore.dev> <101669.patch.c7f2086af5f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geany: 1.36.0 -> 1.37.0
+Date: Sun, 25 Oct 2020 18:22:33 +0000
+Message-ID: <101674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101669#discussion_r511630835
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101674
+X-GitHub-Login: frlan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/nxdomain/default.nix b/pkgs/tools/networking/nxdomain/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +  postCheck = ''
-> +    echo example.org > simple.list
-> +    python -m nxdomain --format dnsmasq --out dnsmasq.conf --simple ./simple.list
-> +    grep -q 'address=/example.org/' dnsmasq.conf
-> +  '';
-> +
-> +  meta = with lib; {
+##### Motivation for this change
+New upstream release
 
-AFAIK you should add `platforms = platforms.all;` if you want this to build on hydra
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101674
+base-commit: d2a28d3b38ece08992a892c8d4b1dcb45bc2588a
