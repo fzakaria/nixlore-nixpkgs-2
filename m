@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "frlan" <frlan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby: make the build reproducible
-Date: Sun, 25 Oct 2020 18:34:46 +0000
-Message-ID: <101655.r516385872@nixpkgs.nixlore.dev>
-In-Reply-To: <101655@nixpkgs.nixlore.dev>
-References: <101655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geany: 1.36.0 -> 1.37.0
+Date: Sun, 25 Oct 2020 18:41:25 +0000
+Message-ID: <101674.c716192187@nixpkgs.nixlore.dev>
+In-Reply-To: <101674@nixpkgs.nixlore.dev>
+References: <101674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101655#pullrequestreview-516385872
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101674#issuecomment-716192187
+X-GitHub-Login: frlan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+@SuperSandro2000  Done
