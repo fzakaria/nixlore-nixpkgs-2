@@ -1,32 +1,39 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glances: add py-cpuinfo dependency
-Date: Sun, 25 Oct 2020 09:46:11 +0000
-Message-ID: <101639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glances: add py-cpuinfo dependency
+Date: Sun, 25 Oct 2020 09:46:12 +0000
+Message-ID: <101639.patch.b3053385e5cd@nixpkgs.nixlore.dev>
+In-Reply-To: <101639@nixpkgs.nixlore.dev>
+References: <101639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101639/commits/b3053385e5cdf956da99bab1549f3a33bb6f4f37
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 This enables the Quicklook CPU info module.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101639
-base-commit: 43200b172a58f00a75fc388f9b5d278b2578ceb4
+ pkgs/applications/system/glances/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/system/glances/default.nix b/pkgs/applications/system/glances/default.nix
+index 6b77914539cc..b0bd5cc8b150 100644
+--- a/pkgs/applications/system/glances/default.nix
++++ b/pkgs/applications/system/glances/default.nix
+@@ -4,6 +4,7 @@
+ , bottle, pysnmp
+ , hddtemp
+ , netifaces # IP module
++, py-cpuinfo
+ }:
+ 
+ buildPythonApplication rec {
+@@ -41,6 +42,7 @@ buildPythonApplication rec {
+     psutil
+     pysnmp
+     setuptools
++    py-cpuinfo
+   ] ++ lib.optional stdenv.isLinux hddtemp;
+ 
+   preConfigure = ''
