@@ -1,29 +1,27 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/tests: follow-up to the closure reduction PR
-Date: Sun, 25 Oct 2020 11:17:48 +0000
-Message-ID: <101598.c716130633@nixpkgs.nixlore.dev>
-In-Reply-To: <101598@nixpkgs.nixlore.dev>
-References: <101598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signumone-ks: init at 3.1.2
+Date: Sun, 25 Oct 2020 11:26:51 +0000
+Message-ID: <101607.rc511583433@nixpkgs.nixlore.dev>
+In-Reply-To: <101607.patch.b0ffc9ad7dc5@nixpkgs.nixlore.dev>
+References: <101607@nixpkgs.nixlore.dev> <101607.patch.b0ffc9ad7dc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101598#issuecomment-716130633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101607#discussion_r511583433
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you linke me that error or quote it? Not sure what that error is.
+> diff --git a/pkgs/applications/misc/signumone-ks/default.nix b/pkgs/applications/misc/signumone-ks/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +
+> +  unpackPhase = ''
+> +    dpkg-deb -x ${src} ./
+> +  '';
+> +
+> +  installPhase = ''
+> +    DESKTOP_PATH=$out/share/applications/signumone-ks.desktop
+> +    LIB_DIR=$out/lib/signumone-ks
 
-On Sun, 25 Oct 2020, 08:07 xaverdh, <notifications@github.com> wrote:
-
-> so does / should this resolve the eval error currently present on
-> unstable-small ?
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/101598#issuecomment-716104104>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAE365D3PZGXLMFJTPJ2GZLSMPFCHANCNFSM4S52PVRQ>
-> .
->
+You should not have to deal with this. Try just putting `ffmpeg_2` into `buildInputs`.
