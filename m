@@ -1,15 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liberfa: 1.7.0 -> 1.7.1
-Date: Sun, 25 Oct 2020 09:46:57 +0000
-Message-ID: <101560.merged.1603619217@nixpkgs.nixlore.dev>
-In-Reply-To: <101560@nixpkgs.nixlore.dev>
-References: <101560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aflplusplus: standardize description
+Date: Sun, 25 Oct 2020 10:54:17 +0000
+Message-ID: <101634.rc511580037@nixpkgs.nixlore.dev>
+In-Reply-To: <101634.patch.b6b2b2f864b3@nixpkgs.nixlore.dev>
+References: <101634@nixpkgs.nixlore.dev> <101634.patch.b6b2b2f864b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101560
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101634#discussion_r511580037
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a60bb7575d52d79973ece39bcbf61513a356369.
+> diff --git a/pkgs/tools/security/aflplusplus/default.nix b/pkgs/tools/security/aflplusplus/default.nix
+> @@ -123,9 +123,9 @@ let
+>      };
+>  
+>      meta = {
+> -      description = ''
+> -        AFL++ is a heavily enhanced version of AFL, incorporating many features and
+> -        improvements from the community.
+> +      description = "
+
+```suggestion
+      description = ''
+```
+
+This is a syntax error.
