@@ -1,37 +1,32 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox-bin: fix update.nix freezing
-Date: Sun, 25 Oct 2020 04:52:00 +0000
-Message-ID: <101624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-bin: fix update.nix freezing
+Date: Sun, 25 Oct 2020 04:52:01 +0000
+Message-ID: <101624.patch.4eacc3784f07@nixpkgs.nixlore.dev>
+In-Reply-To: <101624@nixpkgs.nixlore.dev>
+References: <101624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101624/commits/4eacc3784f072877209d9d3fd786b37a4f8fed97
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason,  `update.nix` freeze at `echo "$shasums"`. https://github.com/NixOS/nixpkgs/pull/98338#issuecomment-716070078
-
-This fix the issue but I don't know why.
-
-cc: @andir, @stigtsp, @Atemu
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/NixOS/nixpkgs/pull/98338#issuecomment-716070078
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101624
-base-commit: 605b1ecb0cd19048615f7d8b5dc7015303a13f28
+ pkgs/applications/networking/browsers/firefox-bin/update.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/update.nix b/pkgs/applications/networking/browsers/firefox-bin/update.nix
+index 03815a703321..cb916a63e011 100644
+--- a/pkgs/applications/networking/browsers/firefox-bin/update.nix
++++ b/pkgs/applications/networking/browsers/firefox-bin/update.nix
+@@ -53,7 +53,7 @@ in writeScript "update-${name}" ''
+ 
+   # this is a list of sha256 and tarballs for both arches
+   # Upstream files contains python repr strings like b'somehash', hence the sed dance
+-  shasums=`cat $HOME/shasums | sed -E s/"b'([a-f0-9]{64})'?(.*)"/'\1\2'/`
++  shasums=`cat $HOME/shasums | sed -E s/"b'([a-f0-9]{64})'?(.*)"/'\1\2'/ | grep tar.bz2`
+ 
+   cat > $tmpfile <<EOF
+   {
