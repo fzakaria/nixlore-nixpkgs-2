@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] kdeFrameworks.plasma-framework: aligned with QtQuick 2.12
-Date: Sun, 25 Oct 2020 23:15:23 +0000
-Message-ID: <101078.c716228968@nixpkgs.nixlore.dev>
-In-Reply-To: <101078@nixpkgs.nixlore.dev>
-References: <101078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Staging next
+Date: Sun, 25 Oct 2020 23:15:39 +0000
+Message-ID: <101207.c716229007@nixpkgs.nixlore.dev>
+In-Reply-To: <101207@nixpkgs.nixlore.dev>
+References: <101207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101078#issuecomment-716228968
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101207#issuecomment-716229007
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/what-should-stable-nixos-prioritize/9646/1
+I'm not sure how exactly to do that approach.  Merging from master breaks things here, as the revert done on master didn't undo the effect on subsequent merge-bases.  Practically speaking, _part_ of changes "in this PR" (against master) were merged into master and then reverted,
