@@ -1,37 +1,23 @@
-From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Json Query-All fails on MacOS
-Date: Sun, 25 Oct 2020 11:48:02 +0000
-Message-ID: <101094.c716134861@nixpkgs.nixlore.dev>
-In-Reply-To: <101094@nixpkgs.nixlore.dev>
-References: <101094@nixpkgs.nixlore.dev>
+Subject: Re: nixos/acme: 20.03 -> 20.09 regression with opensmtpd
+Date: Sun, 25 Oct 2020 12:02:29 +0000
+Message-ID: <101389.c716136714@nixpkgs.nixlore.dev>
+In-Reply-To: <101389@nixpkgs.nixlore.dev>
+References: <101389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101094#issuecomment-716134861
-X-GitHub-Login: jeff-hykin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101389#issuecomment-716136714
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat 
-Okay that information helps me get a better understanding, I'm still quite confused.
+> Presumably, having a file as another uid is less safe, otherwise it wouldn't make sense to enforce that rule. One reason might be that if a file has 600 or 400 permissions and is owned by root, then it can only be read by root. If it is owned by another uid, then it can be read by root _and_ that uid. But I don't know if this is the actual reason for the rule.
 
-> The information differs per platform
+The reason for enforcing the acme user is twofold:
+1. [We didn't want](https://github.com/NixOS/nixpkgs/issues/84633#issuecomment-611076794) the ACME services to run as root as there was no technical reason to do so and it posed a security risk (you have a program contacting some HTTP service and writing files to disk, it should be minimally privileged)
+2. In order to ensure that all certs could be created/updated by the ACME services it was necessary to enforce the acme user everywhere.
 
-The package name/version/available-platforms/description is different on different platforms? I don't quite follow your trace example. If nix-env or the nix interpreter depends on a substitute trace package for darwin, can't I just point nix-env to the newest/fixed substitute package while it parses the packages available in the `-f` commit? 
+Copying them to another directory would be the best option here. The real thing you're fighting with regards to adding chown to postRun is the `acme-fixperms.service`, but even if that worked the 750 permissions would break the renew service entirely (as the acme user wouldn't be able to write new certs). I think this is a particularly unique issue, given that they are enforcing UID 0 for certs (to what end?), and having thought it through, allowing the user to be changed would be more cumbersome than simply copying the certs in the postRun script.
 
-
-> information isn't "stored"... you execute the *.nix files
-
-Okay. What could a package possibly need to execute to tell me their package name, version, description, and available platforms? That should just be static information since it doesn't change with platform.
-
-> generate JSON from the resulting *.drv files (essentially).
-
-So the entire .drv has to be built just to get the package name? 
-
-
-The relevant code seems to be somewhere here
-https://github.com/NixOS/nix/blob/b0fbf3a6530c9421d9dc7fdef0c75e432c256980/src/nix-instantiate/nix-instantiate.cc#L80
-
-Since it (image at the top of this issue) is printing out json package info for other packages, it appears it is inside of the [for loop](https://github.com/NixOS/nix/blob/b0fbf3a6530c9421d9dc7fdef0c75e432c256980/src/nix-instantiate/nix-instantiate.cc#L63), meaning (I think) that the DrvInfos were built successfully and somewhere when evaluating them (e.g. like `i.queryOutputName()` is where the error is being thrown). At least that's my best guess without setting up the entire environment and debugging the process directly.
-
-Guidance as to relevant files/functions for this issue would be helpful. I'm comfortable with C++ , and as far as C++ codebases this does seem to be more well organized than most.
+It might be possible to do some adaptation in the service scripts so that all the chown commands use $USER instead of acme. That would mean you could then override all the systemd service users by hand (via `systemd.services.<name>.serviceConfig.User`) and get what you need. However I don't see this solving any issues that a copy command in postRun doesn't solve, and is also more complex to use.
