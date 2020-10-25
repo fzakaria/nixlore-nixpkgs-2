@@ -1,19 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geany: 1.36.0 -> 1.37.0
-Date: Sun, 25 Oct 2020 20:24:12 +0000
-Message-ID: <101674.r516393986@nixpkgs.nixlore.dev>
-In-Reply-To: <101674@nixpkgs.nixlore.dev>
-References: <101674@nixpkgs.nixlore.dev>
+Subject: Re: How to change/override the default clang compiler of stdenv globally?
+Date: Sun, 25 Oct 2020 20:27:56 +0000
+Message-ID: <101662.c716206901@nixpkgs.nixlore.dev>
+In-Reply-To: <101662@nixpkgs.nixlore.dev>
+References: <101662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101674#pullrequestreview-516393986
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101662#issuecomment-716206901
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+In #38552 I had nixpkgs imported twice to get this working
 
-WFM non-nixos linux
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+cc @nbp regarding how one could do this with only an overlay
