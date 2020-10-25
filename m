@@ -1,15 +1,19 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/tests: follow-up to the closure reduction PR
-Date: Sun, 25 Oct 2020 07:07:04 +0000
-Message-ID: <101598.c716104104@nixpkgs.nixlore.dev>
-In-Reply-To: <101598@nixpkgs.nixlore.dev>
-References: <101598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fava: 1.15 -> 1.16
+Date: Sun, 25 Oct 2020 07:38:39 +0000
+Message-ID: <101613.r516331869@nixpkgs.nixlore.dev>
+In-Reply-To: <101613@nixpkgs.nixlore.dev>
+References: <101613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101598#issuecomment-716104104
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101613#pullrequestreview-516331869
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so does / should this resolve the eval error currently present on `unstable-small` ?
+Approved.
+
+Diff LGTM
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
