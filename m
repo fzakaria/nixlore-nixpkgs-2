@@ -1,15 +1,25 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg: put libexec tools (eg. gpg-preset-passphrase) in PATH
-Date: Sun, 25 Oct 2020 12:19:12 +0000
-Message-ID: <100031.c716138873@nixpkgs.nixlore.dev>
-In-Reply-To: <100031@nixpkgs.nixlore.dev>
-References: <100031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kube3d: 3.0.2 -> 3.1.0 -> 3.1.1 -> 3.1.2 -> 3.1.3 -> 3.1.4 -> 3.1.5
+Date: Sun, 25 Oct 2020 19:45:48 +0000
+Message-ID: <99725.rc511639959@nixpkgs.nixlore.dev>
+In-Reply-To: <99725.patch.aaa2cf6b267c@nixpkgs.nixlore.dev>
+References: <99725@nixpkgs.nixlore.dev> <99725.patch.aaa2cf6b267c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100031#issuecomment-716138873
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99725#discussion_r511639959
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace is there still something to be done to get it merged?
+> diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
+> @@ -2,16 +2,16 @@
+>  
+>  buildGoModule rec {
+>    pname = "kube3d";
+> -  version = "3.0.2";
+> -  k3sVersion = "1.18.6-k3s1";
+> +  version = "3.1.5";
+> +  k3sVersion = "1.18.9-k3s1";
+
+Latest k3s version is 1.18.10, should we use that one?
