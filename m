@@ -1,16 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests: only apply qemu parameters if the options are defined
-Date: Sun, 25 Oct 2020 12:44:05 +0000
-Message-ID: <101645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests: only apply qemu parameters if the options are defined
+Date: Sun, 25 Oct 2020 12:44:06 +0000
+Message-ID: <101645.patch.f4d74931628a@nixpkgs.nixlore.dev>
+In-Reply-To: <101645@nixpkgs.nixlore.dev>
+References: <101645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101645/commits/f4d74931628accc733f9e0e996575b5ca3042d8a
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 This fixes an eval error that occurred on hydra with the small channel
 and the `nixos.tests.boot.biosCdrom.x86_64-linux` attribute:
 
@@ -37,44 +38,42 @@ With this commit we are always ensuring the entire virtualisation.qemu
 section exists and can thus drop the individual tests for each of the
 sections since the QEMU module always defines both the package and the
 consoles option when it's root is defined..
-
-###### Things done
-
-- [x] Instantiated all the tests from the release-small.nix jobset as that is where the error did appear:
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.channel"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.dummy.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.iso_minimal.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.manual.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.boot.biosCdrom.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.containers-imperative.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.containers-ip.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.firewall.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.installer.lvm.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.installer.separateBoot.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.installer.simple.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.ipv6.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.login.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.misc.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.nat.firewall-conntrack.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.nat.firewall.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.nat.standalone.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.nfs3.simple.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.openssh.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.php.fpm.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.php.pcre.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.predictable-interface-names.predictable.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.predictable-interface-names.predictableNetworkd.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.predictable-interface-names.unpredictable.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.predictable-interface-names.unpredictableNetworkd.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.proxy.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixos.tests.simple.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixpkgs.jdk.x86_64-linux"`
-  - [x] `nix-instantiate nixos/release-small.nix -A "nixpkgs.tarball"`
-
-This is the outcome of a discussion over at https://github.com/NixOS/nixpkgs/pull/101598#issuecomment-716133973
-
-cc @xaverdh
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101645
-base-commit: a4795e27b655fa63e424bc5d2fac281c18ac78f0
+ .../modules/testing/test-instrumentation.nix  | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/testing/test-instrumentation.nix b/nixos/modules/testing/test-instrumentation.nix
+index 2986bd4c4e31..be5fa88b8ade 100644
+--- a/nixos/modules/testing/test-instrumentation.nix
++++ b/nixos/modules/testing/test-instrumentation.nix
+@@ -45,15 +45,21 @@ with import ../../lib/qemu-flags.nix { inherit pkgs; };
+     systemd.services."serial-getty@${qemuSerialDevice}".enable = false;
+     systemd.services."serial-getty@hvc0".enable = false;
+ 
+-    # Only use a serial console, no TTY.
+-    # NOTE: optionalAttrs
+-    #       test-instrumentation.nix appears to be used without qemu-vm.nix, so
+-    #       we avoid defining consoles if not possible.
+-    # TODO: refactor such that test-instrumentation can import qemu-vm
+-    #       or declare virtualisation.qemu.console option in a module that's always imported
+-    virtualisation.qemu = {
+-      consoles = lib.optional (options ? virtualisation.qemu.consoles) qemuSerialDevice;
+-      package  = lib.mkDefault pkgs.qemu_test;
++    # Only set these settings when the options exist. Some tests (e.g. those
++    # that do not specify any nodes, or an empty attr set as nodes) will not
++    # have the QEMU module loaded and thuse these options can't and should not
++    # be set.
++    virtualisation = lib.optionalAttrs (options ? virtualisation.qemu) {
++      qemu = {
++        # Only use a serial console, no TTY.
++        # NOTE: optionalAttrs
++        #       test-instrumentation.nix appears to be used without qemu-vm.nix, so
++        #       we avoid defining consoles if not possible.
++        # TODO: refactor such that test-instrumentation can import qemu-vm
++        #       or declare virtualisation.qemu.console option in a module that's always imported
++        consoles = [ qemuSerialDevice ];
++        package  = lib.mkDefault pkgs.qemu_test;
++      };
+     };
+ 
+     boot.initrd.preDeviceCommands =
