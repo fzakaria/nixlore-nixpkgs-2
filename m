@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fava: 1.15 -> 1.16
-Date: Sun, 25 Oct 2020 00:40:22 +0000
-Message-ID: <101613.patch.5e09575e032f@nixpkgs.nixlore.dev>
-In-Reply-To: <101613@nixpkgs.nixlore.dev>
-References: <101613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signumone-ks: init at 3.1.2
+Date: Sun, 25 Oct 2020 00:41:29 +0000
+Message-ID: <101607.r516316199@nixpkgs.nixlore.dev>
+In-Reply-To: <101607@nixpkgs.nixlore.dev>
+References: <101607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101613/commits/5e09575e032ff5933767a64258def9d5b0bbea4e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101607#pullrequestreview-516316199
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/fava/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/applications/office/fava/default.nix b/pkgs/applications/office/fava/default.nix
-index b33d978ee0b9..d6b404f9db78 100644
---- a/pkgs/applications/office/fava/default.nix
-+++ b/pkgs/applications/office/fava/default.nix
-@@ -5,11 +5,11 @@ let
- in
- buildPythonApplication rec {
-   pname = "fava";
--  version = "1.15";
-+  version = "1.16";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "037fhimfjiqay28wg7hd5sm7r0935ynw9d905iszn965ihr1qsgz";
-+    sha256 = "436b6f9441a638f8028729c2a39c28433f7878c2af6ddb9bfccaeea9ea3086e1";
-   };
- 
-   checkInputs = [ python3.pkgs.pytest ];
+Thanks for the contribution. This doesn't look too bad overall.
+
+But I can't see how the resulting binary is supposed to work on a NixOS system.
+```
+$ ldd /nix/store/7lirmmw1ii79h8k4gb881j36pyqq2qp7-signumone-ks-3.1.2/bin/SignumOne-KS
+	linux-vdso.so.1 (0x00007ffe9b4eb000)
+	libdl.so.2 => /nix/store/bdf8iipzya03h2amgfncqpclf6bmy3a1-glibc-2.32/lib/libdl.so.2 (0x00007f3356c03000)
+	libstdc++.so.6 => not found
+	libm.so.6 => /nix/store/bdf8iipzya03h2amgfncqpclf6bmy3a1-glibc-2.32/lib/libm.so.6 (0x00007f3356ac0000)
+	libgcc_s.so.1 => /nix/store/bdf8iipzya03h2amgfncqpclf6bmy3a1-glibc-2.32/lib/libgcc_s.so.1 (0x00007f3356aa6000)
+	libc.so.6 => /nix/store/bdf8iipzya03h2amgfncqpclf6bmy3a1-glibc-2.32/lib/libc.so.6 (0x00007f33568e5000)
+	/lib64/ld-linux-x86-64.so.2 => /nix/store/bdf8iipzya03h2amgfncqpclf6bmy3a1-glibc-2.32/lib64/ld-linux-x86-64.so.2 (0x00007f3356c0a000)
+```
+
+You likely want to apply `patchelf` via something like the `autoPatchelfHook`. This will take all the `buildInputs` and replace references to them in the output binary so they are properly pointing into the nix store.
+
+Feel free to ping me if you need further information.
