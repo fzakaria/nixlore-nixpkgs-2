@@ -1,22 +1,32 @@
-From: "NeoTheFox" <NeoTheFox@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] implement fscrypt for PAM
-Date: Sun, 25 Oct 2020 09:18:19 +0000
-Message-ID: <101604.rc511569870@nixpkgs.nixlore.dev>
-In-Reply-To: <101604.rc511528968@nixpkgs.nixlore.dev>
-References: <101604@nixpkgs.nixlore.dev> <101604.rc511528968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slurp: 1.2.0 -> 1.3.0
+Date: Sun, 25 Oct 2020 09:23:26 +0000
+Message-ID: <101638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101604#discussion_r511569870
-X-GitHub-Login: NeoTheFox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101638
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -841,6 +872,7 @@ in
->          vlock = {};
->          xlock = {};
->          xscreensaver = {};
-> +	fscrypt = {};
+###### Motivation for this change
+[Changelog](https://github.com/emersion/slurp/compare/v1.2.0...v1.3.0)
 
-I removed all tabs
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101638
+base-commit: 8e17389a56530f6f55812b2beb7447d2a753aae7
