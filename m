@@ -1,65 +1,65 @@
 From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python3Packages.sgmllib3k: init at 1.0.0
-Date: Sun, 25 Oct 2020 08:50:23 +0000
-Message-ID: <101635.patch.1f4449aaf543@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] pythonPackages.feedparser5: init at 5.2.1
+Date: Sun, 25 Oct 2020 08:50:24 +0000
+Message-ID: <101635.patch.084bee515809@nixpkgs.nixlore.dev>
 In-Reply-To: <101635@nixpkgs.nixlore.dev>
 References: <101635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101635/commits/1f4449aaf543596cc53ab8eafdc55aa74e064420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101635/commits/084bee5158090fb6feedfb6b09e98a036e28ecdb
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fork of the existing feedparser package, branched since 6.x breaks
+Python 2.x compatiblity.
 ---
- .../python-modules/sgmllib3k/default.nix      | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/sgmllib3k/default.nix
+ .../python-modules/feedparser/5.x.nix         | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/feedparser/5.x.nix
 
-diff --git a/pkgs/development/python-modules/sgmllib3k/default.nix b/pkgs/development/python-modules/sgmllib3k/default.nix
+diff --git a/pkgs/development/python-modules/feedparser/5.x.nix b/pkgs/development/python-modules/feedparser/5.x.nix
 new file mode 100644
-index 000000000000..7ced29c93900
+index 000000000000..c36fd2b19437
 --- /dev/null
-+++ b/pkgs/development/python-modules/sgmllib3k/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/python-modules/feedparser/5.x.nix
+@@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sgmllib3k";
-+  version = "1.0.0";
-+
-+  disabled = !isPy3k;
++  pname = "feedparser";
++  version = "5.2.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1s8jm3dgqabgf8x96931scji679qkhvczlv3qld4qxpsicfgns3q";
++    sha256 = "1ycva69bqssalhqg45rbrfipz3l6hmycszy26k0351fhq990c0xx";
 +  };
 +
-+  doCheck = false;  # No tests.
++  # lots of networking failures
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = "https://pypi.org/project/sgmllib3k/";
-+    description = "Py3k port of sgmllib";
++    homepage = "https://github.com/kurtmckee/feedparser";
++    description = "Universal feed parser";
 +    license = licenses.bsd2;
-+    maintainers = with maintainers; [ delroth ];
++    maintainers = with maintainers; [ domenkozar ];
 +  };
++
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bcbc6a9ba987..dc99b2233702 100644
+index dc99b2233702..833d6192c976 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6527,6 +6527,8 @@ in {
+@@ -2032,6 +2032,7 @@ in {
+   feedgenerator = callPackage ../development/python-modules/feedgenerator { inherit (pkgs) glibcLocales; };
  
-   sfepy = callPackage ../development/python-modules/sfepy { };
+   feedparser = callPackage ../development/python-modules/feedparser { };
++  feedparser5 = callPackage ../development/python-modules/feedparser/5.x.nix { };  # For Python 2.x compatibility.
  
-+  sgmllib3k = callPackage ../development/python-modules/sgmllib3k { };
-+
-   shamir-mnemonic = callPackage ../development/python-modules/shamir-mnemonic { };
- 
-   shapely = callPackage ../development/python-modules/shapely { };
+   fenics = callPackage ../development/libraries/science/math/fenics {
+     inherit (pkgs) pkg-config;
