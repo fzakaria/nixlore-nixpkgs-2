@@ -1,15 +1,15 @@
-From: "utsl42" <utsl42@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ld.gold crashes or produces broken executables
-Date: Sun, 25 Oct 2020 15:53:20 +0000
-Message-ID: <101490.c716169548@nixpkgs.nixlore.dev>
-In-Reply-To: <101490@nixpkgs.nixlore.dev>
-References: <101490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-cbindgen: 0.14.4 -> 0.15.0
+Date: Sun, 25 Oct 2020 15:57:37 +0000
+Message-ID: <101326.c716170120@nixpkgs.nixlore.dev>
+In-Reply-To: <101326@nixpkgs.nixlore.dev>
+References: <101326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101490#issuecomment-716169548
-X-GitHub-Login: utsl42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101326#issuecomment-716170120
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openwall.com/lists/musl/2018/04/26/4 indicates that glibc has a hacky workaround in posix_fallocate. That's why this shows up on musl and not glibc.
+I've tried three machines now (a few times) but I haven't reproduced it.
