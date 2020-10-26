@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/postfix: migrate test to use tlsTrustedAuthorities
-Date: Sun, 25 Oct 2020 12:36:16 +0000
-Message-ID: <94484.c716141219@nixpkgs.nixlore.dev>
-In-Reply-To: <94484@nixpkgs.nixlore.dev>
-References: <94484@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Orbit
+Date: Mon, 26 Oct 2020 18:30:08 +0000
+Message-ID: <94555.c716742580@nixpkgs.nixlore.dev>
+In-Reply-To: <94555@nixpkgs.nixlore.dev>
+References: <94555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94484#issuecomment-716141219
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94555#issuecomment-716742580
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> error: value is a function while a set was expected, at /home/hexa/git/nixos/master/nixos/tests/postfix.nix:14:19
+In other words: "package request - a conan wrapper"?
 
-I tried rebasing it, but now fails like so. Seems to have issues accesssing `certs.ca.cert`?
+Can it be built without Conan anyway?
