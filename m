@@ -1,33 +1,45 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "Milan Svoboda" <milan.svoboda@centrum.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xarchiver: fix running
-Date: Mon, 26 Oct 2020 20:02:05 +0000
-Message-ID: <101788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix xarchiver
+Date: Mon, 26 Oct 2020 20:02:06 +0000
+Message-ID: <101788.patch.c4853561d30f@nixpkgs.nixlore.dev>
+In-Reply-To: <101788@nixpkgs.nixlore.dev>
+References: <101788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101788/commits/c4853561d30f18f52c16b56ff09a990a94abd86c
 X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-To make xarchiver usable. For example this change is needed so it can open an archive. Otherwise it crashes.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101788
-base-commit: 90a47bad3e9cda105e0f6ebbdcb9fad39d5187db
+ pkgs/tools/archivers/xarchiver/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/archivers/xarchiver/default.nix b/pkgs/tools/archivers/xarchiver/default.nix
+index fd53cd9b54bb..022c05a4c6fe 100644
+--- a/pkgs/tools/archivers/xarchiver/default.nix
++++ b/pkgs/tools/archivers/xarchiver/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchFromGitHub, gtk3, pkgconfig, intltool, libxslt }:
++{ stdenv, fetchFromGitHub, gtk3, pkgconfig, intltool, libxslt, makeWrapper,
++  coreutils, zip, unzip, p7zip, unrar, gnutar, bzip2, gzip, lhasa, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   version = "0.5.4.14";
+@@ -11,9 +12,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1iklwgykgymrwcc5p1cdbh91v0ih1m58s3w9ndl5kyd44bwlb7px";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig makeWrapper wrapGAppsHook ];
+   buildInputs = [ gtk3 intltool libxslt ];
+ 
++  postFixup = ''
++    wrapProgram $out/bin/xarchiver \
++    --prefix PATH : ${stdenv.lib.makeBinPath [ zip unzip p7zip unrar gnutar bzip2 gzip lhasa coreutils ]}
++  '';
++
+   meta = {
+     description = "GTK frontend to 7z,zip,rar,tar,bzip2, gzip,arj, lha, rpm and deb (open and extract only)";
+     homepage = "https://github.com/ib/xarchiver";
