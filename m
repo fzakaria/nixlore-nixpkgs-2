@@ -1,44 +1,17 @@
-From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinnamon.cjs: don't use fork, 4.6.0 -> 2020-10-19
-Date: Mon, 26 Oct 2020 14:49:05 +0000
-Message-ID: <101769.patch.feac386ca98d@nixpkgs.nixlore.dev>
-In-Reply-To: <101769@nixpkgs.nixlore.dev>
-References: <101769@nixpkgs.nixlore.dev>
+Subject: make a test case for `nixos-rebuild switch` in GNOME
+Date: Mon, 26 Oct 2020 14:51:16 +0000
+Message-ID: <101770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101769/commits/feac386ca98d0e285c7468d0f2728de8922c95d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101770
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The code in that fork was been integrated into cjs master https://github.com/linuxmint/cjs/pull/84
----
- pkgs/desktops/cinnamon/cjs/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+**Describe the bug**
+It'd be nice to check that switching a configuration doesn't takedown the interface. And make a test with plymouth too since that's a common configuration.
 
-diff --git a/pkgs/desktops/cinnamon/cjs/default.nix b/pkgs/desktops/cinnamon/cjs/default.nix
-index a810bdcc03e1..6471d06cd517 100644
---- a/pkgs/desktops/cinnamon/cjs/default.nix
-+++ b/pkgs/desktops/cinnamon/cjs/default.nix
-@@ -27,14 +27,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  pname = "cjs";
--  version = "4.6.0-gjs-1.66.0";
-+  pname = "cjs-unstable";
-+  version = "2020-10-19";
- 
-   src = fetchFromGitHub {
--    owner = "leigh123linux";
--    repo = pname;
--    rev = "gjs-1.66.0";
--    sha256 = "1pccz7h8mwljziflhn04gmfnbl99pvcj1byz1c6zn947v5gqskj1";
-+    owner = "linuxmint";
-+    repo = "cjs";
-+    rev = "befc11adb5ba10681464e6fa81b1a79f108ce61c";
-+    hash = "sha256-F2t8uKV2r29NxX2+3mYp5x1bug2lwihJZTK1dSS8rPg=";
-   };
- 
-   outputs = [ "out" "dev" ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/101770
