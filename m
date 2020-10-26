@@ -1,15 +1,15 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: package is missing a runtime dependency on libseccomp
-Date: Mon, 26 Oct 2020 05:29:14 +0000
-Message-ID: <101734.c716312748@nixpkgs.nixlore.dev>
-In-Reply-To: <101734@nixpkgs.nixlore.dev>
-References: <101734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radare2-cutter: Allow to use Python plugins
+Date: Mon, 26 Oct 2020 05:30:06 +0000
+Message-ID: <101571.c716313006@nixpkgs.nixlore.dev>
+In-Reply-To: <101571@nixpkgs.nixlore.dev>
+References: <101571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101734#issuecomment-716312748
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101571#issuecomment-716313006
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Option 1 also requires patches to the code since it assumes the contents of the bindata `data.tar.gz` are in fact gzipped, and errors out if they're not.
+@Pamplemousse I only checked whether it compiles and runs. Please test it with python plugins!
