@@ -1,17 +1,15 @@
 From: "oyren" <oyren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types.nix: fix missing inherit
-Date: Mon, 26 Oct 2020 08:04:57 +0000
-Message-ID: <101743.c716382364@nixpkgs.nixlore.dev>
-In-Reply-To: <101743@nixpkgs.nixlore.dev>
-References: <101743@nixpkgs.nixlore.dev>
+Subject: Re: error: undefined variable 'boolToString'
+Date: Mon, 26 Oct 2020 08:06:57 +0000
+Message-ID: <101742.c716383378@nixpkgs.nixlore.dev>
+In-Reply-To: <101742@nixpkgs.nixlore.dev>
+References: <101742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101743#issuecomment-716382364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101742#issuecomment-716383378
 X-GitHub-Login: oyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can confirm that this fixes nixpkgs eval (locally on my machine).
-
-+1
+It does, thank you.
