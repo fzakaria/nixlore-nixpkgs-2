@@ -1,15 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: 4.0.2 -> 4.0.3
-Date: Sun, 25 Oct 2020 20:57:04 +0000
-Message-ID: <100393.merged.1603659424@nixpkgs.nixlore.dev>
-In-Reply-To: <100393@nixpkgs.nixlore.dev>
-References: <100393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corectrl: init at 1.1.1
+Date: Mon, 26 Oct 2020 01:08:39 +0000
+Message-ID: <100536.rc511676728@nixpkgs.nixlore.dev>
+In-Reply-To: <100536.rc505107136@nixpkgs.nixlore.dev>
+References: <100536@nixpkgs.nixlore.dev> <100536.rc505107136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100393
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100536#discussion_r511676728
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40bc6c8dad76276b6eb98e91ba00dc09848b5f1f.
+> diff --git a/pkgs/applications/misc/corectrl/default.nix b/pkgs/applications/misc/corectrl/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    '';
+> +    licenses = licenses.gpl3Plus;
+> +    platforms = platforms.linux;
+> +  };
+> +}
+> +# TODO: remind upstream that libdrm is not detected at configure time
+> +# TODO: add vulkaninfo and glxinfo to $PATH
+> +# TODO: http://ix.io/2AKo
+
+So the best way is to make something like a NixOS module, maybe?
