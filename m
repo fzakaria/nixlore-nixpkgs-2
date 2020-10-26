@@ -1,32 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sftpman: init at 1.1.3
-Date: Mon, 26 Oct 2020 16:15:00 +0000
-Message-ID: <101774.rc512086348@nixpkgs.nixlore.dev>
-In-Reply-To: <101774.patch.5475bdc4b1d2@nixpkgs.nixlore.dev>
-References: <101774@nixpkgs.nixlore.dev> <101774.patch.5475bdc4b1d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wmfocus: 1.1.3 -> 1.1.5
+Date: Mon, 26 Oct 2020 16:17:01 +0000
+Message-ID: <101775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101774#discussion_r512086348
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101775
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/sftpman/default.nix b/pkgs/tools/filesystems/sftpman/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  checkPhase = ''
-> +    $out/bin/sftpman help
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/spantaleev/sftpman";
-> +    description = "Application that handles sshfs/sftp file systems mounting";
-> +    license = licenses.gpl3;
+###### Motivation for this change
 
-```suggestion
-    license = licenses.gpl3;
-    platforms = platforms.all;
-```
+###### Things done
 
-If it is available on all platforms. If not you would need to adjust that.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101775
+base-commit: 377d00d24a35c769baed0a6fdbc6f0189066f706
