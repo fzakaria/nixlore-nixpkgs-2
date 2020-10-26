@@ -1,36 +1,33 @@
-From: "Bob van der Linden" <bobvanderlinden@gmail.com>
+From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] springlobby: move build tools to nativeBuildInputs
-Date: Mon, 26 Oct 2020 21:37:50 +0000
-Message-ID: <101794.patch.8dee03f40dd7@nixpkgs.nixlore.dev>
-In-Reply-To: <101794@nixpkgs.nixlore.dev>
-References: <101794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matio: 1.5.17 -> 1.5.18
+Date: Mon, 26 Oct 2020 21:49:39 +0000
+Message-ID: <101795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101794/commits/8dee03f40dd7e9389be11b68e4c3d4d9bc3c3555
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101795
+X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/spring/springlobby.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/spring/springlobby.nix b/pkgs/games/spring/springlobby.nix
-index 39a6243d08ba..33dc364c5b70 100644
---- a/pkgs/games/spring/springlobby.nix
-+++ b/pkgs/games/spring/springlobby.nix
-@@ -11,10 +11,10 @@ stdenv.mkDerivation rec {
-     sha256 = "1r1g2hw9ipsmsmzbhsi7bxqra1za6x7j1kw12qzl5psqyq8rqbgs";
-   };
- 
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ cmake pkgconfig gettext doxygen makeWrapper ];
-   buildInputs = [
--    cmake wxGTK30 openal curl gettext libtorrentRasterbar pcre jsoncpp
--    boost libpng libX11 libnotify gtk2 doxygen makeWrapper glib minizip alure
-+    wxGTK30 openal curl libtorrentRasterbar pcre jsoncpp
-+    boost libpng libX11 libnotify gtk2 glib minizip alure
-   ];
- 
-   patches = [
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@ajs124
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101795
+base-commit: ce4f40e883a6dfd1bd03f4f1e10aa32ba7bb7e09
