@@ -1,15 +1,44 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.wingpanel-indicator-bluetooth: 2.1.5 -> 2020-10-01
+Subject: [PATCH 4/9] pulseaudio: add source build workaround
 Date: Mon, 26 Oct 2020 19:55:16 +0000
-Message-ID: <101785.c716786927@nixpkgs.nixlore.dev>
-In-Reply-To: <101785@nixpkgs.nixlore.dev>
-References: <101785@nixpkgs.nixlore.dev>
+Message-ID: <101787.patch.cb2c177714d5@nixpkgs.nixlore.dev>
+In-Reply-To: <101787@nixpkgs.nixlore.dev>
+References: <101787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101785#issuecomment-716786927
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101787/commits/cb2c177714d5c57bf840414e55ece1d8555d53af
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All the changes look good https://github.com/elementary/wingpanel-indicator-bluetooth/compare/2.1.5...master. They could cut a release if they wanted since there's no major changes (so like change major version)
+---
+ pkgs/servers/pulseaudio/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
+index 5b5d7d51262f..1fb55e053523 100644
+--- a/pkgs/servers/pulseaudio/default.nix
++++ b/pkgs/servers/pulseaudio/default.nix
+@@ -50,6 +50,9 @@
+ , # Whether to build only the library.
+   libOnly ? false
+ 
++# Building from Git source
++, fromGit ? false
++
+ , CoreServices
+ , AudioUnit
+ , Cocoa
+@@ -71,6 +74,11 @@ stdenv.mkDerivation rec {
+     ./correct-ldflags.patch
+   ];
+ 
++  # Says it should be v${version} but it's parsing logic is broken
++  preConfigure = lib.optionalString fromGit ''
++    sed -i "s@version : run_command.*@version: '${version}',@" meson.build
++  '';
++
+   nativeBuildInputs = [
+     gettext
+     makeWrapper
