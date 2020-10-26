@@ -1,17 +1,18 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/types.nix: fix missing inherit
-Date: Mon, 26 Oct 2020 10:32:16 +0000
-Message-ID: <101743.c716458497@nixpkgs.nixlore.dev>
-In-Reply-To: <101743@nixpkgs.nixlore.dev>
-References: <101743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainer scripts: init check-hydra-by-maintainer.nix
+Date: Mon, 26 Oct 2020 10:35:09 +0000
+Message-ID: <101741.c716460012@nixpkgs.nixlore.dev>
+In-Reply-To: <101741@nixpkgs.nixlore.dev>
+References: <101741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101743#issuecomment-716458497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101741#issuecomment-716460012
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's not clear to me why ofborg failed. The fix looks good.
+> Looks like the packagesWith function is copied from maintainers/scripts/build.nix, perhaps eventually we could have some standard library for querying package metadata.
 
-I think this is because eval on master failed but don't quote me on that.
+Thats true. My Nix is not that good yet.
+I am open to improvements.
