@@ -1,23 +1,18 @@
-From: "rizary" <rizary@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust `wasm32-unknown-unknown` backend
-Date: Wed, 14 Oct 2020 02:46:51 +0000
-Message-ID: <89426.c708120910@nixpkgs.nixlore.dev>
-In-Reply-To: <89426@nixpkgs.nixlore.dev>
-References: <89426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rcon: init at 0.5
+Date: Mon, 26 Oct 2020 13:55:13 +0000
+Message-ID: <89227.c716561853@nixpkgs.nixlore.dev>
+In-Reply-To: <89227@nixpkgs.nixlore.dev>
+References: <89227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89426#issuecomment-708120910
-X-GitHub-Login: rizary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89227#issuecomment-716561853
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stephank how do you use wasm-pack currently? I have an error where `wasm-pack` cannot find directory.
+Result of `nixpkgs-review pr 89227` [1](https://github.com/Mic92/nixpkgs-review)
 
-after  running `ldd $(type wasm-pack)`, I got the following error:
-```
-wasm-pack:
-ldd: ./wasm-pack: $No such file or directory
-is:
-ldd: ./is: $No such file or directory
-```
+  1 package built:
+- rcon
