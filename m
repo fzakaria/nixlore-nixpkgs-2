@@ -1,68 +1,34 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] treewide: mark broken, q-z
-Date: Mon, 26 Oct 2020 04:35:54 +0000
-Message-ID: <101736.patch.b031bb9faca1@nixpkgs.nixlore.dev>
-In-Reply-To: <101736@nixpkgs.nixlore.dev>
-References: <101736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nginx: Allow unsetting ssl_ciphers
+Date: Mon, 26 Oct 2020 04:36:24 +0000
+Message-ID: <101737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101736/commits/b031bb9faca1d73433409608d857197a23c93628
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101737
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/misc/qmk_firmware/default.nix | 1 +
- pkgs/servers/rt/default.nix                    | 1 +
- pkgs/top-level/ruby-packages.nix               | 4 +++-
- 3 files changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
+When using the Modern config from the Mozilla SSL config generator,
+the `ssl_ciphers` parameter does not need to be set
+as only TLSv1.3 is permitted and all of its ciphers are reasonable.
 
-diff --git a/pkgs/development/misc/qmk_firmware/default.nix b/pkgs/development/misc/qmk_firmware/default.nix
-index 38b1df3ca3b5..45fae5bd3051 100644
---- a/pkgs/development/misc/qmk_firmware/default.nix
-+++ b/pkgs/development/misc/qmk_firmware/default.nix
-@@ -36,4 +36,5 @@ in stdenv.mkDerivation {
-     dfu-programmer
-     dfu-util
-   ];
-+  meta.broken = true;
- }
-diff --git a/pkgs/servers/rt/default.nix b/pkgs/servers/rt/default.nix
-index 94fd1661c3f5..300bfbb890e2 100644
---- a/pkgs/servers/rt/default.nix
-+++ b/pkgs/servers/rt/default.nix
-@@ -98,5 +98,6 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     platforms = stdenv.lib.platforms.unix;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
-index ef82be30b620..26eb44fb3ca0 100644
---- a/pkgs/top-level/ruby-packages.nix
-+++ b/pkgs/top-level/ruby-packages.nix
-@@ -1132,6 +1132,7 @@
-       type = "gem";
-     };
-     version = "3.4.1";
-+    meta.broken = true;
-   };
-   hashie = {
-     groups = ["default"];
-@@ -1721,6 +1722,7 @@
-       type = "gem";
-     };
-     version = "3.4.1";
-+    meta.broken = true;
-   };
-   parallel = {
-     groups = ["default"];
-@@ -2643,4 +2645,4 @@
-     };
-     version = "1.4.11";
-   };
--}
-\ No newline at end of file
-+}
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101737
+base-commit: a948654086898aa95541bcd2ab39325588dc3332
