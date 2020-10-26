@@ -1,27 +1,18 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geonkick: 2.3.8 -> 2.4.0
-Date: Mon, 26 Oct 2020 14:33:22 +0000
-Message-ID: <101757.rc512006348@nixpkgs.nixlore.dev>
-In-Reply-To: <101757.rc511997292@nixpkgs.nixlore.dev>
-References: <101757@nixpkgs.nixlore.dev> <101757.rc511997292@nixpkgs.nixlore.dev>
+Subject: fix cinnamon.cjs build
+Date: Mon, 26 Oct 2020 14:40:32 +0000
+Message-ID: <101767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101757#discussion_r512006348
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101767
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/geonkick/default.nix b/pkgs/applications/audio/geonkick/default.nix
-> @@ -1,28 +1,30 @@
-> [...]
->    nativeBuildInputs = [ cmake pkg-config ];
->  
->    buildInputs = [ redkite libsndfile rapidjson libjack2 lv2 libX11 cairo ];
->  
->    # https://github.com/iurie-sw/geonkick/issues/120
-> -  cmakeFlags = [ "-DGKICK_REDKITE_SDK_PATH=${redkite}" "-DCMAKE_INSTALL_LIBDIR=lib" ];
-> +  cmakeFlags =
-> +    [ "-DGKICK_REDKITE_SDK_PATH=${redkite}" "-DCMAKE_INSTALL_LIBDIR=lib" ];
+`gjs-1.66.0` of `leigh123linux/cjs` repo is a branch, not a tag, and there were a few commits to that branch since then. At the moment fresh fetching of `cjs` source is broken because of wrong `sha256`: it should be now `00a7zq5vvz65n18apdzqaai4pjzv26zybkxdspy17xcdyl9rk497`. `rev` should probably be pointed to a specific commit, not a branch?
 
-Done.
+_Originally posted by @quyse in https://github.com/NixOS/nixpkgs/pull/99008#issuecomment-716461920_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/101767
