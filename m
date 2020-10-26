@@ -1,27 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: python3.pkgs.maturin: PEP 517 build backend
-Date: Mon, 26 Oct 2020 18:00:06 +0000
-Message-ID: <101771.rc512162488@nixpkgs.nixlore.dev>
-In-Reply-To: <101771.rc512127339@nixpkgs.nixlore.dev>
-References: <101771@nixpkgs.nixlore.dev> <101771.rc512127339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: 0.3.10 -> 0.3.12
+Date: Mon, 26 Oct 2020 18:01:43 +0000
+Message-ID: <101780.c716725939@nixpkgs.nixlore.dev>
+In-Reply-To: <101780@nixpkgs.nixlore.dev>
+References: <101780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101771#discussion_r512162488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101780#issuecomment-716725939
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  meta = {
-> +    description = "Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy";
-> +    license = with lib.licenses; [ 
-> +      asl20
-> +      mit
-> +    ];
-> +    homepage = "https://github.com/ijl/orjson";
-> +    broken = true; # Requires rust nightly
-
-If cargo needs to fetch dependencies then indeed it won't work. We basically need parts of `buildRustPackage` then.
+Please test/build numpy, scipy, and octave.
