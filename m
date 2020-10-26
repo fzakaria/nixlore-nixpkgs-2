@@ -1,51 +1,37 @@
-From: "Max Hausch" <cheriimoya@googlemail.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ndpi: 2.8 -> 3.4
-Date: Mon, 26 Oct 2020 22:22:32 +0000
-Message-ID: <101800.patch.00527506a5c0@nixpkgs.nixlore.dev>
-In-Reply-To: <101800@nixpkgs.nixlore.dev>
-References: <101800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.py-multihash: 0.2.3 -> 1.0.0
+Date: Mon, 26 Oct 2020 22:23:27 +0000
+Message-ID: <101801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101800/commits/00527506a5c0b2aea18e113980c68fd0a34ae21c
-X-GitHub-Login: cheriimoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101801
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ndpi/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/ndpi/default.nix b/pkgs/development/libraries/ndpi/default.nix
-index c10b396fe0b1..43da97c2edd8 100644
---- a/pkgs/development/libraries/ndpi/default.nix
-+++ b/pkgs/development/libraries/ndpi/default.nix
-@@ -1,6 +1,7 @@
--{ stdenv, fetchFromGitHub, which, autoconf, automake, libtool, libpcap }:
-+{ stdenv, fetchFromGitHub, which, autoconf, automake, libtool, libpcap
-+, pkg-config }:
- 
--let version = "2.8"; in
-+let version = "3.4"; in
- 
- stdenv.mkDerivation {
-   pname = "ndpi";
-@@ -10,13 +11,16 @@ stdenv.mkDerivation {
-     owner = "ntop";
-     repo = "nDPI";
-     rev = version;
--    sha256 = "0lc4vga89pm954vf92g9fa6xwsjkb13jd6wrcc35zy5j04nf9rzf";
-+    sha256 = "0xjh9gv0mq0213bjfs5ahrh6m7l7g99jjg8104c0pw54hz0p5pq1";
-   };
- 
-   configureScript = "./autogen.sh";
- 
-   nativeBuildInputs = [which autoconf automake libtool];
--  buildInputs = [libpcap];
-+  buildInputs = [
-+    libpcap
-+    pkg-config
-+  ];
- 
-   meta = with stdenv.lib; {
-     description = "A library for deep-packet inspection";
+###### Motivation for this change
+Saw this [failing on hydra](https://hydra.nixos.org/build/127633742/log), and decided to fix it.
+
+the `postPatch` phase should be removed upon the next release, as explained in the comment.
+
+ZHF: #97479
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101801
+base-commit: e66ba6bd4619068541dd0446e2c69f2a7cba08a2
