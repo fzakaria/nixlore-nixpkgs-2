@@ -1,15 +1,19 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openzone: init at 1.2.9
-Date: Mon, 26 Oct 2020 21:34:43 +0000
-Message-ID: <93917.c716836927@nixpkgs.nixlore.dev>
-In-Reply-To: <93917@nixpkgs.nixlore.dev>
-References: <93917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkbashisms: Remove. Available in debian-devscripts
+Date: Mon, 26 Oct 2020 21:43:45 +0000
+Message-ID: <93665.r517198715@nixpkgs.nixlore.dev>
+In-Reply-To: <93665@nixpkgs.nixlore.dev>
+References: <93665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93917#issuecomment-716836927
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93665#pullrequestreview-517198715
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill mind having a look as well and merge if appropriate?
+Approved.
+
+LGTM.
+
+Reviewed-by: wamserma <wamserma@users.noreply.github.com>
