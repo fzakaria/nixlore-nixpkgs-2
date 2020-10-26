@@ -1,33 +1,32 @@
-From: "pickfire" <pickfire@users.noreply.github.com>
+From: "Ivan Tham" <pickfire@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fontdir: add ttc to font regex
-Date: Mon, 26 Oct 2020 02:45:44 +0000
-Message-ID: <101724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fontdir: add ttc to font regex
+Date: Mon, 26 Oct 2020 02:45:45 +0000
+Message-ID: <101724.patch.f6136d06ffed@nixpkgs.nixlore.dev>
+In-Reply-To: <101724@nixpkgs.nixlore.dev>
+References: <101724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101724/commits/f6136d06ffed9e21879ddd7bd156275de011c447
 X-GitHub-Login: pickfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 .ttc fonts are used by noto-fonts-cjk
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101724
-base-commit: 3216b8571373b368a0ce809e2976fad8bffd0b90
+ nixos/modules/config/fonts/fontdir.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/config/fonts/fontdir.nix b/nixos/modules/config/fonts/fontdir.nix
+index 264d73ebafa5..c4bd3a077d33 100644
+--- a/nixos/modules/config/fonts/fontdir.nix
++++ b/nixos/modules/config/fonts/fontdir.nix
+@@ -8,7 +8,7 @@ let
+ 
+   x11Fonts = pkgs.runCommand "X11-fonts" { preferLocalBuild = true; } ''
+     mkdir -p "$out/share/X11/fonts"
+-    font_regexp='.*\.\(ttf\|otf\|pcf\|pfa\|pfb\|bdf\)\(\.gz\)?'
++    font_regexp='.*\.\(ttf\|ttc\|otf\|pcf\|pfa\|pfb\|bdf\)\(\.gz\)?'
+     find ${toString config.fonts.fonts} -regex "$font_regexp" \
+       -exec ln -sf -t "$out/share/X11/fonts" '{}' \;
+     cd "$out/share/X11/fonts"
