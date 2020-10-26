@@ -1,15 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsync: Work around upstream cross-compilation issue
-Date: Mon, 26 Oct 2020 19:05:10 +0000
-Message-ID: <101204.merged.1603739110@nixpkgs.nixlore.dev>
-In-Reply-To: <101204@nixpkgs.nixlore.dev>
-References: <101204@nixpkgs.nixlore.dev>
+Subject: Re: cctools-port 949.0.1 broke various builds on macOS
+Date: Mon, 26 Oct 2020 19:06:04 +0000
+Message-ID: <101330.c716761271@nixpkgs.nixlore.dev>
+In-Reply-To: <101330@nixpkgs.nixlore.dev>
+References: <101330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101204
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101330#issuecomment-716761271
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9119d715dcdd9068addfadb96fa9df31a752da54.
+I tested the bintool option which caused a rebuilt of literally everything. I think this is maybe the best approach in the long term but it is totally unsuitable for local rebuilds.
+
+Next I tried the cctools patch which only caused the Darwin Frameworks, perl and some others to rebuild which could work locally. Same with the clang.
