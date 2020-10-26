@@ -1,13 +1,13 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hostctl: init at 1.0.14
-Date: Mon, 26 Oct 2020 21:31:03 +0000
-Message-ID: <100048.rc512281011@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2020 21:37:36 +0000
+Message-ID: <100048.rc512284312@nixpkgs.nixlore.dev>
 In-Reply-To: <100048.rc512277528@nixpkgs.nixlore.dev>
 References: <100048@nixpkgs.nixlore.dev> <100048.rc512277528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100048#discussion_r512281011
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100048#discussion_r512284312
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    installShellCompletion hostctl.{bash,zsh}
 > +    # replace above by following once merged https://github.com/NixOS/nixpkgs/pull/83630
 
-When I checked earlier today it still wasn't on master, just staging
+Thanks!
