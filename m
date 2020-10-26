@@ -1,24 +1,30 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: On the NixOS desktop install a default browser?
-Date: Mon, 26 Oct 2020 04:38:32 +0000
-Message-ID: <101729.c716298591@nixpkgs.nixlore.dev>
-In-Reply-To: <101729@nixpkgs.nixlore.dev>
-References: <101729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.09] treewide: mark broken for 20.09
+Date: Mon, 26 Oct 2020 04:41:20 +0000
+Message-ID: <101736.rc511716722@nixpkgs.nixlore.dev>
+In-Reply-To: <101736@nixpkgs.nixlore.dev>
+References: <101736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101729#issuecomment-716298591
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101736#discussion_r511716722
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I agree that this kind of opinionated layers (TLP, USBGuard, SANE, CUPS, Bluetooth…) can be useful and we might want to enable them by default for desktops but balancing everything will be hard.
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -636,7 +636,8 @@ stdenv.mkDerivation ({
+>  
+>    };
+>  
+> -  meta = { inherit homepage license platforms; }
+> +  meta = {
+> +    broken = true; inherit homepage license platforms; }
 
-Right, like there could be `roles` as a feature, or we could have users set properties about their system in configuration.nix `hardware.battery = true;` -> "enables an optimized profile for basically laptop batteries" || an option to tell nixos to not optimize my system leave it to me. 
+This file is the builder for Haskell packages defined in nixpkgs (similar to `stdenv.mkDerivation` for normal packages).
 
-> I think browser is more of a personal choice than something that comes with a DE (though some DEs ship their own browsers). Given that user needs to choose DE when creating their config, they can choose the browser as well (we already include Firefox in the generated configuration template). Additionally, there are really only two choices a “general” user would choose so having this kind of opinionated layer does not seem that useful to me.
->
-> The reason we did that for the stores was not to install relevant software, but to not install useless software, which would be installed by default on other distros with working PackageKit integration.
+It is probably a mistake to set `broken = true` here.
 
-I think the framing of this issue is a bit, well I think GNOME should ship a browser, and that being firefox. Pantheon also ships epiphany as a default browser (might back out on this since it doesn't work well in nixos). An interesting choice to harmonize in Plasma5 would be falkon https://www.falkon.org/. This at some point coalesces to having to introduce `environment.$desktop.excludePackages` everywhere or have some sort of option for a defaultBrowser.
-Anyways, I get what you mean with just being a personal choice when it's just `add thing into systemPackages`, but I really don't think it would be too much code to have some semblance of a "blessed" program for NixOS. I do see some reasoning for doing that instead of "let's do it because... because yes" :grin:
+I imagine what happened is that there is some individual Haskell package that is not working and needs to be set as broken, but instead some sort of script just marked the general builder as broken instead.
+
+Individual Haskell packages can be marked as broken in the file `pkgs/development/haskell-modules/hackage-packages.nix` on the release branches.  (Search for the string `broken` in this file to see what this looks like.)
