@@ -1,31 +1,33 @@
-From: "Nasy" <nasyxx@gmail.com>
+From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update hash
-Date: Mon, 26 Oct 2020 22:20:34 +0000
-Message-ID: <101799.patch.5d1f9ac95833@nixpkgs.nixlore.dev>
-In-Reply-To: <101799@nixpkgs.nixlore.dev>
-References: <101799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ndpi 2.8 -> 3.4
+Date: Mon, 26 Oct 2020 22:22:31 +0000
+Message-ID: <101800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101799/commits/5d1f9ac95833b40dc594ecf718af032b97bc5464
-X-GitHub-Login: nasyxx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101800
+X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/darling/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/darwin/darling/default.nix b/pkgs/os-specific/darwin/darling/default.nix
-index 846831d0a879..1870938d435d 100644
---- a/pkgs/os-specific/darwin/darling/default.nix
-+++ b/pkgs/os-specific/darwin/darling/default.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://github.com/darlinghq/darling/archive/d2cc5fa748003aaa70ad4180fff0a9a85dc65e9b.tar.gz";
--    sha256 = "11b51fw47nl505h63bgx5kqiyhf3glhp1q6jkpb6nqfislnzzkrf";
-+    sha256 = "0krlrb75fcfa52kx1nvlpyxk060zk2931hfw6g86k5nmzfv9hyxa";
-     postFetch = ''
-       # Get rid of case conflict
-       mkdir $out
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@ajs124
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101800
+base-commit: ce4f40e883a6dfd1bd03f4f1e10aa32ba7bb7e09
