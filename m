@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] Staging next
-Date: Mon, 26 Oct 2020 07:08:38 +0000
-Message-ID: <101207.c716352633@nixpkgs.nixlore.dev>
-In-Reply-To: <101207@nixpkgs.nixlore.dev>
-References: <101207@nixpkgs.nixlore.dev>
+Subject: Re: manual: Attrset examples do not render correctly, showing as JSON instead
+Date: Mon, 26 Oct 2020 07:25:33 +0000
+Message-ID: <101525.c716361518@nixpkgs.nixlore.dev>
+In-Reply-To: <101525@nixpkgs.nixlore.dev>
+References: <101525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101207#issuecomment-716352633
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101525#issuecomment-716361518
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still can't see that as an easy way.  Most of those commits didn't originate on the `staging-next` branch but `staging`.  If we only had two branches participating in this problem, it would've been relatively easy (revert + merge + re-revert), but there are three of them.  With that plan we'd probably want to also rebase part of the `staging` history, but it seems actually quite common to file pull requests against `staging`...  overall I'd prefer to avoid history rewriting on these three branches; it feels less risky that way.
+`lib.literalExample` should be used to get the correct rendering.
+Here's what the [manual](https://nixos.org/manual/nixpkgs/stable/) says:
+
+### 5.1.7.9. lib.options.literalExample
+For use in the `example` option attribute. It causes the given text to be included verbatim in documentation. This is necessary for example values that are not simple values, e.g., functions.
