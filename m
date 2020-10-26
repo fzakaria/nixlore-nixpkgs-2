@@ -1,28 +1,35 @@
-From: "Eschguy" <Eschguy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 2.19.3 -> 3.1.0
-Date: Sun, 13 Dec 2026 01:42:15 +0000
-Message-ID: <600960.c7663816135@nixpkgs.nixlore.dev>
-In-Reply-To: <600960@nixpkgs.nixlore.dev>
-References: <600960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rustscan: fix build on darwin, set meta.platforms for maintainer Supersandro2000
+Date: Mon, 26 Oct 2020 08:52:15 +0000
+Message-ID: <101745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600960#issuecomment-7663816135
-X-GitHub-Login: Eschguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101745
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261213014215.z-V0UE9gLXXZjUprSWRGrsAy_bF-hplJ086UkqrVNzI@z>
 
-## `nixpkgs-review` result
+###### Motivation for this change
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I want Hydra builds for my maintained packages.
 
-Command: `nixpkgs-review pr 600960`
-Commit: `270a3294cf65274bcc82827416a01b4138d96f03`
+Tested using ``nix-build maintainers/scripts/build.nix --argstr maintainer SuperSandro2000`` on NixOS, Nix and Darwin.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- pocket-id
+GitHub: https://github.com/NixOS/nixpkgs/pull/101745
+base-commit: d210cbff49cb612fa1778e448b03fd47007d6161
