@@ -1,16 +1,16 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests: fix wrong inherit that passes on the nodes attrs
-Date: Mon, 26 Oct 2020 23:19:44 +0000
-Message-ID: <101805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests: fix wrong inherit that passes on the nodes attrs
+Date: Mon, 26 Oct 2020 23:19:45 +0000
+Message-ID: <101805.patch.eba8f5425f7b@nixpkgs.nixlore.dev>
+In-Reply-To: <101805@nixpkgs.nixlore.dev>
+References: <101805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101805/commits/eba8f5425f7bf939846cee994f9194f4f215da7e
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 The hydra tarball step would fail due to the nodes attribute not being
 properly inherited. Since we can't execute all the tests and release
@@ -61,14 +61,20 @@ Error was seen on hydra (https://hydra.nixos.org/build/129282411):
 > attribute 'nodes' missing, at /build/source/nixos/lib/testing-python.nix:193:16
 > build time elapsed:  0m0.122s 0m0.043s 17m51.526s 0m56.668s
 > builder for '/nix/store/96rk3c74vrk6m3snm7n6jhis3j640pn4-nixpkgs-tarball-21.03pre249116.1088f059401.drv' failed with exit code 1
-
-
-cc @Ma27 @rnhmjoj 
-
-###### Things done
-
-- [x]  `nix-build nixos/release-combined.nix -A nixpkgs.tarball`
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101805
-base-commit: ce4f40e883a6dfd1bd03f4f1e10aa32ba7bb7e09
+ nixos/lib/testing-python.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+index 8dad4d535162..13abfb9a111d 100644
+--- a/nixos/lib/testing-python.nix
++++ b/nixos/lib/testing-python.nix
+@@ -192,7 +192,7 @@ rec {
+     else
+       test // {
+         inherit test driver driverInteractive;
+-        inherit (test) nodes;
++        inherit (driver) nodes;
+       };
+ 
+   runInMachine =
