@@ -1,27 +1,22 @@
 From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] documentation: add documentation for buildMaven
-Date: Mon, 26 Oct 2020 17:28:18 +0000
-Message-ID: <100660.rc512141595@nixpkgs.nixlore.dev>
-In-Reply-To: <100660.rc510616035@nixpkgs.nixlore.dev>
-References: <100660@nixpkgs.nixlore.dev> <100660.rc510616035@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2020 17:34:14 +0000
+Message-ID: <100660.c716709553@nixpkgs.nixlore.dev>
+In-Reply-To: <100660@nixpkgs.nixlore.dev>
+References: <100660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100660#discussion_r512141595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100660#issuecomment-716709553
 X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/maven.md b/doc/languages-frameworks/maven.md
-> @@ -0,0 +1,360 @@
-> [...]
-> +
-> +### buildMaven with NixOS/mvn2nix-maven-plugin
-> +
-> +> ⚠️ Although _buildMaven_ is the "blessed" way within nixpkgs, as of 2020, it hasn't seen much activity in quite a while.
-> +
-> +_buildMaven_ is an alternative method that tries to follow similar patterns of other programming languages by generating a lock file. It relies on the maven plugin [mvn2nix-maven-plugin](https://github.com/NixOS/mvn2nix-maven-plugin).
-> +
-> +First you generate a _project-info.json_ file using the maven plugin.
+@doronbehar thank you for the review.
 
-Fixed
+I'm hoping we can get this in soon; it's seen quite a few revisions. Improvements can continue to happen in subsequent pull-requests. It's definitely a place that **will help** others who want to use Java + Nix.
+
+The documentation is pretty thorough but does expect minimal understanding of how Java works which I consider acceptable since each language-support documentation isn't meant to expect 0 understanding of the language it's building upon.
+(This is with respect to the portion involving _CLASSPATH_)
+
+I'm happy to explain things 1:1 over some comments but I would like to push back a little on expecting 0 knowledge in the documentation.
