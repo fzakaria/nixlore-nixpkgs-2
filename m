@@ -1,33 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] WIP: python3.pkgs.maturin: PEP 517 build backend
-Date: Mon, 26 Oct 2020 15:00:27 +0000
-Message-ID: <101771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maturin: passthru rustPlatform that is used
+Date: Mon, 26 Oct 2020 15:00:28 +0000
+Message-ID: <101771.patch.5f55ccf87dc8@nixpkgs.nixlore.dev>
+In-Reply-To: <101771@nixpkgs.nixlore.dev>
+References: <101771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101771/commits/5f55ccf87dc8f465a13969235aabd5f469b8e5e7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/issues/83614
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The Python package python3.pkgs.maturin needs to know the paths to cargo
+and rustc.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101771
-base-commit: 459aecac4906d2cd7f0ee8eb618cc984cccadcac
+ pkgs/development/tools/rust/maturin/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/tools/rust/maturin/default.nix b/pkgs/development/tools/rust/maturin/default.nix
+index 723ea94152ca..c6d1bc2dae9a 100644
+--- a/pkgs/development/tools/rust/maturin/default.nix
++++ b/pkgs/development/tools/rust/maturin/default.nix
+@@ -25,6 +25,10 @@ in rustPlatform.buildRustPackage rec {
+   # Requires network access, fails in sandbox.
+   doCheck = false;
+ 
++  passthru = {
++    inherit rustPlatform;
++  };
++
+   meta = with stdenv.lib; {
+     description = "Build and publish crates with pyo3 bindings as python packages";
+     homepage = "https://github.com/PyO3/maturin";
