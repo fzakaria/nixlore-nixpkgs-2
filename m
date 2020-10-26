@@ -1,15 +1,17 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: add firefox-policies w/ patch
-Date: Sun, 25 Oct 2020 11:43:52 +0000
-Message-ID: <94898.c716134312@nixpkgs.nixlore.dev>
-In-Reply-To: <94898@nixpkgs.nixlore.dev>
-References: <94898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] undervolt: expose power limits as Nixopts
+Date: Mon, 26 Oct 2020 03:41:24 +0000
+Message-ID: <95011.c716285139@nixpkgs.nixlore.dev>
+In-Reply-To: <95011@nixpkgs.nixlore.dev>
+References: <95011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94898#issuecomment-716134312
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95011#issuecomment-716285139
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding this, from a discussion on IRC about this PR - https://logs.nix.samueldr.com/nixos-dev/2020-10-25#1603623426-1603626184;
+**Reminder: Please review!**
+
+Reminder: This Pull Request is **awaiting merger**. If you are the assigned reviewer with commit permission, please have a look. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
