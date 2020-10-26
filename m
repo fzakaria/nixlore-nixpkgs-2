@@ -1,32 +1,28 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miranda: remove gcc as buildInput
-Date: Mon, 26 Oct 2020 13:30:03 +0000
-Message-ID: <101763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miranda: remove gcc as buildInput
+Date: Mon, 26 Oct 2020 13:30:04 +0000
+Message-ID: <101763.patch.5f0bf8d30eaa@nixpkgs.nixlore.dev>
+In-Reply-To: <101763@nixpkgs.nixlore.dev>
+References: <101763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101763/commits/5f0bf8d30eaaba66dfa2aa9f5a2b6c3e46c28030
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`gcc` was an unused dependency
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101763
-base-commit: 1088f059401c43450ed85e4a4ec3f57dc8aa992f
+ pkgs/development/compilers/miranda/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/miranda/default.nix b/pkgs/development/compilers/miranda/default.nix
+index c3cb854cdf49..55d3976858b7 100644
+--- a/pkgs/development/compilers/miranda/default.nix
++++ b/pkgs/development/compilers/miranda/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchzip, fetchpatch, gcc }:
++{ stdenv, lib, fetchzip, fetchpatch }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "miranda";
