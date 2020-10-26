@@ -1,16 +1,16 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/acme: Make challenges world readable
-Date: Mon, 26 Oct 2020 02:54:46 +0000
-Message-ID: <101726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/acme: Make challenges world readable
+Date: Mon, 26 Oct 2020 02:54:47 +0000
+Message-ID: <101726.patch.776d236e1512@nixpkgs.nixlore.dev>
+In-Reply-To: <101726@nixpkgs.nixlore.dev>
+References: <101726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101726/commits/776d236e1512a0725cd7205178815bf494d7ba36
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 By making it world-readable,
 this enables setting a `group` for a given cert
@@ -29,6 +29,7 @@ which causes:
 setting up tmpfiles
 /etc/tmpfiles.d/00-nixos.conf:23: Duplicate line for path "/var/lib/acme/acme-challenge/.well-known/acme-challenge", ignoring.
 ```
+
 The challenge data does not need to be kept private
 (as it is world-accessible over HTTP to fulfill the challenge!)
 so this is safe to do.
@@ -47,21 +48,28 @@ files which are directly output into a directory in BindPaths;
 they all also chmod their outputs to appropriate permissions,
 but that is not sufficient as we don't want any window (i.e. before chmod)
 with insecure permissions on relevant files.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101726
-base-commit: 3216b8571373b368a0ce809e2976fad8bffd0b90
+ nixos/modules/security/acme.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+index 5732620f2908..a7c551b6a8dd 100644
+--- a/nixos/modules/security/acme.nix
++++ b/nixos/modules/security/acme.nix
+@@ -19,7 +19,6 @@ let
+       Type = "oneshot";
+       User = "acme";
+       Group = mkDefault "acme";
+-      UMask = 0027;
+       StateDirectoryMode = 750;
+       ProtectSystem = "full";
+       PrivateTmp = true;
+@@ -669,7 +668,7 @@ in {
+         "d /var/lib/acme/.lego/accounts - acme acme"
+       ] ++ (unique (concatMap (conf: [
+           "d ${conf.accountDir} - acme acme"
+-        ] ++ (optional (conf.webroot != null) "d ${conf.webroot}/.well-known/acme-challenge - acme ${conf.group}")
++        ] ++ (optional (conf.webroot != null) "d ${conf.webroot}/.well-known/acme-challenge - acme acme")
+       ) (attrValues certConfigs)));
+ 
+       # Create some targets which can be depended on to be "active" after cert renewals
