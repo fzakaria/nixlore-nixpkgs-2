@@ -1,27 +1,34 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "p-h" <p-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.myfitnesspal: fix build
-Date: Mon, 26 Oct 2020 13:21:16 +0000
-Message-ID: <101760.rc511953387@nixpkgs.nixlore.dev>
-In-Reply-To: <101760.rc511945890@nixpkgs.nixlore.dev>
-References: <101760@nixpkgs.nixlore.dev> <101760.rc511945890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gradle: 6.6 -> 6.7
+Date: Mon, 26 Oct 2020 13:27:09 +0000
+Message-ID: <101762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101760#discussion_r511953387
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101762
+X-GitHub-Login: p-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/myfitnesspal/default.nix b/pkgs/development/python-modules/myfitnesspal/default.nix
-> @@ -11,14 +11,20 @@ buildPythonPackage rec {
-> [...]
-> -  checkInputs = [ mock nose ];
-> -  propagatedBuildInputs = [ blessed keyring keyrings-alt lxml measurement python-dateutil requests six ];
-> +  checkInputs = [ pytest mock nose ];
-> +  propagatedBuildInputs = [ blessed keyring keyrings-alt lxml measurement python-dateutil requests six rich ];
-> +
-> +  # Integration tests require an account to be set
-> +  preCheck = ''
-> +    rm tests/test_integration.py
 
-Wasn't aware of this, thanks!
+###### Motivation for this change
+A new version of Gradle was released
+
+###### Things done
+Updated Gradle to 6.7
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101762
+base-commit: 1088f059401c43450ed85e4a4ec3f57dc8aa992f
