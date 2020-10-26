@@ -1,16 +1,16 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "Euan Kemp" <euank@euank.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k3s: propagate runtime dependencies of the k3s binary
-Date: Mon, 26 Oct 2020 06:00:43 +0000
-Message-ID: <101739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k3s: propagate runtime dependencies of the k3s binary
+Date: Mon, 26 Oct 2020 06:00:44 +0000
+Message-ID: <101739.patch.6eb941d8c48d@nixpkgs.nixlore.dev>
+In-Reply-To: <101739@nixpkgs.nixlore.dev>
+References: <101739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101739/commits/6eb941d8c48db2363b896faa7124aade74612f62
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Fixes #101734
 
@@ -20,28 +20,56 @@ runtime dependencies in plaintext (since they were gzipped inside the
 single combined k3s binary).
 
 In order for nix's automatic runtime dependency detection to work, we
-need to have a reference to them somewhere in $out. This adds a text
-file that attempts to capture the correct runtime dependency closure.
-
-This appears to work.
+need to have a reference to them somewhere in $out.
+propagatedBuildInputs seems to do the right thing for us here.
 Running `nix-store -q --tree /nix/store/path/to/k3s` produces a
 different output after this change which includes the `libseccomp`
 reference I expect.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (`nixos/tests/k3s.nix`)
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101739
-base-commit: d183736d699bf65c1fbf5b3b7bbfac2f28d726cd
+ pkgs/applications/networking/cluster/k3s/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
+index 55d51a656d9c..04dd58502093 100644
+--- a/pkgs/applications/networking/cluster/k3s/default.nix
++++ b/pkgs/applications/networking/cluster/k3s/default.nix
+@@ -158,8 +158,8 @@ let
+       platforms = platforms.linux;
+     };
+   };
+-  k3sBuild = buildGoPackage rec {
+-    name = "k3s-build";
++  k3sBin = buildGoPackage rec {
++    name = "k3s-bin";
+     version = "${k3sVersion}";
+ 
+     goPackagePath = "github.com/rancher/k3s";
+@@ -169,7 +169,9 @@ let
+     patches = [ ./patches/0001-Use-rm-from-path-in-go-generate.patch ./patches/0002-Add-nixpkgs-patches.patch ];
+ 
+     nativeBuildInputs = [ git pkgconfig ];
+-    buildInputs = [ k3sBuildStage1 k3sPlugins runc ];
++    # These dependencies are embedded as compressed files in k3s at runtime.
++    # Propagate them to avoid broken runtime references to libraries.
++    propagatedBuildInputs = [ k3sPlugins k3sBuildStage1 runc ];
+ 
+     # k3s appends a suffix to the final distribution binary for some arches
+     archSuffix =
+@@ -240,7 +242,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    k3sBuild
++    k3sBin
+     makeWrapper
+   ] ++ k3sRuntimeDeps;
+ 
+@@ -254,7 +256,7 @@ stdenv.mkDerivation rec {
+   # execute, but that we didn't bundle with it.
+   installPhase = ''
+     mkdir -p "$out/bin"
+-    makeWrapper ${k3sBuild}/bin/k3s "$out/bin/k3s" \
++    makeWrapper ${k3sBin}/bin/k3s "$out/bin/k3s" \
+       --prefix PATH : ${lib.makeBinPath k3sRuntimeDeps} \
+       --prefix PATH : "$out/bin"
+   '';
