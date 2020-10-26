@@ -1,56 +1,26 @@
-From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.myfitnesspal: fix build
-Date: Mon, 26 Oct 2020 13:06:12 +0000
-Message-ID: <101760.patch.7cea8833ebe5@nixpkgs.nixlore.dev>
-In-Reply-To: <101760@nixpkgs.nixlore.dev>
-References: <101760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.myfitnesspal: fix build
+Date: Mon, 26 Oct 2020 13:06:55 +0000
+Message-ID: <101760.rc511944116@nixpkgs.nixlore.dev>
+In-Reply-To: <101760.patch.7cea8833ebe5@nixpkgs.nixlore.dev>
+References: <101760@nixpkgs.nixlore.dev> <101760.patch.7cea8833ebe5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101760/commits/7cea8833ebe5cdbb18f51c7c0c2bcd5d5bbbed85
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101760#discussion_r511944116
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/myfitnesspal/default.nix     | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/python-modules/myfitnesspal/default.nix b/pkgs/development/python-modules/myfitnesspal/default.nix
+> @@ -1,6 +1,6 @@
+>  { lib, fetchPypi, buildPythonPackage
+> -, blessed, keyring, keyrings-alt, lxml, measurement, python-dateutil, requests, six
+> -, mock, nose }:
+> +, blessed, keyring, keyrings-alt, lxml, measurement, python-dateutil, requests, six, rich
+> +, pytest, mock, nose }:
 
-diff --git a/pkgs/development/python-modules/myfitnesspal/default.nix b/pkgs/development/python-modules/myfitnesspal/default.nix
-index 53e5f8253449..0638ce5d1ee5 100644
---- a/pkgs/development/python-modules/myfitnesspal/default.nix
-+++ b/pkgs/development/python-modules/myfitnesspal/default.nix
-@@ -1,6 +1,9 @@
- { lib, fetchPypi, buildPythonPackage
--, blessed, keyring, keyrings-alt, lxml, measurement, python-dateutil, requests, six
--, mock, nose }:
-+, blessed, keyring, keyrings-alt, lxml, measurement, python-dateutil, requests, six, rich
-+, pytestCheckHook, mock, nose }:
-+
-+# TODO: Define this package in "all-packages.nix" using "toPythonApplication".
-+# This currently errors out, complaining about not being able to find "etree" from "lxml" even though "lxml" is defined in "propagatedBuildInputs".
- 
- buildPythonPackage rec {
-   pname = "myfitnesspal";
-@@ -11,14 +14,18 @@ buildPythonPackage rec {
-     sha256 = "c2275e91c794a3569a76c47c78cf2ff04d7f569a98558227e899ead7b30af0d6";
-   };
- 
--  # Remove overly restrictive version constraints on keyring and keyrings.alt
-+  # Remove overly restrictive version constraints
-   postPatch = ''
-     sed -i 's/keyring>=.*/keyring/' requirements.txt
-     sed -i 's/keyrings.alt>=.*/keyrings.alt/' requirements.txt
-+    sed -i 's/rich>=.*/rich/' requirements.txt
-   '';
- 
--  checkInputs = [ mock nose ];
--  propagatedBuildInputs = [ blessed keyring keyrings-alt lxml measurement python-dateutil requests six ];
-+  propagatedBuildInputs = [ blessed keyring keyrings-alt lxml measurement python-dateutil requests six rich ];
-+
-+  # Integration tests require an account to be set
-+  disabledTests = [ "test_integration" ];
-+  checkInputs = [ pytestCheckHook mock nose ];
- 
-   meta = with lib; {
-     description = "Access your meal tracking data stored in MyFitnessPal programatically";
+```suggestion
+, blessed, keyring, keyrings-alt, lxml, measurement, python-dateutil, requests, six,
+, rich, pytest, mock, nose }:
+```
