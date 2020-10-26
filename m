@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xdg-utils: add missing dependencies
-Date: Mon, 26 Oct 2020 04:00:07 +0000
-Message-ID: <95675.rc511708768@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2020 06:26:29 +0000
+Message-ID: <95675.rc511740160@nixpkgs.nixlore.dev>
 In-Reply-To: <95675.rc508024596@nixpkgs.nixlore.dev>
 References: <95675@nixpkgs.nixlore.dev> <95675.rc508024596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95675#discussion_r511708768
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95675#discussion_r511740160
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > -    PATH=$PATH:'"$out"'/bin\
 > +    PATH=$PATH:'$out'/bin:${coreutils}/bin\
 
-Having xdg-utils contaminate the environment is bad because it can be confusing. Imagine opening a nix file in a text editor using `xdg-open` and then testing it in a terminal opened from the text editor. Now, arguably, users will likely have coreutils installed so this is more important when adding other programs to `PATH`, or when exporting other environment variables but we should still keep it in mind. Ideally we would use something like @abathur’s [resholved](https://github.com/abathur/resholve).
+`resholved` isn't in a production-ready state yet and it's also unvavailable in nixpkgs.
+Do you propose to wait until `resholved` is released? This could take months, judging its current progress.
