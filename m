@@ -1,92 +1,56 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainer scripts: init check-hydra-by-maintainer.nix
-Date: Mon, 26 Oct 2020 07:39:32 +0000
-Message-ID: <101741.patch.3cac0987e1bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainer scripts: init check-hydra-by-maintainer.nix
+Date: Mon, 26 Oct 2020 07:51:18 +0000
+Message-ID: <101741.r516529192@nixpkgs.nixlore.dev>
 In-Reply-To: <101741@nixpkgs.nixlore.dev>
 References: <101741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101741/commits/3cac0987e1bfbe9568417b94e78dd98b0e4573b9
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101741#pullrequestreview-516529192
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../scripts/check-hydra-by-maintainer.nix     | 67 +++++++++++++++++++
- 1 file changed, 67 insertions(+)
- create mode 100644 maintainers/scripts/check-hydra-by-maintainer.nix
+Approved.
 
-diff --git a/maintainers/scripts/check-hydra-by-maintainer.nix b/maintainers/scripts/check-hydra-by-maintainer.nix
-new file mode 100644
-index 000000000000..cecf65ec66dc
---- /dev/null
-+++ b/maintainers/scripts/check-hydra-by-maintainer.nix
-@@ -0,0 +1,67 @@
-+{ maintainer }:
-+let
-+  pkgs = import ./../../default.nix { };
-+  maintainer_ = pkgs.lib.maintainers.${maintainer};
-+  packagesWith = cond: return: prefix: set:
-+    (pkgs.lib.flatten
-+      (pkgs.lib.mapAttrsToList
-+        (name: pkg:
-+          let
-+            result = builtins.tryEval
-+              (
-+                if pkgs.lib.isDerivation pkg && cond name pkg then
-+                # Skip packages whose closure fails on evaluation.
-+                # This happens for pkgs like `python27Packages.djangoql`
-+                # that have disabled Python pkgs as dependencies.
-+                  builtins.seq pkg.outPath
-+                    [ (return "${prefix}${name}") ]
-+                else if pkg.recurseForDerivations or false || pkg.recurseForRelease or false
-+                # then packagesWith cond return pkg
-+                then packagesWith cond return "${name}." pkg
-+                else [ ]
-+              );
-+          in
-+          if result.success then result.value
-+          else [ ]
-+        )
-+        set
-+      )
-+    );
-+
-+  packages = packagesWith
-+    (name: pkg:
-+      (
-+        if builtins.hasAttr "meta" pkg && builtins.hasAttr "maintainers" pkg.meta
-+        then
-+          (
-+            if builtins.isList pkg.meta.maintainers
-+            then builtins.elem maintainer_ pkg.meta.maintainers
-+            else maintainer_ == pkg.meta.maintainers
-+          )
-+        else false
-+      )
-+    )
-+    (name: name)
-+    ("")
-+    pkgs;
-+
-+in
-+pkgs.stdenv.mkDerivation {
-+  name = "nixpkgs-update-script";
-+  buildCommand = ''
-+    echo ""
-+    echo "----------------------------------------------------------------"
-+    echo ""
-+    echo "nix-shell maintainers/scripts/check-hydra-by-maintainer.nix --argstr maintainer SuperSandro2000"
-+    echo ""
-+    echo "----------------------------------------------------------------"
-+    exit 1
-+  '';
-+  shellHook = ''
-+    unset shellHook # do not contaminate nested shells
-+    echo "Please stand by"
-+    echo nix-shell -p hydra-check --run "hydra-check ${builtins.concatStringsSep " " packages}"
-+    nix-shell -p hydra-check --run "hydra-check ${builtins.concatStringsSep " " packages}"
-+    exit $?
-+  '';
-+}
+LGTM. Tried it on myself, it was a bit slow probably due to hydra rate limiting requests. Looks like the `packagesWith` function is copied from `maintainers/scripts/build.nix`, perhaps eventually we could have some standard library for querying package metadata.
+```
+$ nix-shell maintainers/scripts/check-hydra-by-maintainer.nix --argstr maintainer siraben         
+nix-shell -p hydra-check --run hydra-check cyclone-scheme knightos-kcc knightos-kimg knightos-kpack knightos-mkrom knightos-mktiupgrade knightos-patchrom knightos-scas knightos-z80e miranda mozwire python37Packages.swspotify python38Packages.swspotify swaglyrics the-powder-toy tilem
+Build Status for nixpkgs.cyclone-scheme.x86_64-linux on unstable
+✔ cyclone-0.21 from 2020-10-17 - https://hydra.nixos.org/build/128626648
+Build Status for nixpkgs.knightos-kcc.x86_64-linux on unstable
+✔ kcc-4.0.0 from 2020-10-17 - https://hydra.nixos.org/build/128637613
+Build Status for nixpkgs.knightos-kimg.x86_64-linux on unstable
+✔ kimg-0.3.0 from 2020-10-25 - https://hydra.nixos.org/build/129096700
+Build Status for nixpkgs.knightos-kpack.x86_64-linux on unstable
+✔ kpack-1.1.0 from 2020-10-17 - https://hydra.nixos.org/build/128629769
+Build Status for nixpkgs.knightos-mkrom.x86_64-linux on unstable
+✔ mkrom-1.0.2 from 2020-10-25 - https://hydra.nixos.org/build/129096239
+Build Status for nixpkgs.knightos-mktiupgrade.x86_64-linux on unstable
+✔ mktiupgrade-1.1.6 from 2020-10-25 - https://hydra.nixos.org/build/129096997
+Build Status for nixpkgs.knightos-patchrom.x86_64-linux on unstable
+✔ patchrom-1.1.3 from 2020-10-18 - https://hydra.nixos.org/build/128639452
+Build Status for nixpkgs.knightos-scas.x86_64-linux on unstable
+✔ scas-0.4.6 from 2020-10-17 - https://hydra.nixos.org/build/128617802
+Build Status for nixpkgs.knightos-z80e.x86_64-linux on unstable
+✔ z80e-0.5.0 from 2020-10-18 - https://hydra.nixos.org/build/128679490
+Build Status for nixpkgs.miranda.x86_64-linux on unstable
+✔ miranda-2.066 from 2020-10-18 - https://hydra.nixos.org/build/128625636
+Build Status for nixpkgs.mozwire.x86_64-linux on unstable
+✔ MozWire-0.5.2 from 2020-10-17 - https://hydra.nixos.org/build/128618575
+Build Status for nixpkgs.python37Packages.swspotify.x86_64-linux on unstable
+✔ python3.7-SwSpotify-1.2.1 from 2020-10-18 - https://hydra.nixos.org/build/128632961
+Build Status for nixpkgs.python38Packages.swspotify.x86_64-linux on unstable
+✔ python3.8-SwSpotify-1.2.1 from 2020-10-18 - https://hydra.nixos.org/build/128615712
+Build Status for nixpkgs.swaglyrics.x86_64-linux on unstable
+✔ swaglyrics-1.2.2 from 2020-10-18 - https://hydra.nixos.org/build/128622615
+Build Status for nixpkgs.the-powder-toy.x86_64-linux on unstable
+✔ the-powder-toy-95.0 from 2020-10-17 - https://hydra.nixos.org/build/128624368
+Build Status for nixpkgs.tilem.x86_64-linux on unstable
+✔ tilem-2.0 from 2020-10-22 - https://hydra.nixos.org/build/128854301
+...
+```
+
+Reviewed-by: siraben <siraben@users.noreply.github.com>
