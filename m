@@ -1,33 +1,44 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] springlobby: fix build failure
-Date: Mon, 26 Oct 2020 21:37:48 +0000
-Message-ID: <101794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] springlobby: patch libcurl cmake configuration
+Date: Mon, 26 Oct 2020 21:37:49 +0000
+Message-ID: <101794.patch.b3b40bc7d02a@nixpkgs.nixlore.dev>
+In-Reply-To: <101794@nixpkgs.nixlore.dev>
+References: <101794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101794/commits/b3b40bc7d02a8c257997a6d45c79fb55bb4f1a96
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The build of springLobby was failing. This PR is intended to resolve a hydra failure of 20.09, part of https://github.com/NixOS/nixpkgs/issues/97479
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101794
-base-commit: ce4f40e883a6dfd1bd03f4f1e10aa32ba7bb7e09
+ pkgs/games/spring/springlobby.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/spring/springlobby.nix b/pkgs/games/spring/springlobby.nix
+index 9912675ee673..39a6243d08ba 100644
+--- a/pkgs/games/spring/springlobby.nix
++++ b/pkgs/games/spring/springlobby.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, cmake, wxGTK30, openal, pkgconfig, curl, libtorrentRasterbar
++{ stdenv, fetchurl, fetchpatch, cmake, wxGTK30, openal, pkgconfig, curl, libtorrentRasterbar
+ , libpng, libX11, gettext, boost, libnotify, gtk2, doxygen, spring
+ , makeWrapper, glib, minizip, alure, pcre, jsoncpp }:
+ 
+@@ -17,7 +17,14 @@ stdenv.mkDerivation rec {
+     boost libpng libX11 libnotify gtk2 doxygen makeWrapper glib minizip alure
+   ];
+ 
+-  patches = [ ./revert_58b423e.patch ./fix-certs.patch ]; # Allows springLobby to continue using system installed spring until #707 is fixed
++  patches = [
++    ./revert_58b423e.patch # Allows springLobby to continue using system installed spring until #707 is fixed
++    ./fix-certs.patch
++    (fetchpatch {
++      url = "https://github.com/springlobby/springlobby/commit/252c4cb156c1442ed9b4faec3f26265bc7c295ff.patch";
++      sha256 = "sha256-Nq1F5fRPnCkZwl9KgrfuUmpIMK3hUOyZQYIKElWpmzU=";
++    })
++  ];
+ 
+   enableParallelBuilding = true;
+ 
