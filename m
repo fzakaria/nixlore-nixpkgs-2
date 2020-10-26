@@ -1,15 +1,17 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ecl: fails to build on MacOS
-Date: Mon, 26 Oct 2020 08:23:49 +0000
-Message-ID: <101615.c716391502@nixpkgs.nixlore.dev>
-In-Reply-To: <101615@nixpkgs.nixlore.dev>
-References: <101615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlkit: 4.5.0 -> 4.5.1
+Date: Mon, 26 Oct 2020 08:30:32 +0000
+Message-ID: <101700.r516553755@nixpkgs.nixlore.dev>
+In-Reply-To: <101700@nixpkgs.nixlore.dev>
+References: <101700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101615#issuecomment-716391502
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101700#pullrequestreview-516553755
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, thanks for the pointer. Glad it's not just me seeing this, even if it *is* still rather mysterious...
+Approved.
+
+Reviewed-by: athas <athas@users.noreply.github.com>
