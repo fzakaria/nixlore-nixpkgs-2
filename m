@@ -1,38 +1,31 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raspberrypifw: 1.20200902 -> 1.20201022
-Date: Mon, 26 Oct 2020 10:30:17 +0000
-Message-ID: <101748.patch.1829a89f844e@nixpkgs.nixlore.dev>
-In-Reply-To: <101748@nixpkgs.nixlore.dev>
-References: <101748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencv4: 4.3.0 -> 4.5.0
+Date: Mon, 26 Oct 2020 10:46:45 +0000
+Message-ID: <101749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101748/commits/1829a89f844eb3cce64f761e31896d965e178c2e
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101749
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/firmware/raspberrypi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Blocked by #101642
 
-diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
-index 6036eff2d984..70bcaa15d96e 100644
---- a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
-+++ b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "raspberrypi-firmware";
--  version = "1.20200902";
-+  version = "1.20201022";
- 
-   src = fetchFromGitHub {
-     owner = "raspberrypi";
-     repo = "firmware";
-     rev = version;
--    sha256 = "1dj5vyhz2ljka7hwhl6s14hd017fspix1xp7zbm7lzdyys9jb9ni";
-+    sha256 = "0j5m50cmmr11m3h8kk89j1pqkdqr7mzdzg04ayiqvfhvy32qqlg8";
-   };
- 
-   installPhase = ''
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101749
+base-commit: a3368f0eeab83581f1034c451138a9b722c8c3ce
