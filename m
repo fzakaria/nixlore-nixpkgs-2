@@ -1,15 +1,16 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linbox: backport upstream fixes
-Date: Mon, 26 Oct 2020 09:06:33 +0000
-Message-ID: <101382.c716413076@nixpkgs.nixlore.dev>
-In-Reply-To: <101382@nixpkgs.nixlore.dev>
-References: <101382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lib: Use Nix's static scope checking, fix error message, optimize
+Date: Mon, 26 Oct 2020 09:32:51 +0000
+Message-ID: <101139.c716427116@nixpkgs.nixlore.dev>
+In-Reply-To: <101139@nixpkgs.nixlore.dev>
+References: <101139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101382#issuecomment-716413076
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101139#issuecomment-716427116
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for reviewing, @timokau! I will revise this PR.
+Apologies for the breakage.
+I did check the diff but I must have misread it.
