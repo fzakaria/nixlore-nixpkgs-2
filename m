@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Aptrug" <Aptrug@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.gapi=5Focaml:_0.3.19_=E2=86=92_0.?= =?utf-8?q?4.1?=
-Date: Mon, 26 Oct 2020 06:53:06 +0000
-Message-ID: <101738.c716344963@nixpkgs.nixlore.dev>
-In-Reply-To: <101738@nixpkgs.nixlore.dev>
-References: <101738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-easyclip: init at 2019-02-18
+Date: Mon, 26 Oct 2020 06:59:35 +0000
+Message-ID: <101740.closed.1603695575@nixpkgs.nixlore.dev>
+In-Reply-To: <101740@nixpkgs.nixlore.dev>
+References: <101740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101738#issuecomment-716344963
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101740
+X-GitHub-Login: Aptrug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build  google-drive-ocamlfuse
+Closed without merging.
