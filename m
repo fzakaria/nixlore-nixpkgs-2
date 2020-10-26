@@ -1,15 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-build-uncached: 1.0.0 -> 1.0.2
-Date: Mon, 26 Oct 2020 05:04:26 +0000
-Message-ID: <101707.c716305014@nixpkgs.nixlore.dev>
-In-Reply-To: <101707@nixpkgs.nixlore.dev>
-References: <101707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove package names from prefix of descriptions
+Date: Mon, 26 Oct 2020 05:19:39 +0000
+Message-ID: <101733.r516473689@nixpkgs.nixlore.dev>
+In-Reply-To: <101733@nixpkgs.nixlore.dev>
+References: <101733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101707#issuecomment-716305014
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101733#pullrequestreview-516473689
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can actually update straight to 1.0.2 and backport because it is only bugfixes.
+Approved.
+
+LGTM
+
+Thanks for doing this! :)
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
