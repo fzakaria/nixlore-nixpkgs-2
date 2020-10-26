@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corectrl: init at 1.1.1
-Date: Mon, 26 Oct 2020 13:34:13 +0000
-Message-ID: <100536.merged.1603719253@nixpkgs.nixlore.dev>
-In-Reply-To: <100536@nixpkgs.nixlore.dev>
-References: <100536@nixpkgs.nixlore.dev>
+Subject: Re: Pantheon: no wallpapers
+Date: Mon, 26 Oct 2020 17:47:11 +0000
+Message-ID: <100293.closed.1603734431@nixpkgs.nixlore.dev>
+In-Reply-To: <100293@nixpkgs.nixlore.dev>
+References: <100293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100536
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100293
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac08a3973c7b325b3c99041e9445a4754e8cd809.
+Closed.
