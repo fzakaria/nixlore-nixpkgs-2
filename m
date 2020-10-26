@@ -1,15 +1,17 @@
 From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinnamon.cjs: don't use fork, 4.6.0 -> 2020-10-19
-Date: Mon, 26 Oct 2020 15:42:00 +0000
-Message-ID: <101769.merged.1603726920@nixpkgs.nixlore.dev>
-In-Reply-To: <101769@nixpkgs.nixlore.dev>
-References: <101769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [20.09] Cinnamon backports
+Date: Mon, 26 Oct 2020 15:43:54 +0000
+Message-ID: <101768.r516913458@nixpkgs.nixlore.dev>
+In-Reply-To: <101768@nixpkgs.nixlore.dev>
+References: <101768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101768#pullrequestreview-516913458
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2c82f5d09a98d27f14bc3bafbcc7ff978507f81.
+Changes requested.
+
+missing spidermonkey_78 commits
