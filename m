@@ -1,43 +1,33 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goaccess: fix build on darwin
-Date: Mon, 26 Oct 2020 04:06:01 +0000
-Message-ID: <101731.patch.edfbd838c453@nixpkgs.nixlore.dev>
-In-Reply-To: <101731@nixpkgs.nixlore.dev>
-References: <101731@nixpkgs.nixlore.dev>
+Subject: nixosTests.installer crashes with "Killed"
+Date: Mon, 26 Oct 2020 04:10:11 +0000
+Message-ID: <101732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101731/commits/edfbd838c45300f0c2d113b2b5940f470a4cc4a8
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101732
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d8b38de1e10f7a09480766da9d8f3b6d2e55f7ec)
----
- pkgs/tools/misc/goaccess/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+on master and `release-20.09`, `nixosTests.installer` just crashes with the error message "Killed"
 
-diff --git a/pkgs/tools/misc/goaccess/default.nix b/pkgs/tools/misc/goaccess/default.nix
-index 1906c9d56656..d14ef9d526ad 100644
---- a/pkgs/tools/misc/goaccess/default.nix
-+++ b/pkgs/tools/misc/goaccess/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, ncurses, glib, libmaxminddb }:
-+{ stdenv, fetchurl, pkgconfig, ncurses, glib, libmaxminddb, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   version = "1.4";
-@@ -9,6 +9,13 @@ stdenv.mkDerivation rec {
-     sha256 = "1gkpjg39f3afdwm9128jqjsfap07p8s027czzlnxfmi5hpzvkyz8";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/allinurl/goaccess/commit/514618cdd69453497fbf67913ccb37a0a0b07391.patch";
-+      sha256 = "11lp7mabfl6ibgzsd9nw10k2xvcm0hrimrwidl06r8dqn2jzjxf6";
-+    })
-+  ];
-+
-   configureFlags = [
-     "--enable-geoip=mmdb"
-     "--enable-utf8"
+```
+[19:53:01] jon@jon-desktop /home/jon/projects/nixpkgs (master)
+$ nix-build -A nixosTests.installer
+Killed
+```
+
+EDIT:
+looking at `dmesg`, it appears that the tests gets oom killed
+```
+[138162.538415] Out of memory: Killed process 7644 (nix-build) total-vm:6261432kB, anon-rss:6095456kB, file-rss:0kB, shmem-rss:0kB, UID:1000 pgtables:12088kB oom_score_adj:0
+[138162.660588] oom_reaper: reaped process 7644 (nix-build), now anon-rss:0kB, file-rss:0kB, shmem-rss:0kB
+```
+Appears that the evaluation is spiking to 6GB+, and then gets oom_killed.
+
+EDIT 2:
+I can run it on my server, which has 256GB. I guess 16GB with apps running isn't enough RAM :(
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/101732
