@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] wrap neovim but without its configuration file
-Date: Mon, 26 Oct 2020 20:46:59 +0000
-Message-ID: <101265.c716813555@nixpkgs.nixlore.dev>
-In-Reply-To: <101265@nixpkgs.nixlore.dev>
-References: <101265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] kdeApplications: Use latest qt515 by default
+Date: Mon, 26 Oct 2020 20:51:18 +0000
+Message-ID: <101369.c716815585@nixpkgs.nixlore.dev>
+In-Reply-To: <101369@nixpkgs.nixlore.dev>
+References: <101369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101265#issuecomment-716813555
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101369#issuecomment-716815585
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes the goal is to be able to specify the kind of config you have.
-Home-manager has started going this way (to my great satisfaction): https://github.com/teto/home/blob/master/nixpkgs/hm/neovim.nix#L91. Endgoal is to have this kind of configuration in makeNeovimConfig without needing a nixos module. 
-But I plan to test things first with the home-manager module. My first neovim config revamp was a nightmare to maintain/rebase which is why I prefer to do it more iteratively now.
+Thanks for the report @alapshin . I think this is now fixed, and hopefully lxqt (still held back with qt514) + sddm users should now get the correct sddm build now.
