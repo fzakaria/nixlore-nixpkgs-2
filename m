@@ -1,22 +1,23 @@
-From: "jfroche" <jfroche@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix 32 bit mysql mariadb test using MyRocks
-Date: Mon, 26 Oct 2020 08:27:03 +0000
-Message-ID: <101504.rc511786160@nixpkgs.nixlore.dev>
-In-Reply-To: <101504.rc511194003@nixpkgs.nixlore.dev>
-References: <101504@nixpkgs.nixlore.dev> <101504.rc511194003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linbox: backport upstream fixes
+Date: Mon, 26 Oct 2020 08:54:09 +0000
+Message-ID: <101382.rc511800973@nixpkgs.nixlore.dev>
+In-Reply-To: <101382.patch.e0fecf442cd1@nixpkgs.nixlore.dev>
+References: <101382@nixpkgs.nixlore.dev> <101382.patch.e0fecf442cd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101504#discussion_r511786160
-X-GitHub-Login: jfroche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101382#discussion_r511800973
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/mysql/mysql.nix b/nixos/tests/mysql/mysql.nix
-> @@ -185,7 +185,6 @@ import ./../make-test-python.nix ({ pkgs, ...} : {
->      mariadb.succeed(
->          "echo 'use testdb; drop table rocksdb;' | sudo -u testuser mysql -u testuser"
->      )
-> -  '' + pkgs.stdenv.lib.optionalString pkgs.stdenv.isx86_64 ''
+> diff --git a/pkgs/development/libraries/linbox/default.nix b/pkgs/development/libraries/linbox/default.nix
+> @@ -36,6 +35,16 @@ stdenv.mkDerivation rec {
+>      fflas-ffpack
+>    ];
+>  
+> +  patches = [
+> +    ./patches/linbox-pr256-part2.patch # TODO: Remove on 1.7.0 update
 
-Sorry I didn't read your initial comment correctly. It should be fine now
+Please give a short one-line explanation of the reason for this patch in a comment. Also include a link to the upstream PR.
