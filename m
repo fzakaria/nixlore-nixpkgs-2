@@ -1,17 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] kdeApplications: Use latest qt515 by default
-Date: Mon, 26 Oct 2020 19:47:29 +0000
-Message-ID: <101369.c716782626@nixpkgs.nixlore.dev>
-In-Reply-To: <101369@nixpkgs.nixlore.dev>
-References: <101369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] wrap neovim but without its configuration file
+Date: Mon, 26 Oct 2020 20:01:06 +0000
+Message-ID: <101265.rc512232797@nixpkgs.nixlore.dev>
+In-Reply-To: <101265.rc509611977@nixpkgs.nixlore.dev>
+References: <101265@nixpkgs.nixlore.dev> <101265.rc509611977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101369#issuecomment-716782626
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101265#discussion_r512232797
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> and rebuild then issue is not present and sddm starts without errors. But I'm not sure if this is correct solution or not.
+> diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
+> @@ -0,0 +1,178 @@
+> [...]
+> +}:
+> +let
+> +  # vimWithRC pass it args
+> +  # need a function that generates wrapperArgs + customRC and then one can create its own package from that.
+> +  # should let the user write its own file.
+> +  makeNeovimConfig =
+> +    {
+> +    withPython ? false
 
-As a standalone application I do not see an issue with that.
+Yeah I agree that it might be easiest and best to just drop it.
