@@ -1,30 +1,30 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] somafm-cli: set meta.platforms.all
-Date: Mon, 26 Oct 2020 08:52:16 +0000
-Message-ID: <101745.patch.e5c191144641@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ssh-audit: set meta.platforms.all
+Date: Mon, 26 Oct 2020 08:52:17 +0000
+Message-ID: <101745.patch.56952e7eb838@nixpkgs.nixlore.dev>
 In-Reply-To: <101745@nixpkgs.nixlore.dev>
 References: <101745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101745/commits/e5c191144641e843aadd2a04c77fee5e600e834f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101745/commits/56952e7eb838b5e14096f9ee53b1a0407a5a40e4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/somafm-cli/default.nix | 1 +
+ pkgs/tools/security/ssh-audit/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/misc/somafm-cli/default.nix b/pkgs/tools/misc/somafm-cli/default.nix
-index 312b402ae66d..3ce3f62a9e2b 100644
---- a/pkgs/tools/misc/somafm-cli/default.nix
-+++ b/pkgs/tools/misc/somafm-cli/default.nix
-@@ -28,6 +28,7 @@ stdenv.mkDerivation rec {
-     description = "Listen to SomaFM in your terminal via pure bash";
-     homepage = "https://github.com/rockymadden/somafm-cli";
+diff --git a/pkgs/tools/security/ssh-audit/default.nix b/pkgs/tools/security/ssh-audit/default.nix
+index 9dbb0ce5fcf4..6a3dbfb615be 100644
+--- a/pkgs/tools/security/ssh-audit/default.nix
++++ b/pkgs/tools/security/ssh-audit/default.nix
+@@ -39,6 +39,7 @@ python3Packages.buildPythonApplication rec {
+     description = "Tool for ssh server auditing";
+     homepage = "https://github.com/jtesta/ssh-audit";
      license = licenses.mit;
 +    platforms = platforms.all;
-     maintainers = with maintainers; [ SuperSandro2000 ];
+     maintainers = with maintainers; [ tv SuperSandro2000 ];
    };
  }
