@@ -1,27 +1,19 @@
 From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docs: Add 'how to request merging rights'
-Date: Mon, 26 Oct 2020 23:40:49 +0000
-Message-ID: <101806.rc512332766@nixpkgs.nixlore.dev>
-In-Reply-To: <101806.rc512328290@nixpkgs.nixlore.dev>
-References: <101806@nixpkgs.nixlore.dev> <101806.rc512328290@nixpkgs.nixlore.dev>
+Date: Mon, 26 Oct 2020 23:46:51 +0000
+Message-ID: <101806.c716886476@nixpkgs.nixlore.dev>
+In-Reply-To: <101806@nixpkgs.nixlore.dev>
+References: <101806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101806#discussion_r512332766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101806#issuecomment-716886476
 X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/reviewing-contributions.xml b/doc/contributing/reviewing-contributions.xml
-> @@ -516,8 +516,16 @@
-> [...]
-> 
->    <para>
-> -   TODO: add the procedure to request merging rights.
-> +   To be granted this level of access you should:
->    </para>
-> +  <orderedlist>
-> +   <listitem>
-> +    <para>Be active and well-known in the community</para>
+I feel like that TODO is a bit damaging. Can I perhaps ping some of the folks in the linked issue?
 
-Fair. "well-known" isn't exactly quantifiable but it read better than that TODO...
+Not looking for a verdict but more of a guideline. I believe new members to the community might seek the same.
+
+At a personal level, while I don't think I qualify just yet I'd like be able to transform this guideline into some kind of milestone I could aim at.
