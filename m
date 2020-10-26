@@ -1,35 +1,56 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.myfitnesspal: fix build
-Date: Mon, 26 Oct 2020 13:06:11 +0000
-Message-ID: <101760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.myfitnesspal: fix build
+Date: Mon, 26 Oct 2020 13:06:12 +0000
+Message-ID: <101760.patch.7cea8833ebe5@nixpkgs.nixlore.dev>
+In-Reply-To: <101760@nixpkgs.nixlore.dev>
+References: <101760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101760/commits/7cea8833ebe5cdbb18f51c7c0c2bcd5d5bbbed85
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Noticed this was [broken on hydra](https://hydra.nixos.org/build/128921743/log), decided to fix.
-
-ZHF: #97479
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101760
-base-commit: b2c82f5d09a98d27f14bc3bafbcc7ff978507f81
+ .../python-modules/myfitnesspal/default.nix     | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/myfitnesspal/default.nix b/pkgs/development/python-modules/myfitnesspal/default.nix
+index 53e5f8253449..0638ce5d1ee5 100644
+--- a/pkgs/development/python-modules/myfitnesspal/default.nix
++++ b/pkgs/development/python-modules/myfitnesspal/default.nix
+@@ -1,6 +1,9 @@
+ { lib, fetchPypi, buildPythonPackage
+-, blessed, keyring, keyrings-alt, lxml, measurement, python-dateutil, requests, six
+-, mock, nose }:
++, blessed, keyring, keyrings-alt, lxml, measurement, python-dateutil, requests, six, rich
++, pytestCheckHook, mock, nose }:
++
++# TODO: Define this package in "all-packages.nix" using "toPythonApplication".
++# This currently errors out, complaining about not being able to find "etree" from "lxml" even though "lxml" is defined in "propagatedBuildInputs".
+ 
+ buildPythonPackage rec {
+   pname = "myfitnesspal";
+@@ -11,14 +14,18 @@ buildPythonPackage rec {
+     sha256 = "c2275e91c794a3569a76c47c78cf2ff04d7f569a98558227e899ead7b30af0d6";
+   };
+ 
+-  # Remove overly restrictive version constraints on keyring and keyrings.alt
++  # Remove overly restrictive version constraints
+   postPatch = ''
+     sed -i 's/keyring>=.*/keyring/' requirements.txt
+     sed -i 's/keyrings.alt>=.*/keyrings.alt/' requirements.txt
++    sed -i 's/rich>=.*/rich/' requirements.txt
+   '';
+ 
+-  checkInputs = [ mock nose ];
+-  propagatedBuildInputs = [ blessed keyring keyrings-alt lxml measurement python-dateutil requests six ];
++  propagatedBuildInputs = [ blessed keyring keyrings-alt lxml measurement python-dateutil requests six rich ];
++
++  # Integration tests require an account to be set
++  disabledTests = [ "test_integration" ];
++  checkInputs = [ pytestCheckHook mock nose ];
+ 
+   meta = with lib; {
+     description = "Access your meal tracking data stored in MyFitnessPal programatically";
