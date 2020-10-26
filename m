@@ -1,55 +1,31 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: latte-dock broken after update
-Date: Mon, 26 Oct 2020 12:55:21 +0000
-Message-ID: <101756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] geonkick: 2.3.8 -> 2.4.0
+Date: Mon, 26 Oct 2020 12:55:53 +0000
+Message-ID: <101757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101756
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101757
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-After updating between two unstable versions, latte-dock no longer shows open applications. Widgets and pinned applications still display, but will always open a new instance.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install `latte-dock`
-2. Start `latte-dock`
+###### Things done
 
-**Expected behavior**
-I expect latte-dock to show my open applications.
-
-**Screenshots**
-![image](https://user-images.githubusercontent.com/8355305/97174643-bd9aab80-1768-11eb-8cf7-b8cfa6a5fd97.png)
-
-
-**Additional context**
-None.
-
-**Notify maintainers**
-@benley @ysndr
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.9.1, NixOS, 21.03pre248236.bd017760509 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-21.03pre248236.bd017760509, unstable-20.09pre239228.bd0e645f024"`
- - channels(leo60228): `"unstable-21.03pre248170.007126eef72"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: latte-dock
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/101756
+GitHub: https://github.com/NixOS/nixpkgs/pull/101757
+base-commit: 718f43dc4df23dc7d8f859accb2873aa51fe38b5
