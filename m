@@ -1,15 +1,15 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka-bin: add support for variants
-Date: Mon, 26 Oct 2020 18:18:13 +0000
-Message-ID: <101132.c716735766@nixpkgs.nixlore.dev>
-In-Reply-To: <101132@nixpkgs.nixlore.dev>
-References: <101132@nixpkgs.nixlore.dev>
+Subject: Re: cctools-port 949.0.1 broke various builds on macOS
+Date: Mon, 26 Oct 2020 18:41:08 +0000
+Message-ID: <101330.c716748321@nixpkgs.nixlore.dev>
+In-Reply-To: <101330@nixpkgs.nixlore.dev>
+References: <101330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101132#issuecomment-716735766
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101330#issuecomment-716748321
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(bumped to 3.7.1)
+Also encountering this issue when building pyobjc. ~~their test suite thinks this is fatal and fails.~~
