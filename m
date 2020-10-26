@@ -1,46 +1,27 @@
-From: "terinjokes" <terinjokes@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: google-chrome-beta has broken libxkbcommon dependency
-Date: Mon, 26 Oct 2020 17:59:16 +0000
-Message-ID: <101782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP: python3.pkgs.maturin: PEP 517 build backend
+Date: Mon, 26 Oct 2020 18:00:06 +0000
+Message-ID: <101771.rc512162488@nixpkgs.nixlore.dev>
+In-Reply-To: <101771.rc512127339@nixpkgs.nixlore.dev>
+References: <101771@nixpkgs.nixlore.dev> <101771.rc512127339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101782
-X-GitHub-Login: terinjokes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101771#discussion_r512162488
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Google Chrome Beta no longer launches after upgrading to 87.0.4280.27.
+> diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  meta = {
+> +    description = "Fast, correct Python JSON library supporting dataclasses, datetimes, and numpy";
+> +    license = with lib.licenses; [ 
+> +      asl20
+> +      mit
+> +    ];
+> +    homepage = "https://github.com/ijl/orjson";
+> +    broken = true; # Requires rust nightly
 
-**To Reproduce**
-```
-$ /nix/store/l1z222qw89s3m61s2nbgddbwnfsml2k9-google-chrome-beta-87.0.4280.27/bin/google-chrome-beta
-/nix/store/l1z222qw89s3m61s2nbgddbwnfsml2k9-google-chrome-beta-87.0.4280.27/share/google/chrome-beta/google-chrome-beta: error while loading shared libraries: libxkbcommon.so.0: cannot open shared object file: No such file or directory
-
-$ ldd /nix/store/l1z222qw89s3m61s2nbgddbwnfsml2k9-google-chrome-beta-87.0.4280.27/share/google/chrome-beta/chrome | grep libxkbcommon
-	libxkbcommon.so.0 => not found
-	libxkbcommon.so.0 => /nix/store/s33b1nhsq929l17j1i1kq8838aycim0g-libxkbcommon-0.10.0/lib/libxkbcommon.so.0 (0x00007f9eddec5000)
-```
-
-**Expected behavior**
-Google Chrome Beta should launch.
-
-**Notify maintainers**
-@msteen @colemickens 
-
-**Metadata**
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.72, NixOS, 20.03.3178.a26e92a67d8 (Markhor)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.6`
- - channels(root): `"nixos-20.03.3178.a26e92a67d8, unstable-21.03pre248308.5d0e2dedd55"`
- - channels(terin): `"home-manager-20.03, unstable-21.03pre248308.5d0e2dedd55"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/101782
+If cargo needs to fetch dependencies then indeed it won't work. We basically need parts of `buildRustPackage` then.
