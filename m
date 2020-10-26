@@ -1,46 +1,31 @@
-From: "David McKay" <david@rawkode.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencv4: 4.3.0 -> 4.5.0
-Date: Mon, 26 Oct 2020 10:46:46 +0000
-Message-ID: <101749.patch.34b7d6b0171e@nixpkgs.nixlore.dev>
-In-Reply-To: <101749@nixpkgs.nixlore.dev>
-References: <101749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libva: 2.9.0 -> 2.9.1
+Date: Mon, 26 Oct 2020 11:18:05 +0000
+Message-ID: <101750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101749/commits/34b7d6b0171e2a0549f48f8e2c7afb7f196e5eab
-X-GitHub-Login: rawkode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101750
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/opencv/4.x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-index adeab6b44948..92f70651e1db 100644
---- a/pkgs/development/libraries/opencv/4.x.nix
-+++ b/pkgs/development/libraries/opencv/4.x.nix
-@@ -37,20 +37,20 @@
- assert blas.implementation == "openblas" && lapack.implementation == "openblas";
- 
- let
--  version = "4.3.0";
-+  version = "4.5.0";
- 
-   src = fetchFromGitHub {
-     owner  = "opencv";
-     repo   = "opencv";
-     rev    = version;
--    sha256 = "1r9bq9p1x99g2y8jvj9428sgqvljz75dm5vrfsma7hh5wjhz9775";
-+    sha256 = "0kv64hinfb07m7rld8b5iy8qkwi465rl1v8pf3fvd2ankmyb1m5w";
-   };
- 
-   contribSrc = fetchFromGitHub {
-     owner  = "opencv";
-     repo   = "opencv_contrib";
-     rev    = version;
--    sha256 = "068b4f95rlryab3mffxs2w6dnbmbhrnpsdgl007rxk4bwnz29y49";
-+    sha256 = "1gls9c7r08amgi9hljbpscka6siiqfnmhfzr7qrm29xki882d3v4";
-   };
- 
-   # Contrib must be built in order to enable Tesseract support:
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101750
+base-commit: 1111911593b8bafbab4c280f53d728ee51522689
