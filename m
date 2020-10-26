@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: manual: Attrset examples do not render correctly, showing as JSON instead
-Date: Mon, 26 Oct 2020 07:25:33 +0000
-Message-ID: <101525.c716361518@nixpkgs.nixlore.dev>
-In-Reply-To: <101525@nixpkgs.nixlore.dev>
-References: <101525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lib: Use Nix's static scope checking, fix error message, optimize
+Date: Mon, 26 Oct 2020 07:54:47 +0000
+Message-ID: <101139.c716377238@nixpkgs.nixlore.dev>
+In-Reply-To: <101139@nixpkgs.nixlore.dev>
+References: <101139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101525#issuecomment-716361518
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101139#issuecomment-716377238
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`lib.literalExample` should be used to get the correct rendering.
-Here's what the [manual](https://nixos.org/manual/nixpkgs/stable/) says:
-
-### 5.1.7.9. lib.options.literalExample
-For use in the `example` option attribute. It causes the given text to be included verbatim in documentation. This is necessary for example values that are not simple values, e.g., functions.
+This is coming from https://github.com/NixOS/nixpkgs/commit/cebf9198f3fe80fa38a8c57eb3b02ac4c1df3e8a#diff-64168148acd9f2147ef733b1498b8821c24f2e3f32354b0e147dd421d71274f3, which was merged in the meantime
