@@ -1,33 +1,36 @@
-From: "cheriimoya" <cheriimoya@users.noreply.github.com>
+From: "Max Hausch" <cheriimoya@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ssw 0.3 -> 0.6
-Date: Mon, 26 Oct 2020 22:58:43 +0000
-Message-ID: <101803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ssw 0.3 -> 0.6
+Date: Mon, 26 Oct 2020 22:58:44 +0000
+Message-ID: <101803.patch.a8d35dc10dc2@nixpkgs.nixlore.dev>
+In-Reply-To: <101803@nixpkgs.nixlore.dev>
+References: <101803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101803/commits/a8d35dc10dc21a5fc6170824984263db8ccdbd31
 X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@ajs124
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101803
-base-commit: ce4f40e883a6dfd1bd03f4f1e10aa32ba7bb7e09
+ pkgs/applications/misc/ssw/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/ssw/default.nix b/pkgs/applications/misc/ssw/default.nix
+index 24b7953fe3d2..7e1e40258106 100644
+--- a/pkgs/applications/misc/ssw/default.nix
++++ b/pkgs/applications/misc/ssw/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ssw";
+-  version = "0.3";
++  version = "0.6";
+ 
+   src = fetchurl {
+     url = "https://alpha.gnu.org/gnu/ssw/spread-sheet-widget-${version}.tar.gz";
+-    sha256 = "1h93yyh2by6yrmkwqg38nd5knids05k5nqzcihc1hdwgzg3c4b8y";
++    sha256 = "08ck9l697xg8vpya5h07raq837i4pqxjqzx30vhscq4xpps2b8kj";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
