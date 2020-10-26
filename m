@@ -1,16 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.wingpanel-indicator-bluetooth: 2.1.5 -> 2020-10-01
-Date: Mon, 26 Oct 2020 20:53:33 +0000
-Message-ID: <101785.c716816651@nixpkgs.nixlore.dev>
-In-Reply-To: <101785@nixpkgs.nixlore.dev>
-References: <101785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [20.09] Cinnamon backports
+Date: Mon, 26 Oct 2020 20:54:55 +0000
+Message-ID: <101768.r517167950@nixpkgs.nixlore.dev>
+In-Reply-To: <101768@nixpkgs.nixlore.dev>
+References: <101768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101785#issuecomment-716816651
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101768#pullrequestreview-517167950
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to 20.09 in f8ac00411d177ebdf9b34fdec081be05e1fbdb59.
-Thanks for making this PR :+1:
+Approved.
+
+LGTM
+
+Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>
