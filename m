@@ -1,17 +1,34 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.myfitnesspal: fix build
-Date: Mon, 26 Oct 2020 14:44:09 +0000
-Message-ID: <101760.c716593571@nixpkgs.nixlore.dev>
-In-Reply-To: <101760@nixpkgs.nixlore.dev>
-References: <101760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cinnamon.cjs: don't use fork, 4.6.0 -> 2020-10-19
+Date: Mon, 26 Oct 2020 14:49:04 +0000
+Message-ID: <101769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101760#issuecomment-716593571
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101769
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This package has an entrypoint, which is basically an executable. It would therefore be appropriate to define it in all-packages.nix using toPythonApplication.
+The code in that fork was been integrated into cjs master https://github.com/linuxmint/cjs/pull/84
 
-Done :+1: (I used `python3Packages`, hope that is fine?)
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/issues/101767
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101769
+base-commit: 459aecac4906d2cd7f0ee8eb618cc984cccadcac
