@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentx: 2.3.9 -> 2.3.10
-Date: Mon, 26 Oct 2020 01:26:07 +0000
-Message-ID: <101719.patch.d26ac92618d0@nixpkgs.nixlore.dev>
-In-Reply-To: <101719@nixpkgs.nixlore.dev>
-References: <101719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ec2-amis: add NixOS 20.09 AMIs
+Date: Mon, 26 Oct 2020 01:32:36 +0000
+Message-ID: <101720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101719/commits/d26ac92618d0b53145be4370a354809b96c64bde
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101720
+X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/opentx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes #101694
 
-diff --git a/pkgs/applications/misc/opentx/default.nix b/pkgs/applications/misc/opentx/default.nix
-index a117ecc06a9c..6bdcd0da1fca 100644
---- a/pkgs/applications/misc/opentx/default.nix
-+++ b/pkgs/applications/misc/opentx/default.nix
-@@ -6,13 +6,13 @@
- 
- mkDerivation rec {
-   pname = "opentx";
--  version = "2.3.9";
-+  version = "2.3.10";
- 
-   src = fetchFromGitHub {
-     owner = "opentx";
-     repo = "opentx";
-     rev = "release/${version}";
--    sha256 = "0kh3jdy1pgvns8lrncf61ayaq0hmsv41j8xv4r4rf17zyvjl0qph";
-+    sha256 = "1pp3k1802gl1rji98clv17wj0619dliq821mpi4446lk22q692yq";
-   };
- 
-   enableParallelBuilding = true;
+I tested us-east-1 ami, seems to be working fine with nixops.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101720
+base-commit: 8a1fdce8d3482b60ac13678a8eab838777b51549
