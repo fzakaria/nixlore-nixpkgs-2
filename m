@@ -1,16 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Corectrl - create NixOS service
-Date: Mon, 26 Oct 2020 13:35:23 +0000
-Message-ID: <101764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.rich: 8.0.0 -> 9.1.0
+Date: Mon, 26 Oct 2020 13:36:34 +0000
+Message-ID: <101759.r516781633@nixpkgs.nixlore.dev>
+In-Reply-To: <101759@nixpkgs.nixlore.dev>
+References: <101759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101764
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101759#pullrequestreview-516781633
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A "tracking issue", related to https://github.com/NixOS/nixpkgs/issues/100157
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/101764
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
