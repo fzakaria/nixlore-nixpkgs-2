@@ -1,34 +1,32 @@
-From: "jparris" <jparris@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request ptouch
-Date: Sun, 25 Oct 2020 23:58:48 +0000
-Message-ID: <101712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] metasploit: update to 6.0.12, add updateScript
+Date: Mon, 26 Oct 2020 00:03:04 +0000
+Message-ID: <101687.c716235444@nixpkgs.nixlore.dev>
+In-Reply-To: <101687@nixpkgs.nixlore.dev>
+References: <101687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101712
-X-GitHub-Login: jparris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101687#issuecomment-716235444
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
- ptouch is a command line tool to print labels on Brother P-Touch printers on Linux.
+when starting I get
+results/metasploit/bin/msfconsole
+Following files may not be writable, so sudo is needed:
+  /nix/store/g57ln13r4y0z374im449lh56wzylzkqz-metasploit-bundler-env/lib/ruby/gems/2.6.0
+  /nix/store/g57ln13r4y0z374im449lh56wzylzkqz-metasploit-bundler-env/lib/ruby/gems/2.6.0/bin
+  /nix/store/g57ln13r4y0z374im449lh56wzylzkqz-metasploit-bundler-env/lib/ruby/gems/2.6.0/bin
+  /nix/store/g57ln13r4y0z374im449lh56wzylzkqz-metasploit-bundler-env/lib/ruby/gems/2.6.0/build_info
+  /nix/store/g57ln13r4y0z374im449lh56wzylzkqz-metasploit-bundler-env/lib/ruby/gems/2.6.0/build_info/nokogiri-1.10.10.info
+  /nix/store/g57ln13r4y0z374im449lh56wzylzkqz-metasploit-bundler-env/lib/ruby/gems/2.6.0/build_info/pg-1.2.3.info
+  /nix/store/g57ln13r4y0z374im449lh56wzylzkqz-metasploit-bundler-env/lib/ruby/gems/2.6.0/build_info/sqlite3-1.4.2.info
+  /nix/store/g57ln13r4y0z374im449lh56wzylzkqz-metasploit-bundler-env/lib/ruby/gems/2.6.0/bundler
+  /nix/store/g57ln13r4y0z374im449lh56wzylzkqz-metasploit-bundler-env/lib/ruby/gems/2.6.0/cache
+  /nix/store/g57ln13r4y0z374im449lh56wzylzkqz-metasploit-bundler-env/lib/ruby/gems/2.6.0/doc
+  /nix/store/g57ln13r4y0z374im449lh56wzylzkqz-metasploit-bundler-env/lib/ruby/gems/2.6.0/extensions
+  /nix/store/g57ln13r4y0z374im449lh56wzylzkqz-metasploit-bundler-env/lib/ruby/gems/2.6.0/gems
+  /nix/store/g57ln13r4y0z374im449lh56wzylzkqz-metasploit-bundler-env/lib/ruby/gems/2.6.0/specifications
 
-The printer is accessed directly using libusb, so there is no need to install the printer in CUPS.
-
-Currently supported Brother label printers
-- PT-2420PC
-- PT-1230PC
-- PT-2430PC
-- PT-2730 (was reported to need 48 blank lines before actual content)
-- PT-E500 (was reported to need some padding white pixels)
-- PT-D450
-
-**Metadata**
-
-* homepage URL: https://mockmoon-cybernetics.ch/computer/p-touch2430pc/
-* source URL: https://mockmoon-cybernetics.ch/cgi/cgit/linux/ptouch-print.git
-* license: gpl3 https://mockmoon-cybernetics.ch/cgi/cgit/linux/ptouch-print.git/tree/COPYING
-* platforms:  linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/101712
+not critical but is it possible to hide those ?
