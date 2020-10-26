@@ -1,22 +1,22 @@
 From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/k3s: add ip_conntrack to kernel modules
-Date: Mon, 26 Oct 2020 08:47:59 +0000
-Message-ID: <98743.c716403294@nixpkgs.nixlore.dev>
-In-Reply-To: <98743@nixpkgs.nixlore.dev>
-References: <98743@nixpkgs.nixlore.dev>
+Subject: Re: nixos/k3s: dns not working (reply from unexpected source)
+Date: Mon, 26 Oct 2020 09:13:18 +0000
+Message-ID: <98766.c716416746@nixpkgs.nixlore.dev>
+In-Reply-To: <98766@nixpkgs.nixlore.dev>
+References: <98766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98743#issuecomment-716403294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98766#issuecomment-716416746
 X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @DavHau, thanks for the pr.
+I think the kernel-module related issues you mention above, including the overlay one, might be fixed by #101744 @aditsachde. Thanks for the detailed info on those module issues and for the ping!
+I'm optimistic that those kernel module issues were the reason coredns couldn't start up, and thus were thus the root cause of this issue.
 
-I dug into this issue a little as well, and I'm not actually sure if this ends up being the right approach though.
-K3s / Kubernetes has code to try and load needed kernel modules, but I realized that I missed adding modprobe as a runtime dependency. After #101744, k3s and kube-proxy manage to modprobe some kernel modules on their own.
+The firewall stuff is unfortunately more complicated.
+Part of the problem is that k3s has so many knobs (i.e. the cluster cidr can be configured, you can use any of several overlay networks, etc).
+Another part of the problem is that k3s defaults to flannel vxlan, but opening up the vxlan port (udp 8472) is insecure unless you trust your network, so we can't exactly default to that either.
 
-That being said, I don't think they actually load ip_conntrack, so maybe this is still needed? They do load nf_conntrack, and as far as I can tell things work in my minimal testing.
-
-Is there a specific setup I should be trying where adding in ip_conntrack fixes something? Does #101744 help with it, or do we need this too?
+We can definitely still improve the usability of the nixos module, even if we don't have a good secure default.
