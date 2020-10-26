@@ -1,51 +1,55 @@
 From: "luc65r" <lucas@ransan.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] libticalcs2: init at 1.1.9
-Date: Mon, 26 Oct 2020 21:51:31 +0000
-Message-ID: <101796.patch.e69bd781e4a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] gfm: init at 1.08
+Date: Mon, 26 Oct 2020 21:51:32 +0000
+Message-ID: <101796.patch.99d0610e03f0@nixpkgs.nixlore.dev>
 In-Reply-To: <101796@nixpkgs.nixlore.dev>
 References: <101796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101796/commits/e69bd781e4a93255f164127a71e8238853881ca9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101796/commits/99d0610e03f03dfa9ec9798078da351de694565c
 X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libticalcs2/default.nix         | 50 +++++++++++++++++++
- pkgs/misc/emulators/tilem/default.nix         | 18 +------
- pkgs/top-level/all-packages.nix               |  4 ++
- 3 files changed, 55 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/libraries/libticalcs2/default.nix
+ .../applications/science/math/gfm/default.nix | 54 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/applications/science/math/gfm/default.nix
 
-diff --git a/pkgs/development/libraries/libticalcs2/default.nix b/pkgs/development/libraries/libticalcs2/default.nix
+diff --git a/pkgs/applications/science/math/gfm/default.nix b/pkgs/applications/science/math/gfm/default.nix
 new file mode 100644
-index 000000000000..6eb013a7ffd7
+index 000000000000..a8031b3e8a3d
 --- /dev/null
-+++ b/pkgs/development/libraries/libticalcs2/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/applications/science/math/gfm/default.nix
+@@ -0,0 +1,54 @@
 +{ stdenv
 +, lib
 +, fetchurl
++, fetchpatch
 +, pkg-config
 +, autoreconfHook
++, gnome2
 +, glib
-+, libticonv
 +, libtifiles2
 +, libticables2
-+, lzma
-+, bzip2
-+, acl
-+, libobjc
++, libticalcs2
++, libticonv
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libticalcs2";
-+  version = "1.1.9";
++  pname = "gfm";
++  version = "1.08";
 +  src = fetchurl {
 +    url = "mirror://sourceforge/tilp/${pname}-${version}.tar.bz2";
-+    sha256 = "08c9wgrdnyqcs45mx1bjb8riqq81bzfkhgaijxzn96rhpj40fy3n";
++    sha256 = "0zq1a9mm54zr18dz2mqh79w1a126xwqz6dcrpjlbd1pnmg01l0q9";
++  };
++
++  patches = fetchpatch {
++    name = "remove-broken-kde-support.patch";
++    url = "https://aur.archlinux.org/cgit/aur.git/plain/remove-broken-kde-support.patch?h=gfm";
++    sha256 = "03yc8s2avicmv04f2ygg3r3q8l7kpsc94mhp6clp584kmjpjqag5";
 +  };
 +
 +  nativeBuildInputs = [
@@ -54,75 +58,36 @@ index 000000000000..6eb013a7ffd7
 +  ];
 +
 +  buildInputs = [
++    gnome2.gtk
++    gnome2.libglade
 +    glib
-+    libticonv
 +    libtifiles2
 +    libticables2
-+    lzma
-+    bzip2
-+  ] ++ lib.optionals stdenv.isLinux [
-+    acl
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    libobjc
++    libticalcs2
++    libticonv
 +  ];
++
++  NIX_CFLAGS_COMPILE = "-I${libticables2}/include/tilp2";
 +
 +  meta = with lib; {
 +    changelog = "http://lpg.ticalc.org/prj_tilp/news.html";
-+    description = "This library is part of the TiLP framework";
-+    homepage = "http://lpg.ticalc.org/prj_tilp/";
++    description = "Group File Manager (GFM) allows manipulation of single/group/tigroup files";
++    homepage = "http://lpg.ticalc.org/prj_gfm/index.html";
 +    license = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ siraben luc65r ];
 +    platforms = with platforms; linux ++ darwin;
 +  };
 +}
-diff --git a/pkgs/misc/emulators/tilem/default.nix b/pkgs/misc/emulators/tilem/default.nix
-index fcd37ab24e39..d2252563d0a5 100644
---- a/pkgs/misc/emulators/tilem/default.nix
-+++ b/pkgs/misc/emulators/tilem/default.nix
-@@ -1,30 +1,14 @@
- { stdenv
- , fetchurl
- , lib
--, autoreconfHook
- , pkg-config
- , glib
--, darwin
--, acl
- , gnome2
- , libticonv
- , libtifiles2
- , libticables2
-+, libticalcs2
- }:
--let
--  libticalcs2 = stdenv.mkDerivation rec {
--    pname = "libticalcs2";
--    version = "1.1.9";
--    src = fetchurl {
--      url = "mirror://sourceforge/tilp/${pname}-${version}.tar.bz2";
--      sha256 = "08c9wgrdnyqcs45mx1bjb8riqq81bzfkhgaijxzn96rhpj40fy3n";
--    };
--    nativeBuildInputs = [ autoreconfHook pkg-config ];
--    buildInputs = [ glib libticables2 libticonv libtifiles2 lzma bzip2 ]
--      ++ lib.optionals stdenv.isLinux [ acl ]
--      ++ lib.optionals stdenv.isDarwin [ darwin.libobjc ];
--  };
--in
- 
- stdenv.mkDerivation rec {
-   pname = "tilem";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 259bfd332847..fa622e4f7cdf 100644
+index fa622e4f7cdf..b774958397a1 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15272,6 +15272,10 @@ in
+@@ -13791,6 +13791,8 @@ in
  
-   libticables2 = callPackage ../development/libraries/libticables2 { };
+   gflags = callPackage ../development/libraries/gflags { };
  
-+  libticalcs2 = callPackage ../development/libraries/libticalcs2 {
-+    inherit (darwin) libobjc;
-+  };
++  gfm = callPackage ../applications/science/math/gfm { };
 +
-   libticonv = callPackage ../development/libraries/libticonv { };
+   gperftools = callPackage ../development/libraries/gperftools { };
  
-   libtifiles2 = callPackage ../development/libraries/libtifiles2 { };
+   grab-site = callPackage ../tools/backup/grab-site { };
