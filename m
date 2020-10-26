@@ -1,15 +1,17 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kube3d: 3.0.2 -> 3.1.0 -> 3.1.1 -> 3.1.2 -> 3.1.3 -> 3.1.4 -> 3.1.5
-Date: Mon, 26 Oct 2020 10:09:16 +0000
-Message-ID: <99725.c716446451@nixpkgs.nixlore.dev>
-In-Reply-To: <99725@nixpkgs.nixlore.dev>
-References: <99725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoneminder: fix CVE-2020-25729
+Date: Mon, 26 Oct 2020 14:03:44 +0000
+Message-ID: <99907.c716567269@nixpkgs.nixlore.dev>
+In-Reply-To: <99907@nixpkgs.nixlore.dev>
+References: <99907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99725#issuecomment-716446451
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99907#issuecomment-716567269
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/marvin opt-in
+Meh, sorry this got delayed.
+
+I think we can update to 1.34.22 for master and 20.09 and only apply the patch for 20.03. https://github.com/ZoneMinder/zoneminder/releases/tag/1.34.22
