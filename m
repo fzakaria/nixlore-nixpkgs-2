@@ -1,19 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontdir: add ttc to font regex
-Date: Mon, 26 Oct 2020 07:07:59 +0000
-Message-ID: <101724.r516507823@nixpkgs.nixlore.dev>
-In-Reply-To: <101724@nixpkgs.nixlore.dev>
-References: <101724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] metasploit: update to 6.0.12, add updateScript
+Date: Mon, 26 Oct 2020 07:13:12 +0000
+Message-ID: <101687.rc511754121@nixpkgs.nixlore.dev>
+In-Reply-To: <101687.rc511708072@nixpkgs.nixlore.dev>
+References: <101687@nixpkgs.nixlore.dev> <101687.rc511708072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101724#pullrequestreview-516507823
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101687#discussion_r511754121
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/metasploit/update.sh b/pkgs/tools/security/metasploit/update.sh
+> @@ -0,0 +1,17 @@
+> [...]
+> +
+> +sed -i "s#refs/tags/.*#refs/tags/$latest\"#" Gemfile
+> +
+> +bundler install
+> +bundix
+> +sed -i '/[ ]*dependencies =/d' gemset.nix
+> +
+> +cd "../../../../"
 
-Looks good to me. Thank you.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+it is after `cd "$(dirname "$(readlink -f "$0")")"`
