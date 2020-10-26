@@ -1,40 +1,39 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.rich: 8.0.0 -> 9.1.0
-Date: Mon, 26 Oct 2020 13:04:17 +0000
-Message-ID: <101759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.rich: 8.0.0 -> 9.1.0
+Date: Mon, 26 Oct 2020 13:04:18 +0000
+Message-ID: <101759.patch.25599d571c4f@nixpkgs.nixlore.dev>
+In-Reply-To: <101759@nixpkgs.nixlore.dev>
+References: <101759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101759/commits/25599d571c4f0050d42f49042a7174a10e1a99e6
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-Result of `nixpkgs-review pr 101759` [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- ansible-lint (python38Packages.ansible-lint)
-- python37Packages.ansible-lint
-- python37Packages.perfplot
-- python37Packages.rich
-- python38Packages.perfplot
-- python38Packages.rich
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101759
-base-commit: 4c07f77124b52806f43a8223f90c21313705438f
+ pkgs/development/python-modules/rich/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
+index 71166b86f18e..6284ed7b649a 100644
+--- a/pkgs/development/python-modules/rich/default.nix
++++ b/pkgs/development/python-modules/rich/default.nix
+@@ -14,14 +14,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "rich";
+-  version = "8.0.0";
++  version = "9.1.0";
+ 
+   # tests not included in pypi tarball
+   src = fetchFromGitHub {
+     owner = "willmcgugan";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0hv27b22x7dbx1i7nzsd8y8fymmvdak2hcx9242jwk4c1a7jr151";
++    sha256 = "18iha0fs8vm0j11k39yxj26h8qxrp27ijhx6h1yyizbygmr5b5nk";
+   };
+   format = "pyproject";
+ 
