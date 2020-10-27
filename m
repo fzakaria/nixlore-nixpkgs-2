@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 20.09
-Date: Mon, 26 Oct 2020 20:27:52 +0000
-Message-ID: <97479.c716803557@nixpkgs.nixlore.dev>
-In-Reply-To: <97479@nixpkgs.nixlore.dev>
-References: <97479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] README.md: update stable release links to 20.09
+Date: Tue, 27 Oct 2020 00:13:08 +0000
+Message-ID: <97141.merged.1603757588@nixpkgs.nixlore.dev>
+In-Reply-To: <97141@nixpkgs.nixlore.dev>
+References: <97141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97479#issuecomment-716803557
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97141
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-c851af868fe / efe4ba95b4e36f3016e3831f0e7586a689cacad7 fix the `docker-edge` test
+Merged into master as 30f6f9598b577928a8626e439679aa6928b906f8.
