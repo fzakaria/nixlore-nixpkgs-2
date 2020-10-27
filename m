@@ -1,32 +1,154 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release-notes-2009: add contributions section
-Date: Tue, 27 Oct 2020 01:04:05 +0000
-Message-ID: <101811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release-notes-2009: add contributions section
+Date: Tue, 27 Oct 2020 01:04:06 +0000
+Message-ID: <101811.patch.51ca426eb505@nixpkgs.nixlore.dev>
+In-Reply-To: <101811@nixpkgs.nixlore.dev>
+References: <101811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101811/commits/51ca426eb505b9960b20bbc15c50586ca7a2281f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add section about contributions to nixpkgs and ZHF
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101811
-base-commit: 1dc37370c489b610f8b91d7fdd40633163ffbafd
+ nixos/doc/manual/release-notes/rl-2009.xml | 127 +++++++++++++++++++++
+ 1 file changed, 127 insertions(+)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index 89bdd12adf80..2923df80ea4c 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -1668,4 +1668,131 @@ services.transmission.settings.rpc-bind-address = "0.0.0.0";
+     </listitem>
+   </itemizedlist>
+  </section>
++
++ <section xmlns="http://docbook.org/ns/docbook"
++         xmlns:xlink="http://www.w3.org/1999/xlink"
++         xmlns:xi="http://www.w3.org/2001/XInclude"
++         version="5.0"
++         xml:id="sec-release-20.09-contributions">
++  <title>Contributions</title>
++  <para>
++        I, Jonathan Ringer, would like to thank the following individuals for their work on nixpkgs. This release could not be done without the hard work of the NixOS community. There were 31282 contributions across 1313 contributors.
++  </para>
++  <orderedlist>
++   <para>
++    Top contributors to NixOS/Nixpkgs from the 20.03 release to the 20.09 release:
++   </para>
++   <listitem>
++    <para>
++  2288  Mario Rodas
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++  1837  Frederik Rietdijk
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++   946  Jörg Thalheim
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++   925  Maximilian Bosch
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++   687  Jonathan Ringer
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++   651  Jan Tojnar
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++   622  Daniël de Kok
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++   605  WORLDofPEACE
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++   597  Florian Klink
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++   528  José Romildo Malaquias
++    </para>
++   </listitem>
++  </orderedlist>
++
++  <orderedlist>
++   <para>
++    Top contributors to stabilizing this release (Zero Hydra Failures period):
++   </para>
++   <listitem>
++    <para>
++      281  volth
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++   101  Robert Scott
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++    86  Tim Steinbach
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++    76  WORLDofPEACE
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++    49  Maximilian Bosch
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++    42  Thomas Tuegel
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++    37  Doron Behar
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++    36  Vladimír Čunát
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++    27  Jonathan Ringer
++    </para>
++   </listitem>
++   <listitem>
++    <para>
++    27  Maciej Krüger
++    </para>
++   </listitem>
++  </orderedlist>
++
++  <para>
++   I, Jonathan Ringer, would also like to personally thank @WORLDofPEACE for their help in mentoring me on the release process. Special thanks also goes to Thomas Tuegel for helping immensely with stabilizing Qt, kde, and Plasma5; I would also like to thank Robert Scott for his numerous fixes and pull request reviews.
++   </para>
++
++ </section>
+ </section>
