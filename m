@@ -1,17 +1,33 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone: 1.53.1 -> 1.53.2
-Date: Tue, 27 Oct 2020 21:36:57 +0000
-Message-ID: <101818.r518170178@nixpkgs.nixlore.dev>
-In-Reply-To: <101818@nixpkgs.nixlore.dev>
-References: <101818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] doc: 20.09 release notes: remove duplicate service list entry
+Date: Tue, 27 Oct 2020 21:43:02 +0000
+Message-ID: <101880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101818#pullrequestreview-518170178
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101880
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: danielfullmer <danielfullmer@users.noreply.github.com>
+backport of https://github.com/NixOS/nixpkgs/pull/101871
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101880
+base-commit: 9034f83740d25ac7a824633ee8d7f35669284be8
