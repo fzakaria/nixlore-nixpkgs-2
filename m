@@ -1,42 +1,42 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wine{Unstable,Staging}: 5.18 -> 5.20
-Date: Tue, 27 Oct 2020 17:29:32 +0000
-Message-ID: <101862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wine{Unstable,Staging}: 5.18 -> 5.19
+Date: Tue, 27 Oct 2020 17:29:33 +0000
+Message-ID: <101862.patch.af33a8b4fc90@nixpkgs.nixlore.dev>
+In-Reply-To: <101862@nixpkgs.nixlore.dev>
+References: <101862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101862/commits/af33a8b4fc9082794c98823945b947e32bb7846d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream updates, seems to include some nice esync related stuff again.
-```
-$ nix-shell -p nixpkgs-review --run "nixpkgs-review rev wine-5.20"
-[...]
-9 package built:
-lutris lutris-free lutris-unwrapped pipelight wineStaging winePackages.staging wineUnstable wineWowPackages.staging wineWowPackages.unstable
-```
-The intermediate 5.19 has been `nixpkgs-review`ed as well without issues.
-
-The programs I run under wine seem to work fine with this new version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101862
-base-commit: f2d8aebe8e597a2ba9b13769fbb0fcaa06b14b16
+ pkgs/misc/emulators/wine/sources.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
+index e03cc06d55e6..1f77af789f20 100644
+--- a/pkgs/misc/emulators/wine/sources.nix
++++ b/pkgs/misc/emulators/wine/sources.nix
+@@ -39,16 +39,16 @@ in rec {
+ 
+   unstable = fetchurl rec {
+     # NOTE: Don't forget to change the SHA256 for staging as well.
+-    version = "5.18";
++    version = "5.19";
+     url = "https://dl.winehq.org/wine/source/5.x/wine-${version}.tar.xz";
+-    sha256 = "0hpkcpi6j162bkgcgzzj8y471777q06j7pydl61yp6qscn4g80ch";
++    sha256 = "sha256-ACBIK57q6E6hoSgTI6S80bF9vUXqLovrOhAHN4fml8c=";
+     inherit (stable) mono gecko32 gecko64;
+   };
+ 
+   staging = fetchFromGitHub rec {
+     # https://github.com/wine-staging/wine-staging/releases
+     inherit (unstable) version;
+-    sha256 = "0bwcvkf1g1dsq1qmric3jfl85rfjzhq6x4h839hfqc536lkfbrpy";
++    sha256 = "sha256-Wfh0tAjQurJ/ZuiaSfP922H8KaQuTdHmVExZ23vrcfI=";
+     owner = "wine-staging";
+     repo = "wine-staging";
+     rev = "v${version}";
