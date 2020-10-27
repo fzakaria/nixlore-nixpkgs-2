@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpd: 0.21.25 -> 0.22
-Date: Tue, 27 Oct 2020 00:40:42 +0000
-Message-ID: <98869.c716903745@nixpkgs.nixlore.dev>
-In-Reply-To: <98869@nixpkgs.nixlore.dev>
-References: <98869@nixpkgs.nixlore.dev>
+Subject: Re: gnome3.epiphany frequently crashes in webprocess
+Date: Tue, 27 Oct 2020 08:01:31 +0000
+Message-ID: <98819.c717060903@nixpkgs.nixlore.dev>
+In-Reply-To: <98819@nixpkgs.nixlore.dev>
+References: <98819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98869#issuecomment-716903745
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98819#issuecomment-717060903
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke cross compilation of liburing, see #101810 for a fix.
+Yay, found a way to confirm this is a NixOS specific issue. I installed epiphany with flatpak and it works without this crash.
