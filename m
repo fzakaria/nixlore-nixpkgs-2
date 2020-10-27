@@ -1,35 +1,35 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/mariadb: Fix when running without aliases
-Date: Tue, 27 Oct 2020 12:27:11 +0000
-Message-ID: <101845.patch.9f460577ea20@nixpkgs.nixlore.dev>
-In-Reply-To: <101845@nixpkgs.nixlore.dev>
-References: <101845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rakudo: 2020.09 -> 2020.10
+Date: Tue, 27 Oct 2020 12:31:02 +0000
+Message-ID: <101846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101845/commits/9f460577ea20aa2b28c64b8e9fbf128716675b1f
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101846
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-DataDumper is an alias to `null` in top-level/perl-packages.nix since
-it's included as part of perl.
+https://github.com/rakudo/rakudo/blob/2020.10/docs/ChangeLog
 
-(cherry picked from commit ba003ec930fd27d72bad0c125f186cf5563e0a79)
+dependencies:
+nqp: 2020.09 -> 2020.10
+moarvm: 2020.09 -> 2020.10
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/servers/sql/mariadb/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 0b91e2d4fd21..d6ee70856fdb 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -15,7 +15,7 @@ let # in mariadb # spans the whole file
- 
- libExt = stdenv.hostPlatform.extensions.sharedLibrary;
- 
--mytopEnv = perl.withPackages (p: with p; [ DataDumper DBDmysql DBI TermReadKey ]);
-+mytopEnv = perl.withPackages (p: with p; [ DBDmysql DBI TermReadKey ]);
- 
- mariadb = server // {
-   inherit client; # MariaDB Client
+GitHub: https://github.com/NixOS/nixpkgs/pull/101846
+base-commit: 7298f524e5800b8969e401fb6a69e04d724f8c4f
