@@ -1,31 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] maxima: 5.42.2 -> 5.44.0
-Date: Tue, 27 Oct 2020 23:27:35 +0000
-Message-ID: <101876.c717600122@nixpkgs.nixlore.dev>
-In-Reply-To: <101876@nixpkgs.nixlore.dev>
-References: <101876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snow: init at 20130616
+Date: Tue, 27 Oct 2020 23:49:09 +0000
+Message-ID: <101831.c717606802@nixpkgs.nixlore.dev>
+In-Reply-To: <101831@nixpkgs.nixlore.dev>
+References: <101831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101876#issuecomment-717600122
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101831#issuecomment-717606802
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Run on darwin:
-
-Result of `nixpkgs-review pr 101876` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- maxima-ecl
-
-  1 package built:
-
-- maxima
-```
-https://github.com/NixOS/nixpkgs/pull/101876
-1 package marked as broken and skipped:
-maxima-ecl
-```
-This is because ecl is marked broken on darwin.
+Package is unfree? It uses the Apache License.
