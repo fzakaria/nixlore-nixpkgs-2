@@ -1,29 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-notes-2009: add contributions section
-Date: Tue, 27 Oct 2020 01:16:01 +0000
-Message-ID: <101811.rc512359115@nixpkgs.nixlore.dev>
-In-Reply-To: <101811.patch.51ca426eb505@nixpkgs.nixlore.dev>
-References: <101811@nixpkgs.nixlore.dev> <101811.patch.51ca426eb505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] tilp2: init at 1.18
+Date: Tue, 27 Oct 2020 01:21:57 +0000
+Message-ID: <101796.rc512360713@nixpkgs.nixlore.dev>
+In-Reply-To: <101796.patch.e69bd781e4a9@nixpkgs.nixlore.dev>
+References: <101796@nixpkgs.nixlore.dev> <101796.patch.e69bd781e4a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101811#discussion_r512359115
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101796#discussion_r512360713
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-> @@ -1668,4 +1668,131 @@ services.transmission.settings.rpc-bind-address = "0.0.0.0";
+> diff --git a/pkgs/development/libraries/libticalcs2/default.nix b/pkgs/development/libraries/libticalcs2/default.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> +   <listitem>
-> +    <para>
-> +   622  Daniël de Kok
-> +    </para>
-> +   </listitem>
-> +   <listitem>
-> +    <para>
-> +   605  worldofpeace
+> +    acl
+> +  ] ++ stdenv.lib.optionals stdenv.isDarwin [
+> +    darwin.libobjc
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    changelog = "http://lpg.ticalc.org/prj_tilp/news.html";
+> +    description = "This library is part of the TILP framework";
 
-```suggestion
-   605  WORLDofPEACE
-```
+Suggest change `TILP` to `TiLP`.
