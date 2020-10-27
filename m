@@ -1,27 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.mirage-block: init at 2.0.1
-Date: Tue, 27 Oct 2020 10:27:37 +0000
-Message-ID: <101825.rc512573361@nixpkgs.nixlore.dev>
-In-Reply-To: <101825.rc512528660@nixpkgs.nixlore.dev>
-References: <101825@nixpkgs.nixlore.dev> <101825.rc512528660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpt123: 0.5.2 -> 0.5.3
+Date: Tue, 27 Oct 2020 10:29:25 +0000
+Message-ID: <101836.c717144321@nixpkgs.nixlore.dev>
+In-Reply-To: <101836@nixpkgs.nixlore.dev>
+References: <101836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101825#discussion_r512573361
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101836#issuecomment-717144321
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/mirage-block/default.nix b/pkgs/development/ocaml-modules/mirage-block/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  propagatedBuildInputs = [ cstruct lwt mirage-device ];
-> +
-> +  meta = {
-> +    description = "Block signatures and implementations for MirageOS";
-> +    homepage = "https://github.com/mirage/mirage-block";
-> +    license = lib.licenses.isc;
-> +    maintainers = [ lib.maintainers.vbgl ];
-> +  };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-What’s the motivation for this change?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/349
