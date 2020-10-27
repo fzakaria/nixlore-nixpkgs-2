@@ -1,30 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncrack: init at 0.7
-Date: Tue, 27 Oct 2020 16:05:27 +0000
-Message-ID: <101765.rc512824235@nixpkgs.nixlore.dev>
-In-Reply-To: <101765.patch.74c6afa7d2bc@nixpkgs.nixlore.dev>
-References: <101765@nixpkgs.nixlore.dev> <101765.patch.74c6afa7d2bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgtpuzzles: 20191114 -> 20200610
+Date: Tue, 27 Oct 2020 16:08:03 +0000
+Message-ID: <101837.merged.1603814883@nixpkgs.nixlore.dev>
+In-Reply-To: <101837@nixpkgs.nixlore.dev>
+References: <101837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101765#discussion_r512824235
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101837
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ncrack/default.nix b/pkgs/tools/security/ncrack/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = [ openssl zlib ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Network authentication tool";
-> +    homepage = "https://nmap.org/ncrack/";
-> +    license = licenses.gpl2;
-
-Looking throw the sources I guess:
-```suggestion
-    license = licenses.gpl2Only;
-```
+Merged into master as 7371c2cc9bf813ae52bebff357e4bf3070879bbf.
