@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix builds of my packages w/glibc-2.32
-Date: Tue, 27 Oct 2020 09:21:07 +0000
-Message-ID: <101240.c717103744@nixpkgs.nixlore.dev>
-In-Reply-To: <101240@nixpkgs.nixlore.dev>
-References: <101240@nixpkgs.nixlore.dev>
+Subject: Re: manual: Attrset examples do not render correctly, showing as JSON instead
+Date: Tue, 27 Oct 2020 09:28:16 +0000
+Message-ID: <101525.c717107875@nixpkgs.nixlore.dev>
+In-Reply-To: <101525@nixpkgs.nixlore.dev>
+References: <101525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101240#issuecomment-717103744
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101525#issuecomment-717107875
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 cdesktopenv needs fixes, so I've marked it as broken for now. Could you please merge this PR?
+@rnhmjoj My idea was that if the example doesn't have the `_type` attr, then it's a normal attrset to be rendered as such.
