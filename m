@@ -1,24 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.diagrams: init at 0.17.0
-Date: Tue, 27 Oct 2020 17:52:53 +0000
-Message-ID: <101533.rc512906687@nixpkgs.nixlore.dev>
-In-Reply-To: <101533.rc512852192@nixpkgs.nixlore.dev>
-References: <101533@nixpkgs.nixlore.dev> <101533.rc512852192@nixpkgs.nixlore.dev>
+Subject: Re: manual: Attrset examples do not render correctly, showing as JSON instead
+Date: Tue, 27 Oct 2020 19:29:20 +0000
+Message-ID: <101525.c717484238@nixpkgs.nixlore.dev>
+In-Reply-To: <101525@nixpkgs.nixlore.dev>
+References: <101525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101533#discussion_r512906687
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101525#issuecomment-717484238
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3145,6 +3145,8 @@ in
->  
->    dev86 = callPackage ../development/compilers/dev86 { };
->  
-> +  diagrams = with python3.pkgs; toPythonApplication diagrams;
+Aside: `literalExample` doesn't seem to work properly either when containing multiple lines, e.g. https://github.com/NixOS/nixpkgs/blob/13d0c311e3ae923a00f734b43fd1d35b47d8943a/nixos/modules/services/networking/znc/default.nix#L128-L130
 
-This makes it so you can install `diagrams` and have the executable, as well as use `python3Packages.diagrams` if you want to import the library.
+renders as [(link)](https://search.nixos.org/options?show=services.znc.config&query=services.znc.config&from=0&size=30&sort=relevance&channel=20.09#disabled):
 
-Read up on it here https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#topythonapplication-function.
+**Example value:** `"{\n LoadModule = [ \"webadmin\" \"adminlog...`
+
+Edit: Looks like it works on the [option page](https://nixos.org/manual/nixos/stable/options.html#opt-services.znc.config) but not on the options search page.
