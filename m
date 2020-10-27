@@ -1,29 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ngt: 1.8.4 -> 1.12.3-alpha
-Date: Tue, 27 Oct 2020 13:25:13 +0000
-Message-ID: <101790.rc512687943@nixpkgs.nixlore.dev>
-In-Reply-To: <101790.patch.4c2ad5254b85@nixpkgs.nixlore.dev>
-References: <101790@nixpkgs.nixlore.dev> <101790.patch.4c2ad5254b85@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.gh: 1.1.0 -> 1.2.0
+Date: Tue, 27 Oct 2020 13:25:47 +0000
+Message-ID: <101851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101790#discussion_r512687943
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101851
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ngt/default.nix b/pkgs/development/libraries/ngt/default.nix
-> @@ -1,20 +1,24 @@
-> [...]
->  
->    enableParallelBuilding = true;
->  
->    meta = with stdenv.lib; {
->      homepage = "https://github.com/yahoojapan/NGT";
-> -    description = "Nearest Neighbor Search with Neighborhood Graph and Tree for High-dimensional Data";
-> +    description =
-> +      "Nearest Neighbor Search with Neighborhood Graph and Tree for High-dimensional Data";
+https://github.com/cli/cli/releases/tag/v1.2.0
 
-```suggestion
-    description = "Nearest Neighbor Search with Neighborhood Graph and Tree for High-dimensional Data";
-```
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101851
+base-commit: 8a1fdce8d3482b60ac13678a8eab838777b51549
