@@ -1,25 +1,36 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium: build with upstream llvm & PGO
-Date: Tue, 27 Oct 2020 19:23:59 +0000
-Message-ID: <101786.rc512966223@nixpkgs.nixlore.dev>
-In-Reply-To: <101786.patch.1beefa32e7cf@nixpkgs.nixlore.dev>
-References: <101786@nixpkgs.nixlore.dev> <101786.patch.1beefa32e7cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: Allow extraMeta from top level
+Date: Tue, 27 Oct 2020 19:30:39 +0000
+Message-ID: <101870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101786#discussion_r512966223
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101870
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-> @@ -2,16 +2,22 @@
->    "stable": {
->      "version": "86.0.4240.111",
->      "sha256": "05y7lwr89awkhvgmwkx3br9j4ap2aypg2wsc0nz8mi7kxc1dnyzj",
-> -    "sha256bin64": "10aqiiydw4i3jxnw8xxdgkgcqbfqc67n1fbrg40y54kg0v5dz8l6"
-> +    "sha256bin64": "10aqiiydw4i3jxnw8xxdgkgcqbfqc67n1fbrg40y54kg0v5dz8l6",
-> +    "profile": "chrome-linux-master-1597082402-c5bd486642405d828e9e780a3fe4cf0c960a0b58.profdata",
-> +    "profile-sha256": "0ifxvii6fzx5aq1wlksz49qrljvv58779y472mlf5y0vxjk5knkd"
+This way it will be possible to add `extraMeta.broken = true` to any
+top level kernel definition.
+Other metadata can be added this way as well.
 
-Would be better to use `pgo-profile{,-sha256}` here (or scope them under a `pgo` key) to keep thinks clearer / easier to read and understand (though I could also change that later).
+###### Motivation for this change
+#101863
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101870
+base-commit: 3088dcb148e8110aa6102e8c3a2c7ee5af1348f1
