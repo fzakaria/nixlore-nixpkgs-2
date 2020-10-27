@@ -1,27 +1,33 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flasm: init at 1.64
-Date: Tue, 27 Oct 2020 15:17:42 +0000
-Message-ID: <101828.rc512782032@nixpkgs.nixlore.dev>
-In-Reply-To: <101828.patch.17f8726ee2a3@nixpkgs.nixlore.dev>
-References: <101828@nixpkgs.nixlore.dev> <101828.patch.17f8726ee2a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fzf: 0.23.1 -> 0.24.0
+Date: Tue, 27 Oct 2020 15:20:01 +0000
+Message-ID: <101858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101828#discussion_r512782032
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101858
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flasm/default.nix b/pkgs/development/compilers/flasm/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  '';
-> +
-> +  # Make build reproducible
-> +  patchPhase = ''
-> +    substituteInPlace flasm.c --replace 'printf("\nFlasm %s build %s", FLASM_VERSION, __DATE__);' 'printf("\nFlasm %s", FLASM_VERSION);'
-> +  '';
-> +
-> +  makeFlags = [ "CC=cc" ];
+https://github.com/junegunn/fzf/releases/tag/0.24.0
 
-I guess you don't need it, `cc` is just a symlink to `gcc`.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101858
+base-commit: 30ea1f1288f1dfe4c3580bc38435d7588c83833c
