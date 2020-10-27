@@ -1,15 +1,17 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: fix 0019-*.patch
-Date: Tue, 27 Oct 2020 08:12:51 +0000
-Message-ID: <101791.merged.1603786371@nixpkgs.nixlore.dev>
-In-Reply-To: <101791@nixpkgs.nixlore.dev>
-References: <101791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Update Haskell package set to LTS 16.20 (plus other fixes)
+Date: Tue, 27 Oct 2020 08:18:50 +0000
+Message-ID: <101829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101791
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101829
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5e2fde0a4f31f34887966d43c72894a1807079c1.
+This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2020-10-30 20:00 +02:00. You can watch this live on Twitch at https://www.twitch.tv/peti343. In addition to the chat features offered by Twitch, there is also a voice conference at https://discord.gg/YTEa3XR that viewers can use to chat with me and with each other.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101829
+base-commit: 214af51225d108ce5691450862ba019620a98608
