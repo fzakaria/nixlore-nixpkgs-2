@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtapi: fix build for linux
-Date: Tue, 27 Oct 2020 21:04:19 +0000
-Message-ID: <101226.c717538328@nixpkgs.nixlore.dev>
-In-Reply-To: <101226@nixpkgs.nixlore.dev>
-References: <101226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.composer2: 2.0.0RC-1 -> 2.0.0
+Date: Tue, 27 Oct 2020 22:02:59 +0000
+Message-ID: <101540.c717566806@nixpkgs.nixlore.dev>
+In-Reply-To: <101540@nixpkgs.nixlore.dev>
+References: <101540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101226#issuecomment-717538328
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101540#issuecomment-717566806
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like I forgot the original PR had more than one commit.
+Thanks @etu, I'll take care of that tonight!
