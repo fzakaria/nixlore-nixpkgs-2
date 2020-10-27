@@ -1,23 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tvm: init at 0.7.0
-Date: Tue, 27 Oct 2020 16:09:18 +0000
-Message-ID: <101728.rc512827136@nixpkgs.nixlore.dev>
-In-Reply-To: <101728.patch.2eafe0ca1c30@nixpkgs.nixlore.dev>
-References: <101728@nixpkgs.nixlore.dev> <101728.patch.2eafe0ca1c30@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove package names from prefix of descriptions
+Date: Tue, 27 Oct 2020 16:15:00 +0000
+Message-ID: <101733.c717355342@nixpkgs.nixlore.dev>
+In-Reply-To: <101733@nixpkgs.nixlore.dev>
+References: <101733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101728#discussion_r512827136
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101733#issuecomment-717355342
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/tvm/default.nix b/pkgs/development/compilers/tvm/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, fetchgit, cmake, git }:
-> +stdenv.mkDerivation rec {
-> +  pname = "tvm";
-> +  version = "0.7.0";
-> +  src = fetchgit {
-
-Use `fetchFromGitHub` instead.
+I don't see anyone violently against this, I think I'll merge this before it gets into merge conflict limbo
