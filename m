@@ -1,36 +1,53 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_stdenv/check-meta:_add_hint_to_NIXPKGS=5FALLOW=5F*_?= =?utf-8?q?for_unfree/broken/=E2=80=A6?=
-Date: Tue, 27 Oct 2020 09:07:12 +0000
-Message-ID: <101833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv/check-meta: add hint to NIXPKGS_ALLOW_* for unfree/broken/unsupported system
+Date: Tue, 27 Oct 2020 09:07:13 +0000
+Message-ID: <101833.patch.4a26f177c930@nixpkgs.nixlore.dev>
+In-Reply-To: <101833@nixpkgs.nixlore.dev>
+References: <101833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101833/commits/4a26f177c93099e551ed5cd949a89f631da53a52
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A (slightly) different approach to https://github.com/NixOS/nixpkgs/pull/81990/files and more in line with https://github.com/NixOS/nixpkgs/pull/90031
-
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/90031
-Closes https://github.com/NixOS/nixpkgs/pull/81990
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS (via building a marked package)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101833
-base-commit: 39e62d5d6e26668a818fdbdae46c4f571447f4e5
+ pkgs/stdenv/generic/check-meta.nix | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index c06f17b6fc19..b93ea558eac2 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -88,13 +88,28 @@ let
+     broken-outputs = remediateOutputsToInstall;
+     unknown-meta = x: "";
+   };
++  remediation_env_var = allow_attr: {
++    Unfree = "NIXPKGS_ALLOW_UNFREE";
++    Broken = "NIXPKGS_ALLOW_BROKEN";
++    UnsupportedSystem = "NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM";
++  }.${allow_attr};
++  remediation_phrase = allow_attr: {
++    Unfree = "unfree packages";
++    Broken = "broken packages";
++    UnsupportedSystem = "packages that are unsupported for this system";
++  }.${allow_attr};
+   remediate_whitelist = allow_attr: attrs:
+     ''
+-      a) For `nixos-rebuild` you can set
++      a) To temporarily allow ${remediation_phrase allow_attr}, you can use an environment variable
++         for a single invocation of the nix tools.
++
++           $ export ${remediation_env_var allow_attr}=1
++
++      b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allow${allow_attr} = true; }
+       in configuration.nix to override this.
+ 
+-      b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
++      c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allow${allow_attr} = true; }
+       to ~/.config/nixpkgs/config.nix.
+     '';
