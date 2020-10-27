@@ -1,32 +1,21 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zabbix: 5.0.4 -> 5.0.5
-Date: Tue, 27 Oct 2020 00:16:08 +0000
-Message-ID: <101808.patch.9aa5b53b5a7a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zabbix: 4.0.25 -> 4.0.26, 5.0.4 -> 5.0.5
+Date: Tue, 27 Oct 2020 00:16:56 +0000
+Message-ID: <101808.c716896358@nixpkgs.nixlore.dev>
 In-Reply-To: <101808@nixpkgs.nixlore.dev>
 References: <101808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101808/commits/9aa5b53b5a7a1721a75f97af14aff7feb2c34069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101808#issuecomment-716896358
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/zabbix/versions.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
-index ec2babe96dda..a19b2432becd 100644
---- a/pkgs/servers/monitoring/zabbix/versions.nix
-+++ b/pkgs/servers/monitoring/zabbix/versions.nix
-@@ -1,7 +1,7 @@
- generic: {
-   v50 = generic {
--    version = "5.0.4";
--    sha256 = "0ivigwqcdfzx58vx5crixjsr4fh8l4bcf1wvnpf6xg46p0zninn1";
-+    version = "5.0.5";
-+    sha256 = "104jxyaclx92pyas7kqz357da7qjcw44yx3yi7vqlc7h5ch3avgc";
-   };
- 
-   v40 = generic {
+@GrahamcOfBorg build zabbix40.agent zabbix50.agent
+@GrahamcOfBorg build zabbix40.proxy-mysql zabbix50.proxy-mysql
+@GrahamcOfBorg build zabbix40.proxy-pgsql zabbix50.proxy-pgsql
+@GrahamcOfBorg build zabbix40.proxy-sqlite zabbix50.proxy-sqlite
+@GrahamcOfBorg build zabbix40.server-mysql zabbix50.server-mysql
+@GrahamcOfBorg build zabbix40.server-pgsql zabbix50.server-pgsql
+@GrahamcOfBorg build zabbix40.web zabbix50.web
