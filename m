@@ -1,31 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openmpt123: 0.5.2 -> 0.5.3
-Date: Tue, 27 Oct 2020 10:10:34 +0000
-Message-ID: <101836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openmpt123: 0.5.2 -> 0.5.3
+Date: Tue, 27 Oct 2020 10:10:35 +0000
+Message-ID: <101836.patch.8f7adbdcdc16@nixpkgs.nixlore.dev>
+In-Reply-To: <101836@nixpkgs.nixlore.dev>
+References: <101836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101836/commits/8f7adbdcdc16fb8dd1406fc5efd6b3734696c1e1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101836
-base-commit: 791b40e320a559ef9395cdbd9e6b84bdc69b137f
+ pkgs/applications/audio/openmpt123/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/openmpt123/default.nix b/pkgs/applications/audio/openmpt123/default.nix
+index 0646407582ed..91bf47dddd6b 100644
+--- a/pkgs/applications/audio/openmpt123/default.nix
++++ b/pkgs/applications/audio/openmpt123/default.nix
+@@ -2,14 +2,14 @@
+ , usePulseAudio ? config.pulseaudio or false, libpulseaudio }:
+ 
+ let
+-  version = "0.5.2";
++  version = "0.5.3";
+ in stdenv.mkDerivation {
+   pname = "openmpt123";
+   inherit version;
+ 
+   src = fetchurl {
+     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${version}+release.autotools.tar.gz";
+-    sha256 = "1cwpc4j90dpxa2siia68rg9qwwm2xk6bhxnslfjj364507jy6s4l";
++    sha256 = "1f155yf5v57dwhzb7z0kh67lckr3yq4x8040dm54qgbxw582la77";
+   };
+ 
+   enableParallelBuilding = true;
