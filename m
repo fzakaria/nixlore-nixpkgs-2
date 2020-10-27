@@ -1,28 +1,159 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/plasma: use upstream xsession/wayland files
-Date: Mon, 26 Oct 2020 23:22:56 +0000
-Message-ID: <100057.c716878078@nixpkgs.nixlore.dev>
-In-Reply-To: <100057@nixpkgs.nixlore.dev>
-References: <100057@nixpkgs.nixlore.dev>
+Subject: Re: Mark failing to build packages in 20.09 as broken
+Date: Tue, 27 Oct 2020 03:36:52 +0000
+Message-ID: <100111.c716957919@nixpkgs.nixlore.dev>
+In-Reply-To: <100111@nixpkgs.nixlore.dev>
+References: <100111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100057#issuecomment-716878078
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100111#issuecomment-716957919
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hameerabbasi Checked with the suggested patch,still not working,got in `.local/share/sddm/wayland-session.log `;
+This is partially done. Only linux modules should be left:
+
 ```
-dbus-daemon[16640]: [session uid=1001 pid=16640] Activating service name='org.freedesktop.systemd1' requested by ':1.0' (uid=1001 pid=16644 comm="/nix/store/90n7mvl7n0zl98wx0jjx2syfma34xhka-dbus-1" label="kernel")
-dbus-daemon[16640]: [session uid=1001 pid=16640] Activated service 'org.freedesktop.systemd1' failed: Process org.freedesktop.systemd1 exited with status 1
-dbus-update-activation-environment: warning: error sending to systemd: org.freedesktop.DBus.Error.Spawn.ChildExited: Process org.freedesktop.systemd1 exited with status 1
-qt.qpa.plugin: Could not load the Qt platform plugin "wayland-org.kde.kwin.qpa" in "" even though it was found.
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-
-Available platform plugins are: wayland-org.kde.kwin.qpa, wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite-glx, eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, xcb.
-
-"/nix/store/bkdyka5fa5f707a6hvx8l6v2s37wvwvd-kwin-5.18.5-bin/bin/kwin_wayland" ("--xwayland", "--libinput", "--exit-with-session=/nix/store/2vqimab57z8f8cpbzkax9cwnb1rl997j-plasma-workspace-5.18.5/libexec/startplasma-waylandsession") exited with code 6
-startplasmacompositor: Shutting down...
-startplasmacompositor: Done.
+linuxPackages_5_8.batman_adv
+linuxPackages_5_8.chipsec
+linuxPackages_5_8.exfat-nofuse
+linuxPackages_5_8.mxu11x0
+linuxPackages_5_8.ndiswrapper
+linuxPackages_5_8.netatop
+linuxPackages_5_8.nvidiabl
+linuxPackages_5_8.openafs_1_8
+linuxPackages_5_8.r8168
+linuxPackages_5_8.rtl8814au
+linuxPackages_5_8.rtl8821au
+linuxPackages_5_8.rtl88xxau-aircrack
+linuxPackages_5_8.rtlwifi_new
+linuxPackages_5_9.anbox
+linuxPackages_5_9.batman_adv
+linuxPackages_5_9.chipsec
+linuxPackages_5_9.dpdk
+linuxPackages_5_9.ena
+linuxPackages_5_9.evdi
+linuxPackages_5_9.exfat-nofuse
+linuxPackages_5_9.mxu11x0
+linuxPackages_5_9.ndiswrapper
+linuxPackages_5_9.netatop
+linuxPackages_5_9.nvidiabl
+linuxPackages_5_9.openafs_1_8
+linuxPackages_5_9.r8168
+linuxPackages_5_9.rtl8814au
+linuxPackages_5_9.rtl8821au
+linuxPackages_5_9.rtl88xxau-aircrack
+linuxPackages_5_9.rtlwifi_new
+linuxPackages_5_9.virtualbox
+linuxPackages_5_9.virtualboxGuestAdditions
+linuxPackages_5_9.zfs
+linuxPackages_5_9.zfsStable
+linuxPackages_hardened.mxu11x0
+linuxPackages_hardened.ndiswrapper
+linuxPackages_hardened.openafs_1_8
+linuxPackages_hardened.r8168
+linuxPackages_hardened.rtl8814au
+linuxPackages_hardened.rtl8821au
+linuxPackages_hardened.rtlwifi_new
+linuxPackages_latest-libre.anbox
+linuxPackages_latest-libre.batman_adv
+linuxPackages_latest-libre.chipsec
+linuxPackages_latest-libre.exfat-nofuse
+linuxPackages_latest-libre.mxu11x0
+linuxPackages_latest-libre.ndiswrapper
+linuxPackages_latest-libre.netatop
+linuxPackages_latest-libre.nvidiabl
+linuxPackages_latest-libre.openafs_1_8
+linuxPackages_latest-libre.r8168
+linuxPackages_latest-libre.rtl8814au
+linuxPackages_latest-libre.rtl8821au
+linuxPackages_latest-libre.rtl88xxau-aircrack
+linuxPackages_latest-libre.rtlwifi_new
+linuxPackages_latest.anbox
+linuxPackages_latest.batman_adv
+linuxPackages_latest.chipsec
+linuxPackages_latest.exfat-nofuse
+linuxPackages_latest.mxu11x0
+linuxPackages_latest.ndiswrapper
+linuxPackages_latest.netatop
+linuxPackages_latest.nvidiabl
+linuxPackages_latest.openafs_1_8
+linuxPackages_latest.r8168
+linuxPackages_latest.rtl8814au
+linuxPackages_latest.rtl8821au
+linuxPackages_latest.rtl88xxau-aircrack
+linuxPackages_latest.rtlwifi_new
+linuxPackages_latest_hardened.anbox
+linuxPackages_latest_hardened.batman_adv
+linuxPackages_latest_hardened.chipsec
+linuxPackages_latest_hardened.exfat-nofuse
+linuxPackages_latest_hardened.mxu11x0
+linuxPackages_latest_hardened.ndiswrapper
+linuxPackages_latest_hardened.netatop
+linuxPackages_latest_hardened.nvidiabl
+linuxPackages_latest_hardened.openafs_1_8
+linuxPackages_latest_hardened.r8168
+linuxPackages_latest_hardened.rtl8814au
+linuxPackages_latest_hardened.rtl8821au
+linuxPackages_latest_hardened.rtl88xxau-aircrack
+linuxPackages_latest_hardened.rtlwifi_new
+linuxPackages_latest_xen_dom0.anbox
+linuxPackages_latest_xen_dom0.batman_adv
+linuxPackages_latest_xen_dom0.chipsec
+linuxPackages_latest_xen_dom0.exfat-nofuse
+linuxPackages_latest_xen_dom0.mxu11x0
+linuxPackages_latest_xen_dom0.ndiswrapper
+linuxPackages_latest_xen_dom0.netatop
+linuxPackages_latest_xen_dom0.nvidiabl
+linuxPackages_latest_xen_dom0.openafs_1_8
+linuxPackages_latest_xen_dom0.r8168
+linuxPackages_latest_xen_dom0.rtl8814au
+linuxPackages_latest_xen_dom0.rtl8821au
+linuxPackages_latest_xen_dom0.rtl88xxau-aircrack
+linuxPackages_latest_xen_dom0.rtlwifi_new
+linuxPackages_latest_xen_dom0_hardened.anbox
+linuxPackages_latest_xen_dom0_hardened.batman_adv
+linuxPackages_latest_xen_dom0_hardened.chipsec
+linuxPackages_latest_xen_dom0_hardened.exfat-nofuse
+linuxPackages_latest_xen_dom0_hardened.mxu11x0
+linuxPackages_latest_xen_dom0_hardened.ndiswrapper
+linuxPackages_latest_xen_dom0_hardened.netatop
+linuxPackages_latest_xen_dom0_hardened.nvidiabl
+linuxPackages_latest_xen_dom0_hardened.openafs_1_8
+linuxPackages_latest_xen_dom0_hardened.r8168
+linuxPackages_latest_xen_dom0_hardened.rtl8814au
+linuxPackages_latest_xen_dom0_hardened.rtl8821au
+linuxPackages_latest_xen_dom0_hardened.rtl88xxau-aircrack
+linuxPackages_latest_xen_dom0_hardened.rtlwifi_new
+linuxPackages_testing_bcachefs.ndiswrapper
+linuxPackages_testing_bcachefs.rtl8814au
+linuxPackages_testing_bcachefs.rtl8821au
+linuxPackages_xen_dom0.mxu11x0
+linuxPackages_xen_dom0.ndiswrapper
+linuxPackages_xen_dom0.r8168
+linuxPackages_xen_dom0.rtl8814au
+linuxPackages_xen_dom0.rtl8821au
+linuxPackages_xen_dom0.rtlwifi_new
+linuxPackages_xen_dom0_hardened.mxu11x0
+linuxPackages_xen_dom0_hardened.ndiswrapper
+linuxPackages_xen_dom0_hardened.openafs_1_8
+linuxPackages_xen_dom0_hardened.r8168
+linuxPackages_xen_dom0_hardened.rtl8814au
+linuxPackages_xen_dom0_hardened.rtl8821au
+linuxPackages_xen_dom0_hardened.rtlwifi_new
+linuxPackages_zen.anbox
+linuxPackages_zen.batman_adv
+linuxPackages_zen.chipsec
+linuxPackages_zen.exfat-nofuse
+linuxPackages_zen.mxu11x0
+linuxPackages_zen.ndiswrapper
+linuxPackages_zen.netatop
+linuxPackages_zen.nvidiabl
+linuxPackages_zen.openafs_1_8
+linuxPackages_zen.r8168
+linuxPackages_zen.rtl8814au
+linuxPackages_zen.rtl8821au
+linuxPackages_zen.rtl88xxau-aircrack
+linuxPackages_zen.rtlwifi_new
 ```
