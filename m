@@ -1,27 +1,27 @@
-From: "zopieux" <zopieux@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycmarkgfm: init at v1.0.1
-Date: Tue, 27 Oct 2020 22:49:04 +0000
-Message-ID: <101672.rc513078172@nixpkgs.nixlore.dev>
-In-Reply-To: <101672.rc511866267@nixpkgs.nixlore.dev>
-References: <101672@nixpkgs.nixlore.dev> <101672.rc511866267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tvm: init at 0.7.0
+Date: Tue, 27 Oct 2020 23:04:47 +0000
+Message-ID: <101728.rc513083718@nixpkgs.nixlore.dev>
+In-Reply-To: <101728.rc512873745@nixpkgs.nixlore.dev>
+References: <101728@nixpkgs.nixlore.dev> <101728.rc512873745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101672#discussion_r513078172
-X-GitHub-Login: zopieux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101728#discussion_r513083718
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycmarkgfm/default.nix b/pkgs/development/python-modules/pycmarkgfm/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/development/compilers/tvm/default.nix b/pkgs/development/compilers/tvm/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +  checkPhase = ''
-> +    pytest
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/zopieux/pycmarkgfm";
-> +    description = "Bindings to GitHub's Flavored Markdown (cmark-gfm), with enhanced support for task lists";
-> +    license = licenses.gpl3Plus;
+> +  pname = "tvm";
+> +  version = "0.7.0";
+> +  src = fetchgit {
+> +    url = "https://github.com/apache/incubator-tvm.git";
+> +    rev = "v${version}";
+> +    sha256 = "0qflpd3lw0jslyk5lqpv2v42lkqs8mkvnn6i3fdms32iskdfk6p5";
+> +  };
+> +  nativeBuildInputs = [ cmake git ];
 
-While being a Python module, this package includes a native library that explicitly doesn't build on Windows. Added linux and darwin as per [this manual example](https://nixos.org/manual/nixpkgs/stable/#ssec-go-modules). Please reopen if needed.
+Yes, it tries to get comit hash to embed it into binary (https://github.com/apache/incubator-tvm/pull/6280). But even `git` command is available, it will not work, since by default `fetchgit` removes `.git/` folder after cloning repo.
