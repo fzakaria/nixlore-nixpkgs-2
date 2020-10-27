@@ -1,24 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tvm: init at 0.7.0
-Date: Tue, 27 Oct 2020 17:26:59 +0000
-Message-ID: <101728.rc512885860@nixpkgs.nixlore.dev>
-In-Reply-To: <101728.rc512827136@nixpkgs.nixlore.dev>
-References: <101728@nixpkgs.nixlore.dev> <101728.rc512827136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] home-assistant: pythonPackages.zigpy-znp: init at 0.2.2; pythonPackages.zigpy: 0.22.2 -> 0.26.0; pythonPackages.zigpy-cc: 0.5.1 -> 0.5.2; pythonPackages.zigpy-xbee: 0.12.1 -> 0.13.0; pythonPackages.zigpy-zigate: 0.6.1 -> 0.6.2
+Date: Tue, 27 Oct 2020 17:30:23 +0000
+Message-ID: <101557.r517970220@nixpkgs.nixlore.dev>
+In-Reply-To: <101557@nixpkgs.nixlore.dev>
+References: <101557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101728#discussion_r512885860
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101557#pullrequestreview-517970220
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/tvm/default.nix b/pkgs/development/compilers/tvm/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, fetchgit, cmake, git }:
-> +stdenv.mkDerivation rec {
-> +  pname = "tvm";
-> +  version = "0.7.0";
-> +  src = fetchgit {
+Approved.
 
-`fetchFromGitHub` uses `fetchzip` under the hood in such case, that's much faster.
-https://github.com/NixOS/nixpkgs/blob/f2d8aebe8e597a2ba9b13769fbb0fcaa06b14b16/pkgs/build-support/fetchgithub/default.nix#L14
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
