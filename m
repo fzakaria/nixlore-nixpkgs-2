@@ -1,15 +1,19 @@
-From: "mmilata" <mmilata@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trezor: make udev rules dependency linux-only
-Date: Tue, 27 Oct 2020 14:14:26 +0000
-Message-ID: <101847.c717273321@nixpkgs.nixlore.dev>
-In-Reply-To: <101847@nixpkgs.nixlore.dev>
-References: <101847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-synapse: 1.21.2 -> 1.22.0
+Date: Tue, 27 Oct 2020 14:19:10 +0000
+Message-ID: <101853.r517756201@nixpkgs.nixlore.dev>
+In-Reply-To: <101853@nixpkgs.nixlore.dev>
+References: <101853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101847#issuecomment-717273321
-X-GitHub-Login: mmilata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101853#pullrequestreview-517756201
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I think this package has no C/C++ sources, it's probably coming from a dependency - perhaps python3Packages.protobuf? That said I haven't actually tested this on darwin and will be grateful for any feedback.
+Approved.
+
+Builds on darwin with #101319 merged.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
