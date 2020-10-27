@@ -1,26 +1,30 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flasm: init at 1.64
-Date: Tue, 27 Oct 2020 15:56:05 +0000
-Message-ID: <101828.rc512816279@nixpkgs.nixlore.dev>
-In-Reply-To: <101828.rc512530094@nixpkgs.nixlore.dev>
-References: <101828@nixpkgs.nixlore.dev> <101828.rc512530094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncrack: init at 0.7
+Date: Tue, 27 Oct 2020 16:05:27 +0000
+Message-ID: <101765.rc512824235@nixpkgs.nixlore.dev>
+In-Reply-To: <101765.patch.74c6afa7d2bc@nixpkgs.nixlore.dev>
+References: <101765@nixpkgs.nixlore.dev> <101765.patch.74c6afa7d2bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101828#discussion_r512816279
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101765#discussion_r512824235
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flasm/default.nix b/pkgs/development/compilers/flasm/default.nix
-> @@ -0,0 +1,40 @@
-> +{ stdenv, fetchurl, unzip, bison, flex, gperf, zlib }:
+> diff --git a/pkgs/tools/security/ncrack/default.nix b/pkgs/tools/security/ncrack/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  };
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "flasm";
-> +  version = "1.64";
+> +  buildInputs = [ openssl zlib ];
 > +
-> +  src = fetchurl {
-> +    url = "https://www.nowrap.de/download/flasm16src.zip";
+> +  meta = with stdenv.lib; {
+> +    description = "Network authentication tool";
+> +    homepage = "https://nmap.org/ncrack/";
+> +    license = licenses.gpl2;
 
-Unfortunately all zips on the official website seem to have only 16 in the name.
+Looking throw the sources I guess:
+```suggestion
+    license = licenses.gpl2Only;
+```
