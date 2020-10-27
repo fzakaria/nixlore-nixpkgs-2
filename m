@@ -1,34 +1,33 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zabbix: 4.0.25 -> 4.0.26, 5.0.4 -> 5.0.5
-Date: Tue, 27 Oct 2020 00:16:06 +0000
-Message-ID: <101808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zabbix: 4.0.25 -> 4.0.26
+Date: Tue, 27 Oct 2020 00:16:07 +0000
+Message-ID: <101808.patch.855a6bb9c1d6@nixpkgs.nixlore.dev>
+In-Reply-To: <101808@nixpkgs.nixlore.dev>
+References: <101808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101808/commits/855a6bb9c1d68bdd4b5beef44b293717c01b25a2
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Standard monthly version bump.
-- https://www.zabbix.com/rn/rn4.0.26
-- https://www.zabbix.com/rn/rn5.0.5
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101808
-base-commit: 30f6f9598b577928a8626e439679aa6928b906f8
+ pkgs/servers/monitoring/zabbix/versions.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
+index 79d2916c05a9..ec2babe96dda 100644
+--- a/pkgs/servers/monitoring/zabbix/versions.nix
++++ b/pkgs/servers/monitoring/zabbix/versions.nix
+@@ -5,8 +5,8 @@ generic: {
+   };
+ 
+   v40 = generic {
+-    version = "4.0.25";
+-    sha256 = "1w9k0pw3w0klpzw7ny8igv5a97icv2jl4xicbgyr5464if8sw9ck";
++    version = "4.0.26";
++    sha256 = "0mbk8afkwv208hwyl0zr2l4sib65z7n9ykisznk6pjzb9kdl73s1";
+   };
+ 
+   v30 = generic {
