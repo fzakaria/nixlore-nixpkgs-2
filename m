@@ -1,20 +1,23 @@
-From: "zopieux" <zopieux@users.noreply.github.com>
+From: "adelbertc" <adelbertc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nxdomain: init at 1.0.1
-Date: Tue, 27 Oct 2020 22:42:43 +0000
-Message-ID: <101669.c717583402@nixpkgs.nixlore.dev>
-In-Reply-To: <101669@nixpkgs.nixlore.dev>
-References: <101669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tvm: init at 0.7.0
+Date: Tue, 27 Oct 2020 22:44:07 +0000
+Message-ID: <101728.rc513076454@nixpkgs.nixlore.dev>
+In-Reply-To: <101728.rc512827136@nixpkgs.nixlore.dev>
+References: <101728@nixpkgs.nixlore.dev> <101728.rc512827136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101669#issuecomment-717583402
-X-GitHub-Login: zopieux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101728#discussion_r513076454
+X-GitHub-Login: adelbertc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good point. I am "the upstream", so I did just that and verified it works:
+> diff --git a/pkgs/development/compilers/tvm/default.nix b/pkgs/development/compilers/tvm/default.nix
+> @@ -0,0 +1,25 @@
+> +{ stdenv, fetchgit, cmake, git }:
+> +stdenv.mkDerivation rec {
+> +  pname = "tvm";
+> +  version = "0.7.0";
+> +  src = fetchgit {
 
-```console
-$ nix-shell -I nixpkgs=$PWD -p nxdomain --command 'nxdomain --help'
-usage: nxdomain [-h] --out OUT --format {bind,dnsmasq} [--simple SIMPLE] [--hosts HOSTS]
-```
+Fair enough, done!
