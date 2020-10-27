@@ -1,19 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dmedinag" <dmedinag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Post 20.09 cleanup
-Date: Tue, 27 Oct 2020 17:57:59 +0000
-Message-ID: <101863@nixpkgs.nixlore.dev>
+Subject: [package request]: NordVPN
+Date: Tue, 27 Oct 2020 18:01:11 +0000
+Message-ID: <101864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101863
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101864
+X-GitHub-Login: dmedinag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Add metadata around kernel "flavors" (e.g. zen, xen, hardened) to allow for easier conditional `meta.broken` cc @NeQuissimus 
-  - [x] backport changes, and then mark appropriate linux modules as broken
-- [ ] go through the failing nixosTests, mark failing tests as broken
-- [x] "forward port" some of the python breakages. https://github.com/NixOS/nixpkgs/commit/87b50c25ba9f67c918353226fb202a75ea090e59
+**Project description**
+NordVPN's native app is the only way to access some of their VPN features. They provide .deb and .rpm packages, which are compatible with various Debian-based and RHEL-based systems, however I don't know enough about nix/nixpkgs to know whether we can use these in NixOS.
+
+**Metadata**
+
+* homepage URL: https://nordvpn.com/
+* source URL: https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/nordvpn-release_1.0.0_all.deb
+* license: unfree
+* platforms: linux
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/101863
+GitHub: https://github.com/NixOS/nixpkgs/issues/101864
