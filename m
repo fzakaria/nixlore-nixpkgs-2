@@ -1,40 +1,17 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "aditsachde" <aditsachde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdm: The Dark Mod fails to start on NixOS 20.09
-Date: Mon, 26 Oct 2020 18:08:37 +0000
-Message-ID: <98936.c716730200@nixpkgs.nixlore.dev>
-In-Reply-To: <98936@nixpkgs.nixlore.dev>
-References: <98936@nixpkgs.nixlore.dev>
+Subject: Re: nixos/k3s: dns not working (reply from unexpected source)
+Date: Tue, 27 Oct 2020 00:10:15 +0000
+Message-ID: <98766.c716894280@nixpkgs.nixlore.dev>
+In-Reply-To: <98766@nixpkgs.nixlore.dev>
+References: <98766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98936#issuecomment-716730200
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98766#issuecomment-716894280
+X-GitHub-Login: aditsachde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have another issue that seem to be related. Running tdm via the ``tdm`` command start and I can start a game, but there is not audio. Running ``cd ~/.local/share/tdm && steam-run ./thedarkmod.x64`` work however. The relevent line are:
-```
------ Initializing OpenAL -----
-Setup OpenAL device and context
-OpenAL: no device found, sound disabled
-```
-When it doesn't work and
-```
------ Initializing OpenAL -----
-Setup OpenAL device and context
-OpenAL: found device 'ALSA Default'
-OpenAL: found device 'HD-Audio Generic, HDMI 0 (CARD=Generic,DEV=3)'
-OpenAL: found device 'HD-Audio Generic, HDMI 1 (CARD=Generic,DEV=7)'
-OpenAL: found device 'HD-Audio Generic, HDMI 2 (CARD=Generic,DEV=8)'
-OpenAL: found device 'HD-Audio Generic, HDMI 3 (CARD=Generic,DEV=9)'
-OpenAL: found device 'HD-Audio Generic, ALC236 Analog (CARD=Generic_1,DEV=0)'
-OpenAL: using 'OpenAL Soft'
-OpenAL: HRTF is available
-OpenAL vendor: OpenAL Community
-OpenAL renderer: OpenAL Soft
-OpenAL version: 1.1 ALSOFT 1.19.1
-OpenAL: found EFX extension
-OpenAL: HRTF is disabled (reason: 0 = ALC_HRTF_DISABLED_SOFT)
-OpenAL: found 256 hardware voices
-```
-with the second option
+@martijnjanssen Thank you for linking that issue. I was still having some networking issues, but they were occurring on an Ubuntu-based cluster as well so I just assumed it was because of something on my network. Adding those rules fixed it.
+
+@euank When I get a chance sometime later, I'll test out #101744 and see if kernel modules work out of the box. I don't think we can possibly cover all firewall details, but we can probably assume that if someone is configuring the cidr or swapping out the overlay network, they are capable of configuring the firewall. I do agree that opening the firewall by default is probably a bad idea. However, an `openFirewall` option that defaults to false like many other modules have might be a decent compromise.
