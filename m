@@ -1,32 +1,32 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "leo60228" <leo@60228.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] latte-dock: build with libsForQt514
-Date: Tue, 27 Oct 2020 15:02:59 +0000
-Message-ID: <101857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] latte-dock: build with libsForQt514
+Date: Tue, 27 Oct 2020 15:03:00 +0000
+Message-ID: <101857.patch.812c6b2cdc58@nixpkgs.nixlore.dev>
+In-Reply-To: <101857@nixpkgs.nixlore.dev>
+References: <101857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101857/commits/812c6b2cdc58327df8d3cd7c19c574e25053e637
 X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Fixes #101756
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101857
-base-commit: f2eb36b889019ed473f6b07f43f5d5e85339741e
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7997136ffb2a..524c111bd6c6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25897,7 +25897,7 @@ in
+ 
+   redshift-plasma-applet = libsForQt5.callPackage ../applications/misc/redshift-plasma-applet { };
+ 
+-  latte-dock = libsForQt5.callPackage ../applications/misc/latte-dock { };
++  latte-dock = libsForQt514.callPackage ../applications/misc/latte-dock { };
+ 
+   gnome-themes-extra = gnome3.gnome-themes-extra;
+ 
