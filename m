@@ -1,32 +1,38 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ccls: 0.20190823 -> 0.20201025
-Date: Tue, 27 Oct 2020 20:56:03 +0000
-Message-ID: <101875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ccls: 0.20190823 -> 0.20201025
+Date: Tue, 27 Oct 2020 20:56:04 +0000
+Message-ID: <101875.patch.d29ad75a5c8b@nixpkgs.nixlore.dev>
+In-Reply-To: <101875@nixpkgs.nixlore.dev>
+References: <101875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101875/commits/d29ad75a5c8b1a449a11625f6c201e4ebfbf160a
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Noticed it was out of date
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101875
-base-commit: a0cc1243cce7be519927069714a8ce7369998a0a
+ pkgs/development/tools/misc/ccls/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/ccls/default.nix b/pkgs/development/tools/misc/ccls/default.nix
+index ba57ef561f3e..16365a462a94 100644
+--- a/pkgs/development/tools/misc/ccls/default.nix
++++ b/pkgs/development/tools/misc/ccls/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ccls";
+-  version = "0.20190823.6";
++  version = "0.20201025";
+ 
+   src = fetchFromGitHub {
+     owner = "MaskRay";
+     repo = "ccls";
+     rev = version;
+-    sha256 = "11h5nwk4qqshf3i8yr4bxpnvmidrhkzd0zxhf1xqv8cv6r08k47f";
++    sha256 = "13v00q1bz8g0ckw1sv0zyicbc44irc00vhwxdv3vvwlvylm7s21p";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
