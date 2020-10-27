@@ -1,17 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] home-assistant: pythonPackages.zigpy-znp: init at 0.2.2; pythonPackages.zigpy: 0.22.2 -> 0.26.0; pythonPackages.zigpy-cc: 0.5.1 -> 0.5.2; pythonPackages.zigpy-xbee: 0.12.1 -> 0.13.0; pythonPackages.zigpy-zigate: 0.6.1 -> 0.6.2
-Date: Tue, 27 Oct 2020 14:37:33 +0000
-Message-ID: <101557.c717289103@nixpkgs.nixlore.dev>
-In-Reply-To: <101557@nixpkgs.nixlore.dev>
-References: <101557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tvm: init at 0.7.0
+Date: Tue, 27 Oct 2020 16:09:18 +0000
+Message-ID: <101728.rc512827136@nixpkgs.nixlore.dev>
+In-Reply-To: <101728.patch.2eafe0ca1c30@nixpkgs.nixlore.dev>
+References: <101728@nixpkgs.nixlore.dev> <101728.patch.2eafe0ca1c30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101557#issuecomment-717289103
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101728#discussion_r512827136
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the package does not seem to work >3.7.8 I don't really care if we disable the package or the tests.
+> diff --git a/pkgs/development/compilers/tvm/default.nix b/pkgs/development/compilers/tvm/default.nix
+> @@ -0,0 +1,25 @@
+> +{ stdenv, fetchgit, cmake, git }:
+> +stdenv.mkDerivation rec {
+> +  pname = "tvm";
+> +  version = "0.7.0";
+> +  src = fetchgit {
 
-python3Packages are currently synonym for python38Packages, so both are fine.
+Use `fetchFromGitHub` instead.
