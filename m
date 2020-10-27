@@ -1,42 +1,22 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reviewdog: 0.10.2 -> 0.11.0
-Date: Tue, 27 Oct 2020 04:54:15 +0000
-Message-ID: <101816.patch.46ddb141aa94@nixpkgs.nixlore.dev>
-In-Reply-To: <101816@nixpkgs.nixlore.dev>
-References: <101816@nixpkgs.nixlore.dev>
+Subject: Pantheon should manage user session with systemd
+Date: Tue, 27 Oct 2020 05:02:33 +0000
+Message-ID: <101817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101816/commits/46ddb141aa9403994c8b19e4aea096fc6a22ec2f
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101817
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/reviewdog/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+So, if I understand it correctly, under Wayland the user session is supposed to be managed by a user instance of systemd. In particular, I think(?), this means that all kinds of session daemons are converted to systemd units and started by `systemd --user` instead of `gnome-session`. I think, it is a good idea to switch to this kind of session management for X as well for forward compatibility (and for the cool features that systemd may provide for this use-case, although I am not sure if there are any).
 
-diff --git a/pkgs/development/tools/misc/reviewdog/default.nix b/pkgs/development/tools/misc/reviewdog/default.nix
-index de8a113d1011..fccee0ede2b6 100644
---- a/pkgs/development/tools/misc/reviewdog/default.nix
-+++ b/pkgs/development/tools/misc/reviewdog/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "reviewdog";
--  version = "0.10.2";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1xi5dfdy66qa6xvy60fk2lmp9gxyi0nfkyvybcazn8mrd99hfh6l";
-+    sha256 = "0n7hk3va25ym8sb900i1s1hjszgwrfl7gfsjbj1m330fidh3q6jc";
-   };
- 
--  vendorSha256 = "0cxi01jxg89lsk91dv782746i8g9ksanx8igmgafq9vq25lld7yg";
-+  vendorSha256 = "0xscirzi0gqww33ngwh29jiylarj0w5snn9kvv43wfrphb6c79s5";
- 
-   doCheck = false;
- 
+According to [this GNOME blog post](https://blogs.gnome.org/benzea/2019/10/01/gnome-3-34-is-now-managed-using-systemd/), GNOME 3.34 actually does it this way.
+
+So, here is the question: I don’t see this on my system, even though Pantheon relies heavily on GNOME, and I see pieces of GNOME 3.36 all around – why is that? Is this an artefact of GNOME packaging for NixOS (i.e. if I enable GNOME as a DE on NixOS, will it use systemd?) or is this due to how Elementary reuses GNOME in such an old way and thus an upstream bug? Or is this an artefact of specifically how Pantheon is packaged for NixOS?
+
+(cc @worldofpeace)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/101817
