@@ -1,21 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zabbix: 4.0.25 -> 4.0.26, 5.0.4 -> 5.0.5
-Date: Tue, 27 Oct 2020 00:16:56 +0000
-Message-ID: <101808.c716896358@nixpkgs.nixlore.dev>
-In-Reply-To: <101808@nixpkgs.nixlore.dev>
-References: <101808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: fix wrong inherit that passes on the nodes attrs
+Date: Tue, 27 Oct 2020 00:26:20 +0000
+Message-ID: <101805.r517267151@nixpkgs.nixlore.dev>
+In-Reply-To: <101805@nixpkgs.nixlore.dev>
+References: <101805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101808#issuecomment-716896358
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101805#pullrequestreview-517267151
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build zabbix40.agent zabbix50.agent
-@GrahamcOfBorg build zabbix40.proxy-mysql zabbix50.proxy-mysql
-@GrahamcOfBorg build zabbix40.proxy-pgsql zabbix50.proxy-pgsql
-@GrahamcOfBorg build zabbix40.proxy-sqlite zabbix50.proxy-sqlite
-@GrahamcOfBorg build zabbix40.server-mysql zabbix50.server-mysql
-@GrahamcOfBorg build zabbix40.server-pgsql zabbix50.server-pgsql
-@GrahamcOfBorg build zabbix40.web zabbix50.web
+Approved.
+
+Diff LGTM, `nix-build nixos/release-combined.nix -A nixpkgs.tarball` builds a tarball successfully.
+
+```
+$ nix path-info -Sh ./result
+/nix/store/4gvbw090qrk9yyn50f9mirvhxprafl6b-nixpkgs-tarball-21.03pre56789.gfedcba	  21.3M
+```
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
