@@ -1,25 +1,26 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake.nix: Make all nixosSystems overridable
-Date: Tue, 27 Oct 2020 00:38:40 +0000
-Message-ID: <101475.rc512349231@nixpkgs.nixlore.dev>
-In-Reply-To: <101475.patch.64c7598598fd@nixpkgs.nixlore.dev>
-References: <101475@nixpkgs.nixlore.dev> <101475.patch.64c7598598fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add a bunch of Jane Street OCaml packages at 0.13
+Date: Tue, 27 Oct 2020 03:41:23 +0000
+Message-ID: <101124.rc512398409@nixpkgs.nixlore.dev>
+In-Reply-To: <101124.rc509903134@nixpkgs.nixlore.dev>
+References: <101124@nixpkgs.nixlore.dev> <101124.rc509903134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101475#discussion_r512349231
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101124#discussion_r512398409
+X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/flake.nix b/flake.nix
-> @@ -25,7 +25,7 @@
->      in
->      {
->        lib = lib.extend (final: prev: {
-> -        nixosSystem = { modules, ... } @ args:
-> +        nixosSystem = final.makeOverridable ({ modules, ... } @ args:
+> diff --git a/pkgs/tools/misc/sexp/default.nix b/pkgs/tools/misc/sexp/default.nix
+> @@ -0,0 +1,19 @@
+> +{ ocamlPackages }:
+> +
+> +with ocamlPackages;
+> +
+> +janePackage {
+> +  pname = "sexp";
+> +  hash = "0cqp6syc4ap2nxgg1mvwwz2pmib48kp3gigzpjwh20wr38qq0p1r";
+> +  propagatedBuildInputs = [
 
-Do we really need more and more complexity in the flake.nix? Shouldn't we have everything you need in nixpkgs already? I guess your change is reasonable but it just made me look at this file for the first time.
-
-The whole complexity below is probably already present elsewhere in the repo. Is there a reason for not using that?
+Okay, the patch turned out to be pretty straightforward.  I updated the PR for the remaining packages.
