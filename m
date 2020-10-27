@@ -1,22 +1,33 @@
-From: "terinjokes" <terinjokes@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: google-chrome-beta has broken libxkbcommon dependency
-Date: Tue, 27 Oct 2020 19:58:37 +0000
-Message-ID: <101782.c717503711@nixpkgs.nixlore.dev>
-In-Reply-To: <101782@nixpkgs.nixlore.dev>
-References: <101782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vimPlugins: update
+Date: Tue, 27 Oct 2020 20:00:28 +0000
+Message-ID: <101872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101782#issuecomment-717503711
-X-GitHub-Login: terinjokes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101872
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like `/nix/store/l1z222qw89s3m61s2nbgddbwnfsml2k9-google-chrome-beta-87.0.4280.27` was coming from the 20.03 release channel, where perhaps some infrastructure hasn't been backported?
+###### Motivation for this change
 
-Both nixos-unstable (which is currently behind 20.03) and master have working builds.
+Update Vim plugins, document the process. At least, this is what I gather the process is.
 
-```
-$ ldd /nix/store/apixpwmicmn5rhcmyx49l0pfnjplxb0f-google-chrome-beta-87.0.4280.20/share/google/chrome-beta/chrome | grep libxkbcommon
-	libxkbcommon.so.0 => /nix/store/6hgr3wgfzyqqskr2h9nlz6lhwahvjpig-libxkbcommon-0.10.0/lib/libxkbcommon.so.0 (0x00007fc078b29000)
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101872
+base-commit: 99bf27cc456297b481560fb2f1a21e0a93dbd8ba
