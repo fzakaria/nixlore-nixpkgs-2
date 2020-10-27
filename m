@@ -1,27 +1,39 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hostctl: init at 1.0.14
-Date: Tue, 27 Oct 2020 00:55:42 +0000
-Message-ID: <100048.rc512353786@nixpkgs.nixlore.dev>
-In-Reply-To: <100048.rc512350902@nixpkgs.nixlore.dev>
-References: <100048@nixpkgs.nixlore.dev> <100048.rc512350902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starship: 0.45.2 -> 0.46.0
+Date: Tue, 27 Oct 2020 05:01:00 +0000
+Message-ID: <100043.c716982306@nixpkgs.nixlore.dev>
+In-Reply-To: <100043@nixpkgs.nixlore.dev>
+References: <100043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100048#discussion_r512353786
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100043#issuecomment-716982306
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/hostctl/default.nix b/pkgs/tools/system/hostctl/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  vendorSha256 = "1lqk3cda0frqp2vwkqa4b3xkdw814wgkbr7g9r2mwxn85fpdcq5c";
-> +
-> +  buildFlagsArray = [ "-ldflags=-s -w -X github.com/guumaster/hostctl/cmd/hostctl/actions.version=${version}" ];
-> +
-> +  nativeBuildInputs = [ installShellFiles ];
-> +  postInstall = ''
-> +    installShellCompletion --cmd hostctl \
+>Is there anything wrong with disabling this test?
 
-Oh thank you! @zowoq &mdash; how much time can we expect to pass before this becomes available on master? &mdash; so I can put a mark in my calendar and rebase...
+the test itself looks ordinary, and I'm not sure why it's failing for you.
+could you please give the following a try?
+```diff
+--- i/pkgs/tools/misc/starship/default.nix
++++ w/pkgs/tools/misc/starship/default.nix
+@@ -33,13 +33,14 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "1smz7084ppz79p8migpy0cqp6azf7sixv9ga65l2f3zfna7kbk78";
+ 
++  cargoParallelTestThreads = false;
++
+   checkFlags = [
+     "--skip=directory_in_home"
+     "--skip=home_directory"
+     "--skip=directory_in_root"
+     "--skip=truncation_symbol_not_truncated_home"
+     "--skip=truncation_symbol_truncated_home"
+-    "--skip=folder_with_glide_yaml"
+     "--skip=shows_multiple_tfms"
+     "--skip=shows_pinned_in_project_below_root_with_global_json"
+   ];
+
+```
