@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glow: 1.0.2 -> 1.1.0
-Date: Tue, 27 Oct 2020 14:58:35 +0000
-Message-ID: <101856.r517802133@nixpkgs.nixlore.dev>
-In-Reply-To: <101856@nixpkgs.nixlore.dev>
-References: <101856@nixpkgs.nixlore.dev>
+Subject: Re: latte-dock broken after update
+Date: Tue, 27 Oct 2020 14:59:22 +0000
+Message-ID: <101756.c717303935@nixpkgs.nixlore.dev>
+In-Reply-To: <101756@nixpkgs.nixlore.dev>
+References: <101756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101856#pullrequestreview-517802133
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101756#issuecomment-717303935
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Run on darwin:
-
-Result of `nixpkgs-review pr 101856` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- glow
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Building with `libsForQt514` works.
