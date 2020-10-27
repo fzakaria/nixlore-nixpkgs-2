@@ -1,21 +1,21 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium: build with upstream llvm & PGO
-Date: Tue, 27 Oct 2020 19:42:51 +0000
-Message-ID: <101786.r518060261@nixpkgs.nixlore.dev>
-In-Reply-To: <101786@nixpkgs.nixlore.dev>
-References: <101786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fasmg: init at j27m
+Date: Tue, 27 Oct 2020 19:46:00 +0000
+Message-ID: <101868.rc512982557@nixpkgs.nixlore.dev>
+In-Reply-To: <101868@nixpkgs.nixlore.dev>
+References: <101868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101786#pullrequestreview-518060261
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101868#discussion_r512982557
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/fasmg/bin.nix b/pkgs/development/compilers/fasmg/bin.nix
+> @@ -0,0 +1,25 @@
+> +{ stdenvNoCC, fetchzip }:
+> +
+> +stdenvNoCC.mkDerivation rec {
 
-Thanks! I have two nitpicks though (at least the 1st one needs to be resolved so that running the script doesn't fail - depending on the installed Python libraries). Other than that it LGTM.
-
-> For some reason nixpkgs-review only built the stable variant, the binary runs without issues.
-
-Could be because we only built `chromium` on Hydra (`meta.hydraPlatforms`), not sure though if `nixpkgs-review` considers that.
+You can use `fetchzip` with `postFetch` instead of `stdenvNoCC.mkDerivation`, since all you need is just copy downloaded files to `$out`. For example, see https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/fonts/norwester/default.nix.
