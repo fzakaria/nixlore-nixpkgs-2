@@ -1,15 +1,21 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "timstott" <timstott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.16.7 -> 9.16.8
-Date: Tue, 27 Oct 2020 08:23:35 +0000
-Message-ID: <101827.merged.1603787015@nixpkgs.nixlore.dev>
-In-Reply-To: <101827@nixpkgs.nixlore.dev>
-References: <101827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.20.2.3402 -> 1.20.3.3483
+Date: Tue, 27 Oct 2020 08:38:47 +0000
+Message-ID: <101783.c717079941@nixpkgs.nixlore.dev>
+In-Reply-To: <101783@nixpkgs.nixlore.dev>
+References: <101783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101827
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101783#issuecomment-717079941
+X-GitHub-Login: timstott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ad5426911e636fbe0da3b66ac241c293ce89d84.
+Tested on NixOS :heavy_check_mark: 
+
+- Server boots
+- Library scans
+- Media plays
+
+![image](https://user-images.githubusercontent.com/1334474/97276868-ab377500-182f-11eb-87ca-a6911ccc977d.png)
