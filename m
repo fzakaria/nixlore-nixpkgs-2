@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snow: init at 20130616
-Date: Tue, 27 Oct 2020 10:52:00 +0000
-Message-ID: <101831.c717157082@nixpkgs.nixlore.dev>
-In-Reply-To: <101831@nixpkgs.nixlore.dev>
-References: <101831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] springlobby: fix build failure
+Date: Tue, 27 Oct 2020 10:53:54 +0000
+Message-ID: <101794.c717158036@nixpkgs.nixlore.dev>
+In-Reply-To: <101794@nixpkgs.nixlore.dev>
+References: <101794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101831#issuecomment-717157082
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101794#issuecomment-717158036
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like it builds on the CI, though.
+@worldofpeace do I need to do something to backport this?
