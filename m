@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xkeyboard-config: 2.27 -> 2.31
-Date: Tue, 27 Oct 2020 14:11:04 +0000
-Message-ID: <101695.merged.1603807864@nixpkgs.nixlore.dev>
-In-Reply-To: <101695@nixpkgs.nixlore.dev>
-References: <101695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] home-assistant: pythonPackages.zigpy-znp: init at 0.2.2; pythonPackages.zigpy: 0.22.2 -> 0.26.0; pythonPackages.zigpy-cc: 0.5.1 -> 0.5.2; pythonPackages.zigpy-xbee: 0.12.1 -> 0.13.0; pythonPackages.zigpy-zigate: 0.6.1 -> 0.6.2
+Date: Tue, 27 Oct 2020 14:37:33 +0000
+Message-ID: <101557.c717289103@nixpkgs.nixlore.dev>
+In-Reply-To: <101557@nixpkgs.nixlore.dev>
+References: <101557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101695
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101557#issuecomment-717289103
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e3d3bc66dc496f940b427443b503a67434e115b5.
+As the package does not seem to work >3.7.8 I don't really care if we disable the package or the tests.
+
+python3Packages are currently synonym for python38Packages, so both are fine.
