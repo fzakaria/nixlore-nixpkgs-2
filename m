@@ -1,53 +1,27 @@
-From: "Klemens Nanni" <klemens@posteo.de>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam: Do $PATH lookup in steam.desktop instead of hardcoding derivation
-Date: Tue, 27 Oct 2020 15:24:07 +0000
-Message-ID: <101859.patch.db236e588de4@nixpkgs.nixlore.dev>
-In-Reply-To: <101859@nixpkgs.nixlore.dev>
-References: <101859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flasm: init at 1.64
+Date: Tue, 27 Oct 2020 15:29:54 +0000
+Message-ID: <101828.rc512792476@nixpkgs.nixlore.dev>
+In-Reply-To: <101828.rc512782032@nixpkgs.nixlore.dev>
+References: <101828@nixpkgs.nixlore.dev> <101828.rc512782032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101859/commits/db236e588de4058d40b157936059835c378c2a3e
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101828#discussion_r512792476
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The desktop application and the absoloute path work fine.
-But consider desktop environments such as KDE where, in the application
-menu, one can right click entries and pin them to widgets/panels, add
-them to the desktop, etc.
+> diff --git a/pkgs/development/compilers/flasm/default.nix b/pkgs/development/compilers/flasm/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  '';
+> +
+> +  # Make build reproducible
+> +  patchPhase = ''
+> +    substituteInPlace flasm.c --replace 'printf("\nFlasm %s build %s", FLASM_VERSION, __DATE__);' 'printf("\nFlasm %s", FLASM_VERSION);'
+> +  '';
+> +
+> +  makeFlags = [ "CC=cc" ];
 
-Doing so effectively means copying
-/run/current-system/sw/share/applications/steam.desktop to
-~/.local/share/plasma_icons/ or ~/Desktop/, i.e. managed stated gets
-duplicated outside the nix scope.
-
-The problem here is that steam.desktop hardcodes
-
-	Exec=/nix/store/<derivation hash>-steam/bin/steam %U
-
-this means such copies will point at wrong/outdated derivations once
-the steam package changes, i.e. widgets/panels/desktop icons will no
-longer work and must be recreated.
-
-Therefore replace the absoloute path with a $PATH lookup to allow "safe"
-copying;  this isn't optimal but other applications such Firefox and
-Thunderbrid currently behave the same way ($PATH lookup in their
-.desktop file).
----
- pkgs/games/steam/fhsenv.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-index 32acef9757be..ecd318e64c66 100644
---- a/pkgs/games/steam/fhsenv.nix
-+++ b/pkgs/games/steam/fhsenv.nix
-@@ -223,7 +223,7 @@ in buildFHSUserEnv rec {
-     mkdir -p $out/share/applications
-     ln -s ${steam}/share/icons $out/share
-     ln -s ${steam}/share/pixmaps $out/share
--    sed "s,/usr/bin/steam,$out/bin/steam,g" ${steam}/share/applications/steam.desktop > $out/share/applications/steam.desktop
-+    sed "s,/usr/bin/steam,steam,g" ${steam}/share/applications/steam.desktop > $out/share/applications/steam.desktop
-   '';
- 
-   profile = ''
+This is needed for darwin build
