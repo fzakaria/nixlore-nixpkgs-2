@@ -1,24 +1,25 @@
-From: "dmedinag" <dmedinag@users.noreply.github.com>
+From: "takagiy" <takagiy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [package request]: NordVPN
-Date: Tue, 27 Oct 2020 18:01:11 +0000
-Message-ID: <101864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add package wmderland
+Date: Tue, 27 Oct 2020 18:08:48 +0000
+Message-ID: <101852.rc512919273@nixpkgs.nixlore.dev>
+In-Reply-To: <101852.rc512892430@nixpkgs.nixlore.dev>
+References: <101852@nixpkgs.nixlore.dev> <101852.rc512892430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101864
-X-GitHub-Login: dmedinag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101852#discussion_r512919273
+X-GitHub-Login: takagiy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-NordVPN's native app is the only way to access some of their VPN features. They provide .deb and .rpm packages, which are compatible with various Debian-based and RHEL-based systems, however I don't know enough about nix/nixpkgs to know whether we can use these in NixOS.
+> diff --git a/pkgs/applications/window-managers/wmderland/default.nix b/pkgs/applications/window-managers/wmderland/default.nix
+> @@ -0,0 +1,34 @@
+> +{ stdenv, fetchFromGitHub, cmake, libX11, xorgproto }:
+> +
+> +with stdenv.lib;
+> +
+> +stdenv.mkDerivation {
+> +  pname = "wmderland";
+> +  version = "2020-07-17";
 
-**Metadata**
-
-* homepage URL: https://nordvpn.com/
-* source URL: https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/nordvpn-release_1.0.0_all.deb
-* license: unfree
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/101864
+It seems that v1.0.4 is so behind from the latest commit and some major features already implemented (e.g. varying split ratio) are missing.
