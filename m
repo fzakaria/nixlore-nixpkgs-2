@@ -1,32 +1,70 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exifprobe: init at unstable-2018-06-19
-Date: Tue, 27 Oct 2020 05:58:00 +0000
-Message-ID: <101822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exifprobe: init at unstable-2018-06-19
+Date: Tue, 27 Oct 2020 05:58:01 +0000
+Message-ID: <101822.patch.35f812848eb9@nixpkgs.nixlore.dev>
+In-Reply-To: <101822@nixpkgs.nixlore.dev>
+References: <101822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101822/commits/35f812848eb988736c965f3d32380c7846483c82
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#81418
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101822
-base-commit: 30ea1f1288f1dfe4c3580bc38435d7588c83833c
+ pkgs/tools/graphics/exifprobe/default.nix | 31 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/graphics/exifprobe/default.nix
+
+diff --git a/pkgs/tools/graphics/exifprobe/default.nix b/pkgs/tools/graphics/exifprobe/default.nix
+new file mode 100644
+index 000000000000..93a9be58b72a
+--- /dev/null
++++ b/pkgs/tools/graphics/exifprobe/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "exifprobe";
++  version = "unstable-2018-06-19";
++
++  src = fetchFromGitHub {
++    owner = "hfiguiere";
++    repo = "exifprobe";
++    rev = "ce1ea2bc3dbbe8092b26f41cd89831cafe633d69";
++    sha256 = "1c1fhc0v1m452lgnfcijnvrc0by06qfbhn3zkliqi60kv8l2isbp";
++  };
++
++  CFLAGS = [ "-O2" ];
++
++  installFlags = [ "DESTDIR=$(out)" ];
++
++  postInstall = ''
++    mv $out/usr/bin $out/bin
++    mv $out/usr/share $out/share
++    rm -r $out/usr
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Tool for reading EXIF data from image files produced by digital cameras";
++    homepage = "https://github.com/hfiguiere/exifprobe";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ siraben ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5f1cb87dcc5c..3e29adc249be 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3586,6 +3586,8 @@ in
+ 
+   exif = callPackage ../tools/graphics/exif { };
+ 
++  exifprobe = callPackage ../tools/graphics/exifprobe { };
++
+   exiftags = callPackage ../tools/graphics/exiftags { };
+ 
+   exiftool = perlPackages.ImageExifTool;
