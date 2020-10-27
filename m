@@ -1,27 +1,20 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Preisschild" <Preisschild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium: build with upstream llvm & PGO
-Date: Tue, 27 Oct 2020 19:20:42 +0000
-Message-ID: <101786.rc512963432@nixpkgs.nixlore.dev>
-In-Reply-To: <101786.patch.1beefa32e7cf@nixpkgs.nixlore.dev>
-References: <101786@nixpkgs.nixlore.dev> <101786.patch.1beefa32e7cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jsonnet-bundler: init at 0.4.0
+Date: Tue, 27 Oct 2020 19:22:45 +0000
+Message-ID: <101865.c717480583@nixpkgs.nixlore.dev>
+In-Reply-To: <101865@nixpkgs.nixlore.dev>
+References: <101865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101786#discussion_r512963432
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101865#issuecomment-717480583
+X-GitHub-Login: Preisschild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/update.py b/pkgs/applications/networking/browsers/chromium/update.py
-> @@ -6,15 +6,20 @@
-> [...]
->  import sys
->  
-> +from base64 import b64decode
->  from codecs import iterdecode
->  from collections import OrderedDict
->  from os.path import abspath, dirname
-> -from urllib.request import urlopen
-> +from requests import get
+> Run on darwin:
+> 
+> Result of `nixpkgs-review pr 101865` [1](https://github.com/Mic92/nixpkgs-review)
+> 1 package failed to build:
 
-Do we really need to switch to `requests` here (for the `.text` below)? It's not part of the Python standard library so at least we'd have to specify it as a dependency (2nd line, if necessary).
+Thanks for the information, I'll check tomorrow if i can reproduce on darwin.
