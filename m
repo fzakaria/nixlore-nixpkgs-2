@@ -1,17 +1,35 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] pkgs/mariadb: Fix when running without aliases
-Date: Tue, 27 Oct 2020 12:27:10 +0000
-Message-ID: <101845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/mariadb: Fix when running without aliases
+Date: Tue, 27 Oct 2020 12:27:11 +0000
+Message-ID: <101845.patch.9f460577ea20@nixpkgs.nixlore.dev>
+In-Reply-To: <101845@nixpkgs.nixlore.dev>
+References: <101845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101845/commits/9f460577ea20aa2b28c64b8e9fbf128716675b1f
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #100413
+DataDumper is an alias to `null` in top-level/perl-packages.nix since
+it's included as part of perl.
 
+(cherry picked from commit ba003ec930fd27d72bad0c125f186cf5563e0a79)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101845
-base-commit: cd63096d6d887d689543a0b97743d28995bc9bc3
+ pkgs/servers/sql/mariadb/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 0b91e2d4fd21..d6ee70856fdb 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -15,7 +15,7 @@ let # in mariadb # spans the whole file
+ 
+ libExt = stdenv.hostPlatform.extensions.sharedLibrary;
+ 
+-mytopEnv = perl.withPackages (p: with p; [ DataDumper DBDmysql DBI TermReadKey ]);
++mytopEnv = perl.withPackages (p: with p; [ DBDmysql DBI TermReadKey ]);
+ 
+ mariadb = server // {
+   inherit client; # MariaDB Client
