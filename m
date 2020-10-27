@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] soil: fix dead url, enable on darwin
-Date: Tue, 27 Oct 2020 19:28:20 +0000
-Message-ID: <101042.c717483775@nixpkgs.nixlore.dev>
+Date: Tue, 27 Oct 2020 20:07:01 +0000
+Message-ID: <101042.c717508157@nixpkgs.nixlore.dev>
 In-Reply-To: <101042@nixpkgs.nixlore.dev>
 References: <101042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101042#issuecomment-717483775
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101042#issuecomment-717508157
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea… so this is a cleanup by a completely unrelated (and also not well-known) developer. I haven't looked at the code because I have never used that thing anyway…
-
-So what do we do in such cases? Compare the initial commit with the original source from binary cache or Web Archive, then review the diffs? Dunno.
+Hmm yeah that's fair, I just thought the cmake cleanup was convenient because it would do most of the cross-platform compat work for us. Would it be preferable to grab it from another repo's archive? I see a handful in https://repology.org/project/soil/versions.
