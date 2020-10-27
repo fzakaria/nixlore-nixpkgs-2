@@ -1,74 +1,35 @@
-From: "hyperfekt" <git@hyperfekt.net>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nym: 0.7.0 -> 0.8.1
-Date: Tue, 27 Oct 2020 00:39:00 +0000
-Message-ID: <101809.patch.0c3ee6b57e9d@nixpkgs.nixlore.dev>
-In-Reply-To: <101809@nixpkgs.nixlore.dev>
-References: <101809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liburing: fix cross-compilation
+Date: Tue, 27 Oct 2020 00:39:57 +0000
+Message-ID: <101810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101809/commits/0c3ee6b57e9db0fdb7909d3ad13dfab68916f336
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101810
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests requiring network access are no longer called by the root
-package.
----
- pkgs/applications/networking/nym/default.nix | 29 ++++++++------------
- 1 file changed, 12 insertions(+), 17 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/nym/default.nix b/pkgs/applications/networking/nym/default.nix
-index 4dfe1dc54929..d85266f68d6e 100644
---- a/pkgs/applications/networking/nym/default.nix
-+++ b/pkgs/applications/networking/nym/default.nix
-@@ -9,16 +9,25 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "nym";
--  version = "0.7.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "nymtech";
-     repo = "nym";
-     rev = "v${version}";
--    sha256 = "05bxrpqwwf9spydac0q8sly65q8f1nk13i5fy3p5adr1phzxdnr8";
-+    sha256 = "0wzk9qzjyax73lfjbbag412vw1fgk2wmhhry5hdlvdbkim42m5bn";
-   };
- 
--  cargoSha256 = "0mh8cwia86bm68b0wcrmnsq1af5cp6kj1j81nwxb03awnqpxc34n";
-+  # fix outdated Cargo.lock
-+  cargoPatches = [ (writeText "fix-nym-cargo-lock.patch" ''
-+    --- a/Cargo.lock
-+    +++ b/Cargo.lock
-+    @@ -1826 +1826 @@
-+    -version = "0.8.0"
-+    +version = "0.8.1"
-+  '') ];
-+
-+  cargoSha256 = "0zr5nzmglmvn6xfqgvipbzy8nw5cl3nf7zjmghkqdwi6zj9p9272";
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
-@@ -26,20 +35,6 @@ rustPlatform.buildRustPackage rec {
- 
-   checkType = "debug";
- 
--  /*
--  Nym's test presence::converting_mixnode_presence_into_topology_mixnode::it_returns_resolved_ip_on_resolvable_hostname tries to resolve nymtech.net.
--  Since there is no external DNS resolution available in the build sandbox, we point cargo and its children (that's what we remove the 'unsetenv' call for) to a hosts file in which we statically resolve nymtech.net.
--  */
--  preCheck = ''
--    export LD_PRELOAD=${libredirect.overrideAttrs (drv: {
--      postPatch = "sed -i -e /unsetenv/d libredirect.c";
--    })}/lib/libredirect.so
--    export NIX_REDIRECTS=/etc/hosts=${writeText "nym_resolve_test_hosts" "127.0.0.1 nymtech.net"}
--  '';
--
--  postCheck = "unset NIX_REDIRECTS LD_PRELOAD";
--
--
-   passthru.updateScript = ./update.sh;
- 
-   meta = with lib; {
+Cross-compilation of liburing was broken by #98869, because it caused `--build` and `--host` to be passed to a non-autotools configure script.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @doronbehar @tobim @thoughtpolice
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101810
+base-commit: 1dc37370c489b610f8b91d7fdd40633163ffbafd
