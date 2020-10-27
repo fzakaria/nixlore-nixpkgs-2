@@ -1,34 +1,31 @@
-From: "Masanori Ogino" <167209+omasanori@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] maxima: update comment on test errors
-Date: Tue, 27 Oct 2020 08:47:22 +0000
-Message-ID: <101830.patch.16d1ffa72b7f@nixpkgs.nixlore.dev>
-In-Reply-To: <101830@nixpkgs.nixlore.dev>
-References: <101830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snow: init at 20130616
+Date: Tue, 27 Oct 2020 08:55:23 +0000
+Message-ID: <101831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101830/commits/16d1ffa72b7f0ff86d1d347a04a000c5d894067f
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101831
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Masanori Ogino <167209+omasanori@users.noreply.github.com>
----
- pkgs/applications/science/math/maxima/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+###### Motivation for this change
+#81418
 
-diff --git a/pkgs/applications/science/math/maxima/default.nix b/pkgs/applications/science/math/maxima/default.nix
-index 5eb2fda3c19f..5f3d06507709 100644
---- a/pkgs/applications/science/math/maxima/default.nix
-+++ b/pkgs/applications/science/math/maxima/default.nix
-@@ -112,9 +112,7 @@ stdenv.mkDerivation rec {
-   #
-   #   Errors found in /build/maxima-5.42.2/share/linearalgebra/rtest_matrixexp.mac, problems:
-   #   (20 21 22)
--  #   Error found in rtest_arag, problem:
--  #   (error break)
--  #   3 tests failed out of 3,881 total tests.
-+  #   3 tests failed out of 3,988 total tests.
-   #
-   # These failures don't look serious. It would be nice to fix them, but I
-   # don't know how and probably won't have the time to find out.
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101831
+base-commit: 533965957eaf8b7a23433ec178c09faa11a682a2
