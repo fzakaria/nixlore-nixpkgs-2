@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] springlobby: fix build failure
-Date: Tue, 27 Oct 2020 09:38:45 +0000
-Message-ID: <101794.merged.1603791525@nixpkgs.nixlore.dev>
-In-Reply-To: <101794@nixpkgs.nixlore.dev>
-References: <101794@nixpkgs.nixlore.dev>
+Subject: Re: Fontconfig 2.13 without recent patches makes parts of Emacs unusable
+Date: Tue, 27 Oct 2020 09:38:57 +0000
+Message-ID: <101813.c717114024@nixpkgs.nixlore.dev>
+In-Reply-To: <101813@nixpkgs.nixlore.dev>
+References: <101813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101794
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101813#issuecomment-717114024
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 791b40e320a559ef9395cdbd9e6b84bdc69b137f.
+> I'm fine with using master, but I'm just a user, not a maintainer!
+
+I meant we would use fontconfig master. This should be fixed in whatever way that's appropriate on the supported channels.
