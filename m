@@ -1,36 +1,36 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nqp: 2020.09 -> 2020.10
-Date: Tue, 27 Oct 2020 12:31:04 +0000
-Message-ID: <101846.patch.e0007b138326@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rakudo: 2020.09 -> 2020.10
+Date: Tue, 27 Oct 2020 12:31:05 +0000
+Message-ID: <101846.patch.8b71dfed9255@nixpkgs.nixlore.dev>
 In-Reply-To: <101846@nixpkgs.nixlore.dev>
 References: <101846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101846/commits/e0007b13832631ed1c258d8ff6b63a24dc8916ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101846/commits/8b71dfed9255c9f26f0decee4e2aa2633cbc24b7
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/rakudo/nqp.nix | 4 ++--
+ pkgs/development/interpreters/rakudo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/rakudo/nqp.nix b/pkgs/development/interpreters/rakudo/nqp.nix
-index 14d5f563fcd2..e200b59b61c3 100644
---- a/pkgs/development/interpreters/rakudo/nqp.nix
-+++ b/pkgs/development/interpreters/rakudo/nqp.nix
+diff --git a/pkgs/development/interpreters/rakudo/default.nix b/pkgs/development/interpreters/rakudo/default.nix
+index 94f01cd51dff..f06c51fce0d4 100644
+--- a/pkgs/development/interpreters/rakudo/default.nix
++++ b/pkgs/development/interpreters/rakudo/default.nix
 @@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "nqp";
+   pname = "rakudo";
 -  version = "2020.09";
 +  version = "2020.10";
  
    src = fetchurl {
-     url    = "https://github.com/raku/nqp/releases/download/${version}/nqp-${version}.tar.gz";
--    sha256 = "09kiy7r732yrh3nzdzdq9yki0jx2hamyqvrbahk4mlxmb6cl9qmh";
-+    sha256 = "0nb0vdycz2wrd5yspvps2wy7a21066csr18v786085qim347830h";
+     url    = "https://www.rakudo.org/dl/rakudo/rakudo-${version}.tar.gz";
+-    sha256 = "1izfwns7viwy0x9hnhx13j9w5qa97qpyxqk9cd8iax7i68z057m7";
++    sha256 = "0wvsinmpz8icd0409f8rg93mqdb5ml76m0vb4r26ngz237ph69dn";
    };
  
-   buildInputs = [ perl ];
+   buildInputs = [ icu zlib gmp perl ];
