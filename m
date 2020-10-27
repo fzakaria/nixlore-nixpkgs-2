@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] Add contributor information to release notes
-Date: Tue, 27 Oct 2020 03:31:52 +0000
-Message-ID: <101784.c716956341@nixpkgs.nixlore.dev>
-In-Reply-To: <101784@nixpkgs.nixlore.dev>
-References: <101784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.myfitnesspal: fix build
+Date: Tue, 27 Oct 2020 03:51:59 +0000
+Message-ID: <101760.c716962249@nixpkgs.nixlore.dev>
+In-Reply-To: <101760@nixpkgs.nixlore.dev>
+References: <101760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101784#issuecomment-716956341
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101760#issuecomment-716962249
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done in #101811
+Thanks for the fixes!
