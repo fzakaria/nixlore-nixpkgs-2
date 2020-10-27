@@ -1,100 +1,177 @@
 From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] iasl: replace with acpica-tools
-Date: Tue, 27 Oct 2020 05:51:31 +0000
-Message-ID: <101821.patch.891166199917@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] treewide: cleanup references to iasl (-> acpica-tools)
+Date: Tue, 27 Oct 2020 05:51:32 +0000
+Message-ID: <101821.patch.780bbe5bfd88@nixpkgs.nixlore.dev>
 In-Reply-To: <101821@nixpkgs.nixlore.dev>
 References: <101821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101821/commits/891166199917704bee61905353e2b2dd672bea0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101821/commits/780bbe5bfd880c55075ed4d7f08744a1a9669430
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are basically the same package, built from the same source, they
-just happen to build different targets.
-
-The closure size difference (~1-2MB) doesn't seem to make up for the
-added maintenance cost of having two packages.
 ---
- pkgs/development/compilers/iasl/default.nix | 30 ---------------------
- pkgs/tools/system/acpica-tools/default.nix  |  1 +
- pkgs/top-level/aliases.nix                  |  1 +
- pkgs/top-level/all-packages.nix             |  2 --
- 4 files changed, 2 insertions(+), 32 deletions(-)
- delete mode 100644 pkgs/development/compilers/iasl/default.nix
+ pkgs/applications/virtualization/OVMF/default.nix       | 4 ++--
+ pkgs/applications/virtualization/seabios/default.nix    | 4 ++--
+ pkgs/applications/virtualization/virtualbox/default.nix | 9 +++++----
+ pkgs/applications/virtualization/xen/generic.nix        | 4 ++--
+ pkgs/development/compilers/edk2/default.nix             | 1 -
+ pkgs/os-specific/linux/fwts/default.nix                 | 8 +++++---
+ pkgs/tools/misc/coreboot-utils/default.nix              | 4 ++--
+ 7 files changed, 18 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/compilers/iasl/default.nix b/pkgs/development/compilers/iasl/default.nix
-deleted file mode 100644
-index d68fba1d624c..000000000000
---- a/pkgs/development/compilers/iasl/default.nix
-+++ /dev/null
-@@ -1,30 +0,0 @@
--{stdenv, fetchurl, fetchpatch, bison, flex}:
--
--stdenv.mkDerivation rec {
--  pname = "iasl";
--  version = "20200110";
--
--  src = fetchurl {
--    url = "https://acpica.org/sites/acpica/files/acpica-unix-${version}.tar.gz";
--    sha256 = "1cb6aa6acrixmdzvj9vv4qs9lmlsbkd27pjlz14i1kq1x3xn0gwx";
--  };
--
--  NIX_CFLAGS_COMPILE = "-O3";
--
--  buildFlags = [ "iasl" ];
--
--  buildInputs = [ bison flex ];
--
--  installPhase =
--    ''
--      install -d $out/bin
--      install generate/unix/bin*/iasl $out/bin
--    '';
--
--  meta = {
--    description = "Intel ACPI Compiler";
--    homepage = "http://www.acpica.org/";
--    license = stdenv.lib.licenses.iasl;
--    platforms = stdenv.lib.platforms.unix;
--  };
--}
-diff --git a/pkgs/tools/system/acpica-tools/default.nix b/pkgs/tools/system/acpica-tools/default.nix
-index 7bfd6f64e66d..aff10629ed8c 100644
---- a/pkgs/tools/system/acpica-tools/default.nix
-+++ b/pkgs/tools/system/acpica-tools/default.nix
-@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
-     "acpiexec"
-     "acpihelp"
-     "acpixtract"
-+    "iasl"
-   ];
+diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
+index 6301182771fb..fd560f7d51bd 100644
+--- a/pkgs/applications/virtualization/OVMF/default.nix
++++ b/pkgs/applications/virtualization/OVMF/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, edk2, util-linux, nasm, iasl
++{ stdenv, lib, edk2, util-linux, nasm, acpica-tools
+ , csmSupport ? false, seabios ? null
+ , secureBoot ? false
+ }:
+@@ -24,7 +24,7 @@ edk2.mkDerivation projectDscPath {
  
-   nativeBuildInputs = [ bison flex ];
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 9187b127c93d..1b3da57f06f8 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -215,6 +215,7 @@ mapAliases ({
-   hicolor_icon_theme = hicolor-icon-theme; # added 2018-02-25
-   htmlTidy = html-tidy;  # added 2014-12-06
-   iana_etc = iana-etc;  # added 2017-03-08
-+  iasl = acpica-tools;  # added 2020-10-27
-   icedtea8_web = adoptopenjdk-icedtea-web; # added 2019-08-21
-   icedtea_web = adoptopenjdk-icedtea-web; # added 2019-08-21
-   idea = jetbrains; # added 2017-04-03
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6984ee0a757b..5bd18f962cf6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4696,8 +4696,6 @@ in
+   outputs = [ "out" "fd" ];
  
-   i-score = libsForQt514.callPackage ../applications/audio/i-score { };
+-  buildInputs = [ util-linux nasm iasl ];
++  buildInputs = [ util-linux nasm acpica-tools ];
  
--  iasl = callPackage ../development/compilers/iasl { };
--
-   iannix = libsForQt514.callPackage ../applications/audio/iannix { };
+   hardeningDisable = [ "format" "stackprotector" "pic" "fortify" ];
  
-   jamulus = libsForQt5.callPackage ../applications/audio/jamulus { };
+diff --git a/pkgs/applications/virtualization/seabios/default.nix b/pkgs/applications/virtualization/seabios/default.nix
+index cd03759045a0..eea02a641f38 100644
+--- a/pkgs/applications/virtualization/seabios/default.nix
++++ b/pkgs/applications/virtualization/seabios/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, iasl, python }:
++{ stdenv, fetchurl, acpica-tools, python }:
+ 
+ stdenv.mkDerivation rec {
+ 
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1zc1brgafbbf5hmdr1qc1p859cabpz73l8sklq83xa4sn9icqw7b";
+   };
+ 
+-  buildInputs = [ iasl python ];
++  buildInputs = [ acpica-tools python ];
+ 
+   hardeningDisable = [ "pic" "stackprotector" "fortify" ];
+ 
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index e80edf72677a..9785c5ab9936 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -1,8 +1,9 @@
+-{ config, stdenv, fetchurl, lib, iasl, dev86, pam, libxslt, libxml2, wrapQtAppsHook
++{ config, stdenv, fetchurl, lib, dev86, pam, libxslt, libxml2, wrapQtAppsHook
+ , libX11, xorgproto, libXext, libXcursor, libXmu, libIDL, SDL, libcap, libGL
+ , libpng, glib, lvm2, libXrandr, libXinerama, libopus, qtbase, qtx11extras
+ , qttools, qtsvg, qtwayland, pkgconfig, which, docbook_xsl, docbook_xml_dtd_43
+-, alsaLib, curl, libvpx, nettools, dbus, substituteAll, fetchpatch
++, alsaLib, curl, libvpx, nettools, dbus, acpica-tools, substituteAll
++, fetchpatch
+ # If open-watcom-bin is not passed, VirtualBox will fall back to use
+ # the shipped alternative sources (assembly).
+ , open-watcom-bin ? null
+@@ -25,7 +26,7 @@ let
+   # change the hashes in extpack.nix and guest-additions/default.nix as well manually.
+   version = "6.1.16";
+ 
+-  iasl' = iasl.overrideAttrs (old: rec {
++  acpica-tools' = acpica-tools.overrideAttrs (old: rec {
+     inherit (old) pname;
+     version = "20190108";
+     src = fetchurl {
+@@ -52,7 +53,7 @@ in stdenv.mkDerivation {
+   dontWrapQtApps = true;
+ 
+   buildInputs =
+-    [ iasl' dev86 libxslt libxml2 xorgproto libX11 libXext libXcursor libIDL
++    [ acpica-tools' dev86 libxslt libxml2 xorgproto libX11 libXext libXcursor libIDL
+       libcap glib lvm2 alsaLib curl libvpx pam makeself perl
+       libXmu libpng libopus python ]
+     ++ optional javaBindings jdk
+diff --git a/pkgs/applications/virtualization/xen/generic.nix b/pkgs/applications/virtualization/xen/generic.nix
+index 53f556e3f0d6..a4d01e7c3356 100644
+--- a/pkgs/applications/virtualization/xen/generic.nix
++++ b/pkgs/applications/virtualization/xen/generic.nix
+@@ -3,7 +3,7 @@ config:
+ 
+ # Xen
+ , bison, bzip2, checkpolicy, dev86, figlet, flex, gettext, glib
+-, iasl, libaio, libiconv, libuuid, ncurses, openssl, perl
++, acpica-tools, libaio, libiconv, libuuid, ncurses, openssl, perl
+ , python2Packages
+ # python2Packages.python
+ , xz, yajl, zlib
+@@ -58,7 +58,7 @@ stdenv.mkDerivation (rec {
+     cmake which
+ 
+     # Xen
+-    bison bzip2 checkpolicy dev86 figlet flex gettext glib iasl libaio
++    bison bzip2 checkpolicy dev86 figlet flex gettext glib acpica-tools libaio
+     libiconv libuuid ncurses openssl perl python2Packages.python xz yajl zlib
+ 
+     # oxenstored
+diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
+index 8a18b6306c27..59d0964745ea 100644
+--- a/pkgs/development/compilers/edk2/default.nix
++++ b/pkgs/development/compilers/edk2/default.nix
+@@ -5,7 +5,6 @@
+   fetchpatch,
+   libuuid,
+   python3,
+-  iasl,
+   bc,
+   clang_9,
+   llvmPackages_9,
+diff --git a/pkgs/os-specific/linux/fwts/default.nix b/pkgs/os-specific/linux/fwts/default.nix
+index 58d4bdbae855..1dbcbca94e5f 100644
+--- a/pkgs/os-specific/linux/fwts/default.nix
++++ b/pkgs/os-specific/linux/fwts/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchzip, autoreconfHook, pkgconfig, glib, libtool, pcre
+-, json_c, flex, bison, dtc, pciutils, dmidecode, iasl, libbsd }:
++, json_c, flex, bison, dtc, pciutils, dmidecode, acpica-tools, libbsd }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "fwts";
+@@ -12,12 +12,14 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig libtool ];
+-  buildInputs = [ glib pcre json_c flex bison dtc pciutils dmidecode iasl libbsd ];
++  buildInputs = [
++    glib pcre json_c flex bison dtc pciutils dmidecode acpica-tools libbsd
++  ];
+ 
+   postPatch = ''
+     substituteInPlace src/lib/include/fwts_binpaths.h --replace "/usr/bin/lspci"      "${pciutils}/bin/lspci"
+     substituteInPlace src/lib/include/fwts_binpaths.h --replace "/usr/sbin/dmidecode" "${dmidecode}/bin/dmidecode"
+-    substituteInPlace src/lib/include/fwts_binpaths.h --replace "/usr/bin/iasl"       "${iasl}/bin/iasl"
++    substituteInPlace src/lib/include/fwts_binpaths.h --replace "/usr/bin/iasl"       "${acpica-tools}/bin/iasl"
+   '';
+ 
+   enableParallelBuilding = true;
+diff --git a/pkgs/tools/misc/coreboot-utils/default.nix b/pkgs/tools/misc/coreboot-utils/default.nix
+index 39e2e041e326..2ec4e610539c 100644
+--- a/pkgs/tools/misc/coreboot-utils/default.nix
++++ b/pkgs/tools/misc/coreboot-utils/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, zlib, pciutils, coreutils, acpica-tools, iasl, makeWrapper, gnugrep, gnused, file, buildEnv }:
++{ stdenv, fetchurl, zlib, pciutils, coreutils, acpica-tools, makeWrapper, gnugrep, gnused, file, buildEnv }:
+ 
+ let
+   version = "4.12";
+@@ -90,7 +90,7 @@ let
+       dontBuild = true;
+       installPhase = "install -Dm755 acpidump-all $out/bin/acpidump-all";
+       postFixup = let 
+-        binPath = [ coreutils  acpica-tools iasl gnugrep  gnused  file ];
++        binPath = [ coreutils  acpica-tools acpica-tools gnugrep  gnused  file ];
+       in "wrapProgram $out/bin/acpidump-all --set PATH ${stdenv.lib.makeBinPath binPath}";
+     };
+   };
