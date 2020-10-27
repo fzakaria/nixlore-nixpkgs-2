@@ -1,27 +1,25 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knightos-genkfs: init at 1.3.2
-Date: Tue, 27 Oct 2020 16:06:24 +0000
-Message-ID: <99283.rc512824932@nixpkgs.nixlore.dev>
-In-Reply-To: <99283.rc506657765@nixpkgs.nixlore.dev>
-References: <99283@nixpkgs.nixlore.dev> <99283.rc506657765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shiori: harden service with systemd
+Date: Tue, 27 Oct 2020 16:44:00 +0000
+Message-ID: <99408.rc512854586@nixpkgs.nixlore.dev>
+In-Reply-To: <99408.rc512656309@nixpkgs.nixlore.dev>
+References: <99408@nixpkgs.nixlore.dev> <99408.rc512656309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99283#discussion_r512824932
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99408#discussion_r512854586
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/knightos/genkfs/default.nix b/pkgs/development/tools/knightos/genkfs/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    repo = "genkfs";
-> +    rev = version;
-> +    sha256 = "0f50idd2bb73b05qjmwlirjnhr1bp43zhrgy6z949ab9a7hgaydp";
-> +  };
+> diff --git a/nixos/modules/services/web-apps/shiori.nix b/nixos/modules/services/web-apps/shiori.nix
+> @@ -39,9 +39,57 @@ in {
+>  
+>        serviceConfig = {
+>          ExecStart = "${package}/bin/shiori serve --address '${address}' --port '${toString port}'";
 > +
-> +  nativeBuildInputs = [ cmake gcc ];
-> +
-> +  buildInputs = [ asciidoc libxslt.bin ];
+>          DynamicUser = true;
+> -        Environment = "SHIORI_DIR=/var/lib/shiori";
+> +        Environment = [ "SHIORI_DIR=/var/lib/shiori" ];
 
-It seems that `asciidoc-full` is a much heavier dependency than `asciidoc`, can't we use `asciidoc + libxslt` instead?
+I don't mind changing it. Out of curiosity though, is there an advantage to doing it this way, apart from allowing other modules to easily access it?
