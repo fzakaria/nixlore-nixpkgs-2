@@ -1,15 +1,22 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Preisschild" <Preisschild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.mirage-block: init at 2.0.1
-Date: Tue, 27 Oct 2020 19:03:25 +0000
-Message-ID: <101825.c717470336@nixpkgs.nixlore.dev>
-In-Reply-To: <101825@nixpkgs.nixlore.dev>
-References: <101825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jsonnet-bundler: init at 0.4.0
+Date: Tue, 27 Oct 2020 19:03:47 +0000
+Message-ID: <101865.rc512953859@nixpkgs.nixlore.dev>
+In-Reply-To: <101865.rc512939949@nixpkgs.nixlore.dev>
+References: <101865@nixpkgs.nixlore.dev> <101865.rc512939949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101825#issuecomment-717470336
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101865#discussion_r512953859
+X-GitHub-Login: Preisschild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -9834,4 +9834,10 @@
+>      github = "hloeffler";
+>      githubId = 6627191;
+>    };
+> +  preisschild = {
+
+Done. Thanks for the information, must have read over it.
