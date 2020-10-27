@@ -1,15 +1,20 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] doc: 20.09 release notes: remove duplicate service list entry
-Date: Tue, 27 Oct 2020 22:19:25 +0000
-Message-ID: <101880.merged.1603837165@nixpkgs.nixlore.dev>
-In-Reply-To: <101880@nixpkgs.nixlore.dev>
-References: <101880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pyosmium: 2.15.3 -> 3.0.1
+Date: Tue, 27 Oct 2020 22:22:01 +0000
+Message-ID: <101882.c717575274@nixpkgs.nixlore.dev>
+In-Reply-To: <101882@nixpkgs.nixlore.dev>
+References: <101882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101880
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101882#issuecomment-717575274
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as b6eefa48d8e10491e43c0c6155ac12b463f6fed3.
+Result of `nixpkgs-review pr 101882` [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python37Packages.pyosmium
+- python38Packages.pyosmium
