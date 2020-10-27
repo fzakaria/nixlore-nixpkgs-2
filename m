@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hostctl: init at 1.0.14
-Date: Tue, 27 Oct 2020 00:44:58 +0000
-Message-ID: <100048.rc512350902@nixpkgs.nixlore.dev>
-In-Reply-To: <100048.patch.b016ae02e6f5@nixpkgs.nixlore.dev>
-References: <100048@nixpkgs.nixlore.dev> <100048.patch.b016ae02e6f5@nixpkgs.nixlore.dev>
+Date: Tue, 27 Oct 2020 00:55:42 +0000
+Message-ID: <100048.rc512353786@nixpkgs.nixlore.dev>
+In-Reply-To: <100048.rc512350902@nixpkgs.nixlore.dev>
+References: <100048@nixpkgs.nixlore.dev> <100048.rc512350902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100048#discussion_r512350902
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100048#discussion_r512353786
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    installShellCompletion --cmd hostctl \
 
-This style still isn't able to be used yet as it's in `staging-next`.
-
-It was briefly on master due to a bad merge that included commits from `staging`/`staging-next`.
+Oh thank you! @zowoq &mdash; how much time can we expect to pass before this becomes available on master? &mdash; so I can put a mark in my calendar and rebase...
