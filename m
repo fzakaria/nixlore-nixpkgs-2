@@ -1,100 +1,53 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos/tests: add searx test
-Date: Tue, 27 Oct 2020 13:03:25 +0000
-Message-ID: <101849.patch.b7ca2d144893@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] searx: make package friendly towards nginx/uWSGI
+Date: Tue, 27 Oct 2020 13:03:26 +0000
+Message-ID: <101849.patch.92d55d57ebb3@nixpkgs.nixlore.dev>
 In-Reply-To: <101849@nixpkgs.nixlore.dev>
 References: <101849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101849/commits/b7ca2d144893b44fa5baacfdcf019682070d72a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101849/commits/92d55d57ebb3a186ea23b66f3587a36bee662785
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Link the /static directory to make it easier to serve
+- Export searx module for use in uWSGI (just import the module)
 ---
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/searx.nix     | 62 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 63 insertions(+)
- create mode 100644 nixos/tests/searx.nix
+ pkgs/servers/web-apps/searx/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index d53c6f6511e3..7d83b952f948 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -342,6 +342,7 @@ in
-   sbt-extras = handleTest ./sbt-extras.nix {};
-   scala = handleTest ./scala.nix {};
-   sddm = handleTest ./sddm.nix {};
-+  searx = handleTest ./searx.nix {};
-   service-runner = handleTest ./service-runner.nix {};
-   shadow = handleTest ./shadow.nix {};
-   shadowsocks = handleTest ./shadowsocks {};
-diff --git a/nixos/tests/searx.nix b/nixos/tests/searx.nix
-new file mode 100644
-index 000000000000..128c2a9381b2
---- /dev/null
-+++ b/nixos/tests/searx.nix
-@@ -0,0 +1,62 @@
-+import ./make-test-python.nix ({ pkgs, ...} :
+diff --git a/pkgs/servers/web-apps/searx/default.nix b/pkgs/servers/web-apps/searx/default.nix
+index b56e430d9951..e83ea892529f 100644
+--- a/pkgs/servers/web-apps/searx/default.nix
++++ b/pkgs/servers/web-apps/searx/default.nix
+@@ -1,8 +1,8 @@
+-{ lib, python3Packages, fetchFromGitHub, fetchpatch }:
++{ lib, python3, python3Packages, fetchFromGitHub, fetchpatch }:
+ 
+ with python3Packages;
+ 
+-buildPythonApplication rec {
++toPythonModule (buildPythonApplication rec {
+   pname = "searx";
+   version = "0.17.0";
+ 
+@@ -34,10 +34,16 @@ buildPythonApplication rec {
+     rm tests/test_robot.py # A variable that is imported is commented out
+   '';
+ 
++  postInstall = ''
++    # Create a symlink for easier access to static data
++    mkdir -p $out/share
++    ln -s ../${python3.sitePackages}/searx/static $out/share/
++  '';
 +
-+{
-+  name = "searx";
-+  meta = with pkgs.stdenv.lib.maintainers; {
-+    maintainers = [ rnhmjoj ];
-+  };
-+
-+  machine = { ... }: {
-+    imports = [ ../modules/profiles/minimal.nix ];
-+
-+    services.searx = {
-+      enable = true;
-+      environmentFile = pkgs.writeText "secrets" ''
-+        WOLFRAM_API_KEY  = sometoken
-+        SEARX_SECRET_KEY = somesecret
-+      '';
-+
-+      settings.server =
-+        { port = 8080;
-+          bind_address = "0.0.0.0";
-+          secret_key = "@SEARX_SECRET_KEY@";
-+        };
-+
-+      settings.engines = {
-+        wolframalpha =
-+          { api_key = "@WOLFRAM_API_KEY@";
-+            engine = "wolframalpha_api";
-+          };
-+        startpage.shortcut = "start";
-+      };
-+
-+    };
-+  };
-+
-+  testScript =
-+    ''
-+      start_all()
-+
-+      with subtest("Settings have been merged"):
-+          machine.wait_for_unit("searx")
-+          output = machine.succeed(
-+              "${pkgs.yq-go}/bin/yq r /var/lib/searx/settings.yml"
-+              " 'engines.(name==startpage).shortcut'"
-+          ).strip()
-+          assert output == "start", "Settings not merged"
-+
-+      with subtest("Environment variables have been substituted"):
-+          machine.succeed("grep -q somesecret /var/lib/searx/settings.yml")
-+          machine.succeed("grep -q sometoken /var/lib/searx/settings.yml")
-+
-+      with subtest("Searx service is running"):
-+          machine.wait_for_open_port(8080)
-+          machine.succeed(
-+              "${pkgs.curl}/bin/curl --fail http://localhost:8080"
-+          )
-+
-+      machine.copy_from_vm("/var/lib/searx/settings.yml")
-+      machine.shutdown()
-+    '';
+   meta = with lib; {
+     homepage = "https://github.com/asciimoo/searx";
+     description = "A privacy-respecting, hackable metasearch engine";
+     license = licenses.agpl3Plus;
+     maintainers = with maintainers; [ matejc fpletz globin danielfullmer ];
+   };
+-}
 +})
-+
