@@ -1,17 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "arapov" <arapov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] wrap neovim but without its configuration file
-Date: Tue, 27 Oct 2020 07:19:24 +0000
-Message-ID: <101265.c717041913@nixpkgs.nixlore.dev>
-In-Reply-To: <101265@nixpkgs.nixlore.dev>
-References: <101265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] uboot: init (firmwareOdroidC2/C4, ubootOdroidC4) Hardkernel's Odroid C4 and Odroid C2 board support, drop Armbian dependency
+Date: Tue, 27 Oct 2020 08:48:26 +0000
+Message-ID: <101454.c717084931@nixpkgs.nixlore.dev>
+In-Reply-To: <101454@nixpkgs.nixlore.dev>
+References: <101454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101265#issuecomment-717041913
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101454#issuecomment-717084931
+X-GitHub-Login: arapov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haven't done a full review or a test, but I am on the imperative side of these kind of configurations, so my nix Neovim config is not that complicated:
-
-https://gitlab.com/doronbehar/nixos-configs/blob/90c39b8705f8f1eca8b02dec5b0694564e98a0dd/shell-programs.nix#L189-242
+FYI, discussion for the possible eMMC fix: https://groups.io/g/u-boot-amlogic/topic/meson_gxbb_regression_since/77816805
+@lopsided98, thanks for comments, I should have a time next week to address all the notes.
