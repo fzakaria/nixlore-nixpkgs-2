@@ -1,31 +1,36 @@
-From: "Timothy Stott" <stott.timothy@gmail.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _1password-gui: add timstott as maintainer
-Date: Tue, 27 Oct 2020 08:56:45 +0000
-Message-ID: <101832.patch.e84fc8f64ce9@nixpkgs.nixlore.dev>
-In-Reply-To: <101832@nixpkgs.nixlore.dev>
-References: <101832@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_stdenv/check-meta:_add_hint_to_NIXPKGS=5FALLOW=5F*_?= =?utf-8?q?for_unfree/broken/=E2=80=A6?=
+Date: Tue, 27 Oct 2020 09:07:12 +0000
+Message-ID: <101833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101832/commits/e84fc8f64ce9f44094cb5fde6c8980d863cb1ec5
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101833
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/1password-gui/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+A (slightly) different approach to https://github.com/NixOS/nixpkgs/pull/81990/files and more in line with https://github.com/NixOS/nixpkgs/pull/90031
 
-diff --git a/pkgs/tools/security/1password-gui/default.nix b/pkgs/tools/security/1password-gui/default.nix
-index 7d52311b398e..c3d406ce3aad 100644
---- a/pkgs/tools/security/1password-gui/default.nix
-+++ b/pkgs/tools/security/1password-gui/default.nix
-@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = "https://1password.com/";
-     license = licenses.unfree;
--    maintainers = with maintainers; [ danieldk ];
-+    maintainers = with maintainers; [ danieldk timstott ];
-     platforms = [ "x86_64-linux" ];
-   };
- }
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/pull/90031
+Closes https://github.com/NixOS/nixpkgs/pull/81990
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS (via building a marked package)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101833
+base-commit: 39e62d5d6e26668a818fdbdae46c4f571447f4e5
