@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: 0.6.0 -> 0.8.4
-Date: Tue, 27 Oct 2020 05:26:26 +0000
-Message-ID: <100514.merged.1603776386@nixpkgs.nixlore.dev>
-In-Reply-To: <100514@nixpkgs.nixlore.dev>
-References: <100514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yle-dl: 2.31 -> 20200807
+Date: Tue, 27 Oct 2020 09:39:09 +0000
+Message-ID: <100191.c717114133@nixpkgs.nixlore.dev>
+In-Reply-To: <100191@nixpkgs.nixlore.dev>
+References: <100191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100514
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100191#issuecomment-717114133
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0fb9cccc93962336d9f0ab4c56baf72fac61859.
+[20201022](https://github.com/aajanki/yle-dl/releases/tag/20201022) is out.
