@@ -1,27 +1,32 @@
-From: "Preisschild" <Preisschild@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jsonnet-bundler: init at 0.4.0
-Date: Tue, 27 Oct 2020 19:05:18 +0000
-Message-ID: <101865.rc512954757@nixpkgs.nixlore.dev>
-In-Reply-To: <101865.rc512940131@nixpkgs.nixlore.dev>
-References: <101865@nixpkgs.nixlore.dev> <101865.rc512940131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fasmg: init at j27m
+Date: Tue, 27 Oct 2020 19:06:15 +0000
+Message-ID: <101868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101865#discussion_r512954757
-X-GitHub-Login: Preisschild
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101868
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/jsonnet-bundler/default.nix b/pkgs/development/tools/jsonnet-bundler/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    repo = "jsonnet-bundler";
-> +    rev = "v${version}";
-> +    sha256 = "0pk6nf8r0wy7lnsnzyjd3vgq4b2kb3zl0xxn01ahpaqgmwpzajlk";
-> +  };
-> +
-> +  vendorSha256 = "1h1d32zi1pfb7spprsacxg8ygrigswqqngrc8gsdzn1xbldphl5g";
-> +
-> +  doCheck = false;
+###### Motivation for this change
+Package fasmg to eventually package the CE C Toolchain
 
-Ah thanks for the reminder, tests are working and are enabled now.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101868
+base-commit: 3d4e98ea6e901e6235b1ce61d4c1f8c6258352bf
