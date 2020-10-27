@@ -1,28 +1,30 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/searx: declarative configuration
-Date: Tue, 27 Oct 2020 13:24:10 +0000
-Message-ID: <101849.rc512687155@nixpkgs.nixlore.dev>
-In-Reply-To: <101849.rc512681270@nixpkgs.nixlore.dev>
-References: <101849@nixpkgs.nixlore.dev> <101849.rc512681270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ngt: 1.8.4 -> 1.12.3-alpha
+Date: Tue, 27 Oct 2020 13:24:49 +0000
+Message-ID: <101790.rc512687651@nixpkgs.nixlore.dev>
+In-Reply-To: <101790.patch.4c2ad5254b85@nixpkgs.nixlore.dev>
+References: <101790@nixpkgs.nixlore.dev> <101790.patch.4c2ad5254b85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101849#discussion_r512687155
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101790#discussion_r512687651
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/searx.nix b/nixos/modules/services/networking/searx.nix
-> @@ -3,32 +3,110 @@
-> [...]
-> +
-> +    # write NixOS settings
-> +    cat <<'EOF' > settings.yml
-> +      ${generators.toYAML { } cfg.settings}
-> +    EOF
-> +
-> +    # merge the two files
-> +    ${pkgs.yq-go}/bin/yq m -P -i settings.yml "$default"
+> diff --git a/pkgs/development/libraries/ngt/default.nix b/pkgs/development/libraries/ngt/default.nix
+> @@ -1,20 +1,24 @@
+> -{ stdenv, fetchFromGitHub, cmake }:
+> +{ stdenv, fetchFromGitHub, cmake, openmpi, enableAVX ? true }:
+>  stdenv.mkDerivation rec {
+>    pname = "NGT";
+> -  version = "v1.8.4";
+> +  version = "v1.12.3-alpha";
+>    nativeBuildInputs = [ cmake ];
+>    src = fetchFromGitHub {
 
-I asked that myself, but surprisingly it's working as expected. In particular, it's merging the `engine` list like a set.
-For example, I'm redefining the API keys for a bunch of engines and the result is applying the changes but keeping every other property.
+```suggestion
+  nativeBuildInputs = [ cmake ];
+
+  src = fetchFromGitHub {
+```
