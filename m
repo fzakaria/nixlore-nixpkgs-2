@@ -1,15 +1,17 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Mon, 26 Oct 2020 23:40:51 +0000
-Message-ID: <100655.c716884458@nixpkgs.nixlore.dev>
-In-Reply-To: <100655@nixpkgs.nixlore.dev>
-References: <100655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-lib: Create flipped version of haskell-lib
+Date: Tue, 27 Oct 2020 02:31:45 +0000
+Message-ID: <100732.c716938355@nixpkgs.nixlore.dev>
+In-Reply-To: <100732@nixpkgs.nixlore.dev>
+References: <100732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-716884458
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100732#issuecomment-716938355
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, nevermind, it is possible since `/nix/store/...-glibc-.../etc` already exists: it only has a file named `rpc`. You wouldn't need what I described.
+I've just noticed that `checkUnusedPackages` already has the `drv` parameter last! (doesn't work of course, because packunused is broken ...)
+
+Edit: and `generateOptparseApplicativeCompletion`
