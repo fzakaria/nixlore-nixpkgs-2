@@ -1,23 +1,25 @@
-From: "jdelStrother" <jdelStrother@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Generate autocompletion database for awscli2
-Date: Tue, 27 Oct 2020 17:33:02 +0000
-Message-ID: <101861.rc512890940@nixpkgs.nixlore.dev>
-In-Reply-To: <101861.rc512842134@nixpkgs.nixlore.dev>
-References: <101861@nixpkgs.nixlore.dev> <101861.rc512842134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add package wmderland
+Date: Tue, 27 Oct 2020 17:34:49 +0000
+Message-ID: <101852.rc512892430@nixpkgs.nixlore.dev>
+In-Reply-To: <101852.patch.b248510454fb@nixpkgs.nixlore.dev>
+References: <101852@nixpkgs.nixlore.dev> <101852.patch.b248510454fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101861#discussion_r512890940
-X-GitHub-Login: jdelStrother
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101852#discussion_r512892430
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-> @@ -72,6 +72,8 @@ with py.pkgs; buildPythonApplication rec {
->      mkdir -p $out/share/zsh/site-functions
->      mv $out/bin/aws_zsh_completer.sh $out/share/zsh/site-functions
->      rm $out/bin/aws.cmd
-> +    PYTHONPATH=${src}:$PYTHONPATH
-> +    ${src}/scripts/gen-ac-index --index-location $out/lib/python3.8/site-packages/awscli/data/ac.index
+> diff --git a/pkgs/applications/window-managers/wmderland/default.nix b/pkgs/applications/window-managers/wmderland/default.nix
+> @@ -0,0 +1,34 @@
+> +{ stdenv, fetchFromGitHub, cmake, libX11, xorgproto }:
+> +
+> +with stdenv.lib;
+> +
+> +stdenv.mkDerivation {
+> +  pname = "wmderland";
+> +  version = "2020-07-17";
 
-Thanks, I thought there was probably a better way of doing that.
+Is there any reasons why not using latest release 1.0.4?
