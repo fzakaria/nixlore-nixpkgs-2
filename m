@@ -1,56 +1,30 @@
-From: "glittershark" <glittershark@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: 0.3.10 -> 0.3.12
-Date: Tue, 27 Oct 2020 19:40:11 +0000
-Message-ID: <101780.c717489762@nixpkgs.nixlore.dev>
-In-Reply-To: <101780@nixpkgs.nixlore.dev>
-References: <101780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jsonnet-bundler: init at 0.4.0
+Date: Tue, 27 Oct 2020 19:40:34 +0000
+Message-ID: <101865.rc512978909@nixpkgs.nixlore.dev>
+In-Reply-To: <101865.patch.09edea6af900@nixpkgs.nixlore.dev>
+References: <101865@nixpkgs.nixlore.dev> <101865.patch.09edea6af900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101780#issuecomment-717489762
-X-GitHub-Login: glittershark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101865#discussion_r512978909
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can confirm that `python3Packages.numpy` builds fine on my machine:
+> diff --git a/pkgs/development/tools/jsonnet-bundler/default.nix b/pkgs/development/tools/jsonnet-bundler/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  doCheck = true;
+> +
+> +  subPackages = [ "cmd/jb" ];
+> +
+> +  buildFlagsArray = [ "-ldflags=-s -w -X main.Version=${version}" ];
+> +
+> +  meta = with lib; {
+> +    description = "A jsonnet package manager.";
+
+```suggestion
+    description = "A jsonnet package manager";
 ```
-❯ lscpu
-Architecture:                    x86_64
-CPU op-mode(s):                  32-bit, 64-bit
-Byte Order:                      Little Endian
-Address sizes:                   39 bits physical, 48 bits virtual
-CPU(s):                          12
-On-line CPU(s) list:             0-11
-Thread(s) per core:              2
-Core(s) per socket:              6
-Socket(s):                       1
-NUMA node(s):                    1
-Vendor ID:                       GenuineIntel
-CPU family:                      6
-Model:                           158
-Model name:                      Intel(R) Core(TM) i9-8950HK CPU @ 2.90GHz
-Stepping:                        10
-CPU MHz:                         3459.563
-CPU max MHz:                     4800.0000
-CPU min MHz:                     800.0000
-BogoMIPS:                        5799.77
-Virtualization:                  VT-x
-L1d cache:                       192 KiB
-L1i cache:                       192 KiB
-L2 cache:                        1.5 MiB
-L3 cache:                        12 MiB
-NUMA node0 CPU(s):               0-11
-Vulnerability Itlb multihit:     KVM: Mitigation: Split huge pages
-Vulnerability L1tf:              Mitigation; PTE Inversion; VMX conditional cache flushes, SMT vulnerable
-Vulnerability Mds:               Mitigation; Clear CPU buffers; SMT vulnerable
-Vulnerability Meltdown:          Mitigation; PTI
-Vulnerability Spec store bypass: Mitigation; Speculative Store Bypass disabled via prctl and seccomp
-Vulnerability Spectre v1:        Mitigation; usercopy/swapgs barriers and __user pointer sanitization
-Vulnerability Spectre v2:        Mitigation; Full generic retpoline, IBPB conditional, IBRS_FW, STIBP conditional, RSB filling
-Vulnerability Srbds:             Mitigation; Microcode
-Vulnerability Tsx async abort:   Mitigation; Clear CPU buffers; SMT vulnerable
-Flags:                           fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtop
-                                 ology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm a
-                                 bm 3dnowprefetch cpuid_fault epb invpcid_single pti ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx rdseed adx smap clflush
-                                 opt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp md_clear flush_l1d
-```
+`meta.description` should not have a period at the end, see [contributing guide](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
