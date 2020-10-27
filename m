@@ -1,15 +1,29 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: 0.3.10 -> 0.3.12
-Date: Tue, 27 Oct 2020 20:46:38 +0000
-Message-ID: <101780.c717528942@nixpkgs.nixlore.dev>
-In-Reply-To: <101780@nixpkgs.nixlore.dev>
-References: <101780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update
+Date: Tue, 27 Oct 2020 20:50:53 +0000
+Message-ID: <101872.rc513021450@nixpkgs.nixlore.dev>
+In-Reply-To: <101872.patch.3642b63c1546@nixpkgs.nixlore.dev>
+References: <101872@nixpkgs.nixlore.dev> <101872.patch.3642b63c1546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101780#issuecomment-717528942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101872#discussion_r513021450
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-interesting, not sure why mine just segfaults
+> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+> @@ -265,6 +265,20 @@ To add a new plugin, run `./update.py --add "[owner]/[name]"`. **NOTE**: This sc
+>  
+>  Finally, there are some plugins that are also packaged in nodePackages because they have Javascript-related build steps, such as running webpack. Those plugins are not listed in `vim-plugin-names` or managed by `update.py` at all, and are included separately in `overrides.nix`. Currently, all these plugins are related to the `coc.nvim` ecosystem of Language Server Protocol integration with vim/neovim.
+>  
+> +## Updating plugins in nixpkgs
+> +
+> +Run the update script with a GitHub API token that has at least `public_repo` access. Running the script without the token is likely to result in rate-limiting (429 errors).
+> +
+
+maybe add a link to generating an api key should also be done
+```suggestion
+
+For steps on creating an API token, please refer to [GitHubs token documentation](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token)
+```
