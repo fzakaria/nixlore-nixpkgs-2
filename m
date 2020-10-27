@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.48.1 -> 0.49.0
-Date: Tue, 27 Oct 2020 13:36:06 +0000
-Message-ID: <101746.c717248163@nixpkgs.nixlore.dev>
-In-Reply-To: <101746@nixpkgs.nixlore.dev>
-References: <101746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xkeyboard-config: 2.27 -> 2.31
+Date: Tue, 27 Oct 2020 14:10:40 +0000
+Message-ID: <101695.c717270776@nixpkgs.nixlore.dev>
+In-Reply-To: <101695@nixpkgs.nixlore.dev>
+References: <101695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101746#issuecomment-717248163
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101695#issuecomment-717270776
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/264
+fantastic, that fixed it for me.
