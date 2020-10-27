@@ -1,23 +1,27 @@
-From: "adelbertc" <adelbertc@users.noreply.github.com>
+From: "zopieux" <zopieux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tvm: init at 0.7.0
-Date: Tue, 27 Oct 2020 22:44:07 +0000
-Message-ID: <101728.rc513076454@nixpkgs.nixlore.dev>
-In-Reply-To: <101728.rc512827136@nixpkgs.nixlore.dev>
-References: <101728@nixpkgs.nixlore.dev> <101728.rc512827136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycmarkgfm: init at v1.0.1
+Date: Tue, 27 Oct 2020 22:49:04 +0000
+Message-ID: <101672.rc513078172@nixpkgs.nixlore.dev>
+In-Reply-To: <101672.rc511866267@nixpkgs.nixlore.dev>
+References: <101672@nixpkgs.nixlore.dev> <101672.rc511866267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101728#discussion_r513076454
-X-GitHub-Login: adelbertc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101672#discussion_r513078172
+X-GitHub-Login: zopieux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/tvm/default.nix b/pkgs/development/compilers/tvm/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, fetchgit, cmake, git }:
-> +stdenv.mkDerivation rec {
-> +  pname = "tvm";
-> +  version = "0.7.0";
-> +  src = fetchgit {
+> diff --git a/pkgs/development/python-modules/pycmarkgfm/default.nix b/pkgs/development/python-modules/pycmarkgfm/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  checkPhase = ''
+> +    pytest
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/zopieux/pycmarkgfm";
+> +    description = "Bindings to GitHub's Flavored Markdown (cmark-gfm), with enhanced support for task lists";
+> +    license = licenses.gpl3Plus;
 
-Fair enough, done!
+While being a Python module, this package includes a native library that explicitly doesn't build on Windows. Added linux and darwin as per [this manual example](https://nixos.org/manual/nixpkgs/stable/#ssec-go-modules). Please reopen if needed.
