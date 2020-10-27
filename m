@@ -1,15 +1,19 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-appservice-slack: 1.4.0 -> 1.6.1
-Date: Mon, 26 Oct 2020 22:26:46 +0000
-Message-ID: <97598.c716857879@nixpkgs.nixlore.dev>
-In-Reply-To: <97598@nixpkgs.nixlore.dev>
-References: <97598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deno: 1.3.3 -> 1.4.0 -> 1.5.0
+Date: Tue, 27 Oct 2020 20:16:08 +0000
+Message-ID: <97975.c717512861@nixpkgs.nixlore.dev>
+In-Reply-To: <97975@nixpkgs.nixlore.dev>
+References: <97975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97598#issuecomment-716857879
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97975#issuecomment-717512861
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build matrix-appservice-slack
+Result of `nixpkgs-review pr 97975` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- deno
