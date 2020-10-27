@@ -1,28 +1,33 @@
-From: "wkral" <wkral@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: 0.23.1 -> 0.24.0
-Date: Tue, 27 Oct 2020 21:20:07 +0000
-Message-ID: <101858.c717546890@nixpkgs.nixlore.dev>
-In-Reply-To: <101858@nixpkgs.nixlore.dev>
-References: <101858@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_cloudcompare:_2.11.0_=E2=86=92_2.11.2?=
+Date: Tue, 27 Oct 2020 21:23:13 +0000
+Message-ID: <101879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101858#issuecomment-717546890
-X-GitHub-Login: wkral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101879
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 101858` [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+* [Changelog](https://github.com/CloudCompare/CloudCompare/blob/master/CHANGELOG.md)
+* Replace `-DCOMPILE_CC_CORE_LIB_WITH_TBB=ON` with `-DCCCORELIB_USE_TBB=ON`
+* Remove outdated comments
 
-  10 packages built:
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- fontpreview
-- fzf
-- fzf-zsh
-- haskellPackages.neuron
-- navi
-- neuron-notes
-- vimPlugins.fzf-vim
-- vimPlugins.fzfWrapper
-- xmloscopy
-- zoxide
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101879
+base-commit: 838545299451391bf5b52edfbb795ae7242e263a
