@@ -1,33 +1,42 @@
-From: "kinnala" <kinnala@users.noreply.github.com>
+From: "Tom Gustafsson" <tom.gustafsson@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] odafileconverter: 21.7.0.0 -> 21.11.0.0
-Date: Tue, 27 Oct 2020 12:59:45 +0000
-Message-ID: <101848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Bump up version and update url
+Date: Tue, 27 Oct 2020 12:59:46 +0000
+Message-ID: <101848.patch.ca36a4a15f54@nixpkgs.nixlore.dev>
+In-Reply-To: <101848@nixpkgs.nixlore.dev>
+References: <101848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101848/commits/ca36a4a15f54bd2a239cfd5c7cbb9a2fb4be0715
 X-GitHub-Login: kinnala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The current url is broken. Found the new url from https://www.opendesign.com/guestfiles/oda_file_converter. I built the new version successfully and converted some `dwg` files to `dxf` format.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101848
-base-commit: 8a1fdce8d3482b60ac13678a8eab838777b51549
+ pkgs/applications/graphics/odafileconverter/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/graphics/odafileconverter/default.nix b/pkgs/applications/graphics/odafileconverter/default.nix
+index 0378c4db13b6..c55e1a638ff9 100644
+--- a/pkgs/applications/graphics/odafileconverter/default.nix
++++ b/pkgs/applications/graphics/odafileconverter/default.nix
+@@ -4,7 +4,7 @@ let
+   # To obtain the version you will need to run the following command:
+   #
+   # dpkg-deb -I ${odafileconverter.src} | grep Version
+-  version = "21.7.0.0";
++  version = "21.9.0.0";
+   rpath = "$ORIGIN:${lib.makeLibraryPath [ stdenv.cc.cc qtbase ]}";
+ 
+ in mkDerivation {
+@@ -14,8 +14,8 @@ in mkDerivation {
+ 
+   src = fetchurl {
+     # NB: this URL is not stable (i.e. the underlying file and the corresponding version will change over time)
+-    url = "https://download.opendesign.com/guestfiles/ODAFileConverter/ODAFileConverter_QT5_lnxX64_7.2dll.deb";
+-    sha256 = "0sa21nnwzqb6g7gl0z43smqgcd9h3xipj3cq2cl7ybfh3cvcxfi9";
++    url = "https://download.opendesign.com/guestfiles/Demo/ODAFileConverter_QT5_lnxX64_7.2dll_21.9.deb";
++    sha256 = "571f59bb1c340025df4742eaf9bd80d277e631fdfe622f81a44ae0c61b59672d";
+   };
+ 
+   unpackPhase = ''
