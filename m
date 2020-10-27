@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby: make the build reproducible
-Date: Tue, 27 Oct 2020 13:19:19 +0000
-Message-ID: <101655.c717237378@nixpkgs.nixlore.dev>
-In-Reply-To: <101655@nixpkgs.nixlore.dev>
-References: <101655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.48.1 -> 0.49.0
+Date: Tue, 27 Oct 2020 13:36:06 +0000
+Message-ID: <101746.c717248163@nixpkgs.nixlore.dev>
+In-Reply-To: <101746@nixpkgs.nixlore.dev>
+References: <101746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101655#issuecomment-717237378
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101746#issuecomment-717248163
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since the rebuild is fairly large I will rebase this on staging
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/264
