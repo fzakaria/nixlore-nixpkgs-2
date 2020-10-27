@@ -1,32 +1,21 @@
-From: "leo60228" <leo@60228.dev>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] latte-dock: build with libsForQt514
-Date: Tue, 27 Oct 2020 15:03:00 +0000
-Message-ID: <101857.patch.812c6b2cdc58@nixpkgs.nixlore.dev>
-In-Reply-To: <101857@nixpkgs.nixlore.dev>
-References: <101857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trezor: make udev rules dependency linux-only
+Date: Tue, 27 Oct 2020 15:03:34 +0000
+Message-ID: <101847.c717306787@nixpkgs.nixlore.dev>
+In-Reply-To: <101847@nixpkgs.nixlore.dev>
+References: <101847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101857/commits/812c6b2cdc58327df8d3cd7c19c574e25053e637
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101847#issuecomment-717306787
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #101756
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> @SuperSandro2000 I think this package has no C/C++ sources, it's probably coming from a dependency - perhaps python3Packages.protobuf? 
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7997136ffb2a..524c111bd6c6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25897,7 +25897,7 @@ in
- 
-   redshift-plasma-applet = libsForQt5.callPackage ../applications/misc/redshift-plasma-applet { };
- 
--  latte-dock = libsForQt5.callPackage ../applications/misc/latte-dock { };
-+  latte-dock = libsForQt514.callPackage ../applications/misc/latte-dock { };
- 
-   gnome-themes-extra = gnome3.gnome-themes-extra;
- 
+That sounds reasonable. I don't think it is a good idea to disable that flag for every package. We should probably disable it if clang is used on darwin.
+
+> That said I haven't actually tested this on darwin and will be grateful for any feedback.
+
+I can't fully test it cause I don't own the hardware.
