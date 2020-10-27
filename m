@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "adelbertc" <adelbertc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tvm: init at 0.7.0
-Date: Tue, 27 Oct 2020 23:04:47 +0000
-Message-ID: <101728.rc513083718@nixpkgs.nixlore.dev>
+Date: Tue, 27 Oct 2020 23:37:31 +0000
+Message-ID: <101728.rc513094416@nixpkgs.nixlore.dev>
 In-Reply-To: <101728.rc512873745@nixpkgs.nixlore.dev>
 References: <101728@nixpkgs.nixlore.dev> <101728.rc512873745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101728#discussion_r513083718
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101728#discussion_r513094416
+X-GitHub-Login: adelbertc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +  nativeBuildInputs = [ cmake git ];
 
-Yes, it tries to get comit hash to embed it into binary (https://github.com/apache/incubator-tvm/pull/6280). But even `git` command is available, it will not work, since by default `fetchgit` removes `.git/` folder after cloning repo.
+Ahh I didn't know about the `.git/` bit, fixed!
