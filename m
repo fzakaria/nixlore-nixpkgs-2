@@ -1,15 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Convert remaining python2 applications over to python3
-Date: Wed, 28 Oct 2020 22:29:02 +0000
-Message-ID: <101964.c718245166@nixpkgs.nixlore.dev>
-In-Reply-To: <101964@nixpkgs.nixlore.dev>
-References: <101964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tdlib: 1.6.0 -> 1.6.9
+Date: Wed, 28 Oct 2020 22:32:32 +0000
+Message-ID: <101948.rc513801114@nixpkgs.nixlore.dev>
+In-Reply-To: <101948.patch.2a184865c54d@nixpkgs.nixlore.dev>
+References: <101948@nixpkgs.nixlore.dev> <101948.patch.2a184865c54d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101964#issuecomment-718245166
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101948#discussion_r513801114
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not entirely sure. It could be that some library they use, uses python2 to do something like generate docs. So they aren't directly using python2 packages.
+> diff --git a/pkgs/development/libraries/tdlib/default.nix b/pkgs/development/libraries/tdlib/default.nix
+> @@ -1,14 +1,20 @@
+>  { fetchFromGitHub, gperf, openssl, readline, zlib, cmake, stdenv }:
+>  
+>  stdenv.mkDerivation rec {
+> -  version = "1.6.0";
+> +  version = "1.6.9";
+
+Since there is no tag and https://github.com/tdlib/td/commit/32f2338bd199dd06a1b4b5f1ad14f2d4f2868f01 is just a random commit
+```suggestion
+  version = "unstable-2020-10-25";
+```
