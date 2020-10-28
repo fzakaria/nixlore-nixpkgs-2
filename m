@@ -1,32 +1,39 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aptly: 1.3.0 -> 1.4.0
-Date: Wed, 28 Oct 2020 18:06:57 +0000
-Message-ID: <101959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aptly: 1.3.0 -> 1.4.0
+Date: Wed, 28 Oct 2020 18:06:58 +0000
+Message-ID: <101959.patch.f29b4e60efa9@nixpkgs.nixlore.dev>
+In-Reply-To: <101959@nixpkgs.nixlore.dev>
+References: <101959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101959/commits/f29b4e60efa95f48a7aca7dacbc2c28c53f781a8
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/aptly-dev/aptly/releases/tag/v1.4.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101959
-base-commit: 05f6de94cf6c918ca1b573da2cb3dcc79851b64e
+ pkgs/tools/misc/aptly/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/aptly/default.nix b/pkgs/tools/misc/aptly/default.nix
+index 3c97c1684290..6af3238dbd77 100644
+--- a/pkgs/tools/misc/aptly/default.nix
++++ b/pkgs/tools/misc/aptly/default.nix
+@@ -2,14 +2,14 @@
+ 
+ let
+ 
+-  version = "1.3.0";
++  version = "1.4.0";
+   rev = "v${version}";
+ 
+   aptlySrc = fetchFromGitHub {
+     inherit rev;
+     owner = "aptly-dev";
+     repo = "aptly";
+-    sha256 = "032gw8qkxcgc0jyrvzqh7jkbmk4k0gf7j74hyhclfnjmd9548f5l";
++    sha256 = "06cq761r3bxybb9xn58jii0ggp79mcp3810z1r2z3xcvplwhwnhy";
+   };
+ 
+   aptlyCompletionSrc = fetchFromGitHub {
