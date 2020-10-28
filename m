@@ -1,29 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audiowaveform: init at 1.4.2
-Date: Wed, 28 Oct 2020 16:14:49 +0000
-Message-ID: <101947.rc513576315@nixpkgs.nixlore.dev>
-In-Reply-To: <101947.patch.0823dcedc3d7@nixpkgs.nixlore.dev>
-References: <101947@nixpkgs.nixlore.dev> <101947.patch.0823dcedc3d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.nibabel: 3.1.1 -> 3.2.0
+Date: Wed, 28 Oct 2020 16:15:13 +0000
+Message-ID: <101905.r518842405@nixpkgs.nixlore.dev>
+In-Reply-To: <101905@nixpkgs.nixlore.dev>
+References: <101905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101947#discussion_r513576315
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101905#pullrequestreview-518842405
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/audiowaveform/default.nix b/pkgs/tools/audio/audiowaveform/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  version = "1.4.2";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/bbc/audiowaveform/archive/${version}.tar.gz";
-> +    sha256 = "0m13hhngz3p2nm9z5rq6pkm5xy0d7qg6hvm76pvmn3mfs6avkiiz";
-> +  };
-> +
-> +  buildInputs = [cmake boost gd libsndfile libmad libid3tag];
+Approved.
 
-```suggestion
-  buildInputs = [ cmake boost gd libsndfile libmad libid3tag ];
+LGTM
+
 ```
+https://github.com/NixOS/nixpkgs/pull/101905
+1 package failed to build:
+python37Packages.nitime
+
+16 packages built:
+python37Packages.dcmstack python37Packages.dicom2nifti python37Packages.dipy python37Packages.heudiconv python37Packages.nibabel python37Packages.nilearn python37Packages.nipy python37Packages.nipype python37Packages.pybids python38Packages.dicom2nifti python38Packages.dipy python38Packages.nibabel python38Packages.nilearn python38Packages.nipy python38Packages.nipype python38Packages.pybids
+```
+
+upstreamed failing test https://github.com/nipy/nitime/issues/181
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
