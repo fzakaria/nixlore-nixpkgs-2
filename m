@@ -1,32 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pyface: 7.0.1 -> 7.1.0
-Date: Wed, 28 Oct 2020 17:13:59 +0000
-Message-ID: <101909.r518902357@nixpkgs.nixlore.dev>
-In-Reply-To: <101909@nixpkgs.nixlore.dev>
-References: <101909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pysmb: 1.2.4 -> 1.2.5
+Date: Wed, 28 Oct 2020 17:14:48 +0000
+Message-ID: <101918.r518903140@nixpkgs.nixlore.dev>
+In-Reply-To: <101918@nixpkgs.nixlore.dev>
+References: <101918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101909#pullrequestreview-518902357
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101918#pullrequestreview-518903140
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Tested locally with `pythonImportsCheck`.
 
-Result of nixpkgs-review pr 101909 [1](https://github.com/Mic92/nixpkgs-review)  10 packages built:
-
-- python37Packages.apptools
-- python37Packages.envisage
-- python37Packages.mayavi
-- python37Packages.pyface
-- python37Packages.traitsui
-- python38Packages.apptools
-- python38Packages.envisage
-- python38Packages.mayavi
-- python38Packages.pyface
-- python38Packages.traitsui
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
