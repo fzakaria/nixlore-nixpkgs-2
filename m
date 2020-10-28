@@ -1,31 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-powerlevel10k: pin gitstatus version
-Date: Wed, 28 Oct 2020 17:52:19 +0000
-Message-ID: <101952.c718105291@nixpkgs.nixlore.dev>
-In-Reply-To: <101952@nixpkgs.nixlore.dev>
-References: <101952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] androidStudioPackages.{canary,dev}: 4.2.0.14 -> 4.2.0.15
+Date: Wed, 28 Oct 2020 17:58:35 +0000
+Message-ID: <101957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101952#issuecomment-718105291
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101957
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: The issue this commit fixes is one only occuring at runtime.
+###### Motivation for this change
 
-On Wed, Oct 28, 2020 at 10:43:49AM -0700, Sandro wrote:
-> Result of `nixpkgs-review pr 101952` [1](https://github.com/Mic92/nixpkgs-review) run on x86_64-darwin
->
->   1 package built:
->
->
-- zsh-powerlevel10k
->
->
->
->
-> --
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/101952#issuecomment-718100275
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101957
+base-commit: 05f6de94cf6c918ca1b573da2cb3dcc79851b64e
