@@ -1,32 +1,35 @@
-From: "Kritnich" <Kritnich@users.noreply.github.com>
+From: "Kritnich" <kritnich@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pcb2gcode: init at 2.1.0
-Date: Wed, 28 Oct 2020 22:08:30 +0000
-Message-ID: <101976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add kritnich
+Date: Wed, 28 Oct 2020 22:08:31 +0000
+Message-ID: <101976.patch.4e06baf31764@nixpkgs.nixlore.dev>
+In-Reply-To: <101976@nixpkgs.nixlore.dev>
+References: <101976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101976/commits/4e06baf317649b2d9aa5c9f4adc45a0aeedcfa29
 X-GitHub-Login: Kritnich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-pcb2gcode is a command-line software for the isolation, routing and drilling of PCBs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101976
-base-commit: 688556a3f522fabfd99b11ead1e19d0d647bd655
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5b06fe102f6f..2714349ee8d7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4683,6 +4683,12 @@
+     githubId = 4032;
+     name = "Kristoffer Thømt Ravneberg";
+   };
++  kritnich = {
++    email = "kritnich@kritni.ch";
++    github = "Kritnich";
++    githubId = 22116767;
++    name = "Kritnich";
++  };
+   kroell = {
+     email = "nixosmainter@makroell.de";
+     github = "rokk4";
