@@ -1,36 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.audioread: 2.1.8 -> 2.1.9
-Date: Wed, 28 Oct 2020 09:58:25 +0000
-Message-ID: <101911.patch.165edfff3624@nixpkgs.nixlore.dev>
-In-Reply-To: <101911@nixpkgs.nixlore.dev>
-References: <101911@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gpxsee:_7.33_=E2=86=92_7.35?=
+Date: Wed, 28 Oct 2020 10:02:36 +0000
+Message-ID: <101902.c717827553@nixpkgs.nixlore.dev>
+In-Reply-To: <101902@nixpkgs.nixlore.dev>
+References: <101902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101911/commits/165edfff36246b63b1d5825ae749dbdd818ec8cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101902#issuecomment-717827553
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/audioread/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Run on darwin:
 
-diff --git a/pkgs/development/python-modules/audioread/default.nix b/pkgs/development/python-modules/audioread/default.nix
-index addd187abeb6..a4f6d9057654 100644
---- a/pkgs/development/python-modules/audioread/default.nix
-+++ b/pkgs/development/python-modules/audioread/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "audioread";
--  version = "2.1.8";
-+  version = "2.1.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "073904fabc842881e07bd3e4a5776623535562f70b1655b635d22886168dd168";
-+    sha256 = "a3480e42056c8e80a8192a54f6729a280ef66d27782ee11cbd63e9d4d1523089";
-   };
- 
-   nativeBuildInputs = [ pytestrunner ];
+Result of `nixpkgs-review pr 101902` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- gpxsee
