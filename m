@@ -1,15 +1,24 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: 0.3.10 -> 0.3.12
-Date: Wed, 28 Oct 2020 08:48:29 +0000
-Message-ID: <101780.c717788061@nixpkgs.nixlore.dev>
-In-Reply-To: <101780@nixpkgs.nixlore.dev>
-References: <101780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.chalice: 1.21.2 -> 1.21.3
+Date: Wed, 28 Oct 2020 08:52:00 +0000
+Message-ID: <101896.c717789732@nixpkgs.nixlore.dev>
+In-Reply-To: <101896@nixpkgs.nixlore.dev>
+References: <101896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101780#issuecomment-717788061
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101896#issuecomment-717789732
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverted in 4e29151910288bf478248d793f77d18226bf3f6d.
+Run on darwin:
+
+Result of `nixpkgs-review pr 101896` [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python27Packages.PyLTI
+- python27Packages.chalice
+- python37Packages.chalice
+- python38Packages.chalice
