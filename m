@@ -1,27 +1,17 @@
-From: "uzytkownik" <uzytkownik@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: p4 in 20.09 needs to be updated to 2020.1.2007551
-Date: Wed, 28 Oct 2020 17:37:00 +0000
-Message-ID: <101955@nixpkgs.nixlore.dev>
+Subject: Re: Post 20.09 cleanup
+Date: Wed, 28 Oct 2020 17:37:10 +0000
+Message-ID: <101863.c718096358@nixpkgs.nixlore.dev>
+In-Reply-To: <101863@nixpkgs.nixlore.dev>
+References: <101863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101955
-X-GitHub-Login: uzytkownik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101863#issuecomment-718096358
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Current version in 20.09 fails to build due to sha mismatch
+> Ah, I see, this is more about the kernel modules. Makes sense. I won't be able to do this immediately but we should do this, for sure.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install p4
-
-**Expected behavior**
-p4 is installed instead of failing to install due to sha mismatch
-
-**Notify maintainers**
-@corngood
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/101955
+I'll try to make a PR when I have free time
