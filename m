@@ -1,17 +1,20 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Electron updates
-Date: Wed, 28 Oct 2020 15:42:05 +0000
-Message-ID: <99421.r518805848@nixpkgs.nixlore.dev>
-In-Reply-To: <99421@nixpkgs.nixlore.dev>
-References: <99421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.sqlite-utils: init at 2.22
+Date: Wed, 28 Oct 2020 18:41:31 +0000
+Message-ID: <99359.r518978229@nixpkgs.nixlore.dev>
+In-Reply-To: <99359@nixpkgs.nixlore.dev>
+References: <99359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99421#pullrequestreview-518805848
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99359#pullrequestreview-518978229
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+LGTM :+1:
+Built and tested on NixOS: application starts and displays help, library imported without error in Python.
+
+Reviewed-by: Pamplemousse <Pamplemousse@users.noreply.github.com>
