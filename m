@@ -1,22 +1,33 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-synapse: 1.21.2 -> 1.22.0
-Date: Wed, 28 Oct 2020 20:09:40 +0000
-Message-ID: <101853.rc513729178@nixpkgs.nixlore.dev>
-In-Reply-To: <101853.rc512812468@nixpkgs.nixlore.dev>
-References: <101853@nixpkgs.nixlore.dev> <101853.rc512812468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fedora-coreos-config-transpiler: 0.6.0 -> 0.7.0
+Date: Wed, 28 Oct 2020 20:10:59 +0000
+Message-ID: <101969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101853#discussion_r513729178
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101969
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-> @@ -53,6 +53,7 @@ buildPythonApplication rec {
->      typing-extensions
->      authlib
->      pyjwt
-> +    hiredis
+###### Motivation for this change
 
-Fixed %)
+A new version was released upstream. [Changelog](https://github.com/coreos/fcct/releases/tag/v0.7.0).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101969
+base-commit: 3fce2724784984f07ec86b6f144399da2e21fa0f
