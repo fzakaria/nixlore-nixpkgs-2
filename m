@@ -1,24 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.dominate: 2.5.2 -> 2.6.0
-Date: Wed, 28 Oct 2020 16:22:50 +0000
-Message-ID: <101903.c718048559@nixpkgs.nixlore.dev>
-In-Reply-To: <101903@nixpkgs.nixlore.dev>
-References: <101903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple_sdk: 10.12 -> 10.13
+Date: Wed, 28 Oct 2020 16:23:34 +0000
+Message-ID: <101940.rc513583028@nixpkgs.nixlore.dev>
+In-Reply-To: <101940.rc513579435@nixpkgs.nixlore.dev>
+References: <101940@nixpkgs.nixlore.dev> <101940.rc513579435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101903#issuecomment-718048559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101940#discussion_r513583028
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 101903` [1](https://github.com/Mic92/nixpkgs-review) run on x86_64-darwin
+> diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
+> @@ -11,14 +11,14 @@ let
+>      pname = "MacOS_SDK";
+>      inherit version;
+>  
+> -    # This URL comes from https://swscan.apple.com/content/catalogs/others/index-10.12.merged-1.sucatalog, which we found by:
+> -    #  1. Google: site:swscan.apple.com and look for a name that seems appropriate for your version
+> +    # This URL comes from https://swscan.apple.com/content/catalogs/others/index-10.13-1.sucatalog.gz, which we found by:
+> +    #  1. DuckDuckGo: site:swscan.apple.com and DevSDK .pkg
 
-  6 packages built:
-
-- python27Packages.dominate
-- python27Packages.flask-bootstrap
-- python37Packages.dominate
-- python37Packages.flask-bootstrap
-- python38Packages.dominate
-- python38Packages.flask-bootstrap
+Google gave me 1 result for the domain and DuckDuckGo has plenty to work with.
