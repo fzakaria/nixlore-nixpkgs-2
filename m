@@ -1,15 +1,15 @@
-From: "edbentley" <edbentley@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audiowaveform: init at 1.4.2
-Date: Wed, 28 Oct 2020 16:26:29 +0000
-Message-ID: <101947.c718050897@nixpkgs.nixlore.dev>
-In-Reply-To: <101947@nixpkgs.nixlore.dev>
-References: <101947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tdlib: 1.6.0 -> 1.6.9
+Date: Wed, 28 Oct 2020 16:28:43 +0000
+Message-ID: <101948.c718052365@nixpkgs.nixlore.dev>
+In-Reply-To: <101948@nixpkgs.nixlore.dev>
+References: <101948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101947#issuecomment-718050897
-X-GitHub-Login: edbentley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101948#issuecomment-718052365
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 thanks for the quick feedback, updated.
+@GrahamcOfBorg build tdlib
