@@ -1,15 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Post 20.09 cleanup
-Date: Wed, 28 Oct 2020 15:57:13 +0000
-Message-ID: <101863.c718031291@nixpkgs.nixlore.dev>
-In-Reply-To: <101863@nixpkgs.nixlore.dev>
-References: <101863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] piglit: init at unstable-2020-10-28
+Date: Wed, 28 Oct 2020 16:00:17 +0000
+Message-ID: <101941.rc513564617@nixpkgs.nixlore.dev>
+In-Reply-To: <101941.rc513541226@nixpkgs.nixlore.dev>
+References: <101941@nixpkgs.nixlore.dev> <101941.rc513541226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101863#issuecomment-718031291
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101941#discussion_r513564617
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just updated a system to the latest 20.09 channel version and realized the `libtensorflow-bin` package has been marked as broken even thought it builds just fine (and is actually cached by hydra). What metric did you use to decide something should be broken? (I somehow lost track of the conversation across multiple issues & PRs).
+> diff --git a/pkgs/tools/graphics/piglit/default.nix b/pkgs/tools/graphics/piglit/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +, libxkbcommon
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "piglit";
+> +  version = "unstable-2020-10-28";
+> +
+> +  src = fetchgit {
+
+whoops, thanks for your review!
