@@ -1,27 +1,29 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] piglit: init at unstable-2020-10-28
-Date: Wed, 28 Oct 2020 16:00:17 +0000
-Message-ID: <101941.rc513564617@nixpkgs.nixlore.dev>
-In-Reply-To: <101941.rc513541226@nixpkgs.nixlore.dev>
-References: <101941@nixpkgs.nixlore.dev> <101941.rc513541226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] julia: init at 1.5
+Date: Wed, 28 Oct 2020 16:00:53 +0000
+Message-ID: <101933.rc513565146@nixpkgs.nixlore.dev>
+In-Reply-To: <101933.patch.c16ba375f9ca@nixpkgs.nixlore.dev>
+References: <101933@nixpkgs.nixlore.dev> <101933.patch.c16ba375f9ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101941#discussion_r513564617
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101933#discussion_r513565146
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/piglit/default.nix b/pkgs/tools/graphics/piglit/default.nix
-> @@ -0,0 +1,76 @@
+> diff --git a/pkgs/development/compilers/julia/1.5.nix b/pkgs/development/compilers/julia/1.5.nix
+> @@ -0,0 +1,163 @@
 > [...]
-> +, libxkbcommon
-> +}:
 > +
 > +stdenv.mkDerivation rec {
-> +  pname = "piglit";
-> +  version = "unstable-2020-10-28";
+> +  pname = "julia";
+> +  inherit version;
 > +
-> +  src = fetchgit {
+> +   src = fetchzip {
+> +     url = "https://github.com/JuliaLang/julia/releases/download/v1.5.2/julia-1.5.2-full.tar.gz";
+> +     # url = "https://github.com/JuliaLang/julia/releases/download/v${majorVersion}.${minorVersion}.${maintenanceVersion}/julia-${majorVersion}.${minorVersion}.${maintenanceVersion}-full.tar.gz";
 
-whoops, thanks for your review!
+```suggestion
+     url = "https://github.com/JuliaLang/julia/releases/download/v${version}/julia-${version}-full.tar.gz";
+```
