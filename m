@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pulp: 2.3 -> 2.3.1
-Date: Wed, 28 Oct 2020 15:41:57 +0000
-Message-ID: <101935.r518805704@nixpkgs.nixlore.dev>
-In-Reply-To: <101935@nixpkgs.nixlore.dev>
-References: <101935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.oauthenticator: 0.11.0 -> 0.12.0
+Date: Wed, 28 Oct 2020 15:42:37 +0000
+Message-ID: <101938.r518806421@nixpkgs.nixlore.dev>
+In-Reply-To: <101938@nixpkgs.nixlore.dev>
+References: <101938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101935#pullrequestreview-518805704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101938#pullrequestreview-518806421
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,9 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 101935 [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
+Result of nixpkgs-review pr 101938 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
-- python27Packages.pulp
-- python27Packages.pyschedule
-- python37Packages.pulp
-- python37Packages.pyschedule
-- python38Packages.pulp
-- python38Packages.pyschedule
+- python37Packages.oauthenticator
+- python38Packages.oauthenticator
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
