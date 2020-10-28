@@ -1,17 +1,20 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "greizgh" <greizgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] [20.09] Build some KDE Applications with Qt 5.15
-Date: Wed, 28 Oct 2020 13:19:32 +0000
-Message-ID: <98657.c717927027@nixpkgs.nixlore.dev>
-In-Reply-To: <98657@nixpkgs.nixlore.dev>
-References: <98657@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_Snapcast:_v0.20.0_=E2=86=92_v0.23.0,_including_?= =?utf-8?q?various_fixes_to_nixos/snapserver?=
+Date: Wed, 28 Oct 2020 14:54:37 +0000
+Message-ID: <98962.r518753788@nixpkgs.nixlore.dev>
+In-Reply-To: <98962@nixpkgs.nixlore.dev>
+References: <98962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98657#issuecomment-717927027
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98962#pullrequestreview-518753788
+X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will be *slightly* reverted once https://github.com/NixOS/nixpkgs/pull/101369 will be backported.
+Approved.
 
-EDIT: *Slightly*.
+Successfully built on nixos.
+Client streams from server fine :+1:
+
+Reviewed-by: greizgh <greizgh@users.noreply.github.com>
