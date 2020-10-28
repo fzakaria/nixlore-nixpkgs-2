@@ -1,17 +1,17 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rgbds: add NieDzejkob as maintainer
-Date: Tue, 27 Oct 2020 08:45:44 +0000
-Message-ID: <98624.r517461892@nixpkgs.nixlore.dev>
-In-Reply-To: <98624@nixpkgs.nixlore.dev>
-References: <98624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] [20.09] Build some KDE Applications with Qt 5.15
+Date: Wed, 28 Oct 2020 13:19:32 +0000
+Message-ID: <98657.c717927027@nixpkgs.nixlore.dev>
+In-Reply-To: <98657@nixpkgs.nixlore.dev>
+References: <98657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98624#pullrequestreview-517461892
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98657#issuecomment-717927027
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This will be *slightly* reverted once https://github.com/NixOS/nixpkgs/pull/101369 will be backported.
 
-Reviewed-by: timstott <timstott@users.noreply.github.com>
+EDIT: *Slightly*.
