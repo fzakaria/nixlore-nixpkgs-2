@@ -1,15 +1,32 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: 3.1.1 -> 3.2 (security, CVE-2020-25659)
-Date: Wed, 28 Oct 2020 00:51:11 +0000
-Message-ID: <101751.c717627118@nixpkgs.nixlore.dev>
-In-Reply-To: <101751@nixpkgs.nixlore.dev>
-References: <101751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/docs/rl-2009.xml: grafana: description, example agreement
+Date: Wed, 28 Oct 2020 00:51:19 +0000
+Message-ID: <101887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101751#issuecomment-717627118
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101887
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We also have a 2.9 version, should we apply the same patch there? Is that version now considered "insecure"? The CVE description says everything `< 3.2` is vulnerable.
+###### Motivation for this change
+someone on reddit pointed out that the release notes didn't agree with the example given.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101887
+base-commit: f9a8f295b02491f9eebd0904edd89eb7cc19e272
