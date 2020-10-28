@@ -1,37 +1,34 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tdlib: 1.6.0 -> 1.6.9
-Date: Wed, 28 Oct 2020 17:01:08 +0000
-Message-ID: <101948.c718074190@nixpkgs.nixlore.dev>
-In-Reply-To: <101948@nixpkgs.nixlore.dev>
-References: <101948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.tmdb3: disable on python3
+Date: Wed, 28 Oct 2020 17:01:59 +0000
+Message-ID: <101951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101948#issuecomment-718074190
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101951
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-shell -p nix-review --run 'nix-review pr 101948'` succeeded:
-```
-$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/101948/head:refs/nixpkgs-review/1
-From https://github.com/NixOS/nixpkgs
- + a0140addeb1...8eeaad9129e refs/pull/101948/head -> refs/nixpkgs-review/1  (forced update)
-$ git worktree add /root/.cache/nixpkgs-review/pr-101948-3/nixpkgs 2b06415ca1854e1f8993a7a4e760ef88e1c98a7b
-Preparing worktree (detached HEAD 2b06415ca18)
-Updating files: 100% (23066/23066), done.
-HEAD is now at 2b06415ca18 Merge pull request #101370 from m1cr0man/ssl-test-certs
-$ nix-env -f /root/.cache/nixpkgs-review/pr-101948-3/nixpkgs -qaP --xml --out-path --show-trac
-e$ git merge --no-commit 8eeaad9129e265d36c7879765865793e66eee9a0
-Automatic merge went well; stopped before committing as requested
-$ nix-env -f /root/.cache/nixpkgs-review/pr-101948-3/nixpkgs -qaP --xml --out-path --show-trace --meta
-1 package updated:
-tdlib (1.6.0 → 1.6.9)
+###### Motivation for this change
+Wanted to use this library, and noticed it didn't work on python3.
 
-$ nix build --no-link --keep-going --option build-use-sandbox relaxed -f /root/.cache/nixpkgs-review/pr-101948-3/build.nix
-https://github.com/NixOS/nixpkgs/pull/101948
-1 package built:
-tdlib
+Not sure if we should keep the library around at all, as python2 has been deprecated for a while now. For now I've simply disabled it on python3.
 
-$ nix-shell /root/.cache/nixpkgs-review/pr-101948-3/shell.nix
-```
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101951
+base-commit: 1f9ab74d4c31d80becd885300a2f7b438f30ae4a
