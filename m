@@ -1,37 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.nibabel: 3.1.1 -> 3.2.0
-Date: Wed, 28 Oct 2020 08:15:10 +0000
-Message-ID: <101905.patch.5cfac92842c9@nixpkgs.nixlore.dev>
-In-Reply-To: <101905@nixpkgs.nixlore.dev>
-References: <101905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] kdeApplications: 20.08.1 -> 20.08.2
+Date: Wed, 28 Oct 2020 08:17:46 +0000
+Message-ID: <101906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101905/commits/5cfac92842c94bafb5d7570a15f8de6b2bea4e75
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101906
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nibabel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/nibabel/default.nix b/pkgs/development/python-modules/nibabel/default.nix
-index b1e8a23ef8ef..dc56bf956b74 100644
---- a/pkgs/development/python-modules/nibabel/default.nix
-+++ b/pkgs/development/python-modules/nibabel/default.nix
-@@ -13,12 +13,12 @@
- 
- buildPythonPackage rec {
-   pname = "nibabel";
--  version = "3.1.1";
-+  version = "3.2.0";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1kir9g7kmy2qygyzczx8nj4b0sc6jjvqy0ssm39bxzqsr1vzzvxm";
-+    sha256 = "5827b644d1b0833603710dac198f5f8cbb9002769f97001a191e863b32f5956c";
-   };
- 
-   propagatedBuildInputs = [ numpy scipy h5py packaging pydicom ];
+Also moves kdeconnect in where it belongs.
+
+nix-review is currently running.
+
+Related: https://github.com/NixOS/nixpkgs/pull/101369
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101906
+base-commit: bb38f0570dd0def478a475c91948800b24230e4b
