@@ -1,25 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] among-sus: init at 2020-10-22
-Date: Wed, 28 Oct 2020 12:41:01 +0000
-Message-ID: <101384.rc513409775@nixpkgs.nixlore.dev>
-In-Reply-To: <101384.patch.76cd5444557b@nixpkgs.nixlore.dev>
-References: <101384@nixpkgs.nixlore.dev> <101384.patch.76cd5444557b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] wrap neovim but without its configuration file
+Date: Wed, 28 Oct 2020 12:42:58 +0000
+Message-ID: <101265.rc513410838@nixpkgs.nixlore.dev>
+In-Reply-To: <101265.patch.11781ab26ce5@nixpkgs.nixlore.dev>
+References: <101265@nixpkgs.nixlore.dev> <101265.patch.11781ab26ce5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101384#discussion_r513409775
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101265#discussion_r513410838
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/among-sus/default.nix b/pkgs/games/among-sus/default.nix
-> @@ -0,0 +1,29 @@
-> +{ stdenv, fetchgit, port ? "1234" }:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "among-sus-unstable";
-> +  version = "2020-10-22";
-> +
-> +  src = fetchgit {
+> diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
+> @@ -0,0 +1,163 @@
+> [...]
+> +      ++ (if builtins.isList extraMakeWrapperArgs then extraMakeWrapperArgs
+> +      else lib.warn "Passing a string as extraMakeWrapperArgs to the neovim wrapper is
+> +        deprecated, please use a list instead")
+> +      ;
+> +  });
+> +in
+> +{
+> +  inherit makeNeovimConfig;
 
-I would really like to see a fetchSourceHut in nix...
+This is the unstable part right? If you want to keep iterating on the interface for a bit, maybe the name & a comment should mention that.
