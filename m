@@ -1,15 +1,35 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: 3.1.1 -> 3.2 (security, CVE-2020-25659)
-Date: Wed, 28 Oct 2020 13:03:43 +0000
-Message-ID: <101751.merged.1603890223@nixpkgs.nixlore.dev>
-In-Reply-To: <101751@nixpkgs.nixlore.dev>
-References: <101751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytorch-bin: 1.6.0 -> 1.7.0
+Date: Wed, 28 Oct 2020 13:05:26 +0000
+Message-ID: <101927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101751
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101927
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 41822ddb936a74fed600b616f124a4ee68c6a53e.
+###### Motivation for this change
+
+Changelog:
+
+https://github.com/pytorch/pytorch/releases/tag/v1.7.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101927
+base-commit: 40926647b171d8268888d27dc65887aafab64cbf
