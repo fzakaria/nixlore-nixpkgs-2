@@ -1,36 +1,17 @@
-From: "stovemeerkat" <marvin.heinzelmann@t-online.de>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metabase: 0.36.4 -> 0.37.0.2
-Date: Wed, 28 Oct 2020 12:28:48 +0000
-Message-ID: <101926.patch.4c7982a2c537@nixpkgs.nixlore.dev>
-In-Reply-To: <101926@nixpkgs.nixlore.dev>
-References: <101926@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_cloudcompare:_2.11.0_=E2=86=92_2.11.2?=
+Date: Wed, 28 Oct 2020 12:33:11 +0000
+Message-ID: <101879.c717902585@nixpkgs.nixlore.dev>
+In-Reply-To: <101879@nixpkgs.nixlore.dev>
+References: <101879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101926/commits/4c7982a2c5371a8c94ad7fbdd15464d9cdecb08d
-X-GitHub-Login: stovemeerkat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101879#issuecomment-717902585
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/metabase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> is still true, and the submodules are even growing, so we should keep that comment.
 
-diff --git a/pkgs/servers/metabase/default.nix b/pkgs/servers/metabase/default.nix
-index 2298ecc84ce0..6d75011575ad 100644
---- a/pkgs/servers/metabase/default.nix
-+++ b/pkgs/servers/metabase/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "metabase";
--  version = "0.36.4";
-+  version = "0.37.0.2";
- 
-   src = fetchurl {
-     url = "http://downloads.metabase.com/v${version}/metabase.jar";
--    sha256 = "1k6f22ii9vga8j9jxipl1r55msxgag0lbkjxw7vf285z1hdhwylq";
-+    sha256 = "7f95f9823bdf567d4044925e9f14c820a6b4a176624ec027d911cac33813bf96";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+I just wonder, what is the reason to keep comment with list of submodules? It's easy to obtain from upstream repo, but keeping comment up to date is additional effort.
