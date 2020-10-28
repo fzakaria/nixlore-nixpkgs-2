@@ -1,15 +1,22 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Post 20.09 cleanup
-Date: Wed, 28 Oct 2020 12:51:47 +0000
-Message-ID: <101863.c717911825@nixpkgs.nixlore.dev>
-In-Reply-To: <101863@nixpkgs.nixlore.dev>
-References: <101863@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_cloudcompare:_2.11.0_=E2=86=92_2.11.2?=
+Date: Wed, 28 Oct 2020 12:54:05 +0000
+Message-ID: <101879.c717913006@nixpkgs.nixlore.dev>
+In-Reply-To: <101879@nixpkgs.nixlore.dev>
+References: <101879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101863#issuecomment-717911825
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101879#issuecomment-717913006
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I see, this is more about the kernel modules. Makes sense. I won't be able to do this immediately but we should do this, for sure.
+> @sikmir Two main reasons:
+> 
+>   * To make clear that / why the derivation doesn't depend on e.g. `libE57Format` from nixpkgs. It's a common issue in nixpkgs to be surprised that some tool didn't get e.g. a security fix even though the corresponding package was fixed. That's why it's useful to point out explicitly that the package vendors a dependency that we also have in nixpkgs.
+>   * To explain why the package may have more dependencies than stated in its README.
+> 
+> It's true that one can conclude it from the upstream repo, but `fetchSubmodules` can easily go unnoticed to a drive-by contributor that may not follow indirections, so making it visible at first look in the derivation can avoid additional work.
+
+Thanks, I will keep it in mind now.
