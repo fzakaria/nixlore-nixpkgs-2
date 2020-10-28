@@ -1,15 +1,15 @@
-From: "glittershark" <glittershark@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: 0.3.10 -> 0.3.12
-Date: Wed, 28 Oct 2020 02:01:10 +0000
-Message-ID: <101780.c717646840@nixpkgs.nixlore.dev>
-In-Reply-To: <101780@nixpkgs.nixlore.dev>
-References: <101780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] systemd: introduce more options for a more minimal build
+Date: Wed, 28 Oct 2020 02:06:46 +0000
+Message-ID: <101886.c717648439@nixpkgs.nixlore.dev>
+In-Reply-To: <101886@nixpkgs.nixlore.dev>
+References: <101886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101780#issuecomment-717646840
-X-GitHub-Login: glittershark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101886#issuecomment-717648439
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure how this all works, but can we ask Hydra to build it for us?
+I rebased this on current staging so that the test sets eval
