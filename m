@@ -1,29 +1,17 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtensorflow-bin: unmark as broken
-Date: Wed, 28 Oct 2020 16:39:06 +0000
-Message-ID: <101950.patch.a608d9386261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtensorflow-bin: unmark as broken
+Date: Wed, 28 Oct 2020 16:40:43 +0000
+Message-ID: <101950.c718059915@nixpkgs.nixlore.dev>
 In-Reply-To: <101950@nixpkgs.nixlore.dev>
 References: <101950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101950/commits/a608d9386261d2bee3cda464e019a0a7109b2f53
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101950#issuecomment-718059915
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/tensorflow/bin.nix | 1 -
- 1 file changed, 1 deletion(-)
+Nit: `libtensorflow-bin` is the right package name for the commit message.
 
-diff --git a/pkgs/development/libraries/science/math/tensorflow/bin.nix b/pkgs/development/libraries/science/math/tensorflow/bin.nix
-index 9050a0df266a..0609e4bd27a9 100644
---- a/pkgs/development/libraries/science/math/tensorflow/bin.nix
-+++ b/pkgs/development/libraries/science/math/tensorflow/bin.nix
-@@ -73,6 +73,5 @@ in stdenv.mkDerivation rec {
-     license = licenses.asl20;
-     platforms = [ "x86_64-linux" "x86_64-darwin" ];
-     maintainers = with maintainers; [ basvandijk ];
--    broken = true;
-   };
- }
+Thank you for doing this. Was about to open this PR myself :)
