@@ -1,61 +1,41 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/28] systemd: add withPCRE2 option
-Date: Wed, 28 Oct 2020 00:40:22 +0000
-Message-ID: <101886.patch.959cea2e8096@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/28] systemd: stop substituting inside fsck.c, stop substituting mke2fs
+Date: Wed, 28 Oct 2020 00:40:23 +0000
+Message-ID: <101886.patch.6dbc23e75ddc@nixpkgs.nixlore.dev>
 In-Reply-To: <101886@nixpkgs.nixlore.dev>
 References: <101886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101886/commits/959cea2e8096b69901a4d48b9352b39aaf8e7545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101886/commits/6dbc23e75ddcf3f462f6a8b30f1ceea0a06c1403
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fsck.c doesn't refer to any of these binaries anymore, and the whole
+systmed codebase not to /sbin/mke2fs.
 ---
- pkgs/os-specific/linux/systemd/default.nix | 4 +++-
- pkgs/top-level/all-packages.nix            | 1 +
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/systemd/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 9c1b1fee7c89..7327e9065e5c 100644
+index 7327e9065e5c..8aaeddd1e81d 100644
 --- a/pkgs/os-specific/linux/systemd/default.nix
 +++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -69,6 +69,7 @@
- , withMachined ? true
- , withNetworkd ? true
- , withNss ? true
-+, withPCRE2 ? true
- , withPolkit ? true
- , withRemote ? false  # has always been disabled on NixOS, upstream version appears broken anyway
- , withResolved ? true
-@@ -187,8 +188,8 @@ stdenv.mkDerivation {
-       libuuid
-       linuxHeaders
-       pam
--      pcre2
-     ]
-+
-     ++ lib.optional withApparmor libapparmor
-     ++ lib.optional wantCurl (lib.getDev curl)
-     ++ lib.optionals withCompression [ bzip2 lz4 xz ]
-@@ -197,6 +198,7 @@ stdenv.mkDerivation {
-     ++ lib.optional withKexectools kexectools
-     ++ lib.optional withLibseccomp libseccomp
-     ++ lib.optional withNetworkd iptables
-+    ++ lib.optional withPCRE2 pcre2
-     ++ lib.optional withResolved libgpgerror
-     ++ lib.optional withSelinux libselinux
-     ;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0f7610cad467..a663714db318 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18677,6 +18677,7 @@ in
-     withMachined = false;
-     withNetworkd = false;
-     withNss = false;
-+    withPCRE2 = false;
-     withPolkit = false;
-     withResolved = false;
-     withShellCompletions = false;
+@@ -305,7 +305,6 @@ stdenv.mkDerivation {
+       src/core/mount.c \
+       src/core/swap.c \
+       src/cryptsetup/cryptsetup-generator.c \
+-      src/fsck/fsck.c \
+       src/journal/cat.c \
+       src/nspawn/nspawn.c \
+       src/remount-fs/remount-fs.c \
+@@ -322,8 +321,6 @@ stdenv.mkDerivation {
+         --replace /sbin/mkswap ${lib.getBin utillinux}/sbin/mkswap \
+         --replace /sbin/swapon ${lib.getBin utillinux}/sbin/swapon \
+         --replace /sbin/swapoff ${lib.getBin utillinux}/sbin/swapoff \
+-        --replace /sbin/mke2fs ${lib.getBin e2fsprogs}/sbin/mke2fs \
+-        --replace /sbin/fsck ${lib.getBin utillinux}/sbin/fsck \
+         --replace /bin/echo ${coreutils}/bin/echo \
+         --replace /bin/cat ${coreutils}/bin/cat \
+         --replace /sbin/sulogin ${lib.getBin utillinux}/sbin/sulogin \
