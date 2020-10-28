@@ -1,28 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cstich" <cstich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch-bin: 1.6.0 -> 1.7.0
-Date: Wed, 28 Oct 2020 13:45:41 +0000
-Message-ID: <101927.rc513454573@nixpkgs.nixlore.dev>
-In-Reply-To: <101927.patch.92041430d417@nixpkgs.nixlore.dev>
-References: <101927@nixpkgs.nixlore.dev> <101927.patch.92041430d417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] julia: init at 1.5
+Date: Wed, 28 Oct 2020 13:45:46 +0000
+Message-ID: <101933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101927#discussion_r513454573
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101933
+X-GitHub-Login: cstich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytorch/bin.nix b/pkgs/development/python-modules/pytorch/bin.nix
-> @@ -39,6 +42,17 @@ in buildPythonPackage {
->      numpy
->      pyyaml
->      requests
-> +    typing-extensions
-> +  ];
-> +
-> +  # PyTorch are broken: the dataclasses wheel is required, but ships with
-> +  # Python >= 3.7. Our dataclasses derivation is incompatible with >= 3.7.
+This updates julia to version 1.5. I have left 1.3 in for now as I am guessing people are still using that one and we are skipping 1.4 with this one.
 
-That's because dataclasses are an upstream package since 3.8 and python3Packages.dataclasses is a drop-in replacement that is only supported <=3.7. So not really a problem of "Our" derivation.
+###### Motivation for this change
 
-https://github.com/ericvsmith/dataclasses/blob/master/setup.py#L23
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101933
+base-commit: 4512dac960f3833cf24cdbd742b63cb447bbdd9a
