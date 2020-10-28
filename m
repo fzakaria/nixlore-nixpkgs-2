@@ -1,32 +1,52 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Scriptkiddi" <fritz@otlinghaus.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Hass nabucasa.0.37.1
-Date: Wed, 28 Oct 2020 18:02:01 +0000
-Message-ID: <101958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.python-jose: 3.1.0 -> 3.2.0
+Date: Wed, 28 Oct 2020 18:02:02 +0000
+Message-ID: <101958.patch.da519e3a2b74@nixpkgs.nixlore.dev>
+In-Reply-To: <101958@nixpkgs.nixlore.dev>
+References: <101958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101958/commits/da519e3a2b74d6506aeb461369f35307581c40da
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-upgrade hass-nabucasa and deps
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101958
-base-commit: caf6c6fad163c4025c7ba4f636dee651367458eb
+ .../python-modules/python-jose/default.nix            | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-jose/default.nix b/pkgs/development/python-modules/python-jose/default.nix
+index 09a424583110..6b8104516ea9 100644
+--- a/pkgs/development/python-modules/python-jose/default.nix
++++ b/pkgs/development/python-modules/python-jose/default.nix
+@@ -6,13 +6,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-jose";
+-  version = "3.1.0";
++  version = "3.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mpdavis";
+     repo = "python-jose";
+     rev = version;
+-    sha256 = "1gnn0zy03pywj65ammy3sd07knzhjv8n5jhx1ir9bikgra9v0iqh";
++    sha256 = "cSPIZrps0xFd4pPcQ4w/jFWOk2XYgd3mtE/sDzlytvY=";
+   };
+ 
+   checkInputs = [
+@@ -23,6 +23,13 @@ buildPythonPackage rec {
+     cryptography # optional dependency, but needed in tests
+   ];
+ 
++  # relax ecdsa deps
++  patchPhase = ''
++    substituteInPlace setup.py \
++      --replace 'ecdsa<0.15' 'ecdsa' \
++      --replace 'ecdsa <0.15' 'ecdsa'
++  '';
++
+   disabledTests = [
+     # https://github.com/mpdavis/python-jose/issues/176
+     "test_key_too_short"
