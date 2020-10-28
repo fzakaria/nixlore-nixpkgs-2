@@ -1,37 +1,43 @@
-From: "jonafato" <jonafato@users.noreply.github.com>
+From: "Jon Banafato" <jon@jonafato.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.clipboard-indicator: 34 -> 37
-Date: Wed, 28 Oct 2020 14:41:29 +0000
-Message-ID: <101939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.clipboard-indicator: 34 -> 37
+Date: Wed, 28 Oct 2020 14:41:30 +0000
+Message-ID: <101939.patch.3c122da4a5bd@nixpkgs.nixlore.dev>
+In-Reply-To: <101939@nixpkgs.nixlore.dev>
+References: <101939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101939/commits/3c122da4a5bd8916215af8e6d208725104706255
 X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 clipboard-indicator has a new release. Most notably, this adds support
 for GNOME 3.38 and drops support for 3.36 (note that while the extension
 no longer lists 3.36 as a supported version, it does still work).
 
 [Full changelog](https://github.com/Tudmotu/gnome-shell-extension-clipboard-indicator/compare/v34...v37)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101939
-base-commit: 4512dac960f3833cf24cdbd742b63cb447bbdd9a
+ .../gnome-3/extensions/clipboard-indicator/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome-3/extensions/clipboard-indicator/default.nix b/pkgs/desktops/gnome-3/extensions/clipboard-indicator/default.nix
+index 3e6903c56423..dbeb08af224e 100644
+--- a/pkgs/desktops/gnome-3/extensions/clipboard-indicator/default.nix
++++ b/pkgs/desktops/gnome-3/extensions/clipboard-indicator/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-extension-clipboard-indicator";
+-  version = "34";
++  version = "37";
+ 
+   src = fetchFromGitHub {
+     owner = "Tudmotu";
+     repo = "gnome-shell-extension-clipboard-indicator";
+     rev = "v${version}";
+-    sha256 = "0i00psc1ky70zljd14jzr627y7nd8xwnwrh4xpajl1f6djabh12s";
++    sha256 = "0npxhaam2ra2b9zh2gk2q0n5snlhx6glz86m3jf8hz037w920k41";
+   };
+ 
+   uuid = "clipboard-indicator@tudmotu.com";
