@@ -1,49 +1,44 @@
-From: "tarnacious" <tarnacious@users.noreply.github.com>
+From: "tarnacious" <tarn@tarnbarford.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Updated Freecad fixes AddonManager bug
-Date: Wed, 28 Oct 2020 10:30:40 +0000
-Message-ID: <101915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Updated Freecad fixes AddonManager bug
+Date: Wed, 28 Oct 2020 10:30:41 +0000
+Message-ID: <101915.patch.84b829719da2@nixpkgs.nixlore.dev>
+In-Reply-To: <101915@nixpkgs.nixlore.dev>
+References: <101915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101915/commits/84b829719da2686d24ac647fae8abfd91d4a126f
 X-GitHub-Login: tarnacious
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm seeing the bug mentioned in the FreeCad commit below that prevents the AddonManager working in the packaged version in 20.03 and in the packaged version on master.
+I'm seeing this bug the prevents the AddonManager working on the 20.03
+and on master I think. Updating freecad-unstable to a newer version that
+include this commit fixes the issue for me.
 
 https://github.com/FreeCAD/FreeCAD/commit/72eb41b24f12b572d55081042160954b93f4614c
-
-This PR updates the FreeCad package to the commit which was the most recently committed on FreeCad master when I built the  latest version, it includes the fix.
-
-https://github.com/FreeCAD/FreeCAD/commit/0f875168b67536fd859ed44e1fe50d9b0a11f223
-
-The hash I got running:
-
-nix-prefetch-url --type sha256 https://github.com/FreeCad/FreeCad/archive/0f875168b67536fd859ed44e1fe50d9b0a11f223.tar.gz
-
-Didn't work, so I just used the hast the build expected.
-
-Not concerned if this PR doesn't get merged more an FYI that the current version seems to have an issue with the AddonManager.
-
-Cheers
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [yes] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101915
-base-commit: a151124ca3fe5f2577407e5ec1a9fbed0eb785ec
+ pkgs/applications/graphics/freecad/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
+index 3a5d36dfac19..d4da5c420afe 100644
+--- a/pkgs/applications/graphics/freecad/default.nix
++++ b/pkgs/applications/graphics/freecad/default.nix
+@@ -9,13 +9,13 @@ let
+   pythonPackages = python3Packages;
+ in mkDerivation rec {
+   pname = "freecad-unstable";
+-  version = "2020-10-17";
++  version = "2020-10-28";
+ 
+   src = fetchFromGitHub {
+     owner = "FreeCAD";
+     repo = "FreeCAD";
+-    rev = "f3bdaaa55a6c03b297924c40819d23e4603fa55b";
+-    sha256 = "1q1iy4i9k65v8z7h8a6r4bf5ycn124jp26xwp0xwbar4gnkx2jiq";
++    rev = "0f875168b67536fd859ed44e1fe50d9b0a11f223";
++    sha256 = "16aycnvs9p5590rhivbqympajfixfsy1sjljh3s8fq6kv9s64gaw";
+   };
+ 
+   nativeBuildInputs = [
