@@ -1,13 +1,13 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] among-sus: init at 2020-10-22
-Date: Wed, 28 Oct 2020 15:27:35 +0000
-Message-ID: <101384.rc513537893@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2020 15:32:20 +0000
+Message-ID: <101384.rc513541697@nixpkgs.nixlore.dev>
 In-Reply-To: <101384.rc510519152@nixpkgs.nixlore.dev>
 References: <101384@nixpkgs.nixlore.dev> <101384.rc510519152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101384#discussion_r513537893
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101384#discussion_r513541697
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation {
 > +  pname = "among-sus";
 
-I need a link or guideline for this at this point, since packages in nixpkgs do ... a lot of different things...
+https://github.com/NixOS/nixpkgs/issues/68518
