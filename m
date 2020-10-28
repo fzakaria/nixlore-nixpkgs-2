@@ -1,32 +1,48 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gotools: 2020-04-21 -> 2020-10-27
-Date: Wed, 28 Oct 2020 18:17:05 +0000
-Message-ID: <101961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gotools: 2020-04-21 -> 2020-10-27
+Date: Wed, 28 Oct 2020 18:17:06 +0000
+Message-ID: <101961.patch.4dd1c394abe5@nixpkgs.nixlore.dev>
+In-Reply-To: <101961@nixpkgs.nixlore.dev>
+References: <101961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101961/commits/4dd1c394abe5c8b7accecdd1ca052cff03307a39
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101961
-base-commit: 304066bc2b7e70f0d38f7b104b635b4404698950
+ pkgs/development/tools/gotools/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/gotools/default.nix b/pkgs/development/tools/gotools/default.nix
+index 11926b3b0c66..606092e8cdcb 100644
+--- a/pkgs/development/tools/gotools/default.nix
++++ b/pkgs/development/tools/gotools/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "gotools-unstable";
+-  version = "2020-04-21";
+-  rev = "72e4a01eba4315301fd9ce00c8c2f492580ded8a";
++  version = "2020-10-27";
++  rev = "eafbe7b904eb2418efc832e36ac634dc09084f10";
+ 
+   src = fetchgit {
+     inherit rev;
+     url = "https://go.googlesource.com/tools";
+-    sha256 = "0a8c7j4w784w441j3j3bh640vy1g6g214641qv485wyi0xj49anf";
++    sha256 = "0884znfbm44f4ddjkm0g7qg2a257kwzv1ismd2m225f3c69n3mdg";
+   };
+ 
+   # The gopls folder contains a Go submodule which causes a build failure.
+@@ -25,7 +25,7 @@ buildGoModule rec {
+     rm -rf gopls
+   '';
+ 
+-  vendorSha256 = "0pplmqxrnc8qnr5708igx4dm7rb0hicvhg6lh5hj8zkx38nb19s0";
++  vendorSha256 = "18qpjmmjpk322fvf81cafkpl3spv7hpdpymhympmld9isgzggfyz";
+ 
+   doCheck = false;
+ 
