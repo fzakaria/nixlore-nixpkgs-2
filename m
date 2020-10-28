@@ -1,36 +1,28 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] piglit: init at unstable-2020-10-28
-Date: Wed, 28 Oct 2020 15:41:38 +0000
-Message-ID: <101941.rc513549251@nixpkgs.nixlore.dev>
-In-Reply-To: <101941.patch.156fe5442ef5@nixpkgs.nixlore.dev>
-References: <101941@nixpkgs.nixlore.dev> <101941.patch.156fe5442ef5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pulp: 2.3 -> 2.3.1
+Date: Wed, 28 Oct 2020 15:41:57 +0000
+Message-ID: <101935.r518805704@nixpkgs.nixlore.dev>
+In-Reply-To: <101935@nixpkgs.nixlore.dev>
+References: <101935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101941#discussion_r513549251
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101935#pullrequestreview-518805704
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/waffle/default.nix b/pkgs/development/libraries/waffle/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +, libX11
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "waffle";
-> +  version = "1.6.1";
-> +
-> +  src = fetchurl {
+Approved.
 
-It's better to use `fetchFromGitLab`:
-```nix
-  src = fetchFromGitLab {
-    domain = "gitlab.freedesktop.org";
-    owner = "mesa";
-    repo = "waffle";
-    rev = "v${version}";
-    sha256 = "0s8gislmhccfa04zsj1yqk97lscbbnmxirr2zm4q3p8ybmpfhpqr";
-  };
-```
+LGTM
+
+Result of nixpkgs-review pr 101935 [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
+
+- python27Packages.pulp
+- python27Packages.pyschedule
+- python37Packages.pulp
+- python37Packages.pyschedule
+- python38Packages.pulp
+- python38Packages.pyschedule
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
