@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "d4g" <d4g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] byobu: add screen backend
-Date: Tue, 27 Oct 2020 08:45:03 +0000
-Message-ID: <90430.merged.1603788303@nixpkgs.nixlore.dev>
-In-Reply-To: <90430@nixpkgs.nixlore.dev>
-References: <90430@nixpkgs.nixlore.dev>
+Subject: Re: nvidia prime offload does not seem to work with wayland
+Date: Wed, 28 Oct 2020 08:27:25 +0000
+Message-ID: <90152.c717778252@nixpkgs.nixlore.dev>
+In-Reply-To: <90152@nixpkgs.nixlore.dev>
+References: <90152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90430
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90152#issuecomment-717778252
+X-GitHub-Login: d4g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f331acc1a257aad034e9756338a29a6bb7c9f54d.
+Reading through this a again, I am not sure if those two were related, as the one issue occurs on wayland and the other running Xorg
