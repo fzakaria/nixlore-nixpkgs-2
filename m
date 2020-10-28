@@ -1,60 +1,24 @@
-From: =?utf-8?q?Alu=C3=ADsio_Augusto_Silva_Gon=C3=A7alves?= <aluisio@aasg.name>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.mame2016: fix build with gnumake-4.3
-Date: Wed, 28 Oct 2020 16:19:45 +0000
-Message-ID: <101949.patch.8880179b6536@nixpkgs.nixlore.dev>
-In-Reply-To: <101949@nixpkgs.nixlore.dev>
-References: <101949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.dominate: 2.5.2 -> 2.6.0
+Date: Wed, 28 Oct 2020 16:22:50 +0000
+Message-ID: <101903.c718048559@nixpkgs.nixlore.dev>
+In-Reply-To: <101903@nixpkgs.nixlore.dev>
+References: <101903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101949/commits/8880179b653648abce4208654695d9276e9fd036
-X-GitHub-Login: AluisioASG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101903#issuecomment-718048559
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds currently fail with `ar` trying to operate on what are clearly
-two paths concatenated together.  It stems from a backward-incompatible
-change in Make:
+Result of `nixpkgs-review pr 101903` [1](https://github.com/Mic92/nixpkgs-review) run on x86_64-darwin
 
-> Previously appending using '+=' to an empty variable would result in
-> a value starting with a space.  Now the initial space is only added
-> if the variable already contains some value.  Similarly, appending an
-> empty string does not add a trailing space.
+  6 packages built:
 
-This issue was first reported on the MAME repository proper
-(https://github.com/mamedev/mame/issues/6248), and affects libretro's
-2016 snapshot as well.  A fix that is reported to work with previous
-versions of Make was upstreamed to:
-- GENie, the build system: https://github.com/bkaradzic/GENie/pull/493
-- MAME: https://github.com/mamedev/mame/pull/6262
-- libretro: https://github.com/libretro/mame2016-libretro/pull/47
-
-The fetched patch comes from the last of these.
----
- pkgs/misc/emulators/retroarch/cores.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
-index 17b1679ed5ba..2b9cb5e6d27e 100644
---- a/pkgs/misc/emulators/retroarch/cores.nix
-+++ b/pkgs/misc/emulators/retroarch/cores.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchgit, fetchFromGitHub, fetchFromGitLab, cmake, pkgconfig, makeWrapper, python27, python37, retroarch
-+{ stdenv, fetchgit, fetchFromGitHub, fetchFromGitLab, fetchpatch, cmake, pkgconfig, makeWrapper, python27, python37, retroarch
- , alsaLib, fluidsynth, curl, hidapi, libGLU, gettext, glib, gtk2, portaudio, SDL, SDL_net, SDL2, SDL2_image, libGL
- , ffmpeg_3, pcre, libevdev, libpng, libjpeg, libzip, udev, libvorbis, snappy, which, hexdump
- , miniupnpc, sfml, xorg, zlib, nasm, libpcap, boost, icu, openssl
-@@ -630,6 +630,13 @@ in with stdenv.lib.licenses;
-       rev = "02987af9b81a9c3294af8fb9d5a34f9826a2cf4d";
-       sha256 = "0gl7irmn5d8lk7kf484vgw6kb325fq4ghwsni3il4nm5n2a8yglh";
-     };
-+    patches = [
-+      (fetchpatch {
-+        name = "fix_mame_build_on_make-4.3.patch";
-+        url = "https://github.com/libretro/mame2016-libretro/commit/5874fae3d124f5e7c8a91634f5473a8eac902e47.patch";
-+        sha256 = "061f1lcm72glksf475ikl8w10pnbgqa7049ylw06nikis2qdjlfn";
-+      })
-+    ];
-     description = "Port of MAME ~2016 to libretro";
-     license = gpl2Plus;
-     extraNativeBuildInputs = [ python27 ];
+- python27Packages.dominate
+- python27Packages.flask-bootstrap
+- python37Packages.dominate
+- python37Packages.flask-bootstrap
+- python38Packages.dominate
+- python38Packages.flask-bootstrap
