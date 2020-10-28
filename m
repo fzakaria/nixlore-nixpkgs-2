@@ -1,22 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.py-multihash: 0.2.3 -> 1.0.0
-Date: Wed, 28 Oct 2020 22:47:04 +0000
-Message-ID: <101801.rc513806637@nixpkgs.nixlore.dev>
-In-Reply-To: <101801.patch.dd7b6a5160fa@nixpkgs.nixlore.dev>
-References: <101801@nixpkgs.nixlore.dev> <101801.patch.dd7b6a5160fa@nixpkgs.nixlore.dev>
+Subject: Re: Murmur can't read generated acme keys in 20.09
+Date: Wed, 28 Oct 2020 22:48:01 +0000
+Message-ID: <101980.c718252078@nixpkgs.nixlore.dev>
+In-Reply-To: <101980@nixpkgs.nixlore.dev>
+References: <101980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101801#discussion_r513806637
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101980#issuecomment-718252078
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-multihash/default.nix b/pkgs/development/python-modules/py-multihash/default.nix
-> @@ -33,11 +33,18 @@ buildPythonPackage rec {
->      varint
->    ];
->  
-> +  # Remove overly strict base58 version check, as the version in nixpkgs is currently too new. The required version has been incremented upstream, however has not made it into any release yet.
-
-That line has gotten a bit long, don't you think? :grinning:
++1 for giving murmur a proper gid, stuff definitely shouldn't be running as nogroup anyway.
