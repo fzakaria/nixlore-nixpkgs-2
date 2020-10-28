@@ -1,19 +1,22 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kdeApplications: 20.08.1 -> 20.08.2
-Date: Wed, 28 Oct 2020 13:34:13 +0000
-Message-ID: <101906.rc513445625@nixpkgs.nixlore.dev>
-In-Reply-To: <101906.patch.72f71b1548dc@nixpkgs.nixlore.dev>
-References: <101906@nixpkgs.nixlore.dev> <101906.patch.72f71b1548dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-synapse: 1.21.2 -> 1.22.0
+Date: Wed, 28 Oct 2020 13:34:14 +0000
+Message-ID: <101853.rc513445631@nixpkgs.nixlore.dev>
+In-Reply-To: <101853.rc512812468@nixpkgs.nixlore.dev>
+References: <101853@nixpkgs.nixlore.dev> <101853.rc512812468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101906#discussion_r513445625
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101853#discussion_r513445631
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/zanshin/default.nix b/pkgs/applications/office/zanshin/default.nix
-> @@ -1,10 +1,18 @@
-> -{
+> diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+> @@ -53,6 +53,7 @@ buildPythonApplication rec {
+>      typing-extensions
+>      authlib
+>      pyjwt
+> +    hiredis
 
-To the commit message: Shouldn't be "broken after the 20.08.2 upgrade"? It would be also nicer to comment near the `broken = true` why is it broken.
+I don't mind this at all.
