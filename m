@@ -1,17 +1,33 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "RonanMacF" <RonanMacF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tdlib: 1.6.0 -> 1.6.9
-Date: Wed, 28 Oct 2020 20:56:39 +0000
-Message-ID: <101948.r519076697@nixpkgs.nixlore.dev>
-In-Reply-To: <101948@nixpkgs.nixlore.dev>
-References: <101948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] update tmux-resurrect and tmux-continuum
+Date: Wed, 28 Oct 2020 20:56:57 +0000
+Message-ID: <101971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101948#pullrequestreview-519076697
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101971
+X-GitHub-Login: RonanMacF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+The plugins seemed a bit outdated so I have updated these two.
 
-Reviewed-by: makefu <makefu@users.noreply.github.com>
+###### Things done
+ran `nix-prefetch-url` with in the repo and updated the sha256. Updated rev with the commit ID of the most recent commit in the respective repor
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101971
+base-commit: 8c7ef10f716ca5983fd4bb69112aea0ae84e2d09
