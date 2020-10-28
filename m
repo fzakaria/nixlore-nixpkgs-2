@@ -1,34 +1,42 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.tmdb3: disable on python3
-Date: Wed, 28 Oct 2020 17:01:59 +0000
-Message-ID: <101951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.tmdb3: disable on python3
+Date: Wed, 28 Oct 2020 17:02:00 +0000
+Message-ID: <101951.patch.235bf5ad7dd5@nixpkgs.nixlore.dev>
+In-Reply-To: <101951@nixpkgs.nixlore.dev>
+References: <101951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101951/commits/235bf5ad7dd5554b101d97c5f4ee1e62169d0170
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Wanted to use this library, and noticed it didn't work on python3.
-
-Not sure if we should keep the library around at all, as python2 has been deprecated for a while now. For now I've simply disabled it on python3.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101951
-base-commit: 1f9ab74d4c31d80becd885300a2f7b438f30ae4a
+ pkgs/development/python-modules/tmdb3/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/tmdb3/default.nix b/pkgs/development/python-modules/tmdb3/default.nix
+index 47247c6911d6..36a88ea22e49 100644
+--- a/pkgs/development/python-modules/tmdb3/default.nix
++++ b/pkgs/development/python-modules/tmdb3/default.nix
+@@ -1,8 +1,9 @@
+-{ lib, buildPythonPackage, fetchPypi }:
++{ lib, buildPythonPackage, fetchPypi, isPy3k }:
+ 
+ buildPythonPackage rec {
+   pname = "tmdb3";
+   version = "0.7.2";
++  disabled = isPy3k; # Upstream has not received any updates since 2015, and importing from python3 does not work.
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -12,6 +13,8 @@ buildPythonPackage rec {
+   # no tests implemented
+   doCheck = false;
+ 
++  pythonImportsCheck = [ "tmdb3" ];
++
+   meta = with lib; {
+     description = "Python implementation of the v3 API for TheMovieDB.org, allowing access to movie and cast information";
+     homepage = "https://pypi.python.org/pypi/tmdb3";
