@@ -1,31 +1,61 @@
-From: "penguwin" <penguwin@users.noreply.github.com>
+From: "Nicolas Martin" <penguwin@penguwin.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] img-cat: init at 1.2.0
-Date: Wed, 28 Oct 2020 14:29:35 +0000
-Message-ID: <101937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] img-cat: init at 1.2.0
+Date: Wed, 28 Oct 2020 14:29:36 +0000
+Message-ID: <101937.patch.ff7f34e7bf59@nixpkgs.nixlore.dev>
+In-Reply-To: <101937@nixpkgs.nixlore.dev>
+References: <101937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101937/commits/ff7f34e7bf598377072ac878390e000370b98fac
 X-GitHub-Login: penguwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101937
-base-commit: 668e7a441a851cc1eb15bcf91b725b3b8ce7dd50
+ .../applications/graphics/img-cat/default.nix | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/applications/graphics/img-cat/default.nix
+
+diff --git a/pkgs/applications/graphics/img-cat/default.nix b/pkgs/applications/graphics/img-cat/default.nix
+new file mode 100644
+index 000000000000..a4985c4e2c70
+--- /dev/null
++++ b/pkgs/applications/graphics/img-cat/default.nix
+@@ -0,0 +1,22 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "imgcat";
++  version = "1.2.0";
++
++  src = fetchFromGitHub {
++    owner = "trashhalo";
++    repo = "imgcat";
++    rev = "v${version}";
++    sha256 = "0x7a1izsbrbfph7wa9ny9r4a8lp6z15qpb6jf8wsxshiwnkjyrig";
++  };
++
++  vendorSha256 = "191gi4c5jk8p9xvbm1cdhk5yi8q2cp2jvjq1sgxqw1ad0lppwhg2";
++
++  meta = with lib; {
++    description = "A tool to output images as RGB ANSI graphics on the terminal";
++    homepage = "https://github.com/trashhalo/imgcat";
++    license = licenses.mit;
++    maintainers = with maintainers; [ penguwin ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d97b6d880076..e939fa5576c8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21862,6 +21862,8 @@ in
+ 
+   imgcat = callPackage ../applications/graphics/imgcat { };
+ 
++  img-cat = callPackage ../applications/graphics/img-cat { };
++
+   imgp = python3Packages.callPackage ../applications/graphics/imgp { };
+ 
+   # Impressive, formerly known as "KeyJNote".
