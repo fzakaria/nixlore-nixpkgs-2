@@ -1,77 +1,33 @@
-From: "Ed Bentley" <15923595+edbentley@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] audiowaveform: init at 1.4.2
-Date: Wed, 28 Oct 2020 16:08:57 +0000
-Message-ID: <101947.patch.0823dcedc3d7@nixpkgs.nixlore.dev>
-In-Reply-To: <101947@nixpkgs.nixlore.dev>
-References: <101947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] tdlib: 1.6.0 -> 1.6.9
+Date: Wed, 28 Oct 2020 16:13:38 +0000
+Message-ID: <101948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101947/commits/0823dcedc3d70c5e7aff2af13226859d8b02f761
-X-GitHub-Login: edbentley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101948
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/audiowaveform/default.nix | 38 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/tools/audio/audiowaveform/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/audio/audiowaveform/default.nix b/pkgs/tools/audio/audiowaveform/default.nix
-new file mode 100644
-index 000000000000..9d674dcfe436
---- /dev/null
-+++ b/pkgs/tools/audio/audiowaveform/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchFromGitHub, cmake, gtest, boost, gd, libsndfile, libmad, libid3tag }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "audiowaveform";
-+  version = "1.4.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "bbc";
-+    repo = "audiowaveform";
-+    rev = version;
-+    sha256 = "0k2s2f2hgq4pnjzfkgvjwgsflihmzdq7shicfjn0z2mzw4d1bvp2";
-+  };
-+
-+  nativeBuildInputs = [ cmake gtest ];
-+
-+  buildInputs = [ boost gd libsndfile libmad libid3tag ];
-+
-+  preConfigure = ''
-+    ln -s ${gtest.src}/googletest googletest
-+    ln -s ${gtest.src}/googlemock googlemock
-+  '';
-+
-+  # One test is failing, see PR #101947
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    description = "C++ program to generate waveform data and render waveform images from audio files";
-+    longDescription = ''
-+      audiowaveform is a C++ command-line application that generates waveform data from either MP3, WAV, FLAC, or Ogg Vorbis format audio files.
-+      Waveform data can be used to produce a visual rendering of the audio, similar in appearance to audio editing applications.
-+    '';
-+    homepage = "https://github.com/bbc/audiowaveform";
-+    changelog = "https://github.com/bbc/audiowaveform/blob/${version}/ChangeLog";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ edbentley ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1a81c1fcf146..9272a34f6e0c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -794,6 +794,8 @@ in
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
-   };
- 
-+  audiowaveform = callPackage ../tools/audio/audiowaveform { };
-+
-   autoflake = callPackage ../development/tools/analysis/autoflake { };
- 
-   autospotting = callPackage ../applications/misc/autospotting { };
+This dependency is required for the current version of the Emacs package `telega`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101948
+base-commit: 2b06415ca1854e1f8993a7a4e760ef88e1c98a7b
