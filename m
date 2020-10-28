@@ -1,37 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Alex Brandt" <alunduil@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zfs-replicate: 1.1.14 -> 1.2.3
-Date: Wed, 28 Oct 2020 20:16:12 +0000
-Message-ID: <101970.patch.67d890826931@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zfs-replicate: remove meta.broken = true
+Date: Wed, 28 Oct 2020 20:16:13 +0000
+Message-ID: <101970.patch.da4402e97a5d@nixpkgs.nixlore.dev>
 In-Reply-To: <101970@nixpkgs.nixlore.dev>
 References: <101970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101970/commits/67d89082693173b21da30c67e60930497e560e7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101970/commits/da4402e97a5d39c99792b4605a39ca999891a098
 X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 62f2bbc941d37c90f7deb4988cff73235dc585c4)
 ---
- pkgs/tools/backup/zfs-replicate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/backup/zfs-replicate/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/tools/backup/zfs-replicate/default.nix b/pkgs/tools/backup/zfs-replicate/default.nix
-index 7b0dbb6f010f..165ebd3564a2 100644
+index 165ebd3564a2..782133fd8d7b 100644
 --- a/pkgs/tools/backup/zfs-replicate/default.nix
 +++ b/pkgs/tools/backup/zfs-replicate/default.nix
-@@ -4,11 +4,11 @@
+@@ -34,7 +34,6 @@ buildPythonApplication rec {
+   '';
  
- buildPythonApplication rec {
-   pname = "zfs-replicate";
--  version = "1.1.14";
-+  version = "1.2.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0iqyk6q112ylcqrhrgvgbgqqvaikhwk0sb5kc7kg2wwqdc9rfwys";
-+    sha256 = "b2cb9d4670a6e12d14a446c10d857862e91af6e4526f607e08b41bde89953bb8";
-   };
- 
-   checkInputs = [
+   meta = with stdenv.lib; {
+-    broken = true;
+     homepage = "https://github.com/alunduil/zfs-replicate";
+     description = "ZFS Snapshot Replication";
+     license = licenses.bsd2;
