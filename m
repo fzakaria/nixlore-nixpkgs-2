@@ -1,31 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.audioread: 2.1.8 -> 2.1.9
-Date: Wed, 28 Oct 2020 17:11:55 +0000
-Message-ID: <101911.r518900365@nixpkgs.nixlore.dev>
-In-Reply-To: <101911@nixpkgs.nixlore.dev>
-References: <101911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mrsh: 2020-01-08 -> 2020-07-27 etc.
+Date: Wed, 28 Oct 2020 17:12:06 +0000
+Message-ID: <101910.c718080884@nixpkgs.nixlore.dev>
+In-Reply-To: <101910@nixpkgs.nixlore.dev>
+References: <101910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101911#pullrequestreview-518900365
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101910#issuecomment-718080884
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 101910` [1](https://github.com/Mic92/nixpkgs-review) run on x86_64-darwin
 
-LGTM
+  1 package failed to build:
 
-Result of nixpkgs-review pr 101911 [1](https://github.com/Mic92/nixpkgs-review)  9 packages built:
+- mrsh
+```
+Library readline found: YES
+Checking for function "rl_replace_line" with dependency -lreadline: YES
+Checking if "-Wl,--version-script" links: NO
+Compiler for C supports link arguments -Wl,-exported_symbols_list /private/tmp/nix-build-mrsh-2020-07-27.drv-0/source/libmrsh.darwin.sym: NO
 
-- beets
-- python27Packages.audioread
-- python27Packages.pyacoustid
-- python37Packages.audioread
-- python37Packages.librosa
-- python37Packages.pyacoustid
-- python38Packages.audioread
-- python38Packages.librosa
-- python38Packages.pyacoustid
+meson.build:71:1: ERROR: Problem encountered: Linker doesn't support --version-script or -exported_symbols_list
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+A full log can be found at /private/tmp/nix-build-mrsh-2020-07-27.drv-0/source/build/meson-logs/meson-log.txt
+```
