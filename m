@@ -1,27 +1,15 @@
-From: "adelbertc" <adelbertc@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tvm: init at 0.7.0
-Date: Tue, 27 Oct 2020 23:37:31 +0000
-Message-ID: <101728.rc513094416@nixpkgs.nixlore.dev>
-In-Reply-To: <101728.rc512873745@nixpkgs.nixlore.dev>
-References: <101728@nixpkgs.nixlore.dev> <101728.rc512873745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moosefs: 3.0.114 -> 3.0.115
+Date: Wed, 28 Oct 2020 00:48:27 +0000
+Message-ID: <101701.merged.1603846107@nixpkgs.nixlore.dev>
+In-Reply-To: <101701@nixpkgs.nixlore.dev>
+References: <101701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101728#discussion_r513094416
-X-GitHub-Login: adelbertc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101701
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/tvm/default.nix b/pkgs/development/compilers/tvm/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  pname = "tvm";
-> +  version = "0.7.0";
-> +  src = fetchgit {
-> +    url = "https://github.com/apache/incubator-tvm.git";
-> +    rev = "v${version}";
-> +    sha256 = "0qflpd3lw0jslyk5lqpv2v42lkqs8mkvnn6i3fdms32iskdfk6p5";
-> +  };
-> +  nativeBuildInputs = [ cmake git ];
-
-Ahh I didn't know about the `.git/` bit, fixed!
+Merged into master as f9a8f295b02491f9eebd0904edd89eb7cc19e272.
