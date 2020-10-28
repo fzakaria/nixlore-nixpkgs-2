@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Orbit
-Date: Mon, 26 Oct 2020 18:30:08 +0000
-Message-ID: <94555.c716742580@nixpkgs.nixlore.dev>
-In-Reply-To: <94555@nixpkgs.nixlore.dev>
-References: <94555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dual-function-keys: init at 1.1.0
+Date: Wed, 28 Oct 2020 07:00:27 +0000
+Message-ID: <94097.c717742106@nixpkgs.nixlore.dev>
+In-Reply-To: <94097@nixpkgs.nixlore.dev>
+References: <94097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94555#issuecomment-716742580
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94097#issuecomment-717742106
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In other words: "package request - a conan wrapper"?
-
-Can it be built without Conan anyway?
+I have also tested the the package from this PR and it worked fine for me too.
