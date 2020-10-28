@@ -1,33 +1,23 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fzf: 0.24.0 -> 0.24.1
-Date: Wed, 28 Oct 2020 22:59:30 +0000
-Message-ID: <101982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OSCAR: init at 1.2.0
+Date: Wed, 28 Oct 2020 22:59:31 +0000
+Message-ID: <101945.rc513811252@nixpkgs.nixlore.dev>
+In-Reply-To: <101945.patch.069e485c189e@nixpkgs.nixlore.dev>
+References: <101945@nixpkgs.nixlore.dev> <101945.patch.069e485c189e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101982
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101945#discussion_r513811252
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/junegunn/fzf/releases/tag/0.24.1
+> diff --git a/pkgs/applications/misc/OSCAR/default.nix b/pkgs/applications/misc/OSCAR/default.nix
+> @@ -0,0 +1,41 @@
+> +{ stdenv, mkDerivation, fetchFromGitLab, qmake, qtbase, qttools, qtserialport, libGLU }:
+> +let version = "1.2.0";
+> + in
+> +mkDerivation {
+> +  name = "OSCAR-${version}";
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/101982
-base-commit: 9662e0eaf91782d7bf3a4e8e8ec1d53b81d4724d
+pname and version
