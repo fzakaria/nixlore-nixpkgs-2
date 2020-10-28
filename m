@@ -1,12 +1,12 @@
 From: "Christoph Stich" <cstich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] Update pkgs/development/compilers/julia/1.5.nix
-Date: Wed, 28 Oct 2020 13:45:48 +0000
-Message-ID: <101933.patch.69a54effe7e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] Update pkgs/development/compilers/julia/1.5.nix
+Date: Wed, 28 Oct 2020 13:45:49 +0000
+Message-ID: <101933.patch.b3641bb13840@nixpkgs.nixlore.dev>
 In-Reply-To: <101933@nixpkgs.nixlore.dev>
 References: <101933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101933/commits/69a54effe7e3717a2a9d2db5cf38604d3fdb3ad8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101933/commits/b3641bb13840f38fb9dee3730a6997db03fe8c5f
 X-GitHub-Login: cstich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/compilers/julia/1.5.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/compilers/julia/1.5.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/julia/1.5.nix b/pkgs/development/compilers/julia/1.5.nix
-index 3ddac7f2b334..22b28aeb6e77 100644
+index 22b28aeb6e77..c69fe9d32ee7 100644
 --- a/pkgs/development/compilers/julia/1.5.nix
 +++ b/pkgs/development/compilers/julia/1.5.nix
-@@ -66,9 +66,7 @@ stdenv.mkDerivation rec {
-     arpack fftw fftwSinglePrec gmp libgit2 libunwind mpfr
-     pcre2.dev blas lapack openlibm openspecfun readline utf8proc
-     zlib
--  ]
--  ++ stdenv.lib.optionals stdenv.isDarwin [CoreServices ApplicationServices]
--  ;
-+  ] ++ stdenv.lib.optionals stdenv.isDarwin [CoreServices ApplicationServices];
+@@ -29,8 +29,7 @@ stdenv.mkDerivation rec {
+   inherit version;
  
-   nativeBuildInputs = [ curl gfortran m4 makeWrapper patchelf perl python2 which ];
+    src = fetchzip {
+-     url = "https://github.com/JuliaLang/julia/releases/download/v1.5.2/julia-1.5.2-full.tar.gz";
+-     # url = "https://github.com/JuliaLang/julia/releases/download/v${majorVersion}.${minorVersion}.${maintenanceVersion}/julia-${majorVersion}.${minorVersion}.${maintenanceVersion}-full.tar.gz";
++     url = "https://github.com/JuliaLang/julia/releases/download/v${version}/julia-${version}-full.tar.gz";
+      sha256 = src_sha256;
+    };
  
