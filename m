@@ -1,15 +1,21 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adding r8168 to extraModulePackages fails.
-Date: Wed, 28 Oct 2020 12:45:54 +0000
-Message-ID: <101914.c717908979@nixpkgs.nixlore.dev>
-In-Reply-To: <101914@nixpkgs.nixlore.dev>
-References: <101914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metabase: 0.36.4 -> 0.37.0.2
+Date: Wed, 28 Oct 2020 12:48:50 +0000
+Message-ID: <101926.c717910403@nixpkgs.nixlore.dev>
+In-Reply-To: <101926@nixpkgs.nixlore.dev>
+References: <101926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101914#issuecomment-717908979
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101926#issuecomment-717910403
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/93620 (@lovesegfault).
+Run on darwin:
+
+Result of `nixpkgs-review pr 101926` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- metabase
