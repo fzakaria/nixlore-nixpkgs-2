@@ -1,16 +1,22 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: place alsaLib in lib search patch
-Date: Wed, 28 Oct 2020 12:38:48 +0000
-Message-ID: <101314.c717905303@nixpkgs.nixlore.dev>
-In-Reply-To: <101314@nixpkgs.nixlore.dev>
-References: <101314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] among-sus: init at 2020-10-22
+Date: Wed, 28 Oct 2020 12:39:13 +0000
+Message-ID: <101384.rc513408724@nixpkgs.nixlore.dev>
+In-Reply-To: <101384.rc510519152@nixpkgs.nixlore.dev>
+References: <101384@nixpkgs.nixlore.dev> <101384.rc510519152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101314#issuecomment-717905303
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101384#discussion_r513408724
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be doable: I could create an audio loopback and record that to a WAV file.
-Checking if audio is working should be simple as checking if the file is nonempty.
+> diff --git a/pkgs/games/among-sus/default.nix b/pkgs/games/among-sus/default.nix
+> @@ -0,0 +1,28 @@
+> +{ stdenv, fetchgit, port ? "1234" }:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "among-sus";
+
+This belongs to the version except if the package should be named ``amung-sus-unstable``.
