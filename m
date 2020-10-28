@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Post 20.09 cleanup
-Date: Wed, 28 Oct 2020 20:59:29 +0000
-Message-ID: <101863.c718205433@nixpkgs.nixlore.dev>
-In-Reply-To: <101863@nixpkgs.nixlore.dev>
-References: <101863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-synapse: 1.21.2 -> 1.22.0
+Date: Wed, 28 Oct 2020 21:01:28 +0000
+Message-ID: <101853.c718206454@nixpkgs.nixlore.dev>
+In-Reply-To: <101853@nixpkgs.nixlore.dev>
+References: <101853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101863#issuecomment-718205433
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101853#issuecomment-718206454
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ive done that before in a "this week in nix" PR
+Result of `nixpkgs-review pr 101853` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- matrix-synapse
