@@ -1,27 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: 0.116.4 -> 0.117.0 (+ additional package updates)
-Date: Wed, 28 Oct 2020 21:28:07 +0000
-Message-ID: <101968.rc513772009@nixpkgs.nixlore.dev>
-In-Reply-To: <101968.rc513755299@nixpkgs.nixlore.dev>
-References: <101968@nixpkgs.nixlore.dev> <101968.rc513755299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-google-auth: 0.0.34 -> 0.0.36
+Date: Wed, 28 Oct 2020 21:36:48 +0000
+Message-ID: <101962.c718223233@nixpkgs.nixlore.dev>
+In-Reply-To: <101962@nixpkgs.nixlore.dev>
+References: <101962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101968#discussion_r513772009
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101962#issuecomment-718223233
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/httpx/default.nix b/pkgs/development/python-modules/httpx/default.nix
-> @@ -1,71 +1,61 @@
-> [...]
->  }:
->  
->  buildPythonPackage rec {
->    pname = "httpx";
-> -  version = "0.14.2";
-> -  disabled = isPy27;
-> +  version = "0.16.1";
-> +  disabled = pythonOlder "3.6";
+Result of `nixpkgs-review pr 101962` [1](https://github.com/Mic92/nixpkgs-review)
 
-Reported in https://github.com/simonw/asgi-csrf/issues/18.
+  1 package built:
+
+- aws-google-auth
