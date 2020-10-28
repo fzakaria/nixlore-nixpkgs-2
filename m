@@ -1,22 +1,33 @@
-From: "punkeel" <punkeel@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Darwin] ruby error on ripgrep install
-Date: Wed, 28 Oct 2020 03:02:13 +0000
-Message-ID: <101877.c717664890@nixpkgs.nixlore.dev>
-In-Reply-To: <101877@nixpkgs.nixlore.dev>
-References: <101877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] doc: improve 20.09 release notes
+Date: Wed, 28 Oct 2020 03:22:22 +0000
+Message-ID: <101892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101877#issuecomment-717664890
-X-GitHub-Login: punkeel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101892
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing, it's a pure duplicate of #101330.
+###### Motivation for this change
+doc: improve 20.09 release notes
+(cherry picked from commit f175726bd2124c734d77c6a2a98a021e1e7920ef)
 
-Solved locally by switching to the stable `20.09` nixpkgs release.
-```
-$ sudo -i
-root# nix-channel --add https://nixos.org/channels/nixpkgs-20.09-darwin nixpkgs
-root# nix-channel --update
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101892
+base-commit: 6fa4780fd291c1ff75f937d5e0c6123bc12ee2dd
