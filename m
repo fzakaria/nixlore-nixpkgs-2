@@ -1,27 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audiowaveform: init at 1.4.2
-Date: Wed, 28 Oct 2020 19:23:44 +0000
-Message-ID: <101947.rc513703567@nixpkgs.nixlore.dev>
-In-Reply-To: <101947.patch.0823dcedc3d7@nixpkgs.nixlore.dev>
-References: <101947@nixpkgs.nixlore.dev> <101947.patch.0823dcedc3d7@nixpkgs.nixlore.dev>
+Subject: Re: p4 in 20.09 needs to be updated to 2020.1.2007551
+Date: Wed, 28 Oct 2020 19:30:58 +0000
+Message-ID: <101955.c718160346@nixpkgs.nixlore.dev>
+In-Reply-To: <101955@nixpkgs.nixlore.dev>
+References: <101955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101947#discussion_r513703567
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101955#issuecomment-718160346
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/audiowaveform/default.nix b/pkgs/tools/audio/audiowaveform/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    repo = "audiowaveform";
-> +    rev = version;
-> +    sha256 = "0k2s2f2hgq4pnjzfkgvjwgsflihmzdq7shicfjn0z2mzw4d1bvp2";
-> +  };
-> +
-> +  buildInputs = [ cmake boost gd libsndfile libmad libid3tag ];
-> +
-> +  cmakeFlags = [ "-DENABLE_TESTS=0" ];
-
-Is it possible to enable tests?
+b197c7fb487b12bb8ff6c1e014b5f10ba9ed6edf should be the fix for this
