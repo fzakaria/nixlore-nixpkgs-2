@@ -1,78 +1,89 @@
-From: "Christoph Stich" <christoph.n.stich@gmail.com>
+From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] Updates from review
-Date: Wed, 28 Oct 2020 13:45:50 +0000
-Message-ID: <101933.patch.3f7c8508930d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] Apply comments from review
+Date: Wed, 28 Oct 2020 13:45:51 +0000
+Message-ID: <101933.patch.d37f5e861583@nixpkgs.nixlore.dev>
 In-Reply-To: <101933@nixpkgs.nixlore.dev>
 References: <101933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101933/commits/3f7c8508930d32f45325c00ab87871fe4b9b570d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101933/commits/d37f5e861583473949fb619d03f82ddf9a61bf7d
 X-GitHub-Login: cstich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/julia/1.5.nix | 10 ++++------
- pkgs/top-level/all-packages.nix          |  1 -
- 2 files changed, 4 insertions(+), 7 deletions(-)
+ pkgs/development/compilers/julia/1.5.nix | 26 +++++++++++++-----------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/compilers/julia/1.5.nix b/pkgs/development/compilers/julia/1.5.nix
-index c69fe9d32ee7..5d139351877e 100644
+index 5d139351877e..be788666fbb9 100644
 --- a/pkgs/development/compilers/julia/1.5.nix
 +++ b/pkgs/development/compilers/julia/1.5.nix
-@@ -5,7 +5,7 @@
- # libjulia dependencies
- , libunwind, readline, utf8proc, zlib
- # standard library dependencies
--, curl, fftwSinglePrec, fftw, gmp, libgit2, mpfr, openlibm, openspecfun, pcre2
-+, curl, fftwSinglePrec, fftw, libgit2, mpfr, openlibm, openspecfun, pcre2
- # linear algebra
- , blas, lapack, arpack
- # Darwin frameworks
-@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
+@@ -19,8 +19,8 @@ with stdenv.lib;
+ let
+   majorVersion = "1";
+   minorVersion = "5";
+-  maintenanceVersion = "2";
+-  src_sha256 = "0g24v1clkcj1vnw16jxx6rav4hqaiag0nvd6iyvgc2c7l9k59g7g";
++  maintenanceVersion = "3";
++  src_sha256 = "sha256:0jds8lrhk4hfdv7dg5p2ibzin9ivga7wrx7zwcmz6dqp3x792n1i";
+   version = "${majorVersion}.${minorVersion}.${maintenanceVersion}";
+ in
+ 
+@@ -33,10 +33,6 @@ stdenv.mkDerivation rec {
+      sha256 = src_sha256;
+    };
+ 
+-  prePatch = ''
+-    export PATH=$PATH:${cmake}/bin
+-    '';
+-
+   patches = [
+     ./use-system-utf8proc-julia-1.3.patch
+ 
+@@ -61,24 +57,30 @@ stdenv.mkDerivation rec {
+     sed -e 's/Failed to resolve /failed to resolve /g' -i ./stdlib/LibGit2/test/libgit2.jl
    '';
  
++  dontUseCmakeConfigure = true;
++
    buildInputs = [
--    arpack fftw fftwSinglePrec gmp libgit2 libunwind mpfr
-+    arpack fftw fftwSinglePrec libgit2 libunwind mpfr
+     arpack fftw fftwSinglePrec libgit2 libunwind mpfr
      pcre2.dev blas lapack openlibm openspecfun readline utf8proc
      zlib
    ] ++ stdenv.lib.optionals stdenv.isDarwin [CoreServices ApplicationServices];
-@@ -94,7 +94,7 @@ stdenv.mkDerivation rec {
  
-       "USE_SYSTEM_ARPACK=1"
-       "USE_SYSTEM_FFTW=1"
--      "USE_SYSTEM_GMP=1"
-+      "USE_SYSTEM_GMP=0"
-       "USE_SYSTEM_LIBGIT2=1"
-       "USE_SYSTEM_LIBUNWIND=1"
+-  nativeBuildInputs = [ curl gfortran m4 makeWrapper patchelf perl python2 which ];
++  nativeBuildInputs = [ curl gfortran m4 makeWrapper patchelf perl python2 which cmake ];
  
-@@ -113,14 +113,12 @@ stdenv.mkDerivation rec {
-     ];
- 
-   LD_LIBRARY_PATH = makeLibraryPath [
--    arpack fftw fftwSinglePrec gmp libgit2 mpfr blas openlibm
-+    arpack fftw fftwSinglePrec libgit2 mpfr blas openlibm
-     openspecfun pcre2 lapack
-   ];
- 
-   enableParallelBuilding = true;
- 
--  # doCheck = !stdenv.isDarwin;
--  # checkTarget = "testall";
-   # Julia's tests require read/write access to $HOME
-   preCheck = ''
-     export HOME="$NIX_BUILD_TOP"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1bd262db2b10..98a1590cb2dd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9361,7 +9361,6 @@ in
+   makeFlags =
+     let
+       arch = head (splitString "-" stdenv.system);
+-      march = { x86_64 = stdenv.hostPlatform.platform.gcc.arch or "x86-64"; i686 = "pentium4"; }.${arch}
++      march = {
++        x86_64 = stdenv.hostPlatform.platform.gcc.arch or "x86-64";
++        i686 = "pentium4";
++        aarch64 = "armv8-a";
++      }.${arch}
+               or (throw "unsupported architecture: ${arch}");
+       # Julia requires Pentium 4 (SSE2) or better
+-      cpuTarget = { x86_64 = "x86-64"; i686 = "pentium4"; }.${arch}
++      cpuTarget = { x86_64 = "x86-64"; i686 = "pentium4"; aarch64 = "aarch64"; }.${arch}
+                   or (throw "unsupported architecture: ${arch}");
+-      # Julia applies a lot of patches to its dependencies, so for now do not use the system LLVM
+-      # https://github.com/JuliaLang/julia/tree/master/deps/patches
++    # Julia applies a lot of patches to its dependencies, so for now do not use the system LLVM
++    # https://github.com/JuliaLang/julia/tree/master/deps/patches
+     in [
+       "ARCH=${arch}"
+       "MARCH=${march}"
+@@ -152,7 +154,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://julialang.org/";
+     license = stdenv.lib.licenses.mit;
+     maintainers = with stdenv.lib.maintainers; [ raskin rob garrison ];
+-    platforms = [ "i686-linux" "x86_64-linux" "x86_64-darwin" ];
++    platforms = [ "i686-linux" "x86_64-linux" "x86_64-darwin" "aarch64-linux" ];
+     broken = stdenv.isi686;
    };
- 
- julia_15 = callPackage ../development/compilers/julia/1.5.nix {
--    gmp = gmp6;
-     inherit (darwin.apple_sdk.frameworks) CoreServices ApplicationServices;
-   };
- 
+ }
