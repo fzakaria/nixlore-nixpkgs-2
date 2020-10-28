@@ -1,17 +1,17 @@
-From: "pltanton" <pltanton@users.noreply.github.com>
+From: "matklad" <matklad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fido2luks: 0.2.3 -> 0.2.15
-Date: Wed, 28 Oct 2020 07:49:21 +0000
-Message-ID: <100418.c717761351@nixpkgs.nixlore.dev>
-In-Reply-To: <100418@nixpkgs.nixlore.dev>
-References: <100418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/plasma: use upstream xsession/wayland files
+Date: Wed, 28 Oct 2020 09:23:35 +0000
+Message-ID: <100057.c717806665@nixpkgs.nixlore.dev>
+In-Reply-To: <100057@nixpkgs.nixlore.dev>
+References: <100057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100418#issuecomment-717761351
-X-GitHub-Login: pltanton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100057#issuecomment-717806665
+X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mmahut can you approve?
+@pasqui23 see https://github.com/NixOS/nixpkgs/issues/43757#issuecomment-618710712
 
-Should I do something with this PR to merge it?
+Specifically, `env KWIN_FORCE_OWN_QPA=1 kwin_wayland --version` fixes this particular error for me.
