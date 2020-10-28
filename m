@@ -1,27 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleprompter: 2.3.4 -> 2.4.0
-Date: Wed, 28 Oct 2020 13:31:13 +0000
-Message-ID: <101844.rc513443449@nixpkgs.nixlore.dev>
-In-Reply-To: <101844.patch.9bb8fdf84299@nixpkgs.nixlore.dev>
-References: <101844@nixpkgs.nixlore.dev> <101844.patch.9bb8fdf84299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kdeApplications: 20.08.1 -> 20.08.2
+Date: Wed, 28 Oct 2020 13:31:39 +0000
+Message-ID: <101906.rc513443759@nixpkgs.nixlore.dev>
+In-Reply-To: <101906.patch.753fa3747b1d@nixpkgs.nixlore.dev>
+References: <101906@nixpkgs.nixlore.dev> <101906.patch.753fa3747b1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101844#discussion_r513443449
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101906#discussion_r513443759
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/teleprompter/default.nix b/pkgs/applications/misc/teleprompter/default.nix
-> @@ -5,11 +5,11 @@ let
+> diff --git a/pkgs/applications/kde/kdeconnect-kde.nix b/pkgs/applications/kde/kdeconnect-kde.nix
+> @@ -44,39 +37,36 @@ mkDerivation rec {
 > [...]
->    pname = "teleprompter";
-> -  version = "2.3.4";
-> +  version = "2.4.0";
+> -    kio
+>    ];
 >  
->    src = fetchurl {
-> -    url = "mirror://sourceforge/teleprompter-imaginary-films/imaginary-${pname}-${version}-64bit.tar.gz";
-> -    sha256 = "084ml2l3qg46bsazaapyxdx4zavvxp0j4ycsdpdwk3f94g9xb120";
-> +    url = "mirror://asourceforge/teleprompter-imaginary-films/imaginary-${pname}-${version}-64bit.tar.gz";
+> -  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+> +  nativeBuildInputs = [ extra-cmake-modules kdoctools makeWrapper ];
+>  
+>    postInstall = ''
+>      wrapProgram $out/libexec/kdeconnectd --prefix PATH : ${lib.makeBinPath [ sshfs ]}
 
-why did you change this to `asourceforge` from `sourceforge`?
+Not strictly part of the issue, but since this expression is changed, perhaps it'd be worth sparing the double wrap I suspect happens here.
