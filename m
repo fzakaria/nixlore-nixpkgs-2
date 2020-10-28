@@ -1,31 +1,33 @@
-From: "Michael Raskin" <7c6f434c@mail.ru>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Look up llc CPU names
-Date: Wed, 28 Oct 2020 13:45:53 +0000
-Message-ID: <101933.patch.c16ba375f9ca@nixpkgs.nixlore.dev>
-In-Reply-To: <101933@nixpkgs.nixlore.dev>
-References: <101933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [staging] hidapi: 0.9.0 -> 0.10.0
+Date: Wed, 28 Oct 2020 13:55:38 +0000
+Message-ID: <101934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101933/commits/c16ba375f9ca43e1123489f2a62f1faa2082025f
-X-GitHub-Login: cstich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101934
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/julia/1.5.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/julia/1.5.nix b/pkgs/development/compilers/julia/1.5.nix
-index 1ba546188a9b..151cf83cecef 100644
---- a/pkgs/development/compilers/julia/1.5.nix
-+++ b/pkgs/development/compilers/julia/1.5.nix
-@@ -77,7 +77,7 @@ stdenv.mkDerivation rec {
-       }.${arch}
-               or (throw "unsupported architecture: ${arch}");
-       # Julia requires Pentium 4 (SSE2) or better
--      cpuTarget = { x86_64 = "x86-64"; i686 = "pentium4"; aarch64 = "armv8-a"; }.${arch}
-+      cpuTarget = { x86_64 = "x86-64"; i686 = "pentium4"; aarch64 = "generic"; }.${arch}
-                   or (throw "unsupported architecture: ${arch}");
-     # Julia applies a lot of patches to its dependencies, so for now do not use the system LLVM
-     # https://github.com/JuliaLang/julia/tree/master/deps/patches
+Version update (+version update of Python binding)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101934
+base-commit: 0b32140b34485eaa03a68e51b9d5aebc6bcce1fa
