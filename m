@@ -1,33 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pysmb: add pythonImportsCheck
-Date: Wed, 28 Oct 2020 17:17:02 +0000
-Message-ID: <101953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pysmb: add pythonImportsCheck
+Date: Wed, 28 Oct 2020 17:17:03 +0000
+Message-ID: <101953.patch.4a5e0970212a@nixpkgs.nixlore.dev>
+In-Reply-To: <101953@nixpkgs.nixlore.dev>
+References: <101953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101953/commits/4a5e0970212a9d15da028779ac8fb1454585c9b7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Create more confidence in automated updates: #101918
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101953
-base-commit: 119b2567830794c21c3a51eae36362c5d7d174cf
+ pkgs/development/python-modules/pysmb/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pysmb/default.nix b/pkgs/development/python-modules/pysmb/default.nix
+index 4a2e3e06966e..8a5c3ae348a3 100644
+--- a/pkgs/development/python-modules/pysmb/default.nix
++++ b/pkgs/development/python-modules/pysmb/default.nix
+@@ -25,6 +25,8 @@ buildPythonPackage rec {
+   #   https://github.com/miketeo/pysmb/blob/master/python3/tests/README_1st.txt
+   doCheck = false;
+ 
++  pythonImportsCheck = [ "nmb" "smb" ];
++
+   meta = {
+     description = "Experimental SMB/CIFS library written in Python to support file sharing between Windows and Linux machines";
+     homepage = "https://miketeo.net/wp/index.php/projects/pysmb";
