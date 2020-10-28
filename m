@@ -1,16 +1,33 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Hass nabucasa.0.37.1
-Date: Wed, 28 Oct 2020 23:02:49 +0000
-Message-ID: <101958.c718257185@nixpkgs.nixlore.dev>
-In-Reply-To: <101958@nixpkgs.nixlore.dev>
-References: <101958@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] libass 0.14.0 -> 0.15.0
+Date: Wed, 28 Oct 2020 23:08:06 +0000
+Message-ID: <101983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101958#issuecomment-718257185
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101983
+X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-asynctest is still broken on python 3.8 as far as i read this issue https://github.com/Martiusweb/asynctest/issues/132
-so enabling it would result in failing tests?
+###### Motivation for this change
+
+Build ffmpeg with newer libass
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101983
+base-commit: b66f954dfc90eea8aa0c416baff1abe2fd7b7c3d
