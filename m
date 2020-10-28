@@ -1,22 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] among-sus: init at 2020-10-22
-Date: Wed, 28 Oct 2020 12:39:13 +0000
-Message-ID: <101384.rc513408724@nixpkgs.nixlore.dev>
-In-Reply-To: <101384.rc510519152@nixpkgs.nixlore.dev>
-References: <101384@nixpkgs.nixlore.dev> <101384.rc510519152@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2020 12:40:14 +0000
+Message-ID: <101384.rc513409323@nixpkgs.nixlore.dev>
+In-Reply-To: <101384.patch.76cd5444557b@nixpkgs.nixlore.dev>
+References: <101384@nixpkgs.nixlore.dev> <101384.patch.76cd5444557b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101384#discussion_r513408724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101384#discussion_r513409323
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/games/among-sus/default.nix b/pkgs/games/among-sus/default.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenv, fetchgit, port ? "1234" }:
+> @@ -0,0 +1,29 @@
+> [...]
 > +
-> +stdenv.mkDerivation {
-> +  pname = "among-sus";
+> +  patchPhase = ''
+> +    sed -i 's/port = 1234/port = ${port}/g' main.c
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    mv among-sus $out/bin
 
-This belongs to the version except if the package should be named ``amung-sus-unstable``.
+```suggestion
+    install -Dm755 among-sus $out/bin
+```
