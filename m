@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "DianaOlympos" <DianaOlympos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon: screenshots are darker when selecting the area
-Date: Wed, 28 Oct 2020 16:29:08 +0000
-Message-ID: <100434.c718052607@nixpkgs.nixlore.dev>
-In-Reply-To: <100434@nixpkgs.nixlore.dev>
-References: <100434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riak-cs: delete
+Date: Wed, 28 Oct 2020 17:28:16 +0000
+Message-ID: <100495.c718090985@nixpkgs.nixlore.dev>
+In-Reply-To: <100495@nixpkgs.nixlore.dev>
+References: <100495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100434#issuecomment-718052607
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100495#issuecomment-718090985
+X-GitHub-Login: DianaOlympos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great. The PR was merged. Do you plan to backport it?
+@berbiche I rebased on master, could you re-review now with the changes so we can get that to master, so i can move to getting rid of riak and otp r16 ?
