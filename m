@@ -1,87 +1,33 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytorch-bin: 1.6.0 -> 1.7.0
-Date: Wed, 28 Oct 2020 13:05:27 +0000
-Message-ID: <101927.patch.92041430d417@nixpkgs.nixlore.dev>
-In-Reply-To: <101927@nixpkgs.nixlore.dev>
-References: <101927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.09] python3Packages.cryptography: 3.1 -> 3.2 (security, CVE-2020-25659)
+Date: Wed, 28 Oct 2020 13:08:33 +0000
+Message-ID: <101928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101927/commits/92041430d417bc5fa3d9b4e37b8e2ace05ebba52
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101928
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
+###### Motivation for this change
 
-https://github.com/pytorch/pytorch/releases/tag/v1.7.0
+Backport of #101751.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../development/python-modules/pytorch/bin.nix | 18 ++++++++++++++++--
- .../python-modules/pytorch/binary-hashes.nix   | 10 +++++-----
- 2 files changed, 21 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pytorch/bin.nix b/pkgs/development/python-modules/pytorch/bin.nix
-index b1b662e95b3e..f073c408f709 100644
---- a/pkgs/development/python-modules/pytorch/bin.nix
-+++ b/pkgs/development/python-modules/pytorch/bin.nix
-@@ -11,17 +11,20 @@
- , patchelf
- , pyyaml
- , requests
-+, typing-extensions
- }:
- 
- let
-   pyVerNoDot = builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion;
-   platform = if stdenv.isDarwin then "darwin" else "linux";
--  srcs = import ./binary-hashes.nix;
-+  srcs = import ./binary-hashes.nix version;
-   unsupported = throw "Unsupported system";
-+  version = "1.7.0";
- in buildPythonPackage {
-+  inherit version;
-+
-   pname = "pytorch";
-   # Don't forget to update pytorch to the same version.
--  version = "1.6.0";
- 
-   format = "wheel";
- 
-@@ -39,6 +42,17 @@ in buildPythonPackage {
-     numpy
-     pyyaml
-     requests
-+    typing-extensions
-+  ];
-+
-+  # PyTorch are broken: the dataclasses wheel is required, but ships with
-+  # Python >= 3.7. Our dataclasses derivation is incompatible with >= 3.7.
-+  #
-+  # https://github.com/pytorch/pytorch/issues/46930
-+  #
-+  # Should be removed with the next PyTorch version.
-+  pipInstallFlags = [
-+    "--no-deps"
-   ];
- 
-   postInstall = ''
-diff --git a/pkgs/development/python-modules/pytorch/binary-hashes.nix b/pkgs/development/python-modules/pytorch/binary-hashes.nix
-index 481dc6825c7d..afdde5057dbd 100644
---- a/pkgs/development/python-modules/pytorch/binary-hashes.nix
-+++ b/pkgs/development/python-modules/pytorch/binary-hashes.nix
-@@ -1,10 +1,10 @@
--{
-+version: {
-   x86_64-linux-37 = {
--    url = "https://download.pytorch.org/whl/cu102/torch-1.6.0-cp37-cp37m-linux_x86_64.whl";
--    sha256 = "0xhwv68j8gvahfzcp43bqp2x71iwv6zjhkw2f1hb82xps40mrml7";
-+    url = "https://download.pytorch.org/whl/cu102/torch-${version}-cp37-cp37m-linux_x86_64.whl";
-+    sha256 = "0cvafwzd44d7i2d0y01lyk75lhxffcf6c94cx0wla0cnhcg9mqlf";
-   };
-   x86_64-linux-38 = {
--    url = "https://download.pytorch.org/whl/cu102/torch-1.6.0-cp38-cp38-linux_x86_64.whl";
--    sha256 = "05m2l04wqzw5xvjam6zwvlmc3979cksl3hrdqc2aikrv4hz8fmsk";
-+    url = "https://download.pytorch.org/whl/cu102/torch-${version}-cp38-cp38-linux_x86_64.whl";
-+    sha256 = "1vxswkb2gzp87sbb5ycvyvs8aw1szp3v2mwdn4mp47yarlnbx8r6";
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/101928
+base-commit: 7226b65df9202a8e00308a5bf0ab3307b47d005f
