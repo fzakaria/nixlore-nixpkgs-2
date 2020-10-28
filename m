@@ -1,37 +1,33 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nextcloud: 19.0.3 -> 19.0.4, 18.0.9 -> 18.0.10
-Date: Wed, 28 Oct 2020 12:10:50 +0000
-Message-ID: <101923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nextcloud19: 19.0.3 -> 19.0.4
+Date: Wed, 28 Oct 2020 12:10:51 +0000
+Message-ID: <101923.patch.055a9adabfe9@nixpkgs.nixlore.dev>
+In-Reply-To: <101923@nixpkgs.nixlore.dev>
+References: <101923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101923/commits/055a9adabfe9ae165f109bb51e0784e0f2b911e3
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Getting Nextcloud to stop informing me about updates.
-
-Please backport this to 20.09 as Nextcloud doesn't support downgrades.
-
-20.0.1 makes dashboard load faster and fixes a deadlock: https://nextcloud.com/blog/20-0-1-is-here-with-about-60-changes-get-your-update/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101923
-base-commit: 65f4c39a40e6ed4343dd94017c3ed81f416cd3b4
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index a072536dbfd8..9babdb6f68fd 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -46,8 +46,8 @@ in {
+   };
+ 
+   nextcloud19 = generic {
+-    version = "19.0.3";
+-    sha256 = "0sc9cnsdh8kj60h7i3knh40ngdz1w1wmdqw2v2axfkmax22kjl7w";
++    version = "19.0.4";
++    sha256 = "0y5fccn61qf9fxjjpqdvhmxr9w5n4dgl1d7wcl2dzjv4bmqi2ms6";
+   };
+ 
+   nextcloud20 = generic {
