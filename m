@@ -1,37 +1,93 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Sebastian Neubauer" <sebastian.neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] piglit: init at unstable-2020-10-28
-Date: Wed, 28 Oct 2020 15:10:49 +0000
-Message-ID: <101941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] waffle: init at 1.6.1
+Date: Wed, 28 Oct 2020 15:10:50 +0000
+Message-ID: <101941.patch.156fe5442ef5@nixpkgs.nixlore.dev>
+In-Reply-To: <101941@nixpkgs.nixlore.dev>
+References: <101941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101941/commits/156fe5442ef5e6fdf767dd64060c016c335e8f02
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Piglit](https://gitlab.freedesktop.org/mesa/piglit) is a test runner for mesa.
-[waffle](http://www.waffle-gl.org) is a dependency for piglit.
-
-To check if everything is working: `piglit run sanity results/sanity`
-
-cc @danieldk
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101941
-base-commit: 5030e5cdc7f4782e895c470e8ea9fa574274b223
+ pkgs/development/libraries/waffle/default.nix | 54 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/libraries/waffle/default.nix
+
+diff --git a/pkgs/development/libraries/waffle/default.nix b/pkgs/development/libraries/waffle/default.nix
+new file mode 100644
+index 000000000000..66a1b7ab1450
+--- /dev/null
++++ b/pkgs/development/libraries/waffle/default.nix
+@@ -0,0 +1,54 @@
++{ stdenv
++, fetchFromGitLab
++, lib
++, cmake
++, libGL
++, libglvnd
++, makeWrapper
++, pkg-config
++, wayland
++, libxcb
++, libX11
++}:
++
++stdenv.mkDerivation rec {
++  pname = "waffle";
++  version = "1.6.1";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "mesa";
++    repo = "waffle";
++    rev = "v${version}";
++    sha256 = "0s8gislmhccfa04zsj1yqk97lscbbnmxirr2zm4q3p8ybmpfhpqr";
++  };
++
++  buildInputs = [
++    libGL
++    libglvnd
++    libX11
++    libxcb
++    wayland
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    makeWrapper
++    pkg-config
++  ];
++
++  cmakeFlags = [ "-Dplatforms=x11,wayland" ];
++
++  postInstall = ''
++    wrapProgram $out/bin/wflinfo \
++      --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [ libGL libglvnd ]}
++  '';
++
++  meta = with lib; {
++    description = "A cross-platform C library that allows one to defer selection of an OpenGL API and window system until runtime";
++    homepage = "http://www.waffle-gl.org/";
++    license = licenses.bsd2;
++    platforms = platforms.mesaPlatforms;
++    maintainers = with maintainers; [ Flakebi ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6269c16b5cf7..e15c6c512fd0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16045,6 +16045,8 @@ in
+     stdenv = gcc6Stdenv; # upstream code incompatible with gcc7
+   };
+ 
++  waffle = callPackage ../development/libraries/waffle { };
++
+   wally-cli = callPackage ../development/tools/wally-cli { };
+ 
+   wavpack = callPackage ../development/libraries/wavpack { };
