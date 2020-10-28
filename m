@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.py-multihash: 0.2.3 -> 1.0.0
-Date: Wed, 28 Oct 2020 22:48:44 +0000
-Message-ID: <101801.r519140141@nixpkgs.nixlore.dev>
-In-Reply-To: <101801@nixpkgs.nixlore.dev>
-References: <101801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Hass nabucasa.0.37.1
+Date: Wed, 28 Oct 2020 22:50:10 +0000
+Message-ID: <101958.c718252839@nixpkgs.nixlore.dev>
+In-Reply-To: <101958@nixpkgs.nixlore.dev>
+References: <101958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101801#pullrequestreview-519140141
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101958#issuecomment-718252839
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+the test to short issue has been closed, but the test still requires ecdsa<0.15 which we dont have in nixpkgs since its 0.15
