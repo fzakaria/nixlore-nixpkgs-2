@@ -1,15 +1,16 @@
-From: "codyps" <codyps@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpa_supplicant service fails at boot, but starts fine after boot (with systemctl start wpa_supplicant)
-Date: Wed, 28 Oct 2020 18:58:13 +0000
-Message-ID: <101963.c718142367@nixpkgs.nixlore.dev>
-In-Reply-To: <101963@nixpkgs.nixlore.dev>
-References: <101963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.{canary,dev}: 4.2.0.14 -> 4.2.0.15
+Date: Wed, 28 Oct 2020 19:00:48 +0000
+Message-ID: <101957.c718143890@nixpkgs.nixlore.dev>
+In-Reply-To: <101957@nixpkgs.nixlore.dev>
+References: <101957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101963#issuecomment-718142367
-X-GitHub-Login: codyps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101957#issuecomment-718143890
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that while https://github.com/NixOS/nixpkgs/issues/82462 seems similar, it doesn't note the failure pattern with wpa_supplicant and is instead focused on the iwd failure.
+@primeos 
+Tested building a medium application and running in the emulator.
