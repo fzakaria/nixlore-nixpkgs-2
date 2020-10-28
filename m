@@ -1,38 +1,38 @@
-From: "punkeel" <punkeel@users.noreply.github.com>
+From: "Maxime Guerreiro" <maxime.guerreiro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages: Switch to 14.x
-Date: Wed, 28 Oct 2020 14:24:50 +0000
-Message-ID: <101936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages: Switch to 14.x
+Date: Wed, 28 Oct 2020 14:24:51 +0000
+Message-ID: <101936.patch.801104bdc5f7@nixpkgs.nixlore.dev>
+In-Reply-To: <101936@nixpkgs.nixlore.dev>
+References: <101936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101936/commits/801104bdc5f746dc2a26f54a4e019c5c50d31430
 X-GitHub-Login: punkeel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 12.x is still maintained by Node, but 14.15.0 became the new LTS version of Node.js.
 As per #89184, `nodejs` should point to the current LTS.
 
 Bump the default `nodejs` version from 12 to 14.
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-This PR does not introduce a new package or changes to an existing one. If anything breaks, it will be packages that depend on it - and I don't have the resources (or knowledge 😬 ) to list + test them.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101936
-base-commit: 4512dac960f3833cf24cdbd742b63cb447bbdd9a
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1a81c1fcf146..fbf6b1bd75ad 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5095,9 +5095,9 @@ in
+ 
+   nixnote2 = libsForQt514.callPackage ../applications/misc/nixnote2 { };
+ 
+-  nodejs = hiPrio nodejs-12_x;
++  nodejs = hiPrio nodejs-14_x;
+ 
+-  nodejs-slim = nodejs-slim-12_x;
++  nodejs-slim = nodejs-slim-14_x;
+ 
+ 
+   nodejs-10_x = callPackage ../development/web/nodejs/v10.nix { };
