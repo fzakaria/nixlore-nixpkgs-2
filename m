@@ -1,50 +1,52 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zopieux" <zopieux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf: 0.24.0 -> 0.24.1
-Date: Wed, 28 Oct 2020 22:59:31 +0000
-Message-ID: <101982.patch.263c9eabef60@nixpkgs.nixlore.dev>
-In-Reply-To: <101982@nixpkgs.nixlore.dev>
-References: <101982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aria2: refactor to avoid python2 dependency
+Date: Wed, 28 Oct 2020 23:01:50 +0000
+Message-ID: <101978.c718256849@nixpkgs.nixlore.dev>
+In-Reply-To: <101978@nixpkgs.nixlore.dev>
+References: <101978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101982/commits/263c9eabef60fe1513e024a2ddf953b1109dd04c
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101978#issuecomment-718256849
+X-GitHub-Login: zopieux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/junegunn/fzf/releases/tag/0.24.1
----
- pkgs/tools/misc/fzf/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Tested working on x86_64 Archlinux starting with an empty /nix directory. Managed to download a magnet torrent with the built aria2c.
 
-diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
-index 86819d77a9e4..6bd7f1ac3ed4 100644
---- a/pkgs/tools/misc/fzf/default.nix
-+++ b/pkgs/tools/misc/fzf/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "fzf";
--  version = "0.24.0";
-+  version = "0.24.1";
- 
-   src = fetchFromGitHub {
-     owner = "junegunn";
-     repo = pname;
-     rev = version;
--    sha256 = "0a1jhlkv6z5msw8p3wccy3axwpdvpnri6qps9fmvz57gfm9a3jmr";
-+    sha256 = "03f9fdqicw1a2hcjiasya0dq72jvdz6fqw7dfig4kv5l14pwf3v9";
-   };
- 
-   vendorSha256 = "0dd0qm1fxp3jnlrhfaas8fw87cj7rygaac35a9nk3xh2xsk7q35p";
-@@ -19,7 +19,9 @@ buildGoModule rec {
- 
-   buildInputs = [ ncurses ];
- 
--  buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
-+  buildFlagsArray = [
-+    "-ldflags=-s -w -X main.version=${version} -X main.revision=${src.rev}"
-+  ];
- 
-   # The vim plugin expects a relative path to the binary; patch it to abspath.
-   patchPhase = ''
+Logs
+```
+$ sudo mount -t tmpfs -o size=20G tmpfs /nix && curl -L https://nixos.org/nix/install | sh && source ~/.nix-profile/etc/profile.d/nix.sh
+$ nix-shell -p nixpkgs-review
+$ nixpkgs-review pr 101978
+(snip)
+[7 built, 490 copied (1341.5 MiB), 297.0 MiB DL]
+https://github.com/NixOS/nixpkgs/pull/101978
+1 package marked as broken and skipped:
+kiwix
+
+6 packages built:
+aria persepolis python37Packages.aria2p python38Packages.aria2p uget uget-integrator
+
+$ aria2c 'magnet:?xt=urn:btih:dd8255ecdc7ca55fb0bbf81323d87062db1f6d1c&dn=Big+Buck+Bunny&tr=udp%3A%2F%2Fexplodie.org%3A6969&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Ftracker.empire-js.us%3A1337&tr=udp%3A%2F%2Ftracker.leechers-paradise.org%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337&tr=wss%3A%2F%2Ftracker.btorrent.xyz&tr=wss%3A%2F%2Ftracker.fastcast.nz&tr=wss%3A%2F%2Ftracker.openwebtorrent.com&ws=https%3A%2F%2Fwebtorrent.io%2Ftorrents%2F&xs=https%3A%2F%2Fwebtorrent.io%2Ftorrents%2Fbig-buck-bunny.torrent'
+
+10/28 23:54:45 [NOTICE] Downloading 1 item(s)
+10/28 23:54:45 [NOTICE] IPv4 DHT: listening on UDP port 6960
+10/28 23:54:45 [NOTICE] IPv4 BitTorrent: listening on TCP port 6909
+10/28 23:54:45 [NOTICE] IPv6 BitTorrent: listening on TCP port 6909
+[#e226df 20KiB/20KiB(100%) CN:20 SD:1]                                                                                                                                                                                                                                                                                      
+10/28 23:54:55 [NOTICE] Download complete: [MEMORY][METADATA]Big+Buck+Bunny
+[#a6cd3e SEED(0.0) CN:1 SD:0]                                                                                                                                                                                                                                                                                               
+10/28 23:55:40 [NOTICE] Shutdown sequence commencing... Press Ctrl-C again for emergency shutdown.
+10/28 23:55:40 [NOTICE] Download complete: Big Buck Bunny
+10/28 23:55:40 [NOTICE] Your share ratio was 0.0, uploaded/downloaded=0B/263MiB
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+e226df|OK  |       0B/s|[MEMORY][METADATA]Big+Buck+Bunny
+a6cd3e|OK  |    11MiB/s|Big Buck Bunny/Big Buck Bunny.en.srt (2more)
+
+Status Legend:
+(OK):download completed.
+```
