@@ -1,19 +1,27 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "uzytkownik" <uzytkownik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkite-agent: 3.17.0 -> 3.25.0, use buildGoModule, add darwin to platforms
-Date: Wed, 28 Oct 2020 17:34:33 +0000
-Message-ID: <101954.c718094707@nixpkgs.nixlore.dev>
-In-Reply-To: <101954@nixpkgs.nixlore.dev>
-References: <101954@nixpkgs.nixlore.dev>
+Subject: p4 in 20.09 needs to be updated to 2020.1.2007551
+Date: Wed, 28 Oct 2020 17:37:00 +0000
+Message-ID: <101955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101954#issuecomment-718094707
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101955
+X-GitHub-Login: uzytkownik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 101954` [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+Current version in 20.09 fails to build due to sha mismatch
 
-  1 package built:
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install p4
 
-- buildkite-agent
+**Expected behavior**
+p4 is installed instead of failing to install due to sha mismatch
+
+**Notify maintainers**
+@corngood
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/101955
