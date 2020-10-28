@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.dominate: 2.5.2 -> 2.6.0
-Date: Wed, 28 Oct 2020 16:17:24 +0000
-Message-ID: <101903.c718044976@nixpkgs.nixlore.dev>
-In-Reply-To: <101903@nixpkgs.nixlore.dev>
-References: <101903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apple_sdk: 10.12 -> 10.13
+Date: Wed, 28 Oct 2020 16:18:55 +0000
+Message-ID: <101940.rc513579435@nixpkgs.nixlore.dev>
+In-Reply-To: <101940.patch.74900c1bd04f@nixpkgs.nixlore.dev>
+References: <101940@nixpkgs.nixlore.dev> <101940.patch.74900c1bd04f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101903#issuecomment-718044976
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101940#discussion_r513579435
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ofborg where are you?
+> diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
+> @@ -11,14 +11,14 @@ let
+>      pname = "MacOS_SDK";
+>      inherit version;
+>  
+> -    # This URL comes from https://swscan.apple.com/content/catalogs/others/index-10.12.merged-1.sucatalog, which we found by:
+> -    #  1. Google: site:swscan.apple.com and look for a name that seems appropriate for your version
+> +    # This URL comes from https://swscan.apple.com/content/catalogs/others/index-10.13-1.sucatalog.gz, which we found by:
+> +    #  1. DuckDuckGo: site:swscan.apple.com and DevSDK .pkg
+
+😆 👍
