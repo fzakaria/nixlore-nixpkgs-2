@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.pyosmium: 2.15.3 -> 3.0.1
-Date: Wed, 28 Oct 2020 19:02:27 +0000
-Message-ID: <101882.r518994796@nixpkgs.nixlore.dev>
-In-Reply-To: <101882@nixpkgs.nixlore.dev>
-References: <101882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aptly: 1.3.0 -> 1.4.0
+Date: Wed, 28 Oct 2020 19:02:58 +0000
+Message-ID: <101959.merged.1603911778@nixpkgs.nixlore.dev>
+In-Reply-To: <101959@nixpkgs.nixlore.dev>
+References: <101959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101882#pullrequestreview-518994796
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101959
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Merged into master as e32ca0fb236100e2e755b690a5927b0223ce08d0.
