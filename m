@@ -1,30 +1,22 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] piglit: init at unstable-2020-10-28
-Date: Wed, 28 Oct 2020 15:46:08 +0000
-Message-ID: <101941.rc513552909@nixpkgs.nixlore.dev>
-In-Reply-To: <101941.patch.2907f280d3d9@nixpkgs.nixlore.dev>
-References: <101941@nixpkgs.nixlore.dev> <101941.patch.2907f280d3d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-synapse: 1.21.2 -> 1.22.0
+Date: Wed, 28 Oct 2020 15:47:15 +0000
+Message-ID: <101853.rc513553799@nixpkgs.nixlore.dev>
+In-Reply-To: <101853.rc512812468@nixpkgs.nixlore.dev>
+References: <101853@nixpkgs.nixlore.dev> <101853.rc512812468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101941#discussion_r513552909
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101853#discussion_r513553799
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/piglit/default.nix b/pkgs/tools/graphics/piglit/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +, libXrender
-> +, libxcb
-> +, libxkbcommon
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "piglit";
-> +  version = "unstable-2020-10-28";
+> diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+> @@ -53,6 +53,7 @@ buildPythonApplication rec {
+>      typing-extensions
+>      authlib
+>      pyjwt
+> +    hiredis
 
-Latest commit is 23 Oct, 2020:
-```suggestion
-  version = "unstable-2020-10-23";
-```
+The best would maybe be to add a `enableRedis ? false` flag to the derivation if it doesn't work with the nixos module, and to add this as `lib.optional`?
