@@ -1,40 +1,35 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blueman: 2.1.3 -> 2.1.4
-Date: Wed, 28 Oct 2020 01:11:16 +0000
-Message-ID: <101888.patch.e8fcd78aa15b@nixpkgs.nixlore.dev>
-In-Reply-To: <101888@nixpkgs.nixlore.dev>
-References: <101888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.debugpy: 1.0.0 -> 1.1.0
+Date: Wed, 28 Oct 2020 01:14:58 +0000
+Message-ID: <101889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101888/commits/e8fcd78aa15b7d160ecd0b9533c90ec896ebfc66
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101889
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2020-15238
+###### Motivation for this change
+Upgrade to the latest version: https://github.com/microsoft/debugpy/releases/tag/v1.1.0
 
-https://github.com/blueman-project/blueman/security/advisories/GHSA-jpc9-mgw6-2xwx
-(cherry picked from commit 3f9dfc12f37dc20ef38e584127bc4d8c1c288a21)
+Also fixes the version number.
+
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  No binary files, only a Python library.
+  Tested through dap-mode in Emacs.
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/bluetooth/blueman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/bluetooth/blueman/default.nix b/pkgs/tools/bluetooth/blueman/default.nix
-index aa8693b365a0..ac50f3667c4e 100644
---- a/pkgs/tools/bluetooth/blueman/default.nix
-+++ b/pkgs/tools/bluetooth/blueman/default.nix
-@@ -9,11 +9,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "blueman";
--  version = "2.1.3";
-+  version = "2.1.4";
- 
-   src = fetchurl {
-     url = "https://github.com/blueman-project/blueman/releases/download/${version}/${pname}-${version}.tar.xz";
--    sha256 = "1pngqbwapbvywhkmflapqvs0wa0af7d1a87wy56l5hg2r462xl1v";
-+    sha256 = "1nk46s1s8yrlqv37sc7la05nnn7sdgqhkrcdm98qin34llwkv70x";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/101889
+base-commit: 5594fe0c396b956a012e470de1900b09ac369fd5
