@@ -1,31 +1,36 @@
-From: "stovemeerkat" <stovemeerkat@users.noreply.github.com>
+From: "stovemeerkat" <marvin.heinzelmann@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] metabase: 0.36.4 -> 0.37.0.2
-Date: Wed, 28 Oct 2020 12:28:47 +0000
-Message-ID: <101926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] metabase: 0.36.4 -> 0.37.0.2
+Date: Wed, 28 Oct 2020 12:28:48 +0000
+Message-ID: <101926.patch.4c7982a2c537@nixpkgs.nixlore.dev>
+In-Reply-To: <101926@nixpkgs.nixlore.dev>
+References: <101926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101926/commits/4c7982a2c5371a8c94ad7fbdd15464d9cdecb08d
 X-GitHub-Login: stovemeerkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101926
-base-commit: 838545299451391bf5b52edfbb795ae7242e263a
+ pkgs/servers/metabase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/metabase/default.nix b/pkgs/servers/metabase/default.nix
+index 2298ecc84ce0..6d75011575ad 100644
+--- a/pkgs/servers/metabase/default.nix
++++ b/pkgs/servers/metabase/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "metabase";
+-  version = "0.36.4";
++  version = "0.37.0.2";
+ 
+   src = fetchurl {
+     url = "http://downloads.metabase.com/v${version}/metabase.jar";
+-    sha256 = "1k6f22ii9vga8j9jxipl1r55msxgag0lbkjxw7vf285z1hdhwylq";
++    sha256 = "7f95f9823bdf567d4044925e9f14c820a6b4a176624ec027d911cac33813bf96";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
