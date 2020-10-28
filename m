@@ -1,46 +1,50 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hidapi: 0.9.0 -> 0.10.0
-Date: Wed, 28 Oct 2020 13:55:39 +0000
-Message-ID: <101934.patch.2e4f2bd75a27@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.hidapi: 0.9.0.post3 -> 0.10.0
+Date: Wed, 28 Oct 2020 13:55:40 +0000
+Message-ID: <101934.patch.e3df01a79220@nixpkgs.nixlore.dev>
 In-Reply-To: <101934@nixpkgs.nixlore.dev>
 References: <101934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101934/commits/2e4f2bd75a270c6d7cfbbfe03e6bef7e615938b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101934/commits/e3df01a79220a8e28d1b3d90540f2245c4628941
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/hidapi/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hidapi/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/hidapi/default.nix b/pkgs/development/libraries/hidapi/default.nix
-index 11cdd0ab7e0c..356a0fe349df 100644
---- a/pkgs/development/libraries/hidapi/default.nix
-+++ b/pkgs/development/libraries/hidapi/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/development/python-modules/hidapi/default.nix b/pkgs/development/python-modules/hidapi/default.nix
+index 9e9e965d3368..df9ac9ebed6d 100644
+--- a/pkgs/development/python-modules/hidapi/default.nix
++++ b/pkgs/development/python-modules/hidapi/default.nix
+@@ -2,11 +2,11 @@
  
- stdenv.mkDerivation rec {
+ buildPythonPackage rec {
    pname = "hidapi";
--  version = "0.9.0";
+-  version = "0.9.0.post3";
 +  version = "0.10.0";
  
-   src = fetchFromGitHub {
-     owner = "libusb";
-     repo = "hidapi";
-     rev = "${pname}-${version}";
--    sha256 = "1p4g8lgwj4rki6lbn5l6rvwj0xlbn1xfh4d255bg5pvgczmwmc4i";
-+    sha256 = "1n3xn1zvxgyzb84cjpw3i5alw0gkbrps11r4ijxzyqxqym0khagr";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "5a2442928f17ba742d9c53073f48b152051c5747d758d2fefd937543da5ab2e5";
++    sha256 = "2560ad8db212f54cf40ea8d78715adad7df803011cfdce9dabbac0e76acf31ef";
    };
  
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
-@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
+   propagatedBuildInputs =
+@@ -26,11 +26,11 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "hid" ];
+ 
    meta = with stdenv.lib; {
-     description = "Library for communicating with USB and Bluetooth HID devices";
-     homepage = "https://github.com/libusb/hidapi";
-+    maintainers = with maintainers; [ prusnak ];
-     # Actually, you can chose between GPLv3, BSD or HIDAPI license (more liberal)
+-    description = "A Cython interface to the hidapi from https://github.com/signal11/hidapi";
++    description = "A Cython interface to the hidapi from https://github.com/libusb/hidapi";
+     homepage = "https://github.com/trezor/cython-hidapi";
+     # license can actually be either bsd3 or gpl3
+     # see https://github.com/trezor/cython-hidapi/blob/master/LICENSE-orig.txt
      license = licenses.bsd3;
-     platforms = platforms.unix;
+-    maintainers = with maintainers; [ np ];
++    maintainers = with maintainers; [ np prusnak ];
+   };
+ }
