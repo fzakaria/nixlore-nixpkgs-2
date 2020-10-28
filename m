@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] you-get: 0.4.1456 -> 0.4.1475
-Date: Wed, 28 Oct 2020 22:39:25 +0000
-Message-ID: <101885.merged.1603924765@nixpkgs.nixlore.dev>
-In-Reply-To: <101885@nixpkgs.nixlore.dev>
-References: <101885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-agent: 3.17.0 -> 3.25.0, use buildGoModule, add darwin to platforms
+Date: Wed, 28 Oct 2020 22:43:24 +0000
+Message-ID: <101954.merged.1603925004@nixpkgs.nixlore.dev>
+In-Reply-To: <101954@nixpkgs.nixlore.dev>
+References: <101954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101885
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101954
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 655d9b5149ceefdeceafcd49c6f7d78eda8af157.
+Merged into master as 0d41c9a9c623b62ce5f700d2d7bd36eb970f9b4e.
