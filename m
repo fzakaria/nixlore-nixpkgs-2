@@ -1,33 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pyface: 7.0.1 -> 7.1.0
-Date: Wed, 28 Oct 2020 17:15:37 +0000
-Message-ID: <101909.c718083080@nixpkgs.nixlore.dev>
-In-Reply-To: <101909@nixpkgs.nixlore.dev>
-References: <101909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pysmb: add pythonImportsCheck
+Date: Wed, 28 Oct 2020 17:17:02 +0000
+Message-ID: <101953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101909#issuecomment-718083080
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101953
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 101909` [1](https://github.com/Mic92/nixpkgs-review) run on x86_64-darwin
+###### Motivation for this change
 
-  4 packages failed to build:
+Create more confidence in automated updates: #101918
 
-- python37Packages.envisage
-- python37Packages.mayavi
-- python38Packages.envisage
-- python38Packages.mayavi
+###### Things done
 
-  6 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python37Packages.apptools
-- python37Packages.pyface
-- python37Packages.traitsui
-- python38Packages.apptools
-- python38Packages.pyface
-- python38Packages.traitsui
-
-Not sure why those builds failed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101953
+base-commit: 119b2567830794c21c3a51eae36362c5d7d174cf
