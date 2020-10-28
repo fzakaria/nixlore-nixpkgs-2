@@ -1,32 +1,27 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana: 7.2.2 -> 7.3.0
-Date: Wed, 28 Oct 2020 15:22:06 +0000
-Message-ID: <101944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] img-cat: init at 1.2.0
+Date: Wed, 28 Oct 2020 15:22:07 +0000
+Message-ID: <101937.rc513533504@nixpkgs.nixlore.dev>
+In-Reply-To: <101937.rc513524744@nixpkgs.nixlore.dev>
+References: <101937@nixpkgs.nixlore.dev> <101937.rc513524744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101944
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101937#discussion_r513533504
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/grafana/grafana/releases/tag/v7.3.0
+> diff --git a/pkgs/applications/graphics/img-cat/default.nix b/pkgs/applications/graphics/img-cat/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    repo = "imgcat";
+> +    rev = "v${version}";
+> +    sha256 = "0a8i0q2f109dljc9pcxvg2csaz2h04m0mdidjcwdzg6x6ly6skbg";
+> +  };
+> +
+> +  vendorSha256 = "03dg7xz9vd81wx0h0igsnl3n6x5lvxkjg4ynjrxxcz3dy65w7da2";
+> +
+> +  doCheck = false;
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/101944
-base-commit: da5209c89fcd254f0a50bb48818063f96091f07f
+There is no tests in upstream, you can remove doCheck.
