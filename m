@@ -1,37 +1,35 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_cloudcompare:_2.11.0_=E2=86=92_2.11.2?=
-Date: Wed, 28 Oct 2020 12:18:45 +0000
-Message-ID: <101879.r518599325@nixpkgs.nixlore.dev>
-In-Reply-To: <101879@nixpkgs.nixlore.dev>
-References: <101879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libtorch-bin: 1.6.0 -> 1.7.0
+Date: Wed, 28 Oct 2020 12:26:14 +0000
+Message-ID: <101925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101879#pullrequestreview-518599325
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101925
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-I was wrong with writing `in > 2.11.0` in the code when writing the previous version of the derivation; even though those changes were in CloudCompare's `master`, they didn't go into 2.11 and I'm not sure they will go into 2.12 either.
+Changelog:
 
-Thus the build emits:
+https://github.com/pytorch/pytorch/releases/tag/v1.7.0
 
-```
-CMake Warning at CC/CMakeLists.txt:33 (message):
-  CCLib configured without parallel algorithm capabilities - see
-  COMPILE_CC_CORE_LIB_WITH_TBB
-```
+###### Things done
 
-Also the removed
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```diff
--    # As of writing includes (https://github.com/CloudCompare/CloudCompare/blob/a1c589c006fc325e8b560c77340809b9c7e7247a/.gitmodules):
--    # * libE57Format
--    # * PoissonRecon 
-```
-
-is still true, and the submodules are even growing, so we should keep that comment.
-
-I'll fix these two things myself in a moment.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101925
+base-commit: 17a9d2187d139353e41334a98c497e09e962b1cc
