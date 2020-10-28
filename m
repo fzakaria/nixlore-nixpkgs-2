@@ -1,29 +1,27 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] wrap neovim but without its configuration file
-Date: Wed, 28 Oct 2020 13:27:50 +0000
-Message-ID: <101265.rc513440813@nixpkgs.nixlore.dev>
-In-Reply-To: <101265.rc513411320@nixpkgs.nixlore.dev>
-References: <101265@nixpkgs.nixlore.dev> <101265.rc513411320@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2020 13:28:32 +0000
+Message-ID: <101265.rc513441366@nixpkgs.nixlore.dev>
+In-Reply-To: <101265.rc513410838@nixpkgs.nixlore.dev>
+References: <101265@nixpkgs.nixlore.dev> <101265.rc513410838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101265#discussion_r513440813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101265#discussion_r513441366
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -23912,15 +23912,16 @@ in
->  
->    vimpc = callPackage ../applications/audio/vimpc { };
->  
-> -  wrapNeovim = callPackage ../applications/editors/neovim/wrapper.nix { };
-> -
-> +  wrapNeovimUnstable = callPackage ../applications/editors/neovim/wrapper.nix { };
+> diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
+> @@ -0,0 +1,163 @@
+> [...]
+> +      ++ (if builtins.isList extraMakeWrapperArgs then extraMakeWrapperArgs
+> +      else lib.warn "Passing a string as extraMakeWrapperArgs to the neovim wrapper is
+> +        deprecated, please use a list instead")
+> +      ;
+> +  });
+> +in
+> +{
+> +  inherit makeNeovimConfig;
 
-I've added the following comment:
-```
- # this is a lower-level alternative to wrapNeovim conceived to handle
-+  # more usecases when wrapping neovim. The interface is being actively worked on
-+  # so expect breakage. use wrapNeovim instead if you want a stable alternative
-```
+I've just commented wrapNeovimUnstable, I doubt anyone is going to use makeNeovimConfig and they can still look this issue up.
