@@ -1,93 +1,118 @@
 From: "Sebastian Neubauer" <sebastian.neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] waffle: init at 1.6.1
-Date: Wed, 28 Oct 2020 15:10:50 +0000
-Message-ID: <101941.patch.156fe5442ef5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] piglit: init at unstable-2020-10-23
+Date: Wed, 28 Oct 2020 15:10:51 +0000
+Message-ID: <101941.patch.2907f280d3d9@nixpkgs.nixlore.dev>
 In-Reply-To: <101941@nixpkgs.nixlore.dev>
 References: <101941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101941/commits/156fe5442ef5e6fdf767dd64060c016c335e8f02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101941/commits/2907f280d3d966aeac091bb4bdb7a1b7a3767aa5
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+piglit is a test runner for mesa.
+To check that it is working, run `piglit run sanity results/sanity`
 ---
- pkgs/development/libraries/waffle/default.nix | 54 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/libraries/waffle/default.nix
+ pkgs/tools/graphics/piglit/default.nix | 77 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 +
+ 2 files changed, 79 insertions(+)
+ create mode 100644 pkgs/tools/graphics/piglit/default.nix
 
-diff --git a/pkgs/development/libraries/waffle/default.nix b/pkgs/development/libraries/waffle/default.nix
+diff --git a/pkgs/tools/graphics/piglit/default.nix b/pkgs/tools/graphics/piglit/default.nix
 new file mode 100644
-index 000000000000..66a1b7ab1450
+index 000000000000..e2c2b6e6e972
 --- /dev/null
-+++ b/pkgs/development/libraries/waffle/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/tools/graphics/piglit/default.nix
+@@ -0,0 +1,77 @@
 +{ stdenv
 +, fetchFromGitLab
 +, lib
 +, cmake
++, freeglut
 +, libGL
++, libGLU
 +, libglvnd
 +, makeWrapper
++, ninja
 +, pkg-config
++, python3
++, waffle
 +, wayland
-+, libxcb
 +, libX11
++, libXrender
++, libxcb
++, libxkbcommon
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "waffle";
-+  version = "1.6.1";
++  pname = "piglit";
++  version = "unstable-2020-10-23";
 +
 +  src = fetchFromGitLab {
 +    domain = "gitlab.freedesktop.org";
 +    owner = "mesa";
-+    repo = "waffle";
-+    rev = "v${version}";
-+    sha256 = "0s8gislmhccfa04zsj1yqk97lscbbnmxirr2zm4q3p8ybmpfhpqr";
++    repo = "piglit";
++    rev = "59e695c16fdcdd4ea4f16365f0e397a93cef7b80";
++    sha256 = "kx0+2Sdvdc3SbpAIl2OuGCWCpaLJC/7cXG+ZLvf92g8=";
 +  };
 +
 +  buildInputs = [
++    freeglut
 +    libGL
++    libGLU
 +    libglvnd
 +    libX11
++    libXrender
 +    libxcb
++    libxkbcommon
++    (python3.withPackages (ps: with ps; [
++      Mako
++      numpy
++    ]))
++    waffle
 +    wayland
 +  ];
 +
 +  nativeBuildInputs = [
 +    cmake
 +    makeWrapper
++    ninja
 +    pkg-config
 +  ];
 +
-+  cmakeFlags = [ "-Dplatforms=x11,wayland" ];
++  # Find data dir: piglit searches for the data directory in some places, however as it is wrapped,
++  # it search in ../lib/.piglit-wrapped, we just replace the script name with "piglit" again.
++  prePatch = ''
++    substituteInPlace piglit \
++      --replace 'script_basename_noext = os.path.splitext(os.path.basename(__file__))[0]' 'script_basename_noext = "piglit"'
++  '';
 +
 +  postInstall = ''
-+    wrapProgram $out/bin/wflinfo \
-+      --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [ libGL libglvnd ]}
++    wrapProgram $out/bin/piglit \
++      --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [ libGL libglvnd ]} \
++      --prefix PATH : "${waffle}/bin"
 +  '';
 +
 +  meta = with lib; {
-+    description = "A cross-platform C library that allows one to defer selection of an OpenGL API and window system until runtime";
-+    homepage = "http://www.waffle-gl.org/";
-+    license = licenses.bsd2;
++    description = "An OpenGL test suite, and test-suite runner";
++    homepage = "https://gitlab.freedesktop.org/mesa/piglit";
++    license = licenses.free; # custom license. See COPYING in the source repo.
 +    platforms = platforms.mesaPlatforms;
 +    maintainers = with maintainers; [ Flakebi ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6269c16b5cf7..e15c6c512fd0 100644
+index e15c6c512fd0..b6a62f91b224 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16045,6 +16045,8 @@ in
-     stdenv = gcc6Stdenv; # upstream code incompatible with gcc7
-   };
+@@ -2465,6 +2465,8 @@ in
  
-+  waffle = callPackage ../development/libraries/waffle { };
+   photon = callPackage ../tools/networking/photon { };
+ 
++  piglit = callPackage ../tools/graphics/piglit { };
 +
-   wally-cli = callPackage ../development/tools/wally-cli { };
+   playerctl = callPackage ../tools/audio/playerctl { };
  
-   wavpack = callPackage ../development/libraries/wavpack { };
+   ps_mem = callPackage ../tools/system/ps_mem { };
