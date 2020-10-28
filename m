@@ -1,16 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nbr" <nbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-synapse: 1.21.2 -> 1.22.0
-Date: Wed, 28 Oct 2020 21:49:18 +0000
-Message-ID: <101853.c718228682@nixpkgs.nixlore.dev>
-In-Reply-To: <101853@nixpkgs.nixlore.dev>
-References: <101853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromedriver: 85.0.4183.87 -> 86.0.4240.22
+Date: Wed, 28 Oct 2020 21:56:39 +0000
+Message-ID: <101974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101853#issuecomment-718228682
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101974
+X-GitHub-Login: nbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-20.03: e39c1f4ef17d36ce04fb75bd36f2e62b44ce0028, 504f993df9a5ca63317fe9c859df19daad30aa14
-20.09: bf8631151e80717aa323d2b6e0ae36da175d8d25, 86777b5e659a13193312582e180093a9952eff0c
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101974
+base-commit: c5a7d5729d78369275210bbd9fbb3878a1653d97
