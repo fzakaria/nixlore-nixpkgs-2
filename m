@@ -1,15 +1,19 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: After upgrading to NixOS 20.09, some applications do not start when using linuxPackages_hardened, complaining about chrome-sandbox
-Date: Wed, 28 Oct 2020 10:02:35 +0000
-Message-ID: <97682.c717827540@nixpkgs.nixlore.dev>
-In-Reply-To: <97682@nixpkgs.nixlore.dev>
-References: <97682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] deno: 1.3.3 -> 1.4.0 -> 1.5.0
+Date: Wed, 28 Oct 2020 13:06:06 +0000
+Message-ID: <97975.c717919493@nixpkgs.nixlore.dev>
+In-Reply-To: <97975@nixpkgs.nixlore.dev>
+References: <97975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97682#issuecomment-717827540
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97975#issuecomment-717919493
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zackelan thanks! Could you give some explanation of what this option does?
+Result of `nixpkgs-review pr 97975` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- deno
