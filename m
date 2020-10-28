@@ -1,13 +1,13 @@
-From: "AluisioASG" <AluisioASG@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aldo: 0.7.7 -> 0.7.8
-Date: Wed, 28 Oct 2020 13:24:24 +0000
-Message-ID: <99444.rc513438388@nixpkgs.nixlore.dev>
-In-Reply-To: <99444.patch.42a5ddbafe8b@nixpkgs.nixlore.dev>
-References: <99444@nixpkgs.nixlore.dev> <99444.patch.42a5ddbafe8b@nixpkgs.nixlore.dev>
+Date: Wed, 28 Oct 2020 13:29:49 +0000
+Message-ID: <99444.rc513442354@nixpkgs.nixlore.dev>
+In-Reply-To: <99444.rc513438388@nixpkgs.nixlore.dev>
+References: <99444@nixpkgs.nixlore.dev> <99444.rc513438388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99444#discussion_r513438388
-X-GitHub-Login: AluisioASG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99444#discussion_r513442354
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -stdenv.mkDerivation rec {
 
-Was there a particular reason for this change?
+I prefer to not have recursive attribute sets where variables can be borrowed and used anywhere, it makes the scope more confusing than a let block :)
