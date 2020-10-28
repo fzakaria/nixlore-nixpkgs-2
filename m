@@ -1,51 +1,15 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 7.2.2 -> 7.3.0
-Date: Wed, 28 Oct 2020 15:22:07 +0000
-Message-ID: <101944.patch.c4f6310e753f@nixpkgs.nixlore.dev>
-In-Reply-To: <101944@nixpkgs.nixlore.dev>
-References: <101944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minetime: 1.7.3 -> 1.8.10
+Date: Wed, 28 Oct 2020 15:23:08 +0000
+Message-ID: <101797.c718007952@nixpkgs.nixlore.dev>
+In-Reply-To: <101797@nixpkgs.nixlore.dev>
+References: <101797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101944/commits/c4f6310e753f8feb5e26420b98ac6f9d0f16480e
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101797#issuecomment-718007952
+X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/grafana/grafana/releases/tag/v7.3.0
----
- pkgs/servers/monitoring/grafana/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index c29c6cdf08f7..fe915e7adc0a 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "grafana";
--  version = "7.2.2";
-+  version = "7.3.0";
- 
-   excludedPackages = [ "release_publisher" ];
- 
-@@ -10,15 +10,15 @@ buildGoModule rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "14i1h0v6bwb3y1xqs71dabriyd7gdgihb8wkf3gpjr4gnsywvsgm";
-+    sha256 = "0sxl06xaz474ir94ng0iak57qpcbh19hs3yjh1g44vf52k5cs70i";
-   };
- 
-   srcStatic = fetchurl {
-     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "03jf5wnf89a3fawdayl5x5rfyc3dsf9wm5dm1ldz9fqk31biq8ky";
-+    sha256 = "1338x2sj11mzqqpb43dw2lxjpnv9q7zrwksyvj8ghjp4fad4pi9g";
-   };
- 
--  vendorSha256 = "03zvhznzdbi61kd0y0ldhx2n9zh3pwg1ias1shqgqyx46c9ysdzm";
-+  vendorSha256 = "0shaxm2y5i29rb0k5bfpcsxbw3ap913l1rb5qbr9hrx7l142dbx8";
- 
-   postPatch = ''
-     substituteInPlace pkg/cmd/grafana-server/main.go \
+true, i accidentally ran the wrong version of minetime. from my nixpkgs, not the branch
