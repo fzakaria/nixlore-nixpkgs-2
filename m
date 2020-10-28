@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.dropbox: 10.6.0 -> 10.7.0
-Date: Wed, 28 Oct 2020 17:13:56 +0000
-Message-ID: <101916.r518902316@nixpkgs.nixlore.dev>
-In-Reply-To: <101916@nixpkgs.nixlore.dev>
-References: <101916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pyface: 7.0.1 -> 7.1.0
+Date: Wed, 28 Oct 2020 17:13:59 +0000
+Message-ID: <101909.r518902357@nixpkgs.nixlore.dev>
+In-Reply-To: <101909@nixpkgs.nixlore.dev>
+References: <101909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101916#pullrequestreview-518902316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101909#pullrequestreview-518902357
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,17 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 101916 [1](https://github.com/Mic92/nixpkgs-review)  7 packages built:
+Result of nixpkgs-review pr 101909 [1](https://github.com/Mic92/nixpkgs-review)  10 packages built:
 
-- gitAndTools.git-annex-remote-dbx
-- maestral (python38Packages.maestral)
-- maestral-gui
-- python27Packages.dropbox
-- python37Packages.dropbox
-- python37Packages.maestral
-- python38Packages.dropbox
+- python37Packages.apptools
+- python37Packages.envisage
+- python37Packages.mayavi
+- python37Packages.pyface
+- python37Packages.traitsui
+- python38Packages.apptools
+- python38Packages.envisage
+- python38Packages.mayavi
+- python38Packages.pyface
+- python38Packages.traitsui
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
