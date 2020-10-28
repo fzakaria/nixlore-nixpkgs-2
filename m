@@ -1,88 +1,111 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.httpcore: 0.10.2 -> 0.12.0
-Date: Wed, 28 Oct 2020 20:07:38 +0000
-Message-ID: <101968.patch.19044863dca6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.httpx: 0.14.2 -> 0.16.1
+Date: Wed, 28 Oct 2020 20:07:39 +0000
+Message-ID: <101968.patch.3ffe96e7f8ae@nixpkgs.nixlore.dev>
 In-Reply-To: <101968@nixpkgs.nixlore.dev>
 References: <101968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101968/commits/19044863dca6a2bcc7b1b60b02e8a9e7c6645eb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101968/commits/3ffe96e7f8ae80ba97c22aa1de638bf77f13e8ed
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also clean up the package and enable tests.
+Clean up package and convert tests to pytestCheckHook.
 ---
- .../python-modules/httpcore/default.nix       | 42 +++++++++++++------
- 1 file changed, 30 insertions(+), 12 deletions(-)
+ .../python-modules/httpx/default.nix          | 42 +++++++------------
+ 1 file changed, 16 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/development/python-modules/httpcore/default.nix b/pkgs/development/python-modules/httpcore/default.nix
-index 9ac9b76d2e36..aa15c2555e67 100644
---- a/pkgs/development/python-modules/httpcore/default.nix
-+++ b/pkgs/development/python-modules/httpcore/default.nix
-@@ -1,34 +1,52 @@
--{ stdenv
-+{ lib
+diff --git a/pkgs/development/python-modules/httpx/default.nix b/pkgs/development/python-modules/httpx/default.nix
+index 5361e047207a..1f527b47ec08 100644
+--- a/pkgs/development/python-modules/httpx/default.nix
++++ b/pkgs/development/python-modules/httpx/default.nix
+@@ -1,71 +1,61 @@
+ { lib
  , buildPythonPackage
 +, pythonOlder
  , fetchFromGitHub
--, isPy27
- , h11
-+, h2
-+, pproxy
-+, pytestCheckHook
-+, pytestcov
+-, fetchpatch
++, brotli
+ , certifi
+-, chardet
+-, h11
+ , h2
+ , httpcore
+-, idna
+ , rfc3986
  , sniffio
-+, uvicorn
+-, isPy27
+-, pytest
++, pytestCheckHook
+ , pytest-asyncio
+ , pytest-trio
+ , pytestcov
+ , trustme
+ , uvicorn
+-, brotli
  }:
  
  buildPythonPackage rec {
-   pname = "httpcore";
--  version = "0.10.2";
+   pname = "httpx";
+-  version = "0.14.2";
 -  disabled = isPy27;
-+  version = "0.12.0";
++  version = "0.16.1";
 +  disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
      owner = "encode";
      repo = pname;
      rev = version;
--    sha256 = "00gn8nfv814rg6fj7xv97mrra3fvx6fzjcgx9y051ihm6hxljdsi";
-+    sha256 = "0bwxn7m7r7h6k41swxj0jqj3nzi76wqxwbnry6y7d4qfh4m26g2j";
+-    sha256 = "08b6k5g8car3bic90aw4ysb2zvsa5nm8qk3hk4dgamllnnxzl5br";
++    sha256 = "00gmq45fckcqkj910bvd7pyqz1mvgsdvz4s0k7dzbnc5czzq1f4a";
    };
  
--  propagatedBuildInputs = [ h11 sniffio ];
-+  propagatedBuildInputs = [
-+    h11
-+    h2
-+    sniffio
-+  ];
-+
-+  checkInputs = [
-+    pproxy
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-cookie-test-timestamp.patch";
+-      url = "https://github.com/encode/httpx/pull/1270.patch";
+-      sha256 = "1hgrynac6226sgnyzmsr1nr15rn49gbfmk4c2kx3dwkbh6vr7jpd";
+-    })
+-  ];
+-
+   propagatedBuildInputs = [
++    brotli
+     certifi
+-    chardet
+-    h11
+     h2
+     httpcore
+-    idna
+     rfc3986
+     sniffio
+   ];
+ 
+   checkInputs = [
+-    pytest
 +    pytestCheckHook
-+    pytestcov
-+    uvicorn
+     pytest-asyncio
+     pytest-trio
+     pytestcov
+     trustme
+     uvicorn
+-    brotli
+   ];
+ 
+-  checkPhase = ''
+-    PYTHONPATH=.:$PYTHONPATH pytest -k 'not (test_connect_timeout or test_elapsed_timer)'
+-  '';
+   pythonImportsCheck = [ "httpx" ];
+ 
++  disabledTests = [
++    # httpcore.ConnectError: [Errno 101] Network is unreachable
++    "test_connect_timeout"
++    # httpcore.ConnectError: [Errno -2] Name or service not known
++    "test_async_proxy_close"
++    "test_sync_proxy_close"
 +  ];
 +
-+  pytestFlagsArray = [
-+    # these tests fail during dns lookups: httpcore.ConnectError: [Errno -2] Name or service not known
-+    "--ignore=tests/sync_tests/test_interfaces.py"
-+  ];
- 
--  # tests require pythonic access to mitmproxy, which isn't (yet?) packaged as
--  # a pythonPackage.
--  doCheck = false;
-   pythonImportsCheck = [ "httpcore" ];
- 
--  meta = with stdenv.lib; {
--    description = "A minimal HTTP client";
-+  meta = with lib; {
-+    description = "A minimal low-level HTTP client";
-     homepage = "https://github.com/encode/httpcore";
-     license = licenses.bsd3;
--    maintainers = [ maintainers.ris ];
-+    maintainers = with maintainers; [ ris ];
-   };
- }
+   meta = with lib; {
+     description = "The next generation HTTP client";
+     homepage = "https://github.com/encode/httpx";
