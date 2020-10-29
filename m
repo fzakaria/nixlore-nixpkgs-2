@@ -1,23 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: Fix "Save as Admin" #49643
-Date: Thu, 29 Oct 2020 09:33:09 +0000
-Message-ID: <102010.rc514120289@nixpkgs.nixlore.dev>
-In-Reply-To: <102010.patch.220ef44720fb@nixpkgs.nixlore.dev>
-References: <102010@nixpkgs.nixlore.dev> <102010.patch.220ef44720fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-udev-rules: 20200613 -> 20201003
+Date: Thu, 29 Oct 2020 09:33:26 +0000
+Message-ID: <102006.c718548854@nixpkgs.nixlore.dev>
+In-Reply-To: <102006@nixpkgs.nixlore.dev>
+References: <102006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102010#discussion_r514120289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102006#issuecomment-718548854
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-> @@ -69,6 +69,16 @@ in
->      dontBuild = true;
->      dontConfigure = true;
->  
-> +    patchPhase =
-> +      if system != "x86_64-darwin" then ''
+Result of `nixpkgs-review pr 102006` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Can you elaborate why this is not required on darwin?
+  1 package built:
+
+- android-udev-rules
