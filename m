@@ -1,46 +1,46 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.NetAsyncWebSocket: init at 0.13
-Date: Thu, 29 Oct 2020 17:29:06 +0000
-Message-ID: <102071.c718906248@nixpkgs.nixlore.dev>
-In-Reply-To: <102071@nixpkgs.nixlore.dev>
-References: <102071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdvlk: 2020.Q4.1 -> 2020.Q4.2
+Date: Thu, 29 Oct 2020 17:30:37 +0000
+Message-ID: <102073.c718907143@nixpkgs.nixlore.dev>
+In-Reply-To: <102073@nixpkgs.nixlore.dev>
+References: <102073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102071#issuecomment-718906248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102073#issuecomment-718907143
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102071` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 102073` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages failed to build:
 
-- perl530Packages.NetAsyncWebSocket
-- perl532Packages.NetAsyncWebSocket
-
-Tests fail on darwin with sandbox:
+- amdvlk
+- driversi686Linux.amdvlk
 ```
-running tests
-t/00use.t ..... ok
-t/01client.t .. ok
-t/02server.t .. Cannot allocate listening socket - IO::Socket::INET: Operation not permitted at t/02server.t line 20.
-t/02server.t .. Dubious, test returned 1 (wstat 256, 0x100)
-No subtests run
-t/03cross.t ... Cannot allocate listening socket - IO::Socket::INET: Operation not permitted at t/03cross.t line 18.
-t/03cross.t ... Dubious, test returned 1 (wstat 256, 0x100)
-No subtests run
-t/99pod.t ..... skipped: Test::Pod 1.00 required for testing POD
+CMake Error at /nix/store/r9djcvv9hh6cma006jxlcz3xljz7zck0-cmake-3.18.2/share/cmake-3.18/Modules/CMakeTestCCompiler.cmake:66 (message):
+  The C compiler
 
-Test Summary Report
--------------------
-t/02server.t (Wstat: 256 Tests: 0 Failed: 0)
-  Non-zero exit status: 1
-  Parse errors: No plan found in TAP output
-t/03cross.t (Wstat: 256 Tests: 0 Failed: 0)
-  Non-zero exit status: 1
-  Parse errors: No plan found in TAP output
-Files=5, Tests=18,  2 wallclock secs ( 0.04 usr  0.03 sys +  0.86 cusr  0.54 csys =  1.47 CPU)
-Result: FAIL
-Failed 2/5 test programs. 0/18 subtests failed.
+    "/nix/store/8madhhcxhxlf0rrc5hdsk65l206r3cc6-gcc-wrapper-9.3.0/bin/gcc"
+
+  is not able to compile a simple test program.
+
+  It fails with the following output:
+
+    Change Dir: /build/amdvlk-src/build/CMakeFiles/CMakeTmp
+
+    Run Build Command(s):/nix/store/ba77flp1iya22w2v7yih1vwz8z4zwdnb-ninja-1.10.1/bin/ninja cmTC_a68c3 && ninja: fatal: posix_spawn: No such file or directory
+
+
+
+
+
+  CMake will not be able to correctly generate this project.
+Call Stack (most recent call first):
+  CMakeLists.txt:130 (project)
+
+
+-- Configuring incomplete, errors occurred!
+See also "/build/amdvlk-src/build/CMakeFiles/CMakeOutput.log".
 ```
