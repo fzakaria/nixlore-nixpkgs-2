@@ -1,37 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: 0.116.4 -> 0.117.0 (+ additional package updates)
-Date: Thu, 29 Oct 2020 17:52:28 +0000
-Message-ID: <101968.r519929956@nixpkgs.nixlore.dev>
-In-Reply-To: <101968@nixpkgs.nixlore.dev>
-References: <101968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic-rest-server: 0.9.7 -> 0.10.0
+Date: Thu, 29 Oct 2020 17:54:13 +0000
+Message-ID: <102054.c718921208@nixpkgs.nixlore.dev>
+In-Reply-To: <102054@nixpkgs.nixlore.dev>
+References: <102054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101968#pullrequestreview-519929956
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102054#issuecomment-718921208
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 102054` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package built:
 
-Result of nixpkgs-review pr 101968 [1](https://github.com/Mic92/nixpkgs-review)  15 packages built:
-
-- datasette (python38Packages.datasette)
-- google-music-scripts
-- home-assistant
-- python27Packages.spotipy
-- python37Packages.asgi-csrf
-- python37Packages.datasette
-- python37Packages.google-music
-- python37Packages.httpcore
-- python37Packages.httpx
-- python37Packages.spotipy
-- python38Packages.asgi-csrf
-- python38Packages.google-music
-- python38Packages.httpcore
-- python38Packages.httpx
-- python38Packages.spotipy
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- restic-rest-server
