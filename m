@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] julia: init at 1.5
-Date: Thu, 29 Oct 2020 22:30:05 +0000
-Message-ID: <101933.rc514604344@nixpkgs.nixlore.dev>
-In-Reply-To: <101933.rc513565713@nixpkgs.nixlore.dev>
-References: <101933@nixpkgs.nixlore.dev> <101933.rc513565713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nmapsi4: 0.4.80-20180430 -> 0.5-alpha2
+Date: Thu, 29 Oct 2020 22:35:18 +0000
+Message-ID: <102043.merged.1604010918@nixpkgs.nixlore.dev>
+In-Reply-To: <102043@nixpkgs.nixlore.dev>
+References: <102043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101933#discussion_r514604344
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102043
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/julia/1.5.nix b/pkgs/development/compilers/julia/1.5.nix
-> @@ -0,0 +1,163 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    arpack fftw fftwSinglePrec gmp libgit2 libunwind mpfr
-> +    pcre2.dev blas lapack openlibm openspecfun readline utf8proc
-> +    zlib
-> +  ]
-> +  ++ stdenv.lib.optionals stdenv.isDarwin [CoreServices ApplicationServices]
-> +  ;
-
-Wouldn't the ] cause a merge conflict?
+Merged into master as 05659a44ceb009f9c0c7060c3c1456276a2b3472.
