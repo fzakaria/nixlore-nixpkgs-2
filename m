@@ -1,95 +1,43 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux: add flavor metadata
-Date: Thu, 29 Oct 2020 08:23:42 +0000
-Message-ID: <102005.patch.4b457c8c6080@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxPackages.usbip: disable < 4.10
+Date: Thu, 29 Oct 2020 08:23:43 +0000
+Message-ID: <102005.patch.3f014d643cdb@nixpkgs.nixlore.dev>
 In-Reply-To: <102005@nixpkgs.nixlore.dev>
 References: <102005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102005/commits/4b457c8c60802ed195e1ab5b43ae16192a9b04bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102005/commits/3f014d643cdb9bf7de1c185cab5ae950d81125ea
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/generic.nix     | 9 ++++++++-
- pkgs/os-specific/linux/kernel/linux-libre.nix | 1 +
- pkgs/os-specific/linux/kernel/linux-zen.nix   | 1 +
- pkgs/top-level/all-packages.nix               | 5 +++++
- 4 files changed, 15 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/usbip/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-index cab11cc87ae2..dd3050a93eef 100644
---- a/pkgs/os-specific/linux/kernel/generic.nix
-+++ b/pkgs/os-specific/linux/kernel/generic.nix
-@@ -45,6 +45,11 @@
-                        stdenv.hostPlatform != stdenv.buildPlatform
- , extraMeta ? {}
+diff --git a/pkgs/os-specific/linux/usbip/default.nix b/pkgs/os-specific/linux/usbip/default.nix
+index ffd33b6ff854..9a009b74f083 100644
+--- a/pkgs/os-specific/linux/usbip/default.nix
++++ b/pkgs/os-specific/linux/usbip/default.nix
+@@ -1,11 +1,11 @@
+-{ lib, stdenv, kernel, udev, autoconf, automake, libtool }:
++{ lib, stdenv, kernel, udev, autoconf, automake, libtool, kernelOlder }:
  
-+, isXen      ? features.xen_dom0 or false
-+, isZen      ? false
-+, isLibre    ? false
-+, isHardened ? false
-+
- # easy overrides to stdenv.hostPlatform.platform members
- , autoModules ? stdenv.hostPlatform.platform.kernelAutoModules
- , preferBuiltin ? stdenv.hostPlatform.platform.kernelPreferBuiltin or false
-@@ -175,7 +180,9 @@ let
+ stdenv.mkDerivation {
+   name = "usbip-${kernel.name}";
  
-   passthru = {
-     features = kernelFeatures;
--    inherit commonStructuredConfig;
-+    inherit commonStructuredConfig isXen isZen isHardened isLibre;
-+    kernelOlder = lib.versionOlder version;
-+    kernelAtLeast = lib.versionAtLeast version;
-     passthru = kernel.passthru // (removeAttrs passthru [ "passthru" ]);
+   src = kernel.src;
+ 
+-  patches = lib.optionals (lib.versionAtLeast "5.4" kernel.version) [
++  patches = lib.optionals (kernelOlder "5.4") [
+     # fixes build with gcc8
+     ./fix-snprintf-truncation.patch
+     # fixes build with gcc9
+@@ -27,5 +27,6 @@ stdenv.mkDerivation {
+     description = "allows to pass USB device from server to client over the network";
+     license = licenses.gpl2;
+     platforms = platforms.linux;
++    broken = kernelOlder "4.10";
    };
- 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index 4e308d657ac4..733f64c163d4 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -17,6 +17,7 @@ let
- in linux.override {
-   argsOverride = {
-     modDirVersion = "${linux.modDirVersion}-gnu";
-+    isLibre = true;
- 
-     src = stdenv.mkDerivation {
-       name = "${linux.name}-libre-src";
-diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
-index 947aa7c19ab3..f4b0f3870f29 100644
---- a/pkgs/os-specific/linux/kernel/linux-zen.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-zen.nix
-@@ -7,6 +7,7 @@ in
- buildLinux (args // {
-   modDirVersion = "${version}-zen1";
-   inherit version;
-+  isZen = true;
- 
-   src = fetchFromGitHub {
-     owner = "zen-kernel";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 104f8e8d4cb2..2578650f0af5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18008,6 +18008,10 @@ in
-     inherit kernel;
-     inherit (kernel) stdenv; # in particular, use the same compiler by default
- 
-+    # to help determine module compatibility
-+    inherit (kernel) isXen isZen isHardened isLibre;
-+    inherit (kernel) kernelOlder kernelAtLeast;
-+
-     # Obsolete aliases (these packages do not depend on the kernel).
-     inherit (pkgs) odp-dpdk pktgen; # added 2018-05
- 
-@@ -18271,6 +18275,7 @@ in
-         kernelPatches.hardened.${kernel.meta.branch}
-       ];
-       modDirVersionArg = kernel.modDirVersion + "-hardened";
-+      isHardened = true;
-   });
- 
-   linuxPackages_hardened = recurseIntoAttrs (hardenedLinuxPackagesFor pkgs.linux { });
+ }
