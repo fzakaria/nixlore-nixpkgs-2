@@ -1,27 +1,32 @@
-From: "edbentley" <edbentley@users.noreply.github.com>
+From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audiowaveform: init at 1.4.2
-Date: Thu, 29 Oct 2020 10:02:01 +0000
-Message-ID: <101947.rc514138416@nixpkgs.nixlore.dev>
-In-Reply-To: <101947.rc513703567@nixpkgs.nixlore.dev>
-References: <101947@nixpkgs.nixlore.dev> <101947.rc513703567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.srcery-vim: init at 2020-10-26
+Date: Thu, 29 Oct 2020 10:05:16 +0000
+Message-ID: <102016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101947#discussion_r514138416
-X-GitHub-Login: edbentley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102016
+X-GitHub-Login: akshatagarwl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/audiowaveform/default.nix b/pkgs/tools/audio/audiowaveform/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    repo = "audiowaveform";
-> +    rev = version;
-> +    sha256 = "0k2s2f2hgq4pnjzfkgvjwgsflihmzdq7shicfjn0z2mzw4d1bvp2";
-> +  };
-> +
-> +  buildInputs = [ cmake boost gd libsndfile libmad libid3tag ];
-> +
-> +  cmakeFlags = [ "-DENABLE_TESTS=0" ];
+###### Motivation for this change
+Color scheme with clearly defined contrasting colors and a slightly earthy tone.
 
-Building the tests requires [Google Test](https://github.com/google/googletest) which I didn't see a package for so I left it out (could always be worked on in a follow-up PR). Their [homebrew file](https://github.com/bbc/homebrew-audiowaveform/blob/master/audiowaveform.rb) also leaves out tests.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102016
+base-commit: 215337d484db4d981bd88ecf241fae2a263eacf2
