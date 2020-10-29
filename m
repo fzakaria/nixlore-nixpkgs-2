@@ -1,20 +1,17 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devilutionx: 1.0.1 -> 1.1.0 @ 1432fbc8e
-Date: Thu, 29 Oct 2020 20:10:35 +0000
-Message-ID: <101633.r520042716@nixpkgs.nixlore.dev>
-In-Reply-To: <101633@nixpkgs.nixlore.dev>
-References: <101633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tvm: init at 0.7.0
+Date: Thu, 29 Oct 2020 20:36:08 +0000
+Message-ID: <101728.c719006504@nixpkgs.nixlore.dev>
+In-Reply-To: <101728@nixpkgs.nixlore.dev>
+References: <101728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101633#pullrequestreview-520042716
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101728#issuecomment-719006504
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @sikmir Are you able to merge this?
 
-The game runs fine on Nixos amd64
-Changes in the nix file looks fine to me.
-
-Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
+I'm only maintainer, not a commiter.
