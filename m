@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] libguestfs: unmark broken
-Date: Thu, 29 Oct 2020 19:09:35 +0000
-Message-ID: <102077.c718962379@nixpkgs.nixlore.dev>
-In-Reply-To: <102077@nixpkgs.nixlore.dev>
-References: <102077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.NetAsyncHTTP: init at 0.47
+Date: Thu, 29 Oct 2020 19:09:50 +0000
+Message-ID: <102066.c718962509@nixpkgs.nixlore.dev>
+In-Reply-To: <102066@nixpkgs.nixlore.dev>
+References: <102066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102077#issuecomment-718962379
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102066#issuecomment-718962509
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-waiting on ofborg
+Thanks - so similar issue to https://github.com/NixOS/nixpkgs/pull/102071#issuecomment-718906248
+
+I think I'll just disable network tests for here and on NetAsyncWebSocket entirely.
