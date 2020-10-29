@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-timeout: 1.3.3 -> 1.4.2
-Date: Thu, 29 Oct 2020 16:01:56 +0000
-Message-ID: <97621.c718851949@nixpkgs.nixlore.dev>
-In-Reply-To: <97621@nixpkgs.nixlore.dev>
-References: <97621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Julia: reinit at latest
+Date: Thu, 29 Oct 2020 19:31:52 +0000
+Message-ID: <98043.c718973777@nixpkgs.nixlore.dev>
+In-Reply-To: <98043@nixpkgs.nixlore.dev>
+References: <98043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97621#issuecomment-718851949
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98043#issuecomment-718973777
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if ofborg is able to build it, then I say we go ahead and merge
+@doronbehar I tried building the current merge-head and got the same error as @matklad. I followed the basic setup instructions for cachix and then did a
+```
+nix-build . -A julia.buildInputs | cachix push r-burns
+```
+I haven't used cachix before but hopefully I did that right and it can be of some assistance
