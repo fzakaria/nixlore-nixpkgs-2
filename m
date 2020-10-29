@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "edbentley" <edbentley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jotta-cli: 0.6.24251 -> 0.7.33634
-Date: Thu, 29 Oct 2020 09:55:41 +0000
-Message-ID: <102008.c718567541@nixpkgs.nixlore.dev>
-In-Reply-To: <102008@nixpkgs.nixlore.dev>
-References: <102008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiowaveform: init at 1.4.2
+Date: Thu, 29 Oct 2020 10:02:01 +0000
+Message-ID: <101947.rc514138416@nixpkgs.nixlore.dev>
+In-Reply-To: <101947.rc513703567@nixpkgs.nixlore.dev>
+References: <101947@nixpkgs.nixlore.dev> <101947.rc513703567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102008#issuecomment-718567541
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101947#discussion_r514138416
+X-GitHub-Login: edbentley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102008` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/audio/audiowaveform/default.nix b/pkgs/tools/audio/audiowaveform/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    repo = "audiowaveform";
+> +    rev = version;
+> +    sha256 = "0k2s2f2hgq4pnjzfkgvjwgsflihmzdq7shicfjn0z2mzw4d1bvp2";
+> +  };
+> +
+> +  buildInputs = [ cmake boost gd libsndfile libmad libid3tag ];
+> +
+> +  cmakeFlags = [ "-DENABLE_TESTS=0" ];
 
-  1 package built:
-
-- jotta-cli
+Building the tests requires [Google Test](https://github.com/google/googletest) which I didn't see a package for so I left it out (could always be worked on in a follow-up PR). Their [homebrew file](https://github.com/bbc/homebrew-audiowaveform/blob/master/audiowaveform.rb) also leaves out tests.
