@@ -1,22 +1,19 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] FusionInventory: 2.3.21 -> 2.6
-Date: Thu, 29 Oct 2020 13:27:26 +0000
-Message-ID: <102034.rc514256648@nixpkgs.nixlore.dev>
-In-Reply-To: <102034.rc514238919@nixpkgs.nixlore.dev>
-References: <102034@nixpkgs.nixlore.dev> <102034.rc514238919@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2020 13:27:46 +0000
+Message-ID: <102034.c718751786@nixpkgs.nixlore.dev>
+In-Reply-To: <102034@nixpkgs.nixlore.dev>
+References: <102034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102034#discussion_r514256648
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102034#issuecomment-718751786
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/fusion-inventory/default.nix b/pkgs/servers/monitoring/fusion-inventory/default.nix
-> @@ -68,6 +54,8 @@ perlPackages.buildPerlPackage rec {
->      XMLTreePP
->    ];
->  
-> +  doCheck = false;
+Result of `nixpkgs-review pr 102034` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done.
+  1 package built:
+
+- fusionInventory
