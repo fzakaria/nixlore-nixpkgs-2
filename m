@@ -1,25 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AluisioASG" <AluisioASG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] samtools: 1.10 -> 1.11 , lumpy: 0.3.0 -> 0.3.1
-Date: Thu, 29 Oct 2020 12:14:43 +0000
-Message-ID: <100814.rc514212066@nixpkgs.nixlore.dev>
-In-Reply-To: <100814.patch.a28e5b0a4f57@nixpkgs.nixlore.dev>
-References: <100814@nixpkgs.nixlore.dev> <100814.patch.a28e5b0a4f57@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keybase,keybase-gui,kbfs: 5.5.1 -> 5.5.2
+Date: Thu, 29 Oct 2020 13:24:35 +0000
+Message-ID: <100796.c718749848@nixpkgs.nixlore.dev>
+In-Reply-To: <100796@nixpkgs.nixlore.dev>
+References: <100796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100814#discussion_r514212066
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100796#issuecomment-718749848
+X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/samtools/default.nix b/pkgs/applications/science/biology/samtools/default.nix
-> @@ -2,11 +2,11 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "samtools";
-> -  version = "1.10";
-> +  version = "1.11";
->  
->    src = fetchurl {
+Result of `nixpkgs-review pr 100796` [1](https://github.com/Mic92/nixpkgs-review)
 
-Can you use fetchGithub please?
+  3 packages built:
+
+- kbfs
+- keybase
+- keybase-gui
