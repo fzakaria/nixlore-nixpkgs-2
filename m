@@ -1,40 +1,32 @@
-From: "Sergey Lukjanov" <me@slukjanov.name>
+From: "Nicolai Kellerer" <nicolai@kellerer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-pushgateway: 1.2.0 -> 1.3.0
-Date: Thu, 29 Oct 2020 21:05:53 +0000
-Message-ID: <102101.patch.bd31e0dd0bf6@nixpkgs.nixlore.dev>
-In-Reply-To: <102101@nixpkgs.nixlore.dev>
-References: <102101@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.pyqtgraph: Fix tests on darwin
+Date: Thu, 29 Oct 2020 21:05:54 +0000
+Message-ID: <102100.patch.dd56df4211e6@nixpkgs.nixlore.dev>
+In-Reply-To: <102100@nixpkgs.nixlore.dev>
+References: <102100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102101/commits/bd31e0dd0bf6b2befc70f8eb9dd6cbaec939ac98
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102100/commits/dd56df4211e6e28b9b2f6916373a978d3c8a88d7
+X-GitHub-Login: nbke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/servers/monitoring/prometheus/pushgateway.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyqtgraph/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/pushgateway.nix b/pkgs/servers/monitoring/prometheus/pushgateway.nix
-index 1425fccdca4b..d2d59c5e5ded 100644
---- a/pkgs/servers/monitoring/prometheus/pushgateway.nix
-+++ b/pkgs/servers/monitoring/prometheus/pushgateway.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/python-modules/pyqtgraph/default.nix b/pkgs/development/python-modules/pyqtgraph/default.nix
+index a86fcb59f09a..e56164e4b06e 100644
+--- a/pkgs/development/python-modules/pyqtgraph/default.nix
++++ b/pkgs/development/python-modules/pyqtgraph/default.nix
+@@ -35,7 +35,7 @@ in buildPythonPackage rec {
+   checkPhase = ''
+     export QT_PLUGIN_PATH="${qt5.qtbase.bin}/${qt5.qtbase.qtPluginPrefix}"
+     export QT_QPA_PLATFORM=offscreen
+-
++    export DYLD_FRAMEWORK_PATH=/System/Library/Frameworks
+     export FONTCONFIG_FILE=${fontsConf}
  
- buildGoPackage rec {
-   pname = "pushgateway";
--  version = "1.2.0";
-+  version = "1.3.0";
-   rev = "v${version}";
- 
-   goPackagePath = "github.com/prometheus/pushgateway";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "prometheus";
-     repo = "pushgateway";
--    sha256 = "0q57pvdfapi1xx8mw7ykvxs64alypyqbxwvrqjcrgv2jidbcd1mm";
-+    sha256 = "0ll6s8yqcx3fgn6gzmfb1bsfykl0ra6383nyw1kjbj260w200gls";
-   };
- 
-   buildUser = "nix@nixpkgs";
+     # disable 6 tests which try to clone https://github.com/pyqtgraph/test-data
