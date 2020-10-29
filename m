@@ -1,15 +1,29 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] WIP: z80: add cross-compile support
-Date: Thu, 29 Oct 2020 10:25:43 +0000
-Message-ID: <101993.c718606804@nixpkgs.nixlore.dev>
-In-Reply-To: <101993@nixpkgs.nixlore.dev>
-References: <101993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/murmur: add murmur group, don't run as nogroup
+Date: Thu, 29 Oct 2020 10:27:39 +0000
+Message-ID: <102015.c718609828@nixpkgs.nixlore.dev>
+In-Reply-To: <102015@nixpkgs.nixlore.dev>
+References: <102015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101993#issuecomment-718606804
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102015#issuecomment-718609828
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fork of GCC 4.8 that targets Z80. https://github.com/AHelper/gcc/tree/z80-target However I think it's better to try to get cross-compilation support using z88dk's compiler.
+The gid was "reserved" anyway because it's equal to the uid, so why not use it? Having it static could be useful in some migration scenarios and for example when generating certs externally and bind mounting them into a container or supplying them via nfs.
+
+For example I generate letsencrypt certs in a container that only runs my authority dns. This enables me to generate certs for other containers with the right uid simply by doing
+```
+[...]
+users.groups.murmur.gid = config.ids.gids.murmur;
+security.acme = {
+[...]
+        certs."mumble.example.com" = {
+          dnsProvider = "exec";
+          credentialsFile = pkgs.writeText "env" "EXEC_PATH=${dnstool}/bin/update-dns.sh";
+          group = "murmur";
+        };
+[...]
+```
