@@ -1,32 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] csvkit: unbreak agate-sql
-Date: Thu, 29 Oct 2020 22:22:04 +0000
-Message-ID: <102107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] csvkit: unbreak agate-sql
+Date: Thu, 29 Oct 2020 22:22:05 +0000
+Message-ID: <102107.patch.f4849faa83d3@nixpkgs.nixlore.dev>
+In-Reply-To: <102107@nixpkgs.nixlore.dev>
+References: <102107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102107/commits/f4849faa83d3088a86396552b69d1a21ce0b8712
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ideally agate-sql would be compatible with the latest sqlalchemy, but doesn't seem likely.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102107
-base-commit: 71eff9b887ee69b932dbaf84f9e69d119bbf75a0
+ pkgs/tools/text/csvkit/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/text/csvkit/default.nix b/pkgs/tools/text/csvkit/default.nix
+index 95ef4f22b776..a68f767e4c11 100644
+--- a/pkgs/tools/text/csvkit/default.nix
++++ b/pkgs/tools/text/csvkit/default.nix
+@@ -27,7 +27,9 @@ python3.pkgs.buildPythonApplication rec {
+         inherit (old) pname;
+         inherit version;
+         sha256 = "1d6rbahmdix7xi7ma2v86fpk5yi32q5dba5vama35w5mmn2pnyw7";
+-      };}))
++      };
++      meta = old.meta // { broken = false; };
++    }))
+     six
+   ];
+ 
