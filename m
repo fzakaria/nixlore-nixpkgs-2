@@ -1,27 +1,43 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "braunse" <braunse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audiowaveform: init at 1.4.2
-Date: Thu, 29 Oct 2020 10:27:49 +0000
-Message-ID: <101947.rc514153858@nixpkgs.nixlore.dev>
-In-Reply-To: <101947.rc513703567@nixpkgs.nixlore.dev>
-References: <101947@nixpkgs.nixlore.dev> <101947.rc513703567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: Use asciidoctor instead of asciidoc for manpages
+Date: Thu, 29 Oct 2020 10:29:11 +0000
+Message-ID: <102020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101947#discussion_r514153858
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102020
+X-GitHub-Login: braunse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/audiowaveform/default.nix b/pkgs/tools/audio/audiowaveform/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    repo = "audiowaveform";
-> +    rev = version;
-> +    sha256 = "0k2s2f2hgq4pnjzfkgvjwgsflihmzdq7shicfjn0z2mzw4d1bvp2";
-> +  };
-> +
-> +  buildInputs = [ cmake boost gd libsndfile libmad libid3tag ];
-> +
-> +  cmakeFlags = [ "-DENABLE_TESTS=0" ];
+###### Motivation for this change
 
-`gtest` package: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/gtest/default.nix
+Asciidoc is severely outdated and is replaced by asciidoctor, according to https://github.com/asciidoc/asciidoc
+Eliminating asciidoc gets rid of a python2 dependency, see #101964.
+
+This change should only affect documentation, but triggers rebuilds of 2498 packages.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Closure size slightly increased:
+
+/nix/store/zz276mn9d0z2zy945a4155ysgxr46zn6-git-2.29.1    376934920 # with asciidoc
+/nix/store/msgklz0qd10q67h9166ksa9f7fz324y6-git-2.29.1    379787920 # with asciidoctor
+
+The size changes are mainly due to larger HTML output.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102020
+base-commit: 7db5cb9bf618f9bf93697b66e9ad11480039b3e8
