@@ -1,21 +1,36 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Create a directory-category for terminal emulators
-Date: Thu, 29 Oct 2020 00:38:04 +0000
-Message-ID: <101894.r519223729@nixpkgs.nixlore.dev>
-In-Reply-To: <101894@nixpkgs.nixlore.dev>
-References: <101894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nanopb: 0.4.1 -> 0.4.3
+Date: Thu, 29 Oct 2020 00:40:14 +0000
+Message-ID: <101988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101894#pullrequestreview-519223729
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101988
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-LGTM. 
+###### Motivation for this change
 
-I'm the maintainer of termonad, and  I remember that when I added termonad, I was surprised there wasn't already a category for terminal emulators.
+Updates nanopb to the latest version. Upstream changes allow us to remove most of the hacks from the package. All the `passthru.tests` succeed.
 
-Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
+cc @kalbasit
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101988
+base-commit: d69e98a425d4b8e2cf196b85a611d454b92c606d
