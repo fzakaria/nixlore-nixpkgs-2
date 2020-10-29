@@ -1,24 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_ocamlPackages.base64:_3.2.0_=E2=86=92_3.4.0?=
-Date: Thu, 29 Oct 2020 09:55:20 +0000
-Message-ID: <101995.c718567204@nixpkgs.nixlore.dev>
-In-Reply-To: <101995@nixpkgs.nixlore.dev>
-References: <101995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jotta-cli: 0.6.24251 -> 0.7.33634
+Date: Thu, 29 Oct 2020 09:55:41 +0000
+Message-ID: <102008.c718567541@nixpkgs.nixlore.dev>
+In-Reply-To: <102008@nixpkgs.nixlore.dev>
+References: <102008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101995#issuecomment-718567204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102008#issuecomment-718567541
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 101995` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 102008` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages built:
+  1 package built:
 
-- dune-release
-- jackline
-- libbap
-- python27Packages.bap
-- python37Packages.bap
-- python38Packages.bap
+- jotta-cli
