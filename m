@@ -1,57 +1,27 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "roconnor" <roconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] z88dk: 2020-01-27 -> 2.0
-Date: Thu, 29 Oct 2020 04:27:37 +0000
-Message-ID: <101991.patch.ebced7f8c13d@nixpkgs.nixlore.dev>
-In-Reply-To: <101991@nixpkgs.nixlore.dev>
-References: <101991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OSCAR: init at 1.2.0
+Date: Thu, 29 Oct 2020 04:44:08 +0000
+Message-ID: <101945.rc513964561@nixpkgs.nixlore.dev>
+In-Reply-To: <101945.rc513556814@nixpkgs.nixlore.dev>
+References: <101945@nixpkgs.nixlore.dev> <101945.rc513556814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101991/commits/ebced7f8c13d102b78ff6eacc624cbaadb913a61
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101945#discussion_r513964561
+X-GitHub-Login: roconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/z88dk/default.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/applications/misc/OSCAR/default.nix b/pkgs/applications/misc/OSCAR/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    repo = "OSCAR-code";
+> +    rev = "v${version}";
+> +    sha256 = "10r37d8c2avr167n2s9lhld1c9hmckm444fq163z1jsy9jpid6mg";
+> +  };
+> +  buildInputs = [ qtbase qttools qtserialport libGLU ];
+> +  nativeBuildInputs = [ qmake ];
+> +  postPatch = ''
+> +    substituteInPlace oscar/oscar.pro --replace "/bin/bash" "${stdenv.shell}"
 
-diff --git a/pkgs/development/compilers/z88dk/default.nix b/pkgs/development/compilers/z88dk/default.nix
-index 890924dddc12..0fb73d42b7e2 100644
---- a/pkgs/development/compilers/z88dk/default.nix
-+++ b/pkgs/development/compilers/z88dk/default.nix
-@@ -1,14 +1,14 @@
- { fetchFromGitHub, stdenv, makeWrapper, unzip, libxml2, m4, uthash, which }:
- 
- stdenv.mkDerivation rec {
--  pname = "z88dk-unstable";
--  version = "2020-01-27";
-+  pname = "z88dk";
-+  version = "2.0";
- 
-   src = fetchFromGitHub {
-     owner = "z88dk";
--    repo  = "z88dk";
--    rev = "efdd07c2e2229cac7cfef97ec01f478004846e39";
--    sha256 = "0jcks5ygp256lmzmllffp4yb38cxjgdyqnnimkj4s65095cfasyb";
-+    repo = "z88dk";
-+    rev = "v${version}";
-+    sha256 = "14r9bjw6lgz85a59a4ajspvg12swiqxi17zicl8r7p29pi9lsibp";
-     fetchSubmodules = true;
-   };
- 
-@@ -50,10 +50,10 @@ stdenv.mkDerivation rec {
-   installTargets = [ "libs" "install" ];
- 
-   meta = with stdenv.lib; {
--    homepage    = "https://www.z88dk.org";
-+    homepage = "https://www.z88dk.org";
-     description = "z80 Development Kit";
--    license     = licenses.clArtistic;
--    maintainers = [ ];
--    platforms = platforms.linux;
-+    license = licenses.clArtistic;
-+    maintainers = [ maintainers.siraben ];
-+    platforms = platforms.unix;
-   };
- }
+In this particular case, it isn't a shebang: https://gitlab.com/pholy/OSCAR-code/-/blob/master/oscar/oscar.pro#L76-78
