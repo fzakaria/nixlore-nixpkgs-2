@@ -1,15 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adding r8168 to extraModulePackages fails.
-Date: Thu, 29 Oct 2020 17:03:50 +0000
-Message-ID: <101914.c718891504@nixpkgs.nixlore.dev>
-In-Reply-To: <101914@nixpkgs.nixlore.dev>
-References: <101914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] home-assistant: 0.116.4 -> 0.117.0 (+ additional package updates)
+Date: Thu, 29 Oct 2020 17:22:33 +0000
+Message-ID: <101968.c718902499@nixpkgs.nixlore.dev>
+In-Reply-To: <101968@nixpkgs.nixlore.dev>
+References: <101968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101914#issuecomment-718891504
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101968#issuecomment-718902499
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't get around to kernel modules. I wanted a better way to express kernel "variants". This is being done in https://github.com/NixOS/nixpkgs/pull/102005
+Result of `nixpkgs-review pr 101968` [1](https://github.com/Mic92/nixpkgs-review)
+
+  15 packages built:
+
+- datasette (python38Packages.datasette)
+- google-music-scripts
+- home-assistant
+- python27Packages.spotipy
+- python37Packages.asgi-csrf
+- python37Packages.datasette
+- python37Packages.google-music
+- python37Packages.httpcore
+- python37Packages.httpx
+- python37Packages.spotipy
+- python38Packages.asgi-csrf
+- python38Packages.google-music
+- python38Packages.httpcore
+- python38Packages.httpx
+- python38Packages.spotipy
