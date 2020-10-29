@@ -1,15 +1,24 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add mkEnabledOption
-Date: Tue, 27 Oct 2020 13:22:03 +0000
-Message-ID: <94983.closed.1603804923@nixpkgs.nixlore.dev>
-In-Reply-To: <94983@nixpkgs.nixlore.dev>
-References: <94983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] undervolt: expose power limits as Nixopts
+Date: Thu, 29 Oct 2020 19:40:22 +0000
+Message-ID: <95011.rc514518445@nixpkgs.nixlore.dev>
+In-Reply-To: <95011.rc509632117@nixpkgs.nixlore.dev>
+References: <95011@nixpkgs.nixlore.dev> <95011.rc509632117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94983
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95011#discussion_r514518445
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/hardware/undervolt.nix b/nixos/modules/services/hardware/undervolt.nix
+> @@ -21,6 +26,9 @@ let
+>  
+>      temp-bat = cfg.tempBat;
+>      temp-ac = cfg.tempAc;
+> +
+> +    power-limit-long = mkPLimit cfg.p1.limit cfg.p1.window;
+> +    power-limit-short = mkPLimit cfg.p2.limit cfg.p2.window;
+
+These are the original names of the options: https://github.com/georgewhewell/undervolt/blob/13fa33d05ae1d1306a2d3e2cd921028c1eb785d6/undervolt.py#L376
