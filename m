@@ -1,33 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] home-assistant: 0.116.4 -> 0.117.0 (+ additional package updates)
-Date: Thu, 29 Oct 2020 17:22:33 +0000
-Message-ID: <101968.c718902499@nixpkgs.nixlore.dev>
-In-Reply-To: <101968@nixpkgs.nixlore.dev>
-References: <101968@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2020 17:22:40 +0000
+Message-ID: <101968.rc514435243@nixpkgs.nixlore.dev>
+In-Reply-To: <101968.rc513755299@nixpkgs.nixlore.dev>
+References: <101968@nixpkgs.nixlore.dev> <101968.rc513755299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101968#issuecomment-718902499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101968#discussion_r514435243
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 101968` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/httpx/default.nix b/pkgs/development/python-modules/httpx/default.nix
+> @@ -1,71 +1,61 @@
+> [...]
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "httpx";
+> -  version = "0.14.2";
+> -  disabled = isPy27;
+> +  version = "0.16.1";
+> +  disabled = pythonOlder "3.6";
 
-  15 packages built:
-
-- datasette (python38Packages.datasette)
-- google-music-scripts
-- home-assistant
-- python27Packages.spotipy
-- python37Packages.asgi-csrf
-- python37Packages.datasette
-- python37Packages.google-music
-- python37Packages.httpcore
-- python37Packages.httpx
-- python37Packages.spotipy
-- python38Packages.asgi-csrf
-- python38Packages.google-music
-- python38Packages.httpcore
-- python38Packages.httpx
-- python38Packages.spotipy
+Disabled the tests on asgi-csrf and bumped the package to the latest version for good measure.
