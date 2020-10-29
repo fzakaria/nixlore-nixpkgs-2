@@ -1,29 +1,27 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/murmur: add murmur group, don't run as nogroup
-Date: Thu, 29 Oct 2020 10:27:39 +0000
-Message-ID: <102015.c718609828@nixpkgs.nixlore.dev>
-In-Reply-To: <102015@nixpkgs.nixlore.dev>
-References: <102015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiowaveform: init at 1.4.2
+Date: Thu, 29 Oct 2020 10:27:49 +0000
+Message-ID: <101947.rc514153858@nixpkgs.nixlore.dev>
+In-Reply-To: <101947.rc513703567@nixpkgs.nixlore.dev>
+References: <101947@nixpkgs.nixlore.dev> <101947.rc513703567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102015#issuecomment-718609828
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101947#discussion_r514153858
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The gid was "reserved" anyway because it's equal to the uid, so why not use it? Having it static could be useful in some migration scenarios and for example when generating certs externally and bind mounting them into a container or supplying them via nfs.
+> diff --git a/pkgs/tools/audio/audiowaveform/default.nix b/pkgs/tools/audio/audiowaveform/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    repo = "audiowaveform";
+> +    rev = version;
+> +    sha256 = "0k2s2f2hgq4pnjzfkgvjwgsflihmzdq7shicfjn0z2mzw4d1bvp2";
+> +  };
+> +
+> +  buildInputs = [ cmake boost gd libsndfile libmad libid3tag ];
+> +
+> +  cmakeFlags = [ "-DENABLE_TESTS=0" ];
 
-For example I generate letsencrypt certs in a container that only runs my authority dns. This enables me to generate certs for other containers with the right uid simply by doing
-```
-[...]
-users.groups.murmur.gid = config.ids.gids.murmur;
-security.acme = {
-[...]
-        certs."mumble.example.com" = {
-          dnsProvider = "exec";
-          credentialsFile = pkgs.writeText "env" "EXEC_PATH=${dnstool}/bin/update-dns.sh";
-          group = "murmur";
-        };
-[...]
-```
+`gtest` package: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/gtest/default.nix
