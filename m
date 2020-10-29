@@ -1,15 +1,15 @@
-From: "jmercouris" <jmercouris@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdeApplications uses qt514 by default while all-packages.nix uses qt515, causing incompatibilites
-Date: Wed, 28 Oct 2020 21:43:57 +0000
-Message-ID: <100707.c718226419@nixpkgs.nixlore.dev>
-In-Reply-To: <100707@nixpkgs.nixlore.dev>
-References: <100707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marker: init at 2020.04.04
+Date: Thu, 29 Oct 2020 03:17:19 +0000
+Message-ID: <100653.c718333023@nixpkgs.nixlore.dev>
+In-Reply-To: <100653@nixpkgs.nixlore.dev>
+References: <100653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100707#issuecomment-718226419
-X-GitHub-Login: jmercouris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100653#issuecomment-718333023
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please note that on master I am able to build.
+/status needs_merger
