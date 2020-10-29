@@ -1,19 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_ocamlPackages.base64:_3.2.0_=E2=86=92_3.4.0?=
-Date: Thu, 29 Oct 2020 13:23:12 +0000
-Message-ID: <101995.c718749088@nixpkgs.nixlore.dev>
-In-Reply-To: <101995@nixpkgs.nixlore.dev>
-References: <101995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fasmg: init at j27m
+Date: Thu, 29 Oct 2020 13:26:18 +0000
+Message-ID: <101868.rc514255867@nixpkgs.nixlore.dev>
+In-Reply-To: <101868.patch.8b91055223c7@nixpkgs.nixlore.dev>
+References: <101868@nixpkgs.nixlore.dev> <101868.patch.8b91055223c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101995#issuecomment-718749088
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101868#discussion_r514255867
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The failure on macOS seems unrelated to this PR.
-> 
-> Nonetheless, should tests of curly be disabled on that platform?
+> diff --git a/pkgs/development/compilers/fasmg/default.nix b/pkgs/development/compilers/fasmg/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    url = "https://flatassembler.net/fasmg.${version}.zip";
+> +    sha256 = "0qmklb24n3r0my2risid8r61pi88gqrvm1c0xvyd0bp1ans6d7zd";
+> +    stripRoot = false;
+> +  };
+> +
+> +  buildPhase = with stdenv; let
+> +    if64 = lib.optionalString isx86_64;
+> +    fasmg-bin =
 
-I don't know if it is curly directly or the test before it. I think it fails because of the sandbox. I think those tests should be disabled on darwin to make this package sandbox friendly.
+It would be a bit more clear:
+```nix
+  inherit (stdenv.hostPlatform) system;
+  throwSystem = throw "Unsupported system: ${system}";
+
+  fasm-bin = {
+    x86_64-linux = "fasm.x64";
+    x86_64-darwin = "source/macos/x64/fasm";
+    x86-linux = "fasm";
+    x86-darwin = "source/macos/fasm";
+  }.${system} or throwSystem;
