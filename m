@@ -1,35 +1,35 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "Sean Buckley" <sean.bck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/swap: always allocate with dd
-Date: Thu, 29 Oct 2020 15:52:06 +0000
-Message-ID: <102068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/swap: always allocate with dd
+Date: Thu, 29 Oct 2020 15:52:07 +0000
+Message-ID: <102068.patch.8625ba4aa050@nixpkgs.nixlore.dev>
+In-Reply-To: <102068@nixpkgs.nixlore.dev>
+References: <102068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102068/commits/8625ba4aa050b67c9a0bbc44bda80437b8fef8f8
 X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Allocating swap files with `fallocate` is not garunteed to work. https://access.redhat.com/solutions/4570081
-I have a few machines configured using swap files, and one of them is refusing to mount any swaps allocated with `fallocate`. I needed to go into that machine and manually allocate the swap with `dd` for that machine to work.
-
-The article calls out xfs specifically, but all the machines I have with swap files are ext4, and only one seems affected.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102068
-base-commit: a94cc8dc921112051cd477e4ded922acfd254fbe
+ nixos/modules/config/swap.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
+index adb4e2294213..d3bf8c392929 100644
+--- a/nixos/modules/config/swap.nix
++++ b/nixos/modules/config/swap.nix
+@@ -194,11 +194,7 @@ in
+                 ${optionalString (sw.size != null) ''
+                   currentSize=$(( $(stat -c "%s" "${sw.device}" 2>/dev/null || echo 0) / 1024 / 1024 ))
+                   if [ "${toString sw.size}" != "$currentSize" ]; then
+-                    fallocate -l ${toString sw.size}M "${sw.device}" ||
+-                      dd if=/dev/zero of="${sw.device}" bs=1M count=${toString sw.size}
+-                    if [ "${toString sw.size}" -lt "$currentSize" ]; then
+-                      truncate --size "${toString sw.size}M" "${sw.device}"
+-                    fi
++                    dd if=/dev/zero of="${sw.device}" bs=1M count=${toString sw.size}
+                     chmod 0600 ${sw.device}
+                     ${optionalString (!sw.randomEncryption.enable) "mkswap ${sw.realDevice}"}
+                   fi
