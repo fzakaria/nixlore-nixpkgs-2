@@ -1,32 +1,53 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "1000101" <b1000101@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blockbook-frontend: fix&update extraConfig example
-Date: Thu, 29 Oct 2020 10:19:42 +0000
-Message-ID: <102018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blockbook-frontend: fix&update extraConfig example
+Date: Thu, 29 Oct 2020 10:19:43 +0000
+Message-ID: <102018.patch.4b8611c95940@nixpkgs.nixlore.dev>
+In-Reply-To: <102018@nixpkgs.nixlore.dev>
+References: <102018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102018/commits/4b8611c959408c12a4ceefa53c43c738a22f1ae5
 X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Provide better and correct (missing quotes) example for Bitcoin configuration.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102018
-base-commit: 019fa5f6086b2744c5c0f3ce6a756f9a8aa70e74
+ .../networking/blockbook-frontend.nix         | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/services/networking/blockbook-frontend.nix b/nixos/modules/services/networking/blockbook-frontend.nix
+index dde24522756a..ca323e495ec1 100644
+--- a/nixos/modules/services/networking/blockbook-frontend.nix
++++ b/nixos/modules/services/networking/blockbook-frontend.nix
+@@ -158,15 +158,21 @@ let
+         type = types.attrs;
+         default = {};
+         example = literalExample '' {
+-          alternative_estimate_fee = "whatthefee-disabled";
+-          alternative_estimate_fee_params = "{\"url\": \"https://whatthefee.io/data.json\", \"periodSeconds\": 60}";
+-          fiat_rates = "coingecko";
+-          fiat_rates_params = "{\"url\": \"https://api.coingecko.com/api/v3\", \"coin\": \"bitcoin\", \"periodSeconds\": 60}";
+-          coin_shortcut = "BTC";
+-          coin_label = "Bitcoin";
+-          xpub_magic = 76067358;
+-          xpub_magic_segwit_p2sh = 77429938;
+-          xpub_magic_segwit_native = 78792518;
++          "alternative_estimate_fee" = "whatthefee-disabled";
++          "alternative_estimate_fee_params" = "{\"url\": \"https://whatthefee.io/data.json\", \"periodSeconds\": 60}";
++          "fiat_rates" = "coingecko";
++          "fiat_rates_params" = "{\"url\": \"https://api.coingecko.com/api/v3\", \"coin\": \"bitcoin\", \"periodSeconds\": 60}";
++          "coin_shortcut" = "BTC";
++          "coin_label" = "Bitcoin";
++          "parse" = true;
++          "subversion" = "";
++          "address_format" = "";
++          "xpub_magic" = 76067358;
++          "xpub_magic_segwit_p2sh" = 77429938;
++          "xpub_magic_segwit_native" = 78792518;
++          "mempool_workers" = 8;
++          "mempool_sub_workers" = 2;
++          "block_addresses_to_keep" = 300;
+         }'';
+         description = ''
+           Additional configurations to be appended to <filename>coin.conf</filename>.
