@@ -1,36 +1,80 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "Nicolai Kellerer" <nicolai@kellerer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-pushgateway: 1.2.0 -> 1.3.0
-Date: Thu, 29 Oct 2020 21:05:52 +0000
-Message-ID: <102101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pyqtgraph: use PyQt5 and enable tests
+Date: Thu, 29 Oct 2020 21:05:53 +0000
+Message-ID: <102100.patch.f0087e297e9a@nixpkgs.nixlore.dev>
+In-Reply-To: <102100@nixpkgs.nixlore.dev>
+References: <102100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102101
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102100/commits/f0087e297e9aa83ff46ed258a35f488a8b8f2332
+X-GitHub-Login: nbke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/prometheus/pushgateway/releases/tag/v1.3.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/102101)
+ .../python-modules/pyqtgraph/default.nix      | 41 +++++++++++++++----
+ 1 file changed, 33 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/102101
-base-commit: 1ab68981ef9959c2db9c5e3331762c4bd53e2cf9
+diff --git a/pkgs/development/python-modules/pyqtgraph/default.nix b/pkgs/development/python-modules/pyqtgraph/default.nix
+index d1850c1288d6..a86fcb59f09a 100644
+--- a/pkgs/development/python-modules/pyqtgraph/default.nix
++++ b/pkgs/development/python-modules/pyqtgraph/default.nix
+@@ -1,24 +1,49 @@
+ { stdenv
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , scipy
+ , numpy
+-, pyqt4
++, pyqt5
+ , pyopengl
++, h5py
++, qt5
++, python
++, pytest
++, freefont_ttf
++, makeFontsConf
+ }:
+ 
+-buildPythonPackage rec {
++let
++  fontsConf = makeFontsConf {
++    fontDirectories = [ freefont_ttf ];
++  };
++in buildPythonPackage rec {
+   pname = "pyqtgraph";
+   version = "0.11.0";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0p5k73wjfh0zzjvby8b5107cx7x0c2rdj66zh1nc8y95i0anf2na";
++  src = fetchFromGitHub {
++    owner = "pyqtgraph";
++    repo = "pyqtgraph";
++    rev = "pyqtgraph-${version}";
++    sha256 = "03fvpkqdn80ni51msvyivmghw41qk4vplwdqndkvzzzlppimdjbn";
+   };
+ 
+-  propagatedBuildInputs = [ scipy numpy pyqt4 pyopengl ];
++  propagatedBuildInputs = [ numpy pyqt5 scipy pyopengl h5py ];
++
++  checkInputs = [ pytest ];
++
++  checkPhase = ''
++    export QT_PLUGIN_PATH="${qt5.qtbase.bin}/${qt5.qtbase.qtPluginPrefix}"
++    export QT_QPA_PLATFORM=offscreen
++
++    export FONTCONFIG_FILE=${fontsConf}
+ 
+-  doCheck = false;  # "PyQtGraph requires either PyQt4 or PySide; neither package could be imported."
++    # disable 6 tests which try to clone https://github.com/pyqtgraph/test-data
++    ${python.interpreter} test.py --pyqt5 \
++      -k "not test_ImageItem and not test_ImageItem_axisorder \
++      and not test_PlotCurveItem and not test_getArrayRegion \
++      and not test_getArrayRegion_axisorder and not test_PolyLineROI"
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "Scientific Graphics and GUI Library for Python";
