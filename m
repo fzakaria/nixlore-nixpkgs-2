@@ -1,62 +1,25 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nmapsi4: 0.4.80-20180430 -> 0.5-alpha2
-Date: Thu, 29 Oct 2020 13:11:59 +0000
-Message-ID: <102043.patch.596bae11d3cf@nixpkgs.nixlore.dev>
-In-Reply-To: <102043@nixpkgs.nixlore.dev>
-References: <102043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: make reproducible
+Date: Thu, 29 Oct 2020 13:15:14 +0000
+Message-ID: <102038.rc514248467@nixpkgs.nixlore.dev>
+In-Reply-To: <102038.rc514243699@nixpkgs.nixlore.dev>
+References: <102038@nixpkgs.nixlore.dev> <102038.rc514243699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102043/commits/596bae11d3cf7687fc3794b63eb732dc5df438d0
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102038#discussion_r514248467
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/nmap/qt.nix | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
+> @@ -20,6 +20,14 @@ in stdenv.mkDerivation rec {
+>      sha256 = "0k995rn96xkplrapz5k648j651wc43kq817xk1x8280h16gsfxa6";
+>    };
+>  
+> +  patches = [
+> +    # Fix documentation to be reproducible.
+> +    (fetchpatch {
+> +      url = "https://gitlab.freedesktop.org/wayland/wayland/-/commit/f54158c10f687ceedaf07a348af362b9b25b97b4.patch";
 
-diff --git a/pkgs/tools/security/nmap/qt.nix b/pkgs/tools/security/nmap/qt.nix
-index 2dcd7fed0c4b..216186daa5be 100644
---- a/pkgs/tools/security/nmap/qt.nix
-+++ b/pkgs/tools/security/nmap/qt.nix
-@@ -1,16 +1,24 @@
--{ stdenv, fetchFromGitHub, cmake, pkgconfig, wrapQtAppsHook
--, dnsutils, nmap
--, qtbase, qtscript, qtwebengine }:
-+{ stdenv
-+, fetchFromGitHub
-+, cmake
-+, pkgconfig
-+, wrapQtAppsHook
-+, dnsutils
-+, nmap
-+, qtbase
-+, qtscript
-+, qtwebengine
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "nmapsi4";
--  version = "0.4.80-20180430";
-+  version = "0.5-alpha2";
- 
-   src = fetchFromGitHub {
-     owner = "nmapsi4";
-     repo = "nmapsi4";
--    rev = "d7f18e4c1e38dcf9c29cb4496fe14f9ff172861a";
--    sha256 = "10wqyrjzmad1g7lqa65rymbkna028xbp4xcpj442skw8gyrs3994";
-+    rev = "v${version}";
-+    sha256 = "sha256-q3XfwJ4TGK4E58haN0Q0xRH4GDpKD8VZzyxHe/VwBqY=";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig wrapQtAppsHook ];
-@@ -47,7 +55,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Qt frontend for nmap";
--    license     = licenses.gpl2;
-+    license = licenses.gpl2;
-     maintainers = with maintainers; [ peterhoeg ];
-     inherit (src.meta) homepage;
-   };
+Ah, yes. It hadn’t been merged at the time I opened the PR. (I checked the hash, and it didn’t change, btw — didn’t just leave it)
