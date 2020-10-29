@@ -1,16 +1,16 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] promscale: 0.1.0 -> 0.1.1
-Date: Thu, 29 Oct 2020 09:11:24 +0000
-Message-ID: <102013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] promscale: 0.1.0 -> 0.1.1
+Date: Thu, 29 Oct 2020 09:11:25 +0000
+Message-ID: <102013.patch.b64d91e92e95@nixpkgs.nixlore.dev>
+In-Reply-To: <102013@nixpkgs.nixlore.dev>
+References: <102013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102013/commits/b64d91e92e95fba388b54ca634466c3a55e92506
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Changelog:
  - Add QueryRow to our connection interface
@@ -36,13 +36,35 @@ Changelog:
  - Start a pgmodel Readme
 
 Source: https://github.com/timescale/promscale/releases/tag/0.1.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102013
-base-commit: c0627e5b5ba0bf4f0a80db142c04dc6db8f01bce
+ pkgs/servers/monitoring/prometheus/promscale.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/prometheus/promscale.nix b/pkgs/servers/monitoring/prometheus/promscale.nix
+index 1bf5d511e287..37e3ec0375cb 100644
+--- a/pkgs/servers/monitoring/prometheus/promscale.nix
++++ b/pkgs/servers/monitoring/prometheus/promscale.nix
+@@ -5,20 +5,20 @@
+ 
+ buildGoModule rec {
+   pname = "promscale";
+-  version = "0.1.0";
++  version = "0.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "timescale";
+     repo = pname;
+     rev = "${version}";
+-    sha256 = "sha256:0535sq640b9x9vi2sfazi9qs6arwjdn7nff16km2agncvs449dn4";
++    sha256 = "sha256:00mhkp3nf6h2zsvmmwyza1lahvmm05isfi7rqkx24c0dmkmif3x9";
+   };
+ 
+   vendorSha256 = "sha256:1ilciwf08678sciwwrjalwvcs5bp7x254nxc3nhdf88cf0bp2nxi";
+ 
+   buildFlagsArray = [ "-ldflags=-s -w -X github.com/timescale/promscale/pkg/version.Version=${version} -X github.com/timescale/promscale/pkg/version.CommitHash=${src.rev}" ];
+ 
+-  doCheck = false;
++  doCheck = false; # Requires access to a docker daemon
+ 
+   meta = with stdenv.lib; {
+     description = "An open-source analytical platform for Prometheus metrics";
