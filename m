@@ -1,44 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cordless: 2020-08-30 -> 2020-10-24
-Date: Thu, 29 Oct 2020 11:58:57 +0000
-Message-ID: <102033.patch.e369c0c0309e@nixpkgs.nixlore.dev>
-In-Reply-To: <102033@nixpkgs.nixlore.dev>
-References: <102033@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] FusionInventory: 2.3.21 -> 2.6
+Date: Thu, 29 Oct 2020 11:59:25 +0000
+Message-ID: <102034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102033/commits/e369c0c0309ed06e30df353a7ea09fb0b1ed3ef9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102034
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/cordless/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update and fix for 20.09
 
-diff --git a/pkgs/applications/networking/instant-messengers/cordless/default.nix b/pkgs/applications/networking/instant-messengers/cordless/default.nix
-index a262b0487464..1b475bdee846 100644
---- a/pkgs/applications/networking/instant-messengers/cordless/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/cordless/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "cordless";
--  version = "2020-08-30";
-+  version = "2020-10-24";
- 
-   src = fetchFromGitHub {
-     owner = "Bios-Marcel";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-CwOI7Ah4+sxD9We+Va5a6jYat5mjOeBk2EsOfwskz6k=";
-+    sha256 = "18j8yrnipiivc49jwbb0ipgqwdi249fs9zxxz8qx8jfq77imvwbq";
-   };
- 
-   subPackages = [ "." ];
- 
--  vendorSha256 = "sha256-01I7GrZkaskuz20kVK2YwqvP7ViPMlQ3BFaoLHwgvOE=";
-+  vendorSha256 = "1h47aqf8bmyqvaayfj16br1402qzy7kf8rk96f3vnsyvsnkg5gw5";
- 
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/Bios-Marcel/cordless";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102034
+base-commit: c6a8fcd945ae64c5875432dc7e8a6ff112a9c209
