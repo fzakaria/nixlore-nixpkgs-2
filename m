@@ -1,42 +1,46 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zstd: Fix MinGW build
-Date: Thu, 29 Oct 2020 15:52:52 +0000
-Message-ID: <102069.patch.437dc4c047b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libarchive: Fix Windows build
+Date: Thu, 29 Oct 2020 15:52:53 +0000
+Message-ID: <102069.patch.9f05c50be198@nixpkgs.nixlore.dev>
 In-Reply-To: <102069@nixpkgs.nixlore.dev>
 References: <102069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102069/commits/437dc4c047b9d7c5c8932ec6587fccb9793cac2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102069/commits/9f05c50be198a396eb6c555fc239a2e0da42c9a5
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/zstd/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libarchive/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
-index 8ce434741a55..c26ca507525f 100644
---- a/pkgs/tools/compression/zstd/default.nix
-+++ b/pkgs/tools/compression/zstd/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
+index d1917de37d6a..3c97ce21ce07 100644
+--- a/pkgs/development/libraries/libarchive/default.nix
++++ b/pkgs/development/libraries/libarchive/default.nix
+@@ -2,8 +2,10 @@
+   fetchFromGitHub, stdenv, pkgconfig, autoreconfHook,
+   acl, attr, bzip2, e2fsprogs, libxml2, lzo, openssl, sharutils, xz, zlib, zstd,
  
-   nativeBuildInputs = [ cmake ]
-    ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
--  buildInputs = [ bash ];
-+  buildInputs = stdenv.lib.optional stdenv.hostPlatform.isUnix bash;
+-  # Optional but increases closure only negligibly.
+-  xarSupport ? true,
++  # Optional but increases closure only negligibly. Also, while libxml2
++  # builds fine on windows, but libarchive has trouble linking windows
++  # things it depends on for some reason.
++  xarSupport ? stdenv.hostPlatform.isUnix,
+ }:
  
-   patches = [
-     ./playtests-darwin.patch
-@@ -72,7 +72,9 @@ stdenv.mkDerivation rec {
-       --replace "zstdcat" "$bin/bin/zstdcat"
-   '';
+ assert xarSupport -> libxml2 != null;
+@@ -22,7 +24,9 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "lib" "dev" ];
  
--  outputs = [ "bin" "dev" "man" "out" ];
-+  outputs = [ "bin" "dev" ]
-+    ++ stdenv.lib.optional stdenv.hostPlatform.isUnix "man"
-+    ++ [ "out" ];
+   nativeBuildInputs = [ pkgconfig autoreconfHook ];
+-  buildInputs = [ sharutils zlib bzip2 openssl xz lzo zstd ]
++  buildInputs =
++    stdenv.lib.optional stdenv.hostPlatform.isUnix sharutils
++    ++ [ zlib bzip2 openssl xz lzo zstd ]
+     ++ stdenv.lib.optionals stdenv.isLinux [ e2fsprogs attr acl ]
+     ++ stdenv.lib.optional xarSupport libxml2;
  
-   meta = with stdenv.lib; {
-     description = "Zstandard real-time compression algorithm";
