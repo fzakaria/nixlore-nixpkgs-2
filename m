@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: implementation of cr16 cross-compile
-Date: Thu, 29 Oct 2020 15:25:46 +0000
-Message-ID: <102049.c718827960@nixpkgs.nixlore.dev>
-In-Reply-To: <102049@nixpkgs.nixlore.dev>
-References: <102049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tdlib: 1.6.0 -> 1.6.9
+Date: Thu, 29 Oct 2020 15:25:53 +0000
+Message-ID: <101948.c718828046@nixpkgs.nixlore.dev>
+In-Reply-To: <101948@nixpkgs.nixlore.dev>
+References: <101948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102049#issuecomment-718827960
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101948#issuecomment-718828046
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siraben Can you add the `WIP: ` then to all your PRs which aren't ready to merge?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/36
