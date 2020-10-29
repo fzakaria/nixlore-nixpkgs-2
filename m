@@ -1,35 +1,48 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "Zak B. Elep" <zakame@zakame.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.NetAsyncWebSocket: init at 0.13
-Date: Thu, 29 Oct 2020 15:57:40 +0000
-Message-ID: <102071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.NetAsyncWebSocket: init at 0.13
+Date: Thu, 29 Oct 2020 15:57:41 +0000
+Message-ID: <102071.patch.52c05c879135@nixpkgs.nixlore.dev>
+In-Reply-To: <102071@nixpkgs.nixlore.dev>
+References: <102071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102071/commits/52c05c879135d9c189831f3805330b5904e2823a
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://metacpan.org/pod/Net::Async::WebSocket
-
-This pure Perl module allows accessing WebSockets enabled sites using [IO::Async](https://search.nixos.org/packages?channel=unstable&show=perl532Packages.IOAsync&from=0&size=30&sort=relevance&query=IOAsync).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102071
-base-commit: 05d95cfe79a69cf690cec5d356b37e29d7d13d18
+ pkgs/top-level/perl-packages.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 76e391213c3e..8cf13ad08691 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -14586,6 +14586,25 @@ let
+     };
+   };
+ 
++  NetAsyncWebSocket = buildPerlModule {
++    pname = "Net-Async-WebSocket";
++    version = "0.13";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/P/PE/PEVANS/Net-Async-WebSocket-0.13.tar.gz";
++      sha256 = "000nw7gnj7ks55nib3fiikxx9bfmbla6fimxrbn2z2n7sd187b0d";
++    };
++    propagatedBuildInputs = [ IOAsync ProtocolWebSocket URI ];
++    preCheck = stdenv.lib.optionalString stdenv.isDarwin ''
++      # network tests fail on Darwin/sandbox, so disable these
++      rm -f t/02server.t t/03cross.t
++    '';
++    meta = {
++      description = "Use WebSockets with IO::Async";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++      maintainers = [ maintainers.zakame ];
++    };
++  };
++
+   NetAMQP = buildPerlModule {
+     pname = "Net-AMQP";
+     version = "0.06";
