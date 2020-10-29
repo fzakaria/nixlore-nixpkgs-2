@@ -1,15 +1,15 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unicorn(-emu): 1.0.2-rc4 -> 1.0.2
-Date: Thu, 29 Oct 2020 18:47:16 +0000
-Message-ID: <102085.c718950324@nixpkgs.nixlore.dev>
-In-Reply-To: <102085@nixpkgs.nixlore.dev>
-References: <102085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] libguestfs: unmark broken
+Date: Thu, 29 Oct 2020 18:49:04 +0000
+Message-ID: <102077.c718951247@nixpkgs.nixlore.dev>
+In-Reply-To: <102077@nixpkgs.nixlore.dev>
+References: <102077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102085#issuecomment-718950324
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102077#issuecomment-718951247
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thoughtpolice could you take a look?
+I updated the base libguestfs to inherit hydraPlatforms from an appliance.
