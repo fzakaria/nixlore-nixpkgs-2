@@ -1,13 +1,13 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/promscale: init
-Date: Thu, 29 Oct 2020 10:04:29 +0000
-Message-ID: <97372.rc514139926@nixpkgs.nixlore.dev>
-In-Reply-To: <97372.patch.ff85bdda2d95@nixpkgs.nixlore.dev>
-References: <97372@nixpkgs.nixlore.dev> <97372.patch.ff85bdda2d95@nixpkgs.nixlore.dev>
+Date: Thu, 29 Oct 2020 22:51:42 +0000
+Message-ID: <97372.rc514612172@nixpkgs.nixlore.dev>
+In-Reply-To: <97372.rc514139926@nixpkgs.nixlore.dev>
+References: <97372@nixpkgs.nixlore.dev> <97372.rc514139926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97372#discussion_r514139926
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97372#discussion_r514612172
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +            services.postgresql = {
 > +              authentication = pkgs.lib.mkOverride 10 ''
 
-You can probably get rid of this by using `/run/postgresql/` as "host" in this test. By default postgresql uses the unix user that connects (on NixOS)
+Doesn't seem to work without `authentication` set and `db-host = "/run/postgresql/";`.
+Seems with these settings promscale is started before postgres is up.
