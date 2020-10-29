@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromedriver: 85.0.4183.87 -> 86.0.4240.22
-Date: Thu, 29 Oct 2020 01:36:34 +0000
-Message-ID: <101974.c718303936@nixpkgs.nixlore.dev>
-In-Reply-To: <101974@nixpkgs.nixlore.dev>
-References: <101974@nixpkgs.nixlore.dev>
+Subject: Re: [Darwin] ruby error on ripgrep install
+Date: Thu, 29 Oct 2020 01:58:05 +0000
+Message-ID: <101877.c718310009@nixpkgs.nixlore.dev>
+In-Reply-To: <101877@nixpkgs.nixlore.dev>
+References: <101877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101974#issuecomment-718303936
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101877#issuecomment-718310009
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you mind changing the [commit message to](https://github.com/NixOS/nixpkgs/blob/b8e8c7d5b95b836c3b8dcbf098b1fd3008caa810/.github/CONTRIBUTING.md#submitting-changes): `chromedriver: 85.0.4183.87 -> 86.0.4240.22`?. Besides that, LGTM
+The `ruby` fix has landed in the `nixpkgs-unstable` channel.
