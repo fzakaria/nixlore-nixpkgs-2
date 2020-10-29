@@ -1,44 +1,39 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "Taneb" <Taneb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mozwire: 0.5.2 -> 0.7.0
-Date: Thu, 29 Oct 2020 16:50:05 +0000
-Message-ID: <102075.patch.452312ec15f8@nixpkgs.nixlore.dev>
-In-Reply-To: <102075@nixpkgs.nixlore.dev>
-References: <102075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Set DynamicUser=true for hoogle
+Date: Thu, 29 Oct 2020 17:08:13 +0000
+Message-ID: <102076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102075/commits/452312ec15f8e5f640d2a929d0a089c97ddc5de3
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102076
+X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/mozwire/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/mozwire/default.nix b/pkgs/tools/networking/mozwire/default.nix
-index 3f50ed41f49c..58afc833ea0e 100644
---- a/pkgs/tools/networking/mozwire/default.nix
-+++ b/pkgs/tools/networking/mozwire/default.nix
-@@ -2,18 +2,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "MozWire";
--  version = "0.5.2";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "NilsIrl";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0r3x8y1qxxkkac9lqgd0s339zbrm9zmir1f6qs0r5f0bw3ngzqc4";
-+    sha256 = "01bj3c34x9ywxygsz4rdyw5gc9cz8x6zzl5fd7db8qy8bx2lhlr9";
-   };
- 
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Security ];
- 
--  cargoSha256 = "0hyps2wi4wmpllfams3p59jpccwa0ylgzxq7qdn6g6zvf0cajpc0";
-+  cargoSha256 = "0yxnpnxwis46wz4j5rjzyyzrvh94hn8vzxmmrcmrdz3gkakg77hg";
- 
-   meta = with stdenv.lib; {
-     description = "MozillaVPN configuration manager giving Linux, macOS users (among others), access to MozillaVPN";
+I've also removed PrivateTmp = true because this is implied by dynamic user.
+
+I've left ProtectHome = true because I believe this is stronger than
+ProtectHome = "read-only" which DynamicUser implies.
+
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/issues/55370
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102076
+base-commit: 54756aea9758d4ecd271e377ce16a8b11ccb9554
