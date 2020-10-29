@@ -1,15 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncoid: split in multiple systemd services and harden them
-Date: Tue, 27 Oct 2020 12:09:22 +0000
-Message-ID: <98455.c717199857@nixpkgs.nixlore.dev>
-In-Reply-To: <98455@nixpkgs.nixlore.dev>
-References: <98455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/babeld: lock down service
+Date: Thu, 29 Oct 2020 00:24:12 +0000
+Message-ID: <98187.merged.1603931052@nixpkgs.nixlore.dev>
+In-Reply-To: <98187@nixpkgs.nixlore.dev>
+References: <98187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98455#issuecomment-717199857
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98187
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR was broken by 733acfa140d5b73bc69c53c4ebd90ccc5f281f0e . It is now rebased against current `master` with modifications to support the `zfs allow` calls from 733acfa140d5b73bc69c53c4ebd90ccc5f281f0e
+Merged into master as 55746e0a4b6120f9e3cfc9dbe77d88f4a6af6a9c.
