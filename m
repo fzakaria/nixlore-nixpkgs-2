@@ -1,35 +1,41 @@
-From: "paralin" <paralin@users.noreply.github.com>
+From: "Christian Stewart" <christian@paral.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gstreamer: needs Xext build input when x11 is enabled
-Date: Thu, 29 Oct 2020 11:53:48 +0000
-Message-ID: <102032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gstreamer: needs Xext build input when x11 is enabled
+Date: Thu, 29 Oct 2020 11:53:49 +0000
+Message-ID: <102032.patch.2537e1169c79@nixpkgs.nixlore.dev>
+In-Reply-To: <102032@nixpkgs.nixlore.dev>
+References: <102032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102032/commits/2537e1169c7955448bc26f5b1b7aa15773c57ffa
 X-GitHub-Login: paralin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes #102023
 
-When x11 is enabled, gstreamer-plugins-base requires libXext as a build input.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Christian Stewart <christian@paral.in>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102032
-base-commit: 350df0f93a39bd6d9241d9761555ca8a4ebac939
+ pkgs/development/libraries/gstreamer/base/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+index 00f3ecd449d1..db964c5c43f8 100644
+--- a/pkgs/development/libraries/gstreamer/base/default.nix
++++ b/pkgs/development/libraries/gstreamer/base/default.nix
+@@ -21,6 +21,7 @@
+ , libGL
+ , enableX11 ? stdenv.isLinux
+ , libXv
++, libXext
+ , enableWayland ? stdenv.isLinux
+ , wayland
+ , wayland-protocols
+@@ -84,6 +85,7 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals enableAlsa [
+     alsaLib
+   ] ++ lib.optionals enableX11 [
++    libXext
+     libXv
+     pango
+   ] ++ lib.optionals enableWayland [
