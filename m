@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] wrap neovim but without its configuration file
-Date: Thu, 29 Oct 2020 09:00:33 +0000
-Message-ID: <101265.c718504004@nixpkgs.nixlore.dev>
-In-Reply-To: <101265@nixpkgs.nixlore.dev>
-References: <101265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nuraft: init at 1.1.2
+Date: Thu, 29 Oct 2020 11:33:36 +0000
+Message-ID: <101247.r519572884@nixpkgs.nixlore.dev>
+In-Reply-To: <101247@nixpkgs.nixlore.dev>
+References: <101247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101265#issuecomment-718504004
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101247#pullrequestreview-519572884
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-next step will be to map some config with a plugin. I would like to make it easy to merge configs.
+Approved.
+
+LGTM, LGTBorg
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
