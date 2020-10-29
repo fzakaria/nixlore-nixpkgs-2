@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "hazelweakly" <hazelweakly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: matio-1.5.17: 6 advisories [8.2]
-Date: Tue, 27 Oct 2020 07:22:05 +0000
-Message-ID: <90872.closed.1603783325@nixpkgs.nixlore.dev>
-In-Reply-To: <90872@nixpkgs.nixlore.dev>
-References: <90872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: Only install nvidia-persistenced when it is enabled as a service
+Date: Thu, 29 Oct 2020 14:55:56 +0000
+Message-ID: <90639.c718808236@nixpkgs.nixlore.dev>
+In-Reply-To: <90639@nixpkgs.nixlore.dev>
+References: <90639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90872
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90639#issuecomment-718808236
+X-GitHub-Login: hazelweakly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+PR #100538 is merged now and does the same thing as this.
