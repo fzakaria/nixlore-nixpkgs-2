@@ -1,37 +1,32 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fasmg: init at j27m
-Date: Thu, 29 Oct 2020 13:26:18 +0000
-Message-ID: <101868.rc514255867@nixpkgs.nixlore.dev>
-In-Reply-To: <101868.patch.8b91055223c7@nixpkgs.nixlore.dev>
-References: <101868@nixpkgs.nixlore.dev> <101868.patch.8b91055223c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fortune-mod: 2.10.0 -> 3.2.0
+Date: Thu, 29 Oct 2020 13:26:35 +0000
+Message-ID: <102027.c718751068@nixpkgs.nixlore.dev>
+In-Reply-To: <102027@nixpkgs.nixlore.dev>
+References: <102027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101868#discussion_r514255867
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102027#issuecomment-718751068
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/fasmg/default.nix b/pkgs/development/compilers/fasmg/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    url = "https://flatassembler.net/fasmg.${version}.zip";
-> +    sha256 = "0qmklb24n3r0my2risid8r61pi88gqrvm1c0xvyd0bp1ans6d7zd";
-> +    stripRoot = false;
-> +  };
-> +
-> +  buildPhase = with stdenv; let
-> +    if64 = lib.optionalString isx86_64;
-> +    fasmg-bin =
+Result of `nixpkgs-review pr 102027` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It would be a bit more clear:
-```nix
-  inherit (stdenv.hostPlatform) system;
-  throwSystem = throw "Unsupported system: ${system}";
+  2 packages failed to build:
 
-  fasm-bin = {
-    x86_64-linux = "fasm.x64";
-    x86_64-darwin = "source/macos/x64/fasm";
-    x86-linux = "fasm";
-    x86-darwin = "source/macos/fasm";
-  }.${system} or throwSystem;
+- gtypist
+- xcowsay
+
+  2 packages built:
+
+- ding
+- fortune
+
+Unrelated to this PR
+```
+configuring
+configure flags: --disable-dependency-tracking --prefix=/nix/store/xilg2k9kqas8flrff9nfn5cdpcz19wkl-xcowsay-1.5 --enable-dbus
+/nix/store/q1zjp9grl4w92qalkdqjs2bj5d0pf8ih-stdenv-linux/setup: ./configure: /bin/sh: bad interpreter: No such file or directory
+```
