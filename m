@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-audit: 2.3.0 -> 2.3.1
-Date: Thu, 29 Oct 2020 10:34:34 +0000
-Message-ID: <102019.c718620156@nixpkgs.nixlore.dev>
-In-Reply-To: <102019@nixpkgs.nixlore.dev>
-References: <102019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-loki: 1.6.1 -> 2.0.0
+Date: Thu, 29 Oct 2020 10:37:50 +0000
+Message-ID: <101986.c718624422@nixpkgs.nixlore.dev>
+In-Reply-To: <101986@nixpkgs.nixlore.dev>
+References: <101986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102019#issuecomment-718620156
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101986#issuecomment-718624422
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102019` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> Maybe we just disable the tests on Darwin? I don't want to block this update nor break darwin with updates.
 
-  1 package built:
-
-- ssh-audit
+You could just retry building this without sandboxing, as @marsam indicated this could be the culprit.
