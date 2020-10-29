@@ -1,15 +1,15 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dual-function-keys: init at 1.1.0
-Date: Wed, 28 Oct 2020 07:00:27 +0000
-Message-ID: <94097.c717742106@nixpkgs.nixlore.dev>
-In-Reply-To: <94097@nixpkgs.nixlore.dev>
-References: <94097@nixpkgs.nixlore.dev>
+Subject: Re: texlive.combined: toward less derivation references
+Date: Thu, 29 Oct 2020 04:28:57 +0000
+Message-ID: <94384.c718352177@nixpkgs.nixlore.dev>
+In-Reply-To: <94384@nixpkgs.nixlore.dev>
+References: <94384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94097#issuecomment-717742106
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94384#issuecomment-718352177
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have also tested the the package from this PR and it worked fine for me too.
+I'm going to close this for now, since I don't plan on working on it soon.
