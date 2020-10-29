@@ -1,33 +1,32 @@
-From: "mkenigs" <mkenigs@users.noreply.github.com>
+From: "Matthew Kenigsberg" <matthewkenigsberg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alibuild: use python3
-Date: Thu, 29 Oct 2020 23:09:00 +0000
-Message-ID: <102111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alibuild: use python3
+Date: Thu, 29 Oct 2020 23:09:01 +0000
+Message-ID: <102111.patch.f5e3f546e720@nixpkgs.nixlore.dev>
+In-Reply-To: <102111@nixpkgs.nixlore.dev>
+References: <102111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102111/commits/f5e3f546e720b9cc96cfa356f7a8df0f9d261710
 X-GitHub-Login: mkenigs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Helps #101964
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102111
-base-commit: 8bdb5204be1e2d7168cdb44d28d57c4a09286bf7
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a37fab7ec3db..4420bf8489dc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28271,7 +28271,7 @@ in
+   undervolt = callPackage ../os-specific/linux/undervolt { };
+ 
+   alibuild = callPackage ../development/tools/build-managers/alibuild {
+-    python = python27;
++    python = python3;
+   };
+ 
+   tsung = callPackage ../applications/networking/tsung {};
