@@ -1,16 +1,19 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: Add 'how to request merging rights'
-Date: Thu, 29 Oct 2020 10:33:52 +0000
-Message-ID: <101806.c718619140@nixpkgs.nixlore.dev>
-In-Reply-To: <101806@nixpkgs.nixlore.dev>
-References: <101806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-audit: 2.3.0 -> 2.3.1
+Date: Thu, 29 Oct 2020 10:34:34 +0000
+Message-ID: <102019.c718620156@nixpkgs.nixlore.dev>
+In-Reply-To: <102019@nixpkgs.nixlore.dev>
+References: <102019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101806#issuecomment-718619140
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102019#issuecomment-718620156
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've removed the points and left the link to the discussion.
-Until there's an official word this is more helpful than the TODO :sweat_smile:
+Result of `nixpkgs-review pr 102019` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ssh-audit
