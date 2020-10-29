@@ -1,15 +1,19 @@
-From: "stephaneyfx" <stephaneyfx@users.noreply.github.com>
+From: "stianlagstad" <stianlagstad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numix-cursor-theme: patch inkscape command
-Date: Thu, 29 Oct 2020 20:11:40 +0000
-Message-ID: <102007.c718994039@nixpkgs.nixlore.dev>
-In-Reply-To: <102007@nixpkgs.nixlore.dev>
-References: <102007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dstask: 0.22 -> 0.23
+Date: Thu, 29 Oct 2020 20:12:16 +0000
+Message-ID: <102047.r520043845@nixpkgs.nixlore.dev>
+In-Reply-To: <102047@nixpkgs.nixlore.dev>
+References: <102047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102007#issuecomment-718994039
-X-GitHub-Login: stephaneyfx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102047#pullrequestreview-520043845
+X-GitHub-Login: stianlagstad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the mistake with the hashes. I was bitten by https://github.com/NixOS/nixpkgs/issues/41401#issuecomment-394443663. Hopefully it's fixed now.
+Approved.
+
+LGTM. Built with `nix-build -A dstask https://github.com/r-ryantm/nixpkgs/archive/89507db3bc2c607a6de5792f1399cf546f1a78a0.tar.gz` and tested the basic commands.
+
+Reviewed-by: stianlagstad <stianlagstad@users.noreply.github.com>
