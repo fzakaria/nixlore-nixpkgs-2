@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: MatchTagAlways init at 2017-05-20
-Date: Thu, 29 Oct 2020 11:38:06 +0000
-Message-ID: <91564.c718697004@nixpkgs.nixlore.dev>
-In-Reply-To: <91564@nixpkgs.nixlore.dev>
-References: <91564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: vim-airline-clock init at 2018-05-08
+Date: Thu, 29 Oct 2020 13:19:02 +0000
+Message-ID: <91567.merged.1603977542@nixpkgs.nixlore.dev>
+In-Reply-To: <91567@nixpkgs.nixlore.dev>
+References: <91567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91564#issuecomment-718697004
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91567
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/267
+Merged into master as 0d7a65bfa05c7b619980c4999fc8d296c228010d.
