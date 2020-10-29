@@ -1,19 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.srcery-vim: init at 2020-10-26
-Date: Thu, 29 Oct 2020 12:26:58 +0000
-Message-ID: <102016.c718719877@nixpkgs.nixlore.dev>
-In-Reply-To: <102016@nixpkgs.nixlore.dev>
-References: <102016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-loki: 1.6.1 -> 2.0.0
+Date: Thu, 29 Oct 2020 12:28:59 +0000
+Message-ID: <101986.c718720900@nixpkgs.nixlore.dev>
+In-Reply-To: <101986@nixpkgs.nixlore.dev>
+References: <101986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102016#issuecomment-718719877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101986#issuecomment-718720900
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102016` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Building without sandbox results in a success. Learned something again.
 
-  1 package built:
+~~I am currently running a newer version of nixpkgs-review to have the platform indication. Maybe thats the culprit?~~
 
-- vimPlugins.srcery-vim
+Anyway how should I handle sandbox fails on Darwin?
