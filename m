@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _1password-gui: 0.9.0 -> 0.9.1
-Date: Thu, 29 Oct 2020 19:21:12 +0000
-Message-ID: <102089.patch.0f03d8f0d94c@nixpkgs.nixlore.dev>
-In-Reply-To: <102089@nixpkgs.nixlore.dev>
-References: <102089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 5.3.469451.0927 -> 5.4.53350.1027
+Date: Thu, 29 Oct 2020 19:22:38 +0000
+Message-ID: <102083.merged.1603999358@nixpkgs.nixlore.dev>
+In-Reply-To: <102083@nixpkgs.nixlore.dev>
+References: <102083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102089/commits/0f03d8f0d94c9cf5b0540336fcb7e141b89efcc8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102083
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/1password-gui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/1password-gui/default.nix b/pkgs/tools/security/1password-gui/default.nix
-index c3d406ce3aad..b9e668aaa403 100644
---- a/pkgs/tools/security/1password-gui/default.nix
-+++ b/pkgs/tools/security/1password-gui/default.nix
-@@ -13,11 +13,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "1password";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
-   src = fetchurl {
-     url = "https://onepassword.s3.amazonaws.com/linux/appimage/${pname}-${version}.AppImage";
--    sha256 = "109jsls4515y78zhhsxqlgms30i5rzhi60p3b9wx6y8v0iq331wp";
-+    sha256 = "04hv7hw4s3f65kf3ggh9l0nrx25k5yj2kqv83nl7pvam5lvnv8sz";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Merged into master as 38bff9a5ed24607b7ea30cc6e455dfe67881f1e4.
