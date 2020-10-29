@@ -1,27 +1,27 @@
-From: "RonanMacF" <RonanMacF@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] update tmux-resurrect and tmux-continuum
-Date: Thu, 29 Oct 2020 18:45:51 +0000
-Message-ID: <101971.rc514487801@nixpkgs.nixlore.dev>
-In-Reply-To: <101971.rc514115408@nixpkgs.nixlore.dev>
-References: <101971@nixpkgs.nixlore.dev> <101971.rc514115408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] julia: init at 1.5
+Date: Thu, 29 Oct 2020 18:46:52 +0000
+Message-ID: <101933.c718950127@nixpkgs.nixlore.dev>
+In-Reply-To: <101933@nixpkgs.nixlore.dev>
+References: <101933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101971#discussion_r514487801
-X-GitHub-Login: RonanMacF
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101933#issuecomment-718950127
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -66,14 +66,32 @@ in rec {
-> [...]
-> +        Together, these features enable uninterrupted tmux usage. No matter the
-> +        computer or server restarts, if the machine is on, tmux will be there how
-> +        you left it off the last time it was used.
-> +      '';
-> +      license = stdenv.lib.licenses.mit;
-> +      platforms = stdenv.lib.platforms.unix;
-> +      maintainers = with stdenv.lib.maintainers; [ ronanmacf ];
-> +    }
+With `nix show-derivation -f. julia_15` I couldn't find a difference between the derivation here, merged to current master, and the derivation on your `julia_15` branch (Using `hub pr checkout`). To be precise, I run:
 
-apologies, good to go!
+```
+git checkout julia_15
+nix show-derivation -f. julia_15 > julia-original.json
+git checkout master
+git pull
+curl -Ls https://github.com/NixOS/nixpkgs/pull/101933.patch | git apply
+nix show-derivation -f. julia_15 > julia-merged-to-master.json
+diff julia*.json
+```
+
+For my PR I haven't tested these differences.
