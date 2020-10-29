@@ -1,33 +1,32 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/6]_ocamlPackages.base64:_3.2.0_=E2=86=92_3.4.0?=
-Date: Thu, 29 Oct 2020 05:30:44 +0000
-Message-ID: <101995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] ocamlPackages.bistro: use Dune 2
+Date: Thu, 29 Oct 2020 05:30:45 +0000
+Message-ID: <101995.patch.fd791f1f4e7e@nixpkgs.nixlore.dev>
+In-Reply-To: <101995@nixpkgs.nixlore.dev>
+References: <101995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101995/commits/fd791f1f4e7e6ecc4a6aa32c86f7d1edc411b4cf
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Use Dune 2.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101995
-base-commit: 8305cce21076ad95c9cd8af42f94a2f774279103
+ pkgs/development/ocaml-modules/bistro/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/ocaml-modules/bistro/default.nix b/pkgs/development/ocaml-modules/bistro/default.nix
+index 9603f283ee4f..78ca63ab90c2 100644
+--- a/pkgs/development/ocaml-modules/bistro/default.nix
++++ b/pkgs/development/ocaml-modules/bistro/default.nix
+@@ -5,6 +5,9 @@
+ buildDunePackage rec {
+   pname = "bistro";
+   version = "0.5.0";
++
++  useDune2 = true;
++
+   src = fetchFromGitHub {
+     owner = "pveber";
+     repo = pname;
