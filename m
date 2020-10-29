@@ -1,21 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.css-parser: 1.0.5 -> 1.0.6
-Date: Thu, 29 Oct 2020 00:00:43 +0000
-Message-ID: <101984.c718275711@nixpkgs.nixlore.dev>
-In-Reply-To: <101984@nixpkgs.nixlore.dev>
-References: <101984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] monero: 0.17.1.0 -> 0.17.1.1
+Date: Thu, 29 Oct 2020 00:05:39 +0000
+Message-ID: <101985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101984#issuecomment-718275711
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101985
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 101984` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Important bugfix
 
-  3 packages built:
+###### Things done
 
-- python27Packages.css-parser
-- python37Packages.css-parser
-- python38Packages.css-parser
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101985
+base-commit: 2755df8657bd26bb859cd4d1c15c342146b8f1fd
