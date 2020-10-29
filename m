@@ -1,38 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] batsignal: 1.1.2 -> 1.1.3
-Date: Thu, 29 Oct 2020 17:56:51 +0000
-Message-ID: <102082.patch.9fb7ea1f17bd@nixpkgs.nixlore.dev>
-In-Reply-To: <102082@nixpkgs.nixlore.dev>
-References: <102082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tauri-bundler: init at 0.9.3
+Date: Thu, 29 Oct 2020 17:58:14 +0000
+Message-ID: <102064.rc514458756@nixpkgs.nixlore.dev>
+In-Reply-To: <102064.patch.4c0f00713535@nixpkgs.nixlore.dev>
+References: <102064@nixpkgs.nixlore.dev> <102064.patch.4c0f00713535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102082/commits/9fb7ea1f17bd7dd02e84f4feca77c6989886cb19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102064#discussion_r514458756
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/batsignal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/package-management/cargo-tauri-bundler/default.nix b/pkgs/tools/package-management/cargo-tauri-bundler/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    Security
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = ''Cargo subcommand "tauri-bundler": wrap Rust executables in OS-specific app bundles'';
+> +    homepage = "https://github.com/tauri-apps/tauri";
+> +    license = with licenses; [ mit ];
+> +    platforms = with platforms; unix ++ darwin ++ windows;
 
-diff --git a/pkgs/applications/misc/batsignal/default.nix b/pkgs/applications/misc/batsignal/default.nix
-index 56c508eaca92..77eb32166fe4 100644
---- a/pkgs/applications/misc/batsignal/default.nix
-+++ b/pkgs/applications/misc/batsignal/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "batsignal";
--  version = "1.1.2";
-+  version = "1.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "electrickite";
-     repo = "batsignal";
-     rev = "${version}";
--    sha256 = "0ss5dw7wpqsf96dig6r7x4fhf6brmjdy54jyyf5nk1h9kzw4d69r";
-+    sha256 = "12hj0j18db34x0xzgj6xmhvxm966d05z0rl3d9rlrcd2q96lilwf";
-   };
- 
-   buildInputs = [ libnotify glib ];
+Missing maintainer.
+Not sure why this those not eval though.
