@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] android-udev-rules: 20200613 -> 20201003
-Date: Thu, 29 Oct 2020 08:33:08 +0000
-Message-ID: <102006.patch.bf62d8f6294d@nixpkgs.nixlore.dev>
-In-Reply-To: <102006@nixpkgs.nixlore.dev>
-References: <102006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OSCAR: init at 1.2.0
+Date: Thu, 29 Oct 2020 08:33:22 +0000
+Message-ID: <101945.c718478229@nixpkgs.nixlore.dev>
+In-Reply-To: <101945@nixpkgs.nixlore.dev>
+References: <101945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102006/commits/bf62d8f6294d4520a47b0d8f7acdd45ae90435f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101945#issuecomment-718478229
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/android-udev-rules/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 101945` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/android-udev-rules/default.nix b/pkgs/os-specific/linux/android-udev-rules/default.nix
-index 946aa7beea41..b6fe86d1b26a 100644
---- a/pkgs/os-specific/linux/android-udev-rules/default.nix
-+++ b/pkgs/os-specific/linux/android-udev-rules/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "android-udev-rules";
--  version = "20200613";
-+  version = "20201003";
- 
-   src = fetchFromGitHub {
-     owner = "M0Rf30";
-     repo = "android-udev-rules";
-     rev = version;
--    sha256 = "0cf5br8x6iwxc1cifv0i1klw7skgs8hghdx6qlqby68kyqg81bb2";
-+    sha256 = "07s5fdjbk5q4km6gz9759ngdavrqdgbnkd2b7z9z5lqw1q0b2422";
-   };
- 
-   installPhase = ''
+  1 package failed to build:
+
+- OSCAR
+```
+QMAKEPATH=/nix/store/gnbsmzcp9n66vssz1sfv2yw26fd9xkb5-qtbase-5.15.0-dev:/nix/store/gnbsmzcp9n66vssz1sfv2yw26fd9xkb5-qtbase-5.15.0-dev:/nix/store/gnbsmzcp9n66vssz1sfv2yw26fd9xkb5-qtbase-5.15.0-dev:/nix/store/wacsr6pz13cvz7f6ih8v67yqj38sbvid-qtwayland-5.15.0-dev:/nix/store/wacsr6pz13cvz7f6ih8v67yqj38sbvid-qtwayland-5.15.0-dev:/nix/store/wacsr6pz13cvz7f6ih8v67yqj38sbvid-qtwayland-5.15.0-dev:/nix/store/6vwwszsgsjnh794xfmbfacm5kk94ja2r-qtdeclarative-5.15.0-dev:/nix/store/6vwwszsgsjnh794xfmbfacm5kk94ja2r-qtdeclarative-5.15.0-dev:/nix/store/6vwwszsgsjnh794xfmbfacm5kk94ja2r-qtdeclarative-5.15.0-dev:/nix/store/1rvchzwm3c96i1dikdx43h5d7krjhb1l-qtsvg-5.15.0-dev:/nix/store/1rvchzwm3c96i1dikdx43h5d7krjhb1l-qtsvg-5.15.0-dev:/nix/store/1rvchzwm3c96i1dikdx43h5d7krjhb1l-qtsvg-5.15.0-dev:/nix/store/z4asv7pi13zwb5wif4ibirjp0i5xv4y4-qttools-5.15.0-dev:/nix/store/z4asv7pi13zwb5wif4ibirjp0i5xv4y4-qttools-5.15.0-dev:/nix/store/z4asv7pi13zwb5wif4ibirjp0i5xv4y4-qttools-5.15.0-dev:/nix/store/76j9qcdl6gl6bkcjqa1mn6b8ivdf9pd9-qtserialport-5.15.0-dev:/nix/store/76j9qcdl6gl6bkcjqa1mn6b8ivdf9pd9-qtserialport-5.15.0-dev:/nix/store/76j9qcdl6gl6bkcjqa1mn6b8ivdf9pd9-qtserialport-5.15.0-dev
+qmake PREFIX=/nix/store/6dn4vrwazddcd12894a8fnv256wyg3h1-OSCAR-1.2.0 NIX_OUTPUT_OUT=/nix/store/6dn4vrwazddcd12894a8fnv256wyg3h1-OSCAR-1.2.0 NIX_OUTPUT_DEV=/nix/store/6dn4vrwazddcd12894a8fnv256wyg3h1-OSCAR-1.2.0 NIX_OUTPUT_BIN=/nix/store/6dn4vrwazddcd12894a8fnv256wyg3h1-OSCAR-1.2.0 NIX_OUTPUT_DOC=/nix/store/6dn4vrwazddcd12894a8fnv256wyg3h1-OSCAR-1.2.0/share/doc/qt-5.15.0 NIX_OUTPUT_QML=/nix/store/6dn4vrwazddcd12894a8fnv256wyg3h1-OSCAR-1.2.0/lib/qt-5.15.0/qml NIX_OUTPUT_PLUGIN=/nix/store/6dn4vrwazddcd12894a8fnv256wyg3h1-OSCAR-1.2.0/lib/qt-5.15.0/plugins CONFIG+=release OSCAR_QT.pro QMAKE_LRELEASE=/nix/store/z4asv7pi13zwb5wif4ibirjp0i5xv4y4-qttools-5.15.0-dev/bin/lrelease
+Project ERROR: Cannot run compiler 'g++'. Output:
+===================
+===================
+Maybe you forgot to setup the environment?
+```
