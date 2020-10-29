@@ -1,23 +1,41 @@
-From: "roconnor" <roconnor@users.noreply.github.com>
+From: "RedL0tus" <RedL0tus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OSCAR: init at 1.2.0
-Date: Thu, 29 Oct 2020 04:49:35 +0000
-Message-ID: <101945.rc513966649@nixpkgs.nixlore.dev>
-In-Reply-To: <101945.rc513811252@nixpkgs.nixlore.dev>
-References: <101945@nixpkgs.nixlore.dev> <101945.rc513811252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: Update update.py for the upstream change in repo name
+Date: Thu, 29 Oct 2020 04:50:07 +0000
+Message-ID: <101992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101945#discussion_r513966649
-X-GitHub-Login: roconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101992
+X-GitHub-Login: RedL0tus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/OSCAR/default.nix b/pkgs/applications/misc/OSCAR/default.nix
-> @@ -0,0 +1,41 @@
-> +{ stdenv, mkDerivation, fetchFromGitLab, qmake, qtbase, qttools, qtserialport, libGLU }:
-> +let version = "1.2.0";
-> + in
-> +mkDerivation {
-> +  name = "OSCAR-${version}";
+###### Motivation for this change
 
-Done.
+GitLab has split the CE distribution to another repository named
+`gitlab-foss`, making the script unable to find CE releases.
+
+This change also added a `-ee` option to toggle between using
+GitLab EE or GitLab CE.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+This PR does not contain any direct change to the `GitLab` package, and I've done the test for fetching updates, it should work just fine.
+
+I'll open another PR to update `GitLab` to the newest version once I've done the testing.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/101992
+base-commit: 8305cce21076ad95c9cd8af42f94a2f774279103
