@@ -1,38 +1,19 @@
-From: "Sebastian Neubauer" <sebastian.neubauer@amd.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amdvlk: 2020.Q4.1 -> 2020.Q4.2
-Date: Thu, 29 Oct 2020 16:19:27 +0000
-Message-ID: <102073.patch.3b3fe0744d70@nixpkgs.nixlore.dev>
-In-Reply-To: <102073@nixpkgs.nixlore.dev>
-References: <102073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pango: fix building on darwin
+Date: Thu, 29 Oct 2020 16:22:23 +0000
+Message-ID: <102059.r519846906@nixpkgs.nixlore.dev>
+In-Reply-To: <102059@nixpkgs.nixlore.dev>
+References: <102059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102073/commits/3b3fe0744d705a75bf36474b50f2566ee1e2a78b
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102059#pullrequestreview-519846906
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/amdvlk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/amdvlk/default.nix b/pkgs/development/libraries/amdvlk/default.nix
-index 3e8c9a24a6ee..fdbff329c147 100644
---- a/pkgs/development/libraries/amdvlk/default.nix
-+++ b/pkgs/development/libraries/amdvlk/default.nix
-@@ -21,13 +21,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "amdvlk";
--  version = "2020.Q4.1";
-+  version = "2020.Q4.2";
- 
-   src = fetchRepoProject {
-     name = "${pname}-src";
-     manifest = "https://github.com/GPUOpen-Drivers/AMDVLK.git";
-     rev = "refs/tags/v-${version}";
--    sha256 = "UxUsXngsMbLNSmg0a7gqCqw30ckZ8IlDrSZMMnKHlh4=";
-+    sha256 = "qqP95+K8G9Z3Da1pUT9EGAUi83IM50qI9eZxpp7Vlqg=";
-   };
- 
-   buildInputs = [
+LGTM, `xft` is a [feature option](https://gitlab.gnome.org/GNOME/pango/-/blob/c7e6f369079f60311cf241e8e05f4cd92f7c344b/meson_options.txt#L30) and from the [description](https://gitlab.freedesktop.org/xorg/lib/libxft) I assume that it only works with X11 anyway, so disabling it makes sense.
+
+Reviewed-by: primeos <primeos@users.noreply.github.com>
