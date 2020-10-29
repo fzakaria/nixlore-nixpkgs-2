@@ -1,15 +1,15 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tdlib: 1.6.0 -> 1.6.9
-Date: Thu, 29 Oct 2020 15:18:50 +0000
-Message-ID: <101948.c718823441@nixpkgs.nixlore.dev>
-In-Reply-To: <101948@nixpkgs.nixlore.dev>
-References: <101948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entt: init at 3.5.2
+Date: Thu, 29 Oct 2020 15:19:37 +0000
+Message-ID: <102036.c718823933@nixpkgs.nixlore.dev>
+In-Reply-To: <102036@nixpkgs.nixlore.dev>
+References: <102036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101948#issuecomment-718823441
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102036#issuecomment-718823933
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl Oops, my mistake. Fixed.
+I don't understand this error.  This looks like CMake is generating Makefiles that depend on `/bin/sh`?  `/bin/sh` isn't mentioned in the CMake of the source.
