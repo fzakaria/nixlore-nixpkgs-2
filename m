@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [20.09] libarchive: Fix MinGW build
-Date: Thu, 29 Oct 2020 23:31:37 +0000
-Message-ID: <102070.merged.1604014297@nixpkgs.nixlore.dev>
-In-Reply-To: <102070@nixpkgs.nixlore.dev>
-References: <102070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogs: 0.11.91 -> 0.12.3
+Date: Thu, 29 Oct 2020 23:33:00 +0000
+Message-ID: <102061.c719082282@nixpkgs.nixlore.dev>
+In-Reply-To: <102061@nixpkgs.nixlore.dev>
+References: <102061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102070
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102061#issuecomment-719082282
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as b60ebd7bd28495087a52812e0ad5a6665ac3d0b9.
+Result of `nixpkgs-review pr 102061` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gogs
