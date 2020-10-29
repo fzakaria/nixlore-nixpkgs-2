@@ -1,43 +1,56 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/murmur: add murmur group, don't run as nogroup
-Date: Thu, 29 Oct 2020 09:40:26 +0000
-Message-ID: <102015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/murmur: add murmur group, don't run as nogroup
+Date: Thu, 29 Oct 2020 09:40:27 +0000
+Message-ID: <102015.patch.fc856b89e5b4@nixpkgs.nixlore.dev>
+In-Reply-To: <102015@nixpkgs.nixlore.dev>
+References: <102015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102015/commits/fc856b89e5b4c8a90d643f71029a125c72a244a2
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fixes #101980
-ping #55370
-
-Needs to be merged into 20.09 channel since it pretty much breaks murmur there for a lot of deployments.
-
-###### Motivation for this change
-
-It was broken, yo!
-
-###### Maintainers
-
-@petabyteboy
-@Infinisil
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102015
-base-commit: c0627e5b5ba0bf4f0a80db142c04dc6db8f01bce
+ nixos/modules/misc/ids.nix                   | 2 +-
+ nixos/modules/services/networking/murmur.nix | 5 +++++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index cd21a1609c91..4e0f8ba718eb 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -468,7 +468,7 @@ in
+       #minecraft = 114; # unused
+       vault = 115;
+       #ripped = 116; # unused
+-      #murmur = 117; # unused
++      murmur = 117;
+       foundationdb = 118;
+       newrelic = 119;
+       starbound = 120;
+diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
+index b384f436861d..c6e5649ec479 100644
+--- a/nixos/modules/services/networking/murmur.nix
++++ b/nixos/modules/services/networking/murmur.nix
+@@ -278,6 +278,10 @@ in
+       home            = "/var/lib/murmur";
+       createHome      = true;
+       uid             = config.ids.uids.murmur;
++      group           = "murmur";
++    };
++    users.groups.murmur = {
++      gid             = config.ids.gids.murmur;
+     };
+ 
+     systemd.services.murmur = {
+@@ -300,6 +304,7 @@ in
+         RuntimeDirectory = "murmur";
+         RuntimeDirectoryMode = "0700";
+         User = "murmur";
++        Group = "murmur";
+       };
+     };
+   };
