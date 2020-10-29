@@ -1,38 +1,95 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux: add flavor metadata
-Date: Thu, 29 Oct 2020 08:23:41 +0000
-Message-ID: <102005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux: add flavor metadata
+Date: Thu, 29 Oct 2020 08:23:42 +0000
+Message-ID: <102005.patch.4b457c8c6080@nixpkgs.nixlore.dev>
+In-Reply-To: <102005@nixpkgs.nixlore.dev>
+References: <102005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102005/commits/4b457c8c60802ed195e1ab5b43ae16192a9b04bb
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-part of #101863
-
-This is what I had in mind @NeQuissimus
-
-I chose usbip because of https://hydra.nixos.org/eval/1622654?filter=linuxPackages&compare=1622624&full=#tabs-still-fail . Just being used as an example.
-
-Ideally i would backport the metadata commit to 20.09 and disable the remaining failing kernel modules
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102005
-base-commit: df6068e934ad2ea8db02609c335b23ac96c3d286
+ pkgs/os-specific/linux/kernel/generic.nix     | 9 ++++++++-
+ pkgs/os-specific/linux/kernel/linux-libre.nix | 1 +
+ pkgs/os-specific/linux/kernel/linux-zen.nix   | 1 +
+ pkgs/top-level/all-packages.nix               | 5 +++++
+ 4 files changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index cab11cc87ae2..dd3050a93eef 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -45,6 +45,11 @@
+                        stdenv.hostPlatform != stdenv.buildPlatform
+ , extraMeta ? {}
+ 
++, isXen      ? features.xen_dom0 or false
++, isZen      ? false
++, isLibre    ? false
++, isHardened ? false
++
+ # easy overrides to stdenv.hostPlatform.platform members
+ , autoModules ? stdenv.hostPlatform.platform.kernelAutoModules
+ , preferBuiltin ? stdenv.hostPlatform.platform.kernelPreferBuiltin or false
+@@ -175,7 +180,9 @@ let
+ 
+   passthru = {
+     features = kernelFeatures;
+-    inherit commonStructuredConfig;
++    inherit commonStructuredConfig isXen isZen isHardened isLibre;
++    kernelOlder = lib.versionOlder version;
++    kernelAtLeast = lib.versionAtLeast version;
+     passthru = kernel.passthru // (removeAttrs passthru [ "passthru" ]);
+   };
+ 
+diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
+index 4e308d657ac4..733f64c163d4 100644
+--- a/pkgs/os-specific/linux/kernel/linux-libre.nix
++++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
+@@ -17,6 +17,7 @@ let
+ in linux.override {
+   argsOverride = {
+     modDirVersion = "${linux.modDirVersion}-gnu";
++    isLibre = true;
+ 
+     src = stdenv.mkDerivation {
+       name = "${linux.name}-libre-src";
+diff --git a/pkgs/os-specific/linux/kernel/linux-zen.nix b/pkgs/os-specific/linux/kernel/linux-zen.nix
+index 947aa7c19ab3..f4b0f3870f29 100644
+--- a/pkgs/os-specific/linux/kernel/linux-zen.nix
++++ b/pkgs/os-specific/linux/kernel/linux-zen.nix
+@@ -7,6 +7,7 @@ in
+ buildLinux (args // {
+   modDirVersion = "${version}-zen1";
+   inherit version;
++  isZen = true;
+ 
+   src = fetchFromGitHub {
+     owner = "zen-kernel";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 104f8e8d4cb2..2578650f0af5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18008,6 +18008,10 @@ in
+     inherit kernel;
+     inherit (kernel) stdenv; # in particular, use the same compiler by default
+ 
++    # to help determine module compatibility
++    inherit (kernel) isXen isZen isHardened isLibre;
++    inherit (kernel) kernelOlder kernelAtLeast;
++
+     # Obsolete aliases (these packages do not depend on the kernel).
+     inherit (pkgs) odp-dpdk pktgen; # added 2018-05
+ 
+@@ -18271,6 +18275,7 @@ in
+         kernelPatches.hardened.${kernel.meta.branch}
+       ];
+       modDirVersionArg = kernel.modDirVersion + "-hardened";
++      isHardened = true;
+   });
+ 
+   linuxPackages_hardened = recurseIntoAttrs (hardenedLinuxPackagesFor pkgs.linux { });
