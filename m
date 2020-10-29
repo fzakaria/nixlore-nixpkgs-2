@@ -1,32 +1,31 @@
-From: "Nicolai Kellerer" <nicolai@kellerer.me>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.pyqtgraph: Fix tests on darwin
-Date: Thu, 29 Oct 2020 21:05:54 +0000
-Message-ID: <102100.patch.dd56df4211e6@nixpkgs.nixlore.dev>
-In-Reply-To: <102100@nixpkgs.nixlore.dev>
-References: <102100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cshatag: init at 2019-12-03
+Date: Thu, 29 Oct 2020 21:10:56 +0000
+Message-ID: <102102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102100/commits/dd56df4211e6e28b9b2f6916373a978d3c8a88d7
-X-GitHub-Login: nbke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102102
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/python-modules/pyqtgraph/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Silent data corruption paranoia
 
-diff --git a/pkgs/development/python-modules/pyqtgraph/default.nix b/pkgs/development/python-modules/pyqtgraph/default.nix
-index a86fcb59f09a..e56164e4b06e 100644
---- a/pkgs/development/python-modules/pyqtgraph/default.nix
-+++ b/pkgs/development/python-modules/pyqtgraph/default.nix
-@@ -35,7 +35,7 @@ in buildPythonPackage rec {
-   checkPhase = ''
-     export QT_PLUGIN_PATH="${qt5.qtbase.bin}/${qt5.qtbase.qtPluginPrefix}"
-     export QT_QPA_PLATFORM=offscreen
--
-+    export DYLD_FRAMEWORK_PATH=/System/Library/Frameworks
-     export FONTCONFIG_FILE=${fontsConf}
- 
-     # disable 6 tests which try to clone https://github.com/pyqtgraph/test-data
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change (none)
+- [x] Tested execution of all binary files
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102102
+base-commit: 02d0df518ef3bd54cd98a8bb5af9816c6d3b8b33
