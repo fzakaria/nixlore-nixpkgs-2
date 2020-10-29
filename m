@@ -1,32 +1,48 @@
-From: "kode54" <kode54@users.noreply.github.com>
+From: "Christopher Snowhill" <kode54@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode: Fix "Save as Admin" #49643
-Date: Thu, 29 Oct 2020 08:52:22 +0000
-Message-ID: <102010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode: Fix "Save as Admin" #49643
+Date: Thu, 29 Oct 2020 08:52:23 +0000
+Message-ID: <102010.patch.220ef44720fb@nixpkgs.nixlore.dev>
+In-Reply-To: <102010@nixpkgs.nixlore.dev>
+References: <102010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102010/commits/220ef44720fbbbb6f7a7ba13525862eb7c1a1d57
 X-GitHub-Login: kode54
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I decided to fix something that I found was broken, and saw in the relevant issue that a fix was already applied to another package in a similar fashion, but had not made its way to this package yet.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102010
-base-commit: 2eb161072503ac6d319ce6383e353c5225eb87b9
+ pkgs/applications/editors/vscode/generic.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index d0933905bcd1..ee62f9cfce31 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, makeDesktopItem
+ , unzip, libsecret, libXScrnSaver, wrapGAppsHook
+ , gtk2, atomEnv, at-spi2-atk, autoPatchelfHook
+-, systemd, fontconfig, libdbusmenu
++, systemd, fontconfig, libdbusmenu, bash, nodePackages
+ 
+ # Attributes inherit from specific versions
+ , version, src, meta, sourceRoot
+@@ -69,6 +69,16 @@ in
+     dontBuild = true;
+     dontConfigure = true;
+ 
++    patchPhase =
++      if system != "x86_64-darwin" then ''
++        ${nodePackages.asar}/bin/asar extract ./resources/app/node_modules.asar tmp
++        # use Nix(OS) paths
++        sed -i "s|/usr/bin/pkexec|/usr/bin/pkexec', '/run/wrappers/bin/pkexec|" tmp/sudo-prompt/index.js
++        sed -i 's|/bin/bash|${bash}/bin/bash|' tmp/sudo-prompt/index.js
++        ${nodePackages.asar}/bin/asar pack tmp ./resources/app/node_modules.asar
++        rm -rf tmp
++      '' else '''';
++
+     installPhase =
+       if system == "x86_64-darwin" then ''
+         mkdir -p "$out/Applications/${longName}.app" $out/bin
