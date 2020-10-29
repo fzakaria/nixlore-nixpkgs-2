@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux: add flavor metadata
-Date: Thu, 29 Oct 2020 08:31:50 +0000
-Message-ID: <102005.c718477187@nixpkgs.nixlore.dev>
-In-Reply-To: <102005@nixpkgs.nixlore.dev>
-References: <102005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame2016: fix build with Make 4.3
+Date: Thu, 29 Oct 2020 08:32:42 +0000
+Message-ID: <101949.c718477698@nixpkgs.nixlore.dev>
+In-Reply-To: <101949@nixpkgs.nixlore.dev>
+References: <101949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102005#issuecomment-718477187
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101949#issuecomment-718477698
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix-env -f /home/jon/.cache/nixpkgs-review/pr-102005/nixpkgs -qaP --xml --out-path --show-trace --meta
-Nothing changed
-https://github.com/NixOS/nixpkgs/pull/102005
-```
+Thanks a lot for the fix :+1:
