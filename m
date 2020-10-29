@@ -1,42 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geoipupdate: 4.3.0 -> 4.5.0
-Date: Thu, 29 Oct 2020 16:40:04 +0000
-Message-ID: <102074.patch.3e8c98e12801@nixpkgs.nixlore.dev>
-In-Reply-To: <102074@nixpkgs.nixlore.dev>
-References: <102074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mozwire: 0.5.2 -> 0.7.0
+Date: Thu, 29 Oct 2020 16:50:04 +0000
+Message-ID: <102075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102074/commits/3e8c98e128012fc5b756ab311d7c40145e01391f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102075
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/geoipupdate/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/geoipupdate/default.nix b/pkgs/applications/misc/geoipupdate/default.nix
-index ee6ed27ddda8..1f2c275b13d1 100644
---- a/pkgs/applications/misc/geoipupdate/default.nix
-+++ b/pkgs/applications/misc/geoipupdate/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "geoipupdate";
--  version = "4.3.0";
-+  version = "4.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "maxmind";
-     repo = "geoipupdate";
-     rev = "v${version}";
--    sha256 = "08h14bf4z2gx9sy34jpi2pvxv3i8g9ypl222hzdjsp2ixhl0jia9";
-+    sha256 = "0lhz7i4lprsik3s41y19vphsyc29vz6cbxikmvkmy6xjn40khjfr";
-   };
- 
--  vendorSha256 = "0q4byhvs1c1xm4qjvs2vyf98vdv121qn0z51arcf7k4ayrys5xcx";
-+  vendorSha256 = "1f858k8cl0dgiw124jv0p9jhi9aqxnc3nmc7hksw70fla2nzjrv0";
- 
-   doCheck = false;
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102075
+base-commit: 85eb1b58d32f087211e6d4ca134facf1e0c7d8f6
