@@ -1,31 +1,41 @@
-From: =?utf-8?q?Simon_=C5=BDlender?= <pub.git@zlender.si>
+From: "krolokis-0xdf3" <krolokis-0xdf3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: change szlend email
-Date: Thu, 29 Oct 2020 15:34:41 +0000
-Message-ID: <102062.patch.afcbed0f66a4@nixpkgs.nixlore.dev>
-In-Reply-To: <102062@nixpkgs.nixlore.dev>
-References: <102062@nixpkgs.nixlore.dev>
+Subject: Add gdk-pixbuf support to libavif
+Date: Thu, 29 Oct 2020 15:35:43 +0000
+Message-ID: <102063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102062/commits/afcbed0f66a402eab5c09961c190912f3b0d434f
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102063
+X-GitHub-Login: krolokis-0xdf3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Describe the bug**
+libavif should be configure to build the gdk-pixbuf module
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 119e4594b160..4b77ffca8846 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8364,7 +8364,7 @@
-     name = "Szczyp";
-   };
-   szlend = {
--    email = "pub+nix@zlender.si";
-+    email = "pub.nix@zlender.si";
-     github = "szlend";
-     githubId = 7301807;
-     name = "Simon Žlender";
+**To Reproduce**
+Steps to reproduce the behavior:
+1. gtk applications don't support the AVIF format
+
+**Expected behavior**
+Open avif files with eog or generate thumbnails in Nautilus
+
+**Additional context**
+- [Upstream bug report](https://github.com/AOMediaCodec/libavif/pull/182)
+
+**Notify maintainers**
+@mkg20001
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/102063
