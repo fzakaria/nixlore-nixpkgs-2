@@ -1,39 +1,38 @@
-From: "Taneb" <Taneb@users.noreply.github.com>
+From: "Nathan van Doorn" <nvd1234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Set DynamicUser=true for hoogle
-Date: Thu, 29 Oct 2020 17:08:13 +0000
-Message-ID: <102076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/services/hoogle use DynamicUser instead of nobody
+Date: Thu, 29 Oct 2020 17:08:14 +0000
+Message-ID: <102076.patch.12c3e0a46554@nixpkgs.nixlore.dev>
+In-Reply-To: <102076@nixpkgs.nixlore.dev>
+References: <102076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102076/commits/12c3e0a4655418cf0cbd53fd0e00b9f9a664fd40
 X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
 I've also removed PrivateTmp = true because this is implied by dynamic user.
 
 I've left ProtectHome = true because I believe this is stronger than
 ProtectHome = "read-only" which DynamicUser implies.
-
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/issues/55370
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102076
-base-commit: 54756aea9758d4ecd271e377ce16a8b11ccb9554
+ nixos/modules/services/development/hoogle.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/development/hoogle.nix b/nixos/modules/services/development/hoogle.nix
+index 1a98f005602a..cbf13f027de2 100644
+--- a/nixos/modules/services/development/hoogle.nix
++++ b/nixos/modules/services/development/hoogle.nix
+@@ -61,10 +61,8 @@ in {
+         Restart = "always";
+         ExecStart = ''${hoogleEnv}/bin/hoogle server --local --port ${toString cfg.port} --home ${cfg.home}'';
+ 
+-        User = "nobody";
+-        Group = "nogroup";
++        DynamicUser = true;
+ 
+-        PrivateTmp = true;
+         ProtectHome = true;
+ 
+         RuntimeDirectory = "hoogle";
