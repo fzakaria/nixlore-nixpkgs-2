@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero-gui: fixup of 7a498ab
-Date: Thu, 29 Oct 2020 09:07:34 +0000
-Message-ID: <102004.merged.1603962454@nixpkgs.nixlore.dev>
-In-Reply-To: <102004@nixpkgs.nixlore.dev>
-References: <102004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] hidapi: 0.9.0 -> 0.10.0
+Date: Thu, 29 Oct 2020 09:07:56 +0000
+Message-ID: <101934.c718511300@nixpkgs.nixlore.dev>
+In-Reply-To: <101934@nixpkgs.nixlore.dev>
+References: <101934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102004
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101934#issuecomment-718511300
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0627e5b5ba0bf4f0a80db142c04dc6db8f01bce.
+> I only see the python bindings update.
+
+Sorry about that, I dropped that commit by accident while rebasing. It's back now.
