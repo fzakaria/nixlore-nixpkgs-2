@@ -1,123 +1,19 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "addict3d" <addict3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.toolz: 0.10.0 -> 0.11.1
-Date: Thu, 29 Oct 2020 13:59:59 +0000
-Message-ID: <101363.c718771850@nixpkgs.nixlore.dev>
-In-Reply-To: <101363@nixpkgs.nixlore.dev>
-References: <101363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.diagrams: init at 0.17.0
+Date: Thu, 29 Oct 2020 15:23:05 +0000
+Message-ID: <101533.c718826202@nixpkgs.nixlore.dev>
+In-Reply-To: <101533@nixpkgs.nixlore.dev>
+References: <101533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101363#issuecomment-718771850
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101533#issuecomment-718826202
+X-GitHub-Login: addict3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 101363` [1](https://github.com/Mic92/nixpkgs-review)
+Here is my attempt to package this from the upstream GitHub instead of the pypi tarball. Currently this produces an empty python module. I'm not (yet) familiar with python packaging to understand what is happening.
 
-  1 package marked as broken and skipped:
+https://github.com/addict3d/nixpkgs/tree/add-python-diagrams-from-github
 
-- python37Packages.rl-coach
-
-  5 packages failed to build:
-
-- python27Packages.strategies
-- python27Packages.toolz
-- python37Packages.intake
-- python37Packages.sunpy
-- python38Packages.sunpy
-
-  93 packages built:
-
-- electron-cash
-- electrum
-- eliot-tree
-- hwi (python38Packages.hwi)
-- keepkey_agent (python38Packages.keepkey_agent)
-- python37Packages.altair
-- python37Packages.aplpy
-- python37Packages.atomman
-- python37Packages.batchgenerators
-- python37Packages.caffe
-- python37Packages.clifford
-- python37Packages.cytoolz
-- python37Packages.dask
-- python37Packages.dask-gateway
-- python37Packages.dask-glm
-- python37Packages.dask-image
-- python37Packages.dask-jobqueue
-- python37Packages.dask-ml
-- python37Packages.dask-mpi
-- python37Packages.dask-xgboost
-- python37Packages.datashader
-- python37Packages.diofant
-- python37Packages.distributed
-- python37Packages.eth-utils
-- python37Packages.glymur
-- python37Packages.hwi
-- python37Packages.ibis-framework
-- python37Packages.image-match
-- python37Packages.imagecorruptions
-- python37Packages.imgaug
-- python37Packages.keepkey
-- python37Packages.keepkey_agent
-- python37Packages.mask-rcnn
-- python37Packages.partd
-- python37Packages.pims
-- python37Packages.pyfftw
-- python37Packages.rlp
-- python37Packages.scikitimage
-- python37Packages.sparse
-- python37Packages.spectral-cube
-- python37Packages.strategies
-- python37Packages.streamz
-- python37Packages.stumpy
-- python37Packages.stytra
-- python37Packages.tensorly
-- python37Packages.textacy
-- python37Packages.toolz
-- python37Packages.trezor
-- python37Packages.trezor_agent
-- python38Packages.altair
-- python38Packages.aplpy
-- python38Packages.atomman
-- python38Packages.batchgenerators
-- python38Packages.caffe
-- python38Packages.clifford
-- python38Packages.cytoolz
-- python38Packages.dask
-- python38Packages.dask-gateway
-- python38Packages.dask-glm
-- python38Packages.dask-image
-- python38Packages.dask-jobqueue
-- python38Packages.dask-ml
-- python38Packages.dask-mpi
-- python38Packages.dask-xgboost
-- python38Packages.datashader
-- python38Packages.diofant
-- python38Packages.distributed
-- python38Packages.eth-utils
-- python38Packages.glymur
-- python38Packages.image-match
-- python38Packages.imagecorruptions
-- python38Packages.imgaug
-- python38Packages.intake
-- python38Packages.keepkey
-- python38Packages.mask-rcnn
-- python38Packages.partd
-- python38Packages.pims
-- python38Packages.pyfftw
-- python38Packages.rlp
-- python38Packages.scikitimage
-- python38Packages.sparse
-- python38Packages.spectral-cube
-- python38Packages.strategies
-- python38Packages.streamz
-- python38Packages.stumpy
-- python38Packages.stytra
-- python38Packages.tensorly
-- python38Packages.textacy
-- python38Packages.toolz
-- python38Packages.trezor
-- trezor_agent (python38Packages.trezor_agent)
-- streamlit
-- update-python-libraries
+It appears that the library code is generated correctly and the tests all pass, but getting the library working is important.
