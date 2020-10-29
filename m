@@ -1,36 +1,40 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "Sergey Lukjanov" <me@slukjanov.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blackbox-exporter: 0.17.0 -> 0.18.0
-Date: Thu, 29 Oct 2020 20:00:40 +0000
-Message-ID: <102094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blackbox-exporter: 0.17.0 -> 0.18.0
+Date: Thu, 29 Oct 2020 20:00:41 +0000
+Message-ID: <102094.patch.4e3da4adc82f@nixpkgs.nixlore.dev>
+In-Reply-To: <102094@nixpkgs.nixlore.dev>
+References: <102094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102094/commits/4e3da4adc82fec01e75fdbd0f9a94b547b7a5692
 X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/prometheus/blackbox_exporter/releases/tag/v0.18.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/102094)
+ pkgs/servers/monitoring/prometheus/blackbox-exporter.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/102094
-base-commit: eaa64c3e7db0e81a7241bc4ebc4d73c4a92cc46a
+diff --git a/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix b/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
+index 45d70d47d6e8..e1fd31c3202f 100644
+--- a/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/blackbox-exporter.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   pname = "blackbox_exporter";
+-  version = "0.17.0";
++  version = "0.18.0";
+   rev = version;
+ 
+   goPackagePath = "github.com/prometheus/blackbox_exporter";
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     rev = "v${version}";
+     owner = "prometheus";
+     repo = "blackbox_exporter";
+-    sha256 = "00ganz6wfwyb9avkp2fr4bwpzvfiffsmpgndl8zp80bk7m1b3mnz";
++    sha256 = "1h4s0ww1drh14slrj9m7mx224qx9c6hyjav8sj959r75902i9491";
+   };
+ 
+   # dns-lookup is performed for the tests
