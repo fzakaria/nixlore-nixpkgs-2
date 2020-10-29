@@ -1,38 +1,48 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel-kazel: 0.1.1 -> 0.1.2
-Date: Thu, 29 Oct 2020 09:08:52 +0000
-Message-ID: <102012.patch.d55feede21ac@nixpkgs.nixlore.dev>
-In-Reply-To: <102012@nixpkgs.nixlore.dev>
-References: <102012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] promscale: 0.1.0 -> 0.1.1
+Date: Thu, 29 Oct 2020 09:11:24 +0000
+Message-ID: <102013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102012/commits/d55feede21ac95817ab229467044e061b0146f42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102013
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/bazel-kazel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/bazel-kazel/default.nix b/pkgs/development/tools/bazel-kazel/default.nix
-index 20b17de0c211..516ad2a64a09 100644
---- a/pkgs/development/tools/bazel-kazel/default.nix
-+++ b/pkgs/development/tools/bazel-kazel/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "bazel-kazel";
--  version = "0.1.1";
-+  version = "0.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = "repo-infra";
-     rev = "v${version}";
--    sha256 = "0d59kf0y12sa1bki7gzcb2nzppwj3gxlv133bsnl9gc8vx1d8ldg";
-+    sha256 = "1fn6ppyjgg3v80n9rc9712xms5yq3xkkd95zyd64l5gh9mshjn86";
-   };
- 
-   vendorSha256 = "1pzkjh4n9ai8yqi98bkdhicjdr2l8j3fckl5n90c2gdcwqyxvgkf";
+Changelog:
+ - Add QueryRow to our connection interface
+ - Add SQL API for managing metric compression setting
+ - Add code documentation for query/read path of the connector
+ - Adds support for checking pg version on startup
+ - BUGFIX reset pendingBuffer epoch when we're done
+ - Epoch-Based cache validation
+ - First pass documenting the write path
+ - Fix bug with deletion of metric name labels.
+ - Fix erroneous PromQL query in end-to-end tests
+ - Fix error reporting to prevent panic
+ - Fix golden file tests
+ - Fix logging output to match rest of the project
+ - Fix views on Vanilla PG and add tests
+ - Make example docker-compose clearer (#305)
+ - Mask password while printing config
+ - Prepare for the 0.1.1 release
+ - Prepare for the next development cycle
+ - REFACTOR rearrange mocks
+ - REFACTOR switch TestPGXInserterInsertData to the new mock
+ - REFACTOR switch TestPGXInserterInsertSeries to the new mock
+ - Start a pgmodel Readme
+
+Source: https://github.com/timescale/promscale/releases/tag/0.1.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102013
+base-commit: c0627e5b5ba0bf4f0a80db142c04dc6db8f01bce
