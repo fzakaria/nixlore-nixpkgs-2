@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dstask: 0.22 -> 0.23
-Date: Thu, 29 Oct 2020 13:50:14 +0000
-Message-ID: <102047.patch.89507db3bc2c@nixpkgs.nixlore.dev>
-In-Reply-To: <102047@nixpkgs.nixlore.dev>
-References: <102047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elf-dissector: init at unstable-2020-11-14
+Date: Thu, 29 Oct 2020 13:53:40 +0000
+Message-ID: <102048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102047/commits/89507db3bc2c607a6de5792f1399cf546f1a78a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102048
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/dstask/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/dstask/default.nix b/pkgs/applications/misc/dstask/default.nix
-index c9b3e2dd8983..0eeb0d9cab6e 100644
---- a/pkgs/applications/misc/dstask/default.nix
-+++ b/pkgs/applications/misc/dstask/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "dstask";
--  version = "0.22";
-+  version = "0.23";
- 
-   src = fetchFromGitHub {
-     owner = "naggie";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0vwkar827ncwmva091q37gq8fvs9jz1765zdxrcvhczlj5a0qdgi";
-+    sha256 = "15hr0ivwvm2lzpi8l5y5a3hya3i7r85pxna961m24gd4f8gs4cjl";
-   };
- 
-   # Set vendorSha256 to null because dstask vendors its dependencies (meaning
+Nice tool for inspecting binaries and finding linking problems. Feels like an internal tool for KDE development, but useful to us.
+
+https://invent.kde.org/sdk/elf-dissector
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102048
+base-commit: 0d7a65bfa05c7b619980c4999fc8d296c228010d
