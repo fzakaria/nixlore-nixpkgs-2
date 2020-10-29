@@ -1,27 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] julia: init at 1.5
-Date: Thu, 29 Oct 2020 16:21:50 +0000
-Message-ID: <101933.c718865493@nixpkgs.nixlore.dev>
-In-Reply-To: <101933@nixpkgs.nixlore.dev>
-References: <101933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fasmg: init at j27m
+Date: Thu, 29 Oct 2020 16:34:49 +0000
+Message-ID: <101868.c718873607@nixpkgs.nixlore.dev>
+In-Reply-To: <101868@nixpkgs.nixlore.dev>
+References: <101868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101933#issuecomment-718865493
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101868#issuecomment-718873607
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have to admit that I do not really know how to get all the other tests done locally before issuing a pull request.
+Result of `nixpkgs-review pr 101868` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-What tests?
+  1 package built:
 
-> My pull request also works for me locally and I get a working binary from my pull request.
-
-So how do we explain [@SuperSandro2000's results](https://github.com/NixOS/nixpkgs/pull/101933#issuecomment-718037705) saying it won't build for them?
-
-> I then tried to compile #98043 and that compiles for me locally.
-
-So You say it compiles for you but then again someone else says my PR won't compile for them: https://github.com/NixOS/nixpkgs/pull/98043#issuecomment-717624363
-
-How do you test your builds? Do you do a checkout of the PR? Do you use `nixpkgs-review` (It's the best way to do it)?
+- fasmg
