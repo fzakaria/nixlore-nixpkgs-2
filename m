@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.curly:_unstable-2019-11-14_?= =?utf-8?q?=E2=86=92_0.2.0?=
-Date: Thu, 29 Oct 2020 20:25:53 +0000
-Message-ID: <102081.c719001249@nixpkgs.nixlore.dev>
-In-Reply-To: <102081@nixpkgs.nixlore.dev>
-References: <102081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackbox-exporter: 0.17.0 -> 0.18.0
+Date: Thu, 29 Oct 2020 20:59:43 +0000
+Message-ID: <102094.c719018809@nixpkgs.nixlore.dev>
+In-Reply-To: <102094@nixpkgs.nixlore.dev>
+References: <102094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102081#issuecomment-719001249
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102094#issuecomment-719018809
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build dune-release
+@SuperSandro2000 thx, good catch, pushed the wrong rev
