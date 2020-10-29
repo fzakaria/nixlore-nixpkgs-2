@@ -1,65 +1,31 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elf-dissector: init at unstable-2020-11-14
-Date: Thu, 29 Oct 2020 13:53:41 +0000
-Message-ID: <102048.patch.7add37fa8d1c@nixpkgs.nixlore.dev>
-In-Reply-To: <102048@nixpkgs.nixlore.dev>
-References: <102048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] WIP: implementation of cr16 cross-compile
+Date: Thu, 29 Oct 2020 13:58:11 +0000
+Message-ID: <102049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102048/commits/7add37fa8d1cac848ec6f29f059b321e843cdedc
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102049
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/elf-dissector/default.nix            | 26 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/applications/misc/elf-dissector/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/elf-dissector/default.nix b/pkgs/applications/misc/elf-dissector/default.nix
-new file mode 100644
-index 000000000000..36ceb49d5c4b
---- /dev/null
-+++ b/pkgs/applications/misc/elf-dissector/default.nix
-@@ -0,0 +1,26 @@
-+{ mkDerivation, fetchgit, lib, cmake, extra-cmake-modules, kitemmodels
-+, libiberty, libelf, libdwarf, libopcodes }:
-+
-+mkDerivation rec {
-+  pname = "elf-dissector";
-+  version = "unstable-2020-11-14";
-+
-+  src = fetchgit {
-+    url = "https://invent.kde.org/sdk/elf-dissector.git";
-+    rev = "d1700e76e3f60aff0a2a9fb63bc001251d2be522";
-+    sha256 = "1h1xr3ag1sbf005drcx8g8dc5mk7fb2ybs73swrld7clcawhxnk8";
-+  };
-+
-+  nativeBuildInputs = [ cmake extra-cmake-modules ];
-+
-+  buildInputs = [ kitemmodels libiberty libelf libdwarf libopcodes ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    homepage = "https://invent.kde.org/sdk/elf-dissector";
-+    description = "Tools for inspecting, analyzing and optimizing ELF files";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ ehmry ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3379bd8fe434..3155fe8836ec 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20494,6 +20494,8 @@ in
- 
-   elementary-planner = callPackage ../applications/office/elementary-planner { };
- 
-+  elf-dissector = libsForQt5.callPackage ../applications/misc/elf-dissector { };
-+
-   elinks = callPackage ../applications/networking/browsers/elinks { };
- 
-   elvis = callPackage ../applications/editors/elvis { };
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102049
+base-commit: 50d12a5794b9019e4460d1ed3fec19a20c198f1b
