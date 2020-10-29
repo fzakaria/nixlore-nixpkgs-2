@@ -1,39 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "braunse" <braunse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] charliecloud: 0.19 -> 0.20
-Date: Thu, 29 Oct 2020 11:08:31 +0000
-Message-ID: <102024.patch.b62fcb2f049b@nixpkgs.nixlore.dev>
-In-Reply-To: <102024@nixpkgs.nixlore.dev>
-References: <102024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rmlint: Use Python3 sphinx for docs
+Date: Thu, 29 Oct 2020 11:10:39 +0000
+Message-ID: <102025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102024/commits/b62fcb2f049b81693b5a3543c97e6a1aa7b2e91a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102025
+X-GitHub-Login: braunse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/charliecloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Eliminates a python2 dependency.
 
-diff --git a/pkgs/applications/virtualization/charliecloud/default.nix b/pkgs/applications/virtualization/charliecloud/default.nix
-index a7e8260765fe..d6cbc25d883b 100644
---- a/pkgs/applications/virtualization/charliecloud/default.nix
-+++ b/pkgs/applications/virtualization/charliecloud/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
- 
--  version = "0.19";
-+  version = "0.20";
-   pname = "charliecloud";
- 
-   src = fetchFromGitHub {
-     owner = "hpc";
-     repo = "charliecloud";
-     rev = "v${version}";
--    sha256 = "1rmvm0s1jdpzfg32b3hwsbdkzws7gsy4xq227hmzv3n2dv64svm6";
-+    sha256 = "15ihffwhpjnzgz0ir5vc9la4fwkqj91vmrcsb2r58ikq7h9sk45j";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook makeWrapper ];
+###### Motivation for this change
+
+Using python3 sphinx gets rid of a python2 dependency, see #101964.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Closure size unchanged:
+```
+/nix/store/5m7lxqd2a9wivgard7r839fgylm1ak1w-rmlint-2.10.1          61062360
+/nix/store/9jwrg48l450wmjipw7i6v4igr5ia9lbk-rmlint-2.10.1          61062360
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102025
+base-commit: baca38fd3fa2f4be54a027486ea7483f80f72d35
