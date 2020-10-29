@@ -1,19 +1,33 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gstreamer: needs Xext build input when x11 is enabled
-Date: Thu, 29 Oct 2020 13:08:53 +0000
-Message-ID: <102032.c718741156@nixpkgs.nixlore.dev>
-In-Reply-To: <102032@nixpkgs.nixlore.dev>
-References: <102032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nmapsi4: 0.4.80-20180430 -> 0.5-alpha2
+Date: Thu, 29 Oct 2020 13:11:58 +0000
+Message-ID: <102043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102032#issuecomment-718741156
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102043
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `10.rebuild-linux: 1001-2500` labels
+###### Motivation for this change
 
-@paralin This needs to PR against `staging` because it's a mass rebuild, please rebase it and change the target branch using Github's `Edit` button above.
+The qt frontend to nmap is moving closer to proper qt5 support.
 
-I've built the PR on top of `master`, there it builds fine, so beyond that, this is good to merge (rationale in https://github.com/NixOS/nixpkgs/issues/102023#issuecomment-718732137).
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102043
+base-commit: 7c700c9ff670b5166582078d0782d0ee0dcaf10c
