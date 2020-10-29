@@ -1,27 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freeswitch: 1.10.3 -> 1.10.5
-Date: Tue, 27 Oct 2020 21:36:51 +0000
-Message-ID: <96987.rc513047539@nixpkgs.nixlore.dev>
-In-Reply-To: <96987.rc482709169@nixpkgs.nixlore.dev>
-References: <96987@nixpkgs.nixlore.dev> <96987.rc482709169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balena-cli: init at <Updating>
+Date: Thu, 29 Oct 2020 16:51:35 +0000
+Message-ID: <96961.c718883762@nixpkgs.nixlore.dev>
+In-Reply-To: <96961@nixpkgs.nixlore.dev>
+References: <96961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96987#discussion_r513047539
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96961#issuecomment-718883762
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/sofia-sip/default.nix b/pkgs/development/libraries/sofia-sip/default.nix
-> @@ -1,19 +1,22 @@
-> [...]
->  
-> -  src = fetchurl {
-> -    url = "mirror://sourceforge/sofia-sip/${name}.tar.gz";
-> -    sha256 = "10bwsdfijpbk9ahlfpk94kzdapxiahl9mljpgwghvq1630pbq09b";
-> +  src = fetchFromGitHub {
-> +    owner = "freeswitch";
-> +    repo = pname;
-> +    rev = "f6f29b483e9c31ce8d3e87419ec3deea8679312d"; # upstream does not seem to believe in tags
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/freeswitch/sofia-sip/releases/tag/v1.13.2
+https://discourse.nixos.org/t/call-for-nodepackages-maintainers/9176/27
