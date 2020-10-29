@@ -1,37 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.bids-validator: 1.5.6 -> 1.5.7
-Date: Thu, 29 Oct 2020 07:21:40 +0000
-Message-ID: <102000.patch.714d03f6733e@nixpkgs.nixlore.dev>
-In-Reply-To: <102000@nixpkgs.nixlore.dev>
-References: <102000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdns-recursor: 4.3.5 -> 4.4.0
+Date: Thu, 29 Oct 2020 07:40:08 +0000
+Message-ID: <102001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102000/commits/714d03f6733ebcd7283aaebaab2652d5ae3a36ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102001
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bids-validator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Regular version bump
 
-diff --git a/pkgs/development/python-modules/bids-validator/default.nix b/pkgs/development/python-modules/bids-validator/default.nix
-index f97fffe93f05..b139a88820e6 100644
---- a/pkgs/development/python-modules/bids-validator/default.nix
-+++ b/pkgs/development/python-modules/bids-validator/default.nix
-@@ -4,12 +4,12 @@
- }:
- 
- buildPythonPackage rec {
--  version = "1.5.6";
-+  version = "1.5.7";
-   pname = "bids-validator";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ef9476ded8226c86fe1d6e6b9f380666ada7a0f4ae39bd5afd7eabbbc6979ab7";
-+    sha256 = "624fade609636c64e7829ff072bdf12f93512948a803059b059e5c90df894be2";
-   };
- 
-   # needs packages which are not available in nixpkgs
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via `nixosTests.pdns-recursor` `nixosTests.ncdns`
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102001
+base-commit: df6068e934ad2ea8db02609c335b23ac96c3d286
