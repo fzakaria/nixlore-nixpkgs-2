@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monero: 0.17.1.0 -> 0.17.1.1
-Date: Thu, 29 Oct 2020 09:27:45 +0000
-Message-ID: <101985.c718539278@nixpkgs.nixlore.dev>
-In-Reply-To: <101985@nixpkgs.nixlore.dev>
-References: <101985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archiver: 3.3.2 -> 3.4.0
+Date: Thu, 29 Oct 2020 09:27:47 +0000
+Message-ID: <101989.c718539323@nixpkgs.nixlore.dev>
+In-Reply-To: <101989@nixpkgs.nixlore.dev>
+References: <101989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101985#issuecomment-718539278
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101989#issuecomment-718539323
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to 20.09: 47122ce3f9176c8476106b79bf3890bcbe571f83 b3bf6a410a91d3205fd95e4b78b45af57a2e7852
+Result of `nixpkgs-review pr 101989` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- archiver
