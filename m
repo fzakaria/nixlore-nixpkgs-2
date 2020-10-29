@@ -1,32 +1,55 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] restic-rest-server: 0.9.7 -> 0.10.0
-Date: Thu, 29 Oct 2020 14:43:36 +0000
-Message-ID: <102054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] restic-rest-server: 0.9.7 -> 0.10.0
+Date: Thu, 29 Oct 2020 14:43:37 +0000
+Message-ID: <102054.patch.d152c13b0414@nixpkgs.nixlore.dev>
+In-Reply-To: <102054@nixpkgs.nixlore.dev>
+References: <102054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102054/commits/d152c13b04148f0f9bacbf564b667f7e9d6f4564
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/restic/rest-server/releases/tag/v0.10.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102054
-base-commit: 412c9c883bbba8553f6c5e33cd8e7a985d05bba3
+ pkgs/tools/backup/restic/rest-server.nix | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/backup/restic/rest-server.nix b/pkgs/tools/backup/restic/rest-server.nix
+index 45a4df74b15d..9f2a52d64dcd 100644
+--- a/pkgs/tools/backup/restic/rest-server.nix
++++ b/pkgs/tools/backup/restic/rest-server.nix
+@@ -1,25 +1,20 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "restic-rest-server";
+-  version = "0.9.7";
+-
+-  goPackagePath = "github.com/restic/rest-server";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "restic";
+     repo = "rest-server";
+     rev = "v${version}";
+-    sha256 = "1g47ly1pxwn0znbj3v5j6kqhn66d4wf0d5gjqzig75pzknapv8qj";
++    sha256 = "1msa6mah76zfif5wp0129jjk2jlq5ff38p9p6d241mw45i1xjfy7";
+   };
+ 
+-  buildPhase = ''
+-    cd go/src/${goPackagePath}
+-    go run build.go
+-  '';
++  vendorSha256 = "04w63sx7p0fm9xq0m7xab808az7lgw7i3p8basndszky8kgvxhmg";
+ 
+-  installPhase = ''
+-    install -Dt $out/bin rest-server
++  preCheck = ''
++    substituteInPlace handlers_test.go --replace "TestJoin" "SkipTestJoin"
+   '';
+ 
+   meta = with lib; {
