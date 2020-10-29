@@ -1,15 +1,25 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Set DynamicUser=true for hoogle
-Date: Thu, 29 Oct 2020 19:02:56 +0000
-Message-ID: <102076.c718958809@nixpkgs.nixlore.dev>
-In-Reply-To: <102076@nixpkgs.nixlore.dev>
-References: <102076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unicorn(-emu): 1.0.2-rc4 -> 1.0.2
+Date: Thu, 29 Oct 2020 19:04:14 +0000
+Message-ID: <102085.rc514499242@nixpkgs.nixlore.dev>
+In-Reply-To: <102085.patch.345f1d11d3f8@nixpkgs.nixlore.dev>
+References: <102085@nixpkgs.nixlore.dev> <102085.patch.345f1d11d3f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102076#issuecomment-718958809
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102085#discussion_r514499242
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Once merged we can check `hoogle` off [this list](https://github.com/NixOS/nixpkgs/issues/55370).~~ ignore me...
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1649,7 +1649,9 @@ in
+>    candle = libsForQt5.callPackage ../applications/misc/candle { };
+>  
+>    capstone = callPackage ../development/libraries/capstone { };
+> -  unicorn-emu = callPackage ../development/libraries/unicorn-emu { };
+> +
+> +  unicorn = callPackage ../development/libraries/unicorn { };
+> +  unicorn-emu = unicorn;
+
+Please move that to ``pkgs/top-level/aliases.nix``.
