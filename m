@@ -1,10 +1,12 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wayland: make reproducible
-Date: Thu, 29 Oct 2020 12:23:28 +0000
-Message-ID: <102038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wayland: make reproducible
+Date: Thu, 29 Oct 2020 12:23:29 +0000
+Message-ID: <102038.patch.dfe75b97ca68@nixpkgs.nixlore.dev>
+In-Reply-To: <102038@nixpkgs.nixlore.dev>
+References: <102038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102038/commits/dfe75b97ca68ddc4a6e5eb000904ecd53432c1fe
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Upstream MR:
 https://gitlab.freedesktop.org/wayland/wayland/-/merge_requests/93
-
-I’m the one responsible for making this package non-reproducible in the first place, since I enabled the documentation in #92128.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102038
-base-commit: e5b345c09d0cfaa11c27125801e4dab7cea493de
+ pkgs/development/libraries/wayland/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
+index 1821d7a72374..cd84495d870a 100644
+--- a/pkgs/development/libraries/wayland/default.nix
++++ b/pkgs/development/libraries/wayland/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, meson, pkgconfig, ninja
++{ lib, stdenv, fetchurl, fetchpatch, meson, pkgconfig, ninja
+ , libffi, libxml2, wayland
+ , expat ? null # Build wayland-scanner (currently cannot be disabled as of 1.7.0)
+ , withDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform
+@@ -20,6 +20,14 @@ in stdenv.mkDerivation rec {
+     sha256 = "0k995rn96xkplrapz5k648j651wc43kq817xk1x8280h16gsfxa6";
+   };
+ 
++  patches = [
++    # Fix documentation to be reproducible.
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/wayland/wayland/-/commit/e53e0edf0f892670f3e8c5dd527b3bb22335d32d.patch";
++      sha256 = "15sbhi86m9k72lsj56p7zr20ph2b0y4svl639snsbafn2ir1zdb2";
++    })
++  ];
++
+   outputs = [ "out" ] ++ lib.optionals withDocumentation [ "doc" "man" ];
+   separateDebugInfo = true;
+ 
