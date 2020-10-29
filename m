@@ -1,41 +1,19 @@
-From: "krolokis-0xdf3" <krolokis-0xdf3@users.noreply.github.com>
+From: "braunse" <braunse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add gdk-pixbuf support to libavif
-Date: Thu, 29 Oct 2020 15:35:43 +0000
-Message-ID: <102063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogs: 0.11.91 -> 0.12.3
+Date: Thu, 29 Oct 2020 15:37:45 +0000
+Message-ID: <102061.c718836112@nixpkgs.nixlore.dev>
+In-Reply-To: <102061@nixpkgs.nixlore.dev>
+References: <102061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102063
-X-GitHub-Login: krolokis-0xdf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102061#issuecomment-718836112
+X-GitHub-Login: braunse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-libavif should be configure to build the gdk-pixbuf module
+Result of `nixpkgs-review pr 102061` [1](https://github.com/Mic92/nixpkgs-review)
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. gtk applications don't support the AVIF format
+  1 package built:
 
-**Expected behavior**
-Open avif files with eog or generate thumbnails in Nautilus
-
-**Additional context**
-- [Upstream bug report](https://github.com/AOMediaCodec/libavif/pull/182)
-
-**Notify maintainers**
-@mkg20001
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/102063
+- gogs
