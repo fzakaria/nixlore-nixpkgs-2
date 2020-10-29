@@ -1,10 +1,12 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] groff: set "operating system" for mdoc pages
-Date: Thu, 29 Oct 2020 11:26:08 +0000
-Message-ID: <102029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] groff: set "operating system" for mdoc pages
+Date: Thu, 29 Oct 2020 11:26:09 +0000
+Message-ID: <102029.patch.2c6744ce7b2b@nixpkgs.nixlore.dev>
+In-Reply-To: <102029@nixpkgs.nixlore.dev>
+References: <102029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102029/commits/2c6744ce7b2b0c654b4e7f0f5bc932589f6556cd
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,23 +29,18 @@ called "operating-system", but I think it makes more sense to say
 "Nixpkgs" than "NixOS" or something, because packages from Nixpkgs can
 run on lots of operating systems, and the important thing is that the
 package is from Nixpkgs.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102029
-base-commit: 0b32140b34485eaa03a68e51b9d5aebc6bcce1fa
+ pkgs/tools/text/groff/site.tmac | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/tools/text/groff/site.tmac b/pkgs/tools/text/groff/site.tmac
+index 8ef1040ca4a0..776a7abb1da7 100644
+--- a/pkgs/tools/text/groff/site.tmac
++++ b/pkgs/tools/text/groff/site.tmac
+@@ -14,3 +14,6 @@
+ .  if '\V[GROFF_SGR]'' \
+ .    output x X tty: sgr 0
+ .\}
++.
++.ds doc-default-operating-system Nixpkgs
++.ds doc-volume-operating-system Nixpkgs
