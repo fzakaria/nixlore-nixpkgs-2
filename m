@@ -1,18 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-timeout: 1.3.3 -> 1.4.2
-Date: Thu, 29 Oct 2020 19:39:07 +0000
-Message-ID: <97621.c718977323@nixpkgs.nixlore.dev>
-In-Reply-To: <97621@nixpkgs.nixlore.dev>
-References: <97621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Julia: reinit at latest
+Date: Thu, 29 Oct 2020 20:59:59 +0000
+Message-ID: <98043.c719018951@nixpkgs.nixlore.dev>
+In-Reply-To: <98043@nixpkgs.nixlore.dev>
+References: <98043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97621#issuecomment-718977323
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98043#issuecomment-719018951
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-was able to build dask locally with doign:
-```
-nix-build -A python3Packages.dask --cores 4
-```
+> I followed the basic setup instructions for cachix and then did a
+> 
+> ```
+> nix-build . -A julia.buildInputs | cachix push r-burns
+> ```
+> 
+> I haven't used cachix before but hopefully I did that right and it can be of some assistance
+
+Luckily that product is excellently built (:green_heart: `@domenkozar` ) and I think you did it correctly, so thanks for effort. However I can't verify I got your llvm build. Unfortunately even if it would have worked I don't know how would I go about and fix the issue described in @matklad's comment. I'm also not as motivated as (I think) you are or as I was a while ago.. Sorry.
