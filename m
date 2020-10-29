@@ -1,37 +1,31 @@
 From: "Shawn Dooley" <shawn@shawndooley.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fldigi: 4.1.14 -> 4.1.15
-Date: Thu, 29 Oct 2020 20:04:53 +0000
-Message-ID: <102097.patch.8d936595b892@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fldigi: 4.1.14 -> 4.1.15 Corrected hash format
+Date: Thu, 29 Oct 2020 20:04:54 +0000
+Message-ID: <102097.patch.8975bd93b75c@nixpkgs.nixlore.dev>
 In-Reply-To: <102097@nixpkgs.nixlore.dev>
 References: <102097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102097/commits/8d936595b892cebc6ad66c542359ff356b21e57c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102097/commits/8975bd93b75c865c525ede2bce3c39af9146fffb
 X-GitHub-Login: shawndooley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/fldigi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/radio/fldigi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/radio/fldigi/default.nix b/pkgs/applications/radio/fldigi/default.nix
-index af93b7ee65d6..97a8369468da 100644
+index 97a8369468da..3811c8fd6f26 100644
 --- a/pkgs/applications/radio/fldigi/default.nix
 +++ b/pkgs/applications/radio/fldigi/default.nix
-@@ -2,12 +2,12 @@
-   libsamplerate, libpulseaudio, libXinerama, gettext, pkgconfig, alsaLib }:
- 
- stdenv.mkDerivation rec {
--  version = "4.1.14";
-+  version = "4.1.15";
-   pname = "fldigi";
+@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
      url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "0hr6xbv01xf7z4r2jxxhn8xjdmca2198q4m9glh4877dllvfq6xj";
-+    sha256 = "260a61be714d9a7274adb78a822f210a589f4c344d5444c5f2cbbcd7c466ebbb";
+-    sha256 = "260a61be714d9a7274adb78a822f210a589f4c344d5444c5f2cbbcd7c466ebbb";
++    sha256 = "1fzbcv2dgg6byb2l8m2d6i69yn0a44pq52mpmms756jdf6z622i6";
    };
  
    buildInputs = [ libXinerama gettext hamlib fltk14 libjpeg libpng portaudio
