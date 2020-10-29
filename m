@@ -1,34 +1,38 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg-full: patch for libsrt deprecated API
-Date: Thu, 29 Oct 2020 05:29:14 +0000
-Message-ID: <101994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg-full: patch for libsrt deprecated API
+Date: Thu, 29 Oct 2020 05:29:15 +0000
+Message-ID: <101994.patch.88848095a5f6@nixpkgs.nixlore.dev>
+In-Reply-To: <101994@nixpkgs.nixlore.dev>
+References: <101994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101994/commits/88848095a5f6c24e8b2dd71285655d85561a66a9
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ffmpeg uses functionality which has been removed from libsrt. This makes
-things build again by taking a commit from master.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/101994
-base-commit: 8305cce21076ad95c9cd8af42f94a2f774279103
+ pkgs/development/libraries/ffmpeg-full/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
+index c23fb87f2fae..df7043cd44ed 100644
+--- a/pkgs/development/libraries/ffmpeg-full/default.nix
++++ b/pkgs/development/libraries/ffmpeg-full/default.nix
+@@ -244,6 +244,15 @@ stdenv.mkDerivation rec {
+   pname = "ffmpeg-full";
+   inherit (ffmpeg) src version;
+ 
++  # this should go away in the next release
++  patches = [
++    (fetchpatch {
++      url = "https://git.videolan.org/?p=ffmpeg.git;a=patch;h=7c59e1b0f285cd7c7b35fcd71f49c5fd52cf9315";
++      sha256 = "sha256-dqpmpDFETTuWHWolMoLaubU4BeDEuQaBNA0wmzL1f8o=";
++      name = "fix_libsrt.patch";
++    })
++  ];
++
+   prePatch = ''
+     patchShebangs .
+   '' + stdenv.lib.optionalString stdenv.isDarwin ''
