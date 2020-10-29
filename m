@@ -1,19 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gallery-dl: 1.15.1 -> 1.15.2
-Date: Thu, 29 Oct 2020 01:16:29 +0000
-Message-ID: <101977.c718298209@nixpkgs.nixlore.dev>
-In-Reply-To: <101977@nixpkgs.nixlore.dev>
-References: <101977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-loki: 1.6.1 -> 2.0.0
+Date: Thu, 29 Oct 2020 01:16:31 +0000
+Message-ID: <101986.c718298219@nixpkgs.nixlore.dev>
+In-Reply-To: <101986@nixpkgs.nixlore.dev>
+References: <101986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101977#issuecomment-718298209
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101986#issuecomment-718298219
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 101977` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+All errors about something network related not working on Darwin. The tests cannot bind to 127.0.0.1:0 (random port) and cannot lookup `localhost`. :disappointed: 
 
-  1 package built:
 
-- gallery-dl
+```
+=== RUN   TestPromtail
+    promtail_test.go:92: error creating promtail listen tcp: lookup localhost: no such host
+    promtail_test.go:79: Failed to start web server to receive logs: listen tcp: lookup localhost: no such host
+--- FAIL: TestPromtail (0.00s)
+```
+
+```
+--- FAIL: TestClient_Handle (0.00s)
+    --- FAIL: TestClient_Handle/batch_log_entries_together_until_the_batch_size_is_reached (0.00s)
+panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted [recovered]
+	panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
+```
+
+```
+=== RUN   TestPushTarget
+    pushtarget_test.go:37: 
+        	Error Trace:	pushtarget_test.go:37
+        	Error:      	Received unexpected error:
+        	            	listen tcp 127.0.0.1:0: bind: operation not permitted
+        	Test:       	TestPushTarget
+--- FAIL: TestPushTarget (0.00s)
+```
