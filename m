@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlangR23: 23.1 -> 23.1.1
-Date: Fri, 30 Oct 2020 10:03:47 +0000
-Message-ID: <102135.c719460537@nixpkgs.nixlore.dev>
-In-Reply-To: <102135@nixpkgs.nixlore.dev>
-References: <102135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cshatag: init at 2019-12-03
+Date: Fri, 30 Oct 2020 10:09:43 +0000
+Message-ID: <102102.rc514990946@nixpkgs.nixlore.dev>
+In-Reply-To: <102102.rc514981359@nixpkgs.nixlore.dev>
+References: <102102@nixpkgs.nixlore.dev> <102102.rc514981359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102135#issuecomment-719460537
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102102#discussion_r514990946
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102135` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/cshatag/default.nix b/pkgs/os-specific/linux/cshatag/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    make install $makeFlags
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A tool to detect silent data corruption";
+> +    homepage = "https://github.com/rfjakob/cshatag";
+> +    license = licenses.mit;
+> +    platform = platforms.linux;
 
-  1 package built:
-
-- erlangR23
+Thank you, I always seem to make this typo.
