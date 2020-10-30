@@ -1,16 +1,16 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stage-1: modprobe ext{2,3,4} before resizing (so resizing takes less than 45 minutes)
-Date: Fri, 30 Oct 2020 16:24:31 +0000
-Message-ID: <102171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stage-1: modprobe ext{2,3,4} before resizing
+Date: Fri, 30 Oct 2020 16:24:32 +0000
+Message-ID: <102171.patch.ece5c0f30425@nixpkgs.nixlore.dev>
+In-Reply-To: <102171@nixpkgs.nixlore.dev>
+References: <102171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102171/commits/ece5c0f30425c09ec5d531c808031db69e28b4cf
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-##### Motivation for this change
 
 I noticed booting a system with an ext4 root which expanded to 5T took
 quite a long time (12 minutes in some cases, 43(!) in others.)
@@ -26,6 +26,7 @@ but when I ran resize2fs on a disk with the identical content growing
 to the identical target size, it would only take about 30 seconds. I
 looked at what happened between those two steps in the fast case with
 strace and found:
+
 ```
    235	getrusage(RUSAGE_SELF, {ru_utime={tv_sec=0, tv_usec=1795}, ru_stime={tv_sec=0, tv_usec=3590}, ...}) = 0
    236	write(1, "zero_high_bits_in_metadata: Memo"..., 84zero_high_bits_in_metadata: Memory used: 132k/0k (72k/61k), time:  0.00/ 0.00/ 0.00
@@ -48,8 +49,10 @@ strace and found:
    253	write(1, "fix_uninit_block_bitmaps 2: Memo"..., 88fix_uninit_block_bitmaps 2: Memory used: 396k/2504k (305k/92k), time:  0.46/ 0.46/ 0.00
    254	) = 88
 ```
+
 In particular the access to /sys/fs seemed interesting. Looking
 at the source of resize2fs:
+
 ```
 [root@ip-172-31-22-182:~/e2fsprogs-1.45.5]# rg -B2 -A1 /sys/fs/ext4/features/lazy_itable_init .
 ./resize/resize2fs.c
@@ -58,12 +61,14 @@ at the source of resize2fs:
 925:	     access("/sys/fs/ext4/features/lazy_itable_init", F_OK) == 0))
 926-		lazy_itable_init = 1;
 ```
+
 I confirmed /sys is mounted, and then found a bug suggesting the
 ext4 module is maybe not loaded:
 https://bugzilla.redhat.com/show_bug.cgi?id=1071909
 
 My home server doesn't have ext4 loaded and had 3T to play with, so
 I tried (and succeeded with) replicating the issue locally:
+
 ```
 [root@kif:/scratch]# lsmod | grep -i ext
 
@@ -106,7 +111,9 @@ resize_group_descriptors: Memory used: 132k/0k (68k/65k), time:  0.00/ 0.00/ 0.0
 move_bg_metadata: Memory used: 132k/0k (68k/65k), time:  0.00/ 0.00/ 0.00
 zero_high_bits_in_metadata: Memory used: 132k/0k (68k/65k), time:  0.00/ 0.00/ 0.00
 ```
+
 here it got stuck for quite some time ... straceing this 20 minutes in revealed this in a tight loop:
+
 ```
 getuid()                                = 0
 geteuid()                               = 0
@@ -116,7 +123,9 @@ prctl(PR_GET_DUMPABLE)                  = 1 (SUID_DUMP_USER)
 fallocate(3, FALLOC_FL_ZERO_RANGE, 2222649901056, 2097152) = 0
 fsync(3)                                = 0
 ```
+
 it finally ended 43(!) minutes later:
+
 ```
 adjust_superblock: Memory used: 264k/3592k (210k/55k), time: 2554.03/ 0.16/15.07
 fix_uninit_block_bitmaps 2: Memory used: 264k/3592k (210k/55k), time:  0.16/ 0.16/ 0.00
@@ -139,8 +148,10 @@ real	43m1.943s
 user	0m16.761s
 sys	0m15.069s
 ```
+
 I then cleaned up and recreated the zvol, loaded the ext4 module, created the ext4 fs,
 resized the volume, and resize2fs'd and it went quite quickly:
+
 ```
 [root@kif:/scratch]# zfs destroy rpool/scratch/ext4
 
@@ -208,22 +219,21 @@ real	0m17.908s
 user	0m16.386s
 sys	0m0.079s
 ```
+
 Success!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102171
-base-commit: 3eb034db8ce7bed0098c07d438d58cde7eb6de1b
+ nixos/modules/system/boot/stage-1-init.sh | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
+index f7c2940049e5..8558c7546d7e 100644
+--- a/nixos/modules/system/boot/stage-1-init.sh
++++ b/nixos/modules/system/boot/stage-1-init.sh
+@@ -356,6 +356,7 @@ mountFS() {
+     case $options in
+         *x-nixos.autoresize*)
+             if [ "$fsType" = ext2 -o "$fsType" = ext3 -o "$fsType" = ext4 ]; then
++                modprobe "$fsType"
+                 echo "resizing $device..."
+                 e2fsck -fp "$device"
+                 resize2fs "$device"
