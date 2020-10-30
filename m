@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gojsontoyaml: init at unstable-2020-06-02
-Date: Fri, 30 Oct 2020 08:54:40 +0000
-Message-ID: <102129.c719428516@nixpkgs.nixlore.dev>
-In-Reply-To: <102129@nixpkgs.nixlore.dev>
-References: <102129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armadillo: 10.1.0 -> 10.1.1
+Date: Fri, 30 Oct 2020 08:58:11 +0000
+Message-ID: <102095.c719430049@nixpkgs.nixlore.dev>
+In-Reply-To: <102095@nixpkgs.nixlore.dev>
+References: <102095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102129#issuecomment-719428516
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102095#issuecomment-719430049
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102129` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gojsontoyaml
+Tested. LGTM.
