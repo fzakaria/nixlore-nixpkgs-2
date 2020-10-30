@@ -1,17 +1,17 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "braunse" <braunse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotestsum: 0.5.4 -> 0.6.0
-Date: Fri, 30 Oct 2020 09:40:05 +0000
-Message-ID: <102080.r520506640@nixpkgs.nixlore.dev>
-In-Reply-To: <102080@nixpkgs.nixlore.dev>
-References: <102080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlangR23: 23.1 -> 23.1.1
+Date: Fri, 30 Oct 2020 09:46:45 +0000
+Message-ID: <102135.c719452737@nixpkgs.nixlore.dev>
+In-Reply-To: <102135@nixpkgs.nixlore.dev>
+References: <102135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102080#pullrequestreview-520506640
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102135#issuecomment-719452737
+X-GitHub-Login: braunse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Result of `nixpkgs-review pr 102127` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
+Should this comment be in another PR? This is not #102127.
