@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fatresize: 1.0.2 -> 1.1.0
-Date: Fri, 30 Oct 2020 02:28:19 +0000
-Message-ID: <99306.merged.1604024899@nixpkgs.nixlore.dev>
-In-Reply-To: <99306@nixpkgs.nixlore.dev>
-References: <99306@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] Network manager applet crashes on login
+Date: Fri, 30 Oct 2020 11:33:28 +0000
+Message-ID: <99197.c719501255@nixpkgs.nixlore.dev>
+In-Reply-To: <99197@nixpkgs.nixlore.dev>
+References: <99197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99306
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99197#issuecomment-719501255
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42303209bdf7b1552751deabd438187cf319d1bf.
+I can trigger this crash not only on login, but also by restarting i3 window manager or by changing xrandr configuration. In my case, the login crash was caused by calling xrandr from i3 config.
