@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Literate Does Not Compile
-Date: Fri, 30 Oct 2020 21:18:22 +0000
-Message-ID: <100902.c719804327@nixpkgs.nixlore.dev>
-In-Reply-To: <100902@nixpkgs.nixlore.dev>
-References: <100902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] python3Packages.google_auth: 1.20.1 -> 1.22.1
+Date: Fri, 30 Oct 2020 21:37:03 +0000
+Message-ID: <101029.rc515393756@nixpkgs.nixlore.dev>
+In-Reply-To: <101029.rc513763803@nixpkgs.nixlore.dev>
+References: <101029@nixpkgs.nixlore.dev> <101029.rc513763803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100902#issuecomment-719804327
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101029#discussion_r515393756
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@enderger Can you test #100903 please?
+> diff --git a/pkgs/development/python-modules/google_cloud_bigquery/default.nix b/pkgs/development/python-modules/google_cloud_bigquery/default.nix
+> @@ -1,30 +1,29 @@
+> [...]
+> +    proto-plus
+> +    pyarrow
+> +  ];
+> +
+> +  # prevent google directory from shadowing google imports
+>    # call_api_applying_custom_retry_on_timeout requires credentials
+>    # test_magics requires modifying sys.path
+>    checkPhase = ''
+
+Disabled.
