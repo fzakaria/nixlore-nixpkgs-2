@@ -1,23 +1,21 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdvlk: 2020.Q4.1 -> 2020.Q4.2
-Date: Fri, 30 Oct 2020 09:50:22 +0000
-Message-ID: <102073.c719454360@nixpkgs.nixlore.dev>
-In-Reply-To: <102073@nixpkgs.nixlore.dev>
-References: <102073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cshatag: init at 2019-12-03
+Date: Fri, 30 Oct 2020 09:51:15 +0000
+Message-ID: <102102.rc514981025@nixpkgs.nixlore.dev>
+In-Reply-To: <102102.rc514645558@nixpkgs.nixlore.dev>
+References: <102102@nixpkgs.nixlore.dev> <102102.rc514645558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102073#issuecomment-719454360
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102102#discussion_r514981025
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102073` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/cshatag/default.nix b/pkgs/os-specific/linux/cshatag/default.nix
+> @@ -0,0 +1,34 @@
+> +{ lib, buildGoPackage, fetchFromGitHub, attr }:
+> +
+> +buildGoPackage rec {
 
-  2 packages built:
-
-- amdvlk
-- driversi686Linux.amdvlk
-
-Works fine for me.
-Does `/nix/store/ba77flp1iya22w2v7yih1vwz8z4zwdnb-ninja-1.10.1/bin/ninja` exist on your system? (It should be pulled in by the package definition)
+I didn't check if it is a Go module or not. Thanks for the explanation.
