@@ -1,15 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spago: 0.16.0 -> 0.17.0
-Date: Fri, 30 Oct 2020 09:57:02 +0000
-Message-ID: <102117.merged.1604051822@nixpkgs.nixlore.dev>
-In-Reply-To: <102117@nixpkgs.nixlore.dev>
-References: <102117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pyqtgraph: use PyQt5 and enable tests
+Date: Fri, 30 Oct 2020 09:59:40 +0000
+Message-ID: <102100.rc514985689@nixpkgs.nixlore.dev>
+In-Reply-To: <102100.rc514721841@nixpkgs.nixlore.dev>
+References: <102100@nixpkgs.nixlore.dev> <102100.rc514721841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102117
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102100#discussion_r514985689
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as add6a1ef1fd761dd2d1e1b49b5e957c8ce234f12.
+> diff --git a/pkgs/development/python-modules/pyqtgraph/default.nix b/pkgs/development/python-modules/pyqtgraph/default.nix
+> @@ -1,24 +1,49 @@
+> [...]
+> +  propagatedBuildInputs = [ numpy pyqt5 scipy pyopengl h5py ];
+> +
+> +  checkInputs = [ pytest ];
+> +
+> +  checkPhase = with pkgs.qt5; ''
+> +    export QT_PLUGIN_PATH="${qtbase.bin}/${qtbase.qtPluginPrefix}"
+> +    export QT_QPA_PLATFORM=offscreen
+> +
+
+Sorry it was a bit late. You should add an ``stdenv.lib.optionals stdenv.isDarwin`` to not export the var on every platform.
