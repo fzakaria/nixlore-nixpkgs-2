@@ -1,15 +1,15 @@
-From: "wbadart" <wbadart@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.neuron-vim: ihsanturk/neuron.vim -> fiatjaf/neuron.vim
-Date: Fri, 30 Oct 2020 13:53:07 +0000
-Message-ID: <101385.c719565201@nixpkgs.nixlore.dev>
-In-Reply-To: <101385@nixpkgs.nixlore.dev>
-References: <101385@nixpkgs.nixlore.dev>
+Subject: Re: Cinnamon: Screenbrightness change does not work
+Date: Fri, 30 Oct 2020 13:57:54 +0000
+Message-ID: <101128.c719567863@nixpkgs.nixlore.dev>
+In-Reply-To: <101128@nixpkgs.nixlore.dev>
+References: <101128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101385#issuecomment-719565201
-X-GitHub-Login: wbadart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101128#issuecomment-719567863
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Conflict arose with the base; just fixed that.
+Works now on 20.09 :+1:
