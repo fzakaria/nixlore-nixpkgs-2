@@ -1,17 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] AMI root partition table: use GPT to support >2T partitions
-Date: Fri, 30 Oct 2020 19:57:55 +0000
-Message-ID: <102174.r520994182@nixpkgs.nixlore.dev>
-In-Reply-To: <102174@nixpkgs.nixlore.dev>
-References: <102174@nixpkgs.nixlore.dev>
+Subject: Re: NixOS AMI Boot Time and Disk Improvements
+Date: Fri, 30 Oct 2020 20:03:47 +0000
+Message-ID: <102176.c719770001@nixpkgs.nixlore.dev>
+In-Reply-To: <102176@nixpkgs.nixlore.dev>
+References: <102176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102174#pullrequestreview-520994182
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102176#issuecomment-719770001
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: samueldr <samueldr@users.noreply.github.com>
+Yep, same. Let's put this good work into stable :+1:
