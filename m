@@ -1,27 +1,15 @@
-From: "arthus701" <arthus701@users.noreply.github.com>
+From: "AluisioASG" <AluisioASG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.numdifftools: init at 0.9.39
-Date: Fri, 30 Oct 2020 18:32:07 +0000
-Message-ID: <102151.rc515301990@nixpkgs.nixlore.dev>
-In-Reply-To: <102151.rc515117626@nixpkgs.nixlore.dev>
-References: <102151@nixpkgs.nixlore.dev> <102151.rc515117626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] libretro.mame2016: fix build with gnumake-4.3
+Date: Fri, 30 Oct 2020 18:32:51 +0000
+Message-ID: <102078.c719726011@nixpkgs.nixlore.dev>
+In-Reply-To: <102078@nixpkgs.nixlore.dev>
+References: <102078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102151#discussion_r515301990
-X-GitHub-Login: arthus701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102078#issuecomment-719726011
+X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/algopy/default.nix b/pkgs/development/python-modules/algopy/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +, scipy
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "algopy";
-> +  version = "0.5.7";
-> +
-> +  src = fetchurl {
-
-Changed both packages to `fetchPypi`
+I've rebased onto #102145 and marked it as broken on Darwin only. I can reproduce the error on Linux using `clangStdenv`, so I'll try to make that work on Linux and open a new PR to fix it on master.
