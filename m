@@ -1,78 +1,33 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Qt docs: we now use qt5-packages.nix
-Date: Fri, 30 Oct 2020 16:13:53 +0000
-Message-ID: <102168.patch.df2b0589ae1e@nixpkgs.nixlore.dev>
-In-Reply-To: <102168@nixpkgs.nixlore.dev>
-References: <102168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] motion 4.3.1 -> 4.3.2
+Date: Fri, 30 Oct 2020 16:16:49 +0000
+Message-ID: <102169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102168/commits/df2b0589ae1edf6806db6e470a08d0c87eed0979
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102169
+X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/qt.section.md | 35 +++++++++++++++++---------
- 1 file changed, 23 insertions(+), 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
-index 4a37eb4ef7db..6cfdc6635506 100644
---- a/doc/languages-frameworks/qt.section.md
-+++ b/doc/languages-frameworks/qt.section.md
-@@ -92,32 +92,43 @@ mkDerivation {
- }
- ```
- ## Adding a library to Nixpkgs
--   Add a Qt library to all-packages.nix by adding it to the collection inside `mkLibsForQt5`. This ensures that the library is built with every available version of Qt as needed.
--
--### Example Adding a Qt library to all-packages.nix {#qt-library-all-packages-nix}
-+Qt libraries are added to `qt5-packages.nix` and are made available for every Qt
-+version supported.
-+### Example adding a Qt library {#qt-library-all-packages-nix}
- 
-+The following represents the contents of `qt5-packages.nix`.
- ```
- {
-   # ...
- 
--  mkLibsForQt5 = self: with self; {
--    # ...
--
--    mylib = callPackage ../path/to/mylib {};
--  };
-+  mylib = callPackage ../path/to/mylib {};
- 
-   # ...
- }
- ```
- ## Adding an application to Nixpkgs
--Add a Qt application to *all-packages.nix* using `libsForQt5.callPackage` instead of the usual `callPackage`. The former ensures that all dependencies are built with the same version of Qt.
-+Applications that use Qt are also added to `qt5-packages.nix`. An alias is added
-+in the top-level `all-packages.nix` pointing to the package with the desired Qt5 version.
- 
--### Example Adding a QT application to all-packages.nix {#qt-application-all-packages-nix}
--```nix
-+### Example adding a Qt application {#qt-application-all-packages-nix}
-+
-+The following represents the contents of `qt5-packages.nix`.
-+```
-+{
-+  # ...
-+
-+  myapp = callPackage ../path/to/myapp {};
-+
-+  # ...
-+}
-+```
-+
-+The following represents the contents of `all-packages.nix`.
-+```
- {
-   # ...
- 
--  myapp = libsForQt5.callPackage ../path/to/myapp/ {};
-+  myapp = libsForQt5.myapp;
- 
-   # ...
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@ajs124
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102169
+base-commit: 242441fea2a8981dccf5800288c7ca02a1c31cac
