@@ -1,24 +1,24 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss: make reproducible
-Date: Fri, 30 Oct 2020 18:09:03 +0000
-Message-ID: <102156.rc515290336@nixpkgs.nixlore.dev>
-In-Reply-To: <102156.patch.9cce7bccd9b2@nixpkgs.nixlore.dev>
-References: <102156@nixpkgs.nixlore.dev> <102156.patch.9cce7bccd9b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] AMI root partition table: use GPT to support >2T partitions
+Date: Fri, 30 Oct 2020 18:11:23 +0000
+Message-ID: <102174.rc515291560@nixpkgs.nixlore.dev>
+In-Reply-To: <102174.patch.d78aa080f5ba@nixpkgs.nixlore.dev>
+References: <102174@nixpkgs.nixlore.dev> <102174.patch.d78aa080f5ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102156#discussion_r515290336
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102174#discussion_r515291560
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-> @@ -140,9 +146,12 @@ in stdenv.mkDerivation rec {
->         libfile="$out/lib/lib$libname.so"
->         LD_LIBRARY_PATH=$out/lib:${nspr.out}/lib \
->       '') + ''
-> -        ${nss}/bin/shlibsign -v -i "$libfile"
-> +        # NOTE: this makes the build not reproducible.
-> +        # ${nss}/bin/shlibsign -v -i "$libfile"
+> diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+> @@ -28,6 +28,9 @@
+>    #   partition of reasonable size is created in addition to the root partition.
+>    # For "legacy", the msdos partition table is used and a single large root
+>    #   partition is created.
+> +  # For "legacy+gpt", the GPT partition table is used, a 1049K no-fs partition for
 
-Don't have strong feelings about it, but it's unusual to leave code commented-out like this.  This is expected, yes? :) Just checking.
+1049K? I see 1MiB later on.
+
+I would also document that it's a [BIOS Boot partition](https://en.wikipedia.org/wiki/BIOS_boot_partition), the actual human-friendly name of the partition type that parted calls "bios_grub".
