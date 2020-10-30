@@ -1,19 +1,27 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Add step-ca 0.15.5
-Date: Fri, 30 Oct 2020 14:57:38 +0000
-Message-ID: <102131.rc515160607@nixpkgs.nixlore.dev>
-In-Reply-To: <102131.patch.9e88b956bfbd@nixpkgs.nixlore.dev>
-References: <102131@nixpkgs.nixlore.dev> <102131.patch.9e88b956bfbd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tauri-bundler: init at 0.9.3
+Date: Fri, 30 Oct 2020 15:00:58 +0000
+Message-ID: <102064.rc515162860@nixpkgs.nixlore.dev>
+In-Reply-To: <102064.rc514458756@nixpkgs.nixlore.dev>
+References: <102064@nixpkgs.nixlore.dev> <102064.rc514458756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102131#discussion_r515160607
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102064#discussion_r515162860
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/step-ca/0.15.nix b/pkgs/tools/security/step-ca/0.15.nix
-> @@ -0,0 +1,38 @@
-> +{ lib, buildGoModule, buildGoPackage, fetchFromGitHub }:
+> diff --git a/pkgs/tools/package-management/cargo-tauri-bundler/default.nix b/pkgs/tools/package-management/cargo-tauri-bundler/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    Security
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = ''Cargo subcommand "tauri-bundler": wrap Rust executables in OS-specific app bundles'';
+> +    homepage = "https://github.com/tauri-apps/tauri";
+> +    license = with licenses; [ mit ];
+> +    platforms = with platforms; unix ++ darwin ++ windows;
 
-You aren't using `buildGoPackage`, so it is useless here
+The maintainer should update the package and fix issues with it like build failures. You should probably put yourself in there. Also isn't ``platforms = with platforms; unix ++ darwin ++ windows;`` ``all``?
