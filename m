@@ -1,40 +1,102 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] broot: 1.0.3 -> 1.0.4
-Date: Fri, 30 Oct 2020 02:12:00 +0000
-Message-ID: <102125.patch.89b4c4597643@nixpkgs.nixlore.dev>
-In-Reply-To: <102125@nixpkgs.nixlore.dev>
-References: <102125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] attica: drop
+Date: Fri, 30 Oct 2020 02:13:19 +0000
+Message-ID: <102120.c719127664@nixpkgs.nixlore.dev>
+In-Reply-To: <102120@nixpkgs.nixlore.dev>
+References: <102120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102125/commits/89b4c4597643bc8b44085c4014a3996a20af38f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102120#issuecomment-719127664
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/broot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 102120` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
-index 3027537dd873..077d5dc777c1 100644
---- a/pkgs/tools/misc/broot/default.nix
-+++ b/pkgs/tools/misc/broot/default.nix
-@@ -11,14 +11,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "broot";
--  version = "1.0.3";
-+  version = "1.0.4";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "046yg270hnwzhap2rraihywpqjq5s3qxmyfcvfgfayz25216jmvc";
-+    sha256 = "06gq7xn9g5wk6d5p732998q7lxbw2g6qb8vsv95jcnybarf88n1v";
-   };
- 
--  cargoSha256 = "02l6cdfx2sglygsdgnm474vmpbmpm2a1s6srd9cy66k6hjm1m0bn";
-+  cargoSha256 = "1cbvi3jgj78gly3xkqbn8ai0ra5hpdphpdy7cphlrym0aj77ck4a";
- 
-   nativeBuildInputs = [
-     makeWrapper
+  43 packages marked as broken and skipped:
+- digitalbitbox
+
+- glibcCross
+
+- libsForQt5.khotkeys
+
+- libsForQt5.mlt
+
+- libsForQt512.khotkeys
+
+- libsForQt512.kpmcore
+
+- linuxPackages_4_4.evdi
+
+- linuxPackages_5_8.exfat-nofuse
+
+- linuxPackages_5_9.exfat-nofuse
+
+- linuxPackages_hardkernel_4_14.bcc
+
+- linuxPackages_hardkernel_4_14.bpftrace
+
+- linuxPackages_hardkernel_4_14.can-isotp
+
+- linuxPackages_hardkernel_4_14.chipsec
+
+- linuxPackages_hardkernel_4_14.digimend
+
+- linuxPackages_hardkernel_4_14.evdi
+
+- linuxPackages_hardkernel_4_14.mba6x_bl
+
+- linuxPackages_hardkernel_4_14.nvidia_x11_legacy390
+
+- linuxPackages_hardkernel_4_14.nvidiabl
+
+- linuxPackages_latest-libre.exfat-nofuse
+
+- linuxPackages_latest_hardened.exfat-nofuse
+
+- linuxPackages_latest_xen_dom0.exfat-nofuse
+
+- linuxPackages_latest_xen_dom0_hardened.exfat-nofuse
+
+- linuxPackages_testing_bcachefs.exfat-nofuse
+
+- linuxPackages_zen.exfat-nofuse
+
+- muslCross
+
+- php73Extensions.pcs
+
+- php73Packages.phpmd
+
+- php74Extensions.pcs
+
+- privateer
+
+- pybitmessage
+
+- python27Packages.caffe
+
+- python27Packages.flitBuildHook
+
+- python27Packages.libmodulemd
+
+- python27Packages.pyqt5_with_qtwebkit
+
+- python37Packages.nixpart
+
+- python37Packages.notify
+
+- python37Packages.pyblock
+
+- python37Packages.pyqt5_with_qtwebkit
+
+- python38Packages.libselinux
+
+- python38Packages.nixpart
+
+- python38Packages.notify
+
+- python38Packages.pyblock
+
+- python38Packages.pyqt5_with_qtwebkit
