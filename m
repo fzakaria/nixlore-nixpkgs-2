@@ -1,15 +1,15 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] Network manager applet crashes on login
-Date: Fri, 30 Oct 2020 11:33:28 +0000
-Message-ID: <99197.c719501255@nixpkgs.nixlore.dev>
-In-Reply-To: <99197@nixpkgs.nixlore.dev>
-References: <99197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] obs-studio: Add builtin support for browser source
+Date: Fri, 30 Oct 2020 13:24:26 +0000
+Message-ID: <99284.c719549998@nixpkgs.nixlore.dev>
+In-Reply-To: <99284@nixpkgs.nixlore.dev>
+References: <99284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99197#issuecomment-719501255
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99284#issuecomment-719549998
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can trigger this crash not only on login, but also by restarting i3 window manager or by changing xrandr configuration. In my case, the login crash was caused by calling xrandr from i3 config.
+Rebased on top of current master (to support 26.0.2)
