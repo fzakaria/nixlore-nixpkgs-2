@@ -1,19 +1,37 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssm-session-manager-plugin: 1.1.61.0 -> 1.2.7.0, add macos support
-Date: Fri, 30 Oct 2020 01:34:15 +0000
-Message-ID: <102103.c719116874@nixpkgs.nixlore.dev>
-In-Reply-To: <102103@nixpkgs.nixlore.dev>
-References: <102103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Init libdatrie, libthai, ibus-engines.libthai; build pango with libthai
+Date: Fri, 30 Oct 2020 01:39:28 +0000
+Message-ID: <102122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102103#issuecomment-719116874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102122
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102103` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+Closes #68975
 
-- ssm-session-manager-plugin
+Build pango with libthai support.
+
+###### Things done
+
+This PR includes #102059 to be able to test pango on darwin.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102122
+base-commit: 6cc483b6c23821158c0f9310b6f5bacd9d3bfa58
