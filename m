@@ -1,36 +1,43 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] writers.writeNginxConfig: fix cross-compilation
-Date: Fri, 30 Oct 2020 01:45:54 +0000
-Message-ID: <102123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] writers.writeNginxConfig: fix cross-compilation
+Date: Fri, 30 Oct 2020 01:45:55 +0000
+Message-ID: <102123.patch.43662810755c@nixpkgs.nixlore.dev>
+In-Reply-To: <102123@nixpkgs.nixlore.dev>
+References: <102123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102123/commits/43662810755ce7814c5398ee6551ea337cb40403
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Native versions of awk, sed and gixy need to be used.
-
-cc @Mic92 @Izorkin @4z3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102123
-base-commit: 27f705def2325f34544d3eb4eaf7c592af90aea9
+ pkgs/build-support/writers/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
+index 495a56b41974..9c709921d210 100644
+--- a/pkgs/build-support/writers/default.nix
++++ b/pkgs/build-support/writers/default.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, lib }:
++{ pkgs, lib, gawk, gnused, gixy }:
+ 
+ with lib;
+ rec {
+@@ -219,10 +219,11 @@ rec {
+   writeNginxConfig = name: text: pkgs.runCommandLocal name {
+     inherit text;
+     passAsFile = [ "text" ];
++    nativeBuildInputs = [ gawk gnused gixy ];
+   } /* sh */ ''
+     # nginx-config-formatter has an error - https://github.com/1connect/nginx-config-formatter/issues/16
+-    ${pkgs.gawk}/bin/awk -f ${awkFormatNginx} "$textPath" | ${pkgs.gnused}/bin/sed '/^\s*$/d' > $out
+-    ${pkgs.gixy}/bin/gixy $out
++    awk -f ${awkFormatNginx} "$textPath" | sed '/^\s*$/d' > $out
++    gixy $out
+   '';
+ 
+   # writePerl takes a name an attributeset with libraries and some perl sourcecode and
