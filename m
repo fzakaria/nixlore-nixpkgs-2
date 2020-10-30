@@ -1,85 +1,36 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoxide: 0.4.3 -> 0.5.0
-Date: Fri, 30 Oct 2020 19:18:21 +0000
-Message-ID: <102180.patch.f5ac1c66f05f@nixpkgs.nixlore.dev>
-In-Reply-To: <102180@nixpkgs.nixlore.dev>
-References: <102180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wrangler: 1.10.3 -> 1.12.2
+Date: Fri, 30 Oct 2020 19:25:49 +0000
+Message-ID: <102181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102180/commits/f5ac1c66f05f76fac6847452bc6346af71287faa
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102181
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ajeetdsouza/zoxide/compare/v0.4.3...v0.5.0
+###### Motivation for this change
 
-Tests are disabled on darwin because they fail and I can't troubleshoot
-(since I don't have a darwin system).
+###### Things done
 
-Co-authored-by: Sandro Jäckel <sandro.jaeckel@gmail.com>
+For some reason, `openssl-sys` needed `perl`.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/nix/store/v7318biarm49m6z6p5bf11595qi5md5d-wrangler-1.10.3       49.7M
+/nix/store/fmvplgb2vmdxh32dzw9nmfn6s38icdqr-wrangler-1.12.1       51.7M
+
 ---
- pkgs/tools/misc/zoxide/default.nix | 32 +++++++++++++++++++++++++++---
- 1 file changed, 29 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/zoxide/default.nix b/pkgs/tools/misc/zoxide/default.nix
-index 3e4cbfd84334..c5ca2965e9dd 100644
---- a/pkgs/tools/misc/zoxide/default.nix
-+++ b/pkgs/tools/misc/zoxide/default.nix
-@@ -1,11 +1,20 @@
- { lib
-+, stdenv
- , fetchFromGitHub
- , rustPlatform
- , withFzf ? true
- , fzf
-+
-+  # checkInputs
-+, fish
-+, powershell
-+, shellcheck
-+, shfmt
-+, xonsh
-+, zsh
- }:
- let
--  version = "0.4.3";
-+  version = "0.5.0";
- in
- rustPlatform.buildRustPackage {
-   pname = "zoxide";
-@@ -15,15 +24,32 @@ rustPlatform.buildRustPackage {
-     owner = "ajeetdsouza";
-     repo = "zoxide";
-     rev = "v${version}";
--    sha256 = "1ghdal6pqkp56rqawhj26ch1x4cvnjj032xz3626aiddqgn134zj";
-+    sha256 = "143lh94mw31pm9q7ib63h2k842g3h222mdabhf25hpb19lka2w5y";
-   };
- 
-+  # tests are broken on darwin
-+  doCheck = !stdenv.isDarwin;
-+
-+  # fish needs a writable HOME for whatever reason
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-+  checkInputs = [
-+    fish
-+    powershell
-+    shellcheck
-+    shfmt
-+    xonsh
-+    zsh
-+  ];
-+
-   postPatch = lib.optionalString withFzf ''
-     substituteInPlace src/fzf.rs \
-       --replace '"fzf"' '"${fzf}/bin/fzf"'
-   '';
- 
--  cargoSha256 = "0klnjmda77bq9i9f0rz48jzaw4rcf7hafcjjpb0i570d7hlxnwsr";
-+  cargoSha256 = "05mp101yk1zkjj1gwbkldizq6f9f8089gqgvq42c4ngq88pc7v9a";
- 
-   meta = with lib; {
-     description = "A fast cd command that learns your habits";
+GitHub: https://github.com/NixOS/nixpkgs/pull/102181
+base-commit: 08251935f7a3e0450c07c0bd6131b9af33807204
