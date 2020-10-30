@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda-categories: fix version
-Date: Fri, 30 Oct 2020 19:47:22 +0000
-Message-ID: <102161.c719761375@nixpkgs.nixlore.dev>
-In-Reply-To: <102161@nixpkgs.nixlore.dev>
-References: <102161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] AMI root partition table: use GPT to support >2T partitions
+Date: Fri, 30 Oct 2020 19:57:55 +0000
+Message-ID: <102174.r520994182@nixpkgs.nixlore.dev>
+In-Reply-To: <102174@nixpkgs.nixlore.dev>
+References: <102174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102161#issuecomment-719761375
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102174#pullrequestreview-520994182
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102161` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- agdaPackages.agda-categories
+Reviewed-by: samueldr <samueldr@users.noreply.github.com>
