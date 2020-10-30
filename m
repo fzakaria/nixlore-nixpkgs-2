@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] [20.09] Backport AMI Boot Time and Disk Improvements
-Date: Fri, 30 Oct 2020 20:41:18 +0000
-Message-ID: <102182.reopened.1604090478@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2020 20:41:30 +0000
+Message-ID: <102182.c719787320@nixpkgs.nixlore.dev>
 In-Reply-To: <102182@nixpkgs.nixlore.dev>
 References: <102182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102182#issuecomment-719787320
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+_whoops_
