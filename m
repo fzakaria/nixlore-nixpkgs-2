@@ -1,23 +1,15 @@
-From: "kode54" <kode54@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: Fix "Save as Admin" #49643
-Date: Fri, 30 Oct 2020 00:39:53 +0000
-Message-ID: <102010.rc514644384@nixpkgs.nixlore.dev>
-In-Reply-To: <102010.rc514120289@nixpkgs.nixlore.dev>
-References: <102010@nixpkgs.nixlore.dev> <102010.rc514120289@nixpkgs.nixlore.dev>
+Subject: Re: ACME module hitting account rate limits due to simultaneous cert creation
+Date: Fri, 30 Oct 2020 00:43:13 +0000
+Message-ID: <101981.c719103092@nixpkgs.nixlore.dev>
+In-Reply-To: <101981@nixpkgs.nixlore.dev>
+References: <101981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102010#discussion_r514644384
-X-GitHub-Login: kode54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101981#issuecomment-719103092
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-> @@ -69,6 +69,16 @@ in
->      dontBuild = true;
->      dontConfigure = true;
->  
-> +    patchPhase =
-> +      if system != "x86_64-darwin" then ''
-
-Does the darwin flavor of sudo-prompt even use the same scripts to achieve administrator access? How does nix even handle sandboxing shell commands on an OS like that?
+I also suspect this could be the real cause of #101445. It could be that if you have multiple certs configured, both write the account data to disk at the same time and thus form a corrupt JSON blob. I will write some tests for this at the weekend and see what is happening. It's likely we will need to implement a lock over "lego run" executions
