@@ -1,38 +1,36 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klipper: 0.8.0 -> 0.9.1
-Date: Fri, 30 Oct 2020 09:22:06 +0000
-Message-ID: <102143.patch.79251b539428@nixpkgs.nixlore.dev>
-In-Reply-To: <102143@nixpkgs.nixlore.dev>
-References: <102143@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_meson:_0.55.3_=E2=86=92_0.56.0?=
+Date: Fri, 30 Oct 2020 09:32:04 +0000
+Message-ID: <102144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102143/commits/79251b539428db5aacc093e75e1b04877e052782
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102144
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/klipper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
-index 0b4fa745460e..9c44dabe3df9 100644
---- a/pkgs/servers/klipper/default.nix
-+++ b/pkgs/servers/klipper/default.nix
-@@ -5,13 +5,13 @@
- }:
- stdenv.mkDerivation rec {
-   name = "klipper";
--  version = "0.8.0";
-+  version = "0.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "KevinOConnor";
-     repo = "klipper";
-     rev = "v${version}";
--    sha256 = "1ijy2ij9yii5hms10914i614wkjpsy0k4rbgnm6l594gphivdfm7";
-+    sha256 = "1wgklngsz6xxl25qxi9fkqhbyhwy61iyyk76ycq68b3miayrkgpj";
-   };
- 
-   sourceRoot = "source/klippy";
+https://mesonbuild.com/Release-notes-for-0-56-0.html
+https://github.com/mesonbuild/meson/releases/tag/0.56.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] succesfully built systemd with this
+- [x] reviewed all commits
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102144
+base-commit: 7db5cb9bf618f9bf93697b66e9ad11480039b3e8
