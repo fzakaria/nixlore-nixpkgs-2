@@ -1,24 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss: make reproducible
-Date: Fri, 30 Oct 2020 18:46:42 +0000
-Message-ID: <102156.rc515308995@nixpkgs.nixlore.dev>
-In-Reply-To: <102156.rc515290336@nixpkgs.nixlore.dev>
-References: <102156@nixpkgs.nixlore.dev> <102156.rc515290336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] libretro.mame2016: fix build with gnumake-4.3
+Date: Fri, 30 Oct 2020 18:49:35 +0000
+Message-ID: <102078.c719734153@nixpkgs.nixlore.dev>
+In-Reply-To: <102078@nixpkgs.nixlore.dev>
+References: <102078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102156#discussion_r515308995
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102078#issuecomment-719734153
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-> @@ -140,9 +146,12 @@ in stdenv.mkDerivation rec {
->         libfile="$out/lib/lib$libname.so"
->         LD_LIBRARY_PATH=$out/lib:${nspr.out}/lib \
->       '') + ''
-> -        ${nss}/bin/shlibsign -v -i "$libfile"
-> +        # NOTE: this makes the build not reproducible.
-> +        # ${nss}/bin/shlibsign -v -i "$libfile"
-
-Yes, that was a mistake. Thanks for double-checking :)
+@AluisioASG pinge me if you need help testing on darwin
