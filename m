@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Figuring out *where* a package is marked as broken is difficult
-Date: Fri, 30 Oct 2020 13:40:36 +0000
-Message-ID: <100854.c719558608@nixpkgs.nixlore.dev>
-In-Reply-To: <100854@nixpkgs.nixlore.dev>
-References: <100854@nixpkgs.nixlore.dev>
+Subject: Re: kdeApplications uses qt514 by default while all-packages.nix uses qt515, causing incompatibilites
+Date: Fri, 30 Oct 2020 13:40:38 +0000
+Message-ID: <100707.c719558620@nixpkgs.nixlore.dev>
+In-Reply-To: <100707@nixpkgs.nixlore.dev>
+References: <100707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100854#issuecomment-719558608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100707#issuecomment-719558620
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
