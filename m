@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skype_call_recorder: drop
-Date: Fri, 30 Oct 2020 23:58:42 +0000
-Message-ID: <102164.r521090546@nixpkgs.nixlore.dev>
-In-Reply-To: <102164@nixpkgs.nixlore.dev>
-References: <102164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shfmt: 3.1.2 -> 3.2.0
+Date: Fri, 30 Oct 2020 23:59:37 +0000
+Message-ID: <102192.merged.1604102377@nixpkgs.nixlore.dev>
+In-Reply-To: <102192@nixpkgs.nixlore.dev>
+References: <102192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102164#pullrequestreview-521090546
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102192
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 1e20b2dce4213b6a79e7fb7d3e1c5dad0ef5430f.
