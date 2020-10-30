@@ -1,20 +1,36 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS 20.09 will not work on the current gen of Dell XPS 13 (kernel regression)
-Date: Fri, 30 Oct 2020 22:16:39 +0000
-Message-ID: <102190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/sources.nix: fix incorrect inherit
+Date: Fri, 30 Oct 2020 22:20:04 +0000
+Message-ID: <102191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102190
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102191
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m sorry, maybe I should have raised this issue _before_ the release (🙂), but there was a regression introduced in Linux 5.4, which breaks firmware loading on Intel Killer(R) Wi-Fi 6 AX1650i. It was fixed in 5.6. [Ubuntu issue](https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1865962) – they backported the fix into their 5.4 kernel.
+split comes from builtins, not lib.
 
-I don’t think there is a list of devices that NixOS is supposed to work on, but, I imagine, if there was one, Dell XPS 13 would definitely get on it, being one of the few officially-Linux laptops. Anyway, I don’t know what would be the best fix here, as backporting kernel patches is not a lot of fun, and I don’t know what the policy regarding bumping `kernelPackages` is.
+	error: attribute 'split' missing, at /nix/path/nixpkgs/lib/sources.nix:4:4
+	(use '--show-trace' to show detailed location information)
 
-I tried to throw in a bunch of keywords into this description, so that if someone googles for this, they find this issue. I also noticed that there is a `minimal-new-kernel` ISO, that would greatly help in getting NixOS initially installed on this laptop, but I couldn’t find it on Hydra, so it would be great if someone could post a link here.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/102190
+GitHub: https://github.com/NixOS/nixpkgs/pull/102191
+base-commit: 5a22c6f167f5e7800710772e3ddb6d98cf7c191d
