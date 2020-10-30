@@ -1,17 +1,30 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "braunse" <braunse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kdeApplications: 20.08.1 -> 20.08.2
-Date: Fri, 30 Oct 2020 05:46:03 +0000
-Message-ID: <101906.c719220168@nixpkgs.nixlore.dev>
-In-Reply-To: <101906@nixpkgs.nixlore.dev>
-References: <101906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: Use asciidoctor instead of asciidoc for manpages
+Date: Fri, 30 Oct 2020 05:54:24 +0000
+Message-ID: <102020.rc514885596@nixpkgs.nixlore.dev>
+In-Reply-To: <102020.rc514620894@nixpkgs.nixlore.dev>
+References: <102020@nixpkgs.nixlore.dev> <102020.rc514620894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101906#issuecomment-719220168
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102020#discussion_r514885596
+X-GitHub-Login: braunse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No strong objections. Considering this change is smaller then mine, and that @ttuegel is not that responsive regarding it, and the fact it doesn't conflict much and doesn't relate much to mine, it'd be better not to wait with this PR.
+> diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+> @@ -145,7 +145,7 @@ stdenv.mkDerivation {
+>        }
+>  
+>        # Install git-subtree.
+> -      make -C contrib/subtree install ${stdenv.lib.optionalString withManual "install-doc"}
+> +      make -C contrib/subtree install ${stdenv.lib.optionalString withManual "USE_ASCIIDOCTOR=1 install-doc"}
+>        rm -rf contrib/subtree
 
-I do tend to think that probably 20.08.2 has better qt5.15 support that's why it'd be better to put these changes there, but merging these changes alone will probably not make things worse.
+I just tried that, but `installFlags` is not mentioned in the make install invocation for `contrib/subtree`, so it fails trying to fall back to asciidoc. Same thing on line 234:
+
+```nix
+   + stdenv.lib.optionalString withManual ''# Install man pages and Info manual
+       make -j $NIX_BUILD_CORES -l $NIX_BUILD_CORES USE_ASCIIDOCTOR=1 PERL_PATH="${buildPackages.perl}/bin/perl" cmd-list.made install install-html install-info \
+         -C Documentation ''
+```
