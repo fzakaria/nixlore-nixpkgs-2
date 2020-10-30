@@ -1,31 +1,33 @@
-From: "Michael Raskin" <7c6f434c@mail.ru>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Trailing whitespace fix
-Date: Fri, 30 Oct 2020 09:01:16 +0000
-Message-ID: <102141.patch.1529431683d1@nixpkgs.nixlore.dev>
-In-Reply-To: <102141@nixpkgs.nixlore.dev>
-References: <102141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wine-mono: 4.9.4 -> 5.1.1
+Date: Fri, 30 Oct 2020 09:01:49 +0000
+Message-ID: <102142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102141/commits/1529431683d17a198f6efc89d729153cbe3b090e
-X-GitHub-Login: deifactor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102142
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/gajim/default.nix             | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Simple update. Wanted to update this together with wine 5.20, but I was too slow for that. 
 
-diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-index 5df30b4b39e2..eef24f75f155 100644
---- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-@@ -59,7 +59,7 @@ python3.pkgs.buildPythonApplication rec {
-       --config-file=${dbus.daemon}/share/dbus-1/session.conf \
-       ${python3.interpreter} setup.py test
-   '';
--  
-+
-   # necessary for wrapGAppsHook
-   strictDeps = false;
- 
+###### Things done
+Built `wineStaging` and it works with SC2.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102142
+base-commit: 40a92fe2b9fe646a94766c5fc8166fd97fdc7b6f
