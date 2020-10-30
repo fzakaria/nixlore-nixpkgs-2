@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geogebra: 5-0-593-0 -> 5-0-609-0, geogebra6: 6-0-600-0 -> 6-0-609-0
-Date: Fri, 30 Oct 2020 22:39:37 +0000
-Message-ID: <101421.merged.1604097577@nixpkgs.nixlore.dev>
-In-Reply-To: <101421@nixpkgs.nixlore.dev>
-References: <101421@nixpkgs.nixlore.dev>
+Subject: Re: ACME fails with JWS verification error
+Date: Fri, 30 Oct 2020 23:07:20 +0000
+Message-ID: <101445.c719837968@nixpkgs.nixlore.dev>
+In-Reply-To: <101445@nixpkgs.nixlore.dev>
+References: <101445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101421
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101445#issuecomment-719837968
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 952dc5c7ff1f541bf047e881278e8db8b119ac2e.
+I am also running into this problem. The workaround works, but the account key was generated just yesterday and nothing looks corrupted (JSON and EC key). Today, I was trying to enroll a new domain using the same account. There may be something more fishy around this. Unsure how to debug this.
