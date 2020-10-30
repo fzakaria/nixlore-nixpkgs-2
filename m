@@ -1,37 +1,34 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stage-1: add datestamps to logs
-Date: Fri, 30 Oct 2020 16:24:33 +0000
-Message-ID: <102172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stage-1: add datestamps to logs
+Date: Fri, 30 Oct 2020 16:24:34 +0000
+Message-ID: <102172.patch.a17978169627@nixpkgs.nixlore.dev>
+In-Reply-To: <102172@nixpkgs.nixlore.dev>
+References: <102172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102172/commits/a179781696271602ee317455aff5e7fa051f5218
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 When the stage-1 logs get imported in to the journal, they all get
 loaded with the same timestamp. This makes it difficult to identify
 what might be taking a long time in early boot.
-
-Tested with the NixOS AMI.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102172
-base-commit: 3eb034db8ce7bed0098c07d438d58cde7eb6de1b
+ nixos/modules/system/boot/stage-1-init.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
+index f7c2940049e5..2339267d5c22 100644
+--- a/nixos/modules/system/boot/stage-1-init.sh
++++ b/nixos/modules/system/boot/stage-1-init.sh
+@@ -120,7 +120,7 @@ eval "exec $logOutFd>&1 $logErrFd>&2"
+ if test -w /dev/kmsg; then
+     tee -i < /tmp/stage-1-init.log.fifo /proc/self/fd/"$logOutFd" | while read -r line; do
+         if test -n "$line"; then
+-            echo "<7>stage-1-init: $line" > /dev/kmsg
++            echo "<7>stage-1-init: [$(date)] $line" > /dev/kmsg
+         fi
+     done &
+ else
