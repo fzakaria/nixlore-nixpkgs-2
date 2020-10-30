@@ -1,15 +1,17 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mrsh: 2020-01-08 -> 2020-07-27 etc.
-Date: Fri, 30 Oct 2020 05:12:23 +0000
-Message-ID: <101910.c719187781@nixpkgs.nixlore.dev>
-In-Reply-To: <101910@nixpkgs.nixlore.dev>
-References: <101910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Create a directory-category for terminal emulators
+Date: Fri, 30 Oct 2020 05:33:51 +0000
+Message-ID: <101894.c719204675@nixpkgs.nixlore.dev>
+In-Reply-To: <101894@nixpkgs.nixlore.dev>
+References: <101894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101910#issuecomment-719187781
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101894#issuecomment-719204675
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Would you mind if I ask for retest on macOS?
+@romildo 
+
+I am now working on reorder this file. As I said before, it is a beautiful mess, and I will "fix" it.
