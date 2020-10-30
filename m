@@ -1,27 +1,15 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agda-categories: fix version
-Date: Fri, 30 Oct 2020 17:42:58 +0000
-Message-ID: <102161.rc515273433@nixpkgs.nixlore.dev>
-In-Reply-To: <102161.rc515180757@nixpkgs.nixlore.dev>
-References: <102161@nixpkgs.nixlore.dev> <102161.rc515180757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skype_call_recorder: drop
+Date: Fri, 30 Oct 2020 17:43:51 +0000
+Message-ID: <102164.c719699930@nixpkgs.nixlore.dev>
+In-Reply-To: <102164@nixpkgs.nixlore.dev>
+References: <102164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102161#discussion_r515273433
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102164#issuecomment-719699930
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/agda/agda-categories/default.nix b/pkgs/development/libraries/agda/agda-categories/default.nix
-> @@ -1,14 +1,14 @@
-> [...]
->    pname = "agda-categories";
->  
->    src = fetchFromGitHub {
->      owner = "agda";
->      repo = "agda-categories";
->      rev = "v${version}";
-> -    sha256 = "0n6y9xarqhj95i4h56klx10gy0fyckxbfwgiissfknpfq6l0m7r6";
-> +    hash = "sha256-Jp8KqMHu2um0jvFxt/pk3gH/QOh0mgJJLElCnFVP3lg=";
-
-With `nixUnstable`, this gives you what I have written above
+Can you add an entry to ``pkgs/top-level/aliases.nix`` that throws an error that the package was removed?
