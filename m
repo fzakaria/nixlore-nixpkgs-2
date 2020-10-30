@@ -1,30 +1,17 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Add step-ca 0.15.5
-Date: Fri, 30 Oct 2020 18:16:36 +0000
-Message-ID: <102131.rc515294227@nixpkgs.nixlore.dev>
-In-Reply-To: <102131.patch.607f82b1838f@nixpkgs.nixlore.dev>
-References: <102131@nixpkgs.nixlore.dev> <102131.patch.607f82b1838f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stage-1: modprobe ext{2,3,4} before resizing (so resizing takes less than 45 minutes)
+Date: Fri, 30 Oct 2020 18:16:59 +0000
+Message-ID: <102171.r520925605@nixpkgs.nixlore.dev>
+In-Reply-To: <102171@nixpkgs.nixlore.dev>
+References: <102171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102131#discussion_r515294227
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102171#pullrequestreview-520925605
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/step-ca/default.nix b/pkgs/tools/security/step-ca/default.nix
-> @@ -16,10 +16,11 @@ buildGoPackage rec {
->    goDeps = ./deps.nix;
->  
->    meta = with lib; {
-> -    description = "A private certificate authority (X.509 & SSH) & ACME server for secure automated certificate management, so you can use TLS everywhere & SSO for SSH";
-> +    description = "A private certificate authority (X.509 & SSH) & ACME server";
-> +    longDescription = "A private certificate authority (X.509 & SSH) & ACME server for secure automated certificate management, so you can use TLS everywhere & SSO for SSH";
+Approved.
 
-You can break the line and use `''`
-```nix
-longDescription = ''
-  A private certificate authority (X.509 & SSH) & ACME server for secure automated certificate management,
-  so you can use TLS everywhere & SSO for SSH
-'';
-```
+Reviewed-by: samueldr <samueldr@users.noreply.github.com>
