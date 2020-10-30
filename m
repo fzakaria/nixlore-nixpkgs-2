@@ -1,27 +1,15 @@
-From: "ericdallo" <ericdallo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flutter: Bump and add dart cache to flutter
-Date: Fri, 30 Oct 2020 12:58:42 +0000
-Message-ID: <99920.rc515078274@nixpkgs.nixlore.dev>
-In-Reply-To: <99920.rc515060782@nixpkgs.nixlore.dev>
-References: <99920@nixpkgs.nixlore.dev> <99920.rc515060782@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2020 13:56:55 +0000
+Message-ID: <99920.merged.1604066215@nixpkgs.nixlore.dev>
+In-Reply-To: <99920@nixpkgs.nixlore.dev>
+References: <99920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99920#discussion_r515078274
-X-GitHub-Login: ericdallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99920
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8635,7 +8635,11 @@ in
-> [...]
->    flutterPackages =
->      recurseIntoAttrs (callPackage ../development/compilers/flutter { });
-> -  flutter = flutterPackages.stable;
-> +  flutter = {
-> +    stable = flutterPackages.stable;
-> +    beta = flutterPackages.beta;
-> +    dev = flutterPackages.dev;
-> +  };
-
-Thanks! Done @marsam
+Merged into master as e250fef76895d9f7230a95cc38d49eecf6fedef9.
