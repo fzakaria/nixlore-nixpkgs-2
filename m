@@ -1,17 +1,18 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathematica: use opencv4
-Date: Thu, 29 Oct 2020 23:48:17 +0000
-Message-ID: <101227.c719087125@nixpkgs.nixlore.dev>
-In-Reply-To: <101227@nixpkgs.nixlore.dev>
-References: <101227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] kdeApplications: Use latest qt515 by default
+Date: Fri, 30 Oct 2020 00:52:07 +0000
+Message-ID: <101369.c719105411@nixpkgs.nixlore.dev>
+In-Reply-To: <101369@nixpkgs.nixlore.dev>
+References: <101369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101227#issuecomment-719087125
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101369#issuecomment-719105411
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like I actually won't be able to provide any help with this due to a lack of time, sorry! 
+While this PR is against master, do you plan to backport this to 20.09?
+I'm asking because I don't know how much master and release-20.09 differ in their Qt version usage due to things like #98657. 
 
-@herberteuler do you have an explanation about why `opencv` needs to be included in the `buildInputs` at all? It seems that the documentation that we cited claims that they are external libraries. I haven't tried removing it and building though, so it very well might not work if removed.
+I currently have to postpone my upgrade to 20.09 because of running into the marked-broken `breeze` as described in #100854, so I need to know whether this PR will tackle that or whether that needs to be reported separately.
