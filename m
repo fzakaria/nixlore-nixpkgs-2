@@ -1,38 +1,32 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] nixos ec2/create-amis.sh: shellcheck: explicitly make the additions to block_device_mappings single strings
-Date: Fri, 30 Oct 2020 20:21:45 +0000
-Message-ID: <102182.patch.2de7bbac1d51@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] nixos ec2/create-amis.sh: shellcheck: $ is not needed in arithmetic
+Date: Fri, 30 Oct 2020 20:21:46 +0000
+Message-ID: <102182.patch.3f85f12bf5df@nixpkgs.nixlore.dev>
 In-Reply-To: <102182@nixpkgs.nixlore.dev>
 References: <102182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102182/commits/2de7bbac1d513ad7409f4374d4b89b35b7dd8438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102182/commits/3f85f12bf5df0fd6b61021b188a082252ea4915c
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7dac8470cf69d10bcea3a61b1919cebf12a94fe6)
+(cherry picked from commit f92a883ddb2e26e34244cf764fbfa63a4e580afa)
 ---
- nixos/maintainers/scripts/ec2/create-amis.sh | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/maintainers/scripts/ec2/create-amis.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
-index 6e2836a7a97d..16aa5ce35f45 100755
+index 16aa5ce35f45..6cac4bb58d51 100755
 --- a/nixos/maintainers/scripts/ec2/create-amis.sh
 +++ b/nixos/maintainers/scripts/ec2/create-amis.sh
-@@ -225,10 +225,10 @@ upload_image() {
-             --virtualization-type hvm
-         )
+@@ -65,7 +65,7 @@ image_logical_bytes=$(read_image_info .logical_bytes)
  
--        block_device_mappings+=(DeviceName=/dev/sdb,VirtualName=ephemeral0)
--        block_device_mappings+=(DeviceName=/dev/sdc,VirtualName=ephemeral1)
--        block_device_mappings+=(DeviceName=/dev/sdd,VirtualName=ephemeral2)
--        block_device_mappings+=(DeviceName=/dev/sde,VirtualName=ephemeral3)
-+        block_device_mappings+=("DeviceName=/dev/sdb,VirtualName=ephemeral0")
-+        block_device_mappings+=("DeviceName=/dev/sdc,VirtualName=ephemeral1")
-+        block_device_mappings+=("DeviceName=/dev/sdd,VirtualName=ephemeral2")
-+        block_device_mappings+=("DeviceName=/dev/sde,VirtualName=ephemeral3")
+ # Derived attributes
  
-         ami_id=$(
-             aws ec2 register-image \
+-image_logical_gigabytes=$((($image_logical_bytes-1)/1024/1024/1024+1)) # Round to the next GB
++image_logical_gigabytes=$(((image_logical_bytes-1)/1024/1024/1024+1)) # Round to the next GB
+ 
+ case "$image_system" in
+     aarch64-linux)
