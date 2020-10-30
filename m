@@ -1,27 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shfmt: 3.1.2 -> 3.2.0
-Date: Fri, 30 Oct 2020 22:43:57 +0000
-Message-ID: <102192.c719832063@nixpkgs.nixlore.dev>
-In-Reply-To: <102192@nixpkgs.nixlore.dev>
-References: <102192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.anyio: disable all socket-related tests on darwin
+Date: Fri, 30 Oct 2020 22:44:46 +0000
+Message-ID: <102193.rc515413152@nixpkgs.nixlore.dev>
+In-Reply-To: <102193.patch.b51bc901f1b5@nixpkgs.nixlore.dev>
+References: <102193@nixpkgs.nixlore.dev> <102193.patch.b51bc901f1b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102192#issuecomment-719832063
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102193#discussion_r515413152
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you remove `fetchpatch` please?
-```diff
-diff --git a/pkgs/tools/text/shfmt/default.nix b/pkgs/tools/text/shfmt/default.nix
-index c3f1bac59d5..694b1db58f5 100644
---- a/pkgs/tools/text/shfmt/default.nix
-+++ b/pkgs/tools/text/shfmt/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub, fetchpatch }:
-+{ lib, buildGoModule, fetchFromGitHub }:
- 
- buildGoModule rec {
-   pname = "shfmt";
-```
+> diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
+> @@ -1,4 +1,5 @@
+> -{ lib
+> +{ stdenv
+> +, lib
+
+I am feeling a bit nit picky here but stdenv and lib are not really both required.
