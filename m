@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.logging-effect: fix dependency resolution
-Date: Fri, 30 Oct 2020 19:12:14 +0000
-Message-ID: <98205.c719745104@nixpkgs.nixlore.dev>
-In-Reply-To: <98205@nixpkgs.nixlore.dev>
-References: <98205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add kdeapps
+Date: Fri, 30 Oct 2020 19:14:21 +0000
+Message-ID: <98212.c719746050@nixpkgs.nixlore.dev>
+In-Reply-To: <98212@nixpkgs.nixlore.dev>
+References: <98212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98205#issuecomment-719745104
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98212#issuecomment-719746050
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The solution is actually to downgrade logging-effect to v1.3.10. Overriding unliftio-core is problematic because other packages might be using the newer version. But I don't know enough of the haskell ecosystem to fix that.
+@freezeboy your work is valuable, but I'm afraid it may not worth the maintainence effort to put all of these packagegs in our collection. Do you think you can add here only those that you personally would like to use?
