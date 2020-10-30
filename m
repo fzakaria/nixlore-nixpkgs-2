@@ -1,10 +1,12 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nss: make reproducible
-Date: Fri, 30 Oct 2020 13:56:24 +0000
-Message-ID: <102156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nss: make reproducible
+Date: Fri, 30 Oct 2020 13:56:25 +0000
+Message-ID: <102156.patch.9cce7bccd9b2@nixpkgs.nixlore.dev>
+In-Reply-To: <102156@nixpkgs.nixlore.dev>
+References: <102156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102156/commits/9cce7bccd9b23a3a2d44192dd6dcb724ed0727dc
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,21 +26,49 @@ https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/NSS_Tech_Notes/nss
 
 Other distros wrangling with the same issue:
 https://bugzilla.opensuse.org/show_bug.cgi?id=1081723
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102156
-base-commit: 6a1782986d54fa2c87853780e7464b489455c447
+ pkgs/development/libraries/nss/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index 395617aa7bce..0c51fda53822 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -1,4 +1,8 @@
+-{ stdenv, fetchurl, nspr, perl, zlib, sqlite, darwin, fixDarwinDylibNames, buildPackages, ninja }:
++{ stdenv, fetchurl, nspr, perl, zlib, sqlite, darwin, fixDarwinDylibNames, buildPackages, ninja
++, # allow FIPS mode. Note that this makes the output non-reproducible.
++  # https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/NSS_Tech_Notes/nss_tech_note6
++  enableFIPS ? false
++}:
+ 
+ let
+   nssPEM = fetchurl {
+@@ -83,6 +87,7 @@ in stdenv.mkDerivation rec {
+       -Dhost_arch=${host} \
+       -Duse_system_zlib=1 \
+       --enable-libpkix \
++      ${stdenv.lib.optionalString enableFIPS "--enable-fips"} \
+       ${stdenv.lib.optionalString stdenv.isDarwin "--clang"} \
+       ${stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "--disable-tests"}
+ 
+@@ -128,7 +133,8 @@ in stdenv.mkDerivation rec {
+   postFixup = let
+     isCross = stdenv.hostPlatform != stdenv.buildPlatform;
+     nss = if isCross then buildPackages.nss.tools else "$out";
+-  in ''
++  in
++  (stdenv.lib.optionalString enableFIPS ''
+     for libname in freebl3 nssdbm3 softokn3
+     do '' +
+     (if stdenv.isDarwin
+@@ -141,7 +147,8 @@ in stdenv.mkDerivation rec {
+      '') + ''
+         ${nss}/bin/shlibsign -v -i "$libfile"
+     done
+-
++  '') +
++  ''
+     moveToOutput bin "$tools"
+     moveToOutput bin/nss-config "$dev"
+     moveToOutput lib/libcrmf.a "$dev" # needed by firefox, for example
