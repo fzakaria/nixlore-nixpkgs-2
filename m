@@ -1,49 +1,15 @@
-From: "V" <v@anomalous.eu>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/caddy: remove services.caddy.agree
-Date: Fri, 30 Oct 2020 20:54:50 +0000
-Message-ID: <102186.patch.6c30370d8dcc@nixpkgs.nixlore.dev>
-In-Reply-To: <102186@nixpkgs.nixlore.dev>
-References: <102186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] uemacs: remove
+Date: Fri, 30 Oct 2020 20:57:24 +0000
+Message-ID: <102184.c719795714@nixpkgs.nixlore.dev>
+In-Reply-To: <102184@nixpkgs.nixlore.dev>
+References: <102184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102186/commits/6c30370d8dcc081daa744334ab352305525c08fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102184#issuecomment-719795714
 X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This option is no longer referenced anywhere as of #99371.
-
-(cherry picked from commit 580f0faa7512f09a7a6fd63282603111a0d48723)
----
- nixos/modules/services/web-servers/caddy.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
-
-diff --git a/nixos/modules/services/web-servers/caddy.nix b/nixos/modules/services/web-servers/caddy.nix
-index dda26fe491a1..a729977d9099 100644
---- a/nixos/modules/services/web-servers/caddy.nix
-+++ b/nixos/modules/services/web-servers/caddy.nix
-@@ -26,6 +26,10 @@ let
-     ${pkgs.jq}/bin/jq -s '.[0] * .[1]' ${adaptedConfig} ${tlsJSON} > $out
-   '';
- in {
-+  imports = [
-+    (mkRemovedOptionModule [ "services" "caddy" "agree" ] "this option is no longer necessary for Caddy 2")
-+  ];
-+
-   options.services.caddy = {
-     enable = mkEnableOption "Caddy web server";
- 
-@@ -68,12 +72,6 @@ in {
-       description = "Email address (for Let's Encrypt certificate)";
-     };
- 
--    agree = mkOption {
--      default = false;
--      type = types.bool;
--      description = "Agree to Let's Encrypt Subscriber Agreement";
--    };
--
-     dataDir = mkOption {
-       default = "/var/lib/caddy";
-       type = types.path;
+Oops. Fixed that.
