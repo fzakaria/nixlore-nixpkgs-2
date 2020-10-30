@@ -1,40 +1,66 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] nixos ec2/create-amis.sh: shellcheck: read without -r mangles backslashes
+Subject: [PATCH 1/2] make-disk-image: support legacy+gpt
 Date: Fri, 30 Oct 2020 16:24:39 +0000
-Message-ID: <102173.patch.a66a22ca545c@nixpkgs.nixlore.dev>
-In-Reply-To: <102173@nixpkgs.nixlore.dev>
-References: <102173@nixpkgs.nixlore.dev>
+Message-ID: <102174.patch.d78aa080f5ba@nixpkgs.nixlore.dev>
+In-Reply-To: <102174@nixpkgs.nixlore.dev>
+References: <102174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102173/commits/a66a22ca545ce94a7b69aefe163fea2c20241f9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102174/commits/d78aa080f5ba5f0920dd3e8a212c8c02cde411a3
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/maintainers/scripts/ec2/create-amis.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/lib/make-disk-image.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
-index 085de5a647d6..6e2836a7a97d 100755
---- a/nixos/maintainers/scripts/ec2/create-amis.sh
-+++ b/nixos/maintainers/scripts/ec2/create-amis.sh
-@@ -111,7 +111,7 @@ wait_for_import() {
-     local state snapshot_id
-     log "Waiting for import task $task_id to be completed"
-     while true; do
--        read state progress snapshot_id < <(
-+        read -r state progress snapshot_id < <(
-             aws ec2 describe-import-snapshot-tasks --region "$region" --import-task-ids "$task_id" | \
-                 jq -r '.ImportSnapshotTasks[].SnapshotTaskDetail | "\(.Status) \(.Progress) \(.SnapshotId)"'
-         )
-@@ -139,7 +139,7 @@ wait_for_image() {
-     log "Waiting for image $ami_id to be available"
+diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+index 8aa606a56af8..a4a488a1b3ea 100644
+--- a/nixos/lib/make-disk-image.nix
++++ b/nixos/lib/make-disk-image.nix
+@@ -28,6 +28,9 @@
+   #   partition of reasonable size is created in addition to the root partition.
+   # For "legacy", the msdos partition table is used and a single large root
+   #   partition is created.
++  # For "legacy+gpt", the GPT partition table is used, a 1MiB no-fs partition for
++  #   use by the bootloader is created, and a single large root partition is
++  #   created.
+   # For "hybrid", the GPT partition table is used and a mandatory ESP
+   #   partition of reasonable size is created in addition to the root partition.
+   #   Also a legacy MBR will be present.
+@@ -54,7 +57,7 @@
+   format ? "raw"
+ }:
  
-     while true; do
--        read state < <(
-+        read -r state < <(
-             aws ec2 describe-images --image-ids "$ami_id" --region "$region" | \
-                 jq -r ".Images[].State"
-         )
+-assert partitionTableType == "legacy" || partitionTableType == "efi" || partitionTableType == "hybrid" || partitionTableType == "none";
++assert partitionTableType == "legacy" || partitionTableType == "legacy+gpt" || partitionTableType == "efi" || partitionTableType == "hybrid" || partitionTableType == "none";
+ # We use -E offset=X below, which is only supported by e2fsprogs
+ assert partitionTableType != "none" -> fsType == "ext4";
+ 
+@@ -75,6 +78,7 @@ let format' = format; in let
+ 
+   rootPartition = { # switch-case
+     legacy = "1";
++    "legacy+gpt" = "2";
+     efi = "2";
+     hybrid = "3";
+   }.${partitionTableType};
+@@ -85,6 +89,16 @@ let format' = format; in let
+         mklabel msdos \
+         mkpart primary ext4 1MiB -1
+     '';
++    "legacy+gpt" = ''
++      parted --script $diskImage -- \
++        mklabel gpt \
++        mkpart no-fs 1MB 2MB \
++        set 1 bios_grub on \
++        align-check optimal 1 \
++        mkpart primary ext4 2MB -1 \
++        align-check optimal 2 \
++        print
++    '';
+     efi = ''
+       parted --script $diskImage -- \
+         mklabel gpt \
