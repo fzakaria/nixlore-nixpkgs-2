@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.0.144 -> 0.0.145
-Date: Fri, 30 Oct 2020 12:48:45 +0000
-Message-ID: <102058.merged.1604062125@nixpkgs.nixlore.dev>
-In-Reply-To: <102058@nixpkgs.nixlore.dev>
-References: <102058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bctoolbox: 4.4.0 -> 4.4.6
+Date: Fri, 30 Oct 2020 12:54:30 +0000
+Message-ID: <102088.r520638503@nixpkgs.nixlore.dev>
+In-Reply-To: <102088@nixpkgs.nixlore.dev>
+References: <102088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102058
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102088#pullrequestreview-520638503
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86f445bcc9a284589656943046c96eea0daf8cd7.
+Changes requested.
+
+The license changed to gplv3
