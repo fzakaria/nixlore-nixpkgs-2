@@ -1,57 +1,42 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] shfmt: 3.1.2 -> 3.2.0
-Date: Fri, 30 Oct 2020 22:20:09 +0000
-Message-ID: <102192.patch.4ff62c9d766c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] shfmt: install man page
+Date: Fri, 30 Oct 2020 22:20:10 +0000
+Message-ID: <102192.patch.761b4328324f@nixpkgs.nixlore.dev>
 In-Reply-To: <102192@nixpkgs.nixlore.dev>
 References: <102192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102192/commits/4ff62c9d766ca91cb0e8838445f957fd7ce79078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102192/commits/761b4328324f8ac8dba3b4bfb7c46c6883dcbcbf
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/shfmt/default.nix | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+ pkgs/tools/text/shfmt/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/text/shfmt/default.nix b/pkgs/tools/text/shfmt/default.nix
-index ec58cbdd1a94..694b1db58f5f 100644
+index 694b1db58f5f..1d1def43177c 100644
 --- a/pkgs/tools/text/shfmt/default.nix
 +++ b/pkgs/tools/text/shfmt/default.nix
-@@ -1,30 +1,22 @@
--{ lib, buildGoModule, fetchFromGitHub, fetchpatch }:
-+{ lib, buildGoModule, fetchFromGitHub }:
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles, scdoc }:
  
  buildGoModule rec {
    pname = "shfmt";
--  version = "3.1.2";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "mvdan";
-     repo = "sh";
-     rev = "v${version}";
--    sha256 = "03zgi0rlra3gz8cbqwmhpjxsg5048anfc6ccd2w50fjhx6farsnv";
-+    sha256 = "1ybrx82c4djp7izyqhvzk0rcf9ac7nv5g5ahxr0k0jhm752ba5z2";
-   };
- 
--  vendorSha256 = "1jq2x4yxshsy4ahp7nrry8dc9cyjj46mljs447rq57sgix4ndpq8";
-+  vendorSha256 = "1ma7nvyn6ylbi8bd7x900i94pzs877kfy9xh0nf1bbify1vcpd29";
- 
-   subPackages = [ "cmd/shfmt" ];
+@@ -17,6 +17,13 @@ buildGoModule rec {
  
    buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
  
--  patches = [
--    # fix failing test on go 1.15, remove with > 3.1.2
--    (fetchpatch {
--      url = "https://github.com/mvdan/sh/commit/88956f97dae1f268af6c030bf2ba60762ebb488a.patch";
--      sha256 = "1zg8i7kklr12zjkaxh8djd2bzkdx8klgfj271r2wivkc2x61shgv";
--    })
--  ];
--
++  nativeBuildInputs = [ installShellFiles scdoc ];
++
++  postBuild = ''
++    scdoc < cmd/shfmt/shfmt.1.scd > shfmt.1
++    installManPage shfmt.1
++  '';
++
    meta = with lib; {
      homepage = "https://github.com/mvdan/sh";
      description = "A shell parser and formatter";
