@@ -1,46 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] deeptools,tebreak,python3Packages.cnvkit,python3Packages.HTSeq: Fix test
-Date: Fri, 30 Oct 2020 08:42:32 +0000
-Message-ID: <102140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] xmlsec: fix build in darwin sandbox, make tests (more) reproducible
+Date: Fri, 30 Oct 2020 08:42:33 +0000
+Message-ID: <102140.patch.169637aaec27@nixpkgs.nixlore.dev>
+In-Reply-To: <102140@nixpkgs.nixlore.dev>
+References: <102140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102140/commits/169637aaec27b46d0f5916cc4ab545eed28e893c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#100814
-```
-writing manifest file 'deepTools.egg-info/SOURCES.txt'
-running build_ext
-Matplotlib created a temporary config/cache directory at /build/matplotlib-qzbkbnui because the default path (/homeless-shelter/.config/matplotlib) is not a writable directory; it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-Finished executing setuptoolsCheckPhase
-pytestcachePhase
-copying 1 paths...
-copying path '/nix/store/n60jc9dap8acc3f28j154779am5rpsnd-deepTools-3.5.0'
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102140
-base-commit: 83b309f657423e80714cf165c19ab84a6cd4b058
+ pkgs/development/libraries/xmlsec/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/xmlsec/default.nix b/pkgs/development/libraries/xmlsec/default.nix
+index 18ee99804d3c..6d310443e70c 100644
+--- a/pkgs/development/libraries/xmlsec/default.nix
++++ b/pkgs/development/libraries/xmlsec/default.nix
+@@ -32,6 +32,11 @@ stdenv.mkDerivation {
+   enableParallelBuilding = true;
+   doCheck = true;
+   checkInputs = [ nss_3_53.tools ];
++  preCheck = ''
++  substituteInPlace tests/testrun.sh \
++    --replace 'timestamp=`date +%Y%m%d_%H%M%S`' 'timestamp=19700101_000000' \
++    --replace 'TMPFOLDER=/tmp' '$(mktemp -d)'
++  '';
+ 
+   # enable deprecated soap headers required by lasso
+   # https://dev.entrouvert.org/issues/18771
