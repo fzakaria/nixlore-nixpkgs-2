@@ -1,10 +1,12 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "V" <v@anomalous.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/sources.nix: fix incorrect inherit
-Date: Fri, 30 Oct 2020 22:20:04 +0000
-Message-ID: <102191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/sources.nix: fix incorrect inherit
+Date: Fri, 30 Oct 2020 22:20:05 +0000
+Message-ID: <102191.patch.3e1652f8f07e@nixpkgs.nixlore.dev>
+In-Reply-To: <102191@nixpkgs.nixlore.dev>
+References: <102191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102191/commits/3e1652f8f07e7f0e346317a813369a44c430f008
 X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +16,27 @@ split comes from builtins, not lib.
 
 	error: attribute 'split' missing, at /nix/path/nixpkgs/lib/sources.nix:4:4
 	(use '--show-trace' to show detailed location information)
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102191
-base-commit: 5a22c6f167f5e7800710772e3ddb6d98cf7c191d
+ lib/sources.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/sources.nix b/lib/sources.nix
+index 702a0ef88921..1a3afcae67da 100644
+--- a/lib/sources.nix
++++ b/lib/sources.nix
+@@ -6,6 +6,7 @@ let
+     hasContext
+     match
+     readDir
++    split
+     storeDir
+     tryEval
+     ;
+@@ -15,7 +16,6 @@ let
+     isString
+     pathExists
+     readFile
+-    split
+     ;
+ in
+ rec {
