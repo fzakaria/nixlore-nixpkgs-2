@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] retroarch/cores: unmark broken
-Date: Fri, 30 Oct 2020 13:08:42 +0000
-Message-ID: <102145.c719542031@nixpkgs.nixlore.dev>
-In-Reply-To: <102145@nixpkgs.nixlore.dev>
-References: <102145@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.curly:_unstable-2019-11-14_?= =?utf-8?q?=E2=86=92_0.2.0?=
+Date: Fri, 30 Oct 2020 13:08:46 +0000
+Message-ID: <102081.r520649178@nixpkgs.nixlore.dev>
+In-Reply-To: <102081@nixpkgs.nixlore.dev>
+References: <102081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102145#issuecomment-719542031
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102081#pullrequestreview-520649178
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102145` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package marked as broken and skipped:
+LGTM, builds fine on x86_64 linux
 
-- libretro.mame2016
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
