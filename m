@@ -1,27 +1,17 @@
-From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] robotframework: Add unit tests and optional dependencies
-Date: Thu, 29 Oct 2020 22:02:32 +0000
-Message-ID: <96873.rc514593617@nixpkgs.nixlore.dev>
-In-Reply-To: <96873.rc481315416@nixpkgs.nixlore.dev>
-References: <96873@nixpkgs.nixlore.dev> <96873.rc481315416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacnet-stack: init at 1.0.0
+Date: Fri, 30 Oct 2020 04:38:52 +0000
+Message-ID: <96872.c719166621@nixpkgs.nixlore.dev>
+In-Reply-To: <96872@nixpkgs.nixlore.dev>
+References: <96872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96873#discussion_r514593617
-X-GitHub-Login: WhittlesJr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96872#issuecomment-719166621
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/robotframework/default.nix b/pkgs/development/python-modules/robotframework/default.nix
-> @@ -1,15 +1,23 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "0drsw2jm6qlx9j15lj71l5bwgmsqa36pcqq61rk02xy6zvsp68dd";
->    };
->  
-> +  propagatedBuildInputs = [ tkinter ];
-> +
-> +  checkPhase = ''
+commits should be "logical units", and most people interpret that as, "if i were to cherry-pick these commits, what level abstraction would i expect"
 
-@jonringer, is there anything else to be done here before I squash? Is the PR in an acceptable state?
+For package additions, it's usually one per package
