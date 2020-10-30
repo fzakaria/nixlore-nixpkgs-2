@@ -1,25 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmux: 3.1b -> 3.1c
-Date: Fri, 30 Oct 2020 13:15:56 +0000
-Message-ID: <102148.c719545428@nixpkgs.nixlore.dev>
-In-Reply-To: <102148@nixpkgs.nixlore.dev>
-References: <102148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ledger-live-desktop: 2.14.0 -> 2.15.0
+Date: Fri, 30 Oct 2020 13:18:34 +0000
+Message-ID: <102152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102148#issuecomment-719545428
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102152
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102148` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package marked as broken and skipped:
+New upstream version
 
-- byobu
+###### Things done
 
-  3 packages built:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- overmind
-- tmux
-- tmux-cssh
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102152
+base-commit: ebe09a7ccc634bfad03d21e7a5f25923a451d875
