@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.nestedtext: init at 1.2
-Date: Fri, 30 Oct 2020 01:14:41 +0000
-Message-ID: <101109.c719111504@nixpkgs.nixlore.dev>
-In-Reply-To: <101109@nixpkgs.nixlore.dev>
-References: <101109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: use opencv4
+Date: Fri, 30 Oct 2020 02:03:57 +0000
+Message-ID: <101227.c719125127@nixpkgs.nixlore.dev>
+In-Reply-To: <101227@nixpkgs.nixlore.dev>
+References: <101227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101109#issuecomment-719111504
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101227#issuecomment-719125127
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fine. I will just wait Borg finish and accept the PR.
+I do not know either, it was already there when I started to maintain this package. It is used as an external library in the example, but also bundled with the package.
