@@ -1,28 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: Use asciidoctor instead of asciidoc for manpages
-Date: Fri, 30 Oct 2020 09:43:27 +0000
-Message-ID: <102020.r520509034@nixpkgs.nixlore.dev>
-In-Reply-To: <102020@nixpkgs.nixlore.dev>
-References: <102020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entt: init at 3.5.2
+Date: Fri, 30 Oct 2020 09:58:51 +0000
+Message-ID: <102036.rc514985168@nixpkgs.nixlore.dev>
+In-Reply-To: <102036.patch.5a17b0759e20@nixpkgs.nixlore.dev>
+References: <102036@nixpkgs.nixlore.dev> <102036.patch.5a17b0759e20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102020#pullrequestreview-520509034
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102036#discussion_r514985168
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/entt/default.nix b/pkgs/development/libraries/entt/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "1p09p1wn8cbj17z83iyyy2498wy1gzyi2mmqi5i2cxglslbm6hy0";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/skypjack/entt;
 
-I've tested this yesterday and everything still seemed fine. With the other PR merged this should be good to go now.
-
-> I'm not sure why, but one of the arch tests now fail
-
-IIRC that test can be flaky on AArch64, I'll try to restart the build.
-If that's a problem on Hydra as well we also might want to disable that test on AArch64.
-
-**Edit:**
-On Hydra it seems fine: https://hydra.nixos.org/job/nixpkgs/trunk/git.aarch64-linux/all
-I guess it only happens with `@GrahamcOfBorg`, became flaky in 2.29, or this PR has indeed some very strange effect on the tests that only breaks AArch64.
-
-Reviewed-by: primeos <primeos@users.noreply.github.com>
+Urls should be quoted (I think the plan is to deprecate the syntax for unquoted urls)
