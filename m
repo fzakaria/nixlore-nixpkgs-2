@@ -1,42 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-audit: 0.12.1 -> 0.13.1
-Date: Fri, 30 Oct 2020 01:05:05 +0000
-Message-ID: <102118.patch.b62111d73a55@nixpkgs.nixlore.dev>
-In-Reply-To: <102118@nixpkgs.nixlore.dev>
-References: <102118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssm-session-manager-plugin: 1.1.61.0 -> 1.2.7.0, add macos support
+Date: Fri, 30 Oct 2020 01:09:09 +0000
+Message-ID: <102103.c719110036@nixpkgs.nixlore.dev>
+In-Reply-To: <102103@nixpkgs.nixlore.dev>
+References: <102103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102118/commits/b62111d73a55efffa648f1c30ff1984e6b0839c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102103#issuecomment-719110036
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/cargo-audit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 102103` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/package-management/cargo-audit/default.nix b/pkgs/tools/package-management/cargo-audit/default.nix
-index 8fd5c38ed55a..df492863a142 100644
---- a/pkgs/tools/package-management/cargo-audit/default.nix
-+++ b/pkgs/tools/package-management/cargo-audit/default.nix
-@@ -1,16 +1,16 @@
- { stdenv, lib, rustPlatform, fetchFromGitHub, openssl, pkg-config, Security, libiconv }:
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-audit";
--  version = "0.12.1";
-+  version = "0.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "RustSec";
-     repo = "cargo-audit";
-     rev = "v${version}";
--    sha256 = "1rhwr2wp4rl2acx4is8aajxd12haph2mdarr8qiwaimsawndaxrw";
-+    sha256 = "1q8i2c3f8ir1pxkvla4dshz7n0cl97mjydc64xis5pph39f69yc1";
-   };
- 
--  cargoSha256 = "0m8za771b14vj5w3i906qwhcz43233fjsywlikfl0iv9n5m9k1ab";
-+  cargoSha256 = "1b62mcj4gjz2arjf3r30k9qcg81i5x0149a4bfj39xdrz55gg0wh";
- 
-   buildInputs = [ openssl libiconv ] ++ lib.optionals stdenv.isDarwin [ Security ];
-   nativeBuildInputs = [ pkg-config ];
+  1 package built:
+
+- ssm-session-manager-plugin
