@@ -1,38 +1,33 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] nixos ec2/create-amis.sh: shellcheck: SC2155: Declare and assign separately to avoid masking return values.
+Subject: [PATCH 0/2] AMI root partition table: use GPT to support >2T partitions
 Date: Fri, 30 Oct 2020 16:24:38 +0000
-Message-ID: <102173.patch.baf7ed3f2446@nixpkgs.nixlore.dev>
-In-Reply-To: <102173@nixpkgs.nixlore.dev>
-References: <102173@nixpkgs.nixlore.dev>
+Message-ID: <102174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102173/commits/baf7ed3f2446c433885d0b99ace294b333358183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102174
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/maintainers/scripts/ec2/create-amis.sh | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
-index 6be9cd594006..085de5a647d6 100755
---- a/nixos/maintainers/scripts/ec2/create-amis.sh
-+++ b/nixos/maintainers/scripts/ec2/create-amis.sh
-@@ -178,9 +178,12 @@ upload_image() {
-     local aws_path=${image_file#/}
- 
-     local state_key="$region.$image_label.$image_system"
--    local task_id=$(read_state "$state_key" task_id)
--    local snapshot_id=$(read_state "$state_key" snapshot_id)
--    local ami_id=$(read_state "$state_key" ami_id)
-+    local task_id
-+    task_id=$(read_state "$state_key" task_id)
-+    local snapshot_id
-+    snapshot_id=$(read_state "$state_key" snapshot_id)
-+    local ami_id
-+    ami_id=$(read_state "$state_key" ami_id)
- 
-     if [ -z "$task_id" ]; then
-         log "Checking for image on S3"
+With the MBR partition table, it is impossible extend the root disk beyond 2T. This became quite a literal nightmare for me, so let's swap it to GPT. Note: NixOps refers to the root partition with `by-label/nixos` which continues to work.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102174
+base-commit: 5b8a0f09787c3204277cb15d21f7f17b6fb6beee
