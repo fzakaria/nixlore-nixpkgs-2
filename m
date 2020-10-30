@@ -1,19 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bctoolbox: 4.4.0 -> 4.4.6
-Date: Fri, 30 Oct 2020 11:38:12 +0000
-Message-ID: <102088.r520588144@nixpkgs.nixlore.dev>
-In-Reply-To: <102088@nixpkgs.nixlore.dev>
-References: <102088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tauri-bundler: init at 0.9.3
+Date: Fri, 30 Oct 2020 11:42:33 +0000
+Message-ID: <102064.rc515039190@nixpkgs.nixlore.dev>
+In-Reply-To: <102064.rc514458756@nixpkgs.nixlore.dev>
+References: <102064@nixpkgs.nixlore.dev> <102064.rc514458756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102088#pullrequestreview-520588144
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102064#discussion_r515039190
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/package-management/cargo-tauri-bundler/default.nix b/pkgs/tools/package-management/cargo-tauri-bundler/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    Security
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = ''Cargo subcommand "tauri-bundler": wrap Rust executables in OS-specific app bundles'';
+> +    homepage = "https://github.com/tauri-apps/tauri";
+> +    license = with licenses; [ mit ];
+> +    platforms = with platforms; unix ++ darwin ++ windows;
 
-Upstream changes seem minimal and safe
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+I am not sure which maintainer should I put there. CONTRIBUTING.md lacks clear instructions on that.
