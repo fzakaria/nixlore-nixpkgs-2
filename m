@@ -1,15 +1,28 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontdir: add ttc to font regex
-Date: Fri, 30 Oct 2020 07:41:34 +0000
-Message-ID: <101724.merged.1604043694@nixpkgs.nixlore.dev>
-In-Reply-To: <101724@nixpkgs.nixlore.dev>
-References: <101724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: 2020.5 -> 2020.6
+Date: Fri, 30 Oct 2020 09:37:43 +0000
+Message-ID: <101668.r520504874@nixpkgs.nixlore.dev>
+In-Reply-To: <101668@nixpkgs.nixlore.dev>
+References: <101668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101724
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101668#pullrequestreview-520504874
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1102a46ffee6cc82ba86e3ffcc3c71078d7cb71e.
+Approved.
+
+##### Reviewed points
+
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package build on x86_64-linux
+- [x] executables tested on x86_64-linux
+- [x] all depending packages build
+
+##### Comments
+The VPN is working properly on my machine.
+
+Reviewed-by: felschr <felschr@users.noreply.github.com>
