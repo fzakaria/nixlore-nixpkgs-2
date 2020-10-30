@@ -1,33 +1,35 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "Lengyel Balazs" <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wine-mono: 4.9.4 -> 5.1.1
-Date: Fri, 30 Oct 2020 09:01:49 +0000
-Message-ID: <102142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wine-mono: 4.9.4 -> 5.1.1
+Date: Fri, 30 Oct 2020 09:01:50 +0000
+Message-ID: <102142.patch.8a45b8220395@nixpkgs.nixlore.dev>
+In-Reply-To: <102142@nixpkgs.nixlore.dev>
+References: <102142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102142/commits/8a45b82203958feac588a66b19d7f95160bee9ab
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Simple update. Wanted to update this together with wine 5.20, but I was too slow for that. 
-
-###### Things done
-Built `wineStaging` and it works with SC2.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102142
-base-commit: 40a92fe2b9fe646a94766c5fc8166fd97fdc7b6f
+ pkgs/misc/emulators/wine/sources.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
+index c26b84ffa0aa..214dfedd7c43 100644
+--- a/pkgs/misc/emulators/wine/sources.nix
++++ b/pkgs/misc/emulators/wine/sources.nix
+@@ -31,9 +31,9 @@ in rec {
+ 
+     ## see http://wiki.winehq.org/Mono
+     mono = fetchurl rec {
+-      version = "4.9.4";
+-      url = "https://dl.winehq.org/wine/wine-mono/${version}/wine-mono-${version}.msi";
+-      sha256 = "1p8g45xphxnns7dkg9rbaknarbjy5cjhrngaf0fsgk9z68wgz9ji";
++      version = "5.1.1";
++      url = "https://dl.winehq.org/wine/wine-mono/${version}/wine-mono-${version}-x86.msi";
++      sha256 = "09wjrfxbw0072iv6d2vqnkc3y7dzj15vp8mv4ay44n1qp5ji4m3l";
+     };
+   };
+ 
