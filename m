@@ -1,12 +1,12 @@
 From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Add step-ca 0.15.5
-Date: Fri, 30 Oct 2020 15:02:25 +0000
-Message-ID: <102131.rc515163829@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2020 15:03:44 +0000
+Message-ID: <102131.rc515164656@nixpkgs.nixlore.dev>
 In-Reply-To: <102131.patch.9e88b956bfbd@nixpkgs.nixlore.dev>
 References: <102131@nixpkgs.nixlore.dev> <102131.patch.9e88b956bfbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102131#discussion_r515163829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102131#discussion_r515164656
 X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/security/step-ca/0.15.nix b/pkgs/tools/security/step-ca/0.15.nix
 > @@ -0,0 +1,38 @@
-> +{ lib, buildGoModule, buildGoPackage, fetchFromGitHub }:
-> +let
-> +  sha256 = "01y4wi6j1frfpd6ndwrxw4sr9rwhj8m96mvp76rnszzwgvlydgd4";
-> +  vendorSha256 = "1is4rvga3anmzqqd1bmdw3014lxrvnm19jrfpyvmdqh7pc7cm4i5";
-> +  version = "0.15.5";
-> +in
+> [...]
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp -v bin/* $out/bin
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A private certificate authority (X.509 & SSH) & ACME server for secure automated certificate management, so you can use TLS everywhere & SSO for SSH";
 
-This `let in` isn't useful
-You can do
-```nix
-buildGoModule rec {
-```
-and still use version in `src.rev` and `buildPhase` without the `let in`
+This `description` may be tool long, you can put it in `longDescription` and write a smaller one.
