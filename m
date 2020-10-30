@@ -1,34 +1,39 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "Alex Rice" <alexrice999@hotmail.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agda-categories: fix version
-Date: Fri, 30 Oct 2020 14:54:27 +0000
-Message-ID: <102161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agda-categories: fix version
+Date: Fri, 30 Oct 2020 14:54:28 +0000
+Message-ID: <102161.patch.0e43482408d4@nixpkgs.nixlore.dev>
+In-Reply-To: <102161@nixpkgs.nixlore.dev>
+References: <102161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102161/commits/0e43482408d4fed3aec1a6e39dba5bb27f59a9d9
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Seems agda-categories has changed its version from v0.1.4 to v0.14?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@turion
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102161
-base-commit: 05d95cfe79a69cf690cec5d356b37e29d7d13d18
+ pkgs/development/libraries/agda/agda-categories/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/agda/agda-categories/default.nix b/pkgs/development/libraries/agda/agda-categories/default.nix
+index f2215b9b9844..a16aaf612c20 100644
+--- a/pkgs/development/libraries/agda/agda-categories/default.nix
++++ b/pkgs/development/libraries/agda/agda-categories/default.nix
+@@ -1,14 +1,14 @@
+ { lib, mkDerivation, fetchFromGitHub, standard-library }:
+ 
+ mkDerivation rec {
+-  version = "0.1.4";
++  version = "0.14";
+   pname = "agda-categories";
+ 
+   src = fetchFromGitHub {
+     owner = "agda";
+     repo = "agda-categories";
+     rev = "v${version}";
+-    sha256 = "0n6y9xarqhj95i4h56klx10gy0fyckxbfwgiissfknpfq6l0m7r6";
++    hash = "sha256-Jp8KqMHu2um0jvFxt/pk3gH/QOh0mgJJLElCnFVP3lg=";
+   };
+ 
+   buildInputs = [ standard-library ];
