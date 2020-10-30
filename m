@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "dbirks" <dbirks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comedilib: 0.11.0 -> 0.12.0
-Date: Fri, 30 Oct 2020 05:57:58 +0000
-Message-ID: <102116.c719235782@nixpkgs.nixlore.dev>
-In-Reply-To: <102116@nixpkgs.nixlore.dev>
-References: <102116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] velero: 1.5.1 -> 1.5.2
+Date: Fri, 30 Oct 2020 06:13:44 +0000
+Message-ID: <102128.c719256474@nixpkgs.nixlore.dev>
+In-Reply-To: <102128@nixpkgs.nixlore.dev>
+References: <102128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102116#issuecomment-719235782
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102128#issuecomment-719256474
+X-GitHub-Login: dbirks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change is part of https://github.com/NixOS/nixpkgs/pull/99685 but the bot is not aware of that, so let's keep it open to remind it.
+Result of `nixpkgs-review pr 102128` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- velero
