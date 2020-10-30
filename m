@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] agda-categories: fix version
-Date: Fri, 30 Oct 2020 17:42:01 +0000
-Message-ID: <102161.rc515272897@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2020 17:42:58 +0000
+Message-ID: <102161.rc515273433@nixpkgs.nixlore.dev>
 In-Reply-To: <102161.rc515180757@nixpkgs.nixlore.dev>
 References: <102161@nixpkgs.nixlore.dev> <102161.rc515180757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102161#discussion_r515272897
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102161#discussion_r515273433
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "0n6y9xarqhj95i4h56klx10gy0fyckxbfwgiissfknpfq6l0m7r6";
 > +    hash = "sha256-Jp8KqMHu2um0jvFxt/pk3gH/QOh0mgJJLElCnFVP3lg=";
 
-Change one character in the hash to make it invalid and then run nix-build.
+With `nixUnstable`, this gives you what I have written above
