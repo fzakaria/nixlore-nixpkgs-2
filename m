@@ -1,36 +1,38 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_meson:_0.55.3_=E2=86=92_0.56.0?=
-Date: Fri, 30 Oct 2020 09:32:04 +0000
-Message-ID: <102144@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_meson:_0.55.3_=E2=86=92_0.56.0?=
+Date: Fri, 30 Oct 2020 09:32:05 +0000
+Message-ID: <102144.patch.f80fb9cb87d0@nixpkgs.nixlore.dev>
+In-Reply-To: <102144@nixpkgs.nixlore.dev>
+References: <102144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102144/commits/f80fb9cb87d08e466c7237b818ce56b599d8f4c8
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://mesonbuild.com/Release-notes-for-0-56-0.html
 https://github.com/mesonbuild/meson/releases/tag/0.56.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] succesfully built systemd with this
-- [x] reviewed all commits
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102144
-base-commit: 7db5cb9bf618f9bf93697b66e9ad11480039b3e8
+ pkgs/development/tools/build-managers/meson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+index 1b9c3ef64774..32948adfb6c0 100644
+--- a/pkgs/development/tools/build-managers/meson/default.nix
++++ b/pkgs/development/tools/build-managers/meson/default.nix
+@@ -9,11 +9,11 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "meson";
+-  version = "0.55.3";
++  version = "0.56.0";
+ 
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "19cjy24mfaswxyvqmns6rd7hx05ybqb663zlgklspfr8l4jjmvbb";
++    sha256 = "04vj250bwrzq7c0z1r96b0z0vgirvn0m367wm3ygqmfdy67x6799";
+   };
+ 
+   patches = [
