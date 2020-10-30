@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS AMI Boot Time and Disk Improvements
-Date: Fri, 30 Oct 2020 20:50:15 +0000
-Message-ID: <102176.c719792710@nixpkgs.nixlore.dev>
-In-Reply-To: <102176@nixpkgs.nixlore.dev>
-References: <102176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] uemacs: remove
+Date: Fri, 30 Oct 2020 20:51:59 +0000
+Message-ID: <102184.c719793396@nixpkgs.nixlore.dev>
+In-Reply-To: <102184@nixpkgs.nixlore.dev>
+References: <102184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102176#issuecomment-719792710
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102184#issuecomment-719793396
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport is open: https://github.com/NixOS/nixpkgs/pull/102182
+u should use git cherry-pick -xe as per the contributing.md
