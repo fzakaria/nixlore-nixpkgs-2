@@ -1,19 +1,20 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chrony: 3.5.1 -> 4.0
-Date: Fri, 30 Oct 2020 23:25:13 +0000
-Message-ID: <102185.c719842572@nixpkgs.nixlore.dev>
-In-Reply-To: <102185@nixpkgs.nixlore.dev>
-References: <102185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-miio: fix
+Date: Fri, 30 Oct 2020 23:25:46 +0000
+Message-ID: <102183.c719842704@nixpkgs.nixlore.dev>
+In-Reply-To: <102183@nixpkgs.nixlore.dev>
+References: <102183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102185#issuecomment-719842572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102183#issuecomment-719842704
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102185` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 102183` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  2 packages built:
 
-- chrony
+- python37Packages.python-miio
+- python38Packages.python-miio
