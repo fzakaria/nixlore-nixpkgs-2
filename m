@@ -1,15 +1,21 @@
-From: "mkenigs" <mkenigs@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-glacier-cmd-interface: remove package
-Date: Fri, 30 Oct 2020 16:45:41 +0000
-Message-ID: <102163.c719665703@nixpkgs.nixlore.dev>
-In-Reply-To: <102163@nixpkgs.nixlore.dev>
-References: <102163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] create-amis.sh: fixup shellcheck issues, improve error logging, and add configurable service names
+Date: Fri, 30 Oct 2020 16:49:31 +0000
+Message-ID: <102173.r520852136@nixpkgs.nixlore.dev>
+In-Reply-To: <102173@nixpkgs.nixlore.dev>
+References: <102173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102163#issuecomment-719665703
-X-GitHub-Login: mkenigs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102173#pullrequestreview-520852136
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added an alias!
+Approved.
+
+Diff LGTM. +1 to all the shellcheck.
+
+(I have no way to test, but I'm assuming you've already done that, given your recent escapades.)
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
