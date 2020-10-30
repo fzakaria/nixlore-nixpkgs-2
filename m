@@ -1,15 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxstopmotion: 0.8.0 -> 0.8.5
-Date: Fri, 30 Oct 2020 17:39:59 +0000
-Message-ID: <102165.c719697903@nixpkgs.nixlore.dev>
-In-Reply-To: <102165@nixpkgs.nixlore.dev>
-References: <102165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agda-categories: fix version
+Date: Fri, 30 Oct 2020 17:42:01 +0000
+Message-ID: <102161.rc515272897@nixpkgs.nixlore.dev>
+In-Reply-To: <102161.rc515180757@nixpkgs.nixlore.dev>
+References: <102161@nixpkgs.nixlore.dev> <102161.rc515180757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102165#issuecomment-719697903
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102161#discussion_r515272897
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built and ran it (on NixOS), but didn't actually create a movie with it, so I'm not sure if it works :P
+> diff --git a/pkgs/development/libraries/agda/agda-categories/default.nix b/pkgs/development/libraries/agda/agda-categories/default.nix
+> @@ -1,14 +1,14 @@
+> [...]
+>    pname = "agda-categories";
+>  
+>    src = fetchFromGitHub {
+>      owner = "agda";
+>      repo = "agda-categories";
+>      rev = "v${version}";
+> -    sha256 = "0n6y9xarqhj95i4h56klx10gy0fyckxbfwgiissfknpfq6l0m7r6";
+> +    hash = "sha256-Jp8KqMHu2um0jvFxt/pk3gH/QOh0mgJJLElCnFVP3lg=";
+
+Change one character in the hash to make it invalid and then run nix-build.
