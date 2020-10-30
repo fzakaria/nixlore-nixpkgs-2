@@ -1,15 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-loki: 1.6.1 -> 2.0.0
-Date: Fri, 30 Oct 2020 16:44:16 +0000
-Message-ID: <101986.c719664874@nixpkgs.nixlore.dev>
-In-Reply-To: <101986@nixpkgs.nixlore.dev>
-References: <101986@nixpkgs.nixlore.dev>
+Subject: Re: ACME module hitting account rate limits due to simultaneous cert creation
+Date: Fri, 30 Oct 2020 17:27:19 +0000
+Message-ID: <101981.c719689914@nixpkgs.nixlore.dev>
+In-Reply-To: <101981@nixpkgs.nixlore.dev>
+References: <101981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101986#issuecomment-719664874
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101981#issuecomment-719689914
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir yeah that was the first thing I checked ^^. They have tarballs for darwin in their release assets (for example: https://github.com/grafana/loki/releases/tag/v2.0.0).
+Alternatively, would an account-registering service that the cert services depend on make sense?
