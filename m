@@ -1,17 +1,19 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove mildlyincompetent from the maintainers list
-Date: Fri, 30 Oct 2020 08:00:02 +0000
-Message-ID: <102139.r520441365@nixpkgs.nixlore.dev>
-In-Reply-To: <102139@nixpkgs.nixlore.dev>
-References: <102139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpytop: 1.0.44 -> 1.0.47
+Date: Fri, 30 Oct 2020 08:06:00 +0000
+Message-ID: <102121.c719387900@nixpkgs.nixlore.dev>
+In-Reply-To: <102121@nixpkgs.nixlore.dev>
+References: <102121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102139#pullrequestreview-520441365
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102121#issuecomment-719387900
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 102121` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: sugar700 <sugar700@users.noreply.github.com>
+  1 package marked as broken and skipped:
+
+- bpytop
