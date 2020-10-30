@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Post 20.09 cleanup
-Date: Fri, 30 Oct 2020 07:24:31 +0000
-Message-ID: <101863.c719343570@nixpkgs.nixlore.dev>
-In-Reply-To: <101863@nixpkgs.nixlore.dev>
-References: <101863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-cursor-theme: patch inkscape command
+Date: Fri, 30 Oct 2020 08:13:42 +0000
+Message-ID: <102007.c719397749@nixpkgs.nixlore.dev>
+In-Reply-To: <102007@nixpkgs.nixlore.dev>
+References: <102007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101863#issuecomment-719343570
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102007#issuecomment-719397749
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus do you mind taking a quick look at the PR?
+Result of `nixpkgs-review pr 102007` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- numix-cursor-theme
