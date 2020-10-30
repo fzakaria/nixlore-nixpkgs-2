@@ -1,47 +1,37 @@
-From: "Bryan A. S" <bryanasdev000@gmail.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] velero: 1.5.1 -> 1.5.2
-Date: Fri, 30 Oct 2020 03:27:58 +0000
-Message-ID: <102128.patch.2c82b84fcf97@nixpkgs.nixlore.dev>
-In-Reply-To: <102128@nixpkgs.nixlore.dev>
-References: <102128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gojsontoyaml: init at unstable-2020-06-02
+Date: Fri, 30 Oct 2020 04:13:33 +0000
+Message-ID: <102129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102128/commits/2c82b84fcf9718f5184fbb545d6a6452e95f801e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102129
 X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Bryan A. S <bryanasdev000@gmail.com>
----
- pkgs/applications/networking/cluster/velero/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/velero/default.nix b/pkgs/applications/networking/cluster/velero/default.nix
-index 0d5835a8cde1..415031d27718 100644
---- a/pkgs/applications/networking/cluster/velero/default.nix
-+++ b/pkgs/applications/networking/cluster/velero/default.nix
-@@ -2,20 +2,20 @@
- 
- buildGoModule rec {
-   pname = "velero";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "vmware-tanzu";
-     repo = "velero";
--    sha256 = "1rmymwmglcia5j0c692g34hlffba1yqs2s0iyjpafma2zabrcnai";
-+    sha256 = "1hfi1iipbval0c0c0nnf6fz5n76za0vwczm5lq86sddqnznbvsrz";
-   };
- 
-   buildFlagsArray = ''
-     -ldflags=
-       -s -w
-       -X github.com/vmware-tanzu/velero/pkg/buildinfo.Version=${version}
--      -X github.com/vmware-tanzu/velero/pkg/buildinfo.GitSHA=87d86a45a6ca66c6c942c7c7f08352e26809426c
-+      -X github.com/vmware-tanzu/velero/pkg/buildinfo.GitSHA=456eb19668f8da603756353d9179b59b5a7bfa04
-       -X github.com/vmware-tanzu/velero/pkg/buildinfo.GitTreeState=clean
-   '';
- 
+Add gojsontoyaml, a simply tool to convert json to yaml and vice-versa written in Go.
+
+NOTE: In the project's Github there is no tag (release) so I'm using the last commit from the master.
+
+###### Things done
+
+Added package definition at `pkgs/development/tools/gojsontoyaml/default.nix` and added a reference line to `pkgs/top-level/all-packages.nix` below gjo.
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102129
+base-commit: b83e5dbc3cd164481cb556e6a5d1c0451d8bd950
