@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Update Haskell package set to LTS 16.20 (plus other fixes)
-Date: Fri, 30 Oct 2020 21:16:33 +0000
-Message-ID: <101829.merged.1604092593@nixpkgs.nixlore.dev>
-In-Reply-To: <101829@nixpkgs.nixlore.dev>
-References: <101829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] img-cat: init at 1.2.0
+Date: Fri, 30 Oct 2020 21:44:59 +0000
+Message-ID: <101937.r521053279@nixpkgs.nixlore.dev>
+In-Reply-To: <101937@nixpkgs.nixlore.dev>
+References: <101937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101829
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101937#pullrequestreview-521053279
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19c8562dbc109a049f56d78bc54e18925981ed36.
+Approved.
+
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
