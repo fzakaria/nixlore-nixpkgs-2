@@ -1,19 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssm-session-manager-plugin: 1.1.61.0 -> 1.2.7.0, add macos support
-Date: Fri, 30 Oct 2020 00:50:47 +0000
-Message-ID: <102103.c719105074@nixpkgs.nixlore.dev>
-In-Reply-To: <102103@nixpkgs.nixlore.dev>
-References: <102103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pango: fix building on darwin
+Date: Fri, 30 Oct 2020 00:53:49 +0000
+Message-ID: <102059.c719105856@nixpkgs.nixlore.dev>
+In-Reply-To: <102059@nixpkgs.nixlore.dev>
+References: <102059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102103#issuecomment-719105074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102059#issuecomment-719105856
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102103` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ssm-session-manager-plugin
+Hope ofborg evals no rebuilds for linux.
