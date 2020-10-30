@@ -1,33 +1,53 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Make gdk-pixbuf support avif
-Date: Fri, 30 Oct 2020 21:41:50 +0000
-Message-ID: <102189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libavif: build gdk-pixbuf module
+Date: Fri, 30 Oct 2020 21:41:51 +0000
+Message-ID: <102189.patch.8e01f79cf645@nixpkgs.nixlore.dev>
+In-Reply-To: <102189@nixpkgs.nixlore.dev>
+References: <102189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102189/commits/8e01f79cf64501492450f11b6b801b6a58a9a90e
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Staying up-to-date with technical progress
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102189
-base-commit: 5e9d9f07d12d78418422b471b54d5b41f58e61ca
+ pkgs/development/libraries/libavif/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/libavif/default.nix b/pkgs/development/libraries/libavif/default.nix
+index 7b6d1ecfbb27..37cd6d6d8118 100644
+--- a/pkgs/development/libraries/libavif/default.nix
++++ b/pkgs/development/libraries/libavif/default.nix
+@@ -7,6 +7,7 @@
+ , libpng
+ , libjpeg
+ , dav1d
++, gdk-pixbuf
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -22,11 +23,14 @@ stdenv.mkDerivation rec {
+ 
+   # reco: encode libaom slowest but best, decode dav1d fastest
+ 
++  PKG_CONFIG_GDK_PIXBUF_2_0_GDK_PIXBUF_MODULEDIR = "${placeholder "out"}/${gdk-pixbuf.moduleDir}";
++
+   cmakeFlags = [
+     "-DBUILD_SHARED_LIBS=ON"
+     "-DAVIF_CODEC_AOM=ON"
+     "-DAVIF_CODEC_DAV1D=ON"
+     "-DAVIF_BUILD_APPS=ON"
++    "-DAVIF_BUILD_GDK_PIXBUF=ON"
+   ];
+ 
+   nativeBuildInputs = [
+@@ -35,6 +39,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
++    gdk-pixbuf
+     libaom
+     zlib
+     libpng
