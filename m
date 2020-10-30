@@ -1,19 +1,21 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] samtools: 1.10 -> 1.11 , lumpy: 0.3.0 -> 0.3.1
-Date: Fri, 30 Oct 2020 04:24:31 +0000
-Message-ID: <100814.r520368787@nixpkgs.nixlore.dev>
-In-Reply-To: <100814@nixpkgs.nixlore.dev>
-References: <100814@nixpkgs.nixlore.dev>
+Subject: Re: kdeApplications uses qt514 by default while all-packages.nix uses qt515, causing incompatibilites
+Date: Fri, 30 Oct 2020 05:56:03 +0000
+Message-ID: <100707.c719233158@nixpkgs.nixlore.dev>
+In-Reply-To: <100707@nixpkgs.nixlore.dev>
+References: <100707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100814#pullrequestreview-520368787
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100707#issuecomment-719233158
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> How about propagating the Qt version from the transitive dependencies vs those that have direct dependencies on Qt? This way anything that needs Qt either depends on it directly (and can depend on a specific version) or it will otherwise get the Qt of its dependenc(y|ies)?
 
-LGTM. FWIW `nix-review` is building all packages successfully for me on x86_64-linux.
+You mean using passthrus? And what if you have say 3 deps from say kdeFrameworks, that each depends on qtbase, which dep's qtbase do you choose? Do you verify they all use the same qtbase?
 
-Reviewed-by: jbedo <jbedo@users.noreply.github.com>
+I think because this can become a mess, we have `lib.newScope`. The problem is that we have slightly forgot about it, and we used different scopes' `callPackage`s all in all-packages.nix.
+
+@FRidh is right in 2 points: 1) "always use the `callPackage` of the scope you are in", and 2) for that to be made clear, we need a `qt-applications.nix`.
