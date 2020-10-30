@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] retroarch/cores: unmark broken
-Date: Fri, 30 Oct 2020 11:22:15 +0000
-Message-ID: <102145.c719496407@nixpkgs.nixlore.dev>
-In-Reply-To: <102145@nixpkgs.nixlore.dev>
-References: <102145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bctoolbox: 4.4.0 -> 4.4.6
+Date: Fri, 30 Oct 2020 11:38:12 +0000
+Message-ID: <102088.r520588144@nixpkgs.nixlore.dev>
+In-Reply-To: <102088@nixpkgs.nixlore.dev>
+References: <102088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102145#issuecomment-719496407
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102088#pullrequestreview-520588144
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102145` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package marked as broken and skipped:
+Upstream changes seem minimal and safe
 
-- libretro.mame2016
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
