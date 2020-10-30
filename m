@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iosevka-bin: add support for variants
-Date: Fri, 30 Oct 2020 19:59:59 +0000
-Message-ID: <101132.rc515347529@nixpkgs.nixlore.dev>
-In-Reply-To: <101132.patch.d3025ee8c62c@nixpkgs.nixlore.dev>
-References: <101132@nixpkgs.nixlore.dev> <101132.patch.d3025ee8c62c@nixpkgs.nixlore.dev>
+Date: Fri, 30 Oct 2020 20:00:50 +0000
+Message-ID: <101132.rc515347899@nixpkgs.nixlore.dev>
+In-Reply-To: <101132.rc515347529@nixpkgs.nixlore.dev>
+References: <101132@nixpkgs.nixlore.dev> <101132.rc515347529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101132#discussion_r515347529
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101132#discussion_r515347899
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +file=$(nix-instantiate --eval -A iosevka-bin.meta.position | sed -r 's/^"(.*):[0-9]+"$/\1/')
 > +sed -i "s/$oldVersion/$version/" "$file"
 
-could this use `update-source-version`?
+No, because it tries to update the hash, which doesn't exist (since I'm maintaining a list of hashes).
