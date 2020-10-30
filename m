@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Calamares installer
-Date: Thu, 29 Oct 2020 18:12:26 +0000
-Message-ID: <100475.c718931321@nixpkgs.nixlore.dev>
-In-Reply-To: <100475@nixpkgs.nixlore.dev>
-References: <100475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] textadept: 10.2 -> 10.8
+Date: Fri, 30 Oct 2020 02:24:12 +0000
+Message-ID: <100266.c719130830@nixpkgs.nixlore.dev>
+In-Reply-To: <100266@nixpkgs.nixlore.dev>
+References: <100266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100475#issuecomment-718931321
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100266#issuecomment-719130830
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 100266` [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/user-friendly-nixos-distro/1348/57
+  1 package built:
+- textadept
