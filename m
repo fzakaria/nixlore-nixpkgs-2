@@ -1,66 +1,37 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] make-disk-image: support legacy+gpt
-Date: Fri, 30 Oct 2020 16:24:39 +0000
-Message-ID: <102174.patch.d78aa080f5ba@nixpkgs.nixlore.dev>
-In-Reply-To: <102174@nixpkgs.nixlore.dev>
-References: <102174@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] nixos ec2/create-amis.sh: shellcheck: explicitly make the additions to block_device_mappings single strings
+Date: Fri, 30 Oct 2020 16:24:40 +0000
+Message-ID: <102173.patch.7dac8470cf69@nixpkgs.nixlore.dev>
+In-Reply-To: <102173@nixpkgs.nixlore.dev>
+References: <102173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102174/commits/d78aa080f5ba5f0920dd3e8a212c8c02cde411a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102173/commits/7dac8470cf69d10bcea3a61b1919cebf12a94fe6
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/make-disk-image.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ nixos/maintainers/scripts/ec2/create-amis.sh | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
-index 8aa606a56af8..a4a488a1b3ea 100644
---- a/nixos/lib/make-disk-image.nix
-+++ b/nixos/lib/make-disk-image.nix
-@@ -28,6 +28,9 @@
-   #   partition of reasonable size is created in addition to the root partition.
-   # For "legacy", the msdos partition table is used and a single large root
-   #   partition is created.
-+  # For "legacy+gpt", the GPT partition table is used, a 1MiB no-fs partition for
-+  #   use by the bootloader is created, and a single large root partition is
-+  #   created.
-   # For "hybrid", the GPT partition table is used and a mandatory ESP
-   #   partition of reasonable size is created in addition to the root partition.
-   #   Also a legacy MBR will be present.
-@@ -54,7 +57,7 @@
-   format ? "raw"
- }:
+diff --git a/nixos/maintainers/scripts/ec2/create-amis.sh b/nixos/maintainers/scripts/ec2/create-amis.sh
+index 6e2836a7a97d..16aa5ce35f45 100755
+--- a/nixos/maintainers/scripts/ec2/create-amis.sh
++++ b/nixos/maintainers/scripts/ec2/create-amis.sh
+@@ -225,10 +225,10 @@ upload_image() {
+             --virtualization-type hvm
+         )
  
--assert partitionTableType == "legacy" || partitionTableType == "efi" || partitionTableType == "hybrid" || partitionTableType == "none";
-+assert partitionTableType == "legacy" || partitionTableType == "legacy+gpt" || partitionTableType == "efi" || partitionTableType == "hybrid" || partitionTableType == "none";
- # We use -E offset=X below, which is only supported by e2fsprogs
- assert partitionTableType != "none" -> fsType == "ext4";
+-        block_device_mappings+=(DeviceName=/dev/sdb,VirtualName=ephemeral0)
+-        block_device_mappings+=(DeviceName=/dev/sdc,VirtualName=ephemeral1)
+-        block_device_mappings+=(DeviceName=/dev/sdd,VirtualName=ephemeral2)
+-        block_device_mappings+=(DeviceName=/dev/sde,VirtualName=ephemeral3)
++        block_device_mappings+=("DeviceName=/dev/sdb,VirtualName=ephemeral0")
++        block_device_mappings+=("DeviceName=/dev/sdc,VirtualName=ephemeral1")
++        block_device_mappings+=("DeviceName=/dev/sdd,VirtualName=ephemeral2")
++        block_device_mappings+=("DeviceName=/dev/sde,VirtualName=ephemeral3")
  
-@@ -75,6 +78,7 @@ let format' = format; in let
- 
-   rootPartition = { # switch-case
-     legacy = "1";
-+    "legacy+gpt" = "2";
-     efi = "2";
-     hybrid = "3";
-   }.${partitionTableType};
-@@ -85,6 +89,16 @@ let format' = format; in let
-         mklabel msdos \
-         mkpart primary ext4 1MiB -1
-     '';
-+    "legacy+gpt" = ''
-+      parted --script $diskImage -- \
-+        mklabel gpt \
-+        mkpart no-fs 1MB 2MB \
-+        set 1 bios_grub on \
-+        align-check optimal 1 \
-+        mkpart primary ext4 2MB -1 \
-+        align-check optimal 2 \
-+        print
-+    '';
-     efi = ''
-       parted --script $diskImage -- \
-         mklabel gpt \
+         ami_id=$(
+             aws ec2 register-image \
