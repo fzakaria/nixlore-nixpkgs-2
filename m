@@ -1,29 +1,17 @@
-From: "takagiy" <takagiy@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add package wmderland
-Date: Fri, 30 Oct 2020 05:41:12 +0000
-Message-ID: <101852.rc514882353@nixpkgs.nixlore.dev>
-In-Reply-To: <101852.rc514569057@nixpkgs.nixlore.dev>
-References: <101852@nixpkgs.nixlore.dev> <101852.rc514569057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kdeApplications: 20.08.1 -> 20.08.2
+Date: Fri, 30 Oct 2020 05:46:03 +0000
+Message-ID: <101906.c719220168@nixpkgs.nixlore.dev>
+In-Reply-To: <101906@nixpkgs.nixlore.dev>
+References: <101906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101852#discussion_r514882353
-X-GitHub-Login: takagiy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101906#issuecomment-719220168
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/window-managers/wmderland.nix b/nixos/modules/services/x11/window-managers/wmderland.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +{
-> +  options.services.xserver.windowManager.wmderland = {
-> +    enable = mkEnableOption "wmderland";
-> +
-> +    extraPackages = mkOption {
-> +      type = with types; listOf package;
-> +      default = with pkgs; [ rofi ];
+No strong objections. Considering this change is smaller then mine, and that @ttuegel is not that responsive regarding it, and the fact it doesn't conflict much and doesn't relate much to mine, it'd be better not to wait with this PR.
 
-Thank you.
-I was not sure what default value of this option should be. I’ll add some packages mentioned in example/config (something like rofi, urxvt, light and dust), and feh and hsetroot too (probably needed to set the desktop background).
-Maybe, should some lock things be present? The original config uses [displayctl](https://github.com/aesophor/displayctl), an wrapper of i3lock-color, etc., which is, however, not in nixpkgs.
+I do tend to think that probably 20.08.2 has better qt5.15 support that's why it'd be better to put these changes there, but merging these changes alone will probably not make things worse.
