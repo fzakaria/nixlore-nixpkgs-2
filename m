@@ -1,40 +1,56 @@
-From: "moben" <moben@users.noreply.github.com>
+From: "Benedikt Morbach" <benedikt.morbach@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [WIP] fhs-userenv-bubblewrap: Support ld.so.conf/cache
-Date: Fri, 30 Oct 2020 19:05:49 +0000
-Message-ID: <102178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fhs-userenv-bubblewrap: Preserve symlinks
+Date: Fri, 30 Oct 2020 19:05:50 +0000
+Message-ID: <102178.patch.e00c8e351a87@nixpkgs.nixlore.dev>
+In-Reply-To: <102178@nixpkgs.nixlore.dev>
+References: <102178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102178/commits/e00c8e351a87cdbfa4c1b229dbe4777a9cc97f47
 X-GitHub-Login: moben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
+Preserve top-level symlinks such as /lib -> /usr/lib.
 
-This is an effort to fix compatibility with the new steam runtime. See also #100655
+This allows nested containers such as Steam's new runtime to remount
+/usr if they need to and then run unmodified binaries that reference
+e.g. /lib/ld-linux-x86-64.so.2
 
-There are currently 2 parts to this:
-
-1. Preserve the symlink structure that is created for the FHS environment when launching the bwrap container (`bin` --> `usr/bin`, ...). This is to allow things like bind-mounting another `/usr` inside to work like they would on another distribution with a "usr-merge" implemented and also overwrite the things in `/bin`.
-2. Create the setup some symlinks to allow `/etc/ld.so.conf` and `/etc/ld.so.cache` to function with our glibc. This should make our current setting of `LD_LIBRARY_PATH` obsolete as well and improves compatibility e.g. with games that incorrectly overwrite that instead of appending to it.
-
-There is still a bit more testing needed until the linked issue is fully resolved. However as far as I can currently tell these changes are all that is necessarily NixOS specific.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Before, we would mount the fully resolved host directory at /lib and
+thus the dynamic loader would always be the one from the host filesystem.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102178
-base-commit: 0da76dab4c2acce5ebf404c400d38ad95c52b152
+ .../build-fhs-userenv-bubblewrap/default.nix          | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
+index 83d5d371b397..f61c93f8f315 100644
+--- a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
++++ b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
+@@ -64,10 +64,14 @@ let
+     for i in ${env}/*; do
+       path="/''${i##*/}"
+       if [[ $path == '/etc' ]]; then
+-        continue
++        :
++      elif [[ -L $i ]]; then
++        symlinks="$symlinks --symlink $(readlink $i) $path"
++        blacklist="$blacklist $path"
++      else
++        ro_mounts="$ro_mounts --ro-bind $i $path"
++        blacklist="$blacklist $path"
+       fi
+-      ro_mounts="$ro_mounts --ro-bind $i $path"
+-      blacklist="$blacklist $path"
+     done
+ 
+     if [[ -d ${env}/etc ]]; then
+@@ -97,6 +101,7 @@ let
+       --ro-bind /nix /nix \
+       ${etcBindFlags} \
+       $ro_mounts \
++      $symlinks \
+       "''${auto_mounts[@]}" \
+       ${init runScript}/bin/${name}-init ${initArgs}
+   '';
