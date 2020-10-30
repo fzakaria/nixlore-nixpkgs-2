@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "srid" <srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tauri-bundler: init at 0.9.3
-Date: Fri, 30 Oct 2020 19:09:38 +0000
-Message-ID: <102064.c719743913@nixpkgs.nixlore.dev>
-In-Reply-To: <102064@nixpkgs.nixlore.dev>
-References: <102064@nixpkgs.nixlore.dev>
+Subject: Giara - GNOME reddit client
+Date: Fri, 30 Oct 2020 19:13:17 +0000
+Message-ID: <102179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102064#issuecomment-719743913
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102179
+X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102064` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+Giara is a A GTK app for Reddit
+
+Announced here: https://new.reddit.com/r/gnome/comments/jkzm68/gnome_developer_creates_a_reddit_client_for_gnome/gamnfn4/?context=3
+
+**Metadata**
+
+* homepage URL: https://giara.gabmus.org/
+* source URL: https://gitlab.gnome.org/World/giara
+* license: gplv3
+* platforms: linux
+
+![image](https://user-images.githubusercontent.com/3998/97747515-7b53d000-1ac2-11eb-92b9-4af3b94279fe.png)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/102179
