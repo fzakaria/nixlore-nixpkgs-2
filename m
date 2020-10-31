@@ -1,27 +1,26 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "lordcirth" <lordcirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soil: fix dead url, enable on darwin
-Date: Sat, 31 Oct 2020 00:58:15 +0000
-Message-ID: <101042.rc515436343@nixpkgs.nixlore.dev>
-In-Reply-To: <101042.rc515032004@nixpkgs.nixlore.dev>
-References: <101042@nixpkgs.nixlore.dev> <101042.rc515032004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] [WIP] ipfs-cluster: systemd service
+Date: Sat, 31 Oct 2020 01:25:40 +0000
+Message-ID: <100871.rc515439301@nixpkgs.nixlore.dev>
+In-Reply-To: <100871.rc506999028@nixpkgs.nixlore.dev>
+References: <100871@nixpkgs.nixlore.dev> <100871.rc506999028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101042#discussion_r515436343
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871#discussion_r515439301
+X-GitHub-Login: lordcirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/soil/default.nix b/pkgs/development/libraries/soil/default.nix
-> @@ -1,28 +1,41 @@
-> [...]
->    name = "soil";
->  
-> -  src = fetchurl {
-> -    url    = "http://www.lonesock.net/files/soil.zip";
-> -    sha256 = "00gpwp9dldzhsdhksjvmbhsd2ialraqbv6v6dpikdmpncj6mnc52";
-> +  src = fetchzip {
-> +    url = "https://web.archive.org/web/20200104042737id_/http://www.lonesock.net/files/soil.zip";
-> +    sha256 = "1c05nwbnfdgwaz8ywn7kg2xrcvrcbpdyhcfkkiiwk69zvil0pbgd";
+> diff --git a/nixos/modules/services/network-filesystems/ipfs-cluster.nix b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
+> @@ -0,0 +1,123 @@
+> +{ config, lib, pkgs, options, ... }:
+> +with lib;
+> +let
+> +  cfg = config.services.ipfs-cluster;
+> +  opt = options.services.ipfs-cluster;
+> +
+> +  # secret is by envvar, not flag
+> +  initFlags = toString [
 
-Yeah I got the same thing for fetchurl too. Fetchzip changes the hash, not exactly sure how that is computed
+I figured there would be more flags soon enough
