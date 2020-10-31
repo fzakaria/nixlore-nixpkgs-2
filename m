@@ -1,16 +1,17 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] greetd: init at 0.7.0
-Date: Sat, 31 Oct 2020 16:11:41 +0000
-Message-ID: <102242.c719954312@nixpkgs.nixlore.dev>
-In-Reply-To: <102242@nixpkgs.nixlore.dev>
-References: <102242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Support journal gatewayd
+Date: Sat, 31 Oct 2020 16:15:37 +0000
+Message-ID: <102213.c719954831@nixpkgs.nixlore.dev>
+In-Reply-To: <102213@nixpkgs.nixlore.dev>
+References: <102213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102242#issuecomment-719954312
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102213#issuecomment-719954831
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should I move the packages to `pkgs/applications/display-managers/`?
-greetd isn't really a display manager, but it's close...
+@ajs124 Thanks for the link. 
+I started to discuss about this feature in the PR #101885 . 
+I would however prefer to let this PR open because it's not improvement but a bug fix (the NixOS option `services.journald.enableHttpGateway` is currently broken).
