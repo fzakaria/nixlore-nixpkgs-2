@@ -1,19 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tuxinaut" <tuxinaut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lexicon: 3.4.3 -> 3.4.4
-Date: Sat, 31 Oct 2020 13:08:40 +0000
-Message-ID: <102223.c719931542@nixpkgs.nixlore.dev>
-In-Reply-To: <102223@nixpkgs.nixlore.dev>
-References: <102223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.SudoEdit-vim: init at 2020-02-27
+Date: Sat, 31 Oct 2020 13:10:46 +0000
+Message-ID: <102229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102223#issuecomment-719931542
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102229
+X-GitHub-Login: tuxinaut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102223` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+Adds https://github.com/chrisbra/SudoEdit.vim to vim-plugins, This plugin enables vim to read files, using sudo or su or any other tool that can be used for changing the authentication of a user.
 
-- lexicon
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102229
+base-commit: f28c4a120f5cacdad318782ccdd5b3599cea7e65
