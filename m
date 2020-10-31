@@ -1,27 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soil: fix dead url, enable on darwin
-Date: Sat, 31 Oct 2020 09:44:48 +0000
-Message-ID: <101042.rc515478769@nixpkgs.nixlore.dev>
-In-Reply-To: <101042.rc515032004@nixpkgs.nixlore.dev>
-References: <101042@nixpkgs.nixlore.dev> <101042.rc515032004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rufo (Ruby formatter): init at 0.12.0
+Date: Sat, 31 Oct 2020 15:12:54 +0000
+Message-ID: <100663.c719946920@nixpkgs.nixlore.dev>
+In-Reply-To: <100663@nixpkgs.nixlore.dev>
+References: <100663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101042#discussion_r515478769
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100663#issuecomment-719946920
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/soil/default.nix b/pkgs/development/libraries/soil/default.nix
-> @@ -1,28 +1,41 @@
-> [...]
->    name = "soil";
->  
-> -  src = fetchurl {
-> -    url    = "http://www.lonesock.net/files/soil.zip";
-> -    sha256 = "00gpwp9dldzhsdhksjvmbhsd2ialraqbv6v6dpikdmpncj6mnc52";
-> +  src = fetchzip {
-> +    url = "https://web.archive.org/web/20200104042737id_/http://www.lonesock.net/files/soil.zip";
-> +    sha256 = "1c05nwbnfdgwaz8ywn7kg2xrcvrcbpdyhcfkkiiwk69zvil0pbgd";
+Result of `nixpkgs-review pr 100663` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Why switch to fetchzip? (fetchzip unpacks, removes the timestamps and re-hashes, true)
+  1 package built:
+
+- rufo
