@@ -1,38 +1,65 @@
 From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <kpg@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] nixos/fossil-server: don't create directories automatically
-Date: Sat, 31 Oct 2020 11:39:00 +0000
-Message-ID: <102221.patch.9d3745023d7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] nixos/fossil-server: add user, group options
+Date: Sat, 31 Oct 2020 11:39:01 +0000
+Message-ID: <102221.patch.e5e41a3a2a13@nixpkgs.nixlore.dev>
 In-Reply-To: <102221@nixpkgs.nixlore.dev>
 References: <102221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102221/commits/9d3745023d7ac36e601843336173e9f122787330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102221/commits/e5e41a3a2a130d6ce4ad8d38221d5d1980202155
 X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-User should manually create his Fossil repositories, then point the
-Fossil server to them.
+Allows to control what the Fossil server sees by setting chowns on fs,
+and makes it persist between reboots
 ---
- nixos/modules/services/development/fossil-server.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ .../services/development/fossil-server.nix    | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
 diff --git a/nixos/modules/services/development/fossil-server.nix b/nixos/modules/services/development/fossil-server.nix
-index d40a166284c2..e9ea901ff460 100644
+index e9ea901ff460..2e35cf0a0dc4 100644
 --- a/nixos/modules/services/development/fossil-server.nix
 +++ b/nixos/modules/services/development/fossil-server.nix
-@@ -111,13 +111,6 @@ in
+@@ -103,17 +103,40 @@ in
+       description = ''If REPOSITORY is dir, URL "/" lists repos.'';
+     };
  
++    user = mkOption {
++      type = types.str;
++      default = "fossil";
++      description = "User to run fossil as";
++    };
++
++    group = mkOption {
++      type = types.str;
++      default = "fossil";
++      description = "Group to run fossil as";
++    };
++
+   };
+ 
+   ###### implementation
+ 
+   config = mkIf cfg.enable {
+ 
++    users.users.${cfg.user} = {
++      description     = "Fossil server user";
++      group           = cfg.group;
++    };
++
++    users.groups.${cfg.group} = {
++      members = [ cfg.user ];
++    };
++
      networking.firewall.allowedTCPPorts = [ cfg.port ];
      systemd.services.fossil = {
--      preStart = if lib.strings.hasSuffix ".fossil" cfg.repository
--                 then ""
--                 else  ''
--                   if [ ! -d ${cfg.repository} ]; then
--                     mkdir -pv ${cfg.repository};
--                   fi
--                 '';
        after = [ "network.target" ];
        wantedBy = [ "multi-user.target" ];
        serviceConfig = {
++        User = cfg.user;
++        Group = cfg.group;
+         ExecStart = "${pkgs.fossil}/bin/fossil server "
+         + (optionalString (cfg.baseurl != "") "--baseurl ${cfg.baseurl} ")
+         + (optionalString (cfg.extroot != "") "--extroot ${cfg.extroot} ")
