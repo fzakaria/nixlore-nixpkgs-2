@@ -1,23 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enet: 1.3.15 -> 1.3.16
-Date: Sat, 31 Oct 2020 20:39:33 +0000
-Message-ID: <102252.c719985855@nixpkgs.nixlore.dev>
-In-Reply-To: <102252@nixpkgs.nixlore.dev>
-References: <102252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] check_systemd: init at 2.2.1
+Date: Sat, 31 Oct 2020 20:39:53 +0000
+Message-ID: <102271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102252#issuecomment-719985855
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102271
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102252` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+and remove pynagsystemd, which it replaces.
 
-  1 package marked as broken and skipped:
+pynagsystemd is not compatible with nixos's version of systemd, and is unmaintained. check_systemd is a maintained fork of it, which is compatible with systemd 246.
 
-- dolphinEmuMaster
+###### Things done
 
-  1 package built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- enet
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102271
+base-commit: 57692d5327a3f8a15479fbec1781f42a4e908995
