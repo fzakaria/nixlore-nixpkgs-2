@@ -1,36 +1,33 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] deeptools,tebreak,python3Packages.cnvkit,python3Packages.HTSeq: Fix test
-Date: Sat, 31 Oct 2020 12:45:50 +0000
-Message-ID: <102140.c719929113@nixpkgs.nixlore.dev>
-In-Reply-To: <102140@nixpkgs.nixlore.dev>
-References: <102140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rubocop: 0.77.0 -> 1.1.0
+Date: Sat, 31 Oct 2020 12:46:23 +0000
+Message-ID: <102228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102140#issuecomment-719929113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102228
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102140` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package marked as broken and skipped:
+https://github.com/rubocop-hq/rubocop/releases/tag/v1.1.0
 
-- kmymoney
+###### Things done
 
-  14 packages built:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- aqbanking
-- deeptools
-- gnucash
-- lasso
-- matrix-synapse
-- python27Packages.HTSeq
-- python37Packages.HTSeq
-- python37Packages.cnvkit
-- python37Packages.pysaml2
-- python38Packages.HTSeq
-- python38Packages.cnvkit
-- python38Packages.pysaml2
-- tebreak
-- xmlsec
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102228
+base-commit: f28c4a120f5cacdad318782ccdd5b3599cea7e65
