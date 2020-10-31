@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert #101058 coq: propagate and install ocaml and findlib
-Date: Sat, 31 Oct 2020 08:08:07 +0000
-Message-ID: <101972.merged.1604131687@nixpkgs.nixlore.dev>
-In-Reply-To: <101972@nixpkgs.nixlore.dev>
-References: <101972@nixpkgs.nixlore.dev>
+Subject: Re: Convert remaining python2 applications over to python3
+Date: Sat, 31 Oct 2020 09:16:04 +0000
+Message-ID: <101964.c719907623@nixpkgs.nixlore.dev>
+In-Reply-To: <101964@nixpkgs.nixlore.dev>
+References: <101964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101972
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101964#issuecomment-719907623
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cab21b48b46086d5240dcee4dd018cb4a78c074.
+@jonringer our XML packages include `findXMLCatalogs` hook which should make them available when you add them as dependencies.
