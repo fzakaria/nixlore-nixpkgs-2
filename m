@@ -1,15 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Make gdk-pixbuf support avif
-Date: Sat, 31 Oct 2020 11:21:34 +0000
-Message-ID: <102189.c719920164@nixpkgs.nixlore.dev>
-In-Reply-To: <102189@nixpkgs.nixlore.dev>
-References: <102189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vgrep: 2.4.0 -> 2.5.0
+Date: Sat, 31 Oct 2020 11:24:22 +0000
+Message-ID: <102219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102189#issuecomment-719920164
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102219
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, the docs mention the module https://github.com/NixOS/nixpkgs/blob/1ecc5c7760b6961327377f2473db2538359da358/nixos/modules/services/x11/gdk-pixbuf.nix#L11-L25, we would need to make `wrapGAppsHook` do that and include the cache file in each derivation using `wrapGAppsHook`.
+https://github.com/vrothberg/vgrep/releases/tag/v2.5.0
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102219
+base-commit: 1ecc5c7760b6961327377f2473db2538359da358
