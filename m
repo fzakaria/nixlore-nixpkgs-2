@@ -1,16 +1,15 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mrsh: 2020-01-08 -> 2020-07-27 etc.
-Date: Sat, 31 Oct 2020 20:40:55 +0000
-Message-ID: <101910.c719985981@nixpkgs.nixlore.dev>
-In-Reply-To: <101910@nixpkgs.nixlore.dev>
-References: <101910@nixpkgs.nixlore.dev>
+Subject: Re: Convert remaining python2 applications over to python3
+Date: Sat, 31 Oct 2020 22:22:27 +0000
+Message-ID: <101964.c719995692@nixpkgs.nixlore.dev>
+In-Reply-To: <101964@nixpkgs.nixlore.dev>
+References: <101964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101910#issuecomment-719985981
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101964#issuecomment-719995692
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So now I am trying the opposite, forcing GCC to avoid the problem...
-Please test it on macOS again when you have time.
+@freezeboy when https://github.com/NixOS/nixpkgs/pull/99631 gets merged, python2x wont be a dependency of graalvm anymore.
