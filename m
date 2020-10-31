@@ -1,103 +1,35 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] undervolt: expose power limits as Nixopts
-Date: Sat, 31 Oct 2020 10:05:03 +0000
-Message-ID: <102215.patch.dfce71ff5eba@nixpkgs.nixlore.dev>
-In-Reply-To: <102215@nixpkgs.nixlore.dev>
-References: <102215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5: 5.15.0 -> 5.15.1
+Date: Sat, 31 Oct 2020 10:07:00 +0000
+Message-ID: <102216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102215/commits/dfce71ff5ebac8095e778183c4ca03875e9c27c4
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102216
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We no longer escape the flags because the power limit flags want two arguments
-If we escaped them, we'd only get one argument with an escaped space in it.
+###### Motivation for this change
 
-Undervolt's flags don't have anything in them that would need to be escaped, so
-that shouldn't break anything
+New upstream version.
 
-(cherry picked from commit eb4e67505fdf9c521106b3ba9c6f300c77adee6c)
+Closes #100041.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/hardware/undervolt.nix | 46 ++++++++++++++++++-
- 1 file changed, 44 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/hardware/undervolt.nix b/nixos/modules/services/hardware/undervolt.nix
-index 054ffa35050a..9c2f78a755dd 100644
---- a/nixos/modules/services/hardware/undervolt.nix
-+++ b/nixos/modules/services/hardware/undervolt.nix
-@@ -3,7 +3,12 @@
- with lib;
- let
-   cfg = config.services.undervolt;
--  cliArgs = lib.cli.toGNUCommandLineShell {} {
-+
-+  mkPLimit = limit: window:
-+    if (isNull limit && isNull window) then null
-+    else assert asserts.assertMsg (!isNull limit && !isNull window) "Both power limit and window must be set";
-+      "${toString limit} ${toString window}";
-+  cliArgs = lib.cli.toGNUCommandLine {} {
-     inherit (cfg)
-       verbose
-       temp
-@@ -21,6 +26,9 @@ let
- 
-     temp-bat = cfg.tempBat;
-     temp-ac = cfg.tempAc;
-+
-+    power-limit-long = mkPLimit cfg.p1.limit cfg.p1.window;
-+    power-limit-short = mkPLimit cfg.p2.limit cfg.p2.window;
-   };
- in
- {
-@@ -104,6 +112,40 @@ in
-       '';
-     };
- 
-+    p1.limit = mkOption {
-+      type = with types; nullOr int;
-+      default = null;
-+      description = ''
-+        The P1 Power Limit in Watts.
-+        Both limit and window must be set.
-+      '';
-+    };
-+    p1.window = mkOption {
-+      type = with types; nullOr (oneOf [ float int ]);
-+      default = null;
-+      description = ''
-+        The P1 Time Window in seconds.
-+        Both limit and window must be set.
-+      '';
-+    };
-+
-+    p2.limit = mkOption {
-+      type = with types; nullOr int;
-+      default = null;
-+      description = ''
-+        The P2 Power Limit in Watts.
-+        Both limit and window must be set.
-+      '';
-+    };
-+    p2.window = mkOption {
-+      type = with types; nullOr (oneOf [ float int ]);
-+      default = null;
-+      description = ''
-+        The P2 Time Window in seconds.
-+        Both limit and window must be set.
-+      '';
-+    };
-+
-     useTimer = mkOption {
-       type = types.bool;
-       default = false;
-@@ -133,7 +175,7 @@ in
-       serviceConfig = {
-         Type = "oneshot";
-         Restart = "no";
--        ExecStart = "${pkgs.undervolt}/bin/undervolt ${cliArgs}";
-+        ExecStart = "${pkgs.undervolt}/bin/undervolt ${toString cliArgs}";
-       };
-     };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/102216
+base-commit: 6a1782986d54fa2c87853780e7464b489455c447
