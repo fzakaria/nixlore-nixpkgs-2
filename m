@@ -1,17 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ethorsoe" <ethorsoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] python-miio: fix
-Date: Sat, 31 Oct 2020 06:59:03 +0000
-Message-ID: <102210.r521118676@nixpkgs.nixlore.dev>
-In-Reply-To: <102210@nixpkgs.nixlore.dev>
-References: <102210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/security/pam.nix: add enableSSHAgentAuthNoHome
+Date: Sat, 31 Oct 2020 07:17:26 +0000
+Message-ID: <102187.rc515466748@nixpkgs.nixlore.dev>
+In-Reply-To: <102187.rc515393618@nixpkgs.nixlore.dev>
+References: <102187@nixpkgs.nixlore.dev> <102187.rc515393618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102210#pullrequestreview-521118676
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102187#discussion_r515466748
+X-GitHub-Login: ethorsoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When backporting changes, please follow https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes.
+> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+> @@ -152,6 +152,20 @@ let
+> [...]
+>  
+> +      sshAgentAuthNoHome = mkOption {
+> +        default = false;
+> +        type = types.bool;
+> +        description = ''
+> +          If set, the calling user's SSH agent is used to authenticate
+> +          against the keys in the calling user's ssh keys, like
+> +          sshAgentAuth. Use this option, when user trying to authenticate
 
-Namely, you should be doing `git cherry-pick -x <rev>` from a commit that has already landed in master. If the branches have diverged, you may alter the commit or add another commit to ensure that the package is able to still evaluate and build
+added
