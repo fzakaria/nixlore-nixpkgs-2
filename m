@@ -1,35 +1,34 @@
-From: "David Anderson" <dave@natulte.net>
+From: "Pacman99" <Pacman99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/transmission: point at the settings dir in cfg.home.
-Date: Sat, 31 Oct 2020 02:08:21 +0000
-Message-ID: <102204.patch.43effbbc59d1@nixpkgs.nixlore.dev>
-In-Reply-To: <102204@nixpkgs.nixlore.dev>
-References: <102204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/jitsi-meet: add nat configuration in the documentation
+Date: Sat, 31 Oct 2020 02:13:19 +0000
+Message-ID: <102205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102204/commits/43effbbc59d177f152f83a2cd0d4183b0e201e9b
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102205
+X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this, transmission starts with an empty config when using
-a custom home location.
+The localAddress and publicAddress configuration is required when jitsi meet is run behind a NAT: https://jitsi.github.io/handbook/docs/devops-guide/devops-guide-manual#running-behind-nat. I think it would be a good idea to add it to the manual, since jitsi meet won't work for many without those settings.
+This adds example nat settings to the second example in the jitsi meet doc.
 
-Signed-off-by: David Anderson <dave@natulte.net>
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/torrent/transmission.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-index 014a22bb5a8d..aeb58a7194f9 100644
---- a/nixos/modules/services/torrent/transmission.nix
-+++ b/nixos/modules/services/torrent/transmission.nix
-@@ -197,7 +197,7 @@ in
-           install -D -m 600 -o '${cfg.user}' -g '${cfg.group}' /dev/stdin \
-            '${cfg.home}/${settingsDir}/settings.json'
-         '')];
--        ExecStart="${pkgs.transmission}/bin/transmission-daemon -f";
-+        ExecStart="${pkgs.transmission}/bin/transmission-daemon -f -g ${cfg.home}/${settingsDir}";
-         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-         User = cfg.user;
-         Group = cfg.group;
+GitHub: https://github.com/NixOS/nixpkgs/pull/102205
+base-commit: 800ebd4561d6d4470fc53b51766fb1a600b65488
