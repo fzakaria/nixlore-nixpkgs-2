@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Init libdatrie, libthai, ibus-engines.libthai; build pango with libthai
-Date: Sat, 31 Oct 2020 20:21:34 +0000
-Message-ID: <102122.rc515535450@nixpkgs.nixlore.dev>
-In-Reply-To: <102122.patch.0b884cec25bd@nixpkgs.nixlore.dev>
-References: <102122@nixpkgs.nixlore.dev> <102122.patch.0b884cec25bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add fetcher: fetchFromSourcehut
+Date: Sat, 31 Oct 2020 20:22:48 +0000
+Message-ID: <102225.rc515535532@nixpkgs.nixlore.dev>
+In-Reply-To: <102225@nixpkgs.nixlore.dev>
+References: <102225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102122#discussion_r515535450
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102225#discussion_r515535532
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-libthai/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-libthai/default.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/build-support/fetchsrht/default.nix b/pkgs/build-support/fetchsrht/default.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +  version = "0.1.4";
+> +, name ? "source"
+> +, ... # For hash agility
+> +} @ args:
 > +
-> +  src = fetchurl {
-> +    url = "https://linux.thai.net/pub/ThaiLinux/software/libthai/ibus-libthai-${version}.tar.xz";
-> +    sha256 = "0iam7308rxkx2xwaabc5wyj7vrxgd4cr95pvwrkm8fr9gh2xnwgv";
-> +  };
+> +with lib;
 > +
-> +  nativeBuildInputs = [ makeWrapper pkg-config ];
+> +if !(elem vc [ "git" "hg" ])
+> +  then throw "fetchFromSourcehut: Version control ${vc} is not supported"
 
-Why is `makeWrapper` here and in the other expressions?
+IDK if there is a better way to do it
