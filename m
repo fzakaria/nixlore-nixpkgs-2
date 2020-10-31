@@ -1,27 +1,35 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add fetcher: fetchFromSourcehut
-Date: Sat, 31 Oct 2020 21:20:01 +0000
-Message-ID: <102225.rc515540922@nixpkgs.nixlore.dev>
-In-Reply-To: <102225.rc515535532@nixpkgs.nixlore.dev>
-References: <102225@nixpkgs.nixlore.dev> <102225.rc515535532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pantalaimon, matrix-nio: update
+Date: Sat, 31 Oct 2020 21:25:33 +0000
+Message-ID: <102278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102225#discussion_r515540922
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102278
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchsrht/default.nix b/pkgs/build-support/fetchsrht/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +, name ? "source"
-> +, ... # For hash agility
-> +} @ args:
-> +
-> +with lib;
-> +
-> +if !(elem vc [ "git" "hg" ])
-> +  then throw "fetchFromSourcehut: Version control ${vc} is not supported"
+##### Motivation for this change
 
-I think we should assign a `type` of a repository and the `baseDomain` part independently. A subdomain could be set to arbitrary values (i.e. mercurial.example.org).
+update
+
+changelog in commit message
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102278
+base-commit: fd0b3839b231d688b0780ef973e3eb9611d383eb
