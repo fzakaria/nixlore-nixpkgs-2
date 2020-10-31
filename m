@@ -1,13 +1,13 @@
-From: "pkern" <pkern@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/prometheus: Support environmentFile
-Date: Sat, 31 Oct 2020 19:00:33 +0000
-Message-ID: <97933.rc515528132@nixpkgs.nixlore.dev>
+Date: Sat, 31 Oct 2020 19:02:40 +0000
+Message-ID: <97933.rc515528333@nixpkgs.nixlore.dev>
 In-Reply-To: <97933.rc515506309@nixpkgs.nixlore.dev>
 References: <97933@nixpkgs.nixlore.dev> <97933.rc515506309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97933#discussion_r515528132
-X-GitHub-Login: pkern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97933#discussion_r515528333
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            scheme = "https";
 > +            bearer_token = "\${HOME_ASSISTANT_BEARER_TOKEN}";
 
-I *think* I need `"\''$`. I copied it from my config and envsubst needs to see the literal $ and it's not a '' string in that config. Will test that. :)
+Oh yeah you're right, the backslash needs to be in the rendered example.
