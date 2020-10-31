@@ -1,36 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geekbench: 5.2.3 -> 5.2.5
-Date: Sat, 31 Oct 2020 22:01:57 +0000
-Message-ID: <102283.patch.ac207159482b@nixpkgs.nixlore.dev>
-In-Reply-To: <102283@nixpkgs.nixlore.dev>
-References: <102283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autogen: make reproducible
+Date: Sat, 31 Oct 2020 22:02:41 +0000
+Message-ID: <102280.rc515544956@nixpkgs.nixlore.dev>
+In-Reply-To: <102280.patch.f4b8ad00bb4c@nixpkgs.nixlore.dev>
+References: <102280@nixpkgs.nixlore.dev> <102280.patch.f4b8ad00bb4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102283/commits/ac207159482b5df38da8a92d0d88c7b855fa9331
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102280#discussion_r515544956
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/geekbench/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/misc/autogen/default.nix b/pkgs/development/tools/misc/autogen/default.nix
+> @@ -42,6 +42,9 @@ stdenv.mkDerivation rec {
+>      guile libxml2
+>    ];
+>  
+> +  # Make reproducible. Don't ask.
 
-diff --git a/pkgs/tools/misc/geekbench/default.nix b/pkgs/tools/misc/geekbench/default.nix
-index 4d9434e9fb50..56292f3ad7dd 100644
---- a/pkgs/tools/misc/geekbench/default.nix
-+++ b/pkgs/tools/misc/geekbench/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "geekbench";
--  version = "5.2.3";
-+  version = "5.2.5";
- 
-   src = fetchurl {
-     url = "https://cdn.geekbench.com/Geekbench-${version}-Linux.tar.gz";
--    sha256 = "03hasbibw79vbcrpdf2fnm42i2mxc0ia7k96xv012wn6d4dfvr4w";
-+    sha256 = "0mq33khmsay646csr7j7mqb1fr2dlacb58hjqyxfbh83r0a1q67p";
-   };
- 
-   dontConfigure = true;
+We should expand on this comment. Example:
+
+```
+Make sure to use a static value for the timeout. If we do not set a value here autogen will select one based on the execution time of the configure phase which is not really reproducible.
+```
