@@ -1,32 +1,103 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] treewide: mark failing kernel modules broken
-Date: Sat, 31 Oct 2020 05:56:26 +0000
-Message-ID: <102209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] treewide: mark failing kernel modules broken
+Date: Sat, 31 Oct 2020 05:56:27 +0000
+Message-ID: <102209.patch.cb98da6be20f@nixpkgs.nixlore.dev>
+In-Reply-To: <102209@nixpkgs.nixlore.dev>
+References: <102209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102209/commits/cb98da6be20f73d554ba85eda125986c778bd4eb
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-part of #101863
-follow-up to #101736
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102209
-base-commit: 9bf04bc90bf634c1f20ce453b53cf68963e02fa1
+ pkgs/os-specific/linux/ena/default.nix                | 1 +
+ pkgs/os-specific/linux/exfat/default.nix              | 1 +
+ pkgs/os-specific/linux/netatop/default.nix            | 1 +
+ pkgs/os-specific/linux/nvidiabl/default.nix           | 1 +
+ pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix | 1 +
+ pkgs/servers/openafs/1.8/module.nix                   | 2 +-
+ pkgs/tools/security/chipsec/default.nix               | 1 +
+ 7 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/ena/default.nix b/pkgs/os-specific/linux/ena/default.nix
+index b672dd170122..563c391ae255 100644
+--- a/pkgs/os-specific/linux/ena/default.nix
++++ b/pkgs/os-specific/linux/ena/default.nix
+@@ -37,5 +37,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2;
+     maintainers = [ maintainers.eelco ];
+     platforms = platforms.linux;
++    broken = kernel.kernelAtLeast "5.9";
+   };
+ }
+diff --git a/pkgs/os-specific/linux/exfat/default.nix b/pkgs/os-specific/linux/exfat/default.nix
+index 59f9c709e5fa..dc864d44009c 100644
+--- a/pkgs/os-specific/linux/exfat/default.nix
++++ b/pkgs/os-specific/linux/exfat/default.nix
+@@ -36,5 +36,6 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl2;
+     maintainers = with lib.maintainers; [ makefu ];
+     platforms = lib.platforms.linux;
++    broken = with kernel; kernelAtLeast "5.8";
+   };
+ }
+diff --git a/pkgs/os-specific/linux/netatop/default.nix b/pkgs/os-specific/linux/netatop/default.nix
+index 93bb1316d20d..697eca72a0b4 100644
+--- a/pkgs/os-specific/linux/netatop/default.nix
++++ b/pkgs/os-specific/linux/netatop/default.nix
+@@ -38,5 +38,6 @@ stdenv.mkDerivation {
+     license = stdenv.lib.licenses.gpl2;
+     platforms = stdenv.lib.platforms.linux;
+     maintainers = with stdenv.lib.maintainers; [viric];
++    broken = with kernel; kernelAtLeast "5.8";
+   };
+ }
+diff --git a/pkgs/os-specific/linux/nvidiabl/default.nix b/pkgs/os-specific/linux/nvidiabl/default.nix
+index 08af09d3d051..9fd7b7a727ff 100644
+--- a/pkgs/os-specific/linux/nvidiabl/default.nix
++++ b/pkgs/os-specific/linux/nvidiabl/default.nix
+@@ -32,5 +32,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2;
+     platforms = [ "x86_64-linux" "i686-linux" ];
+     maintainers = with maintainers; [ yorickvp ];
++    broken = kernel.kernelAtLeast "5.8";
+   };
+ }
+diff --git a/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix b/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix
+index a86d76a3be59..aba9d742b18f 100644
+--- a/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix
++++ b/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix
+@@ -36,5 +36,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2;
+     maintainers = [ maintainers.jethro ];
+     platforms = [ "x86_64-linux" "i686-linux" ];
++    broken = kernel.kernelAtLeast "5.8";
+   };
+ }
+diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
+index db44dbe2200d..e5a475e4625e 100644
+--- a/pkgs/servers/openafs/1.8/module.nix
++++ b/pkgs/servers/openafs/1.8/module.nix
+@@ -56,7 +56,7 @@ in stdenv.mkDerivation {
+     license = licenses.ipl10;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.maggesi maintainers.spacefrogg ];
+-    broken = versionOlder kernel.version "3.18";
++    broken = with kernel; kernelOlder "3.18" || kernelAtLeast "5.8";
+   };
+ 
+ }
+diff --git a/pkgs/tools/security/chipsec/default.nix b/pkgs/tools/security/chipsec/default.nix
+index 0f162347cc83..3d598e09458a 100644
+--- a/pkgs/tools/security/chipsec/default.nix
++++ b/pkgs/tools/security/chipsec/default.nix
+@@ -38,5 +38,6 @@ pythonPackages.buildPythonApplication rec {
+     homepage = "https://github.com/chipsec/chipsec";
+     maintainers = with maintainers; [ johnazoidberg ];
+     platforms = if withDriver then [ "x86_64-linux" ] else platforms.all;
++    broken = if kernel == null then false else kernel.kernelAtLeast "5.8";
+   };
+ }
