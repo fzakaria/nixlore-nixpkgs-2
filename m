@@ -1,33 +1,80 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ndn-cxx: 0.6.3 -> 0.7.1
-Date: Sat, 31 Oct 2020 17:05:55 +0000
-Message-ID: <102248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ndn-cxx: 0.6.3 -> 0.7.1
+Date: Sat, 31 Oct 2020 17:05:56 +0000
+Message-ID: <102248.patch.79a006b35246@nixpkgs.nixlore.dev>
+In-Reply-To: <102248@nixpkgs.nixlore.dev>
+References: <102248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102248/commits/79a006b35246183f0a124f29fce77b64f6d9c688
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version update, package cleanup (part of https://github.com/NixOS/nixpkgs/issues/101964)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102248
-base-commit: 8c7ef10f716ca5983fd4bb69112aea0ae84e2d09
+ .../development/libraries/ndn-cxx/default.nix | 38 ++++++++++++-------
+ 1 file changed, 25 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/libraries/ndn-cxx/default.nix b/pkgs/development/libraries/ndn-cxx/default.nix
+index d461535ecef0..893f82a6d526 100644
+--- a/pkgs/development/libraries/ndn-cxx/default.nix
++++ b/pkgs/development/libraries/ndn-cxx/default.nix
+@@ -1,24 +1,36 @@
+-{ stdenv, fetchFromGitHub, openssl, doxygen
+-, boost, sqlite, pkgconfig, python, pythonPackages, wafHook }:
+-let
+-  version = "0.6.3";
+-in
+-stdenv.mkDerivation {
++{ stdenv
++, fetchFromGitHub
++, doxygen
++, pkg-config
++, python3
++, python3Packages
++, wafHook
++, boost
++, openssl
++, sqlite
++}:
++
++stdenv.mkDerivation rec {
+   pname = "ndn-cxx";
+-  inherit version;
++  version = "0.7.1";
++
+   src = fetchFromGitHub {
+     owner = "named-data";
+     repo = "ndn-cxx";
+-    rev = "a3bf4319ed483a4a6fe2c96b79ec4491d7217f00";
+-    sha256 = "076jhrjigisqz5n8dgxwd5fhimg69zhm834m7w9yvf9afgzrr50h";
++    rev = "${pname}-${version}";
++    sha256 = "1lcaqc79n3d9sip7knddblba17sz18b0w7nlxmj3fz3lb3z9qd51";
+   };
+-  nativeBuildInputs = [ pkgconfig wafHook ];
+-  buildInputs = [ openssl doxygen boost sqlite python pythonPackages.sphinx];
++
++  nativeBuildInputs = [ doxygen pkg-config python3 python3Packages.sphinx wafHook ];
++
++  buildInputs = [ boost openssl sqlite ];
++
+   wafConfigureFlags = [
+     "--with-openssl=${openssl.dev}"
+     "--boost-includes=${boost.dev}/include"
+     "--boost-libs=${boost.out}/lib"
+   ];
++
+   meta = with stdenv.lib; {
+     homepage = "http://named-data.net/";
+     description = "A Named Data Neworking (NDN) or Content Centric Networking (CCN) abstraction";
+@@ -36,7 +48,7 @@ stdenv.mkDerivation {
+       and consuming less resources overall.
+     '';
+     license = licenses.lgpl3;
+-    platforms = stdenv.lib.platforms.unix;
+-    maintainers = [ maintainers.sjmackenzie ];
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ sjmackenzie ];
+   };
+ }
