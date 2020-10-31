@@ -1,45 +1,26 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] deeptools,tebreak,python3Packages.cnvkit,python3Packages.HTSeq: Fix test
-Date: Sat, 31 Oct 2020 20:29:18 +0000
-Message-ID: <102140.c719984629@nixpkgs.nixlore.dev>
-In-Reply-To: <102140@nixpkgs.nixlore.dev>
-References: <102140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.09] firefox{,-bin}: 82.0 -> 82.0.2
+Date: Sat, 31 Oct 2020 20:36:19 +0000
+Message-ID: <102270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102140#issuecomment-719984629
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102270
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102140` [1](https://github.com/Mic92/nixpkgs-review)
+##### Motivation for this change
 
-  1 package failed to build:
-- kmymoney
+Backport of #102266
 
-  13 packages built:
-- deeptools
+###### Things done
 
-- gnucash
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
 
-- lasso
-
-- matrix-synapse
-
-- python27Packages.HTSeq
-
-- python37Packages.HTSeq
-
-- python37Packages.cnvkit
-
-- python37Packages.pysaml2
-
-- python38Packages.HTSeq
-
-- python38Packages.cnvkit
-
-- python38Packages.pysaml2
-
-- tebreak
-
-- xmlsec
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102270
+base-commit: 9bf04bc90bf634c1f20ce453b53cf68963e02fa1
