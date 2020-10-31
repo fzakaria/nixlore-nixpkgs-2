@@ -1,49 +1,33 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] google-app-engine-go-sdk: refactor to use python3
-Date: Sat, 31 Oct 2020 22:05:25 +0000
-Message-ID: <102284.patch.031ff5f486cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] google-cloud-sdk: refactor to use python3
+Date: Sat, 31 Oct 2020 22:05:26 +0000
+Message-ID: <102284.patch.5681ad512a84@nixpkgs.nixlore.dev>
 In-Reply-To: <102284@nixpkgs.nixlore.dev>
 References: <102284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102284/commits/031ff5f486cd128a91c9441de8e20d48467ea78c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102284/commits/5681ad512a8439bf81aac2d166d0e8cb374ec1c1
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/google-app-engine-go-sdk/default.nix            | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/google-app-engine-go-sdk/default.nix b/pkgs/development/tools/google-app-engine-go-sdk/default.nix
-index 001edf5c038e..485b2c3625fb 100644
---- a/pkgs/development/tools/google-app-engine-go-sdk/default.nix
-+++ b/pkgs/development/tools/google-app-engine-go-sdk/default.nix
-@@ -1,6 +1,6 @@
--{ stdenv, fetchzip, python27, python27Packages, makeWrapper }:
-+{ stdenv, fetchzip, python3Packages, makeWrapper }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4c7c7dcf43e2..6c96a5c64f5a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4231,7 +4231,9 @@ in
  
--with python27Packages;
-+with python3Packages;
+   google-authenticator = callPackage ../os-specific/linux/google-authenticator { };
  
- stdenv.mkDerivation rec {
-   pname = "google-app-engine-go-sdk";
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-         sha256 = "0s8sqyc72lnc7dxd4cl559gyfx83x71jjpsld3i3nbp3mwwamczp";
-       };
+-  google-cloud-sdk = callPackage ../tools/admin/google-cloud-sdk { };
++  google-cloud-sdk = callPackage ../tools/admin/google-cloud-sdk {
++    python = python3;
++  };
+   google-cloud-sdk-gce = google-cloud-sdk.override { with-gce = true; };
  
--  buildInputs = [python27 makeWrapper];
-+  buildInputs = [ python makeWrapper ];
- 
-   installPhase = ''
-     mkdir -p $out/bin $out/share/
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-     # create wrappers with correct env
-     for i in goapp go-app-stager *.py; do
-       makeWrapper "$out/share/go_appengine/$i" "$out/bin/$i" \
--        --prefix PATH : "${python27}/bin" \
-+        --prefix PATH : "${python}/bin" \
-         --prefix PYTHONPATH : "$(toPythonPath ${cffi}):$(toPythonPath ${cryptography}):$(toPythonPath ${pyopenssl})"
-     done
-   '';
+   google-fonts = callPackage ../data/fonts/google-fonts { };
