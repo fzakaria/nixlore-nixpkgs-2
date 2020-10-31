@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] wrap neovim but without its configuration file
-Date: Sat, 31 Oct 2020 14:54:37 +0000
-Message-ID: <101265.c719944593@nixpkgs.nixlore.dev>
-In-Reply-To: <101265@nixpkgs.nixlore.dev>
-References: <101265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: fix segfaults on ppc64
+Date: Sat, 31 Oct 2020 15:56:50 +0000
+Message-ID: <101315.c719952621@nixpkgs.nixlore.dev>
+In-Reply-To: <101315@nixpkgs.nixlore.dev>
+References: <101315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101265#issuecomment-719944593
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101315#issuecomment-719952621
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 I've added a commit to fix it in https://github.com/NixOS/nixpkgs/pull/102231
+Would it be an option to only apply this patch on ppc64 to avoid the mass rebuild?
