@@ -1,33 +1,53 @@
-From: "Philipp Kern" <pkern@google.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exim: unconditionally build with dsearch lookups enabled
-Date: Sat, 31 Oct 2020 10:17:11 +0000
-Message-ID: <102217.patch.f433d25ea0e9@nixpkgs.nixlore.dev>
-In-Reply-To: <102217@nixpkgs.nixlore.dev>
-References: <102217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tup: 0.7.9 -> 0.7.10
+Date: Sat, 31 Oct 2020 10:33:44 +0000
+Message-ID: <102218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102217/commits/f433d25ea0e9e9256fb350878d3fd346977c3b16
-X-GitHub-Login: pkern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102218
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dsearch is required to do untainted lookups in directories. There's
-no reason not to build it in and it's a standard feature in other
-distributions.
----
- pkgs/servers/mail/exim/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/mail/exim/default.nix b/pkgs/servers/mail/exim/default.nix
-index 210863aa0078..8bd197f46c1d 100644
---- a/pkgs/servers/mail/exim/default.nix
-+++ b/pkgs/servers/mail/exim/default.nix
-@@ -48,6 +48,7 @@ stdenv.mkDerivation rec {
-       s:^# \(RM_COMMAND\)=.*:\1=${coreutils}/bin/rm:
-       s:^# \(TOUCH_COMMAND\)=.*:\1=${coreutils}/bin/touch:
-       s:^# \(PERL_COMMAND\)=.*:\1=${perl}/bin/perl:
-+      s:^# \(LOOKUP_DSEARCH=yes\)$:\1:
-       ${stdenv.lib.optionalString enableLDAP ''
-         s:^# \(LDAP_LIB_TYPE=OPENLDAP2\)$:\1:
-         s:^# \(LOOKUP_LDAP=yes\)$:\1:
+> Hi all, the latest master has been tagged as v0.7.10. Notable changes
+> include:
+> 
+>  - Fixed several 'tup version' issues with bootstrapped or non-git tup
+>  - Fixed several issues with clang on Windows
+>  - Fixed an error in setting PGID for subprocesses (thanks Samuel!)
+>  - Fixed a few issues with generated files that become normal
+> (user-created) files
+>  - Fixed an issue with ignored files and Visual Studio (thanks Aaron!)
+>  - Improvements to 'tup generate' build scripts (thanks Michael!)
+>  - Merged an old pull request for initial NetBSD support (thanks Kamil!),
+>     though more work is needed to get this working.
+>  - Better support for 32-bit Windows builds (thanks nmlgc!)
+>  - Now uses fuse3 by default on Linux, though fuse2 should still work.
+>  (Setting CONFIG_TUP_SERVER=fuse in tup.config will use fuse2 when building
+> tup)
+> 
+> Thanks!
+> -Mike
+
+Made Tup a multiple output-package. Tup goes to $bin and the setup hook goes to $out.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102218
+base-commit: 2da96f3f9c44cf87e07387321f4ca406c1a8bb7e
