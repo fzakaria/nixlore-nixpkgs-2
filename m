@@ -1,57 +1,39 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] deeptools,tebreak,python3Packages.cnvkit,python3Packages.HTSeq: Fix test
-Date: Sat, 31 Oct 2020 18:52:47 +0000
-Message-ID: <102140.c719973241@nixpkgs.nixlore.dev>
-In-Reply-To: <102140@nixpkgs.nixlore.dev>
-References: <102140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Paperwork 2.0
+Date: Sat, 31 Oct 2020 18:53:17 +0000
+Message-ID: <102235.c719973294@nixpkgs.nixlore.dev>
+In-Reply-To: <102235@nixpkgs.nixlore.dev>
+References: <102235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102140#issuecomment-719973241
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102235#issuecomment-719973294
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1 package failed to build:
-* kmymoney
-```
-builder for '/nix/store/3dmc2ghin4lciidqpx1835j8s0b549as-kdiagram-2.6.0.drv' failed with exit code 2; last 10 log lines:
-                   from /nix/store/gnbsmzcp9n66vssz1sfv2yw26fd9xkb5-qtbase-5.15.0-dev/include/QtWidgets/qabstractscrollarea.h:44,
-                   from /nix/store/gnbsmzcp9n66vssz1sfv2yw26fd9xkb5-qtbase-5.15.0-dev/include/QtWidgets/qabstractitemview.h:44,
-                   from /nix/store/gnbsmzcp9n66vssz1sfv2yw26fd9xkb5-qtbase-5.15.0-dev/include/QtWidgets/QAbstractItemView:1,
-                   from /build/kdiagram-2.6.0/src/KGantt/kganttlegend.h:23,
-                   from /build/kdiagram-2.6.0/src/KGantt/kganttlegend.cpp:20:
-  /nix/store/gnbsmzcp9n66vssz1sfv2yw26fd9xkb5-qtbase-5.15.0-dev/include/QtGui/qfontmetrics.h:106:9: note: declared here
-    106 |     int width(const QString &, int len = -1) const;
-        |         ^~~~~
-  make[1]: *** [CMakeFiles/Makefile2:1943: src/KGantt/CMakeFiles/KGantt.dir/all] Error 2
-  make: *** [Makefile:149: all] Error 2
-builder for '/nix/store/845mhhmpx3nljs0q8hqh29v0ywvng8sv-qtwebkit-5.212.0-alpha4.drv' failed with exit code 2; last 10 log lines:
-  [ 67%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/UserAgentStyleSheetsData.cpp.o
-  [ 67%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/PlugInsResourcesData.cpp.o
-  [ 67%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/CSSGrammar.cpp.o
-  /build/source/build/DerivedSources/WebCore/CSSGrammar.cpp:160:10: fatal error: CSSGrammar.hpp: No such file or directory
-    160 | #include "CSSGrammar.hpp"
-        |          ^~~~~~~~~~~~~~~~
-  compilation terminated.
-  make[2]: *** [Source/WebCore/CMakeFiles/WebCore.dir/build.make:28188: Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/CSSGrammar.cpp.o] Error 1
-  make[1]: *** [CMakeFiles/Makefile2:1629: Source/WebCore/CMakeFiles/WebCore.dir/all] Error 2
-  make: *** [Makefile:182: all] Error 2
-```
+Sandbox issue I guess:
 
-13 packages built:
-* deeptools
-* gnucash
-* lasso
-* matrix-synapse
-* python27Packages.HTSeq
-* python37Packages.HTSeq
-* python37Packages.cnvkit
-* python37Packages.pysaml2
-* python38Packages.HTSeq
-* python38Packages.cnvkit
-* python38Packages.pysaml2
-* tebreak
-* xmlsec
-
-The build failure seems unrelated to this pull request so LGTM on `x86_64-linux`
+```
+patching script interpreter paths in ../tools
+../tools/plugin-grapher/setup.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/346skv0d24rqnf4npknbp9h5bs14j8zy-python3-3.8.6/bin/python3"
+../tools/merge_authors_json.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/346skv0d24rqnf4npknbp9h5bs14j8zy-python3-3.8.6/bin/python3"
+../tools/labelgenerator/setup.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/346skv0d24rqnf4npknbp9h5bs14j8zy-python3-3.8.6/bin/python3"
+../tools/l10n_extract.sh: interpreter directive changed from "/bin/bash" to "/nix/store/k8p54jg8ipvnfz435mayf5bnqhw4qqap-bash-4.4-p23/bin/bash"
+../tools/l10n_compile.sh: interpreter directive changed from "/bin/bash" to "/nix/store/k8p54jg8ipvnfz435mayf5bnqhw4qqap-bash-4.4-p23/bin/bash"
+../tools/get_git_authors.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/346skv0d24rqnf4npknbp9h5bs14j8zy-python3-3.8.6/bin/python3"
+../tools/docgenerator/setup.py: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/346skv0d24rqnf4npknbp9h5bs14j8zy-python3-3.8.6/bin/python3"
+configuring
+no configure script, doing nothing
+building
+Executing setuptoolsBuildPhase
+/build/source/openpaperwork-gtk/../tools/l10n_compile.sh \
+        "/build/source/openpaperwork-gtk/l10n" \
+        "/build/source/openpaperwork-gtk/src/openpaperwork_gtk/l10n" \
+        "openpaperwork_gtk"
+make: /bin/sh: No such file or directory
+make: *** [Makefile:84: l10n_compile] Error 127
+builder for '/nix/store/s5dbr9031m758q67sb23y1vv4hwbadh2-python3.8-openpaperwork-gtk-2.0.drv' failed with exit code 2
+cannot build derivation '/nix/store/xan94k2r532amf22kapbyy01fhqvdmdc-python3.8-paperwork-backend-2.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/xan94k2r532amf22kapbyy01fhqvdmdc-python3.8-paperwork-backend-2.0.drv' failed
+```
