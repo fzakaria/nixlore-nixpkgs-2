@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] FusionInventory: 2.3.21 -> 2.6
-Date: Sat, 31 Oct 2020 12:37:42 +0000
-Message-ID: <102034.c719928199@nixpkgs.nixlore.dev>
-In-Reply-To: <102034@nixpkgs.nixlore.dev>
-References: <102034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] zfs-replicate: 1.1.14 -> 1.2.3
+Date: Sat, 31 Oct 2020 12:57:22 +0000
+Message-ID: <101970.merged.1604149042@nixpkgs.nixlore.dev>
+In-Reply-To: <101970@nixpkgs.nixlore.dev>
+References: <101970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102034#issuecomment-719928199
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101970
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102034` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- fusionInventory
+Merged into release-20.09 as eea96e1139b8eb4ba6fb92ca71d4abcb62fd36bd.
