@@ -1,31 +1,34 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/security/pam.nix: add enableSSHAgentAuthNoHome
-Date: Sat, 31 Oct 2020 12:34:22 +0000
-Message-ID: <102187.c719927859@nixpkgs.nixlore.dev>
-In-Reply-To: <102187@nixpkgs.nixlore.dev>
-References: <102187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mlterm: darwin support
+Date: Sat, 31 Oct 2020 12:34:33 +0000
+Message-ID: <102226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102187#issuecomment-719927859
-X-GitHub-Login: ethorsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102226
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tested on sudo on Nightingale. It can prevent sudoing based on just the user-editable files, but you have to be super explicit about it:
-> 
-> ```nix
-> { lib, ... }:
-> {
->   security.pam.services.sudo = {
->     sshAgentAuth = lib.mkForce false;
->     sshAgentAuthNoHome = true;
->   };
-> }
-> ```
-> 
-> otherwise you get 2 auth_sufficient lines in /etc/pam.d/sudo. That's because `nixos/modules/security/sudo.nix` enables it for convenience. That is a usability problem in my opinion. This raises the question of what the config generator should do if both sshAgentAuth and sshAgentAuthNoHome are set. I would say it should either inhibit sshAgentAuth and use the stricter setting, or perhaps fail an assert.
+###### Motivation for this change
+Mlterm has Darwin support and I've been missing it.
 
-note optionalString cfg.sshAgentAuthNoHome not (config.security.pam.enableSSHAgentAuth && cfg.sshAgentAuth) so you don't need to have config.security.pam.enableSSHAgentAuth enabled and you don't get the double entry.
+Some things don't actually work on Darwin but disabling them doesn't change anything (not even closure size) and support for them may be added in future versions.
 
-I absolutely dislike the current solution and my solution, I would only have cfg.sshAgentAuth boolean and cfg.sshAgentAuthPath listOf str, but that would break backwards compat, so I proposed this more conservative solution that bypasses the current config.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102226
+base-commit: e76d0c37e6dffeb0f492c8add4f27c5b9bf19acb
