@@ -1,35 +1,39 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pantalaimon, matrix-nio: update
-Date: Sat, 31 Oct 2020 21:25:33 +0000
-Message-ID: <102278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.matrix-nio: 0.15.1 -> 0.15.2
+Date: Sat, 31 Oct 2020 21:25:34 +0000
+Message-ID: <102278.patch.67f965d58662@nixpkgs.nixlore.dev>
+In-Reply-To: <102278@nixpkgs.nixlore.dev>
+References: <102278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102278/commits/67f965d586621dd6db756b89cff94a0d6b24e064
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-
-update
-
-changelog in commit message
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/poljar/matrix-nio/blob/0.15.2/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102278
-base-commit: fd0b3839b231d688b0780ef973e3eb9611d383eb
+ pkgs/development/python-modules/matrix-nio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
+index 59c3f47d2ca7..69774b58eb69 100644
+--- a/pkgs/development/python-modules/matrix-nio/default.nix
++++ b/pkgs/development/python-modules/matrix-nio/default.nix
+@@ -20,13 +20,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "matrix-nio";
+-  version = "0.15.1";
++  version = "0.15.2";
+ 
+   src = fetchFromGitHub {
+     owner = "poljar";
+     repo = "matrix-nio";
+     rev = version;
+-    sha256 = "127n4sqdcip1ld42w9wz49pxkpvi765qzvivvwl26720n11zq5cd";
++    sha256 = "190xw3cvk4amr9pl8ip2i7k3xdjd0231kn2zl6chny5axx22p1dv";
+   };
+ 
+   nativeBuildInputs = [
