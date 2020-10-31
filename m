@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wal_e: 0.6.10 -> 1.1.1
-Date: Sat, 31 Oct 2020 22:20:25 +0000
-Message-ID: <102264.c719995532@nixpkgs.nixlore.dev>
-In-Reply-To: <102264@nixpkgs.nixlore.dev>
-References: <102264@nixpkgs.nixlore.dev>
+Subject: Re: pcsx2 master doesn't compile, threads deps needed
+Date: Sat, 31 Oct 2020 22:20:28 +0000
+Message-ID: <102275.c719995537@nixpkgs.nixlore.dev>
+In-Reply-To: <102275@nixpkgs.nixlore.dev>
+References: <102275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102264#issuecomment-719995532
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102275#issuecomment-719995537
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102264` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- wal_e
+It seems like I was mistaken, the gtk3 update has been done a few days ago on the `master` branch, although my recent merge of dev9 requires libpcap to be built-in and that still seems to fail, I'll see if I can fix that.
