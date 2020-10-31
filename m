@@ -1,19 +1,94 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AluisioASG" <AluisioASG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Timekeeper gtk app
-Date: Sat, 31 Oct 2020 23:50:31 +0000
-Message-ID: <102265.c720003183@nixpkgs.nixlore.dev>
-In-Reply-To: <102265@nixpkgs.nixlore.dev>
-References: <102265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] retroarch: fix build on Darwin
+Date: Sat, 31 Oct 2020 23:58:01 +0000
+Message-ID: <102230.c720003763@nixpkgs.nixlore.dev>
+In-Reply-To: <102230@nixpkgs.nixlore.dev>
+References: <102230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102265#issuecomment-720003183
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102230#issuecomment-720003763
+X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102265` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 102230` [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  76 packages built:
 
-- timekeeper
+- libretro.atari800
+- libretro.beetle-gba
+- libretro.beetle-lynx
+- libretro.beetle-ngp
+- libretro.beetle-pce-fast
+- libretro.beetle-pcfx
+- libretro.beetle-psx
+- libretro.beetle-psx-hw
+- libretro.beetle-saturn
+- libretro.beetle-saturn-hw
+- libretro.beetle-snes
+- libretro.beetle-supergrafx
+- libretro.beetle-vb
+- libretro.beetle-wswan
+- libretro.bluemsx
+- libretro.bsnes-mercury
+- libretro.citra
+- libretro.desmume
+- libretro.desmume2015
+- libretro.dolphin
+- libretro.dosbox
+- libretro.eightyone
+- libretro.fbalpha2012
+- libretro.fbneo
+- libretro.fceumm
+- libretro.flycast
+- libretro.fmsx
+- libretro.freeintv
+- libretro.gambatte
+- libretro.genesis-plus-gx
+- libretro.gpsp
+- libretro.gw
+- libretro.handy
+- libretro.hatari
+- libretro.mame
+- libretro.mame2000
+- libretro.mame2003
+- libretro.mame2003-plus
+- libretro.mame2010
+- libretro.mame2015
+- libretro.mame2016
+- libretro.mesen
+- libretro.meteor
+- libretro.mgba
+- libretro.mupen64plus
+- libretro.neocd
+- libretro.nestopia
+- libretro.np2kai
+- libretro.o2em
+- libretro.opera
+- libretro.parallel-n64
+- libretro.pcsx_rearmed
+- libretro.picodrive
+- libretro.play
+- libretro.ppsspp
+- libretro.prboom
+- libretro.prosystem
+- libretro.quicknes
+- libretro.sameboy
+- libretro.scummvm
+- libretro.smsplus-gx
+- libretro.snes9x
+- libretro.snes9x2002
+- libretro.snes9x2005
+- libretro.snes9x2010
+- libretro.stella
+- libretro.stella2014
+- libretro.tgbdual
+- libretro.tic80
+- libretro.vba-m
+- libretro.vba-next
+- libretro.vecx
+- libretro.virtualjaguar
+- libretro.yabause
+- retroarch
+- retroarchBare
