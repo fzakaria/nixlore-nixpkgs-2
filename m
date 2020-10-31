@@ -1,27 +1,15 @@
 From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/prometheus: Support environmentFile
-Date: Sat, 31 Oct 2020 19:02:40 +0000
-Message-ID: <97933.rc515528333@nixpkgs.nixlore.dev>
-In-Reply-To: <97933.rc515506309@nixpkgs.nixlore.dev>
-References: <97933@nixpkgs.nixlore.dev> <97933.rc515506309@nixpkgs.nixlore.dev>
+Date: Sat, 31 Oct 2020 19:52:14 +0000
+Message-ID: <97933.merged.1604173934@nixpkgs.nixlore.dev>
+In-Reply-To: <97933@nixpkgs.nixlore.dev>
+References: <97933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97933#discussion_r515528333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97933
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
-> @@ -522,6 +522,45 @@ in {
-> [...]
-> +
-> +        <programlisting>
-> +          # Example scrape config entry handling an OAuth bearer token
-> +          {
-> +            job_name = "home_assistant";
-> +            metrics_path = "/api/prometheus";
-> +            scheme = "https";
-> +            bearer_token = "\${HOME_ASSISTANT_BEARER_TOKEN}";
-
-Oh yeah you're right, the backslash needs to be in the rendered example.
+Merged into master as ec6b0950efcafeb6b431de068a7f61eca7797a85.
