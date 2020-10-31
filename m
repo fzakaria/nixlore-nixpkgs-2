@@ -1,66 +1,57 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_emacs:_make_ImageMagick_dependency_optional_in_?= =?utf-8?q?Emacs=E2=89=A527?=
-Date: Sat, 31 Oct 2020 18:48:16 +0000
-Message-ID: <102241.c719972724@nixpkgs.nixlore.dev>
-In-Reply-To: <102241@nixpkgs.nixlore.dev>
-References: <102241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] deeptools,tebreak,python3Packages.cnvkit,python3Packages.HTSeq: Fix test
+Date: Sat, 31 Oct 2020 18:52:47 +0000
+Message-ID: <102140.c719973241@nixpkgs.nixlore.dev>
+In-Reply-To: <102140@nixpkgs.nixlore.dev>
+References: <102140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102241#issuecomment-719972724
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102140#issuecomment-719973241
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102241` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- agdaPackages.iowa-stdlib
-
-  1 package failed to build:
-
-- cedille
-
-  27 packages built:
-
-- aerc
-- afew
-- agdaPackages.agda-categories
-- agdaPackages.agda-prelude
-- agdaPackages.cubical
-- agdaPackages.functional-linear-algebra
-- agdaPackages.generic
-- agdaPackages.standard-library
-- auctex
-- cscope
-- emacs (emacs27)
-- emacs26
-- framac
-- haskellPackages.agda-unused
-- lieer
-- mu
-- muchsync
-- neomutt
-- notmuch
-- notmuch-addrlookup
-- pydb
-- python27Packages.notmuch
-- python37Packages.notmuch
-- python38Packages.notmuch
-- recutils
-- rtags
-- why3
-
-Already broken on master:
+1 package failed to build:
+* kmymoney
 ```
-/private/tmp/nix-build-cedille-1.1.1.drv-0/source/src/to-string.agda:103,1-86
-Could not parse the pattern synonym
-cedille-options.options.mk-options _ _ _ _ ff _ _ _ ff _
-Operators used in the grammar:
-  None
-when scope checking the declaration
-  pattern ced-ops-drop-spine = cedille-options.options.mk-options _ _
-                               _ _ ff _ _ _ ff _
-make: *** [Makefile:136: cedille] Error 1
+builder for '/nix/store/3dmc2ghin4lciidqpx1835j8s0b549as-kdiagram-2.6.0.drv' failed with exit code 2; last 10 log lines:
+                   from /nix/store/gnbsmzcp9n66vssz1sfv2yw26fd9xkb5-qtbase-5.15.0-dev/include/QtWidgets/qabstractscrollarea.h:44,
+                   from /nix/store/gnbsmzcp9n66vssz1sfv2yw26fd9xkb5-qtbase-5.15.0-dev/include/QtWidgets/qabstractitemview.h:44,
+                   from /nix/store/gnbsmzcp9n66vssz1sfv2yw26fd9xkb5-qtbase-5.15.0-dev/include/QtWidgets/QAbstractItemView:1,
+                   from /build/kdiagram-2.6.0/src/KGantt/kganttlegend.h:23,
+                   from /build/kdiagram-2.6.0/src/KGantt/kganttlegend.cpp:20:
+  /nix/store/gnbsmzcp9n66vssz1sfv2yw26fd9xkb5-qtbase-5.15.0-dev/include/QtGui/qfontmetrics.h:106:9: note: declared here
+    106 |     int width(const QString &, int len = -1) const;
+        |         ^~~~~
+  make[1]: *** [CMakeFiles/Makefile2:1943: src/KGantt/CMakeFiles/KGantt.dir/all] Error 2
+  make: *** [Makefile:149: all] Error 2
+builder for '/nix/store/845mhhmpx3nljs0q8hqh29v0ywvng8sv-qtwebkit-5.212.0-alpha4.drv' failed with exit code 2; last 10 log lines:
+  [ 67%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/UserAgentStyleSheetsData.cpp.o
+  [ 67%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/PlugInsResourcesData.cpp.o
+  [ 67%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/CSSGrammar.cpp.o
+  /build/source/build/DerivedSources/WebCore/CSSGrammar.cpp:160:10: fatal error: CSSGrammar.hpp: No such file or directory
+    160 | #include "CSSGrammar.hpp"
+        |          ^~~~~~~~~~~~~~~~
+  compilation terminated.
+  make[2]: *** [Source/WebCore/CMakeFiles/WebCore.dir/build.make:28188: Source/WebCore/CMakeFiles/WebCore.dir/__/__/DerivedSources/WebCore/CSSGrammar.cpp.o] Error 1
+  make[1]: *** [CMakeFiles/Makefile2:1629: Source/WebCore/CMakeFiles/WebCore.dir/all] Error 2
+  make: *** [Makefile:182: all] Error 2
 ```
+
+13 packages built:
+* deeptools
+* gnucash
+* lasso
+* matrix-synapse
+* python27Packages.HTSeq
+* python37Packages.HTSeq
+* python37Packages.cnvkit
+* python37Packages.pysaml2
+* python38Packages.HTSeq
+* python38Packages.cnvkit
+* python38Packages.pysaml2
+* tebreak
+* xmlsec
+
+The build failure seems unrelated to this pull request so LGTM on `x86_64-linux`
