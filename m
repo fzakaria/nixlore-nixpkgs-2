@@ -1,43 +1,33 @@
-From: "Antoine Eiche" <lewo@abesis.fr>
+From: "badmutex" <badmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos.tests.systemd: add basic systemd-journal-gatewayd test
-Date: Sat, 31 Oct 2020 16:46:32 +0000
-Message-ID: <102244.patch.53024fb88cf0@nixpkgs.nixlore.dev>
-In-Reply-To: <102244@nixpkgs.nixlore.dev>
-References: <102244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vivaldi: 3.3.2022.47-1 -> 3.4.2066.90-1
+Date: Sat, 31 Oct 2020 16:51:48 +0000
+Message-ID: <102245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102244/commits/53024fb88cf0e3a60399c51bf68e71b9c3f5fbdc
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102245
+X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 81063ee414ecf461f697b54678dad3163fe37e38)
----
- nixos/tests/systemd.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Motivation for this change
+vivaldi bump
 
-diff --git a/nixos/tests/systemd.nix b/nixos/tests/systemd.nix
-index dfa16eecfad2..35bf8f06c5b5 100644
---- a/nixos/tests/systemd.nix
-+++ b/nixos/tests/systemd.nix
-@@ -24,6 +24,8 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-     services.journald.extraConfig = "Storage=volatile";
-     test-support.displayManager.auto.user = "alice";
- 
-+    services.journald.enableHttpGateway = true;
-+
-     systemd.shutdown.test = pkgs.writeScript "test.shutdown" ''
-       #!${pkgs.runtimeShell}
-       PATH=${lib.makeBinPath (with pkgs; [ utillinux coreutils ])}
-@@ -168,5 +170,10 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-         machine.succeed("systemctl status systemd-cryptsetup@luks1.service")
-         machine.succeed("mkdir -p /tmp/luks1")
-         machine.succeed("mount /dev/mapper/luks1 /tmp/luks1")
-+
-+    with subtest("the systemd-journal-gatewayd service is running"):
-+        machine.succeed(
-+            "${pkgs.curl}/bin/curl -s localhost:19531/machine | ${pkgs.jq}/bin/jq -e '.hostname == \"machine\"'"
-+        )
-   '';
- })
+###### Things done
+pr submitted via on latest vivaldi :)
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102245
+base-commit: a64f9cfab46dc824b119d1963d72b5b6a891b762
