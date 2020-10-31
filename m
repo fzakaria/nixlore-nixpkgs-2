@@ -1,18 +1,20 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim: revert change to extraMakeWrapperArgs
-Date: Sat, 31 Oct 2020 15:28:44 +0000
-Message-ID: <102231.c719948940@nixpkgs.nixlore.dev>
-In-Reply-To: <102231@nixpkgs.nixlore.dev>
-References: <102231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: update
+Date: Sat, 31 Oct 2020 15:36:07 +0000
+Message-ID: <102227.c719950035@nixpkgs.nixlore.dev>
+In-Reply-To: <102227@nixpkgs.nixlore.dev>
+References: <102227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102231#issuecomment-719948940
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102227#issuecomment-719950035
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto, The same problem ([nix-community/home-manager#1577](https://github.com/nix-community/home-manager/issues/1577)) cropped up for me today. This fixes it for me 
-(nikpkgs @ db157224ef26d088b66d30b62a50f602ef526545 and home-manager @ [a98ec6e](https://github.com/nix-community/home-manager/commit/a98ec6ec158686387d66654ea96153ec06be33d7))
+Result of `nixpkgs-review pr 102227` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks :+1:
+  2 packages built:
+
+- vimPlugins.YouCompleteMe
+- vimPlugins.vim-clap
