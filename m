@@ -1,19 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoneminder: fix CVE-2020-25729
-Date: Sat, 31 Oct 2020 19:29:49 +0000
-Message-ID: <99907.c719977298@nixpkgs.nixlore.dev>
-In-Reply-To: <99907@nixpkgs.nixlore.dev>
-References: <99907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envchain: init at 1.0.1
+Date: Sat, 31 Oct 2020 21:51:36 +0000
+Message-ID: <99978.c719992884@nixpkgs.nixlore.dev>
+In-Reply-To: <99978@nixpkgs.nixlore.dev>
+References: <99978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99907#issuecomment-719977298
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99978#issuecomment-719992884
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Meh, sorry this got delayed.
-> 
-> I think we can update to 1.34.22 for master and 20.09 and only apply the patch for 20.03. https://github.com/ZoneMinder/zoneminder/releases/tag/1.34.22
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-lol, I merged the patch for stable already. That also sounds good to me
+https://discourse.nixos.org/t/prs-ready-for-review/3032/351
