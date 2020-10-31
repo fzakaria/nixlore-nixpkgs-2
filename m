@@ -1,50 +1,43 @@
 From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] systemd: set withRemote true by default
-Date: Sat, 31 Oct 2020 16:46:31 +0000
-Message-ID: <102244.patch.64198687443f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos.tests.systemd: add basic systemd-journal-gatewayd test
+Date: Sat, 31 Oct 2020 16:46:32 +0000
+Message-ID: <102244.patch.53024fb88cf0@nixpkgs.nixlore.dev>
 In-Reply-To: <102244@nixpkgs.nixlore.dev>
 References: <102244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102244/commits/64198687443ff39e125dc6ded47ca0b8e55d455e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102244/commits/53024fb88cf0e3a60399c51bf68e71b9c3f5fbdc
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 859a44ebc0b4f54c8053884c9bf1d8496ada0bf8)
+(cherry picked from commit 81063ee414ecf461f697b54678dad3163fe37e38)
 ---
- pkgs/os-specific/linux/systemd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/systemd.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 10578bee7df8..a93f419855ad 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, fetchFromGitHub, pkgconfig, intltool, gperf, libcap
- , curl, kmod, gnupg, gnutar, xz, pam, acl, libuuid, m4, e2fsprogs, utillinux, libffi
- , glib, kbd, libxslt, coreutils, libgcrypt, libgpgerror, libidn2, libapparmor
--, audit, lz4, bzip2, pcre2
-+, audit, lz4, bzip2, libmicrohttpd, pcre2
- , linuxHeaders ? stdenv.cc.libc.linuxHeaders
- , iptables, gnu-efi, bashInteractive
- , gettext, docbook_xsl, docbook_xml_dtd_42, docbook_xml_dtd_45
-@@ -83,7 +83,7 @@ in stdenv.mkDerivation {
-   buildInputs =
-     [ linuxHeaders libcap curl.dev kmod xz pam acl
-       cryptsetup libuuid glib libgcrypt libgpgerror libidn2
--      pcre2 ] ++
-+      libmicrohttpd pcre2 ] ++
-       stdenv.lib.optional withKexectools kexectools ++
-       stdenv.lib.optional withLibseccomp libseccomp ++
-     [ libffi audit lz4 bzip2 libapparmor
-@@ -112,7 +112,7 @@ in stdenv.mkDerivation {
-     "-Dhostnamed=true"
-     "-Dnetworkd=true"
-     "-Dportabled=false"
--    "-Dremote=false"
-+    "-Dremote=true"
-     "-Dsysusers=false"
-     "-Dtimedated=true"
-     "-Dtimesyncd=true"
+diff --git a/nixos/tests/systemd.nix b/nixos/tests/systemd.nix
+index dfa16eecfad2..35bf8f06c5b5 100644
+--- a/nixos/tests/systemd.nix
++++ b/nixos/tests/systemd.nix
+@@ -24,6 +24,8 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+     services.journald.extraConfig = "Storage=volatile";
+     test-support.displayManager.auto.user = "alice";
+ 
++    services.journald.enableHttpGateway = true;
++
+     systemd.shutdown.test = pkgs.writeScript "test.shutdown" ''
+       #!${pkgs.runtimeShell}
+       PATH=${lib.makeBinPath (with pkgs; [ utillinux coreutils ])}
+@@ -168,5 +170,10 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+         machine.succeed("systemctl status systemd-cryptsetup@luks1.service")
+         machine.succeed("mkdir -p /tmp/luks1")
+         machine.succeed("mount /dev/mapper/luks1 /tmp/luks1")
++
++    with subtest("the systemd-journal-gatewayd service is running"):
++        machine.succeed(
++            "${pkgs.curl}/bin/curl -s localhost:19531/machine | ${pkgs.jq}/bin/jq -e '.hostname == \"machine\"'"
++        )
+   '';
+ })
