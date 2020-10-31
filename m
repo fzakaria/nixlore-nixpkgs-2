@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ndn-cxx: 0.6.3 -> 0.7.1
-Date: Sat, 31 Oct 2020 18:22:31 +0000
-Message-ID: <102248.c719969763@nixpkgs.nixlore.dev>
-In-Reply-To: <102248@nixpkgs.nixlore.dev>
-References: <102248@nixpkgs.nixlore.dev>
+Subject: Re: Failure of LLVM build from source (missing zlib module)
+Date: Sat, 31 Oct 2020 18:24:39 +0000
+Message-ID: <102195.c719970002@nixpkgs.nixlore.dev>
+In-Reply-To: <102195@nixpkgs.nixlore.dev>
+References: <102195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102248#issuecomment-719969763
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102195#issuecomment-719970002
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102248` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ndn-cxx
+cc @matthewbauer (he probably knows more about the bootstrap process)
