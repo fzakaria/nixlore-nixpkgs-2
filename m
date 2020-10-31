@@ -1,31 +1,25 @@
-From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <kpg@posteo.net>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fixup! fixup! nixos/murmur: add user, group options
-Date: Sat, 31 Oct 2020 12:00:29 +0000
-Message-ID: <102224.patch.332068e94b6b@nixpkgs.nixlore.dev>
-In-Reply-To: <102224@nixpkgs.nixlore.dev>
-References: <102224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/security/pam.nix: add enableSSHAgentAuthNoHome
+Date: Sat, 31 Oct 2020 12:09:37 +0000
+Message-ID: <102187.c719925293@nixpkgs.nixlore.dev>
+In-Reply-To: <102187@nixpkgs.nixlore.dev>
+References: <102187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102224/commits/332068e94b6b1a05761d7803eaaed64b86afb93d
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102187#issuecomment-719925293
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/murmur.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
-index 033a6980b67c..6938c7351c75 100644
---- a/nixos/modules/services/networking/murmur.nix
-+++ b/nixos/modules/services/networking/murmur.nix
-@@ -67,7 +67,7 @@ in
- 
-       iniPath = mkOption {
-         type = types.str;
--        default = "/run/murmur/murmur.ini";
-+        default = "/run/murmur/murmurd.ini";
-         description = "-ini argument to pass to murmurd";
-       };
- 
+Tested on sudo on Nightingale. It can prevent sudoing based on just the user-editable files, but you have to be super explicit about it:
+```nix
+{ lib, ... }:
+{
+  security.pam.services.sudo = {
+    sshAgentAuth = lib.mkForce false;
+    sshAgentAuthNoHome = true;
+  };
+}
+```
+otherwise you get 2 auth_sufficient lines in /etc/pam.d/sudo. That's because `nixos/modules/security/sudo.nix` enables it for convenience. That is a usability problem in my opinion. This raises the question of what the config generator should do if both sshAgentAuth and sshAgentAuthNoHome are set. I would say it should either inhibit sshAgentAuth and use the stricter setting, or perhaps fail an assert.
