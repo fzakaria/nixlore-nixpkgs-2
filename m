@@ -1,17 +1,19 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/security/pam.nix: add enableSSHAgentAuthNoHome
-Date: Sat, 31 Oct 2020 18:08:16 +0000
-Message-ID: <102187.c719968142@nixpkgs.nixlore.dev>
-In-Reply-To: <102187@nixpkgs.nixlore.dev>
-References: <102187@nixpkgs.nixlore.dev>
+Subject: Re: doc: Explain how to link to options in the manual
+Date: Sat, 31 Oct 2020 18:10:19 +0000
+Message-ID: <102246.c719968363@nixpkgs.nixlore.dev>
+In-Reply-To: <102246@nixpkgs.nixlore.dev>
+References: <102246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102187#issuecomment-719968142
-X-GitHub-Login: ethorsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102246#issuecomment-719968363
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This new revision would be my preferred solution (apart from completely dropping config.security.pam.enableSSHAgentAuth completely and the entry on sudo module).
+I cannot figure out how https://github.com/NixOS/rfcs/pull/72 would affect or improve this.
 
-It's to my understanding perfectly backwards compatible apart from people who have only enableSSHAgentAuth = true specified and expect it to have no effect, which is just silly.
+In the [example](https://nixpkgs-manual-sphinx-markedown-example.netlify.app/configuration/x-windows.xml.html#touchpads) from there, the `services.xserver.libinput.enable` from the code listing links to the NixOS option correctly, but I don't know how they do it or where the sources for that are.
+
+Can you tell me @mboes?
