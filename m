@@ -1,15 +1,37 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/modules: fix systemd start rate-limits
-Date: Sat, 31 Oct 2020 08:41:17 +0000
-Message-ID: <97512.c719904264@nixpkgs.nixlore.dev>
-In-Reply-To: <97512@nixpkgs.nixlore.dev>
-References: <97512@nixpkgs.nixlore.dev>
+Date: Sat, 31 Oct 2020 14:53:13 +0000
+Message-ID: <97512.rc515504821@nixpkgs.nixlore.dev>
+In-Reply-To: <97512.patch.644079e707a1@nixpkgs.nixlore.dev>
+References: <97512@nixpkgs.nixlore.dev> <97512.patch.644079e707a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97512#issuecomment-719904264
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97512#discussion_r515504821
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 I've implemented the deprecation warning as requested in 039200b.
+> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+> @@ -888,9 +890,13 @@ in
+> [...]
+> -      in optional
+> +        hasDeprecated = builtins.hasAttr "StartLimitInterval" service.serviceConfig;
+> +      in (optional
+>        (type == "oneshot" && (restart == "always" || restart == "on-success"))
+>        "Service '${name}.service' with 'Type=oneshot' cannot have 'Restart=always' or 'Restart=on-success'")
+> +      ++ (optional hasDeprecated ''Service '${name}.service' uses the attribute
+> +      StartLimitInterval in the Service section, which is deprecated. See
+> +      https://github.com/NixOS/nixpkgs/issues/45786.''))
+
+I don't know how warnings are rendered, but doesn't using a `''` as done here insert spaces `      ` in the middle of the message ([logic from the manual](https://nixos.org/manual/nix/stable/#idm140737322059824))?
+
+E.g. should this be:
+
+```
+... hasDeprecated ''
+  Service '${name}.service' uses the attribute
+  StartLimitInterval in the Service section, which is deprecated. See
+  https://github.com/NixOS/nixpkgs/issues/45786.
+''
+```
