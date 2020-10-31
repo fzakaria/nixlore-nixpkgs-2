@@ -1,17 +1,15 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nncp: 5.3.3 -> 6.2.0
-Date: Sat, 31 Oct 2020 19:38:15 +0000
-Message-ID: <99304.c719978255@nixpkgs.nixlore.dev>
-In-Reply-To: <99304@nixpkgs.nixlore.dev>
-References: <99304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Giara init
+Date: Sat, 31 Oct 2020 20:29:48 +0000
+Message-ID: <99188.c719984691@nixpkgs.nixlore.dev>
+In-Reply-To: <99188@nixpkgs.nixlore.dev>
+References: <99188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99304#issuecomment-719978255
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99188#issuecomment-719984691
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> redo: install: exists and not marked as generated; not redoing.
-
-Ah, case insensitive file system breaks this :-(
+@srid If you are rebasing onto unstable, you need to include the libhandy bump (in staging).
