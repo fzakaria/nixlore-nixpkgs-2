@@ -1,44 +1,60 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <kpg@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/murmur: add iniPath, config, user, group options
-Date: Sat, 31 Oct 2020 12:00:25 +0000
-Message-ID: <102224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/murmur: add iniPath, config options
+Date: Sat, 31 Oct 2020 12:00:26 +0000
+Message-ID: <102224.patch.cdd4ab07f6d1@nixpkgs.nixlore.dev>
+In-Reply-To: <102224@nixpkgs.nixlore.dev>
+References: <102224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102224/commits/cdd4ab07f6d1e7199d4101f60d69b50f4db81e57
 X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Make it possible to provide a password through NixOps's deployment.keys
-```
-deployment.keys = with lib; {
-      murmurIni.text = ''
-      ${config.services.murmur.config}
-      serverpassword=${readFile ./keys/murmurPassword}
-      '';
-};
-
-services.murmur = {
-  iniPath = "/run/keys/murmurIni";
-  group = "keys";
-};
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+because I want to provide murmur.ini with NixOps's deployment.keys to
+keep the password out of /nix/store.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102224
-base-commit: f28c4a120f5cacdad318782ccdd5b3599cea7e65
+ nixos/modules/services/networking/murmur.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
+index c6e5649ec479..a4357dd41527 100644
+--- a/nixos/modules/services/networking/murmur.nix
++++ b/nixos/modules/services/networking/murmur.nix
+@@ -59,6 +59,18 @@ in
+         description = "If enabled, start the Murmur Mumble server.";
+       };
+ 
++      config = mkOption {
++        type = types.str;
++        default = lib.readFile configFile;
++        description = "Contents of the murmur.ini config file";
++      };
++
++      iniPath = mkOption {
++        type = types.str;
++        default = "";
++        description = "-ini argument to pass to murmurd";
++      };
++
+       autobanAttempts = mkOption {
+         type = types.int;
+         default = 10;
+@@ -299,12 +311,15 @@ in
+         Type = if forking then "forking" else "simple";
+         PIDFile = mkIf forking "/run/murmur/murmurd.pid";
+         EnvironmentFile = mkIf (cfg.environmentFile != null) cfg.environmentFile;
+-        ExecStart = "${pkgs.murmur}/bin/murmurd -ini /run/murmur/murmurd.ini";
+         Restart = "always";
+         RuntimeDirectory = "murmur";
+         RuntimeDirectoryMode = "0700";
+         User = "murmur";
+         Group = "murmur";
++        ExecStart = ''
++          ${pkgs.murmur}/bin/murmurd -ini \
++            ${if cfg.iniPath != "" then cfg.iniPath else configFile}
++        '';
+       };
+     };
+   };
