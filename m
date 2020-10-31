@@ -1,21 +1,19 @@
-From: "MarekPasnikowski" <MarekPasnikowski@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failure of LLVM build from source (missing zlib module)
-Date: Sat, 31 Oct 2020 15:14:07 +0000
-Message-ID: <102195.c719947084@nixpkgs.nixlore.dev>
-In-Reply-To: <102195@nixpkgs.nixlore.dev>
-References: <102195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.SudoEdit-vim: init at 2020-02-27
+Date: Sat, 31 Oct 2020 15:15:30 +0000
+Message-ID: <102229.c719947274@nixpkgs.nixlore.dev>
+In-Reply-To: <102229@nixpkgs.nixlore.dev>
+References: <102229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102195#issuecomment-719947084
-X-GitHub-Login: MarekPasnikowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102229#issuecomment-719947274
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Result of `nixpkgs-review pr 102229` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[configuration.txt](https://github.com/NixOS/nixpkgs/files/5469296/configuration.txt)
-[fonts.txt](https://github.com/NixOS/nixpkgs/files/5469297/fonts.txt)
-[hardware-configuration.txt](https://github.com/NixOS/nixpkgs/files/5469298/hardware-configuration.txt)
-[optimization.txt](https://github.com/NixOS/nixpkgs/files/5469299/optimization.txt)
+  1 package built:
 
-I was not able to paste the .nix files directly, so I simply swapped their endings into txt.
+- vimPlugins.SudoEdit-vim
