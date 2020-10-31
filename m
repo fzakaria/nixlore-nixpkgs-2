@@ -1,87 +1,63 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.pywbem: 1.0.2 at 1.1.1
-Date: Sat, 31 Oct 2020 21:59:48 +0000
-Message-ID: <102282.patch.369e7adcf2a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] check-esxi-hardware: 20181001 -> 20200710
+Date: Sat, 31 Oct 2020 21:59:49 +0000
+Message-ID: <102282.patch.d44abad45021@nixpkgs.nixlore.dev>
 In-Reply-To: <102282@nixpkgs.nixlore.dev>
 References: <102282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102282/commits/369e7adcf2a1cc2e81d814958c79eb55ccdd6363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102282/commits/d44abad45021142f82ebd2e602ef45501b0da7f2
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pywbem/default.nix         | 31 +++++++------------
- 1 file changed, 11 insertions(+), 20 deletions(-)
+ pkgs/servers/monitoring/plugins/esxi.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pywbem/default.nix b/pkgs/development/python-modules/pywbem/default.nix
-index e944f693503e..698e4ef94ca3 100644
---- a/pkgs/development/python-modules/pywbem/default.nix
-+++ b/pkgs/development/python-modules/pywbem/default.nix
-@@ -1,53 +1,44 @@
- { lib, buildPythonPackage, fetchPypi, libxml2
- , m2crypto, ply, pyyaml, six, pbr, pythonOlder, isPy37
-+, nocasedict, nocaselist, yamlloader, requests-mock
- , httpretty, lxml, mock, pytest, requests, decorator, unittest2
-+, FormEncode, testfixtures, pytz
- }:
+diff --git a/pkgs/servers/monitoring/plugins/esxi.nix b/pkgs/servers/monitoring/plugins/esxi.nix
+index 897d6395f95a..2dc355ecac3d 100644
+--- a/pkgs/servers/monitoring/plugins/esxi.nix
++++ b/pkgs/servers/monitoring/plugins/esxi.nix
+@@ -1,18 +1,17 @@
+-{ stdenv, fetchFromGitHub, python2Packages }:
++{ stdenv, fetchFromGitHub, python3Packages }:
  
- buildPythonPackage rec {
-   pname = "pywbem";
--  version = "1.0.3";
--
--  # Support added in master https://github.com/pywbem/pywbem/commit/b2f2f1a151a30355bbc6652dca69a7b30bfe941e awaiting release
--  disabled = isPy37;
-+  version = "1.1.2";
+ let
+   bName = "check_esxi_hardware";
+-  pName = stdenv.lib.replaceStrings [ "_" ] [ "-" ] bName;
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "a6c53d9426326e0e722a5b1af3a1d55810259cb3afa92ca5e4029a6d533cab37";
-+    sha256 = "9GpxbgNsXZJj2M5MvosNnEe+9pY+Qz64RD/7ZIDqmII=";
+-in python2Packages.buildPythonApplication rec {
+-  name = "${pName}-${version}";
+-  version = "20181001";
++in python3Packages.buildPythonApplication rec {
++  pname = stdenv.lib.replaceStrings [ "_" ] [ "-" ] bName;
++  version = "20200710";
+ 
+   src = fetchFromGitHub {
+     owner  = "Napsty";
+     repo   = bName;
+     rev    = version;
+-    sha256 = "0azfacxcnnxxfqzrhh29k8cnjyr88gz35bi6h8fq931fl3plv10l";
++    sha256 = "EC6np/01S+5SA2H9z5psJ9Pq/YoEyGdHL9wHUKKsNas=";
    };
  
-   propagatedBuildInputs = [
-     mock
-+    nocasedict
-+    nocaselist
-     pbr
-     ply
-     pyyaml
-     six
-+    yamlloader
-   ] ++ lib.optionals (pythonOlder "3.0") [ m2crypto ];
+   dontBuild = true;
+@@ -21,13 +20,13 @@ in python2Packages.buildPythonApplication rec {
+   installPhase = ''
+     runHook preInstall
  
-   checkInputs = [
-     decorator
-+    FormEncode
-     httpretty
-     libxml2
-     lxml
-     pytest
-+    pytz
-     requests
-+    requests-mock
-+    testfixtures
-     unittest2
-   ];
+-    install -Dm755 -t $out/bin                ${bName}.py
+-    install -Dm644 -t $out/share/doc/${pName} README.md
++    install -Dm755 ${bName}.py $out/bin/${bName}
++    install -Dm644 -t $out/share/doc/${pname} README.md
  
--  postPatch = ''
--    # Uses deprecated library yamlordereddictloader
--    rm testsuite/test_client.py
--
--    # Wants `wbemcli` in PATH
--    rm testsuite/test_wbemcli.py
--
--    # Disables tests that use testfixtures which is currently broken by nonbuilding zope_component
--    rm testsuite/{test_logging,test_recorder,test_wbemconnection_mock}.*
--  '';
--
--  checkPhase = ''
--    pytest testsuite/
--  '';
--
-   meta = with lib; {
-     description = "Support for the WBEM standard for systems management";
-     homepage = "https://pywbem.github.io";
+     runHook postInstall
+   '';
+ 
+-  propagatedBuildInputs = with python2Packages; [ pywbem ];
++  propagatedBuildInputs = with python3Packages; [ pywbem requests setuptools ];
+ 
+   meta = with stdenv.lib; {
+     homepage = "https://www.claudiokuenzler.com/nagios-plugins/";
