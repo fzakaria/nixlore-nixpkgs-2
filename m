@@ -1,72 +1,87 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.yamlloader: init at 0.5.5
-Date: Sat, 31 Oct 2020 21:59:47 +0000
-Message-ID: <102282.patch.84e69502e3ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.pywbem: 1.0.2 at 1.1.1
+Date: Sat, 31 Oct 2020 21:59:48 +0000
+Message-ID: <102282.patch.369e7adcf2a1@nixpkgs.nixlore.dev>
 In-Reply-To: <102282@nixpkgs.nixlore.dev>
 References: <102282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102282/commits/84e69502e3aef0690051f87e4d48e2b79e009288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102282/commits/369e7adcf2a1cc2e81d814958c79eb55ccdd6363
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/yamlloader/default.nix     | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/yamlloader/default.nix
+ .../python-modules/pywbem/default.nix         | 31 +++++++------------
+ 1 file changed, 11 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yamlloader/default.nix b/pkgs/development/python-modules/yamlloader/default.nix
-new file mode 100644
-index 000000000000..c8b2d5949cbf
---- /dev/null
-+++ b/pkgs/development/python-modules/yamlloader/default.nix
-@@ -0,0 +1,33 @@
-+{ lib, buildPythonPackage, fetchPypi
-+, pytest, pyyaml
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "yamlloader";
-+  version = "0.5.5";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "3KtfFrObsD0Q3aTNTzDJQ2dexMd3GAf8Z+fxuzGb9Mg=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    pyyaml
-+  ];
-+
-+  checkInputs = [
-+    pytest
-+  ];
-+
-+  pythonImportsCheck = [
-+    "yaml"
-+    "yamlloader"
-+  ];
-+
-+  meta = with lib; {
-+    description = "A case-insensitive list for Python";
-+    homepage = "https://github.com/Phynix/yamlloader";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ freezeboy ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1be929c37dd5..ba7eadea2b79 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7826,6 +7826,8 @@ in {
+diff --git a/pkgs/development/python-modules/pywbem/default.nix b/pkgs/development/python-modules/pywbem/default.nix
+index e944f693503e..698e4ef94ca3 100644
+--- a/pkgs/development/python-modules/pywbem/default.nix
++++ b/pkgs/development/python-modules/pywbem/default.nix
+@@ -1,53 +1,44 @@
+ { lib, buildPythonPackage, fetchPypi, libxml2
+ , m2crypto, ply, pyyaml, six, pbr, pythonOlder, isPy37
++, nocasedict, nocaselist, yamlloader, requests-mock
+ , httpretty, lxml, mock, pytest, requests, decorator, unittest2
++, FormEncode, testfixtures, pytz
+ }:
  
-   yamllint = callPackage ../development/python-modules/yamllint { };
+ buildPythonPackage rec {
+   pname = "pywbem";
+-  version = "1.0.3";
+-
+-  # Support added in master https://github.com/pywbem/pywbem/commit/b2f2f1a151a30355bbc6652dca69a7b30bfe941e awaiting release
+-  disabled = isPy37;
++  version = "1.1.2";
  
-+  yamlloader = callPackage ../development/python-modules/yamlloader { };
-+
-   yamlordereddictloader = callPackage ../development/python-modules/yamlordereddictloader { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "a6c53d9426326e0e722a5b1af3a1d55810259cb3afa92ca5e4029a6d533cab37";
++    sha256 = "9GpxbgNsXZJj2M5MvosNnEe+9pY+Qz64RD/7ZIDqmII=";
+   };
  
-   yanc = callPackage ../development/python-modules/yanc { };
+   propagatedBuildInputs = [
+     mock
++    nocasedict
++    nocaselist
+     pbr
+     ply
+     pyyaml
+     six
++    yamlloader
+   ] ++ lib.optionals (pythonOlder "3.0") [ m2crypto ];
+ 
+   checkInputs = [
+     decorator
++    FormEncode
+     httpretty
+     libxml2
+     lxml
+     pytest
++    pytz
+     requests
++    requests-mock
++    testfixtures
+     unittest2
+   ];
+ 
+-  postPatch = ''
+-    # Uses deprecated library yamlordereddictloader
+-    rm testsuite/test_client.py
+-
+-    # Wants `wbemcli` in PATH
+-    rm testsuite/test_wbemcli.py
+-
+-    # Disables tests that use testfixtures which is currently broken by nonbuilding zope_component
+-    rm testsuite/{test_logging,test_recorder,test_wbemconnection_mock}.*
+-  '';
+-
+-  checkPhase = ''
+-    pytest testsuite/
+-  '';
+-
+   meta = with lib; {
+     description = "Support for the WBEM standard for systems management";
+     homepage = "https://pywbem.github.io";
