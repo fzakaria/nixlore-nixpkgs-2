@@ -1,27 +1,27 @@
-From: "lordcirth" <lordcirth@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] [WIP] ipfs-cluster: systemd service
-Date: Sat, 31 Oct 2020 01:27:31 +0000
-Message-ID: <100871.rc515439544@nixpkgs.nixlore.dev>
-In-Reply-To: <100871.rc506998323@nixpkgs.nixlore.dev>
-References: <100871@nixpkgs.nixlore.dev> <100871.rc506998323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soil: fix dead url, enable on darwin
+Date: Sat, 31 Oct 2020 09:44:48 +0000
+Message-ID: <101042.rc515478769@nixpkgs.nixlore.dev>
+In-Reply-To: <101042.rc515032004@nixpkgs.nixlore.dev>
+References: <101042@nixpkgs.nixlore.dev> <101042.rc515032004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871#discussion_r515439544
-X-GitHub-Login: lordcirth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101042#discussion_r515478769
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/ipfs-cluster.nix b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
-> @@ -0,0 +1,123 @@
+> diff --git a/pkgs/development/libraries/soil/default.nix b/pkgs/development/libraries/soil/default.nix
+> @@ -1,28 +1,41 @@
 > [...]
-> +    environment.variables.IPFS_CLUSTER_PATH = cfg.dataDir;
-> +
-> +    systemd.tmpfiles.rules =
-> +      [ "d '${cfg.dataDir}' - ${cfg.user} ${cfg.group} - -" ];
-> +
-> +    systemd.packages = [ pkgs.ipfs-cluster pkgs.coreutils ];
-> +
-> +    systemd.services.ipfs-cluster-init = {
+>    name = "soil";
+>  
+> -  src = fetchurl {
+> -    url    = "http://www.lonesock.net/files/soil.zip";
+> -    sha256 = "00gpwp9dldzhsdhksjvmbhsd2ialraqbv6v6dpikdmpncj6mnc52";
+> +  src = fetchzip {
+> +    url = "https://web.archive.org/web/20200104042737id_/http://www.lonesock.net/files/soil.zip";
+> +    sha256 = "1c05nwbnfdgwaz8ywn7kg2xrcvrcbpdyhcfkkiiwk69zvil0pbgd";
 
-I don't think so? I am using unitConfig.ConditionDirectoryNotEmpty = "!${cfg.dataDir}"; on -init to prevent it being run every time.
+Why switch to fetchzip? (fetchzip unpacks, removes the timestamps and re-hashes, true)
