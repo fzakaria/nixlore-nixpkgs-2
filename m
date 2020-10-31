@@ -1,64 +1,64 @@
 From: "luc65r" <lucas@ransan.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] wlgreet: init at 2020-10-20
-Date: Sat, 31 Oct 2020 16:07:15 +0000
-Message-ID: <102242.patch.687b0d0622ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] tuigreet: init at 0.2.0
+Date: Sat, 31 Oct 2020 16:07:16 +0000
+Message-ID: <102242.patch.f7ec4a8d372f@nixpkgs.nixlore.dev>
 In-Reply-To: <102242@nixpkgs.nixlore.dev>
 References: <102242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102242/commits/687b0d0622eed43438d53abe15cb8d6f50fad87e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102242/commits/f7ec4a8d372f093c5669ae40720deff28c22aff8
 X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/wlgreet/default.nix | 26 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  1 +
+ pkgs/os-specific/linux/tuigreet/default.nix | 26 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  1 +
  2 files changed, 27 insertions(+)
- create mode 100644 pkgs/os-specific/linux/wlgreet/default.nix
+ create mode 100644 pkgs/os-specific/linux/tuigreet/default.nix
 
-diff --git a/pkgs/os-specific/linux/wlgreet/default.nix b/pkgs/os-specific/linux/wlgreet/default.nix
+diff --git a/pkgs/os-specific/linux/tuigreet/default.nix b/pkgs/os-specific/linux/tuigreet/default.nix
 new file mode 100644
-index 000000000000..e48443b1b1e6
+index 000000000000..b6db7cfbb7fd
 --- /dev/null
-+++ b/pkgs/os-specific/linux/wlgreet/default.nix
++++ b/pkgs/os-specific/linux/tuigreet/default.nix
 @@ -0,0 +1,26 @@
 +{ lib
 +, rustPlatform
-+, fetchFromSourcehut
++, fetchFromGitHub
 +}:
 +
 +rustPlatform.buildRustPackage rec {
-+  pname = "wlgreet";
-+  version = "2020-10-20";
++  pname = "tuigreet";
++  version = "0.2.0";
 +
-+  src = fetchFromSourcehut {
-+    owner = "~kennylevinsen";
++  src = fetchFromGitHub {
++    owner = "apognu";
 +    repo = pname;
-+    rev = "4425d296b81550cce01f044fbd7ff083e37550f4";
-+    sha256 = "0n0lzg3y1z5s9s6kfkdj5q8w67bqpw08hqfccc5kz0ninzy9j0cc";
++    rev = version;
++    sha256 = "1fk8ppxr3a8vdp7g18pp3sgr8b8s11j30mcqpdap4ai14v19idh8";
 +  };
 +
-+  cargoSha256 = "01bfv2kzg2r9z75b8pq61n2ydc8l5zh69jdyjpj931l642f6kd5a";
++  cargoSha256 = "0qpambizjy6z44spnjnh2kd8nay5953mf1ga2iff2mjlv97zpq22";
 +
 +  meta = with lib; {
-+    description = "Raw wayland greeter for greetd, to be run under sway or similar";
-+    homepage = "https://git.sr.ht/~kennylevinsen/wlgreet";
++    description = "Graphical console greter for greetd";
++    homepage = "https://github.com/apognu/tuigreet";
 +    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ luc65r ];
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 57ad04a961d6..8b43714d61bf 100644
+index 8b43714d61bf..8e279c1c635f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22551,6 +22551,7 @@ in
-     greetd = callPackage ../os-specific/linux/greetd { };
+@@ -22552,6 +22552,7 @@ in
      gtkgreet = callPackage ../os-specific/linux/gtkgreet { };
      dlm = callPackage ../os-specific/linux/dlm { };
-+    wlgreet = callPackage ../os-specific/linux/wlgreet { };
+     wlgreet = callPackage ../os-specific/linux/wlgreet { };
++    tuigreet = callPackage ../os-specific/linux/tuigreet { };
    };
  
    goldendict = libsForQt5.callPackage ../applications/misc/goldendict {
