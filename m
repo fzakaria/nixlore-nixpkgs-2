@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "lambdadog" <lambdadog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/modules: fix systemd start rate-limits
-Date: Sat, 31 Oct 2020 17:13:44 +0000
-Message-ID: <97512.c719961928@nixpkgs.nixlore.dev>
-In-Reply-To: <97512@nixpkgs.nixlore.dev>
-References: <97512@nixpkgs.nixlore.dev>
+Subject: Re: bazel: update to 3.5.0
+Date: Sat, 31 Oct 2020 20:53:52 +0000
+Message-ID: <97497.c719987199@nixpkgs.nixlore.dev>
+In-Reply-To: <97497@nixpkgs.nixlore.dev>
+References: <97497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97512#issuecomment-719961928
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97497#issuecomment-719987199
+X-GitHub-Login: lambdadog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found some challenges documenting the changes in the release notes, written up in #102246.
+Do we have any reasonable solution to just using a bazel version higher than `3.3.1` even if it's not included into nixpkgs? I need bazel>=3.4.0 for the dependency of a project I'm working on and I'm trying to riddle out how I can manage that using nix.
