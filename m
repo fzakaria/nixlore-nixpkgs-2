@@ -1,36 +1,45 @@
-From: "Badi' Abdul-Wahid" <github@badi.sh>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivaldi: 3.3.2022.47-1 -> 3.4.2066.90-1
-Date: Sat, 31 Oct 2020 16:51:49 +0000
-Message-ID: <102245.patch.7dcbc0ebd51b@nixpkgs.nixlore.dev>
-In-Reply-To: <102245@nixpkgs.nixlore.dev>
-References: <102245@nixpkgs.nixlore.dev>
+Subject: doc: Explain how to link to options in the manual
+Date: Sat, 31 Oct 2020 16:57:07 +0000
+Message-ID: <102246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102245/commits/7dcbc0ebd51bb2be66f228405d87678ecbe406ff
-X-GitHub-Login: badmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102246
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/vivaldi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm trying to write a release notes entry and spending an unjustified amount of time trying to make the hyperlink to a NixOS option documentation work.
 
-diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
-index 29a48939facc..aa4dd7f8e443 100644
---- a/pkgs/applications/networking/browsers/vivaldi/default.nix
-+++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
-@@ -18,11 +18,11 @@ let
-   vivaldiName = if isSnapshot then "vivaldi-snapshot" else "vivaldi";
- in stdenv.mkDerivation rec {
-   pname = "vivaldi";
--  version = "3.3.2022.47-1";
-+  version = "3.4.2066.90-1";
- 
-   src = fetchurl {
-     url = "https://downloads.vivaldi.com/${branch}/vivaldi-${branch}_${version}_amd64.deb";
--    sha256 = "0lraliqb5r8akh8lfmw2sy90s58sbghcpc598nlz2d89f91yq7vz";
-+    sha256 = "059vcr2j0vr8szqcxfqnzxwy5i8z53g71fwhm22nc0477jbrsxz1";
-   };
- 
-   unpackPhase = ''
+I want to link to `systemd.services.<name>.unitConfig`.
+
+Searching in the existing release notes code, I found repeated usage of at least the following patterns, out of which only one works:
+
+* `<option>networking.interfaces.&lt;name&gt;.useDHCP = true;</option>`
+  * **does not work**, no hyperlink is created
+* `<varname>hardware.logitech.lcd.enable</varname>`
+  * **does not work**, no hyperlink is created; probably `<varname>` wasn't made for this
+* `<literal>security.acme.certs._name_.user</literal>`
+  * **does not work** (as expected, given that it's `<literal>`, no hyperlink is created, and that's probably fine given that this is the _old_ value for the option), but it still renders wrong in the manual, namely as `security.acme.certs._name_.user`
+* <literal>services.tinc.networks.&lt;name&gt;.bindToAddress</literal>
+  * **does not work** (`<literal>` was used so no link is created)
+* `<xref linkend="opt-systemd.network.networks._name_.dhcpV4Config"/>`
+  * **works**
+
+Thus, only few people seem to know how to link to a NixOS option, so the manual is full of non-working links.
+
+## Proposed solution
+
+* Why does `<option>` even exist if it doesn't link correctly? Is it for command line options? We need to explain it.
+* Could we have a `<nixos-option>` tag that "just works" without escaping and magic prefixes e.g. `<nixos-option>systemd.services._name_.unitConfig</nixos-option>`?
+* We should recommend one way to refer to no-longer-existing / removed options (probably `<literal>`).
+* We should explain somewhere easy to find what the correct way is, and that `<option>`, `<varname>`, `<literal>` are all wrong for this purpose.
+  This should probaly be done in [`contributing-to-this-manual.xml`](https://github.com/NixOS/nixpkgs/blob/a64f9cfab46dc824b119d1963d72b5b6a891b762/nixos/doc/manual/contributing-to-this-manual.xml).
+
+---
+
+CC a somwhat arbitrary list of contributers that might be interested/knowledgeable in this: @edolstra @jonringer @jtojnar @doronbehar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/102246
