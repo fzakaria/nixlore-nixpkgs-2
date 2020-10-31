@@ -1,15 +1,17 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcsx2 master doesn't compile, threads deps needed
-Date: Sat, 31 Oct 2020 22:20:28 +0000
-Message-ID: <102275.c719995537@nixpkgs.nixlore.dev>
-In-Reply-To: <102275@nixpkgs.nixlore.dev>
-References: <102275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] check-esxi-hardware: refactor from python2 to python3
+Date: Sat, 31 Oct 2020 22:24:05 +0000
+Message-ID: <102282.r521175551@nixpkgs.nixlore.dev>
+In-Reply-To: <102282@nixpkgs.nixlore.dev>
+References: <102282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102275#issuecomment-719995537
-X-GitHub-Login: GovanifY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102282#pullrequestreview-521175551
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like I was mistaken, the gtk3 update has been done a few days ago on the `master` branch, although my recent merge of dev9 requires libpcap to be built-in and that still seems to fail, I'll see if I can fix that.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
