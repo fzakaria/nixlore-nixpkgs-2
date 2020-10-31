@@ -1,35 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "KaiHa" <KaiHa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Paperwork 2.0
-Date: Sat, 31 Oct 2020 16:16:41 +0000
-Message-ID: <102235.c719954968@nixpkgs.nixlore.dev>
-In-Reply-To: <102235@nixpkgs.nixlore.dev>
-References: <102235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-mediate: remove broken
+Date: Sat, 31 Oct 2020 16:17:32 +0000
+Message-ID: <102243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102235#issuecomment-719954968
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102243
+X-GitHub-Login: KaiHa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102235` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+After update to 1.0.8.1 git-mediate is buildable again
 
-  4 packages marked as broken and skipped:
+###### Motivation for this change
 
-- python37Packages.paperwork-backend
-- python37Packages.paperwork-shell
-- python38Packages.paperwork-backend
-- python38Packages.paperwork-shell
+###### Things done
 
-  10 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python27Packages.fabulous
-- python27Packages.getkey
-- python37Packages.fabulous
-- python37Packages.getkey
-- python37Packages.openpaperwork-core
-- python37Packages.openpaperwork-gtk
-- python38Packages.fabulous
-- python38Packages.getkey
-- python38Packages.openpaperwork-core
-- python38Packages.openpaperwork-gtk
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102243
+base-commit: 11b85051ed1db1011653f3a0e7ab68014f8785f5
