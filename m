@@ -1,38 +1,30 @@
 From: "AluisioASG" <AluisioASG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] iosevka: 3.2.2 -> 3.7.1
-Date: Sat, 31 Oct 2020 12:38:52 +0000
-Message-ID: <99004.c719928323@nixpkgs.nixlore.dev>
+Date: Sat, 31 Oct 2020 13:06:50 +0000
+Message-ID: <99004.c719931378@nixpkgs.nixlore.dev>
 In-Reply-To: <99004@nixpkgs.nixlore.dev>
 References: <99004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99004#issuecomment-719928323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99004#issuecomment-719931378
 X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Don't silence the output of `npm run build` - it's interesting IMO.
+Sharing `meta` seems like it'll mess up with iosevka-bin's update script, as it locates the file to update with
 
-As far as I can tell there is no way to get a useful log without getting progress spam in the way, and any redirects just shut down all logging:
+https://github.com/NixOS/nixpkgs/blob/f28c4a120f5cacdad318782ccdd5b3599cea7e65/pkgs/data/fonts/iosevka/update.sh#L16
 
-```
-> iosevka@3.7.1 build /build/Iosevka-3.7.1
-> verda -f verdafile.js "--jCmd=2" "--verbosity=6" "ttf::iosevka"
-⢀⠀ ● Note Invalidating build journal due to self-tracking.
-⡀⠀  | CPU:000% - RAM:000%⡀⠀ Complete 04 - Executing 2 - Pending 59 (06%) | CPU:000% - RAM:000%⠄⠀ Complete 004 - Executing 0 - Pending 110 (03%) | CPU:000% - RAM:000%⢂⠀ Complete 059 - Executing 2 - Pending 109 (34%) | CPU:000% - RAM:000%⡂⠀ Complete 062 - Executing 2 - Pending 161 (27%) | CPU:000% - RAM:000%⠅⠀ Complete 063 - Executing 0 - Pending 167 (27%) | CPU:000% - RAM:000%♦ node ./node_modules/patel/bin/patel-c --strict font-src/kits/boole-kit.ptl -o
-⢃⠀ Complete 068 - Executing 2 - Pending 199 (25%) | CPU:000% - RAM:000%♦ node ./node_modules/patel/bin/patel-c --strict font-src/kits/spiro-kit.ptl -o
-⢃⠀ Complete 068 - Executing 2 - Pending 199 (25%) | CPU:000% - RAM:000%⢃⠀ Complete 068 - Executing 2 - Pending 199 (25%) | CPU:000% - RAM:000%⡃⠀ Complete 068 - Executing 2 - Pending 199 (25%) | CPU:000% - RAM:000%⠍⠀ Complete 068 - Executing 2 - Pending 199 (25%) | CPU:000% - RAM:000%⢋⠀ Complete 068 - Executing 2 - Pending 199 (25%) | CPU:051% - RAM:053%⡋⠀ Complete 068 - Executing 2 - Pending 199 (25%) | CPU:051% - RAM:054%⠍⠁ Complete 068 - Executing 2 - Pending 199 (25%) | CPU:051% - RAM:054%⢋⠁ Complete 068 - Executing 2 - Pending 199 (25%) | CPU:051% - RAM:054%♦ node ./node_modules/patel/bin/patel-c --strict font-src/meta/aesthetics.ptl
-^C
-```
-
-Even if I reduce verbosity, it'll keep saving the progress bar updates for printing later.
+and what I get when doing `meta = iosevka.meta // ...` is
 
 ```
-> iosevka@3.7.1 build /build/Iosevka-3.7.1
-> verda -f verdafile.js "--jCmd=2" "--verbosity=5" "ttf::iosevka"
-
-⢀⠀ ● Note Invalidating build journal due to self-tracking.
+nix-repl> iosevka-bin.meta.position
+"/home/aasg/nix/nixpkgs/iosevka/pkgs/data/fonts/iosevka/default.nix:98"
 ```
-When that build finished, it produced 7200 lines of the following:
-![Progress bar spam after build](https://user-images.githubusercontent.com/1904165/97779350-2ebcd300-1b5c-11eb-9789-accd614f50ae.png)
+
+@deviant is there a problem if I replace that line with the following, or similar (I see you also write to variants.nix further down)?
+
+```sh
+file=$(dirname "${BASH_SOURCE[0]}")/bin.nix
+```
