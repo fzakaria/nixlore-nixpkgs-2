@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-miio: fix
-Date: Sat, 31 Oct 2020 04:52:07 +0000
-Message-ID: <102183.merged.1604119927@nixpkgs.nixlore.dev>
-In-Reply-To: <102183@nixpkgs.nixlore.dev>
-References: <102183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmscon: add omasanori as a maintainer
+Date: Sat, 31 Oct 2020 05:02:35 +0000
+Message-ID: <102206.merged.1604120555@nixpkgs.nixlore.dev>
+In-Reply-To: <102206@nixpkgs.nixlore.dev>
+References: <102206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102183
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102206
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7da9af20a864085e5f8021c029f6e9ce054a0b6a.
+Merged into master as a32ede5635cf13eda25aef12eed0d3d0c3309621.
