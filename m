@@ -1,15 +1,15 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] wrap neovim but without its configuration file
-Date: Sat, 31 Oct 2020 14:39:19 +0000
-Message-ID: <101265.c719942740@nixpkgs.nixlore.dev>
+Date: Sat, 31 Oct 2020 14:54:37 +0000
+Message-ID: <101265.c719944593@nixpkgs.nixlore.dev>
 In-Reply-To: <101265@nixpkgs.nixlore.dev>
 References: <101265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101265#issuecomment-719942740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101265#issuecomment-719944593
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh shit you are right ! didn't realize this was the `standard` way. Gonna fix this too then.
+@LnL7 I've added a commit to fix it in https://github.com/NixOS/nixpkgs/pull/102231
