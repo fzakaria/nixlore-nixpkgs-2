@@ -1,37 +1,50 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libnftnl: 1.1.7 -> 1.1.8
-Date: Sat, 31 Oct 2020 15:42:08 +0000
-Message-ID: <102236.patch.89023c4f292e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nftables: 0.9.6 -> 0.9.7
+Date: Sat, 31 Oct 2020 15:42:09 +0000
+Message-ID: <102236.patch.5a2b785c20f1@nixpkgs.nixlore.dev>
 In-Reply-To: <102236@nixpkgs.nixlore.dev>
 References: <102236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102236/commits/89023c4f292e257c9b60955df63eb96dde84f90d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102236/commits/5a2b785c20f196e260e2bf88bd5dd97a7e2b5e40
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libnftnl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/nftables/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libnftnl/default.nix b/pkgs/development/libraries/libnftnl/default.nix
-index f9def04f99b7..3da2ccce4422 100644
---- a/pkgs/development/libraries/libnftnl/default.nix
-+++ b/pkgs/development/libraries/libnftnl/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, pkgconfig, libmnl }:
+diff --git a/pkgs/os-specific/linux/nftables/default.nix b/pkgs/os-specific/linux/nftables/default.nix
+index 9ec42ad66b06..c5879fcc0214 100644
+--- a/pkgs/os-specific/linux/nftables/default.nix
++++ b/pkgs/os-specific/linux/nftables/default.nix
+@@ -10,17 +10,17 @@
+ with stdenv.lib;
  
  stdenv.mkDerivation rec {
--  version = "1.1.7";
-+  version = "1.1.8";
-   pname = "libnftnl";
+-  version = "0.9.6";
++  version = "0.9.7";
+   pname = "nftables";
  
    src = fetchurl {
-     url = "https://netfilter.org/projects/${pname}/files/${pname}-${version}.tar.bz2";
--    sha256 = "13zd90bfrr0q3j0l0cbc8kiizccw6n8gp727kqnfljh024zw3nr0";
-+    sha256 = "04dp797llg3cqzivwrql30wg9mfr0ngnp0v5gs7jcdmp11dzm8q4";
+     url = "https://netfilter.org/projects/nftables/files/${pname}-${version}.tar.bz2";
+-    sha256 = "0vmn6xwqa1nq6crfxshh049b199d0aj6hfgin7k068xhibzgvmk8";
++    sha256 = "1c1c2475nifncv0ng8z77h2dpanlsx0bhqm15k00jb3a6a68lszy";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
+   nativeBuildInputs = [
+     pkgconfig bison file flex
+-    asciidoc docbook_xml_dtd_45 docbook_xsl findXMLCatalogs libxslt 
++    asciidoc docbook_xml_dtd_45 docbook_xsl findXMLCatalogs libxslt
+   ];
+ 
+   buildInputs = [
+@@ -45,5 +45,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://netfilter.org/projects/nftables/";
+     license = licenses.gpl2;
+     platforms = platforms.linux;
++    maintainers = with maintainers; [ izorkin ];
+   };
+ }
