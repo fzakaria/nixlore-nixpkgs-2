@@ -1,17 +1,17 @@
-From: "CrystalGamma" <CrystalGamma@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] boost: fix segfaults on ppc64
-Date: Sat, 31 Oct 2020 08:11:39 +0000
-Message-ID: <101315.c719901196@nixpkgs.nixlore.dev>
+Date: Sat, 31 Oct 2020 08:31:15 +0000
+Message-ID: <101315.c719903235@nixpkgs.nixlore.dev>
 In-Reply-To: <101315@nixpkgs.nixlore.dev>
 References: <101315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101315#issuecomment-719901196
-X-GitHub-Login: CrystalGamma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101315#issuecomment-719903235
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @r-burns, I only recently got around to resurrecting NixOS on my Talos after around a year of being frustrated, but I see you've been doing good work for the platform in my absence :)
+Afaict nix uses the default boost, which is still 1.69, so I still get the segfaults without this patch. Getting nix working reliably seems like core functionality so I'm hoping to save others the same headache - I'm not aware of any other packages using boost-context but applying the patch liberally like this should fix them for free.
 
-Anyway, I've definitely seen this bug breaking things, Nix itself (specifically `nix copy` IIRC, and thus the test suite) to be precise. After the version of boost used by Nix was bumped I didn't think it necessary to submit a PR because I wasn't aware that other applications were still using that version range (and I put my contribution on hold while the platform support discussion was going on, which took over a year, after which I was too annoyed to work on nixpkgs until a few days ago).
+I'd like to thank you for laying the groundwork for ppc64le on nix, there's no way I could've gotten it up and running without all the work you did. If you're thinking about diving back in, I've been able to get most of the software I use up and running, so I'd be happy to share patches to avoid duplication of effort.
