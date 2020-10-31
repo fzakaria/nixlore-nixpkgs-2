@@ -1,27 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "AluisioASG" <AluisioASG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ndn-cxx: 0.6.3 -> 0.7.1
-Date: Sat, 31 Oct 2020 17:20:11 +0000
-Message-ID: <102248.rc515518655@nixpkgs.nixlore.dev>
-In-Reply-To: <102248.rc515518074@nixpkgs.nixlore.dev>
-References: <102248@nixpkgs.nixlore.dev> <102248.rc515518074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] retroarch: fix build on Darwin
+Date: Sat, 31 Oct 2020 17:20:27 +0000
+Message-ID: <102230.c719962736@nixpkgs.nixlore.dev>
+In-Reply-To: <102230@nixpkgs.nixlore.dev>
+References: <102230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102248#discussion_r515518655
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102230#issuecomment-719962736
+X-GitHub-Login: AluisioASG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ndn-cxx/default.nix b/pkgs/development/libraries/ndn-cxx/default.nix
-> @@ -1,24 +1,36 @@
-> [...]
-> +  version = "0.7.1";
-> +
->    src = fetchFromGitHub {
->      owner = "named-data";
->      repo = "ndn-cxx";
-> -    rev = "a3bf4319ed483a4a6fe2c96b79ec4491d7217f00";
-> -    sha256 = "076jhrjigisqz5n8dgxwd5fhimg69zhm834m7w9yvf9afgzrr50h";
-> +    rev = "${pname}-${version}";
-
-I want to keep this explicit for the GitHub revision
+The latest push should make it all work.
