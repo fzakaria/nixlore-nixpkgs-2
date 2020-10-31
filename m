@@ -1,35 +1,19 @@
-From: "David Anderson" <dave@natulte.net>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tailscale: add tailscale to environment.systemPackages.
-Date: Sat, 31 Oct 2020 01:04:03 +0000
-Message-ID: <102201.patch.9a8d6011aacf@nixpkgs.nixlore.dev>
-In-Reply-To: <102201@nixpkgs.nixlore.dev>
-References: <102201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: 0.3.10 -> 0.3.12
+Date: Sat, 31 Oct 2020 01:08:55 +0000
+Message-ID: <102126.r521099603@nixpkgs.nixlore.dev>
+In-Reply-To: <102126@nixpkgs.nixlore.dev>
+References: <102126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102201/commits/9a8d6011aacf22cb12b371978eb89ee5f49ae1f0
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102126#pullrequestreview-521099603
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use of Tailscale requires using the `tailscale` CLI to talk to the
-daemon. If the CLI isn't in systemPackages, the resulting user experience
-is confusing as the Tailscale daemon does nothing.
+Approved.
 
-Signed-off-by: David Anderson <dave@natulte.net>
----
- nixos/modules/services/networking/tailscale.nix | 1 +
- 1 file changed, 1 insertion(+)
+Builds on x86_64-darwin
 
-diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
-index 4d6aeb75ebd1..9a692f12b3d4 100644
---- a/nixos/modules/services/networking/tailscale.nix
-+++ b/nixos/modules/services/networking/tailscale.nix
-@@ -17,6 +17,7 @@ in {
-   };
- 
-   config = mkIf cfg.enable {
-+    environment.systemPackages = [ pkgs.tailscale ]; # for the CLI
-     systemd.services.tailscale = {
-       description = "Tailscale client daemon";
- 
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
