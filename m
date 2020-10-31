@@ -1,50 +1,32 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nftables: 0.9.6 -> 0.9.7
-Date: Sat, 31 Oct 2020 15:42:09 +0000
-Message-ID: <102236.patch.5a2b785c20f1@nixpkgs.nixlore.dev>
-In-Reply-To: <102236@nixpkgs.nixlore.dev>
-References: <102236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tlp: Fix deprecation hint
+Date: Sat, 31 Oct 2020 15:47:16 +0000
+Message-ID: <102237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102236/commits/5a2b785c20f196e260e2bf88bd5dd97a7e2b5e40
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102237
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nftables/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
+The deprecated `extraConfig` option refers to the `config` option, which does not exists. The `settings` option should be used.
 
-diff --git a/pkgs/os-specific/linux/nftables/default.nix b/pkgs/os-specific/linux/nftables/default.nix
-index 9ec42ad66b06..c5879fcc0214 100644
---- a/pkgs/os-specific/linux/nftables/default.nix
-+++ b/pkgs/os-specific/linux/nftables/default.nix
-@@ -10,17 +10,17 @@
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
--  version = "0.9.6";
-+  version = "0.9.7";
-   pname = "nftables";
- 
-   src = fetchurl {
-     url = "https://netfilter.org/projects/nftables/files/${pname}-${version}.tar.bz2";
--    sha256 = "0vmn6xwqa1nq6crfxshh049b199d0aj6hfgin7k068xhibzgvmk8";
-+    sha256 = "1c1c2475nifncv0ng8z77h2dpanlsx0bhqm15k00jb3a6a68lszy";
-   };
- 
-   nativeBuildInputs = [
-     pkgconfig bison file flex
--    asciidoc docbook_xml_dtd_45 docbook_xsl findXMLCatalogs libxslt 
-+    asciidoc docbook_xml_dtd_45 docbook_xsl findXMLCatalogs libxslt
-   ];
- 
-   buildInputs = [
-@@ -45,5 +45,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://netfilter.org/projects/nftables/";
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-+    maintainers = with maintainers; [ izorkin ];
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102237
+base-commit: 76165535700f917ecb057092e0bbe0e1391ad2a3
