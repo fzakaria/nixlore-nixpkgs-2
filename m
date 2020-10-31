@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enet: 1.3.15 -> 1.3.16
-Date: Sat, 31 Oct 2020 17:58:06 +0000
-Message-ID: <102252.patch.59e2c6d3a7c3@nixpkgs.nixlore.dev>
-In-Reply-To: <102252@nixpkgs.nixlore.dev>
-References: <102252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.numdifftools: init at 0.9.39
+Date: Sat, 31 Oct 2020 17:58:50 +0000
+Message-ID: <102151.rc515522332@nixpkgs.nixlore.dev>
+In-Reply-To: <102151.rc515119180@nixpkgs.nixlore.dev>
+References: <102151@nixpkgs.nixlore.dev> <102151.rc515119180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102252/commits/59e2c6d3a7c39e5301c41c7d8ffec12994bf5edc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102151#discussion_r515522332
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/enet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/algopy/default.nix b/pkgs/development/python-modules/algopy/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = https://files.pythonhosted.org/packages/1e/44/e22102b72f0eb3118d4a9e4815104515e1996c3695c82047eeede8a41f89/algopy-0.5.7.zip;
+> +    sha256 = "1pxphhajk6b6kd0ich6jfwrvjv3rw7vz7dswb2iqz1g3zivgcmb9";
+> +  };
+> +  propagatedBuildInputs = [ numpy scipy ];
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/development/libraries/enet/default.nix b/pkgs/development/libraries/enet/default.nix
-index e1172870ede7..8a264d73b621 100644
---- a/pkgs/development/libraries/enet/default.nix
-+++ b/pkgs/development/libraries/enet/default.nix
-@@ -1,11 +1,11 @@
- {stdenv, fetchurl}:
- 
- stdenv.mkDerivation rec {
--  name = "enet-1.3.15";
-+  name = "enet-1.3.16";
- 
-   src = fetchurl {
-     url = "http://enet.bespin.org/download/${name}.tar.gz";
--    sha256 = "1yxxf9bkx6dx3j8j70fj17c05likyfibb1419ls74hp58qrzdgas";
-+    sha256 = "1lggc82rbzscci057dqqyhkbq4j6mr5k01hbrvn06jkzc2xpxdxv";
-   };
- 
-   meta = {
+Do you know why they fail? Unit tests failing due to the nix sandbox is usually fine to ignore, but it's always good to look into it. Maybe I can help if you post the failures here.
