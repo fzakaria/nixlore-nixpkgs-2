@@ -1,19 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubocop: 0.77.0 -> 1.1.0
-Date: Sat, 31 Oct 2020 12:58:37 +0000
-Message-ID: <102228.c719930422@nixpkgs.nixlore.dev>
-In-Reply-To: <102228@nixpkgs.nixlore.dev>
-References: <102228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pip: make reproducible
+Date: Sat, 31 Oct 2020 12:59:28 +0000
+Message-ID: <102222.c719930515@nixpkgs.nixlore.dev>
+In-Reply-To: <102222@nixpkgs.nixlore.dev>
+References: <102222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102228#issuecomment-719930422
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102222#issuecomment-719930515
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102228` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Sorry for the notification spam.
 
-  1 package built:
+@FRidh is there any package beyond pip that is critical to test?
 
-- rubocop
+Here are some packages that are now reproducible:
+* [x] pythonPackages.bootstrapped-pip
+* [x] pythonPackages.pip
+* [x] pythonPackages.pytest
+* [x] pythonPackages.setuptools
+* [x] pythonPackages.wheel
+* [x] python3Packages.bootstrapped-pip
+* [x] python3Packages.pip
+* [ ] python3Packages.pytest # builds but is not reproducible, due to another issue
+* [x] python3Packages.setuptools
+* [x] python3Packages.wheel
