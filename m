@@ -1,15 +1,15 @@
-From: "nova-nowiz" <nova-nowiz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MellowPlayer crashing on startup
-Date: Sat, 31 Oct 2020 09:29:39 +0000
-Message-ID: <102214.c719908966@nixpkgs.nixlore.dev>
-In-Reply-To: <102214@nixpkgs.nixlore.dev>
-References: <102214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.anyio: disable all socket-related tests on darwin
+Date: Sat, 31 Oct 2020 09:37:53 +0000
+Message-ID: <102193.c719909913@nixpkgs.nixlore.dev>
+In-Reply-To: <102193@nixpkgs.nixlore.dev>
+References: <102193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102214#issuecomment-719908966
-X-GitHub-Login: nova-nowiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102193#issuecomment-719909913
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I remember correctly, the issue appeared after an update. version 3.6.5 worked without any problems.
+Pushed a version disabling the correct file. Please retest.
