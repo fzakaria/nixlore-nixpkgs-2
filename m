@@ -1,27 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.numdifftools: init at 0.9.39
-Date: Sat, 31 Oct 2020 17:58:50 +0000
-Message-ID: <102151.rc515522332@nixpkgs.nixlore.dev>
-In-Reply-To: <102151.rc515119180@nixpkgs.nixlore.dev>
-References: <102151@nixpkgs.nixlore.dev> <102151.rc515119180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/firefox: add audio subtest
+Date: Sat, 31 Oct 2020 17:59:21 +0000
+Message-ID: <102249.rc515522396@nixpkgs.nixlore.dev>
+In-Reply-To: <102249.patch.f7904ca45b9c@nixpkgs.nixlore.dev>
+References: <102249@nixpkgs.nixlore.dev> <102249.patch.f7904ca45b9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102151#discussion_r515522332
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102249#discussion_r515522396
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/algopy/default.nix b/pkgs/development/python-modules/algopy/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/nixos/tests/firefox.nix b/nixos/tests/firefox.nix
+> @@ -11,26 +11,99 @@ import ./make-test-python.nix ({ pkgs, esr ? false, ... }: {
 > [...]
+> +        description = "Record NixOS test audio to /tmp/record.wav";
+> +        script = "${pkgs.alsaUtils}/bin/arecord -D recorder -f S16_LE -r48000 /tmp/record.wav";
+> +      };
 > +
-> +  src = fetchurl {
-> +    url = https://files.pythonhosted.org/packages/1e/44/e22102b72f0eb3118d4a9e4815104515e1996c3695c82047eeede8a41f89/algopy-0.5.7.zip;
-> +    sha256 = "1pxphhajk6b6kd0ich6jfwrvjv3rw7vz7dswb2iqz1g3zivgcmb9";
-> +  };
-> +  propagatedBuildInputs = [ numpy scipy ];
-> +
-> +  doCheck = false;
+>      };
+>  
+>    testScript = ''
+> +      def record_audio(machine: None) -> None:
 
-Do you know why they fail? Unit tests failing due to the nix sandbox is usually fine to ignore, but it's always good to look into it. Maybe I can help if you post the failures here.
+Why is `machine`'s type `None`?
