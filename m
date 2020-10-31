@@ -1,19 +1,33 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "pkern" <pkern@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add fetcher: fetchFromSourcehut
-Date: Sat, 31 Oct 2020 20:19:23 +0000
-Message-ID: <102225.c719983325@nixpkgs.nixlore.dev>
-In-Reply-To: <102225@nixpkgs.nixlore.dev>
-References: <102225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraria-server: 1.4.0.5 -> 1.4.1.2
+Date: Sat, 31 Oct 2020 20:21:25 +0000
+Message-ID: <102269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102225#issuecomment-719983325
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102269
+X-GitHub-Login: pkern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the domain should be able to change, as far as I know you can host your own instance.
+###### Motivation for this change
 
-Besides that, we need to get the base approved, with how fetchFromSourcehut works, before any more are changed (I would say. Maybe @worldofpeace  can help on this?
+Update to latest version
 
-Also tagging @SuperSandro2000 and @mweinelt as they seemed interested in this!
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102269
+base-commit: 306960bf1cde9b610b4abee9287cf9d984b4ea7d
