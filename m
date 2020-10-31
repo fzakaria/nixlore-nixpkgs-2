@@ -1,33 +1,31 @@
-From: "KaiHa" <KaiHa@users.noreply.github.com>
+From: "Kai Harries" <kai.harries@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-mediate: remove broken
-Date: Sat, 31 Oct 2020 16:17:32 +0000
-Message-ID: <102243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.git-mediate: mark as not broken
+Date: Sat, 31 Oct 2020 16:17:33 +0000
+Message-ID: <102243.patch.36400554f953@nixpkgs.nixlore.dev>
+In-Reply-To: <102243@nixpkgs.nixlore.dev>
+References: <102243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102243/commits/36400554f953ed0bf98a88a9c0638bf357c78e61
 X-GitHub-Login: KaiHa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 After update to 1.0.8.1 git-mediate is buildable again
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102243
-base-commit: 11b85051ed1db1011653f3a0e7ab68014f8785f5
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 3a31056fd12f..13b94368c8ce 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -5415,7 +5415,6 @@ broken-packages:
+   - git-fmt
+   - git-gpush
+   - git-jump
+-  - git-mediate
+   - git-monitor
+   - git-object
+   - git-remote-ipfs
