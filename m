@@ -1,42 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffsend: 0.2.65 -> 0.2.68
-Date: Sat, 31 Oct 2020 21:40:05 +0000
-Message-ID: <102279.patch.ddefc7778251@nixpkgs.nixlore.dev>
-In-Reply-To: <102279@nixpkgs.nixlore.dev>
-References: <102279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] autogen: make reproducible
+Date: Sat, 31 Oct 2020 21:52:59 +0000
+Message-ID: <102280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102279/commits/ddefc7778251d6a45a64d9b9ca0b9993550d83d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102280
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ffsend/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Things done
 
-diff --git a/pkgs/tools/misc/ffsend/default.nix b/pkgs/tools/misc/ffsend/default.nix
-index 8b9f79aaa7fd..a8c7fce68cc8 100644
---- a/pkgs/tools/misc/ffsend/default.nix
-+++ b/pkgs/tools/misc/ffsend/default.nix
-@@ -16,16 +16,16 @@ with rustPlatform;
- 
- buildRustPackage rec {
-   pname = "ffsend";
--  version = "0.2.65";
-+  version = "0.2.68";
- 
-   src = fetchFromGitLab {
-     owner = "timvisee";
-     repo = "ffsend";
-     rev = "v${version}";
--    sha256 = "02yw129rw072jlf36k60jbhfdv9ayx2wb5il61fc0v07h1nd7i0d";
-+    sha256 = "0ga1v4s8ks2v632mim8ljya0gi2j8bbwj98yfm3g00p0z1i526qk";
-   };
- 
--  cargoSha256 = "04waki61b5pjlgznbhbrjpi9rxgdwg9mjbx2apfh9swvfip602r6";
-+  cargoSha256 = "1n9pf29xid6jcas5yx94k4cpmqgx0kpqq7gwf83jisjywxzygh6w";
- 
-   nativeBuildInputs = [ cmake pkgconfig installShellFiles ];
-   buildInputs =
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102280
+base-commit: c409f694807e8cd16db8e2affb630073c1aadc48
