@@ -1,19 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MarekPasnikowski" <MarekPasnikowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vgrep: 2.4.0 -> 2.5.0
-Date: Sat, 31 Oct 2020 15:09:53 +0000
-Message-ID: <102219.c719946554@nixpkgs.nixlore.dev>
-In-Reply-To: <102219@nixpkgs.nixlore.dev>
-References: <102219@nixpkgs.nixlore.dev>
+Subject: Re: Failure of LLVM build from source (missing zlib module)
+Date: Sat, 31 Oct 2020 15:14:07 +0000
+Message-ID: <102195.c719947084@nixpkgs.nixlore.dev>
+In-Reply-To: <102195@nixpkgs.nixlore.dev>
+References: <102195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102219#issuecomment-719946554
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102195#issuecomment-719947084
+X-GitHub-Login: MarekPasnikowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102219` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+[configuration.txt](https://github.com/NixOS/nixpkgs/files/5469296/configuration.txt)
+[fonts.txt](https://github.com/NixOS/nixpkgs/files/5469297/fonts.txt)
+[hardware-configuration.txt](https://github.com/NixOS/nixpkgs/files/5469298/hardware-configuration.txt)
+[optimization.txt](https://github.com/NixOS/nixpkgs/files/5469299/optimization.txt)
 
-- vgrep
+I was not able to paste the .nix files directly, so I simply swapped their endings into txt.
