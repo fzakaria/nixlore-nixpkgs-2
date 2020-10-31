@@ -1,33 +1,32 @@
-From: "Alvar Penning" <post@0x21.biz>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tlp: Fix deprecation hint
-Date: Sat, 31 Oct 2020 15:47:17 +0000
-Message-ID: <102237.patch.0ad1519ad9b7@nixpkgs.nixlore.dev>
-In-Reply-To: <102237@nixpkgs.nixlore.dev>
-References: <102237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] platformio: 5.0.1 -> 5.0.2
+Date: Sat, 31 Oct 2020 15:47:20 +0000
+Message-ID: <102238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102237/commits/0ad1519ad9b7cd0fa9222014f1f3eb7f36be022b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102238
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The deprecated extraConfig option refers to the config option, which
-does not exists. The settings option should be used.
----
- nixos/modules/services/hardware/tlp.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Bump platformio from 5.0.1 to 5.0.2.
 
-diff --git a/nixos/modules/services/hardware/tlp.nix b/nixos/modules/services/hardware/tlp.nix
-index 4230f2edd279..eb53f565a67f 100644
---- a/nixos/modules/services/hardware/tlp.nix
-+++ b/nixos/modules/services/hardware/tlp.nix
-@@ -39,7 +39,7 @@ in
-         default = "";
-         description = ''
-           Verbatim additional configuration variables for TLP.
--          DEPRECATED: use services.tlp.config instead.
-+          DEPRECATED: use services.tlp.settings instead.
-         '';
-       };
-     };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102238
+base-commit: 76165535700f917ecb057092e0bbe0e1391ad2a3
