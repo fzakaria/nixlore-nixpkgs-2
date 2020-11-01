@@ -1,20 +1,15 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: introduce -frandom-seed
-Date: Sun, 01 Nov 2020 18:42:32 +0000
-Message-ID: <102251.rc515656566@nixpkgs.nixlore.dev>
-In-Reply-To: <102251.rc515532235@nixpkgs.nixlore.dev>
-References: <102251@nixpkgs.nixlore.dev> <102251.rc515532235@nixpkgs.nixlore.dev>
+Date: Sun, 01 Nov 2020 18:43:59 +0000
+Message-ID: <102251.c720133612@nixpkgs.nixlore.dev>
+In-Reply-To: <102251@nixpkgs.nixlore.dev>
+References: <102251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102251#discussion_r515656566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102251#issuecomment-720133612
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/reproducible-builds.sh b/pkgs/build-support/setup-hooks/reproducible-builds.sh
-> @@ -0,0 +1,2 @@
-> +#export NIX_SET_BUILD_ID=${SOURCE_DATE_EPOCH:1}
-> +export NIX_CFLAGS_COMPILE+=" -frandom-seed=${SOURCE_DATE_EPOCH:1} "
-
-I ended up going with the bash equivalent of `basename $out` as I want to avoid embedding a store path into the binary (and in e.g. multi-output derivations carrying a reference).
+@Ericson2314 Would be nice if you can give us some feedback on this. This effectively made derivations more reproducible. It solves all of the cases where e.g. symbol ordering in the build result would be random across rebuilds. This was discovered why looking at the current state of https://r13y.com and the `rsync` derivation.
