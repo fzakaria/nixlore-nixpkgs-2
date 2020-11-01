@@ -1,46 +1,110 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] python3Packages.pyobjc: Reinit
-Date: Sun, 01 Nov 2020 01:35:10 +0000
-Message-ID: <102306@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.pyobjc-core: init at 6.2.2
+Date: Sun, 01 Nov 2020 01:35:11 +0000
+Message-ID: <102306.patch.724098e7691b@nixpkgs.nixlore.dev>
+In-Reply-To: <102306@nixpkgs.nixlore.dev>
+References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/724098e7691bf3d917a7313cf4e0eaf25963a5b5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### ToDo
-
-- [x] Verify update script
-- [x] Re-run update script and check for missing modules
-- [x] reflow imports
-- [x] force push all of the above
-- [ ] ~~nixpkgs-review~~ rebuilds everything so not really possible
-
-##### Python packages to unbreak after this is merged:
-
-- https://github.com/NixOS/nixpkgs/pull/102643#issuecomment-721455344
-
-###### Motivation for this change
-
-#21829
-Closes #101360
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102306
-base-commit: 7659201d58cd85b215e561068a2c96bf760c002b
+ .../python-modules/pyobjc-core/default.nix    | 71 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyobjc-core/default.nix
+
+diff --git a/pkgs/development/python-modules/pyobjc-core/default.nix b/pkgs/development/python-modules/pyobjc-core/default.nix
+new file mode 100644
+index 000000000000..31df25e7cf4b
+--- /dev/null
++++ b/pkgs/development/python-modules/pyobjc-core/default.nix
+@@ -0,0 +1,71 @@
++{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, darwin, cffi, setuptools }:
++
++buildPythonPackage rec {
++  pname = "pyobjc-core";
++  version = "6.2.2";
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0z42b8nrgfa2wfxds5pwc0j8iysjkqi7i2xj33fxlf940idb3rrq";
++  };
++
++  patchPhase = ''
++    # Hard code correct SDK version
++    substituteInPlace setup.py \
++      --replace 'get_sdk_level(self.sdk_root)' '"${darwin.apple_sdk.sdk.version}"'
++
++    # Hard code OS version
++    # This needs to be done here or pyobjc-frameworks-* don't get the change
++    substituteInPlace Lib/PyObjCTools/TestSupport.py \
++      --replace 'return ".".join(v.split("."))' 'return "${darwin.apple_sdk.sdk.version}"'
++  '';
++
++  buildInputs = [
++    cffi
++  ] ++ (with darwin.apple_sdk.frameworks;[
++    Carbon
++    Cocoa
++    CoreFoundation
++  ]);
++
++  propagatedBuildInputs = with darwin;[
++    objc4
++  ] ++ [
++    # required for namespaced import of PyObjCTools.TestSupport from pyobjc-framework-*
++    setuptools
++  ];
++
++  hardeningDisable = [ "strictoverflow" ];
++
++  preCheck = ''
++    # Test removed because ~ does not expand to /homeless-shelter
++    rm PyObjCTest/test_bundleFunctions.py
++
++    # xcrun is not available and nix paths do not match the hardcoded paths
++    # https://github.com/ronaldoussoren/pyobjc/blob/efecb479c3cf32ec1d36abfb9b7d7c8cfd4ede6d/pyobjc-core/PyObjCTest/test_dyld.py#L207
++    substituteInPlace PyObjCTest/test_dyld.py \
++      --replace 'p = subprocess.check_output(["xcrun", "--show-sdk-path"]).strip()' 'return True'
++
++    # Tests in PyObjCTest/test_bridgesupport.py return "unexpected success" for CoreAudio.bridgesupport and MetalPerformanceShaders
++    # removing them from BROKEN_FRAMEWORKS does no work and leads to:
++    #   objc.internal_error: Invalid array definition in type signature: [
++    rm PyObjCTest/test_bridgesupport.py
++
++    substituteInPlace PyObjCTest/test_testsupport.py \
++      --replace '".".join(platform.mac_ver()[0].split("."))' '"${darwin.apple_sdk.sdk.version}"'
++  '';
++
++  # show test names instead of just dots
++  setuptoolsCheckFlagsArray = [ "--verbosity=3" ];
++
++  meta = with stdenv.lib;
++    {
++      description = "Python<->ObjC Interoperability Module";
++      homepage = "https://pythonhosted.org/pyobjc-core/";
++      license = licenses.mit;
++      maintainers = with maintainers; [ SuperSandro2000 ];
++      platforms = platforms.darwin;
++    };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 440b53aaf2a4..8893f31240f7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5416,6 +5416,8 @@ in {
+   else
+     throw "pyobjc can only be built on Mac OS";
+ 
++  pyobjc-core = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-core { });
++
+   pyocr = callPackage ../development/python-modules/pyocr {
+     tesseract = pkgs.tesseract4;
+   };
