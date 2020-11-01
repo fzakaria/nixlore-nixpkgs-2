@@ -1,34 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wal_e: 0.6.10 -> 1.1.1
-Date: Sun, 01 Nov 2020 19:03:51 +0000
-Message-ID: <102264.rc515658833@nixpkgs.nixlore.dev>
-In-Reply-To: <102264.patch.10f8bf35c55c@nixpkgs.nixlore.dev>
-References: <102264@nixpkgs.nixlore.dev> <102264.patch.10f8bf35c55c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.15.0 -> 1.16.0
+Date: Sun, 01 Nov 2020 19:07:09 +0000
+Message-ID: <102349.c720136412@nixpkgs.nixlore.dev>
+In-Reply-To: <102349@nixpkgs.nixlore.dev>
+References: <102349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102264#discussion_r515658833
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102349#issuecomment-720136412
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/wal-e/default.nix b/pkgs/tools/backup/wal-e/default.nix
-> @@ -1,22 +1,24 @@
-> [...]
-> -  propagatedBuildInputs = [
-> -    pythonPackages.boto
-> -    pythonPackages.gevent
-> +  propagatedBuildInputs = with python3Packages; [
-> +    boto
-> +    gevent
-> +    google_cloud_storage
-> +  ] ++ [
+> Works fine on my pi 4 +1
 
-```suggestion
-  propagatedBuildInputs = (with python3Packages; [
-    boto
-    gevent
-    google_cloud_storage
-  ]) ++ [
-```
-otherwise the with will introduce the python3 package set into both lists
+Same!
