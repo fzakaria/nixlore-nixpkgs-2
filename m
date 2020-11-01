@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] digikam: fix double wrapping
-Date: Sun, 01 Nov 2020 22:39:06 +0000
-Message-ID: <102351.merged.1604270346@nixpkgs.nixlore.dev>
-In-Reply-To: <102351@nixpkgs.nixlore.dev>
-References: <102351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.xpadneo: 0.8.3 -> 0.8.4
+Date: Sun, 01 Nov 2020 22:43:33 +0000
+Message-ID: <102381.c720163457@nixpkgs.nixlore.dev>
+In-Reply-To: <102381@nixpkgs.nixlore.dev>
+References: <102381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102351
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102381#issuecomment-720163457
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94364575423c7be57ef63d0e477797433679c56b.
+@SuperSandro2000 What build errors did you get? All 17 packages built successfully on my machine with sandboxing enabled.
