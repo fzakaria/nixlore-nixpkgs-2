@@ -1,27 +1,33 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doxygen: 1.8.19 -> 1.8.20
-Date: Sun, 01 Nov 2020 17:27:46 +0000
-Message-ID: <102196.rc515648765@nixpkgs.nixlore.dev>
-In-Reply-To: <102196.rc515594698@nixpkgs.nixlore.dev>
-References: <102196@nixpkgs.nixlore.dev> <102196.rc515594698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.plaid-python: 6.0.0 -> 7.1.0
+Date: Sun, 01 Nov 2020 17:27:51 +0000
+Message-ID: <102368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102196#discussion_r515648765
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102368
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/documentation/doxygen/default.nix b/pkgs/development/tools/documentation/doxygen/default.nix
-> @@ -1,15 +1,14 @@
-> [...]
-> +  pname = "doxygen";
-> +  version = "1.8.20";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "doxygen";
-> +    repo = "doxygen";
-> +    rev = "Release_${stdenv.lib.replaceStrings [ "." ] [ "_" ] version}";
-> +    sha256 = "17chvi3i80rj4750smpizf562xjzd2xcv5rfyh997pyvc1zbq5rh";
+There's been a new major version update of the server API, so the 6.X line no longer works.
 
-Right, nevermind that part then. I can also revert to fetchurl, if that's preferred, although I can see arguments for and against both ways.
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102368
+base-commit: 4fe0ea478a0ce98ebd919ffa62506c6151ac7a98
