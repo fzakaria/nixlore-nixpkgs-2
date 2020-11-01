@@ -1,41 +1,41 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python3Packages.pyobjc-framework-GameCenter: init at 6.2.2
-Date: Sun, 01 Nov 2020 01:35:57 +0000
-Message-ID: <102306.patch.68c31618cb7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python3Packages.pyobjc-framework-MediaToolbox: init at 6.2.2
+Date: Sun, 01 Nov 2020 01:35:58 +0000
+Message-ID: <102306.patch.e6f66f84cee6@nixpkgs.nixlore.dev>
 In-Reply-To: <102306@nixpkgs.nixlore.dev>
 References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/68c31618cb7c74d6df4b057a489d343069d73ef2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/e6f66f84cee683d73c1a3e954f71c02d9f1a5778
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyobjc-framework-GameCenter/default.nix   | 46 +++++++++++++++++++
+ .../pyobjc-framework-MediaToolbox/default.nix | 46 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-GameCenter/default.nix
+ create mode 100644 pkgs/development/python-modules/pyobjc-framework-MediaToolbox/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-GameCenter/default.nix b/pkgs/development/python-modules/pyobjc-framework-GameCenter/default.nix
+diff --git a/pkgs/development/python-modules/pyobjc-framework-MediaToolbox/default.nix b/pkgs/development/python-modules/pyobjc-framework-MediaToolbox/default.nix
 new file mode 100644
-index 000000000000..59b417dbb39c
+index 000000000000..764510113f49
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-GameCenter/default.nix
++++ b/pkgs/development/python-modules/pyobjc-framework-MediaToolbox/default.nix
 @@ -0,0 +1,46 @@
 +{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, darwin, python,
 +pyobjc-core, pyobjc-framework-Cocoa }:
 +
 +buildPythonPackage rec {
-+  pname = "pyobjc-framework-GameCenter";
++  pname = "pyobjc-framework-MediaToolbox";
 +  version = "6.2.2";
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0p2smlnznbrpl44iaqqp87gqiz60mna6fwmkwpc5b7x3m5paqqfr";
++    sha256 = "1ib3rdvaj2i6g38aa7vd6jca9308d4i95q0zjwjznj7q5cq408bl";
 +  };
 +  
 +  postPatch = ''
@@ -48,7 +48,7 @@ index 000000000000..59b417dbb39c
 +  ] ++ (with darwin; [
 +  ] ++ (with apple_sdk.frameworks;[
 +    Foundation
-+    GameKit
++    MediaToolbox
 +  ]));
 +
 +  propagatedBuildInputs = [
@@ -60,26 +60,26 @@ index 000000000000..59b417dbb39c
 +  hardeningDisable = [ "strictoverflow" ];
 +
 +  dontUseSetuptoolsCheck = true;
-+  pythonImportcheck = [ "pyobjc-framework-GameCenter" ];
++  pythonImportcheck = [ "pyobjc-framework-MediaToolbox" ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Wrappers for the framework GameCenter on Mac OS X";
-+    homepage = "https://pythonhosted.org/pyobjc-framework-GameCenter/";
++    description = "Wrappers for the framework MediaToolbox on Mac OS X";
++    homepage = "https://pythonhosted.org/pyobjc-framework-MediaToolbox/";
 +    license = licenses.mit;
 +    platforms = platforms.darwin;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index deaa6f4790b3..5e4f576c7743 100644
+index 5e4f576c7743..851d69c02f26 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5456,6 +5456,8 @@ in {
+@@ -5464,6 +5464,8 @@ in {
  
-   pyobjc-framework-FSEvents = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-FSEvents { });
+   pyobjc-framework-MapKit = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-MapKit { });
  
-+  pyobjc-framework-GameCenter = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-GameCenter { });
++  pyobjc-framework-MediaToolbox = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-MediaToolbox { });
 +
-   pyobjc-framework-GameKit = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-GameKit { });
+   pyobjc-framework-Metal = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-Metal { });
  
-   pyobjc-framework-libdispatch = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-libdispatch { });
+   pyobjc-framework-MetalKit = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-MetalKit { });
