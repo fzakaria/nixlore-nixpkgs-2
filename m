@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checksec: 2.2.3 -> 2.4.0
-Date: Sun, 01 Nov 2020 00:22:15 +0000
-Message-ID: <102026.merged.1604190135@nixpkgs.nixlore.dev>
-In-Reply-To: <102026@nixpkgs.nixlore.dev>
-References: <102026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solc: 0.6.8 -> 0.7.4
+Date: Sun, 01 Nov 2020 01:06:09 +0000
+Message-ID: <101873.c720010526@nixpkgs.nixlore.dev>
+In-Reply-To: <101873@nixpkgs.nixlore.dev>
+References: <101873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102026
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101873#issuecomment-720010526
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1a8104f119811e09e2d459c40f8a9d0b067b5d1.
+Does it work if you use `gccStdenv` instead of `stdenv` ?
