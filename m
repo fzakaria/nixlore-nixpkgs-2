@@ -1,42 +1,41 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.pyobjc-framework-Speech: init at 6.2.2
-Date: Sun, 01 Nov 2020 01:35:48 +0000
-Message-ID: <102306.patch.71bf07cae1ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.pyobjc-framework-AddressBook: init at 6.2.2
+Date: Sun, 01 Nov 2020 01:35:49 +0000
+Message-ID: <102306.patch.a69c5effa846@nixpkgs.nixlore.dev>
 In-Reply-To: <102306@nixpkgs.nixlore.dev>
 References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/71bf07cae1eaf5a3f5643674d58fb196e3fe4b2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/a69c5effa84639a7aed1c1239cbc2526f123a953
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyobjc-framework-Speech/default.nix       | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-Speech/default.nix
+ .../pyobjc-framework-AddressBook/default.nix  | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  8 +++
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyobjc-framework-AddressBook/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-Speech/default.nix b/pkgs/development/python-modules/pyobjc-framework-Speech/default.nix
+diff --git a/pkgs/development/python-modules/pyobjc-framework-AddressBook/default.nix b/pkgs/development/python-modules/pyobjc-framework-AddressBook/default.nix
 new file mode 100644
-index 000000000000..528a88b9f82a
+index 000000000000..d26321b6f809
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-Speech/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/pyobjc-framework-AddressBook/default.nix
+@@ -0,0 +1,62 @@
 +{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, darwin, python,
-+pyobjc-core }:
++pyobjc-core, pyobjc-framework-Cocoa }:
 +
 +buildPythonPackage rec {
-+  pname = "pyobjc-framework-Speech";
++  pname = "pyobjc-framework-AddressBook";
 +  version = "6.2.2";
 +
-+  disabled = pythonOlder "3.6" ||
-+    (stdenv.lib.versionOlder "${darwin.apple_sdk.sdk.version}" "10.13") && throw "${pname}: requires apple_sdk.sdk 10.13";
++  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1napk9zq62jqzwkaj6rkcml0dhk4vp5g3nwhd7rdnmkbi4k2gwvg";
++    sha256 = "1w1mx64f8hqz20kwp8jsk80qglzsf3408g9cidkmnin09bf11x6n";
 +  };
 +  
 +  postPatch = ''
@@ -48,12 +47,13 @@ index 000000000000..528a88b9f82a
 +  buildInputs = [
 +  ] ++ (with darwin; [
 +  ] ++ (with apple_sdk.frameworks;[
++    AddressBook
 +    Foundation
-+    Speech
 +  ]));
 +
 +  propagatedBuildInputs = [
 +    pyobjc-core
++    pyobjc-framework-Cocoa
 +  ];
 +
 +  # clang-7: error: argument unused during compilation: '-fno-strict-overflow'
@@ -65,26 +65,43 @@ index 000000000000..528a88b9f82a
 +  preCheck = ''
 +    # testConstants in PyObjCTest.test_cfsocket.TestSocket returns: Segmentation fault: 11
 +    export DYLD_FRAMEWORK_PATH=/System/Library/Frameworks
++    # Test removed because it requires network:
++    # an error occurred while attempting to obtain endpoint for listener 'HostCallsAuxiliary': Connection interrupted
++    rm PyObjCTest/test_abpersonview.py
++
++    # Test removed because it likely requires network:
++    # AssertionError: None is not an instance of <objective-c class ABAddressBook at 0x7fff96826300>
++    rm PyObjCTest/test_abaddressbookc.py
++
++    # Set correct SDK version
++    substituteInPlace PyObjCTest/test_abglobals.py \
++      --replace 'def testConstants_10_7_broken(self):' 'def disabled_testConstants_10_7_broken(self):'
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Wrappers for the framework Speech on Mac OS X";
-+    homepage = "https://pythonhosted.org/pyobjc-framework-Speech/";
++    description = "Wrappers for the framework AddressBook on Mac OS X";
++    homepage = "https://pythonhosted.org/pyobjc-framework-AddressBook/";
 +    license = licenses.mit;
 +    platforms = platforms.darwin;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c80d21af3869..660d30dfeecc 100644
+index 660d30dfeecc..56c3bb8f795b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5460,6 +5460,8 @@ in {
+@@ -5420,6 +5420,14 @@ in {
  
-   pyobjc-framework-ServiceManagement = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-ServiceManagement { });
+   pyobjc-framework-Accounts = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-Accounts { });
  
-+  pyobjc-framework-Speech = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-Speech { });
++  pyobjc-framework-AddressBook = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-AddressBook { });
 +
-   pyobjc-framework-SyncServices = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-SyncServices { });
++  pyobjc-framework-AVFoundation = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-AVFoundation { });
++
++  pyobjc-framework-AVKit = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-AVKit { });
++
++  pyobjc-framework-CalendarStore = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-CalendarStore { });
++
+   pyobjc-framework-CloudKit = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-CloudKit { });
  
-   pyobjc-framework-SystemExtensions = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-SystemExtensions { });
+   pyobjc-framework-Cocoa = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-Cocoa { });
