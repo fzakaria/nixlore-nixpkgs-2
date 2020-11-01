@@ -1,64 +1,62 @@
 From: "Matt Votava" <mvnetbiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/anbox: use mainline drivers when available
-Date: Sun, 01 Nov 2020 10:48:08 +0000
-Message-ID: <102341.patch.afb140e3123a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/anbox: add test
+Date: Sun, 01 Nov 2020 10:48:09 +0000
+Message-ID: <102341.patch.c19fc81d16cb@nixpkgs.nixlore.dev>
 In-Reply-To: <102341@nixpkgs.nixlore.dev>
 References: <102341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102341/commits/afb140e3123a910d6ab8dbae95c7202163f3435f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102341/commits/c19fc81d16cb73f7f8e0637711bb785de0002f74
 X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/anbox.nix | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ nixos/tests/anbox.nix | 37 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 nixos/tests/anbox.nix
 
-diff --git a/nixos/modules/virtualisation/anbox.nix b/nixos/modules/virtualisation/anbox.nix
-index 7b096bd1a9fb..653f1960b5e5 100644
---- a/nixos/modules/virtualisation/anbox.nix
-+++ b/nixos/modules/virtualisation/anbox.nix
-@@ -6,6 +6,7 @@ let
- 
-   cfg = config.virtualisation.anbox;
-   kernelPackages = config.boot.kernelPackages;
-+  useAnboxModules = kernelPackages.kernelOlder "5.0";
-   addrOpts = v: addr: pref: name: {
-     address = mkOption {
-       default = addr;
-@@ -73,13 +74,17 @@ in
- 
-     environment.systemPackages = with pkgs; [ anbox ];
- 
--    boot.kernelModules = [ "ashmem_linux" "binder_linux" ];
--    boot.extraModulePackages = [ kernelPackages.anbox ];
-+    # Mainline ashmem/binder drivers not available as modules
-+    boot.kernelModules = optionals useAnboxModules [ "ashmem_linux" "binder_linux" ];
-+    boot.extraModulePackages = optional useAnboxModules kernelPackages.anbox;
- 
--    services.udev.extraRules = ''
--      KERNEL=="ashmem", NAME="%k", MODE="0666"
--      KERNEL=="binder*", NAME="%k", MODE="0666"
--    '';
-+    systemd.mounts = optional (!useAnboxModules) {
-+      requiredBy = [ "anbox-container-manager.service" ];
-+      description = "Anbox Binder File System";
-+      what = "binder";
-+      where = "/dev/binderfs";
-+      type = "binder";
-+    };
- 
-     virtualisation.lxc.enable = true;
-     networking.bridges.anbox0.interfaces = [];
-@@ -129,7 +134,8 @@ in
-             --container-network-gateway=${cfg.ipv4.gateway.address} \
-             --container-network-dns-servers=${cfg.ipv4.dns} \
-             --use-rootfs-overlay \
--            --privileged
-+            --privileged \
-+            --daemon
-         '';
-       };
-     };
+diff --git a/nixos/tests/anbox.nix b/nixos/tests/anbox.nix
+new file mode 100644
+index 000000000000..62a9272bb585
+--- /dev/null
++++ b/nixos/tests/anbox.nix
+@@ -0,0 +1,37 @@
++import ./make-test-python.nix ({ pkgs, ... }:
++
++{
++  name = "anbox";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ mvnetbiz ];
++  };
++
++  machine = { pkgs, config, ... }: {
++    imports = [
++      ./common/user-account.nix
++      ./common/x11.nix
++    ];
++
++    environment.systemPackages = with pkgs; [ android-tools ];
++
++    test-support.displayManager.auto.user = "alice";
++
++    virtualisation.anbox.enable = true;
++    virtualisation.memorySize = 2500;
++  };
++
++  testScript = { nodes, ... }: let
++    user = nodes.machine.config.users.users.alice;
++    bus = "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/${toString user.uid}/bus";
++  in ''
++    machine.wait_for_x()
++
++    machine.wait_until_succeeds(
++        "sudo -iu alice ${bus} anbox wait-ready"
++    )
++
++    machine.wait_until_succeeds("adb shell true")
++
++    print(machine.succeed("adb devices"))
++  '';
++})
