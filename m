@@ -1,41 +1,79 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] okular: add missing dependency
-Date: Sun, 01 Nov 2020 11:38:30 +0000
-Message-ID: <102347.patch.abf618a5fed4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] zanshin: broken before the 20.08.2 upgrade
+Date: Sun, 01 Nov 2020 11:38:31 +0000
+Message-ID: <102347.patch.6dfa8946a7bd@nixpkgs.nixlore.dev>
 In-Reply-To: <102347@nixpkgs.nixlore.dev>
 References: <102347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102347/commits/abf618a5fed4866f64281ebd25ad82f52db50d2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102347/commits/6dfa8946a7bd5153ff753fc27a706e9b43136151
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d87b88361a5e4bca4f61871bea4fe7fa6019600c)
+(cherry picked from commit dfd29f9d7c878ab3e2a0bc0e8d8c7a41834fd3cc)
 ---
- pkgs/applications/kde/okular.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/office/zanshin/default.nix | 38 ++++++++++++++------
+ 1 file changed, 27 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/kde/okular.nix b/pkgs/applications/kde/okular.nix
-index 3bcdb9ca8424..288b2ceb807f 100644
---- a/pkgs/applications/kde/okular.nix
-+++ b/pkgs/applications/kde/okular.nix
-@@ -4,7 +4,7 @@
-   breeze-icons, chmlib ? null, discount, djvulibre, ebook_tools, kactivities,
-   karchive, kbookmarks, kcompletion, kconfig, kconfigwidgets, kcoreaddons,
-   kdbusaddons, kdegraphics-mobipocket, kiconthemes, kjs, khtml, kio, kparts,
--  kpty, kwallet, kwindowsystem, libkexiv2, libspectre, libzip, phonon, poppler,
-+  kpty, kpurpose, kwallet, kwindowsystem, libkexiv2, libspectre, libzip, phonon, poppler,
-   qca-qt5, qtdeclarative, qtsvg, threadweaver, kcrash
+diff --git a/pkgs/applications/office/zanshin/default.nix b/pkgs/applications/office/zanshin/default.nix
+index fee352947a86..e3b9408ed96d 100644
+--- a/pkgs/applications/office/zanshin/default.nix
++++ b/pkgs/applications/office/zanshin/default.nix
+@@ -1,10 +1,18 @@
+-{
+-  mkDerivation, lib,
+-  fetchurl,
+-  extra-cmake-modules,
+-  qtbase, boost,
+-  akonadi-calendar, akonadi-notes, akonadi-search, kidentitymanagement, kontactinterface, kldap,
+-  krunner, kwallet, kcalendarcore
++{ mkDerivation
++, lib
++, fetchurl
++, extra-cmake-modules
++, qtbase
++, boost
++, akonadi-calendar
++, akonadi-notes
++, akonadi-search
++, kidentitymanagement
++, kontactinterface
++, kldap
++, krunner
++, kwallet
++, kcalendarcore
  }:
  
-@@ -14,7 +14,7 @@ mkDerivation {
+ mkDerivation rec {
+@@ -21,17 +29,25 @@ mkDerivation rec {
+   ];
+ 
    buildInputs = [
-     breeze-icons discount djvulibre ebook_tools kactivities karchive kbookmarks
-     kcompletion kconfig kconfigwidgets kcoreaddons kdbusaddons
--    kdegraphics-mobipocket kiconthemes kjs khtml kio kparts kpty kwallet
-+    kdegraphics-mobipocket kiconthemes kjs khtml kio kparts kpty kpurpose kwallet
-     kwindowsystem libkexiv2 libspectre libzip phonon poppler qca-qt5
-     qtdeclarative qtsvg threadweaver kcrash
-   ] ++ lib.optional (!stdenv.isAarch64) chmlib;
+-    qtbase boost
+-    akonadi-calendar akonadi-notes akonadi-search kidentitymanagement kontactinterface kldap
+-    krunner kwallet kcalendarcore
++    qtbase
++    boost
++    akonadi-calendar
++    akonadi-notes
++    akonadi-search
++    kidentitymanagement
++    kontactinterface
++    kldap
++    krunner
++    kwallet
++    kcalendarcore
+   ];
+ 
+   meta = with lib; {
+-    broken = true;
+     description = "A powerful yet simple application to manage your day to day actions, getting your mind like water";
+     homepage = "https://zanshin.kde.org/";
+     maintainers = with maintainers; [ zraexy ];
+     platforms = platforms.linux;
+     license = licenses.gpl2Plus;
++    broken = true;
+   };
+ }
