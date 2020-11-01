@@ -1,28 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Refactor rabbitvcs
-Date: Sun, 01 Nov 2020 20:00:33 +0000
-Message-ID: <102378.c720142905@nixpkgs.nixlore.dev>
-In-Reply-To: <102378@nixpkgs.nixlore.dev>
-References: <102378@nixpkgs.nixlore.dev>
+Subject: Mouse stops working when vmware guest is enabled
+Date: Sun, 01 Nov 2020 20:04:19 +0000
+Message-ID: <102388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102378#issuecomment-720142905
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102388
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102378` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+In a NixOS 20.09 guest on a VMWare Windows host, with dwm as my window manager, the mouse cursor neither moves nor registers clicks when `virtualisation.vmware.guest.enable = true`.
 
-  4 packages failed to build:
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install NixOS 20.09 in VMWare Workstation Player 16 VM (from the minimal ISO)
+2. Enable xserver and dwm and `virtualisation.vmware.guest.enable` in `configuration.nix`
+3. Run `startx` as normal user with a minimal `~/.xinitrc`
 
-- python27Packages.pycxx
-- python27Packages.pysvn
-- python37Packages.pycxx
-- python37Packages.pysvn
+@joamaki, can you have a look?
 
-  3 packages built:
-
-- python38Packages.pycxx
-- python38Packages.pysvn
-- rabbitvcs
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/102388
