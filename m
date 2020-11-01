@@ -1,39 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] openafs_1_8: disable for hardened kernels
-Date: Sun, 01 Nov 2020 22:37:20 +0000
-Message-ID: <102399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openafs_1_8: disable for hardened kernels
+Date: Sun, 01 Nov 2020 22:37:21 +0000
+Message-ID: <102399.patch.efd853f0812a@nixpkgs.nixlore.dev>
+In-Reply-To: <102399@nixpkgs.nixlore.dev>
+References: <102399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102399/commits/efd853f0812a7644653a13622151b1985615e522
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-mark the remaining last 2 kernel modules as broken
-
-https://hydra.nixos.org/eval/1623452?filter=linuxPackages&compare=1623393&full=#tabs-still-fail
-
-These fail to build locally as well.
-
-part of https://github.com/NixOS/nixpkgs/issues/101863
-
-cc @worldofpeace
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102399
-base-commit: cfe2c01e86d88938fc9fc7b26c8f1ba568244bcb
+ pkgs/servers/openafs/1.8/module.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
+index e5a475e4625e..7b7a69fcf8ba 100644
+--- a/pkgs/servers/openafs/1.8/module.nix
++++ b/pkgs/servers/openafs/1.8/module.nix
+@@ -56,7 +56,7 @@ in stdenv.mkDerivation {
+     license = licenses.ipl10;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.maggesi maintainers.spacefrogg ];
+-    broken = with kernel; kernelOlder "3.18" || kernelAtLeast "5.8";
++    broken = with kernel; kernelOlder "3.18" || kernelAtLeast "5.8" || isHardened;
+   };
+ 
+ }
