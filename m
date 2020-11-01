@@ -1,15 +1,15 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Convert remaining python2 applications over to python3
-Date: Sun, 01 Nov 2020 16:56:43 +0000
-Message-ID: <101964.c720118564@nixpkgs.nixlore.dev>
-In-Reply-To: <101964@nixpkgs.nixlore.dev>
-References: <101964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.css-parser: 1.0.5 -> 1.0.6
+Date: Sun, 01 Nov 2020 17:05:06 +0000
+Message-ID: <101984.merged.1604250306@nixpkgs.nixlore.dev>
+In-Reply-To: <101984@nixpkgs.nixlore.dev>
+References: <101984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101964#issuecomment-720118564
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101984
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-glslViewer too, even if it has more recent updates is using python2 syntax
+Merged into master as 70bddcf122d59de984366d7d9ff861c8a078d362.
