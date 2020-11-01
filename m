@@ -1,29 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Refactor rabbitvcs
-Date: Sun, 01 Nov 2020 19:33:10 +0000
-Message-ID: <102378.rc515662086@nixpkgs.nixlore.dev>
-In-Reply-To: <102378.patch.3e7d79181309@nixpkgs.nixlore.dev>
-References: <102378@nixpkgs.nixlore.dev> <102378.patch.3e7d79181309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Re-enable the Systemd remote support
+Date: Sun, 01 Nov 2020 19:34:59 +0000
+Message-ID: <102244.rc515662309@nixpkgs.nixlore.dev>
+In-Reply-To: <102244.rc515624062@nixpkgs.nixlore.dev>
+References: <102244@nixpkgs.nixlore.dev> <102244.rc515624062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102378#discussion_r515662086
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102244#discussion_r515662309
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysvn/default.nix b/pkgs/development/python-modules/pysvn/default.nix
-> @@ -8,52 +9,70 @@
-> [...]
-> +    make -C ../Tests
-> +
-> +    runHook postCheck
-> +  '';
-> +
-> +  pythonImportCheck = [
-> +    "pysvn"
-> +  ];
+> diff --git a/nixos/tests/systemd.nix b/nixos/tests/systemd.nix
+> @@ -24,6 +24,10 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+>      services.journald.extraConfig = "Storage=volatile";
+>      test-support.displayManager.auto.user = "alice";
+>  
+> +    # To ensure systemd has been compiled with the
+> +    # systemd-journal-gatewayd support.
+> +    services.journald.enableHttpGateway = true;
 
-```suggestion
-  pythonImportCheck = [ "pysvn" ];
-```
+I added a http request to ensure the journal-gatewayd service is up and running.
