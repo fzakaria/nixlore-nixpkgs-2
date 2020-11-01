@@ -1,32 +1,34 @@
-From: "Joe Hermaszewski" <git@monoid.al>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/20] haskellPackages.vulkan: add 32 bit platforms to unsupported-platforms
-Date: Sun, 01 Nov 2020 19:16:13 +0000
-Message-ID: <102383.patch.7347bbf45443@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/20] haskell-binary-instances: drop obsolete override
+Date: Sun, 01 Nov 2020 19:16:14 +0000
+Message-ID: <102383.patch.8925f7ae7930@nixpkgs.nixlore.dev>
 In-Reply-To: <102383@nixpkgs.nixlore.dev>
 References: <102383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102383/commits/7347bbf45443f55ce591079ea5a49712a0560a2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102383/commits/8925f7ae79303004e5ed2c056aa6d9e569357e40
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same for haskellPackages.VulkanMemoryAllocator
+Unfortunately, this doesn't mean that the package now compiles
+because it still depends on an newer version of time-compat. :-(
 ---
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 8213b47785b0..4328d6a75894 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2738,6 +2738,8 @@ unsupported-platforms:
-   sdl2-mixer:                                   [ x86_64-darwin ]
-   sdl2-ttf:                                     [ x86_64-darwin ]
-   tokyotyrant-haskell:                          [ x86_64-darwin ]
-+  vulkan:                                       [ i686-linux, armv7l-linux ]
-+  VulkanMemoryAllocator:                        [ i686-linux, armv7l-linux ]
-   Win32-console:                                [ i686-linux, x86_64-linux, x86_64-darwin ]
-   Win32-dhcp-server:                            [ i686-linux, x86_64-linux, x86_64-darwin ]
-   Win32-errors:                                 [ i686-linux, x86_64-linux, x86_64-darwin ]
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 4894b59c4ad3..821e32ab8a14 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1173,9 +1173,6 @@ self: super: {
+   # 2020-06-22: NOTE: > 0.4.0 => rm Jailbreak: https://github.com/serokell/nixfmt/issues/71
+   nixfmt = doJailbreak super.nixfmt;
+ 
+-  # 2020-06-22: NOTE: QuickCheck upstreamed https://github.com/phadej/binary-instances/issues/7
+-  binary-instances = dontCheck super.binary-instances;
+-
+   # The test suite depends on an impure cabal-install installation in
+   # $HOME, which we don't have in our build sandbox.
+   cabal-install-parsers = dontCheck super.cabal-install-parsers;
