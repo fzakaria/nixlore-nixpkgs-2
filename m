@@ -1,31 +1,48 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grpc: 1.32.0 -> 1.33.2
-Date: Sun, 01 Nov 2020 04:32:20 +0000
-Message-ID: <102316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grpc: 1.32.0 -> 1.33.2
+Date: Sun, 01 Nov 2020 04:32:21 +0000
+Message-ID: <102316.patch.c959631b11a8@nixpkgs.nixlore.dev>
+In-Reply-To: <102316@nixpkgs.nixlore.dev>
+References: <102316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102316/commits/c959631b11a85041370054d490f9b5ba324eddee
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102316
-base-commit: 26d3fbf21563c52f124551eb60dec5ea17ade8fa
+ pkgs/development/libraries/grpc/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
+index e7d1aa4bf92b..98117c7ae410 100644
+--- a/pkgs/development/libraries/grpc/default.nix
++++ b/pkgs/development/libraries/grpc/default.nix
+@@ -3,13 +3,13 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.32.0"; # N.B: if you change this, change pythonPackages.grpcio-tools to a matching version too
++  version = "1.33.2"; # N.B: if you change this, change pythonPackages.grpcio-tools to a matching version too
+   pname = "grpc";
+   src = fetchFromGitHub {
+     owner = "grpc";
+     repo = "grpc";
+     rev = "v${version}";
+-    sha256 = "0v48h0j0gxcp9s63z1ibwgz4416qd6iq728la80y6gl8rklrqf0c";
++    sha256 = "0cc7yfa37ngrr0q9k3lm2yi4i57bfsyxwbblwc0f801k6wvgavcy";
+     fetchSubmodules = true;
+   };
+   patches = [
+@@ -21,7 +21,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [ cmake pkgconfig ];
+-  buildInputs = [ zlib c-ares c-ares.cmake-config openssl protobuf gflags abseil-cpp libnsl ];
++  buildInputs = [ zlib c-ares c-ares.cmake-config openssl protobuf gflags abseil-cpp ]
++    ++ stdenv.lib.optionals stdenv.isLinux [ libnsl ];
+ 
+   cmakeFlags =
+     [ "-DgRPC_ZLIB_PROVIDER=package"
