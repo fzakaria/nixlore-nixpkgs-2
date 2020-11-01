@@ -1,36 +1,27 @@
-From: "Ingo Blechschmidt" <iblech@speicherleck.de>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agda-categories: fix hash
-Date: Sun, 01 Nov 2020 09:34:49 +0000
-Message-ID: <102334.patch.efa79e6e535a@nixpkgs.nixlore.dev>
-In-Reply-To: <102334@nixpkgs.nixlore.dev>
-References: <102334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Paperwork 2.0
+Date: Sun, 01 Nov 2020 09:35:25 +0000
+Message-ID: <102235.rc515598743@nixpkgs.nixlore.dev>
+In-Reply-To: <102235.rc515534693@nixpkgs.nixlore.dev>
+References: <102235@nixpkgs.nixlore.dev> <102235.rc515534693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102334/commits/efa79e6e535a56d6943ae6379f6a27138727b0a3
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102235#discussion_r515598743
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently, v0.1.4 was released twice. The current version of the build
-points to the first edition of v0.1.4, which is no longer attached to
-the tag "v0.1.4" on GitHub. Hence currently, downloading fails.
-This commit adjusts the hash to appropriately refer to the second
-edition of v0.1.4
----
- pkgs/development/libraries/agda/agda-categories/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/getkey/default.nix b/pkgs/development/python-modules/getkey/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0ng0ihfagh9g8hral0bq5nhjlp3csqghyv3z8b7ylkdkqc1cgiv8";
+> +  };
+> +
+> +  # disable coverage, because we don't care and python-coveralls is not in nixpkgs
+> +  postPatch = ''
+> +    sed -e '/python-coveralls/d' -e '/pytest-cov/d' -i setup.py
 
-diff --git a/pkgs/development/libraries/agda/agda-categories/default.nix b/pkgs/development/libraries/agda/agda-categories/default.nix
-index f2215b9b9844..fb6cc7279671 100644
---- a/pkgs/development/libraries/agda/agda-categories/default.nix
-+++ b/pkgs/development/libraries/agda/agda-categories/default.nix
-@@ -8,7 +8,7 @@ mkDerivation rec {
-     owner = "agda";
-     repo = "agda-categories";
-     rev = "v${version}";
--    sha256 = "0n6y9xarqhj95i4h56klx10gy0fyckxbfwgiissfknpfq6l0m7r6";
-+    sha256 = "1bcvmxcnl1ig38fxqkx8ydidhxq6a0kn2k9waf0lygh4ap928sgk";
-   };
- 
-   buildInputs = [ standard-library ];
+Ah, yeah, you're right, I probably was awake for too long already X-D
