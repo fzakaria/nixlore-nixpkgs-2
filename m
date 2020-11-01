@@ -1,27 +1,15 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] obs-studio: Add builtin support for browser source
-Date: Sun, 01 Nov 2020 09:34:29 +0000
-Message-ID: <99284.rc515592885@nixpkgs.nixlore.dev>
-In-Reply-To: <99284.rc515591756@nixpkgs.nixlore.dev>
-References: <99284@nixpkgs.nixlore.dev> <99284.rc515591756@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] Network manager applet crashes on login
+Date: Sun, 01 Nov 2020 09:36:31 +0000
+Message-ID: <99197.c720054058@nixpkgs.nixlore.dev>
+In-Reply-To: <99197@nixpkgs.nixlore.dev>
+References: <99197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99284#discussion_r515592885
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99197#issuecomment-720054058
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-> @@ -73,13 +76,29 @@ in mkDerivation rec {
-> [...]
-> +    for i in ${libcef}/share/cef/*; do
-> +      cp -r $i cef/Release/
-> +      cp -r $i cef/Resources/
-> +    done
-> +    cp -r ${libcef}/lib/libcef.so cef/Release/
-> +    cp -r ${libcef}/lib/libcef_dll_wrapper.a cef/libcef_dll_wrapper/
-> +    cp -r ${libcef}/include cef/
-> +    ls -R cef
-
-Fixed and rebased
+Indeed changing the resolution in xfce parameters crashes nm-applet.
