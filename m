@@ -1,19 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: introduce -frandom-seed
-Date: Sun, 01 Nov 2020 19:19:16 +0000
-Message-ID: <102251.r521252654@nixpkgs.nixlore.dev>
-In-Reply-To: <102251@nixpkgs.nixlore.dev>
-References: <102251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ovito: 3.0.0 -> 3.3.1
+Date: Sun, 01 Nov 2020 19:20:48 +0000
+Message-ID: <102250.c720138083@nixpkgs.nixlore.dev>
+In-Reply-To: <102250@nixpkgs.nixlore.dev>
+References: <102250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102251#pullrequestreview-521252654
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102250#issuecomment-720138083
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+do you mind squashing? 
 
-rsync is now reproducible
+Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
 
-Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
+This can be done without `git rebase -i` by doing:
+```
+git reset HEAD~1                    # move fix-up commits into unstaged
+git add -- pkgs/                    # move changes into staged
+git commit --amend --no-edit        # add changes to previous commit
+git push ... ... --force            # modify current PR branch
+```
+
+However, `git rebase -i` is a more powerful alternative, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
