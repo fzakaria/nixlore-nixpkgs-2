@@ -1,41 +1,41 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.pyobjc-framework-DictionaryServices: init at 6.2.2
-Date: Sun, 01 Nov 2020 01:35:44 +0000
-Message-ID: <102306.patch.3be36b84f5ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.pyobjc-framework-libdispatch: init at 6.2.2
+Date: Sun, 01 Nov 2020 01:35:45 +0000
+Message-ID: <102306.patch.65c4f0e6d830@nixpkgs.nixlore.dev>
 In-Reply-To: <102306@nixpkgs.nixlore.dev>
 References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/3be36b84f5ca4b3b322de47526f6958367106156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/65c4f0e6d830da7fd6e468b9f8cfb7ee183d7e43
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 44 +++++++++++++++++++
+ .../pyobjc-framework-libdispatch/default.nix  | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-DictionaryServices/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyobjc-framework-libdispatch/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-DictionaryServices/default.nix b/pkgs/development/python-modules/pyobjc-framework-DictionaryServices/default.nix
+diff --git a/pkgs/development/python-modules/pyobjc-framework-libdispatch/default.nix b/pkgs/development/python-modules/pyobjc-framework-libdispatch/default.nix
 new file mode 100644
-index 000000000000..1b6300040403
+index 000000000000..41d32934fd54
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-DictionaryServices/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/pyobjc-framework-libdispatch/default.nix
+@@ -0,0 +1,49 @@
 +{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, darwin, python,
-+pyobjc-core, pyobjc-framework-CoreServices }:
++pyobjc-core }:
 +
 +buildPythonPackage rec {
-+  pname = "pyobjc-framework-DictionaryServices";
++  pname = "pyobjc-framework-libdispatch";
 +  version = "6.2.2";
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1p0vc0yjpvzfvam5f5r7jawnjybsqgz9hj8z5ii1di9acjfi40dy";
++    sha256 = "091sknrr4zxvb1p31qv89yx0b037zcn0pcg9dq0ck5nknvaad6m6";
 +  };
 +  
 +  postPatch = ''
@@ -47,37 +47,42 @@ index 000000000000..1b6300040403
 +  buildInputs = [
 +  ] ++ (with darwin; [
 +  ] ++ (with apple_sdk.frameworks;[
++    Foundation
 +  ]));
 +
 +  propagatedBuildInputs = [
 +    pyobjc-core
-+    pyobjc-framework-CoreServices
 +  ];
 +
 +  # clang-7: error: argument unused during compilation: '-fno-strict-overflow'
 +  hardeningDisable = [ "strictoverflow" ];
 +
-+  dontUseSetuptoolsCheck = true;
-+  pythonImportcheck = [ "pyobjc-framework-DictionaryServices" ];
++  # show test names instead of just dots
++  setuptoolsCheckFlagsArray = [ "--verbosity=3" ];
++
++  preCheck = ''
++    # testConstants in PyObjCTest.test_cfsocket.TestSocket returns: Segmentation fault: 11
++    export DYLD_FRAMEWORK_PATH=/System/Library/Frameworks
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Wrappers for the framework DictionaryServices on Mac OS X";
-+    homepage = "https://pythonhosted.org/pyobjc-framework-DictionaryServices/";
++    description = "Wrappers for the framework libdispatch on Mac OS X";
++    homepage = "https://pythonhosted.org/pyobjc-framework-libdispatch/";
 +    license = licenses.mit;
 +    platforms = platforms.darwin;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7da97af30319..817b2213f1ad 100644
+index 817b2213f1ad..8c5c08664051 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5436,6 +5436,8 @@ in {
+@@ -5444,6 +5444,8 @@ in {
  
-   pyobjc-framework-CoreServices = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-CoreServices { });
+   pyobjc-framework-GameKit = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-GameKit { });
  
-+  pyobjc-framework-DictionaryServices = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-DictionaryServices { });
++  pyobjc-framework-libdispatch = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-libdispatch { });
 +
-   pyobjc-framework-FinderSync = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-FinderSync { });
+   pyobjc-framework-MapKit = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-MapKit { });
  
-   pyobjc-framework-FSEvents = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-FSEvents { });
+   pyobjc-framework-MetalKit = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-MetalKit { });
