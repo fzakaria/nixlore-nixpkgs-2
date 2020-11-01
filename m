@@ -1,15 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/tests/prometheus fails since thanos 0.14.0 -> 0.15.0 upgrade
-Date: Sun, 01 Nov 2020 18:48:22 +0000
-Message-ID: <102112.closed.1604256502@nixpkgs.nixlore.dev>
-In-Reply-To: <102112@nixpkgs.nixlore.dev>
-References: <102112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils: Use Python3 sphinx for docs
+Date: Sun, 01 Nov 2020 18:49:51 +0000
+Message-ID: <102247.r521250386@nixpkgs.nixlore.dev>
+In-Reply-To: <102247@nixpkgs.nixlore.dev>
+References: <102247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102112
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102247#pullrequestreview-521250386
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 102247 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- uutils-coreutils
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
