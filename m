@@ -1,17 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Change idiom for overriding Dhall package version
-Date: Sun, 01 Nov 2020 20:49:29 +0000
-Message-ID: <102392.r521259809@nixpkgs.nixlore.dev>
-In-Reply-To: <102392@nixpkgs.nixlore.dev>
-References: <102392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-github: v3.0 -> v4.0
+Date: Sun, 01 Nov 2020 20:52:52 +0000
+Message-ID: <102386.c720149908@nixpkgs.nixlore.dev>
+In-Reply-To: <102386@nixpkgs.nixlore.dev>
+References: <102386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102392#pullrequestreview-521259809
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102386#issuecomment-720149908
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 102386` [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+  3 packages built:
+- nix-prefetch-github (python38Packages.nix-prefetch-github)
+
+- pypi2nix
+
+- python37Packages.nix-prefetch-github
