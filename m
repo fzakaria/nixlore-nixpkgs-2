@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Init libdatrie, libthai, ibus-engines.libthai; build pango with libthai
-Date: Sun, 01 Nov 2020 00:25:51 +0000
-Message-ID: <102122.merged.1604190351@nixpkgs.nixlore.dev>
-In-Reply-To: <102122@nixpkgs.nixlore.dev>
-References: <102122@nixpkgs.nixlore.dev>
+Subject: Re: NixOS AMI Boot Time and Disk Improvements
+Date: Sun, 01 Nov 2020 00:27:24 +0000
+Message-ID: <102176.c720006849@nixpkgs.nixlore.dev>
+In-Reply-To: <102176@nixpkgs.nixlore.dev>
+References: <102176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102122
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102176#issuecomment-720006849
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2785a1e08e180db6dfed88756ae9ff94cd911300.
+Backported!
