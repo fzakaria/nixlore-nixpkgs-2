@@ -1,41 +1,41 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python3Packages.pyobjc-framework-AppleScriptKit: init at 6.2.2
-Date: Sun, 01 Nov 2020 01:36:10 +0000
-Message-ID: <102306.patch.c5c71cab62e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python3Packages.pyobjc-framework-AdSupport: init at 6.2.2
+Date: Sun, 01 Nov 2020 01:36:11 +0000
+Message-ID: <102306.patch.67dd25f321ae@nixpkgs.nixlore.dev>
 In-Reply-To: <102306@nixpkgs.nixlore.dev>
 References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/c5c71cab62e82dbd050594174e4b86f247a6b510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/67dd25f321ae9c7dcb3a56e5ef16b7ed4d47c1fe
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 50 +++++++++++++++++++
+ .../pyobjc-framework-AdSupport/default.nix    | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-AppleScriptKit/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyobjc-framework-AdSupport/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-AppleScriptKit/default.nix b/pkgs/development/python-modules/pyobjc-framework-AppleScriptKit/default.nix
+diff --git a/pkgs/development/python-modules/pyobjc-framework-AdSupport/default.nix b/pkgs/development/python-modules/pyobjc-framework-AdSupport/default.nix
 new file mode 100644
-index 000000000000..00dd328de7ba
+index 000000000000..138b9be07f82
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-AppleScriptKit/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/pyobjc-framework-AdSupport/default.nix
+@@ -0,0 +1,49 @@
 +{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, darwin, python,
 +pyobjc-core, pyobjc-framework-Cocoa }:
 +
 +buildPythonPackage rec {
-+  pname = "pyobjc-framework-AppleScriptKit";
++  pname = "pyobjc-framework-AdSupport";
 +  version = "6.2.2";
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "14hljxjh64c3kblz7qp24yk68rashlz0szxpwss7v683fpb22y7s";
++    sha256 = "11svijv3m4wqh16ls95mjq2rajg4p75z8v6v5cwxjaqv1cbim1ci";
 +  };
 +  
 +  postPatch = ''
@@ -63,27 +63,26 @@ index 000000000000..00dd328de7ba
 +  preCheck = ''
 +    # testConstants in PyObjCTest.test_cfsocket.TestSocket returns: Segmentation fault: 11
 +    export DYLD_FRAMEWORK_PATH=/System/Library/Frameworks
-+
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Wrappers for the framework AppleScriptKit on Mac OS X";
-+    homepage = "https://pythonhosted.org/pyobjc-framework-AppleScriptKit/";
++    description = "Wrappers for the framework AdSupport on Mac OS X";
++    homepage = "https://pythonhosted.org/pyobjc-framework-AdSupport/";
 +    license = licenses.mit;
 +    platforms = platforms.darwin;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dc0e03a65ee6..b52a608528d3 100644
+index b52a608528d3..253da3e48abd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -5422,6 +5422,8 @@ in {
  
    pyobjc-framework-AddressBook = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-AddressBook { });
  
-+  pyobjc-framework-AppleScriptKit = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-AppleScriptKit { });
++  pyobjc-framework-AdSupport = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-AdSupport { });
 +
-   pyobjc-framework-AVFoundation = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-AVFoundation { });
+   pyobjc-framework-AppleScriptKit = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-AppleScriptKit { });
  
-   pyobjc-framework-AVKit = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-AVKit { });
+   pyobjc-framework-AVFoundation = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-AVFoundation { });
