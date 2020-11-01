@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_zen: 5.8.13 -> 5.9.3
-Date: Sun, 01 Nov 2020 12:42:50 +0000
-Message-ID: <100645.c720082483@nixpkgs.nixlore.dev>
-In-Reply-To: <100645@nixpkgs.nixlore.dev>
-References: <100645@nixpkgs.nixlore.dev>
+Subject: Re: virtualbox incompatible with plasma desktop on 20.09
+Date: Sun, 01 Nov 2020 13:01:36 +0000
+Message-ID: <101023.c720084567@nixpkgs.nixlore.dev>
+In-Reply-To: <101023@nixpkgs.nixlore.dev>
+References: <101023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100645#issuecomment-720082483
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101023#issuecomment-720084567
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Atemu Updated
+Please check with https://github.com/NixOS/nixpkgs/pull/102347, I was not able to reproduce the issue there.
