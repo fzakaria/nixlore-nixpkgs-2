@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dhcpcd: if disabled IPv6 don't solicit or accept IPv6
-Date: Sun, 01 Nov 2020 21:10:01 +0000
-Message-ID: <101249.c720151894@nixpkgs.nixlore.dev>
-In-Reply-To: <101249@nixpkgs.nixlore.dev>
-References: <101249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Staging next
+Date: Sun, 01 Nov 2020 21:19:41 +0000
+Message-ID: <101207.c720153177@nixpkgs.nixlore.dev>
+In-Reply-To: <101207@nixpkgs.nixlore.dev>
+References: <101207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101249#issuecomment-720151894
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101207#issuecomment-720153177
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Izorkin does this cover NetworkManager too, as reported in https://github.com/NixOS/nixpkgs/issues/87802?
+@FRidh there used to be until [this](https://github.com/NixOS/nixpkgs/pull/101207#issuecomment-716207420)
+
+Or rather until the cleanup after that
