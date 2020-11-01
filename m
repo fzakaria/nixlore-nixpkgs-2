@@ -1,41 +1,41 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.pyobjc-framework-AVKit: init at 6.2.2
-Date: Sun, 01 Nov 2020 01:35:52 +0000
-Message-ID: <102306.patch.5ea63c942e0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python3Packages.pyobjc-framework-DiscRecording: init at 6.2.2
+Date: Sun, 01 Nov 2020 01:35:53 +0000
+Message-ID: <102306.patch.a8707e8c359c@nixpkgs.nixlore.dev>
 In-Reply-To: <102306@nixpkgs.nixlore.dev>
 References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/5ea63c942e0db71f7370c4ab0a35fa9d16b39a04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/a8707e8c359c036b975c07ed502acb40bae050ce
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyobjc-framework-AVKit/default.nix        | 51 +++++++++++++++++++
+ .../default.nix                               | 46 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-AVKit/default.nix
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyobjc-framework-DiscRecording/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-AVKit/default.nix b/pkgs/development/python-modules/pyobjc-framework-AVKit/default.nix
+diff --git a/pkgs/development/python-modules/pyobjc-framework-DiscRecording/default.nix b/pkgs/development/python-modules/pyobjc-framework-DiscRecording/default.nix
 new file mode 100644
-index 000000000000..d3dd3c4581cc
+index 000000000000..a08b93d936c7
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-AVKit/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/pyobjc-framework-DiscRecording/default.nix
+@@ -0,0 +1,46 @@
 +{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, darwin, python,
-+pyobjc-core, pyobjc-framework-Quartz }:
++pyobjc-core, pyobjc-framework-Cocoa }:
 +
 +buildPythonPackage rec {
-+  pname = "pyobjc-framework-AVKit";
++  pname = "pyobjc-framework-DiscRecording";
 +  version = "6.2.2";
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "08m15160fb42anrjfifzgvs0ji4fmzq9fxgn5bifyl4szlkbd59h";
++    sha256 = "1n17cc5dcdvsh2wxsv2ix770v6a3vm1qlmansiwahv8jdmk1hnj4";
 +  };
 +  
 +  postPatch = ''
@@ -47,44 +47,39 @@ index 000000000000..d3dd3c4581cc
 +  buildInputs = [
 +  ] ++ (with darwin; [
 +  ] ++ (with apple_sdk.frameworks;[
-+    AVKit
++    DiscRecording
 +    Foundation
 +  ]));
 +
 +  propagatedBuildInputs = [
 +    pyobjc-core
-+    pyobjc-framework-Quartz
++    pyobjc-framework-Cocoa
 +  ];
 +
 +  # clang-7: error: argument unused during compilation: '-fno-strict-overflow'
 +  hardeningDisable = [ "strictoverflow" ];
 +
-+  # show test names instead of just dots
-+  setuptoolsCheckFlagsArray = [ "--verbosity=3" ];
-+
-+  preCheck = ''
-+    # testConstants in PyObjCTest.test_cfsocket.TestSocket returns: Segmentation fault: 11
-+    export DYLD_FRAMEWORK_PATH=/System/Library/Frameworks
-+  '';
++  dontUseSetuptoolsCheck = true;
++  pythonImportcheck = [ "pyobjc-framework-DiscRecording" ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Wrappers for the framework AVKit on Mac OS X";
-+    homepage = "https://pythonhosted.org/pyobjc-framework-AVKit/";
++    description = "Wrappers for the framework DiscRecording on Mac OS X";
++    homepage = "https://pythonhosted.org/pyobjc-framework-DiscRecording/";
 +    license = licenses.mit;
 +    platforms = platforms.darwin;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fc74db60da88..8af8ce224891 100644
+index 8af8ce224891..ce0c6b544891 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5420,6 +5420,8 @@ in {
+@@ -5448,6 +5448,8 @@ in {
  
-   pyobjc-framework-Accounts = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-Accounts { });
+   pyobjc-framework-DictionaryServices = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-DictionaryServices { });
  
-+  pyobjc-framework-AVKit = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-AVKit { });
++  pyobjc-framework-DiscRecording = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-DiscRecording { });
 +
-   pyobjc-framework-AddressBook = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-AddressBook { });
+   pyobjc-framework-FinderSync = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-FinderSync { });
  
-   pyobjc-framework-AVFoundation = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-AVFoundation { });
+   pyobjc-framework-FSEvents = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-FSEvents { });
