@@ -1,55 +1,31 @@
-From: "(cdep)illabout" <cdep.illabout@gmail.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/20] haskellPackages.shellFor: add a doBenchmark argument for enabling benchmarks deps
-Date: Sun, 01 Nov 2020 19:16:03 +0000
-Message-ID: <102383.patch.d3fb9a25b3b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/20] haskell-gi-base: update override for the new version
+Date: Sun, 01 Nov 2020 19:16:04 +0000
+Message-ID: <102383.patch.696f1c191c09@nixpkgs.nixlore.dev>
 In-Reply-To: <102383@nixpkgs.nixlore.dev>
 References: <102383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102383/commits/d3fb9a25b3b4bd0bab4fb0f4c1164e7f97b9d853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102383/commits/696f1c191c09c63eb97a4674b27899a761d81c89
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/haskell-modules/make-package-set.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index 6994dcf5e540..ac65fad35270 100644
---- a/pkgs/development/haskell-modules/make-package-set.nix
-+++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -293,6 +293,10 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-       , # Whether or not to generate a Hoogle database for all the
-         # dependencies.
-         withHoogle ? false
-+      , # Whether or not to include benchmark dependencies of your local
-+        # packages.  You should set this to true if you have benchmarks defined
-+        # in your local packages that you want to be able to run with cabal benchmark
-+        doBenchmark ? false
-       , ...
-       } @ args:
-       let
-@@ -397,7 +401,11 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-           version = "0";
-           license = null;
-         }
--        // packageInputs;
-+        // packageInputs
-+        // pkgs.lib.optionalAttrs doBenchmark {
-+          # `doBenchmark` needs to explicitly be set here because haskellPackages.mkDerivation defaults it to `false`.  If the user wants benchmark dependencies included in their development shell, it has to be explicitly enabled here.
-+          doBenchmark = true;
-+        };
- 
-         # This is a pseudo Haskell package derivation that contains all the
-         # dependencies for the packages in `selected`.
-@@ -419,7 +427,7 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-         # pkgWithCombinedDepsDevDrv :: Derivation
-         pkgWithCombinedDepsDevDrv = pkgWithCombinedDeps.envFunc { inherit withHoogle; };
- 
--        mkDerivationArgs = builtins.removeAttrs args [ "packages" "withHoogle" ];
-+        mkDerivationArgs = builtins.removeAttrs args [ "packages" "withHoogle" "doBenchmark" ];
- 
-       in pkgWithCombinedDepsDevDrv.overrideAttrs (old: mkDerivationArgs // {
-         nativeBuildInputs = old.nativeBuildInputs ++ mkDerivationArgs.nativeBuildInputs or [];
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index f11ba9458ad5..9c027d8fcb1d 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1352,7 +1352,7 @@ self: super: {
+   # 2020-08-14: gi-pango from stackage is to old for the C libs it links against in nixpkgs.
+   # That's why we need to bump a ton of dependency versions to unbreak them.
+   gi-pango = assert super.gi-pango.version == "1.0.22"; self.gi-pango_1_0_23;
+-  haskell-gi-base = assert super.haskell-gi-base.version == "0.23.0"; addBuildDepends (self.haskell-gi-base_0_24_3) [ pkgs.gobject-introspection ];
++  haskell-gi-base = assert super.haskell-gi-base.version == "0.23.0"; addBuildDepends (self.haskell-gi-base_0_24_4) [ pkgs.gobject-introspection ];
+   haskell-gi = assert super.haskell-gi.version == "0.23.1"; self.haskell-gi_0_24_5;
+   gi-cairo = assert super.gi-cairo.version == "1.0.23"; self.gi-cairo_1_0_24;
+   gi-glib = assert super.gi-glib.version == "2.0.23"; self.gi-glib_2_0_24;
