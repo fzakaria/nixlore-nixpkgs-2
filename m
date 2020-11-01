@@ -1,53 +1,31 @@
-From: "Kira Bruneau" <kira.bruneau@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.xpadneo: 0.8.3 -> 0.8.4
-Date: Sun, 01 Nov 2020 19:00:16 +0000
-Message-ID: <102381.patch.ef16b3f77cbb@nixpkgs.nixlore.dev>
-In-Reply-To: <102381@nixpkgs.nixlore.dev>
-References: <102381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tectonic: 0.2.0 -> 0.3.0
+Date: Sun, 01 Nov 2020 19:01:21 +0000
+Message-ID: <102382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102381/commits/ef16b3f77cbbe3b05e7ade61a9c6d3ecd3711953
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102382
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/xpadneo/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/xpadneo/default.nix b/pkgs/os-specific/linux/xpadneo/default.nix
-index 5f1018969212..e0e2bcc21d9b 100644
---- a/pkgs/os-specific/linux/xpadneo/default.nix
-+++ b/pkgs/os-specific/linux/xpadneo/default.nix
-@@ -1,14 +1,14 @@
--{ stdenv, fetchFromGitHub, kernel, bluez }:
-+{ lib, stdenv, fetchFromGitHub, kernel, bluez }:
- 
- stdenv.mkDerivation rec {
-   pname = "xpadneo";
--  version = "0.8.3";
-+  version = "0.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "atar-axis";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1g3ml7vq0dzwl9815c3l0i0qz3a7v8c376c6dqbfkbj2f1d43vqs";
-+    sha256 = "113xa2mxs2hc4fpjdk3jhhchy81kli6jxdd6vib7zz61n10cjb85";
-   };
- 
-   setSourceRoot = ''
-@@ -34,10 +34,11 @@ stdenv.mkDerivation rec {
-   installFlags = [ "INSTALL_MOD_PATH=${placeholder "out"}" ];
-   installTargets = [ "modules_install" ];
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "Advanced Linux driver for Xbox One wireless controllers";
-     homepage = "https://atar-axis.github.io/xpadneo";
-     license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ metadark ];
-     platforms = platforms.linux;
-   };
- }
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102382
+base-commit: 9122b454f629558cdc97602a906bce3c97fc3ba3
