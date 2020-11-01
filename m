@@ -1,19 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TeXstudio segfaults at startup
-Date: Sun, 01 Nov 2020 12:54:07 +0000
-Message-ID: <102166.c720083697@nixpkgs.nixlore.dev>
-In-Reply-To: <102166@nixpkgs.nixlore.dev>
-References: <102166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkquake: 1.04.1 -> 1.05.0
+Date: Sun, 01 Nov 2020 12:54:40 +0000
+Message-ID: <102331.merged.1604235280@nixpkgs.nixlore.dev>
+In-Reply-To: <102331@nixpkgs.nixlore.dev>
+References: <102331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102166#issuecomment-720083697
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102331
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can't run, I'm using master with flakes.
-```
-$ nix flake info nixpkgs
-```
-from the folder containing your flake.
+Merged into master as 8c7ef10f716ca5983fd4bb69112aea0ae84e2d09.
