@@ -1,15 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-pw-mgr: 2.4.2 -> 2.7.4
-Date: Sun, 01 Nov 2020 13:49:38 +0000
-Message-ID: <102298.merged.1604238578@nixpkgs.nixlore.dev>
-In-Reply-To: <102298@nixpkgs.nixlore.dev>
-References: <102298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gllvm: 1.2.8 -> 1.2.9
+Date: Sun, 01 Nov 2020 13:57:05 +0000
+Message-ID: <102344.c720092684@nixpkgs.nixlore.dev>
+In-Reply-To: <102344@nixpkgs.nixlore.dev>
+References: <102344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102298
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102344#issuecomment-720092684
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fb9276e51d2293f663180c233771bd38ecee932.
+Result of `nixpkgs-review pr 102344` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gllvm
