@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyway: 6.5.5 -> 7.1.1
-Date: Sun, 01 Nov 2020 03:27:11 +0000
-Message-ID: <102292.c720020841@nixpkgs.nixlore.dev>
-In-Reply-To: <102292@nixpkgs.nixlore.dev>
-References: <102292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autogen: make reproducible
+Date: Sun, 01 Nov 2020 03:32:00 +0000
+Message-ID: <102280.c720021209@nixpkgs.nixlore.dev>
+In-Reply-To: <102280@nixpkgs.nixlore.dev>
+References: <102280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102292#issuecomment-720020841
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102280#issuecomment-720021209
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102292` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- flyway
+:+1: thank you!
