@@ -1,25 +1,29 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Paperwork 2.0
-Date: Sun, 01 Nov 2020 16:05:45 +0000
-Message-ID: <102235.rc515639627@nixpkgs.nixlore.dev>
-In-Reply-To: <102235.rc515534464@nixpkgs.nixlore.dev>
-References: <102235@nixpkgs.nixlore.dev> <102235.rc515534464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] google-app-engine-go-sdk,google-cloud-sdk,google-compute-engine: Refactor to python3
+Date: Sun, 01 Nov 2020 16:06:04 +0000
+Message-ID: <102284.rc515639670@nixpkgs.nixlore.dev>
+In-Reply-To: <102284.patch.0083b0744d91@nixpkgs.nixlore.dev>
+References: <102284@nixpkgs.nixlore.dev> <102284.patch.0083b0744d91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102235#discussion_r515639627
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102284#discussion_r515639670
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4302,7 +4306,10 @@ in {
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4231,14 +4231,16 @@ in
+> [...]
+>    google-cloud-sdk-gce = google-cloud-sdk.override { with-gce = true; };
 >  
->    paperspace = callPackage ../development/python-modules/paperspace { };
+>    google-fonts = callPackage ../data/fonts/google-fonts { };
 >  
-> +  openpaperwork-core = callPackage ../applications/office/paperwork/opencore.nix { };
-> +  openpaperwork-gtk = callPackage ../applications/office/paperwork/opengtk.nix { };
+>    google-clasp = callPackage ../development/misc/google-clasp { };
+>  
+> -  google-compute-engine = python2.pkgs.google-compute-engine;
+> +  google-compute-engine = python3.pkgs.google-compute-engine;
 
-Ah, so given that the `openpaperwork` components are to be used outside of Paperwork, what about moving it into a different directory or even into `pkgs/development/python-modules/openpaperwork-*`?
-
-**Addendum:** Also, having this information in the commit message and/or as a comment in the Nix expressions would make this more apparent not only for the review here but when others are stumbling on this with the same confusion.
+```suggestion
+  google-compute-engine = with python3.pkgs; toPythonApplication google-compute-engine;
+```
