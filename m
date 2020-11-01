@@ -1,41 +1,41 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python3Packages.pyobjc-framework-Accounts: init at 6.2.2
-Date: Sun, 01 Nov 2020 01:35:42 +0000
-Message-ID: <102306.patch.3a4de83c64a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python3Packages.pyobjc-framework-CloudKit: init at 6.2.2
+Date: Sun, 01 Nov 2020 01:35:43 +0000
+Message-ID: <102306.patch.f64385f7709d@nixpkgs.nixlore.dev>
 In-Reply-To: <102306@nixpkgs.nixlore.dev>
 References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/3a4de83c64a4df7db10175f580a09809e1781b39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/f64385f7709d2a06b2d6609f67133b14a8514c26
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyobjc-framework-Accounts/default.nix     | 49 +++++++++++++++++++
+ .../pyobjc-framework-CloudKit/default.nix     | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-Accounts/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyobjc-framework-CloudKit/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-Accounts/default.nix b/pkgs/development/python-modules/pyobjc-framework-Accounts/default.nix
+diff --git a/pkgs/development/python-modules/pyobjc-framework-CloudKit/default.nix b/pkgs/development/python-modules/pyobjc-framework-CloudKit/default.nix
 new file mode 100644
-index 000000000000..fe8bd25e1a55
+index 000000000000..740347034552
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-Accounts/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/pyobjc-framework-CloudKit/default.nix
+@@ -0,0 +1,51 @@
 +{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, darwin, python,
-+pyobjc-core, pyobjc-framework-Cocoa }:
++pyobjc-core, pyobjc-framework-Accounts, pyobjc-framework-CoreData, pyobjc-framework-CoreLocation }:
 +
 +buildPythonPackage rec {
-+  pname = "pyobjc-framework-Accounts";
++  pname = "pyobjc-framework-CloudKit";
 +  version = "6.2.2";
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "11i3x8cxlry0lbagyg6q5q9gdqwamd2dh6q9rqx7nqanz01ivkwy";
++    sha256 = "04wkzrfjm98k3b43fnb29gq412sshf1skm5kfg5h87zd19qka4rm";
 +  };
 +  
 +  postPatch = ''
@@ -51,7 +51,9 @@ index 000000000000..fe8bd25e1a55
 +
 +  propagatedBuildInputs = [
 +    pyobjc-core
-+    pyobjc-framework-Cocoa
++    pyobjc-framework-Accounts
++    pyobjc-framework-CoreData
++    pyobjc-framework-CoreLocation
 +  ];
 +
 +  # clang-7: error: argument unused during compilation: '-fno-strict-overflow'
@@ -66,22 +68,22 @@ index 000000000000..fe8bd25e1a55
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Wrappers for the framework Accounts on Mac OS X";
-+    homepage = "https://pythonhosted.org/pyobjc-framework-Accounts/";
++    description = "Wrappers for the framework CloudKit on Mac OS X";
++    homepage = "https://pythonhosted.org/pyobjc-framework-CloudKit/";
 +    license = licenses.mit;
 +    platforms = platforms.darwin;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c34effff406b..1b17867a80ac 100644
+index 1b17867a80ac..7da97af30319 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5418,6 +5418,8 @@ in {
+@@ -5420,6 +5420,8 @@ in {
  
-   pyobjc-core = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-core { });
+   pyobjc-framework-Accounts = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-Accounts { });
  
-+  pyobjc-framework-Accounts = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-Accounts { });
++  pyobjc-framework-CloudKit = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-CloudKit { });
 +
    pyobjc-framework-Cocoa = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-Cocoa { });
  
