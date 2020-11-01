@@ -1,36 +1,97 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "Zeref" <zeref@Gilganix.localdomain>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Added Orchis-Theme and Reversal-Icon-Theme
-Date: Sun, 01 Nov 2020 23:51:14 +0000
-Message-ID: <102406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] orchis-theme: init at 2020-10-25.
+Date: Sun, 01 Nov 2020 23:51:15 +0000
+Message-ID: <102406.patch.b4d5e38e4218@nixpkgs.nixlore.dev>
+In-Reply-To: <102406@nixpkgs.nixlore.dev>
+References: <102406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102406/commits/b4d5e38e4218e5f340389ecbb37e32a082388f9f
 X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adding both Orchis-Theme and Reversal-Icon-Theme packages to nixpkgs due to their absence in the nixpkgs repository.
-
-Both `default.nix` files were written and shared by @ImExtends in the discord server as a solution to my request and after being granted the authorization to share the `default.nix` files, I chose to submit the packages to the main repository.
-
-Due to me not being an experienced packager/maintainer, I would kindly request your help to help push forward the PR after confirming its working state.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102406
-base-commit: ce08cf0a29b0e2bbfb4a669aaa1f294143643b84
+ pkgs/data/themes/orchis-theme/default.nix | 72 +++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/data/themes/orchis-theme/default.nix
+
+diff --git a/pkgs/data/themes/orchis-theme/default.nix b/pkgs/data/themes/orchis-theme/default.nix
+new file mode 100644
+index 000000000000..8d712eb1ec89
+--- /dev/null
++++ b/pkgs/data/themes/orchis-theme/default.nix
+@@ -0,0 +1,72 @@
++{ stdenv, fetchFromGitHub, gtk3, gnome-themes-extra, gtk-engine-murrine, bc }:
++stdenv.mkDerivation rec {
++  pname = "orchis-theme";
++<<<<<<< HEAD
++<<<<<<< HEAD
++  version = "unstable-2020-10-25";
++=======
++  version = "unstable";
++>>>>>>> d6e57063ca5 (orchis-theme: latest commit packaged by @ImExtends)
++=======
++  version = "unstable-2020-10-25";
++>>>>>>> 776f1ce64ef (Fixed missing date.)
++
++  src = fetchFromGitHub {
++    repo = "Orchis-theme";
++    owner = "vinceliuice";
++    rev = "6369f17e4b98599bb8113b52e4ed6ca7bd20103e";
++    sha256 = "1l3icm7z8rq962bp47kklgivi2hlxnmv99q06h0qz7nsp0jaimzi";
++  };
++
++<<<<<<< HEAD
++<<<<<<< HEAD
++=======
++>>>>>>> 6eef0e5e706 (orchis-theme: gtk3 moved to nativeBuildInputs.)
++  nativeBuildInputs = [ gtk3 bc ];
++
++  buildInputs = [ gnome-themes-extra ];
++
++  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
++<<<<<<< HEAD
++=======
++  buildInputs = [ gtk3 gnome-themes-extra gtk-engine-murrine bc ];
++>>>>>>> d6e57063ca5 (orchis-theme: latest commit packaged by @ImExtends)
++=======
++>>>>>>> 6eef0e5e706 (orchis-theme: gtk3 moved to nativeBuildInputs.)
++
++  patchPhase = ''patchShebangs install.sh'';
++
++  installPhase = ''
++    mkdir -p $out/share/themes
++    ./install.sh --dest $out/share/themes
++  '';
++<<<<<<< HEAD
++<<<<<<< HEAD
++<<<<<<< HEAD
++
++=======
++    
++>>>>>>> d157e6abf9e (Added meta.)
++=======
++
++>>>>>>> 6eef0e5e706 (orchis-theme: gtk3 moved to nativeBuildInputs.)
++  meta = with stdenv.lib; {
++    description = "Orchis is a theme for GNOME/GTK based desktop environments";
++    homepage = "https://github.com/vinceliuice/Orchis-theme";
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++<<<<<<< HEAD
++    maintainers = with maintainers; [ icy-ihought ];
++  };
++
++=======
++>>>>>>> d6e57063ca5 (orchis-theme: latest commit packaged by @ImExtends)
++=======
++    maintainers = with maintainers; [ Icy-Thought ];
++  };
++<<<<<<< HEAD
++>>>>>>> d157e6abf9e (Added meta.)
++=======
++
++>>>>>>> 6eef0e5e706 (orchis-theme: gtk3 moved to nativeBuildInputs.)
++}
