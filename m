@@ -1,15 +1,16 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mediatomb: Allow users to customize duktape/js script imports
-Date: Sun, 01 Nov 2020 21:05:46 +0000
-Message-ID: <102393.c720151376@nixpkgs.nixlore.dev>
+Date: Sun, 01 Nov 2020 21:05:48 +0000
+Message-ID: <102393.c720151383@nixpkgs.nixlore.dev>
 In-Reply-To: <102393@nixpkgs.nixlore.dev>
 References: <102393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102393#issuecomment-720151376
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102393#issuecomment-720151383
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/marvin opt-in
+
+Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
