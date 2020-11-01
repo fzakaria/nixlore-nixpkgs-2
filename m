@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "andreoss" <andreoss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cde: update expression
-Date: Sun, 01 Nov 2020 04:26:32 +0000
-Message-ID: <102299.c720025328@nixpkgs.nixlore.dev>
-In-Reply-To: <102299@nixpkgs.nixlore.dev>
-References: <102299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adoptopenjdk: update to latest & add 14 & 15
+Date: Sun, 01 Nov 2020 04:30:47 +0000
+Message-ID: <102315.c720025737@nixpkgs.nixlore.dev>
+In-Reply-To: <102315@nixpkgs.nixlore.dev>
+References: <102315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102299#issuecomment-720025328
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102315#issuecomment-720025737
+X-GitHub-Login: andreoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh hell, a mere update will imply a patch...
+@SuperSandro2000 Done.
