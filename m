@@ -1,33 +1,46 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kernel/manualConfiguration: add variant metadata
-Date: Sun, 01 Nov 2020 22:11:06 +0000
-Message-ID: <102395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kernel/linuxManualConfig: add variant metadata
+Date: Sun, 01 Nov 2020 22:11:07 +0000
+Message-ID: <102395.patch.2e488b0ed3d3@nixpkgs.nixlore.dev>
+In-Reply-To: <102395@nixpkgs.nixlore.dev>
+References: <102395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102395/commits/2e488b0ed3d3c8351bda499798a5fd6597ba0423
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-related: #102005
-
-apply similar metadata to manually configured linux kernels
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102395
-base-commit: 7698197323bca022727730b1e25c141237db6901
+ pkgs/os-specific/linux/kernel/manual-config.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 7a91705b617c..961bdab12b58 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -34,6 +34,13 @@ in {
+   randstructSeed ? "",
+   # Use defaultMeta // extraMeta
+   extraMeta ? {},
++
++  # for module compatibility
++  isXen      ? features.xen_dom0 or false,
++  isZen      ? false,
++  isLibre    ? false,
++  isHardened ? false,
++
+   # Whether to utilize the controversial import-from-derivation feature to parse the config
+   allowImportFromDerivation ? false,
+   # ignored
+@@ -86,6 +93,9 @@ let
+       passthru = {
+         inherit version modDirVersion config kernelPatches configfile
+           moduleBuildDependencies stdenv;
++        inherit isXen isZen isHardened isLibre;
++        kernelOlder = stdenv.lib.versionOlder version;
++        kernelAtLeast = stdenv.lib.versionAtLeast version;
+       };
+ 
+       inherit src;
