@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] python3Packages.pyobjc: Reinit
-Date: Sun, 01 Nov 2020 07:20:33 +0000
-Message-ID: <102306.c720046578@nixpkgs.nixlore.dev>
-In-Reply-To: <102306@nixpkgs.nixlore.dev>
-References: <102306@nixpkgs.nixlore.dev>
+Date: Sun, 01 Nov 2020 07:23:48 +0000
+Message-ID: <102306.rc515586589@nixpkgs.nixlore.dev>
+In-Reply-To: <102306.patch.194a03334e6c@nixpkgs.nixlore.dev>
+References: <102306@nixpkgs.nixlore.dev> <102306.patch.194a03334e6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306#issuecomment-720046578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306#discussion_r515586589
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe also @dasJ for partial nix review (`nix-review -p <attrname>`)
+> diff --git a/pkgs/development/python-modules/pyobjc-framework-CalendarStore/default.nix b/pkgs/development/python-modules/pyobjc-framework-CalendarStore/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    substituteInPlace pyobjc_setup.py \
+> +      --replace 'os.path.basename(data)[6:-4]' '"${darwin.apple_sdk.sdk.version}"'
+> +  '';
+> +
+> +  buildInputs = [
+> +  ] ++ (with darwin; [
+> +  ] ++ (with apple_sdk.frameworks;[
+> +  ]));
+
+Should those empty blocks stay there all the time?
