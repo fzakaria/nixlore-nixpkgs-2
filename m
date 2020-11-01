@@ -1,74 +1,33 @@
-From: "Evax Software" <contact@evax.fr>
+From: "KaiHa" <KaiHa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ppscore: init at 1.1.1
-Date: Sun, 01 Nov 2020 14:41:40 +0000
-Message-ID: <102352.patch.8aa15a1a10b2@nixpkgs.nixlore.dev>
-In-Reply-To: <102352@nixpkgs.nixlore.dev>
-References: <102352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] git-mediate: 1.0.8 -> 1.0.8.1
+Date: Sun, 01 Nov 2020 14:41:41 +0000
+Message-ID: <102353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102352/commits/8aa15a1a10b2de779bf7e06c2308cdd0599baa98
-X-GitHub-Login: evax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102353
+X-GitHub-Login: KaiHa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ppscore/default.nix        | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/ppscore/default.nix
+After update to 1.0.8.1 git-mediate is buildable again
 
-diff --git a/pkgs/development/python-modules/ppscore/default.nix b/pkgs/development/python-modules/ppscore/default.nix
-new file mode 100644
-index 000000000000..3fd047402ee7
---- /dev/null
-+++ b/pkgs/development/python-modules/ppscore/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchFromGitHub
-+, isPy27
-+, pandas
-+, scikitlearn
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ppscore";
-+  version = "1.1.1";
-+  disabled = isPy27;
-+
-+  src = fetchFromGitHub {
-+    owner = "8080labs";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "11y6axhj0nlagf7ax6gas1g06krrmddb1jlmf0mmrmyi7z0vldk2";
-+  };
-+
-+  checkInputs = [ pytestCheckHook ];
-+
-+  propagatedBuildInputs = [
-+    pandas
-+    scikitlearn
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A Python implementation of the Predictive Power Score (PPS)";
-+    homepage = "https://github.com/8080labs/ppscore/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ evax ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 47c9f2f60c1a..28e548267258 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4640,6 +4640,8 @@ in {
- 
-   pproxy = callPackage ../development/python-modules/pproxy { };
- 
-+  ppscore = callPackage ../development/python-modules/ppscore { };
-+
-   pq = callPackage ../development/python-modules/pq { };
- 
-   prance = callPackage ../development/python-modules/prance { };
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102353
+base-commit: e9e724e16791c24e246dd8fddd1c01cd3408e75f
