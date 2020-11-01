@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tlp: Fix deprecation hint
-Date: Sun, 01 Nov 2020 10:46:12 +0000
-Message-ID: <102237.merged.1604227572@nixpkgs.nixlore.dev>
-In-Reply-To: <102237@nixpkgs.nixlore.dev>
-References: <102237@nixpkgs.nixlore.dev>
+Subject: Re: Neovim init.vim loading
+Date: Sun, 01 Nov 2020 10:47:32 +0000
+Message-ID: <102297.c720068713@nixpkgs.nixlore.dev>
+In-Reply-To: <102297@nixpkgs.nixlore.dev>
+References: <102297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102237
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102297#issuecomment-720068713
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b5cebfa71a80d9ef829b6e5458e40241866618f.
+acknowledged, I see where the issue is. Sorry for that, will send a fix shortly today.
