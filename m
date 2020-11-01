@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] google-app-engine-go-sdk,google-cloud-sdk,google-compute-engine: Refactor to python3
-Date: Sun, 01 Nov 2020 16:06:14 +0000
-Message-ID: <102284.r521237787@nixpkgs.nixlore.dev>
-In-Reply-To: <102284@nixpkgs.nixlore.dev>
-References: <102284@nixpkgs.nixlore.dev>
+Subject: Re: systemsettings5 / KDE config broken with update to 20.09
+Date: Sun, 01 Nov 2020 16:06:47 +0000
+Message-ID: <102253.c720111449@nixpkgs.nixlore.dev>
+In-Reply-To: <102253@nixpkgs.nixlore.dev>
+References: <102253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102284#pullrequestreview-521237787
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102253#issuecomment-720111449
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-othewise LGTM
+what should i do ?
