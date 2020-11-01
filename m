@@ -1,12 +1,12 @@
 From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/20] haskellPackages.vulkan-utils: Add necessary dependency on vulkan-headers
-Date: Sun, 01 Nov 2020 19:15:59 +0000
-Message-ID: <102383.patch.86a1b6c41d5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/20] haskellPackages.autoapply: Depend on correct version of th-desugar
+Date: Sun, 01 Nov 2020 19:16:00 +0000
+Message-ID: <102383.patch.22dbcb3b571f@nixpkgs.nixlore.dev>
 In-Reply-To: <102383@nixpkgs.nixlore.dev>
 References: <102383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102383/commits/86a1b6c41d5f14d2558d849794766dd64cc8e6dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102383/commits/22dbcb3b571fb78749bdda55a20c930152aa72dd
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,34 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Also mark as unbroken
 ---
- pkgs/development/haskell-modules/configuration-common.nix      | 3 ++-
- .../development/haskell-modules/configuration-hackage2nix.yaml | 1 -
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix       | 2 ++
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index ce3093763966..41b2080d0d65 100644
+index 41b2080d0d65..f11ba9458ad5 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -922,8 +922,9 @@ self: super: {
-   # This package refers to the wrong library (itself in fact!)
-   vulkan = super.vulkan.override { vulkan = pkgs.vulkan-loader; };
+@@ -1484,6 +1484,8 @@ self: super: {
+   # Too tight version bounds, see https://github.com/haskell-hvr/microaeson/pull/4
+   microaeson = doJailbreak super.microaeson;
  
--  # Compiles some C++ source which requires these headers
-+  # Compiles some C or C++ source which requires these headers
-   VulkanMemoryAllocator = addExtraLibrary super.VulkanMemoryAllocator pkgs.vulkan-headers;
-+  vulkan-utils = addExtraLibrary super.vulkan-utils pkgs.vulkan-headers;
- 
-   # https://github.com/dmwit/encoding/pull/3
-   encoding = doJailbreak (appendPatch super.encoding ./patches/encoding-Cabal-2.0.patch);
++  autoapply = super.autoapply.override { th-desugar = self.th-desugar_1_11; };
++
+   # haskell-language-server needs a more current version of pantry to compile
+ } // (let
+   inherit (self) hls-ghcide hls-brittany;
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 13b94368c8ce..4cdcd9f3aab2 100644
+index 4cdcd9f3aab2..e3bb173c128c 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -10987,7 +10987,6 @@ broken-packages:
-   - vty-menu
-   - vty-ui
-   - vty-ui-extras
--  - vulkan-utils
-   - waargonaut
-   - wacom-daemon
-   - waddle
+@@ -3205,7 +3205,6 @@ broken-packages:
+   - authenticate-ldap
+   - authinfo-hs
+   - authoring
+-  - autoapply
+   - AutoForms
+   - autom
+   - automata
