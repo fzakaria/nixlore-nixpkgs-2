@@ -1,17 +1,31 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Kai Harries" <kai.harries@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/20] Update Haskell package set (plus other fixes)
-Date: Sun, 01 Nov 2020 19:15:55 +0000
-Message-ID: <102383@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] haskellPackages.git-mediate: mark as not broken
+Date: Sun, 01 Nov 2020 19:15:56 +0000
+Message-ID: <102383.patch.0fa596936b0b@nixpkgs.nixlore.dev>
+In-Reply-To: <102383@nixpkgs.nixlore.dev>
+References: <102383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102383/commits/0fa596936b0bf07b34530599dcd35aae0d1ba21e
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2020-11-06 20:00 +02:00. You can watch this live on Twitch at https://www.twitch.tv/peti343. In addition to the chat features offered by Twitch, there is also a voice conference at https://discord.gg/YTEa3XR that viewers can use to chat with me and with each other.
-
+After update to 1.0.8.1 git-mediate is buildable again
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102383
-base-commit: be459ef9ff5bb8eb1d0418f2bdf625afb814c8cf
+ pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index 3a31056fd12f..13b94368c8ce 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -5415,7 +5415,6 @@ broken-packages:
+   - git-fmt
+   - git-gpush
+   - git-jump
+-  - git-mediate
+   - git-monitor
+   - git-object
+   - git-remote-ipfs
