@@ -1,41 +1,41 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python3Packages.pyobjc-framework-Intents: init at 6.2.2
-Date: Sun, 01 Nov 2020 01:36:19 +0000
-Message-ID: <102306.patch.8213b2518120@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python3Packages.pyobjc-framework-SystemConfiguration: init at 6.2.2
+Date: Sun, 01 Nov 2020 01:36:20 +0000
+Message-ID: <102306.patch.fd34cec6b9dd@nixpkgs.nixlore.dev>
 In-Reply-To: <102306@nixpkgs.nixlore.dev>
 References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/8213b2518120f0b1df28d86b4b2bd17f072aa465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/fd34cec6b9dd82ba8b9b3819479bae6025639d41
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyobjc-framework-Intents/default.nix      | 46 +++++++++++++++++++
+ .../default.nix                               | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-Intents/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyobjc-framework-SystemConfiguration/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-Intents/default.nix b/pkgs/development/python-modules/pyobjc-framework-Intents/default.nix
+diff --git a/pkgs/development/python-modules/pyobjc-framework-SystemConfiguration/default.nix b/pkgs/development/python-modules/pyobjc-framework-SystemConfiguration/default.nix
 new file mode 100644
-index 000000000000..ff45e61c1a5c
+index 000000000000..86757f8d2539
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-Intents/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/pyobjc-framework-SystemConfiguration/default.nix
+@@ -0,0 +1,45 @@
 +{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, darwin, python,
 +pyobjc-core, pyobjc-framework-Cocoa }:
 +
 +buildPythonPackage rec {
-+  pname = "pyobjc-framework-Intents";
++  pname = "pyobjc-framework-SystemConfiguration";
 +  version = "6.2.2";
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0mshzyplrlx7832cdjnyj25k0wcjzbnlhmfn3qrx2l5k2d7gg1gs";
++    sha256 = "0pf908j56j9rzk47rm1fr6n28i3jw17rz2nipbqfz6v6c72zc48n";
 +  };
 +  
 +  postPatch = ''
@@ -48,7 +48,6 @@ index 000000000000..ff45e61c1a5c
 +  ] ++ (with darwin; [
 +  ] ++ (with apple_sdk.frameworks;[
 +    Foundation
-+    Intents
 +  ]));
 +
 +  propagatedBuildInputs = [
@@ -60,26 +59,26 @@ index 000000000000..ff45e61c1a5c
 +  hardeningDisable = [ "strictoverflow" ];
 +
 +  dontUseSetuptoolsCheck = true;
-+  pythonImportcheck = [ "pyobjc-framework-Intents" ];
++  pythonImportcheck = [ "pyobjc-framework-SystemConfiguration" ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Wrappers for the framework Intents on Mac OS X";
-+    homepage = "https://pythonhosted.org/pyobjc-framework-Intents/";
++    description = "Wrappers for the framework SystemConfiguration on Mac OS X";
++    homepage = "https://pythonhosted.org/pyobjc-framework-SystemConfiguration/";
 +    license = licenses.mit;
 +    platforms = platforms.darwin;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 66e174d684f5..44c1208bb96a 100644
+index 44c1208bb96a..126edbd7769f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5474,6 +5474,8 @@ in {
+@@ -5516,6 +5516,8 @@ in {
  
-   pyobjc-framework-ImageCaptureCore = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-ImageCaptureCore { });
+   pyobjc-framework-SyncServices = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-SyncServices { });
  
-+  pyobjc-framework-Intents = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-Intents { });
++  pyobjc-framework-SystemConfiguration = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-SystemConfiguration { });
 +
-   pyobjc-framework-IOSurface = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-IOSurface { });
+   pyobjc-framework-SystemExtensions = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-SystemExtensions { });
  
-   pyobjc-framework-libdispatch = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-libdispatch { });
+   pyobjc-framework-VideoToolbox = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-VideoToolbox { });
