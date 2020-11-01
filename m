@@ -1,36 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtube-dl: 2020-09-20 -> 2020.11.01.1
-Date: Sun, 01 Nov 2020 17:10:30 +0000
-Message-ID: <102366.patch.2038e9139ce7@nixpkgs.nixlore.dev>
-In-Reply-To: <102366@nixpkgs.nixlore.dev>
-References: <102366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doxygen: 1.8.19 -> 1.8.20
+Date: Sun, 01 Nov 2020 17:16:44 +0000
+Message-ID: <102196.rc515647597@nixpkgs.nixlore.dev>
+In-Reply-To: <102196.rc515594698@nixpkgs.nixlore.dev>
+References: <102196@nixpkgs.nixlore.dev> <102196.rc515594698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102366/commits/2038e9139ce70517bd4e7fe929bad174b4cbc4e7
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102196#discussion_r515647597
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/documentation/doxygen/default.nix b/pkgs/development/tools/documentation/doxygen/default.nix
+> @@ -1,15 +1,14 @@
+> [...]
+> +  pname = "doxygen";
+> +  version = "1.8.20";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "doxygen";
+> +    repo = "doxygen";
+> +    rev = "Release_${stdenv.lib.replaceStrings [ "." ] [ "_" ] version}";
+> +    sha256 = "17chvi3i80rj4750smpizf562xjzd2xcv5rfyh997pyvc1zbq5rh";
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index e3b64939a0a4..7de5f2369bc0 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -18,11 +18,11 @@ buildPythonPackage rec {
-   # The websites youtube-dl deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2020.09.20";
-+  version = "2020.11.01.1";
- 
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
--    sha256 = "1pkw3hnkddk1kqv0in152q1k4jjgbmf2xvc9j3r5nd38z6f7j6mc";
-+    sha256 = "06lhba4b9bm6f5yqrb5xvdr0l5shwd95djf9nlpg86prr5xihqks";
-   };
- 
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
+Not sure if we have any policy on that kind of thing, but personally, I prefer downloading tags from a git repository vs. tarballs from random project sites. Plus, that way update bots like @r-ryantm can potentially pick up new releases.
