@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] hidapi: 0.9.0 -> 0.10.0
-Date: Sun, 01 Nov 2020 09:59:21 +0000
-Message-ID: <101934.merged.1604224761@nixpkgs.nixlore.dev>
-In-Reply-To: <101934@nixpkgs.nixlore.dev>
-References: <101934@nixpkgs.nixlore.dev>
+Subject: Re: Convert remaining python2 applications over to python3
+Date: Sun, 01 Nov 2020 10:01:25 +0000
+Message-ID: <101964.c720062929@nixpkgs.nixlore.dev>
+In-Reply-To: <101964@nixpkgs.nixlore.dev>
+References: <101964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101934
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101964#issuecomment-720062929
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b9222f51583f0553229d37ad0aeee1f7822ef656.
+Thank you @jonringer, I just spotted `tsung` also which has a pending PR to support python3 (https://github.com/processone/tsung/pull/352), but not yet packaged unfortunately
