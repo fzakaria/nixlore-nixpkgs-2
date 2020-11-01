@@ -1,24 +1,25 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ovito: 3.0.0 -> 3.3.1
-Date: Sun, 01 Nov 2020 19:25:29 +0000
-Message-ID: <102250.c720138646@nixpkgs.nixlore.dev>
-In-Reply-To: <102250@nixpkgs.nixlore.dev>
-References: <102250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsoncpp: 1.9.2 -> 1.9.4
+Date: Sun, 01 Nov 2020 19:28:09 +0000
+Message-ID: <102379.rc515661513@nixpkgs.nixlore.dev>
+In-Reply-To: <102379.patch.f35210908699@nixpkgs.nixlore.dev>
+References: <102379@nixpkgs.nixlore.dev> <102379.patch.f35210908699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102250#issuecomment-720138646
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102379#discussion_r515661513
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> in all-packages, i would would just do `python = python3;`
+> diff --git a/pkgs/development/libraries/jsoncpp/default.nix b/pkgs/development/libraries/jsoncpp/default.nix
+> @@ -23,27 +23,13 @@ stdenv.mkDerivation rec {
+>    # Hack to be able to run the test, broken because we use
+>    # CMAKE_SKIP_BUILD_RPATH to avoid cmake resetting rpath on install
+>    preBuild = if stdenv.isDarwin then ''
+> -    export DYLD_LIBRARY_PATH="`pwd`/src/lib_json''${DYLD_LIBRARY_PATH:+:}$DYLD_LIBRARY_PATH"
+> +    export DYLD_LIBRARY_PATH="`pwd`/lib''${DYLD_LIBRARY_PATH:+:}$DYLD_LIBRARY_PATH"
 
-What do you mean by this? This changeset does not touch all-packages ...
-
-I guess you meant this, right? (in `pkgs/top-level/python-packages.nix` - included in 574c7d9)
-
-``` patch
--  ovito = toPythonModule (pkgs.libsForQt5.callPackage ../development/python-modules/ovito { });
-+  ovito = toPythonModule (pkgs.libsForQt5.callPackage ../development/python-modules/ovito { inherit python; });
+```suggestion
+    export DYLD_LIBRARY_PATH="$(pwd)/lib''${DYLD_LIBRARY_PATH:+:}$DYLD_LIBRARY_PATH"
 ```
