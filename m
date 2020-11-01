@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_setuptoolsCheckPhase:_allow_providing_arguments?= =?utf-8?q?_via_setuptoolsCheckFl=E2=80=A6?=
-Date: Sun, 01 Nov 2020 13:19:20 +0000
-Message-ID: <102348.c720086969@nixpkgs.nixlore.dev>
-In-Reply-To: <102348@nixpkgs.nixlore.dev>
-References: <102348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add fetcher: fetchFromSourcehut
+Date: Sun, 01 Nov 2020 13:20:13 +0000
+Message-ID: <102225.c720087106@nixpkgs.nixlore.dev>
+In-Reply-To: <102225@nixpkgs.nixlore.dev>
+References: <102225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102348#issuecomment-720086969
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102225#issuecomment-720087106
+X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have no clue if that works with pyobjc or not. When I tried executing the tests with pytest I got a lot of errors.
+> Wouldn't it be easer to use one attribute for users and one for groups?
 
-You can keep it, but realize that as soon as we change the default, all these packages will fail to build because no tests are run anymore. Of course we can keep that for until then, if its unclear how to solve it now.
+I think we should keep the `owner` naming for what you are referring as `user`, even if a group is technically an owner, because that's how the other fetchers are naming it.
