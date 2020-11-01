@@ -1,55 +1,30 @@
-From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/extra-container: init
-Date: Sun, 01 Nov 2020 15:03:33 +0000
-Message-ID: <102354.patch.a807cd3a00e4@nixpkgs.nixlore.dev>
-In-Reply-To: <102354@nixpkgs.nixlore.dev>
-References: <102354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] extra-container: init at 0.8
+Date: Sun, 01 Nov 2020 15:05:31 +0000
+Message-ID: <102354.rc515632903@nixpkgs.nixlore.dev>
+In-Reply-To: <102354.patch.e02190a5d08e@nixpkgs.nixlore.dev>
+References: <102354@nixpkgs.nixlore.dev> <102354.patch.e02190a5d08e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102354/commits/a807cd3a00e49dfbb37572faa84158fbe2ebac51
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102354#discussion_r515632903
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix              |  1 +
- nixos/modules/programs/extra-container.nix | 17 +++++++++++++++++
- 2 files changed, 18 insertions(+)
- create mode 100644 nixos/modules/programs/extra-container.nix
+> diff --git a/pkgs/tools/virtualization/extra-container/default.nix b/pkgs/tools/virtualization/extra-container/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "12xqa11v583ajdv51g1833rxvrndmly9h4r62wc3llm8xs6k7ais";
+> +  };
+> +
+> +  buildCommand = ''
+> +    install -D $src/extra-container $out/bin/extra-container
+> +    patchShebangs $out/bin
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index bff7b83ea711..3aa9b786c9cc 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -135,6 +135,7 @@
-   ./programs/droidcam.nix
-   ./programs/environment.nix
-   ./programs/evince.nix
-+  ./programs/extra-container.nix
-   ./programs/feedbackd.nix
-   ./programs/file-roller.nix
-   ./programs/firejail.nix
-diff --git a/nixos/modules/programs/extra-container.nix b/nixos/modules/programs/extra-container.nix
-new file mode 100644
-index 000000000000..c10ccd769168
---- /dev/null
-+++ b/nixos/modules/programs/extra-container.nix
-@@ -0,0 +1,17 @@
-+{ config, pkgs, lib, ... }:
-+
-+with lib;
-+let
-+  cfg = config.programs.extra-container;
-+in {
-+  options = {
-+    programs.extra-container.enable = mkEnableOption ''
-+      extra-container, a tool for running declarative NixOS containers
-+      without host system rebuilds
-+    '';
-+  };
-+  config = mkIf cfg.enable {
-+    environment.systemPackages = [ pkgs.extra-container ];
-+    boot.extraSystemdUnitPaths = [ "/etc/systemd-mutable/system" ];
-+  };
-+}
+```suggestion
+    patchShebangs $src/extra-container
+    install -D $src/extra-container $out/bin/extra-container
+```
