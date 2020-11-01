@@ -1,15 +1,16 @@
-From: "ardumont" <ardumont@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mediatomb/gerbera: Add release note information for 21.03
-Date: Sun, 01 Nov 2020 21:11:52 +0000
-Message-ID: <100348.c720152140@nixpkgs.nixlore.dev>
+Date: Sun, 01 Nov 2020 21:11:53 +0000
+Message-ID: <100348.c720152149@nixpkgs.nixlore.dev>
 In-Reply-To: <100348@nixpkgs.nixlore.dev>
 References: <100348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100348#issuecomment-720152140
-X-GitHub-Login: ardumont
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100348#issuecomment-720152149
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/marvin opt-in
+
+Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
