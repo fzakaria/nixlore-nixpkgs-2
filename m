@@ -1,41 +1,41 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.pyobjc-framework-Automator: init at 6.2.2
-Date: Sun, 01 Nov 2020 01:36:45 +0000
-Message-ID: <102306.patch.704f36ea5685@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.pyobjc-framework-DeviceCheck: init at 6.2.2
+Date: Sun, 01 Nov 2020 01:36:46 +0000
+Message-ID: <102306.patch.ca02723dac01@nixpkgs.nixlore.dev>
 In-Reply-To: <102306@nixpkgs.nixlore.dev>
 References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/704f36ea5685d3c44fa9bb6b0d663b3997a1d71e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/ca02723dac0143906d25a8f92f4d8c41dc36e1cf
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyobjc-framework-Automator/default.nix    | 49 +++++++++++++++++++
+ .../pyobjc-framework-DeviceCheck/default.nix  | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-Automator/default.nix
+ create mode 100644 pkgs/development/python-modules/pyobjc-framework-DeviceCheck/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-Automator/default.nix b/pkgs/development/python-modules/pyobjc-framework-Automator/default.nix
+diff --git a/pkgs/development/python-modules/pyobjc-framework-DeviceCheck/default.nix b/pkgs/development/python-modules/pyobjc-framework-DeviceCheck/default.nix
 new file mode 100644
-index 000000000000..3441706f11d8
+index 000000000000..0a70eea3286e
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-Automator/default.nix
++++ b/pkgs/development/python-modules/pyobjc-framework-DeviceCheck/default.nix
 @@ -0,0 +1,49 @@
 +{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, darwin, python,
 +pyobjc-core, pyobjc-framework-Cocoa }:
 +
 +buildPythonPackage rec {
-+  pname = "pyobjc-framework-Automator";
++  pname = "pyobjc-framework-DeviceCheck";
 +  version = "6.2.2";
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0wardcjh6r93ljndxhapxdnpqxsv5rwj9yrsf696na53v6w1w1xx";
++    sha256 = "1f77iaid0mcaq1jqcdz8h411v2vsb244vb3v8ipmsjvg14k6bjgf";
 +  };
 +  
 +  postPatch = ''
@@ -66,23 +66,23 @@ index 000000000000..3441706f11d8
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Wrappers for the framework Automator on Mac OS X";
-+    homepage = "https://pythonhosted.org/pyobjc-framework-Automator/";
++    description = "Wrappers for the framework DeviceCheck on Mac OS X";
++    homepage = "https://pythonhosted.org/pyobjc-framework-DeviceCheck/";
 +    license = licenses.mit;
 +    platforms = platforms.darwin;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5284210107a5..a5b81864ce6b 100644
+index a5b81864ce6b..0f020d17a4fe 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5428,6 +5428,8 @@ in {
+@@ -5466,6 +5466,8 @@ in {
  
-   pyobjc-framework-ApplicationServices = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-ApplicationServices { });
+   pyobjc-framework-CoreText = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-CoreText { });
  
-+  pyobjc-framework-Automator = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-Automator { });
++  pyobjc-framework-DeviceCheck = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-DeviceCheck { });
 +
-   pyobjc-framework-AVFoundation = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-AVFoundation { });
+   pyobjc-framework-DictionaryServices = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-DictionaryServices { });
  
-   pyobjc-framework-AVKit = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-AVKit { });
+   pyobjc-framework-DiscRecording = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-DiscRecording { });
