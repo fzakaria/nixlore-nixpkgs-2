@@ -1,67 +1,79 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.email_message: remove at 0.11.0
-Date: Sun, 01 Nov 2020 17:44:30 +0000
-Message-ID: <102369.patch.411edcbd185c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.cryptokit:_1.14_=E2=86=92_1.16.1?=
+Date: Sun, 01 Nov 2020 17:44:31 +0000
+Message-ID: <102369.patch.f5614fb0e6e4@nixpkgs.nixlore.dev>
 In-Reply-To: <102369@nixpkgs.nixlore.dev>
 References: <102369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102369/commits/411edcbd185c7f3d2b3456ca02c67eb1d3fd1bb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102369/commits/f5614fb0e6e476fa62c6080ea0abe1f120e88d96
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/janestreet/default.nix      |  8 -------
- .../email-message-angstrom-0.14.patch         | 22 -------------------
- 2 files changed, 30 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/janestreet/email-message-angstrom-0.14.patch
+ .../ocaml-modules/cryptokit/default.nix       | 40 ++++++-------------
+ 1 file changed, 13 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/default.nix b/pkgs/development/ocaml-modules/janestreet/default.nix
-index 837504f9a7fe..25b498bb7da0 100644
---- a/pkgs/development/ocaml-modules/janestreet/default.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/default.nix
-@@ -529,14 +529,6 @@ rec {
-     meta.description = "Writing Emacs plugin in OCaml";
+diff --git a/pkgs/development/ocaml-modules/cryptokit/default.nix b/pkgs/development/ocaml-modules/cryptokit/default.nix
+index 69f8445e2173..272ff72d8c59 100644
+--- a/pkgs/development/ocaml-modules/cryptokit/default.nix
++++ b/pkgs/development/ocaml-modules/cryptokit/default.nix
+@@ -1,43 +1,29 @@
+-{ stdenv, fetchurl, zlib, ocaml, findlib, ocamlbuild, zarith, ncurses }:
++{ lib, buildDunePackage, fetchurl, zlib, dune-configurator, zarith, ncurses }:
+ 
+-assert stdenv.lib.versionAtLeast ocaml.version "3.12";
+-
+-let param =
+-  if stdenv.lib.versionAtLeast ocaml.version "4.02"
+-  then {
+-    version = "1.14";
+-    url = "https://github.com/xavierleroy/cryptokit/archive/release114.tar.gz";
+-    sha256 = "0wkh72idkb7dahiwyl94hhbq27cc7x9fnmxkpnbqli6wi8wd7d05";
+-    inherit zarith;
+-  } else {
+-    version = "1.10";
+-    url = "http://forge.ocamlcore.org/frs/download.php/1493/cryptokit-1.10.tar.gz";
+-    sha256 = "1k2f2ixm7jcsgrzn9lz1hm9qqgq71lk9lxy3v3cwsd8xdrj3jrnv";
+-    zarith = null;
+-  };
+-in
+-
+-stdenv.mkDerivation {
++buildDunePackage {
+   pname = "cryptokit";
+-  inherit (param) version;
++  version = "1.16.1";
++
++  useDune2 = true;
+ 
+   src = fetchurl {
+-    inherit (param) url sha256;
++    url = "https://github.com/xavierleroy/cryptokit/archive/release1161.tar.gz";
++    sha256 = "0kzqkk451m69nqi5qiwak0rd0rp5vzi613gcngsiig7dyxwka61c";
    };
  
--  email_message = janePackage {
--    pname = "email_message";
--    hash = "131jd72k4s8cdbgg6gyg7w5v8mphdlvdx4fgvh8d9a1m7kkvbxfg";
--    propagatedBuildInputs = [ async angstrom core_extended cryptokit magic-mime ounit ];
--    patches = [ ./email-message-angstrom-0.14.patch ];
--    meta.description = "E-mail message parser";
--  };
--
-   incremental_kernel = janePackage {
-     version = "0.11.1";
-     pname = "incremental_kernel";
-diff --git a/pkgs/development/ocaml-modules/janestreet/email-message-angstrom-0.14.patch b/pkgs/development/ocaml-modules/janestreet/email-message-angstrom-0.14.patch
-deleted file mode 100644
-index 624a3e5334b2..000000000000
---- a/pkgs/development/ocaml-modules/janestreet/email-message-angstrom-0.14.patch
-+++ /dev/null
-@@ -1,22 +0,0 @@
--diff --git a/email_address/src/email_address.ml b/email_address/src/email_address.ml
--index 7470273..d070465 100644
----- a/email_address/src/email_address.ml
--+++ b/email_address/src/email_address.ml
--@@ -38,7 +38,7 @@ module Stable = struct
--       let of_string ?default_domain input_str =
--         let open Core_kernel in
--         let open! Int.Replace_polymorphic_compare in
---        match Angstrom.parse_string Email_address_parser_stable_v1.email_only input_str with
--+        match Angstrom.parse_string ~consume:Prefix Email_address_parser_stable_v1.email_only input_str with
--         | Error error ->
--           Or_error.error_s [%message
--             "Failed to parse email address"
--@@ -104,7 +104,7 @@ module T = Stable.V1.With_comparator
-- include T
-- 
-- let list_of_string ?default_domain input_str =
---  match Angstrom.parse_string Email_address_parser_stable_v1.email_list_only input_str with
--+  match Angstrom.parse_string ~consume:Prefix Email_address_parser_stable_v1.email_list_only input_str with
--   | Error error ->
--     Or_error.error_s [%message
--       "Failed to parse email address(es)"
+-  buildInputs = [ ocaml findlib ocamlbuild ncurses ];
+-  propagatedBuildInputs = [ param.zarith zlib ];
++  dontConfigure = true;
+ 
+-  buildFlags = [ "setup.data" "build" ];
++  buildInputs = [ dune-configurator ncurses ];
++  propagatedBuildInputs = [ zarith zlib ];
+ 
+-  preBuild = "mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/stublibs";
++  doCheck = true;
+ 
+   meta = {
+     homepage = "http://pauillac.inria.fr/~xleroy/software.html";
+     description = "A library of cryptographic primitives for OCaml";
+-    platforms = ocaml.meta.platforms or [];
++    license = lib.licenses.lgpl2Only;
+     maintainers = [
+-      stdenv.lib.maintainers.maggesi
++      lib.maintainers.maggesi
+     ];
+   };
+ }
