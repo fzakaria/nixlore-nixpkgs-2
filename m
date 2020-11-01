@@ -1,35 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Paperwork 2.0
-Date: Sun, 01 Nov 2020 15:29:42 +0000
-Message-ID: <102235.c720106138@nixpkgs.nixlore.dev>
-In-Reply-To: <102235@nixpkgs.nixlore.dev>
-References: <102235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox{,-bin}: 80.0 -> 80.0.2
+Date: Sun, 01 Nov 2020 15:29:43 +0000
+Message-ID: <102266.c720106140@nixpkgs.nixlore.dev>
+In-Reply-To: <102266@nixpkgs.nixlore.dev>
+References: <102266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102235#issuecomment-720106138
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102266#issuecomment-720106140
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102235` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages marked as broken and skipped:
-
-- python37Packages.paperwork-backend
-- python37Packages.paperwork-shell
-- python38Packages.paperwork-backend
-- python38Packages.paperwork-shell
-
-  10 packages built:
-
-- python27Packages.fabulous
-- python27Packages.getkey
-- python37Packages.fabulous
-- python37Packages.getkey
-- python37Packages.openpaperwork-core
-- python37Packages.openpaperwork-gtk
-- python38Packages.fabulous
-- python38Packages.getkey
-- python38Packages.openpaperwork-core
-- python38Packages.openpaperwork-gtk
+It builds for me.
