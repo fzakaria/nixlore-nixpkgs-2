@@ -1,41 +1,41 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.pyobjc-framework-InputMethodKit: init at 6.2.2
-Date: Sun, 01 Nov 2020 01:36:24 +0000
-Message-ID: <102306.patch.9ed6ad7a370c@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python3Packages.pyobjc-framework-CoreHaptics: init at 6.2.2
+Date: Sun, 01 Nov 2020 01:36:25 +0000
+Message-ID: <102306.patch.15321e454b1d@nixpkgs.nixlore.dev>
 In-Reply-To: <102306@nixpkgs.nixlore.dev>
 References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/9ed6ad7a370c97e196975bac97e448deb0914650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/15321e454b1dc99669165b79bbd921f51701c3a1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 47 +++++++++++++++++++
+ .../pyobjc-framework-CoreHaptics/default.nix  | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-InputMethodKit/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyobjc-framework-CoreHaptics/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-InputMethodKit/default.nix b/pkgs/development/python-modules/pyobjc-framework-InputMethodKit/default.nix
+diff --git a/pkgs/development/python-modules/pyobjc-framework-CoreHaptics/default.nix b/pkgs/development/python-modules/pyobjc-framework-CoreHaptics/default.nix
 new file mode 100644
-index 000000000000..6092e8a6232a
+index 000000000000..23342f769252
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-InputMethodKit/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/pyobjc-framework-CoreHaptics/default.nix
+@@ -0,0 +1,49 @@
 +{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, darwin, python,
 +pyobjc-core, pyobjc-framework-Cocoa }:
 +
 +buildPythonPackage rec {
-+  pname = "pyobjc-framework-InputMethodKit";
++  pname = "pyobjc-framework-CoreHaptics";
 +  version = "6.2.2";
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0q7bk0rjx4q64srwgc3dvhr0sz7cml9hfk99cyjm63961byx7sax";
++    sha256 = "1icmvr7309dm59k0n49vyfrchslrzpl554bg0lh849cm4bmaky91";
 +  };
 +  
 +  postPatch = ''
@@ -47,9 +47,6 @@ index 000000000000..6092e8a6232a
 +  buildInputs = [
 +  ] ++ (with darwin; [
 +  ] ++ (with apple_sdk.frameworks;[
-+    Cocoa
-+    Foundation
-+    InputMethodKit
 +  ]));
 +
 +  propagatedBuildInputs = [
@@ -60,27 +57,32 @@ index 000000000000..6092e8a6232a
 +  # clang-7: error: argument unused during compilation: '-fno-strict-overflow'
 +  hardeningDisable = [ "strictoverflow" ];
 +
-+  dontUseSetuptoolsCheck = true;
-+  pythonImportcheck = [ "pyobjc-framework-InputMethodKit" ];
++  # show test names instead of just dots
++  setuptoolsCheckFlagsArray = [ "--verbosity=3" ];
++
++  preCheck = ''
++    # testConstants in PyObjCTest.test_cfsocket.TestSocket returns: Segmentation fault: 11
++    export DYLD_FRAMEWORK_PATH=/System/Library/Frameworks
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Wrappers for the framework InputMethodKit on Mac OS X";
-+    homepage = "https://pythonhosted.org/pyobjc-framework-InputMethodKit/";
++    description = "Wrappers for the framework CoreHaptics on Mac OS X";
++    homepage = "https://pythonhosted.org/pyobjc-framework-CoreHaptics/";
 +    license = licenses.mit;
 +    platforms = platforms.darwin;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a58890ebb48d..a9edc378dade 100644
+index a9edc378dade..1a680bf3de8d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5476,6 +5476,8 @@ in {
+@@ -5444,6 +5444,8 @@ in {
  
-   pyobjc-framework-ImageCaptureCore = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-ImageCaptureCore { });
+   pyobjc-framework-CoreData = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-CoreData { });
  
-+  pyobjc-framework-InputMethodKit = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-InputMethodKit { });
++  pyobjc-framework-CoreHaptics = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-CoreHaptics { });
 +
-   pyobjc-framework-Intents = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-Intents { });
+   pyobjc-framework-CoreLocation = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-CoreLocation { });
  
-   pyobjc-framework-IOSurface = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-IOSurface { });
+   pyobjc-framework-CoreMedia = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-CoreMedia { });
