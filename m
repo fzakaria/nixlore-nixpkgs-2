@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] versus: init at 1.0
-Date: Sun, 01 Nov 2020 15:11:07 +0000
-Message-ID: <102147.c720103274@nixpkgs.nixlore.dev>
-In-Reply-To: <102147@nixpkgs.nixlore.dev>
-References: <102147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] extra-container: init at 0.8
+Date: Sun, 01 Nov 2020 15:12:34 +0000
+Message-ID: <102354.rc515633764@nixpkgs.nixlore.dev>
+In-Reply-To: <102354.rc515632903@nixpkgs.nixlore.dev>
+References: <102354@nixpkgs.nixlore.dev> <102354.rc515632903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102147#issuecomment-720103274
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102354#discussion_r515633764
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102147` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/virtualization/extra-container/default.nix b/pkgs/tools/virtualization/extra-container/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "12xqa11v583ajdv51g1833rxvrndmly9h4r62wc3llm8xs6k7ais";
+> +  };
+> +
+> +  buildCommand = ''
+> +    install -D $src/extra-container $out/bin/extra-container
+> +    patchShebangs $out/bin
 
-  1 package built:
-
-- versus
+We have to copy the script file to `bin` before patching it.
