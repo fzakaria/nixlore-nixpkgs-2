@@ -1,15 +1,15 @@
-From: "caleb" <caleb@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xmlsec: fix build on macOS
-Date: Sun, 01 Nov 2020 20:05:46 +0000
-Message-ID: <101319.c720143613@nixpkgs.nixlore.dev>
-In-Reply-To: <101319@nixpkgs.nixlore.dev>
-References: <101319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] unbound refactor the unit & add systemd support
+Date: Sun, 01 Nov 2020 20:36:55 +0000
+Message-ID: <101218.c720147742@nixpkgs.nixlore.dev>
+In-Reply-To: <101218@nixpkgs.nixlore.dev>
+References: <101218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101319#issuecomment-720143613
-X-GitHub-Login: caleb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101218#issuecomment-720147742
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good idea, I've updated the patch with your suggestion.
+Rebased & started cleaning up the commit messages so the release note changes can mostly be copy & pasted from those.
