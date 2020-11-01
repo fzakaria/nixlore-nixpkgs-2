@@ -1,40 +1,40 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.pyobjc-framework-NetFS: init at 6.2.2
-Date: Sun, 01 Nov 2020 01:35:35 +0000
-Message-ID: <102306.patch.f77cf9d55678@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.pyobjc-framework-SyncServices: ini at 6.2.2
+Date: Sun, 01 Nov 2020 01:35:36 +0000
+Message-ID: <102306.patch.0f13b9830783@nixpkgs.nixlore.dev>
 In-Reply-To: <102306@nixpkgs.nixlore.dev>
 References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/f77cf9d5567845ce49fe2a9a4346d4ed40f42acf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/0f13b9830783d1774f2cc027d595f5c857a32093
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyobjc-framework-NetFS/default.nix        | 49 +++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-NetFS/default.nix
+ .../pyobjc-framework-SyncServices/default.nix | 51 +++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyobjc-framework-SyncServices/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-NetFS/default.nix b/pkgs/development/python-modules/pyobjc-framework-NetFS/default.nix
+diff --git a/pkgs/development/python-modules/pyobjc-framework-SyncServices/default.nix b/pkgs/development/python-modules/pyobjc-framework-SyncServices/default.nix
 new file mode 100644
-index 000000000000..0cbda965206c
+index 000000000000..b75eb2b59214
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-NetFS/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/pyobjc-framework-SyncServices/default.nix
+@@ -0,0 +1,51 @@
 +{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, darwin, python,
-+pyobjc-core, pyobjc-framework-Cocoa }:
++pyobjc-core, pyobjc-framework-CoreData }:
 +
 +buildPythonPackage rec {
-+  pname = "pyobjc-framework-NetFS";
++  pname = "pyobjc-framework-SyncServices";
 +  version = "6.2.2";
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "11hhlmlw87mabmgwgh3q5y9wzqf4x626cz6srh02if6agsfmyf3z";
++    sha256 = "1srxbndlmcsqw8zilsgk2b8hwjbc1qcfks6dajsrnpg9iqbr0m34";
 +  };
 +  
 +  postPatch = ''
@@ -46,11 +46,13 @@ index 000000000000..0cbda965206c
 +  buildInputs = [
 +  ] ++ (with darwin; [
 +  ] ++ (with apple_sdk.frameworks;[
++    Foundation
++    SyncServices
 +  ]));
 +
 +  propagatedBuildInputs = [
 +    pyobjc-core
-+    pyobjc-framework-Cocoa
++    pyobjc-framework-CoreData
 +  ];
 +
 +  # clang-7: error: argument unused during compilation: '-fno-strict-overflow'
@@ -65,8 +67,8 @@ index 000000000000..0cbda965206c
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Wrappers for the framework NetFS on Mac OS X";
-+    homepage = "https://pythonhosted.org/pyobjc-framework-NetFS/";
++    description = "Wrappers for the framework SyncServices on Mac OS X";
++    homepage = "https://pythonhosted.org/pyobjc-framework-SyncServices/";
 +    license = licenses.mit;
 +    platforms = platforms.darwin;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
