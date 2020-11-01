@@ -1,41 +1,17 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google_cloud_pubsub: disable tests
-Date: Sun, 01 Nov 2020 23:16:21 +0000
-Message-ID: <102403.patch.9d5b01eb5700@nixpkgs.nixlore.dev>
-In-Reply-To: <102403@nixpkgs.nixlore.dev>
-References: <102403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] ipfs: refactor {0.6, 0.7} -> 0.7
+Date: Sun, 01 Nov 2020 23:16:35 +0000
+Message-ID: <102400.c720167380@nixpkgs.nixlore.dev>
+In-Reply-To: <102400@nixpkgs.nixlore.dev>
+References: <102400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102403/commits/9d5b01eb5700c45f72c93b56e7d76a1ed2507f46
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102400#issuecomment-720167380
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tests fail due to file handle issues, then just loops
-in an invalid state until timing out on hydra
-
-https://hydra.nixos.org/build/129081889
----
- .../python-modules/google_cloud_pubsub/default.nix            | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/python-modules/google_cloud_pubsub/default.nix b/pkgs/development/python-modules/google_cloud_pubsub/default.nix
-index b1e4eae52ad2..56a956928469 100644
---- a/pkgs/development/python-modules/google_cloud_pubsub/default.nix
-+++ b/pkgs/development/python-modules/google_cloud_pubsub/default.nix
-@@ -20,10 +20,14 @@ buildPythonPackage rec {
-   checkInputs = [ pytest mock ];
-   propagatedBuildInputs = [ enum34 grpc_google_iam_v1 google_api_core ];
- 
-+  # tests don't clean up file descriptors correctly
-+  doCheck = false;
-   checkPhase = ''
-     pytest tests/unit
-   '';
- 
-+  pythonImportsCheck = [ "google.cloud.pubsub" ];
-+
-   meta = with stdenv.lib; {
-     description = "Google Cloud Pub/Sub API client library";
-     homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
+Why is my username in "Co-authored-by" and as the author of the commit? Please don't set me as the author of a change if I wasn't the one who originally made that change.
+Also, this PR basically tries to undo part of #100676, where you already asked why IPFS was split into two versions. Has anything changed to now warrant undoing that?
+@Ericson2314 Please take a look at this.
