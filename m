@@ -1,23 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Startx improvements
-Date: Sat, 31 Oct 2020 20:38:20 +0000
-Message-ID: <100774.c719985714@nixpkgs.nixlore.dev>
-In-Reply-To: <100774@nixpkgs.nixlore.dev>
-References: <100774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] [WIP] ipfs-cluster: systemd service
+Date: Sun, 01 Nov 2020 00:58:02 +0000
+Message-ID: <100871.rc515559713@nixpkgs.nixlore.dev>
+In-Reply-To: <100871.rc506998323@nixpkgs.nixlore.dev>
+References: <100871@nixpkgs.nixlore.dev> <100871.rc506998323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100774#issuecomment-719985714
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100871#discussion_r515559713
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This changes it to the default upstream Xorg logfile location. The logfile was hard-coded by us to a non-standard location because of an issue someone had in 2012 which was likely caused by Nixpkgs patching the log location to be inside the Nix store, which I also fixed.
+> diff --git a/nixos/modules/services/network-filesystems/ipfs-cluster.nix b/nixos/modules/services/network-filesystems/ipfs-cluster.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +    environment.variables.IPFS_CLUSTER_PATH = cfg.dataDir;
+> +
+> +    systemd.tmpfiles.rules =
+> +      [ "d '${cfg.dataDir}' - ${cfg.user} ${cfg.group} - -" ];
+> +
+> +    systemd.packages = [ pkgs.ipfs-cluster pkgs.coreutils ];
+> +
+> +    systemd.services.ipfs-cluster-init = {
 
-The upstream default log location for regular users is inside their home dir, /var/log will only be used when manually running X as root.
-
-I really don't think we need a tmpfiles rule for this. Xorg logs are kilobytes and are rotated automatically AFAICT. They're aren't even going to be there in most cases as you need to *manually* run X as root.     
-
-You probably don't even want them to be deleted automatically as you might want to audit them after a catastrophic failure.
-
-If you `sudo startx` for some strange reason and care about a few kilobytes in /var/log, you should just delete them manually.
+It seems like you could have a `preStart` script that just checks if the directory exists then calls the init command if not. Save the hassle of a second unit. That's sorta what `ExecStartPre` is for.
