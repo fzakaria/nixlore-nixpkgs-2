@@ -1,35 +1,44 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnu-pw-mgr: 2.4.2 -> 2.7.4
-Date: Sun, 01 Nov 2020 00:43:31 +0000
-Message-ID: <102298.patch.155896c0cdc2@nixpkgs.nixlore.dev>
-In-Reply-To: <102298@nixpkgs.nixlore.dev>
-References: <102298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: 1.10.1.645 -> 1.10.1.727
+Date: Sun, 01 Nov 2020 00:46:56 +0000
+Message-ID: <102272.c720008822@nixpkgs.nixlore.dev>
+In-Reply-To: <102272@nixpkgs.nixlore.dev>
+References: <102272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102298/commits/155896c0cdc2ee128c044eee8b74b5c6ebcf00b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102272#issuecomment-720008822
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gnu-pw-mgr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 102272` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/gnu-pw-mgr/default.nix b/pkgs/tools/security/gnu-pw-mgr/default.nix
-index de5234961d25..af6893b26e86 100644
---- a/pkgs/tools/security/gnu-pw-mgr/default.nix
-+++ b/pkgs/tools/security/gnu-pw-mgr/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnu-pw-mgr";
--  version = "2.4.2";
-+  version = "2.7.4";
-   src = fetchurl {
-     url = "https://ftp.gnu.org/gnu/gnu-pw-mgr/${pname}-${version}.tar.xz";
--    sha256 = "1yvdzc5w37qrjrkby5699ygj9bhkvgi3zk9k9jcjry1j6b7wdl17";
-+    sha256 = "0fhwvsmsqpw0vnivarfg63l8pgwqfv7d5wi6l80jpb41dj6qpjz8";
-   };
- 
-   buildInputs = [ gnulib ];
+  1 package failed to build:
+
+- lumo
+
+  1 package built:
+
+- clojure
+```
+  touch /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.target/node_dtrace_header.stamp
+  touch /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.target/node_dtrace_ustack.stamp
+  touch /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.target/node_dtrace_provider.stamp
+  touch /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.target/node_etw.stamp
+  touch /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.target/specialize_node_d.stamp
+  rm -f /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/deps/v8/gypfiles/libv8_libbase.a && ./gyp-mac-tool filter-libtool libtool  -static -o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/deps/v8/gypfiles/libv8_libbase.a /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/bits.o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/cpu.o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/debug/stack_trace.o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/division-by-constant.o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/file-utils.o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/functional.o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/ieee754.o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/logging.o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/once.o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/page-allocator.o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/platform/condition-variable.o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/platform/mutex.o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/platform/semaphore.o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/platform/time.o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/sys-info.o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/utils/random-number-generator.o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/debug/stack_trace_posix.o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/platform/platform-macos.o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/platform/platform-posix.o /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/v8_libbase/deps/v8/src/base/platform/platform-posix-time.o
+/bin/sh: ./gyp-mac-tool: /usr/bin/env: bad interpreter: Operation not permitted
+make[1]: *** [deps/v8/gypfiles/v8_libbase.host.mk:177: /private/tmp/nix-build-lumo-1.10.1.drv-0/lumo/tmp/node/11.13.0/out/Release/obj.host/deps/v8/gypfiles/libv8_libbase.a] Error 126
+make[1]: *** Waiting for unfinished jobs....
+../deps/gtest/src/gtest.cc:376:12: warning: missing field 'owner_' initializer [-Wmissing-field-initializers]
+GTEST_API_ GTEST_DEFINE_STATIC_MUTEX_(g_linked_ptr_mutex);
+           ^
+../deps/gtest/include/gtest/internal/gtest-port.h:1949:80: note: expanded from macro 'GTEST_DEFINE_STATIC_MUTEX_'
+     ::testing::internal::MutexBase mutex = { PTHREAD_MUTEX_INITIALIZER, false }
+                                                                               ^
+1 warning generated.
+rm 07fb4597d0c54d7b34e15c094b2443958eca7905.intermediate
+make: *** [Makefile:100: node] Error 2
+....> ERROR: The release executable has not been generated. This indicates a failure in the build process. There is likely additional information above.
+```
