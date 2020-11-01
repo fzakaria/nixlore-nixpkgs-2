@@ -1,45 +1,35 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "CrystalGamma" <CrystalGamma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rabbitvcs: 0.17.1 -> 0.18
-Date: Sun, 01 Nov 2020 18:54:39 +0000
-Message-ID: <102378.patch.e54e4087b45a@nixpkgs.nixlore.dev>
-In-Reply-To: <102378@nixpkgs.nixlore.dev>
-References: <102378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jsoncpp: 1.9.2 -> 1.9.4
+Date: Sun, 01 Nov 2020 18:57:27 +0000
+Message-ID: <102379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102378/commits/e54e4087b45a59bf34968599c0d046ed6f59c634
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102379
+X-GitHub-Login: CrystalGamma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also remove dependency to python2
----
- .../version-management/rabbitvcs/default.nix           | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Merges both patches previously applied. Also seems to change the path that the library is written to.
 
-diff --git a/pkgs/applications/version-management/rabbitvcs/default.nix b/pkgs/applications/version-management/rabbitvcs/default.nix
-index 2c58e15c443d..0384f9723d56 100644
---- a/pkgs/applications/version-management/rabbitvcs/default.nix
-+++ b/pkgs/applications/version-management/rabbitvcs/default.nix
-@@ -1,7 +1,8 @@
--{ fetchFromGitHub, lib, python2Packages, meld, subversion, gvfs, xdg_utils }:
--python2Packages.buildPythonApplication rec {
-+{ fetchFromGitHub, lib, python3Packages, meld, subversion, gvfs, xdg_utils, gtk3 }:
-+
-+python3Packages.buildPythonApplication rec {
-   pname = "rabbitvcs";
--  version = "0.17.1";
-+  version = "0.18";
-   namePrefix = "";
- 
-   src = fetchFromGitHub {
-@@ -11,7 +12,8 @@ python2Packages.buildPythonApplication rec {
-     sha256 = "01cr16zf3gzsci1hhfli79m34fcx5m1pvswl16rkxxn212yc9fhy";
-   };
- 
--  pythonPath = with python2Packages; [ configobj dbus-python pygobject2 pygtk simplejson pysvn dulwich tkinter gvfs xdg_utils ];
-+  buildInputs = [ gtk3 ];
-+  pythonPath = with python3Packages; [ configobj pygobject3 pysvn dulwich tkinter gvfs xdg_utils ];
- 
-   prePatch = ''
-       sed -ie 's|if sys\.argv\[1\] == "install":|if False:|' ./setup.py
+###### Motivation for this change
+
+Fixes a build failure on platforms with unsigned `char` type, which was fixed with a patch on ARM only, but is needed on ppc64le (CC @r-burns) too. Updating to latest upstream release is probably cleaner than adding another platform test to the patch.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102379
+base-commit: 8ab0db800ed8705a5da8f8afef8d07887f705cd6
