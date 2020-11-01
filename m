@@ -1,21 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.plaid-python: 6.0.0 -> 7.1.0
-Date: Sun, 01 Nov 2020 19:53:21 +0000
-Message-ID: <102368.c720142078@nixpkgs.nixlore.dev>
-In-Reply-To: <102368@nixpkgs.nixlore.dev>
-References: <102368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] libretro.mame2016: fix build with gnumake-4.3
+Date: Sun, 01 Nov 2020 20:00:07 +0000
+Message-ID: <102078.merged.1604260807@nixpkgs.nixlore.dev>
+In-Reply-To: <102078@nixpkgs.nixlore.dev>
+References: <102078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102368#issuecomment-720142078
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102078
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102368` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- python27Packages.plaid-python
-- python37Packages.plaid-python
-- python38Packages.plaid-python
+Merged into release-20.09 as 10b97bd03b6966ccb12ce2df312cad88841ca0e9.
