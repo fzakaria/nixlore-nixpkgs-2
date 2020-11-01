@@ -1,79 +1,44 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] zanshin: broken before the 20.08.2 upgrade
-Date: Sun, 01 Nov 2020 11:38:31 +0000
-Message-ID: <102347.patch.6dfa8946a7bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] kdenlive: avoid double wrapping
+Date: Sun, 01 Nov 2020 11:38:32 +0000
+Message-ID: <102347.patch.08f7826453ea@nixpkgs.nixlore.dev>
 In-Reply-To: <102347@nixpkgs.nixlore.dev>
 References: <102347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102347/commits/6dfa8946a7bd5153ff753fc27a706e9b43136151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102347/commits/08f7826453ea1c35c631cd383acc5ff95f680498
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dfd29f9d7c878ab3e2a0bc0e8d8c7a41834fd3cc)
+(cherry picked from commit 016bfce7d266ac9c8e44c776c86e8394474281a8)
 ---
- pkgs/applications/office/zanshin/default.nix | 38 ++++++++++++++------
- 1 file changed, 27 insertions(+), 11 deletions(-)
+ pkgs/applications/kde/kdenlive.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/applications/office/zanshin/default.nix b/pkgs/applications/office/zanshin/default.nix
-index fee352947a86..e3b9408ed96d 100644
---- a/pkgs/applications/office/zanshin/default.nix
-+++ b/pkgs/applications/office/zanshin/default.nix
-@@ -1,10 +1,18 @@
--{
--  mkDerivation, lib,
--  fetchurl,
--  extra-cmake-modules,
--  qtbase, boost,
--  akonadi-calendar, akonadi-notes, akonadi-search, kidentitymanagement, kontactinterface, kldap,
--  krunner, kwallet, kcalendarcore
-+{ mkDerivation
-+, lib
-+, fetchurl
-+, extra-cmake-modules
-+, qtbase
-+, boost
-+, akonadi-calendar
-+, akonadi-notes
-+, akonadi-search
-+, kidentitymanagement
-+, kontactinterface
-+, kldap
-+, krunner
-+, kwallet
-+, kcalendarcore
- }:
- 
- mkDerivation rec {
-@@ -21,17 +29,25 @@ mkDerivation rec {
+diff --git a/pkgs/applications/kde/kdenlive.nix b/pkgs/applications/kde/kdenlive.nix
+index 795ba87ad5b5..8be6ef88e64a 100644
+--- a/pkgs/applications/kde/kdenlive.nix
++++ b/pkgs/applications/kde/kdenlive.nix
+@@ -84,12 +84,20 @@ mkDerivation {
+       sed -i CMakeLists.txt -e '/find_package(Qt5 REQUIRED/ s|)| Concurrent)|'
+       substituteAllInPlace src/kdenlivesettings.kcfg
+     '';
++
++  dontWrapGApps = true;
++
+   # Frei0r path needs to be set too or Kdenlive will complain. See:
+   # https://github.com/NixOS/nixpkgs/issues/83885
+   # https://github.com/NixOS/nixpkgs/issues/29614#issuecomment-488849325
+   qtWrapperArgs = [
+     "--set FREI0R_PATH ${frei0r}/lib/frei0r-1"
    ];
- 
-   buildInputs = [
--    qtbase boost
--    akonadi-calendar akonadi-notes akonadi-search kidentitymanagement kontactinterface kldap
--    krunner kwallet kcalendarcore
-+    qtbase
-+    boost
-+    akonadi-calendar
-+    akonadi-notes
-+    akonadi-search
-+    kidentitymanagement
-+    kontactinterface
-+    kldap
-+    krunner
-+    kwallet
-+    kcalendarcore
-   ];
- 
-   meta = with lib; {
--    broken = true;
-     description = "A powerful yet simple application to manage your day to day actions, getting your mind like water";
-     homepage = "https://zanshin.kde.org/";
-     maintainers = with maintainers; [ zraexy ];
-     platforms = platforms.linux;
-     license = licenses.gpl2Plus;
-+    broken = true;
++
++  preFixup = ''
++    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
+   meta = {
+     license = with lib.licenses; [ gpl2Plus ];
    };
- }
