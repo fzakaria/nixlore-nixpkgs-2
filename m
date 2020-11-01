@@ -1,40 +1,40 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python3Packages.pyobjc-framework-VideoToolbox: init at 6.2.2
-Date: Sun, 01 Nov 2020 01:35:30 +0000
-Message-ID: <102306.patch.d7df066fb36b@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python3Packages.pyobjc-framework-WebKit: init at 6.2.2
+Date: Sun, 01 Nov 2020 01:35:31 +0000
+Message-ID: <102306.patch.511caee994a1@nixpkgs.nixlore.dev>
 In-Reply-To: <102306@nixpkgs.nixlore.dev>
 References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/d7df066fb36bd28faf338b2b4e073c836be89350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/511caee994a15dd8ea2ad0807c01d4d444c1f45f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyobjc-framework-VideoToolbox/default.nix | 53 +++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-VideoToolbox/default.nix
+ .../pyobjc-framework-WebKit/default.nix       | 50 +++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyobjc-framework-WebKit/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-VideoToolbox/default.nix b/pkgs/development/python-modules/pyobjc-framework-VideoToolbox/default.nix
+diff --git a/pkgs/development/python-modules/pyobjc-framework-WebKit/default.nix b/pkgs/development/python-modules/pyobjc-framework-WebKit/default.nix
 new file mode 100644
-index 000000000000..6bdc49e40a8a
+index 000000000000..94bc87f850fd
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-VideoToolbox/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/pyobjc-framework-WebKit/default.nix
+@@ -0,0 +1,50 @@
 +{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, darwin, python,
-+pyobjc-core, pyobjc-framework-Cocoa, pyobjc-framework-CoreMedia, pyobjc-framework-Quartz }:
++pyobjc-core, pyobjc-framework-Cocoa }:
 +
 +buildPythonPackage rec {
-+  pname = "pyobjc-framework-VideoToolbox";
++  pname = "pyobjc-framework-WebKit";
 +  version = "6.2.2";
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "11jyz43c8ciylbrznzg3lz18am8vyxywhd1bi0w2x34y7zygqq5f";
++    sha256 = "1awdv8jps16681b83vsy48m1yaljzrsxyxmxfv3jjbkdrsd41sc7";
 +  };
 +  
 +  postPatch = ''
@@ -46,15 +46,12 @@ index 000000000000..6bdc49e40a8a
 +  buildInputs = [
 +  ] ++ (with darwin; [
 +  ] ++ (with apple_sdk.frameworks;[
-+    Foundation
-+    VideoToolbox
++    WebKit
 +  ]));
 +
 +  propagatedBuildInputs = [
 +    pyobjc-core
 +    pyobjc-framework-Cocoa
-+    pyobjc-framework-CoreMedia
-+    pyobjc-framework-Quartz
 +  ];
 +
 +  # clang-7: error: argument unused during compilation: '-fno-strict-overflow'
@@ -69,8 +66,8 @@ index 000000000000..6bdc49e40a8a
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Wrappers for the framework VideoToolbox on Mac OS X";
-+    homepage = "https://pythonhosted.org/pyobjc-framework-VideoToolbox/";
++    description = "Wrappers for the framework WebKit on Mac OS X";
++    homepage = "https://pythonhosted.org/pyobjc-framework-WebKit/";
 +    license = licenses.mit;
 +    platforms = platforms.darwin;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
