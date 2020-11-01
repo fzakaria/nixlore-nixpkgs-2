@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] retroarch: fix build on Darwin
-Date: Sun, 01 Nov 2020 18:30:54 +0000
-Message-ID: <102230.c720131919@nixpkgs.nixlore.dev>
-In-Reply-To: <102230@nixpkgs.nixlore.dev>
-References: <102230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-20.09] openldap: add patch to fix unauthenticated nullptr dereference in slapd
+Date: Sun, 01 Nov 2020 18:32:29 +0000
+Message-ID: <102370.merged.1604255549@nixpkgs.nixlore.dev>
+In-Reply-To: <102370@nixpkgs.nixlore.dev>
+References: <102370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102230#issuecomment-720131919
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102370
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[libretro.mame2016.txt](https://github.com/NixOS/nixpkgs/files/5471509/libretro.mame2016.txt)
+Merged into staging-20.09 as 03a29f61f59e7f1123eab742cec56a9e75565e77.
