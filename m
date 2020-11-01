@@ -1,33 +1,72 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "Felix Tenley" <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/cfdyndns: add apikeyFile option
-Date: Sun, 01 Nov 2020 18:35:40 +0000
-Message-ID: <102376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/cfdyndns: add apikeyFile option
+Date: Sun, 01 Nov 2020 18:35:41 +0000
+Message-ID: <102376.patch.a33290b1a85b@nixpkgs.nixlore.dev>
+In-Reply-To: <102376@nixpkgs.nixlore.dev>
+References: <102376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102376/commits/a33290b1a85b428cb33f3c5cdaee6fff7c7e2458
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Making it possible to specify cfdyndns api key by referencing a file.
-See #24288.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+nixos/cfdyndns: remove apikey option
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102376
-base-commit: 24c8927c4a80db656c535893b65eb75e8cf0fcf0
+ nixos/modules/services/misc/cfdyndns.nix | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/misc/cfdyndns.nix b/nixos/modules/services/misc/cfdyndns.nix
+index dcf416022734..15af1f50da1d 100644
+--- a/nixos/modules/services/misc/cfdyndns.nix
++++ b/nixos/modules/services/misc/cfdyndns.nix
+@@ -6,6 +6,12 @@ let
+   cfg = config.services.cfdyndns;
+ in
+ {
++  imports = [
++    (mkRemovedOptionModule
++      [ "services" "cfdyndns" "apikey" ]
++      "Use services.cfdyndns.apikeyFile instead.")
++  ];
++
+   options = {
+     services.cfdyndns = {
+       enable = mkEnableOption "Cloudflare Dynamic DNS Client";
+@@ -17,10 +23,12 @@ in
+         '';
+       };
+ 
+-      apikey = mkOption {
+-        type = types.str;
++      apikeyFile = mkOption {
++        default = null;
++        type = types.nullOr types.str;
+         description = ''
+-          The API Key to use to authenticate to CloudFlare.
++          The path to a file containing the API Key
++          used to authenticate with CloudFlare.
+         '';
+       };
+ 
+@@ -45,13 +53,17 @@ in
+         Type = "simple";
+         User = config.ids.uids.cfdyndns;
+         Group = config.ids.gids.cfdyndns;
+-        ExecStart = "/bin/sh -c '${pkgs.cfdyndns}/bin/cfdyndns'";
+       };
+       environment = {
+         CLOUDFLARE_EMAIL="${cfg.email}";
+-        CLOUDFLARE_APIKEY="${cfg.apikey}";
+         CLOUDFLARE_RECORDS="${concatStringsSep "," cfg.records}";
+       };
++      script = ''
++        ${optionalString (cfg.apikeyFile != null) ''
++          export CLOUDFLARE_APIKEY="$(cat ${escapeShellArg cfg.apikeyFile})"
++        ''}
++        ${pkgs.cfdyndns}/bin/cfdyndns
++      '';
+     };
+ 
+     users.users = {
