@@ -1,37 +1,19 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openjdk: 1.8.0_265 -> 1.8.0_272
-Date: Sun, 01 Nov 2020 16:03:10 +0000
-Message-ID: <102360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] digikam: fix double wrapping
+Date: Sun, 01 Nov 2020 16:03:11 +0000
+Message-ID: <102351.c720110966@nixpkgs.nixlore.dev>
+In-Reply-To: <102351@nixpkgs.nixlore.dev>
+References: <102351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102360
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102351#issuecomment-720110966
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Result of `nixpkgs-review pr 102351` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-###### Things done
+  1 package failed to build:
 
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-```
-sh-4.4# result/bin/java -version
-openjdk version "1.8.0_272"
-OpenJDK Runtime Environment (build 1.8.0_272-b10)
-OpenJDK 64-Bit Server VM (build 25.272-b10, mixed mode)
-```
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/102360
-base-commit: 878bfaa6bf44a5a71d05dfccfdebb90ac42c8c65
+- digikam
