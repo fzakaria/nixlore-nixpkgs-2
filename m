@@ -1,18 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add fetcher: fetchFromSourcehut
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_setuptoolsCheckPhase:_allow_providing_arguments?= =?utf-8?q?_via_setuptoolsCheckFl=E2=80=A6?=
 Date: Sun, 01 Nov 2020 13:08:58 +0000
-Message-ID: <102225.c720085459@nixpkgs.nixlore.dev>
-In-Reply-To: <102225@nixpkgs.nixlore.dev>
-References: <102225@nixpkgs.nixlore.dev>
+Message-ID: <102348.r521223137@nixpkgs.nixlore.dev>
+In-Reply-To: <102348@nixpkgs.nixlore.dev>
+References: <102348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102225#issuecomment-720085459
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102348#pullrequestreview-521223137
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wouldn't it be easer to use one attribute for users and one for groups?
+Approved.
 
-Might be a better option, although it would make the code more complicated. And also it might end up more confusing if people read the code of the `fetchFromSourceHut` function.
-A flag is less complex to understand and adds little overhead IMO.
+Reviewed-by: dasJ <dasJ@users.noreply.github.com>
