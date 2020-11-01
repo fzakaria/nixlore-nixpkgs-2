@@ -1,33 +1,36 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pidgin: 2.13.0 -> 2.14.1
-Date: Sun, 01 Nov 2020 05:11:20 +0000
-Message-ID: <102318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pidgin: 2.13.0 -> 2.14.1
+Date: Sun, 01 Nov 2020 05:11:21 +0000
+Message-ID: <102318.patch.6ddfc34b0bfd@nixpkgs.nixlore.dev>
+In-Reply-To: <102318@nixpkgs.nixlore.dev>
+References: <102318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102318/commits/6ddfc34b0bfde6e013a3acca7b0ba6a0ec69c75e
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes #95296
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102318
-base-commit: 26d3fbf21563c52f124551eb60dec5ea17ade8fa
+ .../networking/instant-messengers/pidgin/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
+index a269eead708a..4ec8ee8d822f 100644
+--- a/pkgs/applications/networking/instant-messengers/pidgin/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pidgin/default.nix
+@@ -16,11 +16,11 @@
+ let unwrapped = stdenv.mkDerivation rec {
+   pname = "pidgin";
+   majorVersion = "2";
+-  version = "${majorVersion}.13.0";
++  version = "${majorVersion}.14.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/pidgin/${pname}-${version}.tar.bz2";
+-    sha256 = "13vdqj70315p9rzgnbxjp9c51mdzf1l4jg1kvnylc4bidw61air7";
++    sha256 = "10070r8jp1m3cs8rjrn38rksi4h8yjj9pqncdbjdj5qian6y2cpi";
+   };
+ 
+   inherit nss ncurses;
