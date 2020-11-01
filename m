@@ -1,42 +1,15 @@
-From: "Benjamin Asbach" <asbachb@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openjdk: 11.0.8 -> 11.0.9
-Date: Sun, 01 Nov 2020 00:01:53 +0000
-Message-ID: <102293.patch.e65953742b43@nixpkgs.nixlore.dev>
-In-Reply-To: <102293@nixpkgs.nixlore.dev>
-References: <102293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autogen: make reproducible
+Date: Sun, 01 Nov 2020 00:04:53 +0000
+Message-ID: <102280.c720004519@nixpkgs.nixlore.dev>
+In-Reply-To: <102280@nixpkgs.nixlore.dev>
+References: <102280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102293/commits/e65953742b43433e1adc227dbbf9003f2fa2bd2b
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102280#issuecomment-720004519
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/11.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/compilers/openjdk/11.nix b/pkgs/development/compilers/openjdk/11.nix
-index 30b56ecba11c..92320f5eac04 100644
---- a/pkgs/development/compilers/openjdk/11.nix
-+++ b/pkgs/development/compilers/openjdk/11.nix
-@@ -11,8 +11,8 @@
- let
-   major = "11";
-   minor = "0";
--  update = "8";
--  build = "10";
-+  update = "9";
-+  build = "11";
- 
-   openjdk = stdenv.mkDerivation rec {
-     pname = "openjdk" + lib.optionalString headless "-headless";
-@@ -20,7 +20,7 @@ let
- 
-     src = fetchurl {
-       url = "http://hg.openjdk.java.net/jdk-updates/jdk${major}u/archive/jdk-${version}.tar.gz";
--      sha256 = "1sdncn1bk4h8xxfnmrl1125maqy6mc0v0y1dyifwsa04wasj9hbz";
-+      sha256 = "fc2ee2ee5822f2440e66114c8fa76888fea7ddd351282940c222d34b5f871858";
-     };
- 
-     nativeBuildInputs = [ pkgconfig autoconf ];
+I guess that means #66552 can be closed now? @delroth
