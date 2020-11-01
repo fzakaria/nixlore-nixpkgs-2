@@ -1,33 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add fetcher: fetchFromSourcehut
-Date: Sun, 01 Nov 2020 12:49:34 +0000
-Message-ID: <102225.c720083199@nixpkgs.nixlore.dev>
-In-Reply-To: <102225@nixpkgs.nixlore.dev>
-References: <102225@nixpkgs.nixlore.dev>
+Subject: Re: TeXstudio segfaults at startup
+Date: Sun, 01 Nov 2020 12:54:07 +0000
+Message-ID: <102166.c720083697@nixpkgs.nixlore.dev>
+In-Reply-To: <102166@nixpkgs.nixlore.dev>
+References: <102166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102225#issuecomment-720083199
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102166#issuecomment-720083697
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wouldn't it be easer to use one attribute for users and one for groups?
-
-```nix
-src = fetchFromSourcehut {
-  user = "sourcehut";
-  repo = "core.sr.ht";
-  rev = ...;
-  sha256 = ...;
-};
+> Can't run, I'm using master with flakes.
 ```
-
-```nix
-src = fetchFromSourcehut {
-  group = "sourcehuters";
-  repo = "core.sr.ht";
-  rev = ...;
-  sha256 = ...;
-};
+$ nix flake info nixpkgs
 ```
+from the folder containing your flake.
