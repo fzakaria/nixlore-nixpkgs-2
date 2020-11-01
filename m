@@ -1,17 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "harendra-kumar" <harendra-kumar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2020-09-20 -> 2020.11.01.1
-Date: Sun, 01 Nov 2020 17:47:42 +0000
-Message-ID: <102366.c720125500@nixpkgs.nixlore.dev>
-In-Reply-To: <102366@nixpkgs.nixlore.dev>
-References: <102366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add benchmark support in shellFor
+Date: Sun, 01 Nov 2020 17:48:54 +0000
+Message-ID: <102323.c720125659@nixpkgs.nixlore.dev>
+In-Reply-To: <102323@nixpkgs.nixlore.dev>
+References: <102323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102366#issuecomment-720125500
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102323#issuecomment-720125659
+X-GitHub-Login: harendra-kumar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we know if the source is credible? Is this one of the old maintainers?
-
-The download link was and is from https://yt-dl.org, so it should be fine.
+@cdepillabout yes, I have been using it for a while to create a nix-shell for [streamly](https://github.com/composewell/streamly) for running the benchmarks, see [this PR](https://github.com/composewell/streamly/pull/710/files) for the nix expression in use. My initial solution was more complex, but I gave it some soak time and it emerged to be simpler.
