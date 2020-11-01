@@ -1,33 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tectonic: 0.2.0 -> 0.3.0
-Date: Sun, 01 Nov 2020 19:13:19 +0000
-Message-ID: <102382.rc515659866@nixpkgs.nixlore.dev>
-In-Reply-To: <102382.patch.488251496048@nixpkgs.nixlore.dev>
-References: <102382@nixpkgs.nixlore.dev> <102382.patch.488251496048@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/20] Update Haskell package set (plus other fixes)
+Date: Sun, 01 Nov 2020 19:15:55 +0000
+Message-ID: <102383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102382#discussion_r515659866
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102383
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tectonic/default.nix b/pkgs/tools/typesetting/tectonic/default.nix
-> @@ -3,16 +3,16 @@
-> [...]
->      repo = "tectonic";
->      rev = "tectonic@${version}";
-> -    sha256 = "+kHp5qy0lzT5sLoxC1tlW6oaKZ11vQF+30zW0wXlQBU=";
-> +    sha256 = "yJzfymA4elyyeVR8FzTJe8wgs+vm3RWwcOh7IlmBYPE=";
->    };
->  
-> -  cargoSha256 = "bsuNHqr/8OTG3LXd+PYPKsXEBpbcwxP4A7SEqLYNKU0=";
-> +  cargoSha256 = "7zqr54H6GemiM/xuHOH6+s669IG2orj1neoqAH+wnV4=";
+This PR is test-built by Hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll fix up the remaining errors and merge it on Friday, 2020-11-06 20:00 +02:00. You can watch this live on Twitch at https://www.twitch.tv/peti343. In addition to the chat features offered by Twitch, there is also a voice conference at https://discord.gg/YTEa3XR that viewers can use to chat with me and with each other.
 
-would you mind also installing the desktop entry?
-```nix
-  postInstall = stdenv.lib.optionalString stdenv.isLinux ''
-    install -D dist/appimage/tectonic.desktop -t $out/share/applications/
-    install -D dist/appimage/tectonic.svg -t $out/share/icons/hicolor/scalable/apps/
-  '';
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102383
+base-commit: be459ef9ff5bb8eb1d0418f2bdf625afb814c8cf
