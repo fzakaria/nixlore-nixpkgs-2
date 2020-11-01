@@ -1,27 +1,19 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: mutually exclusive services; application to acme
-Date: Sun, 01 Nov 2020 19:49:56 +0000
-Message-ID: <102387.rc515663875@nixpkgs.nixlore.dev>
-In-Reply-To: <102387.patch.0216cac58022@nixpkgs.nixlore.dev>
-References: <102387@nixpkgs.nixlore.dev> <102387.patch.0216cac58022@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.cryptokit:_1.14_=E2=86=92_1.16.1?=
+Date: Sun, 01 Nov 2020 19:50:51 +0000
+Message-ID: <102369.c720141770@nixpkgs.nixlore.dev>
+In-Reply-To: <102369@nixpkgs.nixlore.dev>
+References: <102369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102387#discussion_r515663875
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102369#issuecomment-720141770
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -834,6 +834,16 @@ in
->        '';
->      };
->  
-> +    systemd.mutex = mkOption {
-> +      type = types.attrsOf (types.listOf (types.strMatching ".*\\.service"));
-> +      default = {};
-> +      example = { maintenace = [ "btrfs-balance.service" "btrfs-scrub.service" ]; };
+Result of `nixpkgs-review pr 102369` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-      example = { maintenance = [ "btrfs-balance.service" "btrfs-scrub.service" ]; };
-```
+  1 package built:
+
+- opa
