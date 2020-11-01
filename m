@@ -1,26 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upterm: init at 0.4.6
-Date: Sun, 01 Nov 2020 00:30:22 +0000
-Message-ID: <102276.c720007155@nixpkgs.nixlore.dev>
-In-Reply-To: <102276@nixpkgs.nixlore.dev>
-References: <102276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrony: 3.5.1 -> 4.0
+Date: Sun, 01 Nov 2020 00:31:34 +0000
+Message-ID: <102185.r521182652@nixpkgs.nixlore.dev>
+In-Reply-To: <102185@nixpkgs.nixlore.dev>
+References: <102185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102276#issuecomment-720007155
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102185#pullrequestreview-521182652
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102276` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
-
-- upterm
-```
-PASS
-ok      github.com/owenthereal/upterm/cmd/upterm/command        0.016s
-time="2020-11-01T00:05:18Z" level=fatal msg="listen tcp 127.0.0.1:0: bind: operation not permitted"
-FAIL    github.com/owenthereal/upterm/ftests    0.015s
-FAIL
-```
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
