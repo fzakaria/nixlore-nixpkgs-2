@@ -1,17 +1,32 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] ipfs: refactor {0.6, 0.7} -> 0.7
-Date: Sun, 01 Nov 2020 23:16:35 +0000
-Message-ID: <102400.c720167380@nixpkgs.nixlore.dev>
-In-Reply-To: <102400@nixpkgs.nixlore.dev>
-References: <102400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] rocksdb: 6.10.2 -> 6.12.7
+Date: Sun, 01 Nov 2020 23:24:26 +0000
+Message-ID: <102401.c720168478@nixpkgs.nixlore.dev>
+In-Reply-To: <102401@nixpkgs.nixlore.dev>
+References: <102401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102400#issuecomment-720167380
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102401#issuecomment-720168478
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is my username in "Co-authored-by" and as the author of the commit? Please don't set me as the author of a change if I wasn't the one who originally made that change.
-Also, this PR basically tries to undo part of #100676, where you already asked why IPFS was split into two versions. Has anything changed to now warrant undoing that?
-@Ericson2314 Please take a look at this.
+Result of `nixpkgs-review pr 102401` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- bareos
+
+  10 packages built:
+
+- blockbook
+- ceph (ceph-dev)
+- ceph-client
+- haskellPackages.rocksdb-haskell
+- haskellPackages.rocksdb-haskell-jprupp
+- libceph
+- rocksdb
+- rocksdb_lite
+- sambaFull (samba4Full)
+- sortmerna
