@@ -1,41 +1,42 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python3Packages.pyobjc-framework-NotificationCenter: init at 6.2.2
-Date: Sun, 01 Nov 2020 01:35:47 +0000
-Message-ID: <102306.patch.f0ff27145808@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python3Packages.pyobjc-framework-Speech: init at 6.2.2
+Date: Sun, 01 Nov 2020 01:35:48 +0000
+Message-ID: <102306.patch.71bf07cae1ea@nixpkgs.nixlore.dev>
 In-Reply-To: <102306@nixpkgs.nixlore.dev>
 References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/f0ff271458089cd64cdd810e97da632236b875a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/71bf07cae1eaf5a3f5643674d58fb196e3fe4b2f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 46 +++++++++++++++++++
+ .../pyobjc-framework-Speech/default.nix       | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-NotificationCenter/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyobjc-framework-Speech/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-NotificationCenter/default.nix b/pkgs/development/python-modules/pyobjc-framework-NotificationCenter/default.nix
+diff --git a/pkgs/development/python-modules/pyobjc-framework-Speech/default.nix b/pkgs/development/python-modules/pyobjc-framework-Speech/default.nix
 new file mode 100644
-index 000000000000..c7353349c7e4
+index 000000000000..528a88b9f82a
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-NotificationCenter/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/pyobjc-framework-Speech/default.nix
+@@ -0,0 +1,51 @@
 +{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, darwin, python,
-+pyobjc-core, pyobjc-framework-Cocoa }:
++pyobjc-core }:
 +
 +buildPythonPackage rec {
-+  pname = "pyobjc-framework-NotificationCenter";
++  pname = "pyobjc-framework-Speech";
 +  version = "6.2.2";
 +
-+  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.6" ||
++    (stdenv.lib.versionOlder "${darwin.apple_sdk.sdk.version}" "10.13") && throw "${pname}: requires apple_sdk.sdk 10.13";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1885183c39i81gw64zz4fgjr4q3nmhb3770l9ra2dwcjnq9iw93r";
++    sha256 = "1napk9zq62jqzwkaj6rkcml0dhk4vp5g3nwhd7rdnmkbi4k2gwvg";
 +  };
 +  
 +  postPatch = ''
@@ -48,38 +49,42 @@ index 000000000000..c7353349c7e4
 +  ] ++ (with darwin; [
 +  ] ++ (with apple_sdk.frameworks;[
 +    Foundation
-+    NotificationCenter
++    Speech
 +  ]));
 +
 +  propagatedBuildInputs = [
 +    pyobjc-core
-+    pyobjc-framework-Cocoa
 +  ];
 +
 +  # clang-7: error: argument unused during compilation: '-fno-strict-overflow'
 +  hardeningDisable = [ "strictoverflow" ];
 +
-+  dontUseSetuptoolsCheck = true;
-+  pythonImportcheck = [ "pyobjc-framework-NotificationCenter" ];
++  # show test names instead of just dots
++  setuptoolsCheckFlagsArray = [ "--verbosity=3" ];
++
++  preCheck = ''
++    # testConstants in PyObjCTest.test_cfsocket.TestSocket returns: Segmentation fault: 11
++    export DYLD_FRAMEWORK_PATH=/System/Library/Frameworks
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Wrappers for the framework NotificationCenter on Mac OS X";
-+    homepage = "https://pythonhosted.org/pyobjc-framework-NotificationCenter/";
++    description = "Wrappers for the framework Speech on Mac OS X";
++    homepage = "https://pythonhosted.org/pyobjc-framework-Speech/";
 +    license = licenses.mit;
 +    platforms = platforms.darwin;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8c5c08664051..c80d21af3869 100644
+index c80d21af3869..660d30dfeecc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5452,6 +5452,8 @@ in {
+@@ -5460,6 +5460,8 @@ in {
  
-   pyobjc-framework-NetFS = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-NetFS { });
+   pyobjc-framework-ServiceManagement = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-ServiceManagement { });
  
-+  pyobjc-framework-NotificationCenter = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-NotificationCenter { });
++  pyobjc-framework-Speech = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-Speech { });
 +
-   pyobjc-framework-Quartz = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-Quartz { });
+   pyobjc-framework-SyncServices = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-SyncServices { });
  
-   pyobjc-framework-SearchKit = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-SearchKit { });
+   pyobjc-framework-SystemExtensions = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-SystemExtensions { });
