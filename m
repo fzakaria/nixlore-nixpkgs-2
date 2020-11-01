@@ -1,38 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Refactor rabbitvcs
-Date: Sun, 01 Nov 2020 19:52:24 +0000
-Message-ID: <102378.rc515664141@nixpkgs.nixlore.dev>
-In-Reply-To: <102378.rc515663637@nixpkgs.nixlore.dev>
-References: <102378@nixpkgs.nixlore.dev> <102378.rc515663637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.plaid-python: 6.0.0 -> 7.1.0
+Date: Sun, 01 Nov 2020 19:53:21 +0000
+Message-ID: <102368.c720142078@nixpkgs.nixlore.dev>
+In-Reply-To: <102368@nixpkgs.nixlore.dev>
+References: <102368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102378#discussion_r515664141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102368#issuecomment-720142078
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycxx/default.nix b/pkgs/development/python-modules/pycxx/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    sha256 = "MUMU+/qsm92WENYFxfjQsSuR8/nE/asYG8HgIbaAaz0=";
-> +  };
-> +
-> +  outputs = [ "out" "dev" ];
-> +
-> +  postInstall = ''
-> +    mkdir -p $dev/include
-> +    mv $out/include/python3.8/CXX/ $dev/include/CXX/
+Result of `nixpkgs-review pr 102368` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-error for Python 3.7 confirms that.
+  3 packages built:
 
-```
-installing
-Executing pipInstallPhase
-/private/tmp/nix-build-python3.7-pycxx-7.1.4.drv-0/pycxx-7.1.4/dist /private/tmp/nix-build-python3.7-pycxx-7.1.4.drv-0/pycxx-7.1.4
-Processing ./CXX-7.1.4-py3-none-any.whl
-Installing collected packages: CXX
-Successfully installed CXX-7.1.4
-/private/tmp/nix-build-python3.7-pycxx-7.1.4.drv-0/pycxx-7.1.4
-mv: cannot stat '/nix/store/krrqnnrw5zx4s6q1yg1dh0s4s1q8wgnq-python3.7-pycxx-7.1.4/include/python3.8/CXX/': No such file or directory
-```
+- python27Packages.plaid-python
+- python37Packages.plaid-python
+- python38Packages.plaid-python
