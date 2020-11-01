@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fortune-mod: 2.10.0 -> 3.2.0
-Date: Sat, 31 Oct 2020 23:57:44 +0000
-Message-ID: <102027.c720003748@nixpkgs.nixlore.dev>
-In-Reply-To: <102027@nixpkgs.nixlore.dev>
-References: <102027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2020.10.0 -> 2020.10.2
+Date: Sun, 01 Nov 2020 00:21:34 +0000
+Message-ID: <102030.r521182068@nixpkgs.nixlore.dev>
+In-Reply-To: <102030@nixpkgs.nixlore.dev>
+References: <102030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102027#issuecomment-720003748
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102030#pullrequestreview-521182068
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/353
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
