@@ -1,33 +1,92 @@
-From: "xy2i" <xy2i@users.noreply.github.com>
+From: "xy2_" <me@xy2.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] simplescreenrecorder: 0.3.11 -> 0.4.2
-Date: Sun, 01 Nov 2020 16:34:38 +0000
-Message-ID: <102362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] simplescreenrecorder: 0.3.11 -> 0.4.2
+Date: Sun, 01 Nov 2020 16:34:39 +0000
+Message-ID: <102362.patch.a9cc7a9b9ea5@nixpkgs.nixlore.dev>
+In-Reply-To: <102362@nixpkgs.nixlore.dev>
+References: <102362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102362/commits/a9cc7a9b9ea592664aac43c1bbad3631df49800c
 X-GitHub-Login: xy2i
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/MaartenBaert/ssr/releases/tag/0.4.2
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102362
-base-commit: 546ef7afd7fc9a78f2eb3164d0815ce892b73fb9
+ .../video/simplescreenrecorder/default.nix    | 10 ++++----
+ .../simplescreenrecorder/fix-paths.patch      | 23 ++++++++++---------
+ 2 files changed, 17 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/video/simplescreenrecorder/default.nix b/pkgs/applications/video/simplescreenrecorder/default.nix
+index 7176f5e2f09c..c7abbb8f5e0b 100644
+--- a/pkgs/applications/video/simplescreenrecorder/default.nix
++++ b/pkgs/applications/video/simplescreenrecorder/default.nix
+@@ -1,14 +1,14 @@
+-{ stdenv, mkDerivation, fetchurl, alsaLib, ffmpeg_3, libjack2, libX11, libXext, qtx11extras
++{ stdenv, mkDerivation, fetchurl, alsaLib, ffmpeg_3, libjack2, libX11, libXext, libXinerama, qtx11extras
+ , libXfixes, libGLU, libGL, pkgconfig, libpulseaudio, qtbase, cmake, ninja
+ }:
+ 
+ mkDerivation rec {
+   pname = "simplescreenrecorder";
+-  version = "0.3.11";
++  version = "0.4.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/MaartenBaert/ssr/archive/${version}.tar.gz";
+-    sha256 = "0l6irdadqpajvv0dj3ngs1231n559l0y1pykhs2h7526qm4w7xal";
++    sha256 = "04953d45kgg86a7146iscmlwrkc9w9aiqgz4jgm05x63qxwlknm6";
+   };
+ 
+   cmakeFlags = [ "-DWITH_QT5=TRUE" ];
+@@ -25,8 +25,8 @@ mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkgconfig cmake ninja ];
+   buildInputs = [
+-    alsaLib ffmpeg_3 libjack2 libX11 libXext libXfixes libGLU libGL
+-    libpulseaudio qtbase qtx11extras
++    alsaLib ffmpeg_3 libjack2 libX11 libXext libXinerama libXfixes libGLU
++    libGL libpulseaudio qtbase qtx11extras
+   ];
+ 
+   meta = with stdenv.lib; {
+diff --git a/pkgs/applications/video/simplescreenrecorder/fix-paths.patch b/pkgs/applications/video/simplescreenrecorder/fix-paths.patch
+index ba02240ce1f2..4a6182363c16 100644
+--- a/pkgs/applications/video/simplescreenrecorder/fix-paths.patch
++++ b/pkgs/applications/video/simplescreenrecorder/fix-paths.patch
+@@ -12,10 +12,19 @@ index 48be48d..5038d4c 100755
+ -LD_PRELOAD="$LD_PRELOAD:libssr-glinject.so" "$@"
+ +LD_PRELOAD="$LD_PRELOAD:@out@/lib/libssr-glinject.so" "$@"
+ diff --git a/src/AV/Input/GLInjectInput.cpp b/src/AV/Input/GLInjectInput.cpp
+-index 6b378f8..cbcf82b 100644
++index 352f586..9828491 100644
+ --- a/src/AV/Input/GLInjectInput.cpp
+ +++ b/src/AV/Input/GLInjectInput.cpp
+-@@ -96,7 +96,7 @@ void GLInjectInput::SetCapturing(bool capturing) {
++@@ -113,7 +113,7 @@ bool ExecuteDetached(const char* command, const char* working_directory) {
++ 
++ 			// try to execute command
++ 			do {
++-				res = execl("/bin/sh", "/bin/sh", "-c", command, (char*) NULL);
+++				res = execl("@sh@", "@sh@", "-c", command, (char*) NULL);
++ 			} while(res == -1 and errno == EINTR);
++ 
++ 			// failed, send feedback
++@@ -207,7 +207,7 @@ void GLInjectInput::SetCapturing(bool capturing) {
+  bool GLInjectInput::LaunchApplication(const QString& channel, bool relax_permissions, const QString& command, const QString& working_directory) {
+  
+  	// prepare command
+@@ -24,12 +33,4 @@ index 6b378f8..cbcf82b 100644
+  	full_command += "SSR_CHANNEL=\"" + ShellEscape(channel) + "\" ";
+  	if(relax_permissions)
+  		full_command += "SSR_STREAM_RELAX_PERMISSIONS=1 ";
+-@@ -106,7 +106,7 @@ bool GLInjectInput::LaunchApplication(const QString& channel, bool relax_permiss
+- 	QStringList args;
+- 	args.push_back("-c");
+- 	args.push_back(full_command);
+--	return QProcess::startDetached("/bin/sh", args, working_directory);
+-+	return QProcess::startDetached("@sh@", args, working_directory);
+- 
+- }
+- 
++
