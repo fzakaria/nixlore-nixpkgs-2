@@ -1,24 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Re-enable the Systemd remote support
-Date: Sun, 01 Nov 2020 20:43:35 +0000
-Message-ID: <102244.rc515669611@nixpkgs.nixlore.dev>
-In-Reply-To: <102244.rc515624062@nixpkgs.nixlore.dev>
-References: <102244@nixpkgs.nixlore.dev> <102244.rc515624062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsoncpp: 1.9.2 -> 1.9.4
+Date: Sun, 01 Nov 2020 20:45:49 +0000
+Message-ID: <102379.r521259501@nixpkgs.nixlore.dev>
+In-Reply-To: <102379@nixpkgs.nixlore.dev>
+References: <102379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102244#discussion_r515669611
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102379#pullrequestreview-521259501
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd.nix b/nixos/tests/systemd.nix
-> @@ -24,6 +24,10 @@ import ./make-test-python.nix ({ pkgs, ... }: {
->      services.journald.extraConfig = "Storage=volatile";
->      test-support.displayManager.auto.user = "alice";
->  
-> +    # To ensure systemd has been compiled with the
-> +    # systemd-journal-gatewayd support.
-> +    services.journald.enableHttpGateway = true;
+Approved.
 
-Thanks!
+Looks good, can confirm the ppc64le issue is now fixed. WFM on darwin and non-nixos linux. Might want to reduce closure size with `outputs = [ "out" "dev" ]` and `"-DBUILD_OBJECT_LIBS=OFF"`
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
