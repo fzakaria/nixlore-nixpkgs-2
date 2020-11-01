@@ -1,54 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solc: 0.6.8 -> 0.7.4
-Date: Sun, 01 Nov 2020 12:51:13 +0000
-Message-ID: <101873.c720083366@nixpkgs.nixlore.dev>
-In-Reply-To: <101873@nixpkgs.nixlore.dev>
-References: <101873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlantis: 0.15.0 -> 0.15.1
+Date: Sun, 01 Nov 2020 13:18:58 +0000
+Message-ID: <102009.c720086913@nixpkgs.nixlore.dev>
+In-Reply-To: <102009@nixpkgs.nixlore.dev>
+References: <102009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101873#issuecomment-720083366
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102009#issuecomment-720086913
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 101873` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages failed to build:
-
-- python37Packages.slither-analyzer
-- slither-analyzer (python38Packages.slither-analyzer)
-- solc
-
-solc
-```
-Testing soljson via the fuzzer...(B
-Commandline tests successful.
---> Running tests using  --evm-version homestead ...(B
-Unable to find libevmone.so. Please provide the path using --vm <path>.
-You can download it at
-https://github.com/ethereum/evmone/releases/download/v0.4.1/evmone-0.4.1-linux-x86_64.tar.gz
-
---- SKIPPING ALL SEMANTICS TESTS ---
-
-Running 4839 test cases...
-
-0%   10   20   30   40   50   60   70   80   90   100%
-|----|----|----|----|----|----|----|----|----|----|
-*************************************************/solidity/test/boostTest.cpp(114): error: in "smtCheckerTests/operators/slice_default_end": Test expectation mismatch.
-Expected result:
-  Warning 4661: (221-253): BMC: Assertion violation happens here.
-  Warning 4661: (257-289): BMC: Assertion violation happens here.
-  Warning 4661: (293-326): BMC: Assertion violation happens here.
-Obtained result:
-  Warning 1218: (293-326): CHC: Error trying to invoke SMT solver.
-  Warning 4661: (221-253): BMC: Assertion violation happens here.
-  Warning 4661: (257-289): BMC: Assertion violation happens here.
-  Warning 4661: (293-326): BMC: Assertion violation happens here.
-
-**
-
-*** 1 failure is detected in the test module "SolidityTests"
-
-```
-https://termbin.com/lx0q
+Thank you for merging it.
