@@ -1,41 +1,41 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.pyobjc-framework-CloudKit: init at 6.2.2
-Date: Sun, 01 Nov 2020 01:35:43 +0000
-Message-ID: <102306.patch.f64385f7709d@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.pyobjc-framework-DictionaryServices: init at 6.2.2
+Date: Sun, 01 Nov 2020 01:35:44 +0000
+Message-ID: <102306.patch.3be36b84f5ca@nixpkgs.nixlore.dev>
 In-Reply-To: <102306@nixpkgs.nixlore.dev>
 References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/f64385f7709d2a06b2d6609f67133b14a8514c26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/3be36b84f5ca4b3b322de47526f6958367106156
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyobjc-framework-CloudKit/default.nix     | 51 +++++++++++++++++++
+ .../default.nix                               | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-CloudKit/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyobjc-framework-DictionaryServices/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-CloudKit/default.nix b/pkgs/development/python-modules/pyobjc-framework-CloudKit/default.nix
+diff --git a/pkgs/development/python-modules/pyobjc-framework-DictionaryServices/default.nix b/pkgs/development/python-modules/pyobjc-framework-DictionaryServices/default.nix
 new file mode 100644
-index 000000000000..740347034552
+index 000000000000..1b6300040403
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-CloudKit/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/pyobjc-framework-DictionaryServices/default.nix
+@@ -0,0 +1,44 @@
 +{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, darwin, python,
-+pyobjc-core, pyobjc-framework-Accounts, pyobjc-framework-CoreData, pyobjc-framework-CoreLocation }:
++pyobjc-core, pyobjc-framework-CoreServices }:
 +
 +buildPythonPackage rec {
-+  pname = "pyobjc-framework-CloudKit";
++  pname = "pyobjc-framework-DictionaryServices";
 +  version = "6.2.2";
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "04wkzrfjm98k3b43fnb29gq412sshf1skm5kfg5h87zd19qka4rm";
++    sha256 = "1p0vc0yjpvzfvam5f5r7jawnjybsqgz9hj8z5ii1di9acjfi40dy";
 +  };
 +  
 +  postPatch = ''
@@ -51,40 +51,33 @@ index 000000000000..740347034552
 +
 +  propagatedBuildInputs = [
 +    pyobjc-core
-+    pyobjc-framework-Accounts
-+    pyobjc-framework-CoreData
-+    pyobjc-framework-CoreLocation
++    pyobjc-framework-CoreServices
 +  ];
 +
 +  # clang-7: error: argument unused during compilation: '-fno-strict-overflow'
 +  hardeningDisable = [ "strictoverflow" ];
 +
-+  # show test names instead of just dots
-+  setuptoolsCheckFlagsArray = [ "--verbosity=3" ];
-+
-+  preCheck = ''
-+    # testConstants in PyObjCTest.test_cfsocket.TestSocket returns: Segmentation fault: 11
-+    export DYLD_FRAMEWORK_PATH=/System/Library/Frameworks
-+  '';
++  dontUseSetuptoolsCheck = true;
++  pythonImportcheck = [ "pyobjc-framework-DictionaryServices" ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Wrappers for the framework CloudKit on Mac OS X";
-+    homepage = "https://pythonhosted.org/pyobjc-framework-CloudKit/";
++    description = "Wrappers for the framework DictionaryServices on Mac OS X";
++    homepage = "https://pythonhosted.org/pyobjc-framework-DictionaryServices/";
 +    license = licenses.mit;
 +    platforms = platforms.darwin;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1b17867a80ac..7da97af30319 100644
+index 7da97af30319..817b2213f1ad 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5420,6 +5420,8 @@ in {
+@@ -5436,6 +5436,8 @@ in {
  
-   pyobjc-framework-Accounts = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-Accounts { });
+   pyobjc-framework-CoreServices = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-CoreServices { });
  
-+  pyobjc-framework-CloudKit = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-CloudKit { });
++  pyobjc-framework-DictionaryServices = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-DictionaryServices { });
 +
-   pyobjc-framework-Cocoa = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-Cocoa { });
+   pyobjc-framework-FinderSync = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-FinderSync { });
  
-   pyobjc-framework-Collaboration = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-Collaboration { });
+   pyobjc-framework-FSEvents = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-FSEvents { });
