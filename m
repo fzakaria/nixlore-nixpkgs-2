@@ -1,23 +1,26 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipreqs: use python3
-Date: Sun, 01 Nov 2020 22:44:38 +0000
-Message-ID: <102389.rc515682566@nixpkgs.nixlore.dev>
-In-Reply-To: <102389@nixpkgs.nixlore.dev>
-References: <102389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haxor-news: use python3, fix build
+Date: Sun, 01 Nov 2020 22:47:19 +0000
+Message-ID: <102391.rc515682905@nixpkgs.nixlore.dev>
+In-Reply-To: <102391.patch.09608d2a0c22@nixpkgs.nixlore.dev>
+References: <102391@nixpkgs.nixlore.dev> <102391.patch.09608d2a0c22@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102389#discussion_r515682566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102391#discussion_r515682905
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6410,7 +6410,7 @@ in
->  
->    pipr = callPackage ../applications/misc/pipr { };
->  
-> -  pipreqs = callPackage ../tools/misc/pipreqs { };
-> +  pipreqs = python3Packages.callPackage ../tools/misc/pipreqs { };
+> diff --git a/pkgs/applications/misc/haxor-news/default.nix b/pkgs/applications/misc/haxor-news/default.nix
+> @@ -1,20 +1,33 @@
+> -{ stdenv, python, fetchpatch }:
+> -
+> -with python.pkgs;
+> +{ stdenv, fetchFromGitHub, python3, fetchpatch }:
+> +
+> +
+> +let
+> +  py = python3.override {
 
-Please avoid this pattern, use the `callPackage` of your current scope. That way we guarantee we get a compatible versions of packages.
+Don't forget the `self = py;`. Won't matter in this case though.
