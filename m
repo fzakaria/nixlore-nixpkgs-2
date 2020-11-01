@@ -1,15 +1,33 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox{,-bin}: 80.0 -> 80.0.2
-Date: Sun, 01 Nov 2020 18:34:38 +0000
-Message-ID: <102266.merged.1604255678@nixpkgs.nixlore.dev>
-In-Reply-To: <102266@nixpkgs.nixlore.dev>
-References: <102266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/cfdyndns: add apikeyFile option
+Date: Sun, 01 Nov 2020 18:35:40 +0000
+Message-ID: <102376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102266
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102376
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df2d47cd39583a891a8fc2f1874c300a9a597e4f.
+###### Motivation for this change
+Making it possible to specify cfdyndns api key by referencing a file.
+See #24288.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102376
+base-commit: 24c8927c4a80db656c535893b65eb75e8cf0fcf0
