@@ -1,41 +1,41 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python3Packages.pyobjc-framework-NetworkExtension: init at 6.2.2
-Date: Sun, 01 Nov 2020 01:35:56 +0000
-Message-ID: <102306.patch.bbb4abf52455@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python3Packages.pyobjc-framework-GameCenter: init at 6.2.2
+Date: Sun, 01 Nov 2020 01:35:57 +0000
+Message-ID: <102306.patch.68c31618cb7c@nixpkgs.nixlore.dev>
 In-Reply-To: <102306@nixpkgs.nixlore.dev>
 References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/bbb4abf5245515ddcc116a5eb9b0bb51d4e716c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/68c31618cb7c74d6df4b057a489d343069d73ef2
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 47 +++++++++++++++++++
+ .../pyobjc-framework-GameCenter/default.nix   | 46 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-NetworkExtension/default.nix
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyobjc-framework-GameCenter/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-NetworkExtension/default.nix b/pkgs/development/python-modules/pyobjc-framework-NetworkExtension/default.nix
+diff --git a/pkgs/development/python-modules/pyobjc-framework-GameCenter/default.nix b/pkgs/development/python-modules/pyobjc-framework-GameCenter/default.nix
 new file mode 100644
-index 000000000000..1e033a71b36c
+index 000000000000..59b417dbb39c
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-NetworkExtension/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/pyobjc-framework-GameCenter/default.nix
+@@ -0,0 +1,46 @@
 +{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, darwin, python,
 +pyobjc-core, pyobjc-framework-Cocoa }:
 +
 +buildPythonPackage rec {
-+  pname = "pyobjc-framework-NetworkExtension";
++  pname = "pyobjc-framework-GameCenter";
 +  version = "6.2.2";
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0vppfbhl5y2262z8ij82sbjh9gzbs4b0h9hm8rcwadk7br23sh8x";
++    sha256 = "0p2smlnznbrpl44iaqqp87gqiz60mna6fwmkwpc5b7x3m5paqqfr";
 +  };
 +  
 +  postPatch = ''
@@ -47,9 +47,8 @@ index 000000000000..1e033a71b36c
 +  buildInputs = [
 +  ] ++ (with darwin; [
 +  ] ++ (with apple_sdk.frameworks;[
-+    AddressBook
 +    Foundation
-+    NetworkExtension
++    GameKit
 +  ]));
 +
 +  propagatedBuildInputs = [
@@ -61,26 +60,26 @@ index 000000000000..1e033a71b36c
 +  hardeningDisable = [ "strictoverflow" ];
 +
 +  dontUseSetuptoolsCheck = true;
-+  pythonImportcheck = [ "pyobjc-framework-NetworkExtension" ];
++  pythonImportcheck = [ "pyobjc-framework-GameCenter" ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Wrappers for the framework NetworkExtension on Mac OS X";
-+    homepage = "https://pythonhosted.org/pyobjc-framework-NetworkExtension/";
++    description = "Wrappers for the framework GameCenter on Mac OS X";
++    homepage = "https://pythonhosted.org/pyobjc-framework-GameCenter/";
 +    license = licenses.mit;
 +    platforms = platforms.darwin;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ea8c58574a04..deaa6f4790b3 100644
+index deaa6f4790b3..5e4f576c7743 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5468,6 +5468,8 @@ in {
+@@ -5456,6 +5456,8 @@ in {
  
-   pyobjc-framework-NetFS = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-NetFS { });
+   pyobjc-framework-FSEvents = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-FSEvents { });
  
-+  pyobjc-framework-NetworkExtension = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-NetworkExtension { });
++  pyobjc-framework-GameCenter = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-GameCenter { });
 +
-   pyobjc-framework-NotificationCenter = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-NotificationCenter { });
+   pyobjc-framework-GameKit = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-GameKit { });
  
-   pyobjc-framework-Quartz = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-Quartz { });
+   pyobjc-framework-libdispatch = enabledIfDarwin (callPackage ../development/python-modules/pyobjc-framework-libdispatch { });
