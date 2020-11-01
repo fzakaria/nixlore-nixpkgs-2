@@ -1,40 +1,41 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python3Packages.pyobjc-framework-ServiceManagement: init at 6.2.2
-Date: Sun, 01 Nov 2020 01:35:28 +0000
-Message-ID: <102306.patch.4f08de644869@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python3Packages.pyobjc-framework-SystemExtensions: init at 6.2.2
+Date: Sun, 01 Nov 2020 01:35:29 +0000
+Message-ID: <102306.patch.8e2da72ae66b@nixpkgs.nixlore.dev>
 In-Reply-To: <102306@nixpkgs.nixlore.dev>
 References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/4f08de64486941e404e3b2655551e9aa748492f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306/commits/8e2da72ae66bfb1ea5fa2b16da319d1fdc89db7f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 44 +++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyobjc-framework-ServiceManagement/default.nix
+ .../default.nix                               | 51 +++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyobjc-framework-SystemExtensions/default.nix
 
-diff --git a/pkgs/development/python-modules/pyobjc-framework-ServiceManagement/default.nix b/pkgs/development/python-modules/pyobjc-framework-ServiceManagement/default.nix
+diff --git a/pkgs/development/python-modules/pyobjc-framework-SystemExtensions/default.nix b/pkgs/development/python-modules/pyobjc-framework-SystemExtensions/default.nix
 new file mode 100644
-index 000000000000..cfec11062c4d
+index 000000000000..0b64cf1184a6
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyobjc-framework-ServiceManagement/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/pyobjc-framework-SystemExtensions/default.nix
+@@ -0,0 +1,51 @@
 +{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, darwin, python,
-+pyobjc-core, pyobjc-framework-Cocoa }:
++pyobjc-core }:
 +
 +buildPythonPackage rec {
-+  pname = "pyobjc-framework-ServiceManagement";
++  pname = "pyobjc-framework-SystemExtensions";
 +  version = "6.2.2";
 +
-+  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.6" ||
++    (stdenv.lib.versionOlder "${darwin.apple_sdk.sdk.version}" "10.13") && throw "${pname}: requires apple_sdk.sdk 10.13";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1m7dbv1484vwm21d9233jrzy6widjv90a9b629lyrj1jy42k0j62";
++    sha256 = "1zljm24j5wi88xz9rj4hz1iy03cmgzxn4z96rf69nynqszlqcr9q";
 +  };
 +  
 +  postPatch = ''
@@ -46,22 +47,28 @@ index 000000000000..cfec11062c4d
 +  buildInputs = [
 +  ] ++ (with darwin; [
 +  ] ++ (with apple_sdk.frameworks;[
++    Foundation
++    SystemExtensions
 +  ]));
 +
 +  propagatedBuildInputs = [
 +    pyobjc-core
-+    pyobjc-framework-Cocoa
 +  ];
 +
 +  # clang-7: error: argument unused during compilation: '-fno-strict-overflow'
 +  hardeningDisable = [ "strictoverflow" ];
 +
-+  dontUseSetuptoolsCheck = true;
-+  pythonImportcheck = [ "pyobjc-framework-ServiceManagement" ];
++  # show test names instead of just dots
++  setuptoolsCheckFlagsArray = [ "--verbosity=3" ];
++
++  preCheck = ''
++    # testConstants in PyObjCTest.test_cfsocket.TestSocket returns: Segmentation fault: 11
++    export DYLD_FRAMEWORK_PATH=/System/Library/Frameworks
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Wrappers for the framework ServiceManagement on Mac OS X";
-+    homepage = "https://pythonhosted.org/pyobjc-framework-ServiceManagement/";
++    description = "Wrappers for the framework SystemExtensions on Mac OS X";
++    homepage = "https://pythonhosted.org/pyobjc-framework-SystemExtensions/";
 +    license = licenses.mit;
 +    platforms = platforms.darwin;
 +    maintainers = with maintainers; [ SuperSandro2000 ];
