@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] extra-container: init at 0.8
-Date: Sun, 01 Nov 2020 16:41:08 +0000
-Message-ID: <102354.rc515643747@nixpkgs.nixlore.dev>
-In-Reply-To: <102354.rc515632903@nixpkgs.nixlore.dev>
-References: <102354@nixpkgs.nixlore.dev> <102354.rc515632903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] check-esxi-hardware: refactor from python2 to python3
+Date: Sun, 01 Nov 2020 16:41:45 +0000
+Message-ID: <102282.rc515643821@nixpkgs.nixlore.dev>
+In-Reply-To: <102282.rc515572551@nixpkgs.nixlore.dev>
+References: <102282@nixpkgs.nixlore.dev> <102282.rc515572551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102354#discussion_r515643747
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102282#discussion_r515643821
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/extra-container/default.nix b/pkgs/tools/virtualization/extra-container/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "12xqa11v583ajdv51g1833rxvrndmly9h4r62wc3llm8xs6k7ais";
-> +  };
-> +
-> +  buildCommand = ''
-> +    install -D $src/extra-container $out/bin/extra-container
-> +    patchShebangs $out/bin
+> diff --git a/pkgs/servers/monitoring/plugins/esxi.nix b/pkgs/servers/monitoring/plugins/esxi.nix
+> @@ -27,7 +27,7 @@ in python2Packages.buildPythonApplication rec {
+>      runHook postInstall
+>    '';
+>  
+> -  propagatedBuildInputs = with python2Packages; [ pywbem ];
+> +  propagatedBuildInputs = with python3Packages; [ pywbem requests ];
 
-I mena ``patchShebangs $src/extra-container``.
+you might be able to do something like:
+```
+  checkPhase = ''
+    unset PYTHONPATH
+    $out/bin/check_esxi_hardware.py --help
+  '';
+```
