@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vkquake: 1.04.1 -> 1.05.0
-Date: Sun, 01 Nov 2020 15:39:41 +0000
-Message-ID: <102331.c720107677@nixpkgs.nixlore.dev>
-In-Reply-To: <102331@nixpkgs.nixlore.dev>
-References: <102331@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_setuptoolsCheckPhase:_allow_providing_arguments?= =?utf-8?q?_via_setuptoolsCheckFl=E2=80=A6?=
+Date: Sun, 01 Nov 2020 15:44:27 +0000
+Message-ID: <102348.closed.1604245467@nixpkgs.nixlore.dev>
+In-Reply-To: <102348@nixpkgs.nixlore.dev>
+References: <102348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102331#issuecomment-720107677
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102348
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102331` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- vkquake
+Closed without merging.
