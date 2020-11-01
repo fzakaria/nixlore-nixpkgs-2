@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] popeye: 0.8.10 -> 0.9.0
-Date: Sun, 01 Nov 2020 15:12:46 +0000
-Message-ID: <102325.c720103500@nixpkgs.nixlore.dev>
-In-Reply-To: <102325@nixpkgs.nixlore.dev>
-References: <102325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] extra-container: init at 0.8
+Date: Sun, 01 Nov 2020 15:12:49 +0000
+Message-ID: <102354.rc515633798@nixpkgs.nixlore.dev>
+In-Reply-To: <102354.rc515633066@nixpkgs.nixlore.dev>
+References: <102354@nixpkgs.nixlore.dev> <102354.rc515633066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102325#issuecomment-720103500
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102354#discussion_r515633798
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102325` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/virtualization/extra-container/default.nix b/pkgs/tools/virtualization/extra-container/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +      $out/bin/extra-container
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Run declarative containers without full system rebuilds";
+> +    homepage = https://github.com/erikarvstedt/extra-container;
+> +    license = licenses.mit;
+> +    maintainers = [ maintainers.earvstedt ];
 
-  1 package built:
-
-- popeye
+Fixed.
