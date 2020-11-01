@@ -1,29 +1,37 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libsForQt515.mlt: is not broken
-Date: Sun, 01 Nov 2020 16:56:12 +0000
-Message-ID: <102364.patch.c26dc4608daf@nixpkgs.nixlore.dev>
-In-Reply-To: <102364@nixpkgs.nixlore.dev>
-References: <102364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glslviewer: 2019-04-22 -> 1.6.8, use python3
+Date: Sun, 01 Nov 2020 16:58:54 +0000
+Message-ID: <102365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102364/commits/c26dc4608dafbedcb65827fe37f836c73010900c
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102365
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mlt/qt-5.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
+bump to latest stable
 
-diff --git a/pkgs/development/libraries/mlt/qt-5.nix b/pkgs/development/libraries/mlt/qt-5.nix
-index 3dcbda68135f..f1ed04aa9bca 100644
---- a/pkgs/development/libraries/mlt/qt-5.nix
-+++ b/pkgs/development/libraries/mlt/qt-5.nix
-@@ -69,6 +69,5 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3;
-     maintainers = [ maintainers.goibhniu ];
-     platforms = platforms.linux;
--    broken = versionAtLeast qtbase.version "5.15";
-   };
- }
+wrap using python3 instead of 2, had to run `2to3` to get it to be valid python3 code.
+
+issue upstream: https://github.com/patriciogonzalezvivo/glslViewer/issues/191
+
+related: https://github.com/NixOS/nixpkgs/issues/101964
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102365
+base-commit: 70bddcf122d59de984366d7d9ff861c8a078d362
