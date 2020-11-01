@@ -1,36 +1,46 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgnurl: 7.70.0 -> 7.72.0
-Date: Sun, 01 Nov 2020 01:35:08 +0000
-Message-ID: <102305.patch.1a7397645f50@nixpkgs.nixlore.dev>
-In-Reply-To: <102305@nixpkgs.nixlore.dev>
-References: <102305@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] python3Packages.pyobjc: Reinit
+Date: Sun, 01 Nov 2020 01:35:10 +0000
+Message-ID: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102305/commits/1a7397645f5063e619330415c5c7639cc497625f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libgnurl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+##### ToDo
 
-diff --git a/pkgs/development/libraries/libgnurl/default.nix b/pkgs/development/libraries/libgnurl/default.nix
-index 25917c44bd02..5daeba2c06e6 100644
---- a/pkgs/development/libraries/libgnurl/default.nix
-+++ b/pkgs/development/libraries/libgnurl/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libgnurl";
--  version = "7.70.0";
-+  version = "7.72.0";
- 
-   src = fetchurl {
-     url = "mirror://gnu/gnunet/gnurl-${version}.tar.gz";
--    sha256 = "0px9la8v4bj1dzxb95fx3yxk0rcjqjrxpj733ga27cza45wwzkqa";
-+    sha256 = "1y4laraq37kw8hc8jlzgcw7y37bfd0n71q0sy3d3z6yg7zh2prxi";
-   };
- 
-   nativeBuildInputs = [ libtool groff perl pkgconfig python2 ];
+- [x] Verify update script
+- [x] Re-run update script and check for missing modules
+- [x] reflow imports
+- [x] force push all of the above
+- [ ] ~~nixpkgs-review~~ rebuilds everything so not really possible
+
+##### Python packages to unbreak after this is merged:
+
+- https://github.com/NixOS/nixpkgs/pull/102643#issuecomment-721455344
+
+###### Motivation for this change
+
+#21829
+Closes #101360
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102306
+base-commit: 7659201d58cd85b215e561068a2c96bf760c002b
