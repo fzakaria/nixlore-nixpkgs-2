@@ -1,23 +1,35 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3Packages.pyobjc: Reinit
-Date: Sun, 01 Nov 2020 16:56:00 +0000
-Message-ID: <102306.rc515645402@nixpkgs.nixlore.dev>
-In-Reply-To: <102306.patch.f129829af1d3@nixpkgs.nixlore.dev>
-References: <102306@nixpkgs.nixlore.dev> <102306.patch.f129829af1d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] kdenlive: fix package
+Date: Sun, 01 Nov 2020 16:56:09 +0000
+Message-ID: <102364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306#discussion_r515645402
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102364
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -98,12 +98,15 @@ let
->    disabledIf = x: drv:
->      if x then throw "${removePythonPrefix (drv.pname or drv.name)} not supported for interpreter ${python.executable}" else drv;
->  
-> +  enabledIfDarwin = drv:
-> +    if (!stdenv.isDarwin) then throw "${removePythonPrefix (drv.pname or drv.name)} can only be built on Darwin" else drv;
+###### Motivation for this change
 
-Let's not add more premature throws. The mechanism behind `meta.platforms` is perfectly capable of displaying the error message without messing with introspection too much.
+Build and runs fine.
+
+Note you may get an issue running this if your GL build is different.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102364
+base-commit: eae298212386bfd73c9c5c5b6fbccc2c64c566f7
