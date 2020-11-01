@@ -1,15 +1,36 @@
-From: "AluisioASG" <AluisioASG@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] retroarch: fix build on Darwin
-Date: Sun, 01 Nov 2020 18:54:34 +0000
-Message-ID: <102230.c720134875@nixpkgs.nixlore.dev>
-In-Reply-To: <102230@nixpkgs.nixlore.dev>
-References: <102230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Refactor rabbitvcs
+Date: Sun, 01 Nov 2020 18:54:36 +0000
+Message-ID: <102378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102230#issuecomment-720134875
-X-GitHub-Login: AluisioASG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102378
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That seems to be https://github.com/mamedev/mame/issues/2598, hopefully a patch applies cleanly.
+###### Motivation for this change
+
+Update the tool and support python3
+part of #101964
+
+Needed to update pysvn and add pycxx in the process
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102378
+base-commit: b6e98f18950c2b5dbdc725c1181df2ad1be19fee
