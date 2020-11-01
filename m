@@ -1,36 +1,31 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/20] haskellPackages.dependent-sum-aeson-orphans: Remove obsolete patch
-Date: Sun, 01 Nov 2020 19:16:10 +0000
-Message-ID: <102383.patch.58b878c74801@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/20] git-annex: update sha256 hash for new version 8.20201103
+Date: Sun, 01 Nov 2020 19:16:11 +0000
+Message-ID: <102383.patch.a146baff16c9@nixpkgs.nixlore.dev>
 In-Reply-To: <102383@nixpkgs.nixlore.dev>
 References: <102383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102383/commits/58b878c74801770f32c925636ada56366ff02d26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102383/commits/a146baff16c99bf347beda70294a558875cc40fc
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 0ec9fad1e8a2..d73a69c85833 100644
+index d73a69c85833..4894b59c4ad3 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1382,13 +1382,6 @@ self: super: {
-     sha256 = "1c5ck2ibag2gcyag6rjivmlwdlp5k0dmr8nhk7wlkzq2vh7zgw63";
-   });
- 
--  # Version bumps have not been merged by upstream yet.
--  # https://github.com/obsidiansystems/dependent-sum-aeson-orphans/pull/5
--  dependent-sum-aeson-orphans = appendPatch super.dependent-sum-aeson-orphans (pkgs.fetchpatch {
--    url = "https://github.com/obsidiansystems/dependent-sum-aeson-orphans/commit/5a369e433ad7e3eef54c7c3725d34270f6aa48cc.patch";
--    sha256 = "1lzrcicvdg77hd8j2fg37z19amp5yna5xmw1fc06zi0j95csll4r";
--  });
--
-   # Tests are broken because of missing files in hackage tarball.
-   # https://github.com/jgm/commonmark-hs/issues/55
-   commonmark-extensions = dontCheck super.commonmark-extensions;
+@@ -69,7 +69,7 @@ self: super: {
+       name = "git-annex-${super.git-annex.version}-src";
+       url = "git://git-annex.branchable.com/";
+       rev = "refs/tags/" + super.git-annex.version;
+-      sha256 = "05yvl09ksyvzykibs95996rni9x6w03yfqyv2fadd73z1m6lq5bf";
++      sha256 = "1g5ba1lv0v4zjk5ghdp78wxgszspfda1lrl734fi7hyavqrfjxkz";
+     };
+   }).override {
+     dbus = if pkgs.stdenv.isLinux then self.dbus else null;
