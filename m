@@ -1,17 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pantalaimon, matrix-nio: update
-Date: Sun, 01 Nov 2020 09:22:19 +0000
-Message-ID: <102278.c720052812@nixpkgs.nixlore.dev>
-In-Reply-To: <102278@nixpkgs.nixlore.dev>
-References: <102278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.pyobjc: Reinit
+Date: Sun, 01 Nov 2020 09:26:02 +0000
+Message-ID: <102306.c720059258@nixpkgs.nixlore.dev>
+In-Reply-To: <102306@nixpkgs.nixlore.dev>
+References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102278#issuecomment-720052812
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306#issuecomment-720059258
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mirage-im pantalaimon weechatScripts.weechat-matrix
+> How are these packages going to be maintained?
 
-builds fine here, let's see what ofborg says.
+They are largely auto-generated as you can see from the script at the end.
