@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.hex:_1.3.0_=E2=86=92_1.4.0?=
-Date: Sun, 01 Nov 2020 06:35:40 +0000
-Message-ID: <101897.c720042351@nixpkgs.nixlore.dev>
-In-Reply-To: <101897@nixpkgs.nixlore.dev>
-References: <101897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] groff: set "operating system" for mdoc pages
+Date: Sun, 01 Nov 2020 09:58:49 +0000
+Message-ID: <102029.merged.1604224729@nixpkgs.nixlore.dev>
+In-Reply-To: <102029@nixpkgs.nixlore.dev>
+References: <102029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101897#issuecomment-720042351
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102029
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> seems like we have a bit of a dependency hell
-
-I haven’t reached that conclusion yet, but indeed, it is kind of messy.
+Merged into staging as 7bf3d77ed667e9186dbe05526a60518c7340be68.
