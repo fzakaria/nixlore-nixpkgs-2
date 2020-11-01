@@ -1,27 +1,27 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unciv: init at 3.12.8
-Date: Sat, 31 Oct 2020 17:26:30 +0000
-Message-ID: <91123.rc515519267@nixpkgs.nixlore.dev>
-In-Reply-To: <91123.rc503450066@nixpkgs.nixlore.dev>
-References: <91123@nixpkgs.nixlore.dev> <91123.rc503450066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcloud: Init at 1.8.8
+Date: Sun, 01 Nov 2020 15:48:58 +0000
+Message-ID: <91182.rc515637777@nixpkgs.nixlore.dev>
+In-Reply-To: <91182.rc515505700@nixpkgs.nixlore.dev>
+References: <91182@nixpkgs.nixlore.dev> <91182.rc515505700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91123#discussion_r515519267
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91182#discussion_r515637777
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/unciv/default.nix b/pkgs/games/unciv/default.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/pkgs/applications/networking/pcloud/default.nix b/pkgs/applications/networking/pcloud/default.nix
+> @@ -0,0 +1,110 @@
 > [...]
 > +
-> +  phases = "installPhase";
+> +  appimageContents = appimageTools.extractType2 {
+> +    inherit name;
+> +    src = "${src}/pcloud";
+> +  };
 > +
-> +  buildInputs = [ makeWrapper ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/opt
-> +    cp ${src} $out/opt/Unciv.jar
+> +in stdenv.mkDerivation {
+> +  inherit name;
 
-You are right.
+Corrected, thanks :-)
