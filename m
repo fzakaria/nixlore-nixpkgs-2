@@ -1,34 +1,41 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.google_cloud_pubsub: disable tests
-Date: Sun, 01 Nov 2020 23:16:20 +0000
-Message-ID: <102403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.google_cloud_pubsub: disable tests
+Date: Sun, 01 Nov 2020 23:16:21 +0000
+Message-ID: <102403.patch.9d5b01eb5700@nixpkgs.nixlore.dev>
+In-Reply-To: <102403@nixpkgs.nixlore.dev>
+References: <102403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102403/commits/9d5b01eb5700c45f72c93b56e7d76a1ed2507f46
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed https://hydra.nixos.org/build/127651506 and https://hydra.nixos.org/build/127623871 were queued for a long time.
+tests fail due to file handle issues, then just loops
+in an invalid state until timing out on hydra
 
-tests fail to clean up nicely.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://hydra.nixos.org/build/129081889
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102403
-base-commit: 816ba1ec7f0fce64097668e467880ef5b0c99557
+ .../python-modules/google_cloud_pubsub/default.nix            | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/python-modules/google_cloud_pubsub/default.nix b/pkgs/development/python-modules/google_cloud_pubsub/default.nix
+index b1e4eae52ad2..56a956928469 100644
+--- a/pkgs/development/python-modules/google_cloud_pubsub/default.nix
++++ b/pkgs/development/python-modules/google_cloud_pubsub/default.nix
+@@ -20,10 +20,14 @@ buildPythonPackage rec {
+   checkInputs = [ pytest mock ];
+   propagatedBuildInputs = [ enum34 grpc_google_iam_v1 google_api_core ];
+ 
++  # tests don't clean up file descriptors correctly
++  doCheck = false;
+   checkPhase = ''
+     pytest tests/unit
+   '';
+ 
++  pythonImportsCheck = [ "google.cloud.pubsub" ];
++
+   meta = with stdenv.lib; {
+     description = "Google Cloud Pub/Sub API client library";
+     homepage = "https://github.com/GoogleCloudPlatform/google-cloud-python";
