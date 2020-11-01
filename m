@@ -1,31 +1,42 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tectonic: 0.2.0 -> 0.3.0
-Date: Sun, 01 Nov 2020 19:01:21 +0000
-Message-ID: <102382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tectonic: 0.2.0 -> 0.3.0
+Date: Sun, 01 Nov 2020 19:01:22 +0000
+Message-ID: <102382.patch.78d51ab47868@nixpkgs.nixlore.dev>
+In-Reply-To: <102382@nixpkgs.nixlore.dev>
+References: <102382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102382/commits/78d51ab4786871ce2072528cc11594ee3a49c23f
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102382
-base-commit: 9122b454f629558cdc97602a906bce3c97fc3ba3
+ pkgs/tools/typesetting/tectonic/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tectonic/default.nix b/pkgs/tools/typesetting/tectonic/default.nix
+index c46f5560fc77..e1af4ba81d77 100644
+--- a/pkgs/tools/typesetting/tectonic/default.nix
++++ b/pkgs/tools/typesetting/tectonic/default.nix
+@@ -3,16 +3,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tectonic";
+-  version = "0.2.0";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tectonic-typesetting";
+     repo = "tectonic";
+     rev = "tectonic@${version}";
+-    sha256 = "+kHp5qy0lzT5sLoxC1tlW6oaKZ11vQF+30zW0wXlQBU=";
++    sha256 = "yJzfymA4elyyeVR8FzTJe8wgs+vm3RWwcOh7IlmBYPE=";
+   };
+ 
+-  cargoSha256 = "bsuNHqr/8OTG3LXd+PYPKsXEBpbcwxP4A7SEqLYNKU0=";
++  cargoSha256 = "7zqr54H6GemiM/xuHOH6+s669IG2orj1neoqAH+wnV4=";
+ 
+   nativeBuildInputs = [ pkgconfig ];
+ 
