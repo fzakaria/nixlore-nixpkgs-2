@@ -1,18 +1,19 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julius: 1.4.1 -> 1.5.1
-Date: Sun, 01 Nov 2020 18:08:26 +0000
-Message-ID: <102263.c720128922@nixpkgs.nixlore.dev>
-In-Reply-To: <102263@nixpkgs.nixlore.dev>
-References: <102263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agda-categories: Unbreak the build (trivial hash change)
+Date: Sun, 01 Nov 2020 18:12:47 +0000
+Message-ID: <102334.r521247528@nixpkgs.nixlore.dev>
+In-Reply-To: <102334@nixpkgs.nixlore.dev>
+References: <102334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102263#issuecomment-720128922
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102334#pullrequestreview-521247528
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Looks like sips is still the issue then.
+Approved.
 
-I did find this in another package:
-https://github.com/NixOS/nixpkgs/blob/58d1f49993ee726537b18a6b96bfe1bdbae70191/pkgs/misc/emulators/higan/default.nix#L34-L40
+Change works for me,  I can't verify that the old version is definitely broken as I think I have it cached somewhere and can't work out how to get rid of it
+
+Reviewed-by: alexarice <alexarice@users.noreply.github.com>
