@@ -1,27 +1,35 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doxygen: 1.8.19 -> 1.8.20
-Date: Sun, 01 Nov 2020 17:44:03 +0000
-Message-ID: <102196.rc515650435@nixpkgs.nixlore.dev>
-In-Reply-To: <102196.rc515594698@nixpkgs.nixlore.dev>
-References: <102196@nixpkgs.nixlore.dev> <102196.rc515594698@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.cryptokit:_1.14_=E2=86=92_1.16.1?=
+Date: Sun, 01 Nov 2020 17:44:29 +0000
+Message-ID: <102369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102196#discussion_r515650435
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102369
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/documentation/doxygen/default.nix b/pkgs/development/tools/documentation/doxygen/default.nix
-> @@ -1,15 +1,14 @@
-> [...]
-> +  pname = "doxygen";
-> +  version = "1.8.20";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "doxygen";
-> +    repo = "doxygen";
-> +    rev = "Release_${stdenv.lib.replaceStrings [ "." ] [ "_" ] version}";
-> +    sha256 = "17chvi3i80rj4750smpizf562xjzd2xcv5rfyh997pyvc1zbq5rh";
+###### Motivation for this change
 
-Personally, I trust GitHub more than sourceforge and the canonical file mirror isn't https, so I like this change.
+Fixes & improvements: https://github.com/xavierleroy/cryptokit/releases
+
+cc/ @maggesi maintainer
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102369
+base-commit: 7ee179143f98d1f9729cae87bc2f92f6fc752c7e
