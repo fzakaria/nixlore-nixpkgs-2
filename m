@@ -1,25 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: mutually exclusive services; application to acme
-Date: Sun, 01 Nov 2020 20:30:52 +0000
-Message-ID: <102387.rc515668287@nixpkgs.nixlore.dev>
-In-Reply-To: <102387.rc515663875@nixpkgs.nixlore.dev>
-References: <102387@nixpkgs.nixlore.dev> <102387.rc515663875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tectonic: 0.2.0 -> 0.3.0
+Date: Sun, 01 Nov 2020 20:31:08 +0000
+Message-ID: <102382.rc515668305@nixpkgs.nixlore.dev>
+In-Reply-To: <102382.rc515659866@nixpkgs.nixlore.dev>
+References: <102382@nixpkgs.nixlore.dev> <102382.rc515659866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102387#discussion_r515668287
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102382#discussion_r515668305
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -834,6 +834,16 @@ in
->        '';
->      };
+> diff --git a/pkgs/tools/typesetting/tectonic/default.nix b/pkgs/tools/typesetting/tectonic/default.nix
+> @@ -3,16 +3,16 @@
+> [...]
+>      repo = "tectonic";
+>      rev = "tectonic@${version}";
+> -    sha256 = "+kHp5qy0lzT5sLoxC1tlW6oaKZ11vQF+30zW0wXlQBU=";
+> +    sha256 = "yJzfymA4elyyeVR8FzTJe8wgs+vm3RWwcOh7IlmBYPE=";
+>    };
 >  
-> +    systemd.mutex = mkOption {
-> +      type = types.attrsOf (types.listOf (types.strMatching ".*\\.service"));
-> +      default = {};
-> +      example = { maintenace = [ "btrfs-balance.service" "btrfs-scrub.service" ]; };
+> -  cargoSha256 = "bsuNHqr/8OTG3LXd+PYPKsXEBpbcwxP4A7SEqLYNKU0=";
+> +  cargoSha256 = "7zqr54H6GemiM/xuHOH6+s669IG2orj1neoqAH+wnV4=";
 
-done
+Sure, thanks!
