@@ -1,49 +1,33 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pysideGeneratorrunner: refactor to use python3
-Date: Sun, 01 Nov 2020 15:28:58 +0000
-Message-ID: <102356.patch.335d21df857a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.pysideShiboken: refactor to use multiple outputs
+Date: Sun, 01 Nov 2020 15:28:59 +0000
+Message-ID: <102356.patch.a3e20b8dbc6c@nixpkgs.nixlore.dev>
 In-Reply-To: <102356@nixpkgs.nixlore.dev>
 References: <102356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102356/commits/335d21df857a02dbc2fc768bb2bdeee2957becdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102356/commits/a3e20b8dbc6c20349c0bf64e79adf20591eae6b1
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyside/generatorrunner.nix       | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyside/shiboken.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyside/generatorrunner.nix b/pkgs/development/python-modules/pyside/generatorrunner.nix
-index 7cb132c1ad70..8fc505a89fc4 100644
---- a/pkgs/development/python-modules/pyside/generatorrunner.nix
-+++ b/pkgs/development/python-modules/pyside/generatorrunner.nix
-@@ -1,8 +1,8 @@
--{ stdenv, fetchurl, cmake, pysideApiextractor, python2, qt4 }:
-+{ stdenv, fetchurl, cmake, pysideApiextractor, python3, qt4 }:
+diff --git a/pkgs/development/python-modules/pyside/shiboken.nix b/pkgs/development/python-modules/pyside/shiboken.nix
+index b0c3368e070b..cf7192f92ffb 100644
+--- a/pkgs/development/python-modules/pyside/shiboken.nix
++++ b/pkgs/development/python-modules/pyside/shiboken.nix
+@@ -33,7 +33,10 @@ buildPythonPackage rec {
  
- # This derivation does not provide any Python module and should therefore be called via `all-packages.nix`.
- let
--  pythonEnv = python2.withPackages(ps: with ps; [ sphinx ]);
-+  pythonEnv = python3.withPackages(ps: with ps; [ sphinx ]);
-   pname = "pyside-generatorrunner";
-   version = "0.6.16";
- in stdenv.mkDerivation {
-@@ -15,7 +15,14 @@ in stdenv.mkDerivation {
+   buildInputs = [ python libxml2 libxslt ];
  
-   enableParallelBuilding = true;
- 
--  buildInputs = [ cmake pysideApiextractor qt4 pythonEnv ];
 +  outputs = [ "out" "dev" ];
 +
-+  preConfigure = ''
+   preConfigure = ''
 +    cmakeFlagsArray=("-DCMAKE_INSTALL_PREFIX=$dev")
-+  '';
-+
-+  nativeBuildInputs = [ cmake pythonEnv ];
-+  buildInputs = [ pysideApiextractor qt4 ];
- 
-   meta = {
-     description = "Eases the development of binding generators for C++ and Qt-based libraries by providing a framework to help automating most of the process";
+     echo "preConfigure: Fixing shiboken_generator install target."
+     substituteInPlace generator/CMakeLists.txt --replace \
+       \"$\{GENERATORRUNNER_PLUGIN_DIR}\" lib/generatorrunner/
