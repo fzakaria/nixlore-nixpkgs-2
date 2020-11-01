@@ -1,49 +1,283 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Xsessions rework
-Date: Sun, 01 Nov 2020 06:31:18 +0000
-Message-ID: <102322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/{desktop,display,window}-managers: rework xsessions generation
+Date: Sun, 01 Nov 2020 06:31:19 +0000
+Message-ID: <102322.patch.b4eea4b83190@nixpkgs.nixlore.dev>
+In-Reply-To: <102322@nixpkgs.nixlore.dev>
+References: <102322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102322/commits/b4eea4b831904053253fd2481218c15c8c921d57
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Note: `xcfg := config.services.xserver`
-
-A summary of how xsession files are currently generated and used:
-1. Enabled desktop managers and window managers append their startup scripts to  `xcfg.desktopManager.session` and `xcfg.windowManager.session` resepctively.
-2. One final startup script is generated for every possible pair of desktop managers and window managers by concatenating their startup scripts together and is used to further generate the xsession files. ([source](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/display-managers/default.nix#L415-L476)) The generated packages are stored in `xcfg.displayManager.sessionPackages`.
-3. The packages are then combined into a single package (`xcfg.displayManager.sessionData`) which can be consumed by different display managers (sddm, gdm, etc.)
-
-This generation method is less than ideal because:
-1. It will generate xsession files that start window managers for desktop managers that don't support external window managers (such as gnome)
-2. The generated startup script is overly simplistic: it simply starts the window manager before starting the desktop manager. This ignores the fact that some desktop managers need special treatments when used together with an external window manager. For example, KDE [requires](https://userbase.kde.org/Tutorials/Using_Other_Window_Managers_with_Plasma) the environment variable `KDEWM` to be set. This also means that the window manager will not have its environment varibles set by the desktop manager, which causes issues like #94482.
-
-###### Summary of this change
-
-An option `supportExternalWM` which defaults to false is added for all desktop managers. Desktop managers that support external window managers should set this option to true and provide a function `genStart` that accepts a package (the binary/startup script of the WM) or null (when the DM is used without an external WM) and returns a string (the final startup script for the DM). The generation method is also changed to adapt to this option.
-
-Note that #100057 will have to change if this pr is merged.
-
-This pr will close #82074, close #94482
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The previous xsessions generation method generates one xession file for
+every pair of window managers and desktop managers. The desktops
+managers are also agnostic with regards to window manager it is using.
+This rework allows finer contol over which desktop managers are allowed
+to generate xsession files.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102322
-base-commit: 89220945cb84f697155a3fd807f74e39dab2fc9b
+ .../services/x11/desktop-managers/default.nix |  28 ++--
+ .../services/x11/display-managers/default.nix | 136 ++++++++++--------
+ .../services/x11/window-managers/default.nix  |  13 +-
+ 3 files changed, 98 insertions(+), 79 deletions(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
+index f5559eb53541..7f14f66b925c 100644
+--- a/nixos/modules/services/x11/desktop-managers/default.nix
++++ b/nixos/modules/services/x11/desktop-managers/default.nix
+@@ -69,15 +69,23 @@ in
+           scripts before forwarding the value to the
+           <varname>displayManager</varname>.
+         '';
+-        apply = map (d: d // {
+-          manage = "desktop";
+-          start = d.start
+-          + optionalString (needBGCond d) ''
+-            if [ -e $HOME/.background-image ]; then
+-              ${pkgs.feh}/bin/feh --bg-${cfg.wallpaper.mode} ${optionalString cfg.wallpaper.combineScreens "--no-xinerama"} $HOME/.background-image
+-            fi
+-          '';
+-        });
++        apply = map (d:
++          let
++            dm = { supportExternalWM = false; } // d;
++            str = optionalString (needBGCond d) ''
++              if [ -e $HOME/.background-image ]; then
++                ${pkgs.feh}/bin/feh --bg-${cfg.wallpaper.mode} ${optionalString cfg.wallpaper.combineScreens "--no-xinerama"} $HOME/.background-image
++              fi
++            '';
++          in
++            dm //(
++            if dm.supportExternalWM
++            then {
++              genStart = wm: dm.genStart wm + str;
++            }
++            else {
++              start = d.start + str;
++            }));
+       };
+ 
+       default = mkOption {
+@@ -95,5 +103,5 @@ in
+ 
+   };
+ 
+-  config.services.xserver.displayManager.session = cfg.session;
++  config.services.xserver.displayManager.dmSessions = cfg.session;
+ }
+diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
+index 9fdbe753dad5..677dc31e7742 100644
+--- a/nixos/modules/services/x11/display-managers/default.nix
++++ b/nixos/modules/services/x11/display-managers/default.nix
+@@ -210,32 +210,26 @@ in
+         '';
+       };
+ 
+-      session = mkOption {
++      dmSessions = mkOption {
++        default = [];
++        description = ''
++          List of enabled desktop manager sessions. Each session can
++          either support or not support the use of external window
++          managers. If external window are supported, it must provide
++          a function <varname>genStart</varname> that takes a package
++          (the window manager's startup script) and returns a string
++          (the desktop manager's startup script), otherwise it should
++          provide a string <varname>start</varname> that represents its
++          startup script.
++        '';
++      };
++
++      wmSessions = mkOption {
+         default = [];
+-        example = literalExample
+-          ''
+-            [ { manage = "desktop";
+-                name = "xterm";
+-                start = '''
+-                  ''${pkgs.xterm}/bin/xterm -ls &
+-                  waitPID=$!
+-                ''';
+-              }
+-            ]
+-          '';
+         description = ''
+-          List of sessions supported with the command used to start each
+-          session.  Each session script can set the
+-          <varname>waitPID</varname> shell variable to make this script
+-          wait until the end of the user session.  Each script is used
+-          to define either a window manager or a desktop manager.  These
+-          can be differentiated by setting the attribute
+-          <varname>manage</varname> either to <literal>"window"</literal>
+-          or <literal>"desktop"</literal>.
+-
+-          The list of desktop manager and window manager should appear
+-          inside the display manager with the desktop manager name
+-          followed by the window manager name.
++          List of enabled window manager sessions. All sessions should
++          provide a string <varname>start</varname> that represents its
++          startup script
+         '';
+       };
+ 
+@@ -414,22 +408,17 @@ in
+     # that do not have upstream session files (those defined using services.{display,desktop,window}Manager.session options).
+     services.xserver.displayManager.sessionPackages =
+       let
+-        dms = filter (s: s.manage == "desktop") cfg.displayManager.session;
+-        wms = filter (s: s.manage == "window") cfg.displayManager.session;
++        dms = cfg.displayManager.dmSessions;
++        wms = cfg.displayManager.wmSessions;
+ 
+         # Script responsible for starting the window manager and the desktop manager.
+-        xsession = dm: wm: pkgs.writeScript "xsession" ''
+-          #! ${pkgs.bash}/bin/bash
+-
++        xsession = startup: pkgs.writeShellScript "xsession" ''
+           # Legacy session script used to construct .desktop files from
+           # `services.xserver.displayManager.session` entries. Called from
+           # `sessionWrapper`.
+ 
+-          # Start the window manager.
+-          ${wm.start}
+-
+-          # Start the desktop manager.
+-          ${dm.start}
++          # Run the startup script.
++          ${startup}
+ 
+           ${optionalString cfg.updateDbusEnvironment ''
+             ${lib.getBin pkgs.dbus}/bin/dbus-update-activation-environment --systemd --all
+@@ -441,39 +430,60 @@ in
+ 
+           exit 0
+         '';
++      writeSessionFile = {sessionName, script, desktopNames}:
++        pkgs.writeTextFile {
++          name = "${sessionName}-xsession";
++          destination = "/share/xsessions/${sessionName}.desktop";
++          # Desktop Entry Specification:
++          # - https://standards.freedesktop.org/desktop-entry-spec/latest/
++          # - https://standards.freedesktop.org/desktop-entry-spec/latest/ar01s06.html
++          text = ''
++            [Desktop Entry]
++            Version=1.0
++            Type=XSession
++            TryExec=${script}
++            Exec=${script}
++            Name=${sessionName}
++            DesktopNames=${desktopNames}
++          '';
++          } // {
++           providedSessions = [ sessionName ];
++          };
+       in
+         # We will generate every possible pair of WM and DM.
+         concatLists (
+-            builtins.map
+-            ({dm, wm}: let
+-              sessionName = "${dm.name}${optionalString (wm.name != "none") ("+" + wm.name)}";
+-              script = xsession dm wm;
+-              desktopNames = if dm ? desktopNames
+-                             then concatStringsSep ";" dm.desktopNames
+-                             else sessionName;
+-            in
+-              optional (dm.name != "none" || wm.name != "none")
+-                (pkgs.writeTextFile {
+-                  name = "${sessionName}-xsession";
+-                  destination = "/share/xsessions/${sessionName}.desktop";
+-                  # Desktop Entry Specification:
+-                  # - https://standards.freedesktop.org/desktop-entry-spec/latest/
+-                  # - https://standards.freedesktop.org/desktop-entry-spec/latest/ar01s06.html
+-                  text = ''
+-                    [Desktop Entry]
+-                    Version=1.0
+-                    Type=XSession
+-                    TryExec=${script}
+-                    Exec=${script}
+-                    Name=${sessionName}
+-                    DesktopNames=${desktopNames}
+-                  '';
+-                } // {
+-                  providedSessions = [ sessionName ];
+-                })
+-            )
++          builtins.map
++            ({dm, wm}: optional dm.supportExternalWM
++              (let
++                sessionName = "${dm.name}+${wm.name}";
++                startup = dm.genStart wm.bin;
++                script = xsession startup;
++                desktopNames = if dm ? desktopNames
++                               then concatStringsSep ";" dm.desktopNames
++                               else sessionName;
++              in
++                writeSessionFile {
++                  inherit sessionName script desktopNames;
++                }
++              ))
+             (cartesianProductOfSets { dm = dms; wm = wms; })
+-          );
++          ) ++ map (dm:
++            let
++              sessionName = dm.name;
++              startup =
++                if dm.supportExternalWM
++                then dm.genStart null
++                else dm.start;
++              script = xsession startup;
++              desktopNames =
++                if dm ? desktopNames
++                then concatStringsSep ";" dm.desktopNames
++                else sessionName;
++            in
++              writeSessionFile {
++                inherit sessionName script desktopNames;
++              }
++          ) (filter (dm: dm.name != "none") dms);
+ 
+     # Make xsessions and wayland sessions available in XDG_DATA_DIRS
+     # as some programs have behavior that depends on them being present
+diff --git a/nixos/modules/services/x11/window-managers/default.nix b/nixos/modules/services/x11/window-managers/default.nix
+index 9ca24310e567..8064147e27b9 100644
+--- a/nixos/modules/services/x11/window-managers/default.nix
++++ b/nixos/modules/services/x11/window-managers/default.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, ... }:
++{ config, lib, pkgs, ... }:
+ 
+ with lib;
+ 
+@@ -41,7 +41,7 @@ in
+     ./xmonad.nix
+     ./yeahwm.nix
+     ./qtile.nix
+-    ./none.nix ];
++  ];
+ 
+   options = {
+ 
+@@ -59,9 +59,10 @@ in
+           scripts before forwarding the value to the
+           <varname>displayManager</varname>.
+         '';
+-        apply = map (d: d // {
+-          manage = "window";
+-        });
++        apply = map (w:
++          w // {
++            bin = pkgs.writeShellScript "run-${w.name}" w.start;
++          });
+       };
+ 
+       default = mkOption {
+@@ -80,6 +81,6 @@ in
+   };
+ 
+   config = {
+-    services.xserver.displayManager.session = cfg.session;
++    services.xserver.displayManager.wmSessions = cfg.session;
+   };
+ }
