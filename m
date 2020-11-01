@@ -1,28 +1,28 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.pysideTools: refactor to use multiple outputs
-Date: Sun, 01 Nov 2020 15:29:00 +0000
-Message-ID: <102356.patch.5a03f8ba8054@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.pyside: refactor to use multiple outputs
+Date: Sun, 01 Nov 2020 15:29:01 +0000
+Message-ID: <102356.patch.b6a2387ddc96@nixpkgs.nixlore.dev>
 In-Reply-To: <102356@nixpkgs.nixlore.dev>
 References: <102356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102356/commits/5a03f8ba8054a1af6bf79857cc08d3a967815570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102356/commits/b6a2387ddc9676db294bc657b3a8d495740851dc
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyside/tools.nix | 6 ++++++
+ pkgs/development/python-modules/pyside/default.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyside/tools.nix b/pkgs/development/python-modules/pyside/tools.nix
-index 9698c09f3478..cc52a0502f28 100644
---- a/pkgs/development/python-modules/pyside/tools.nix
-+++ b/pkgs/development/python-modules/pyside/tools.nix
-@@ -12,6 +12,12 @@ buildPythonPackage rec {
-     sha256 = "017i2yxgjrisaifxqnl3ym8ijl63l2yl6a3474dsqhlyqz2nx2ll";
-   };
+diff --git a/pkgs/development/python-modules/pyside/default.nix b/pkgs/development/python-modules/pyside/default.nix
+index 8eae5034a4f8..2bbeb7a1233f 100644
+--- a/pkgs/development/python-modules/pyside/default.nix
++++ b/pkgs/development/python-modules/pyside/default.nix
+@@ -13,6 +13,12 @@ buildPythonPackage rec {
+ 
+   enableParallelBuilding = true;
  
 +  outputs = [ "out" "dev" ];
 +
@@ -30,6 +30,6 @@ index 9698c09f3478..cc52a0502f28 100644
 +    cmakeFlagsArray=("-DCMAKE_INSTALL_PREFIX=$dev")
 +  '';
 +
-   nativeBuildInputs = [ cmake ];
+   nativeBuildInputs = [ cmake pysideGeneratorrunner pysideShiboken qt4 ];
  
-   buildInputs = [ qt4 ];
+   buildInputs = [ mesa libGL ];
