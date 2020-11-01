@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualbox incompatible with plasma desktop on 20.09
-Date: Sun, 01 Nov 2020 18:19:16 +0000
-Message-ID: <101023.c720130514@nixpkgs.nixlore.dev>
-In-Reply-To: <101023@nixpkgs.nixlore.dev>
-References: <101023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: 3.6.3 -> 3.6.4
+Date: Sun, 01 Nov 2020 21:46:58 +0000
+Message-ID: <100777.c720156764@nixpkgs.nixlore.dev>
+In-Reply-To: <100777@nixpkgs.nixlore.dev>
+References: <100777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101023#issuecomment-720130514
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100777#issuecomment-720156764
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Made https://github.com/NixOS/nixpkgs/pull/102347 Fix this.
+Can we revisit this? The CVE it addresses is critical and @AndersonTorres has already merged this update into 20.09 (#100896) so unstable is currently behind 20.09.
