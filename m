@@ -1,106 +1,94 @@
 From: "Zeref" <zeref@Gilganix.localdomain>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] reversal-icon-theme: init at 2020-10-31
-Date: Sun, 01 Nov 2020 23:51:19 +0000
-Message-ID: <102406.patch.db034688d24b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] orchis-theme: init at 2020-10-25
+Date: Sun, 01 Nov 2020 23:51:20 +0000
+Message-ID: <102406.patch.0c7930e1b0d9@nixpkgs.nixlore.dev>
 In-Reply-To: <102406@nixpkgs.nixlore.dev>
 References: <102406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102406/commits/db034688d24b1f1de63231fa2df88d57dbfe231c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102406/commits/0c7930e1b0d90b5d096de7117e4cbe357d80dcf3
 X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../icons/reversal-icon-theme/default.nix     | 57 -------------------
- 1 file changed, 57 deletions(-)
+ pkgs/data/themes/orchis-theme/default.nix | 38 -----------------------
+ 1 file changed, 38 deletions(-)
 
-diff --git a/pkgs/data/icons/reversal-icon-theme/default.nix b/pkgs/data/icons/reversal-icon-theme/default.nix
-index 3f11f3e5a28d..8c9d93b743b7 100644
---- a/pkgs/data/icons/reversal-icon-theme/default.nix
-+++ b/pkgs/data/icons/reversal-icon-theme/default.nix
-@@ -1,22 +1,7 @@
--<<<<<<< HEAD
--<<<<<<< HEAD
- { stdenv, fetchFromGitHub, gtk3, gnome-themes-extra }:
+diff --git a/pkgs/data/themes/orchis-theme/default.nix b/pkgs/data/themes/orchis-theme/default.nix
+index 8d712eb1ec89..617fa0931718 100644
+--- a/pkgs/data/themes/orchis-theme/default.nix
++++ b/pkgs/data/themes/orchis-theme/default.nix
+@@ -1,15 +1,7 @@
+ { stdenv, fetchFromGitHub, gtk3, gnome-themes-extra, gtk-engine-murrine, bc }:
  stdenv.mkDerivation rec {
-   pname = "reversal-icon-theme";
-   version = "unstable-2020-10-31";
--=======
--{ stdenv, fetchFromGitHub, gtk3, gnome-themes-extra, gtk-engine-murrine, bc }:
--=======
--{ stdenv, fetchFromGitHub, gtk3, gnome-themes-extra }:
-->>>>>>> 67ab5177fbf (reversal-icon-theme: gtk3 moved, bc opt-ed out.)
--stdenv.mkDerivation rec {
--  pname = "reversal-icon-theme";
+   pname = "orchis-theme";
 -<<<<<<< HEAD
--  version = "unstable";
-->>>>>>> 81ee8dca964 (reversal-icon-theme: fb6cb29 packaged by @ImExtends)
+-<<<<<<< HEAD
+   version = "unstable-2020-10-25";
 -=======
--  version = "unstable-2020-10-31";
-->>>>>>> 910e16a6f9e (Fixed wrong installation directory + date.)
+-  version = "unstable";
+->>>>>>> d6e57063ca5 (orchis-theme: latest commit packaged by @ImExtends)
+-=======
+-  version = "unstable-2020-10-25";
+->>>>>>> 776f1ce64ef (Fixed missing date.)
  
    src = fetchFromGitHub {
-     repo = "Reversal-icon-theme";
-@@ -25,25 +10,13 @@ stdenv.mkDerivation rec {
-     sha256 = "15vml083kd40hzfb6s1f5xndwqz6ys58sg076cvpz9vsbxhwbjnl";
+     repo = "Orchis-theme";
+@@ -18,21 +10,11 @@ stdenv.mkDerivation rec {
+     sha256 = "1l3icm7z8rq962bp47kklgivi2hlxnmv99q06h0qz7nsp0jaimzi";
    };
  
 -<<<<<<< HEAD
 -<<<<<<< HEAD
--  nativeBuildInputs = [ gtk3 ];
--
--  buildInputs = [ gnome-themes-extra ];
 -=======
--  buildInputs = [ gtk3 gnome-themes-extra gtk-engine-murrine bc ];
-->>>>>>> 81ee8dca964 (reversal-icon-theme: fb6cb29 packaged by @ImExtends)
--=======
-   nativeBuildInputs = [ gtk3 ];
+->>>>>>> 6eef0e5e706 (orchis-theme: gtk3 moved to nativeBuildInputs.)
+   nativeBuildInputs = [ gtk3 bc ];
  
    buildInputs = [ gnome-themes-extra ];
-->>>>>>> 67ab5177fbf (reversal-icon-theme: gtk3 moved, bc opt-ed out.)
+ 
+   propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+-<<<<<<< HEAD
+-=======
+-  buildInputs = [ gtk3 gnome-themes-extra gtk-engine-murrine bc ];
+->>>>>>> d6e57063ca5 (orchis-theme: latest commit packaged by @ImExtends)
+-=======
+->>>>>>> 6eef0e5e706 (orchis-theme: gtk3 moved to nativeBuildInputs.)
  
    patchPhase = ''patchShebangs install.sh'';
  
-   installPhase = ''
--<<<<<<< HEAD
--<<<<<<< HEAD
-     mkdir -p $out/share/icons
-     ./install.sh --dest $out/share/icons
+@@ -40,33 +22,13 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/share/themes
+     ./install.sh --dest $out/share/themes
    '';
-@@ -55,34 +28,4 @@ stdenv.mkDerivation rec {
+-<<<<<<< HEAD
+-<<<<<<< HEAD
+-<<<<<<< HEAD
+-
+-=======
+     
+->>>>>>> d157e6abf9e (Added meta.)
+-=======
+-
+->>>>>>> 6eef0e5e706 (orchis-theme: gtk3 moved to nativeBuildInputs.)
+   meta = with stdenv.lib; {
+     description = "Orchis is a theme for GNOME/GTK based desktop environments";
+     homepage = "https://github.com/vinceliuice/Orchis-theme";
+     license = licenses.gpl3;
      platforms = platforms.linux;
-     maintainers = with maintainers; [ icy-thought ];
+-<<<<<<< HEAD
+     maintainers = with maintainers; [ icy-ihought ];
    };
--
+ 
 -=======
--    mkdir -p $out/share/themes
--    ./install.sh --dest $out/share/themes
+->>>>>>> d6e57063ca5 (orchis-theme: latest commit packaged by @ImExtends)
 -=======
--    mkdir -p $out/share/icons
--    ./install.sh --dest $out/share/icons
-->>>>>>> 910e16a6f9e (Fixed wrong installation directory + date.)
--  '';
--<<<<<<< HEAD
--<<<<<<< HEAD
--
-->>>>>>> 81ee8dca964 (reversal-icon-theme: fb6cb29 packaged by @ImExtends)
--=======
--  
--=======
--
-->>>>>>> 67ab5177fbf (reversal-icon-theme: gtk3 moved, bc opt-ed out.)
--  meta = with stdenv.lib; {
--    description = "Reversal icon theme";
--    homepage = "https://github.com/yeyushengfan258/Reversal-icon-theme";
--    license = licenses.gpl3;
--    platforms = platforms.linux;
 -    maintainers = with maintainers; [ Icy-Thought ];
 -  };
 -<<<<<<< HEAD
-->>>>>>> 62ba3936025 (Added meta)
+->>>>>>> d157e6abf9e (Added meta.)
 -=======
 -
-->>>>>>> 67ab5177fbf (reversal-icon-theme: gtk3 moved, bc opt-ed out.)
+->>>>>>> 6eef0e5e706 (orchis-theme: gtk3 moved to nativeBuildInputs.)
  }
