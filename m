@@ -1,40 +1,15 @@
-From: "matthewcroughan" <matt@croughan.sh>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/activation: expose activation scripts
-Date: Sun, 01 Nov 2020 05:22:49 +0000
-Message-ID: <102320.patch.ca667d640733@nixpkgs.nixlore.dev>
-In-Reply-To: <102320@nixpkgs.nixlore.dev>
-References: <102320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale: use upstream systemd service config.
+Date: Sun, 01 Nov 2020 05:40:24 +0000
+Message-ID: <102202.c720034206@nixpkgs.nixlore.dev>
+In-Reply-To: <102202@nixpkgs.nixlore.dev>
+References: <102202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102320/commits/ca667d640733248542f53482434404f87de670ab
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102202#issuecomment-720034206
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/activation/activation-script.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
-index ddfd1af4a319..a05bdf58435d 100644
---- a/nixos/modules/system/activation/activation-script.nix
-+++ b/nixos/modules/system/activation/activation-script.nix
-@@ -64,7 +64,7 @@ in
- 
-       type = types.attrsOf types.unspecified; # FIXME
- 
--      apply = set: {
-+      apply = set: set // {
-         script =
-           ''
-             #! ${pkgs.runtimeShell}
-@@ -127,7 +127,7 @@ in
- 
-       type = types.attrsOf types.unspecified;
- 
--      apply = set: {
-+      apply = set: set // {
-         script = ''
-           unset PATH
-           for i in ${toString path}; do
+@aanderse Ready for another look. The package now includes the systemd unit (with correct paths and removed impure /etc reference), and the module is the minimum deviation from that to make the module parameter work. Tested successfully on my own NixOS systems.
