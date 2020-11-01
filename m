@@ -1,31 +1,43 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openafs_1_8: disable for hardened kernels
-Date: Sun, 01 Nov 2020 22:37:21 +0000
-Message-ID: <102399.patch.efd853f0812a@nixpkgs.nixlore.dev>
-In-Reply-To: <102399@nixpkgs.nixlore.dev>
-References: <102399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.xpadneo: 0.8.3 -> 0.8.4
+Date: Sun, 01 Nov 2020 22:37:59 +0000
+Message-ID: <102381.c720162828@nixpkgs.nixlore.dev>
+In-Reply-To: <102381@nixpkgs.nixlore.dev>
+References: <102381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102399/commits/efd853f0812a7644653a13622151b1985615e522
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102381#issuecomment-720162828
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/openafs/1.8/module.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 102381` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
-index e5a475e4625e..7b7a69fcf8ba 100644
---- a/pkgs/servers/openafs/1.8/module.nix
-+++ b/pkgs/servers/openafs/1.8/module.nix
-@@ -56,7 +56,7 @@ in stdenv.mkDerivation {
-     license = licenses.ipl10;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.maggesi maintainers.spacefrogg ];
--    broken = with kernel; kernelOlder "3.18" || kernelAtLeast "5.8";
-+    broken = with kernel; kernelOlder "3.18" || kernelAtLeast "5.8" || isHardened;
-   };
- 
- }
+  2 packages marked as broken and skipped:
+
+- linuxPackages_hardkernel_4_14.xpadneo
+- linuxPackages_hardkernel_latest.xpadneo
+
+  7 packages failed to build:
+
+- linuxPackages.xpadneo (linuxPackages_5_4.xpadneo)
+- linuxPackages_4_19.xpadneo
+- linuxPackages_5_8.xpadneo
+- linuxPackages_5_9.xpadneo (linuxPackages_latest.xpadneo)
+- linuxPackages_latest_hardened.xpadneo
+- linuxPackages_testing_bcachefs.xpadneo
+- linuxPackages_zen.xpadneo
+
+  10 packages built:
+
+- linuxPackages-libre.xpadneo
+- linuxPackages_4_14.xpadneo
+- linuxPackages_4_4.xpadneo
+- linuxPackages_4_9.xpadneo
+- linuxPackages_hardened.xpadneo
+- linuxPackages_latest-libre.xpadneo
+- linuxPackages_latest_xen_dom0.xpadneo
+- linuxPackages_latest_xen_dom0_hardened.xpadneo
+- linuxPackages_xen_dom0.xpadneo
+- linuxPackages_xen_dom0_hardened.xpadneo
