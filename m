@@ -1,23 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Paperwork 2.0
-Date: Sun, 01 Nov 2020 09:56:54 +0000
-Message-ID: <102235.rc515600852@nixpkgs.nixlore.dev>
-In-Reply-To: <102235.rc515534464@nixpkgs.nixlore.dev>
-References: <102235@nixpkgs.nixlore.dev> <102235.rc515534464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5: 5.15.0 -> 5.15.1
+Date: Sun, 01 Nov 2020 09:58:02 +0000
+Message-ID: <102216.c720056111@nixpkgs.nixlore.dev>
+In-Reply-To: <102216@nixpkgs.nixlore.dev>
+References: <102216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102235#discussion_r515600852
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102216#issuecomment-720056111
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -4302,7 +4306,10 @@ in {
->  
->    paperspace = callPackage ../development/python-modules/paperspace { };
->  
-> +  openpaperwork-core = callPackage ../applications/office/paperwork/opencore.nix { };
-> +  openpaperwork-gtk = callPackage ../applications/office/paperwork/opengtk.nix { };
-
-there is openpaperwork-gtk and paperwork-gtk, and they are different...
+Rebuilding my system now with this update based on top of https://github.com/NixOS/nixpkgs/pull/101369.
