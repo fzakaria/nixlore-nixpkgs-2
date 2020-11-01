@@ -1,25 +1,19 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox{,-bin}: 80.0 -> 80.0.2
-Date: Sun, 01 Nov 2020 12:30:33 +0000
-Message-ID: <102266.c720081121@nixpkgs.nixlore.dev>
-In-Reply-To: <102266@nixpkgs.nixlore.dev>
-References: <102266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exim: unconditionally build with dsearch lookups enabled
+Date: Sun, 01 Nov 2020 12:31:03 +0000
+Message-ID: <102217.r521220082@nixpkgs.nixlore.dev>
+In-Reply-To: <102217@nixpkgs.nixlore.dev>
+References: <102217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102266#issuecomment-720081121
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102217#pullrequestreview-521220082
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102266` [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  7 packages built:
+TIL I'm maintaining this package
 
-- adoptopenjdk-icedtea-web
-- dropbox
-- dropbox-cli
-- firefox-bin-unwrapped
-- xulrunner (firefox-unwrapped)
-- mate.caja-dropbox
-- slimerjs
+Reviewed-by: dasJ <dasJ@users.noreply.github.com>
