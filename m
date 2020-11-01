@@ -1,27 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tectonic: 0.2.0 -> 0.3.0
-Date: Sun, 01 Nov 2020 20:31:08 +0000
-Message-ID: <102382.rc515668305@nixpkgs.nixlore.dev>
-In-Reply-To: <102382.rc515659866@nixpkgs.nixlore.dev>
-References: <102382@nixpkgs.nixlore.dev> <102382.rc515659866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonsh: 0.9.23 -> 0.9.24
+Date: Sun, 01 Nov 2020 20:32:47 +0000
+Message-ID: <102377.c720147207@nixpkgs.nixlore.dev>
+In-Reply-To: <102377@nixpkgs.nixlore.dev>
+References: <102377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102382#discussion_r515668305
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102377#issuecomment-720147207
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tectonic/default.nix b/pkgs/tools/typesetting/tectonic/default.nix
-> @@ -3,16 +3,16 @@
-> [...]
->      repo = "tectonic";
->      rev = "tectonic@${version}";
-> -    sha256 = "+kHp5qy0lzT5sLoxC1tlW6oaKZ11vQF+30zW0wXlQBU=";
-> +    sha256 = "yJzfymA4elyyeVR8FzTJe8wgs+vm3RWwcOh7IlmBYPE=";
->    };
->  
-> -  cargoSha256 = "bsuNHqr/8OTG3LXd+PYPKsXEBpbcwxP4A7SEqLYNKU0=";
-> +  cargoSha256 = "7zqr54H6GemiM/xuHOH6+s669IG2orj1neoqAH+wnV4=";
+Result of `nixpkgs-review pr 102377` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Sure, thanks!
+  1 package built:
+
+- xonsh
