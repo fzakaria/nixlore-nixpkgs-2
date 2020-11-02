@@ -1,36 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libfilezilla: 0.24.1 -> 0.25.0
-Date: Mon, 02 Nov 2020 23:24:28 +0000
-Message-ID: <102548.patch.255690f7183f@nixpkgs.nixlore.dev>
-In-Reply-To: <102548@nixpkgs.nixlore.dev>
-References: <102548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] home-manager: 2020-03-17 -> 2020-11-02
+Date: Mon, 02 Nov 2020 23:24:57 +0000
+Message-ID: <102549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102548/commits/255690f7183f64eae8673664c5ec12f3584507fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102549
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libfilezilla/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update home-manager to its release-20.09 branch, so that users don't run
+into issues due to the removal of `loaOf`.
 
-diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
-index 455d42e30502..e5b76b1435fa 100644
---- a/pkgs/development/libraries/libfilezilla/default.nix
-+++ b/pkgs/development/libraries/libfilezilla/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libfilezilla";
--  version = "0.24.1";
-+  version = "0.25.0";
- 
-   src = fetchurl {
-     url = "https://download.filezilla-project.org/${pname}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-/dW07hkWr3sdQC591GfwXfdiS7ZfuVoIdaA3EuzC1v0=";
-+    sha256 = "0akvki7n5rwmc52wss25i3h4nwl935flhjypf8dx3lvf4jszxxiv";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+###### Motivation for this change
+
+Closes #102313.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I didn't check if this actually works (since I use the NixOS module as opposed to this package), but enough people have had issues in the past day or so that I figure it's a good idea to update this ASAP.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102549
+base-commit: 6c76f598106495c320d6f75a97eff94d47e48c4b
