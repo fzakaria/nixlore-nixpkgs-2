@@ -1,32 +1,45 @@
-From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
+From: "nanashi0x74" <rian.lindenberger@mpq.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openapi-generator-cli: 4.2.2 -> 4.3.1
-Date: Mon, 02 Nov 2020 12:46:06 +0000
-Message-ID: <102478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openapi-generator-cli: 4.2.2 -> 4.3.1
+Date: Mon, 02 Nov 2020 12:46:07 +0000
+Message-ID: <102478.patch.41b0182e0266@nixpkgs.nixlore.dev>
+In-Reply-To: <102478@nixpkgs.nixlore.dev>
+References: <102478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102478/commits/41b0182e02665b2706fe7215cfc5a3f0297e177b
 X-GitHub-Login: NANASHI0X74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-a specification generated using https://github.com/tfranzel/drf-spectacular would not work with the old version
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102478
-base-commit: 92781c27bd16862e50f6e9b65a01d12d843cca59
+ pkgs/tools/networking/openapi-generator-cli/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/openapi-generator-cli/default.nix b/pkgs/tools/networking/openapi-generator-cli/default.nix
+index 2b09fe901d07..4630342cf8ae 100644
+--- a/pkgs/tools/networking/openapi-generator-cli/default.nix
++++ b/pkgs/tools/networking/openapi-generator-cli/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, jre, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.2.2";
++  version = "4.3.1";
+   pname = "openapi-generator-cli";
+ 
+   jarfilename = "${pname}-${version}.jar";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://maven/org/openapitools/${pname}/${version}/${jarfilename}";
+-    sha256 = "1pafv432ll3pp52580pbnk0gnrm6byl5fkrf1rarhxfkpkr82yif";
++    sha256 = "1h9infspwbij9ahb376vc4ijakrqb7xww573ccrqvchxphbcsf7l";
+   };
+ 
+   phases = [ "installPhase" ];
+@@ -31,4 +31,3 @@ stdenv.mkDerivation rec {
+     maintainers = [ maintainers.shou ];
+   };
+ }
+-
