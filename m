@@ -1,15 +1,16 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/chrony: fix owner of chrony drift file
-Date: Mon, 02 Nov 2020 20:46:40 +0000
-Message-ID: <102528.c720715049@nixpkgs.nixlore.dev>
-In-Reply-To: <102528@nixpkgs.nixlore.dev>
-References: <102528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.pyobjc: Reinit
+Date: Mon, 02 Nov 2020 20:49:49 +0000
+Message-ID: <102306.c720716619@nixpkgs.nixlore.dev>
+In-Reply-To: <102306@nixpkgs.nixlore.dev>
+References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102528#issuecomment-720715049
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306#issuecomment-720716619
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @kevincox @ajs124 @flokli
+Well do I need to install quicktime for this?
+> error: while setting up the build environment: getting attributes of path '/System/Library/Frameworks/QuickTime.framework': No such file or directory
