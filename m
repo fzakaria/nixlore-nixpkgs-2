@@ -1,33 +1,73 @@
-From: "evax" <evax@users.noreply.github.com>
+From: "Evax Software" <contact@evax.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pandas-datareader: init at 0.9.0
-Date: Mon, 02 Nov 2020 09:24:25 +0000
-Message-ID: <102458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pandas-datareader: init at 0.9.0
+Date: Mon, 02 Nov 2020 09:24:26 +0000
+Message-ID: <102458.patch.14944b130643@nixpkgs.nixlore.dev>
+In-Reply-To: <102458@nixpkgs.nixlore.dev>
+References: <102458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102458/commits/14944b130643f3f0310cbd7cf32847b8314b9749
 X-GitHub-Login: evax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Up to date remote data access for pandas, works for multiple versions of pandas.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102458
-base-commit: f38d5cf727dbf4127fbb0ef3da527b08a7992606
+ .../pandas-datareader/default.nix             | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pandas-datareader/default.nix
+
+diff --git a/pkgs/development/python-modules/pandas-datareader/default.nix b/pkgs/development/python-modules/pandas-datareader/default.nix
+new file mode 100644
+index 000000000000..92adfb9d3f16
+--- /dev/null
++++ b/pkgs/development/python-modules/pandas-datareader/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++, isPy27
++, pandas
++, lxml
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "pandas-datareader";
++  version = "0.9.0";
++  disabled = isPy27;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "b2cbc1e16a6ab9ff1ed167ae2ea92839beab9a20823bd00bdfb78155fa04f891";
++  };
++
++  # Tests are trying to load data over the network
++  doCheck = false;
++  pythonImportsCheck = [ "pandas_datareader" ];
++
++  propagatedBuildInputs = [ pandas lxml requests ];
++
++  meta = with stdenv.lib; {
++    description = "Up to date remote data access for pandas, works for multiple versions of pandas";
++    homepage = "https://github.com/pydata/pandas-datareader";
++    license= licenses.bsd3;
++    maintainers = with maintainers; [ evax ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d209c34bdd8f..37410a329ede 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4304,6 +4304,8 @@ in {
+   else
+     callPackage ../development/python-modules/pandas/2.nix { };
+ 
++  pandas-datareader = callPackage ../development/python-modules/pandas-datareader { };
++
+   pandoc-attributes = callPackage ../development/python-modules/pandoc-attributes { };
+ 
+   pandocfilters = callPackage ../development/python-modules/pandocfilters { };
