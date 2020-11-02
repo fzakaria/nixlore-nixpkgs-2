@@ -1,33 +1,65 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "Rakesh Gupta" <rakesh.gupta@formbay.com.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.xmljson: init at 0.2.1
-Date: Mon, 02 Nov 2020 07:10:34 +0000
-Message-ID: <102440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.xmljson: init at 0.2.1
+Date: Mon, 02 Nov 2020 07:10:35 +0000
+Message-ID: <102440.patch.7e820842a902@nixpkgs.nixlore.dev>
+In-Reply-To: <102440@nixpkgs.nixlore.dev>
+References: <102440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102440/commits/7e820842a902b3a24eb23ee537858747df6ef9ac
 X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pythonPackages.xmljson: init at 0.2.1
-###### Motivation for this change
-This is required for adding `pythonPackages.imantics`. https://github.com/NixOS/nixpkgs/pull/102442
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102440
-base-commit: 8eea6fcf0d8c29b422a9b464c03194baae430adb
+ .../python-modules/xmljson/default.nix        | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/xmljson/default.nix
+
+diff --git a/pkgs/development/python-modules/xmljson/default.nix b/pkgs/development/python-modules/xmljson/default.nix
+new file mode 100644
+index 000000000000..dd5d84afacb4
+--- /dev/null
++++ b/pkgs/development/python-modules/xmljson/default.nix
+@@ -0,0 +1,26 @@
++{ buildPythonPackage
++, fetchPypi
++, lib
++, lxml
++}:
++
++buildPythonPackage rec {
++  pname = "xmljson";
++  version = "0.2.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "b4158e66aa1e62ee39f7f80eb2fe4f767670ba3c0d5de9804420dc53427fdec8";
++  };
++
++  checkInputs = [
++    lxml
++  ];
++
++  meta = with lib; {
++    description = "Converts XML into dictionary structures and vice-versa";
++    homepage = "https://github.com/sanand0/xmljson";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ rakesh4g ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d209c34bdd8f..a46c47a834fd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7704,6 +7704,8 @@ in {
+ 
+   xml2rfc = callPackage ../development/python-modules/xml2rfc { };
+ 
++  xmljson = callPackage ../development/python-modules/xmljson { };
++
+   xmlschema = callPackage ../development/python-modules/xmlschema { };
+ 
+   xmltodict = callPackage ../development/python-modules/xmltodict { };
