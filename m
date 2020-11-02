@@ -1,19 +1,17 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] update tmux-resurrect and tmux-continuum
-Date: Mon, 02 Nov 2020 09:44:48 +0000
-Message-ID: <101971.r521471005@nixpkgs.nixlore.dev>
-In-Reply-To: <101971@nixpkgs.nixlore.dev>
-References: <101971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entt: init at 3.5.2
+Date: Mon, 02 Nov 2020 11:01:23 +0000
+Message-ID: <102036.r521529058@nixpkgs.nixlore.dev>
+In-Reply-To: <102036@nixpkgs.nixlore.dev>
+References: <102036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101971#pullrequestreview-521471005
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102036#pullrequestreview-521529058
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Excellent! Thanks @RonanMacF
-
-Reviewed-by: timstott <timstott@users.noreply.github.com>
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
