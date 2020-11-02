@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Unbreak paperspace
-Date: Mon, 02 Nov 2020 09:14:24 +0000
-Message-ID: <102424.rc515831206@nixpkgs.nixlore.dev>
-In-Reply-To: <102424.patch.0887f880969c@nixpkgs.nixlore.dev>
-References: <102424@nixpkgs.nixlore.dev> <102424.patch.0887f880969c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Added Orchis-Theme and Reversal-Icon-Theme
+Date: Mon, 02 Nov 2020 09:14:25 +0000
+Message-ID: <102406.rc515831223@nixpkgs.nixlore.dev>
+In-Reply-To: <102406.rc515703480@nixpkgs.nixlore.dev>
+References: <102406@nixpkgs.nixlore.dev> <102406.rc515703480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102424#discussion_r515831206
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102406#discussion_r515831223
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hyperopt/default.nix b/pkgs/development/python-modules/hyperopt/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/data/icons/reversal-icon-theme/default.nix b/pkgs/data/icons/reversal-icon-theme/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "34xIpivBYUvcN/XMVwBkqTpLgaFlWWIduazuP2U2tlg=";
+> +  src = fetchFromGitHub {
+> +    repo = "Reversal-icon-theme";
+> +    owner = "yeyushengfan258";
+> +    rev = "fb6cb29e02991915931cf1ed9b88d5257f177ed2";
+> +    sha256 = "15vml083kd40hzfb6s1f5xndwqz6ys58sg076cvpz9vsbxhwbjnl";
 > +  };
 > +
-> +  propagatedBuildInputs = [ future cloudpickle numpy networkx six tqdm scipy pymongo ];
-> +
-> +  doCheck = false;
+> +  buildInputs = [ gtk3 gnome-themes-extra gtk-engine-murrine bc ];
 
-Why are the tests disabled? We should probably replace it with importCheck.
+Checked the installation script and noticed that `bc` was not a used package. Not certain about it being used during runtime since the author did not mention anything regarding that matter in their `README.md` and thus I decided to exclude it from the `default.nix` file.
