@@ -1,19 +1,19 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3lock: 2.12 -> 2.13
-Date: Mon, 02 Nov 2020 09:51:42 +0000
-Message-ID: <102456.r521476475@nixpkgs.nixlore.dev>
-In-Reply-To: <102456@nixpkgs.nixlore.dev>
-References: <102456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tectonic: 0.2.0 -> 0.3.0
+Date: Mon, 02 Nov 2020 09:52:54 +0000
+Message-ID: <102382.c720364130@nixpkgs.nixlore.dev>
+In-Reply-To: <102382@nixpkgs.nixlore.dev>
+References: <102382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102456#pullrequestreview-521476475
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102382#issuecomment-720364130
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 102382` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-built & tested
+  1 package built:
 
-Reviewed-by: wamserma <wamserma@users.noreply.github.com>
+- tectonic
