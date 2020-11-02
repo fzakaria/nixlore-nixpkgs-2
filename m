@@ -1,34 +1,45 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gimpPlugins.focusblur: remove
-Date: Mon, 02 Nov 2020 01:20:59 +0000
-Message-ID: <102413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gimpPlugins.focusblur: remove
+Date: Mon, 02 Nov 2020 01:21:00 +0000
+Message-ID: <102413.patch.17ee53c4e3c0@nixpkgs.nixlore.dev>
+In-Reply-To: <102413@nixpkgs.nixlore.dev>
+References: <102413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102413/commits/17ee53c4e3c0ecae827152e503dffc16c7fd2bbf
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This gimp plugin is no more accessible in upstream server.
-Freshport did the same: https://www.freshports.org/graphics/gimp-focusblur-plugin/
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102413
-base-commit: 036cec187c1f079566c456d390c97c1deb412b42
+ .../graphics/gimp/plugins/default.nix            | 16 ----------------
+ 1 file changed, 16 deletions(-)
+
+diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
+index 0b5e6a7f379f..97c0429a996e 100644
+--- a/pkgs/applications/graphics/gimp/plugins/default.nix
++++ b/pkgs/applications/graphics/gimp/plugins/default.nix
+@@ -85,22 +85,6 @@ stdenv.lib.makeScope pkgs.newScope (self: with self; {
+     };
+   };
+ 
+-  focusblur = pluginDerivation rec {
+-    /* menu:
+-       Blur/Focus Blur
+-    */
+-    name = "focusblur-3.2.6";
+-    buildInputs = with pkgs; [ fftwSinglePrec ];
+-    patches = [ ./patches/focusblur-glib.patch ];
+-    postInstall = "fail";
+-    installPhase = "installPlugins src/focusblur";
+-    src = fetchurl {
+-      url = "http://registry.gimp.org/files/${name}.tar.bz2";
+-      sha256 = "1gqf3hchz7n7v5kpqkhqh8kwnxbsvlb5cr2w2n7ngrvl56f5xs1h";
+-    };
+-    meta.broken = true;
+-  };
+-
+   resynthesizer = pluginDerivation rec {
+     /* menu:
+       Edit/Fill with pattern seamless...
