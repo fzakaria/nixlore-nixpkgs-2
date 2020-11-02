@@ -1,62 +1,33 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "evax" <evax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: 20.03 -> 20.09: Unexpected change in behaviour of wpa_supplicant
-Date: Mon, 02 Nov 2020 09:20:23 +0000
-Message-ID: <102457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pandas-datareader: init at 0.9.0
+Date: Mon, 02 Nov 2020 09:24:25 +0000
+Message-ID: <102458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102457
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102458
+X-GitHub-Login: evax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I was using a manually created wpa_supplicant config (placed at `/etc/wpa_supplicant.conf`) containing all my wireless networks on NixOS 20.03 combined with the following block in my `configuration.nix`:
-```nix
-    wireless = {
-      enable = true;
-      interfaces = [ "wlp3s0"];
-      userControlled.enable = true;
-      userControlled.group = "wheel";
-    };
-```
-NixOS started the wpa supplicant and everything worked as expected.
-After updating to 20.09 NixOS is generating its own config file for wpa_supplicant which is mostly empty (only contains `ctrl_interface` and `update_config`) resulting in no wifi connectivity.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-* Be on NixOS 20.03
-* Use config snippet from section above
-* Add `nixos` channel pointing to the URL for 20.09 channel
-* do a `nixos-rebuild boot --upgrade`
-* reboot
-* Notice no more wifi
+Up to date remote data access for pandas, works for multiple versions of pandas.
 
-**Expected behavior**
-I expected that the wpa supplicant uses the existing `/etc/wpa_supplicant.conf` as it did on 20.03 or a warning that the behaviour changed.
+###### Things done
 
-**Notify maintainers**
-
-@bobismijnnaam ( https://github.com/NixOS/nixpkgs/commit/71ea6a9a41f1340e6821812f8b7e331072dbd020 )
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.72, NixOS, 20.09.1500.edb26126d98 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-20.09.1500.edb26126d98, nixos-unstable-small-21.03pre248327.278d8641c8d, nixosunstable-21.03pre248062.5265d49a36b"`
- - channels(<MY-USERNAME>): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: networking.wireless
-```
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/102457
+GitHub: https://github.com/NixOS/nixpkgs/pull/102458
+base-commit: f38d5cf727dbf4127fbb0ef3da527b08a7992606
