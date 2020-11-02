@@ -1,30 +1,37 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsdist: Replace myself with SuperSandro2000
-Date: Mon, 02 Nov 2020 00:36:39 +0000
-Message-ID: <102410.patch.6404b2571436@nixpkgs.nixlore.dev>
-In-Reply-To: <102410@nixpkgs.nixlore.dev>
-References: <102410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs26Packages.prolog-mode: unbreak
+Date: Mon, 02 Nov 2020 01:12:24 +0000
+Message-ID: <102411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102410/commits/6404b2571436f18b89d2b3601614de59fda46e1d
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102411
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/dnsdist/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Unfortunately this package doesn't contain the version number in the URL
+so it might break easily again, but it is just a matter of updating the
+sha256
 
-diff --git a/pkgs/servers/dns/dnsdist/default.nix b/pkgs/servers/dns/dnsdist/default.nix
-index b15b0bcd19fa..61fa164010e7 100644
---- a/pkgs/servers/dns/dnsdist/default.nix
-+++ b/pkgs/servers/dns/dnsdist/default.nix
-@@ -36,6 +36,6 @@ stdenv.mkDerivation rec {
-     description = "DNS Loadbalancer";
-     homepage = "https://dnsdist.org";
-     license = licenses.gpl2;
--    maintainers = with maintainers; [ das_j ];
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-   };
- }
+###### Motivation for this change
+
+Update package: beware it will happen again as the URL of the source doesn't contain the version of the package
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102411
+base-commit: 6a563e121f5b740308714c9d14c3527b8ba1816b
