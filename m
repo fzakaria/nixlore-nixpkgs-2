@@ -1,37 +1,70 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] python3Packages.azure-servicefabric: 7.1.0.45 -> 7.2.0.46
-Date: Mon, 02 Nov 2020 17:46:45 +0000
-Message-ID: <102507.patch.5d4fdf567ec4@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] python3Packages.azure-synapse-artifacts: init at 0.3.0
+Date: Mon, 02 Nov 2020 17:46:46 +0000
+Message-ID: <102507.patch.f8d5953a0a9b@nixpkgs.nixlore.dev>
 In-Reply-To: <102507@nixpkgs.nixlore.dev>
 References: <102507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102507/commits/5d4fdf567ec436b68930c73b4b6249a506d07615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102507/commits/f8d5953a0a9bd6888cd2d6177621f19b3c07a4e7
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-servicefabric/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../azure-synapse-artifacts/default.nix       | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/azure-synapse-artifacts/default.nix
 
-diff --git a/pkgs/development/python-modules/azure-servicefabric/default.nix b/pkgs/development/python-modules/azure-servicefabric/default.nix
-index ad89f23c3c29..f34d3d62ba3b 100644
---- a/pkgs/development/python-modules/azure-servicefabric/default.nix
-+++ b/pkgs/development/python-modules/azure-servicefabric/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/development/python-modules/azure-synapse-artifacts/default.nix b/pkgs/development/python-modules/azure-synapse-artifacts/default.nix
+new file mode 100644
+index 000000000000..85ec70f704c7
+--- /dev/null
++++ b/pkgs/development/python-modules/azure-synapse-artifacts/default.nix
+@@ -0,0 +1,31 @@
++{ lib, buildPythonPackage, fetchPypi
++, azure-common
++, azure-core
++, msrest
++}:
++
++buildPythonPackage rec {
++  pname = "azure-synapse-artifacts";
++  version = "0.3.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    extension = "zip";
++    sha256 = "0p43zmw96fh3wp75phf3fcqdfb36adqvxfc945yfda6fi555nw1a";
++  };
++
++  propagatedBuildInputs = [
++    azure-common
++    azure-core
++    msrest
++  ];
++
++  pythonImportsCheck = [ "azure.synapse.artifacts" ];
++
++  meta = with lib; {
++    description = "CHANGE";
++    homepage = "https://github.com/CHANGE/azure-synapse-artifacts/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jonringer ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d209c34bdd8f..d8e75c660526 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -737,6 +737,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "azure-servicefabric";
--  version = "7.1.0.45";
-+  version = "7.2.0.46";
+   azure-synapse-accesscontrol = callPackage ../development/python-modules/azure-synapse-accesscontrol { };
  
-   src = fetchPypi {
-     inherit pname version;
-     extension = "zip";
--    sha256 = "8dd0eb419ca62f2436c31982f6d236868f15f65bb062c4e5a98e50b16298dcda";
-+    sha256 = "c15fd5e8fe33a12295435f16e007edcfd8f660547795742f9b74ef8fb3a431ba";
-   };
++  azure-synapse-artifacts = callPackage ../development/python-modules/azure-synapse-artifacts { };
++
+   azure-synapse-spark = callPackage ../development/python-modules/azure-synapse-spark { };
  
-   propagatedBuildInputs = [
+   b2sdk = callPackage ../development/python-modules/b2sdk { };
