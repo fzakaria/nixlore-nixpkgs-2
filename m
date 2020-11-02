@@ -1,17 +1,15 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add support for static capnproto libs
-Date: Mon, 02 Nov 2020 16:59:03 +0000
-Message-ID: <102084.c720597824@nixpkgs.nixlore.dev>
-In-Reply-To: <102084@nixpkgs.nixlore.dev>
-References: <102084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo-font: 0.51 -> 0.52
+Date: Mon, 02 Nov 2020 17:00:42 +0000
+Message-ID: <102405.merged.1604336442@nixpkgs.nixlore.dev>
+In-Reply-To: <102405@nixpkgs.nixlore.dev>
+References: <102405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102084#issuecomment-720597824
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102405
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgs.capnproto` already contains the .la files, isn't it enough ?
-
-If you want `pkgsStatic.capnproto` is also available with a musl libc variant. (Edit: oops doesn't compile)
+Merged into master as ac19435d99ebd8d5ee52abc0a268f387300a04ca.
