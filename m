@@ -1,69 +1,25 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnome3.geary: The name org.freedesktop.secrets was not provided by any .service files
-Date: Mon, 02 Nov 2020 14:37:01 +0000
-Message-ID: <102487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cfdyndns: add apikeyFile option
+Date: Mon, 02 Nov 2020 14:37:40 +0000
+Message-ID: <102376.c720510772@nixpkgs.nixlore.dev>
+In-Reply-To: <102376@nixpkgs.nixlore.dev>
+References: <102376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102487
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102376#issuecomment-720510772
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> Seeing that it would break backwards compatibility
 
-Error on startup
-
-**To Reproduce**
-
-Steps to reproduce the behavior:
-1. don't use gnome
-2. nix-shell -p gnome3.geary
-3. geary
-
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-
-**Screenshots**
-
+That was my point... :smile: We should inform users that they are leaking sensitive data on their systems and push them as hard as we can to stop. The user who for some reason wishes to continue to push secrets into the nix store is still able to do so with something like:
 ```
-Error type: GDbusError 2
-Message: The name org.freedesktop.secrets was not provided by any .service files
-
-Back trace:
- * geary_problem_report_construct
- * application_client_create_controller_co
- * g_task_return_now
- * g_task_return.part.0
- * application_controller_construct_co
- * g_task_return_now
- * g_task_return.part.0
- * secret_mediator_construct_co
- * g_task_return_now
- * g_task_return.part.0
- * secret_mediator_check_unlocked_co
- * g_task_return_now
- * g_task_return.part.0
- * on_ensure_session
- * g_task_return_now
- * g_task_return.part.0
- * on_service_open_session_aes
- * g_task_return_now
- * g_task_return.part.0
- * reply_cb
- * g_task_return_now
- * g_task_return.part.0
- * g_dbus_connection_call_done
- * g_task_return_now
- * complete_in_idle_cb
- * g_main_context_dispatch
- * g_main_context_iterate.isra.0
- * g_main_context_iteration
- * g_application_run
- * _vala_main
- * __libc_start_main
- * _start
+services.cfdyndns.apikey = pkgs.writeText "insecure-file-this-is-a-bad-idea.txt" "i-cant-stress-enough-this-is-a-really-bad-idea";
 ```
+
+Deprecated options can use `mkRemovedOptionModule` to let the user know that the insecure option was removed and they should migrate to the secure option.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/102487
+This is merely **my personal** opinion, though. This PR as is is a great addition and I would merge it as is if you are absolutely convinced we must continue to provide the `apikey` option for now. Let me know and I can hit merge :+1:
