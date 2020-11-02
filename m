@@ -1,94 +1,134 @@
-From: "Zeref" <zeref@Gilganix.localdomain>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] orchis-theme: init at 2020-10-25
-Date: Sun, 01 Nov 2020 23:51:20 +0000
-Message-ID: <102406.patch.0c7930e1b0d9@nixpkgs.nixlore.dev>
-In-Reply-To: <102406@nixpkgs.nixlore.dev>
-References: <102406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] superTuxKart: 1.1 -> 1.2
+Date: Mon, 02 Nov 2020 00:11:00 +0000
+Message-ID: <102407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102406/commits/0c7930e1b0d90b5d096de7117e4cbe357d80dcf3
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102407
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/orchis-theme/default.nix | 38 -----------------------
- 1 file changed, 38 deletions(-)
+###### Motivation for this change
+superTuxKart did not build on master since 447edaa32fcee706be24db4389f4759fad68a785 because version 1.1 was not compatible with glibc 2.30.
 
-diff --git a/pkgs/data/themes/orchis-theme/default.nix b/pkgs/data/themes/orchis-theme/default.nix
-index 8d712eb1ec89..617fa0931718 100644
---- a/pkgs/data/themes/orchis-theme/default.nix
-+++ b/pkgs/data/themes/orchis-theme/default.nix
-@@ -1,15 +1,7 @@
- { stdenv, fetchFromGitHub, gtk3, gnome-themes-extra, gtk-engine-murrine, bc }:
- stdenv.mkDerivation rec {
-   pname = "orchis-theme";
--<<<<<<< HEAD
--<<<<<<< HEAD
-   version = "unstable-2020-10-25";
--=======
--  version = "unstable";
-->>>>>>> d6e57063ca5 (orchis-theme: latest commit packaged by @ImExtends)
--=======
--  version = "unstable-2020-10-25";
-->>>>>>> 776f1ce64ef (Fixed missing date.)
- 
-   src = fetchFromGitHub {
-     repo = "Orchis-theme";
-@@ -18,21 +10,11 @@ stdenv.mkDerivation rec {
-     sha256 = "1l3icm7z8rq962bp47kklgivi2hlxnmv99q06h0qz7nsp0jaimzi";
-   };
- 
--<<<<<<< HEAD
--<<<<<<< HEAD
--=======
-->>>>>>> 6eef0e5e706 (orchis-theme: gtk3 moved to nativeBuildInputs.)
-   nativeBuildInputs = [ gtk3 bc ];
- 
-   buildInputs = [ gnome-themes-extra ];
- 
-   propagatedUserEnvPkgs = [ gtk-engine-murrine ];
--<<<<<<< HEAD
--=======
--  buildInputs = [ gtk3 gnome-themes-extra gtk-engine-murrine bc ];
-->>>>>>> d6e57063ca5 (orchis-theme: latest commit packaged by @ImExtends)
--=======
-->>>>>>> 6eef0e5e706 (orchis-theme: gtk3 moved to nativeBuildInputs.)
- 
-   patchPhase = ''patchShebangs install.sh'';
- 
-@@ -40,33 +22,13 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/share/themes
-     ./install.sh --dest $out/share/themes
-   '';
--<<<<<<< HEAD
--<<<<<<< HEAD
--<<<<<<< HEAD
--
--=======
-     
-->>>>>>> d157e6abf9e (Added meta.)
--=======
--
-->>>>>>> 6eef0e5e706 (orchis-theme: gtk3 moved to nativeBuildInputs.)
-   meta = with stdenv.lib; {
-     description = "Orchis is a theme for GNOME/GTK based desktop environments";
-     homepage = "https://github.com/vinceliuice/Orchis-theme";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
--<<<<<<< HEAD
-     maintainers = with maintainers; [ icy-ihought ];
-   };
- 
--=======
-->>>>>>> d6e57063ca5 (orchis-theme: latest commit packaged by @ImExtends)
--=======
--    maintainers = with maintainers; [ Icy-Thought ];
--  };
--<<<<<<< HEAD
-->>>>>>> d157e6abf9e (Added meta.)
--=======
--
-->>>>>>> 6eef0e5e706 (orchis-theme: gtk3 moved to nativeBuildInputs.)
- }
+This builds for me, but it doesn't start in sway:
+```
+
+
+[pbb@onyx:~]$ /nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/bin/supertuxkart
+[verbose  ] main: Error messages and other text output will be logged to /home/pbb/.config/supertuxkart/config-0.10/stdout.log.
+[error  ] User Config: Unknown value for soccer-player-list; expected true or false
+[error  ] User Config: Unknown value for addon-tux-online; expected true or false
+[error  ] User Config: Couldn't find parameter group stun-servers-ipv4
+[error  ] User Config: Unknown value for enable-network-splitscreen; expected true or false
+[error  ] User Config: Unknown value for ipv6-lan; expected true or false
+[info   ] [FileManager]: Data files will be fetched from: '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/'
+[info   ] [FileManager]: Data files will be fetched from: '/nix/store/awinswl7k10gv160hi3b0rmyp27pgii6-stk-assets/'
+[info   ] [FileManager]: User directory is '/home/pbb/.config/supertuxkart/config-0.10/'.
+[info   ] [FileManager]: Addons files will be stored in '/home/pbb/.local/share/supertuxkart/addons/'.
+[info   ] [FileManager]: Screenshots will be stored in '/home/pbb/.local/share/supertuxkart/screenshots/'.
+[info   ] [FileManager]: User-defined grand prix will be stored in '/home/pbb/.local/share/supertuxkart/grandprix/'.
+[info   ] [FileManager]: Asset 0 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/challenges/'.
+[info   ] [FileManager]: Asset 1 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/gfx/'.
+[info   ] [FileManager]: Asset 2 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/grandprix/'.
+[info   ] [FileManager]: Asset 3 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/gui/icons/'.
+[info   ] [FileManager]: Asset 4 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/gui/screens/'.
+[info   ] [FileManager]: Asset 5 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/gui/dialogs/'.
+[info   ] [FileManager]: Asset 6 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/replay/'.
+[info   ] [FileManager]: Asset 7 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/shaders/'.
+[info   ] [FileManager]: Asset 8 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/skins/'.
+[info   ] [FileManager]: Asset 9 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/ttf/'.
+[info   ] [FileManager]: Asset 10 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/po/'.
+[info   ] [FileManager]: Asset 11 will be loaded from '/nix/store/awinswl7k10gv160hi3b0rmyp27pgii6-stk-assets/library/'.
+[info   ] [FileManager]: Asset 12 will be loaded from '/nix/store/awinswl7k10gv160hi3b0rmyp27pgii6-stk-assets/models/'.
+[info   ] [FileManager]: Asset 13 will be loaded from '/nix/store/awinswl7k10gv160hi3b0rmyp27pgii6-stk-assets/music/'.
+[info   ] [FileManager]: Asset 14 will be loaded from '/nix/store/awinswl7k10gv160hi3b0rmyp27pgii6-stk-assets/sfx/'.
+[info   ] [FileManager]: Asset 15 will be loaded from '/nix/store/awinswl7k10gv160hi3b0rmyp27pgii6-stk-assets/textures/'.
+[info   ] [FileManager]: Asset 16 will be loaded from '/nix/store/awinswl7k10gv160hi3b0rmyp27pgii6-stk-assets/tracks/'.
+[verbose  ] translation: Env var LANGUAGE = 'en_US.UTF-8'.
+[verbose  ] translation: Language 'English (United States)'.
+[info   ] tinygettext: Adding language fallback en
+
+..:: Antarctica Rendering Engine 2.0 ::..
+libEGL warning: MESA-LOADER: failed to open radeonsi (search paths /run/opengl-driver/lib/dri)
+
+libEGL warning: MESA-LOADER: failed to open swrast (search paths /run/opengl-driver/lib/dri)
+
+libEGL warning: MESA-LOADER: failed to open swrast (search paths /run/opengl-driver/lib/dri)
+
+[...]
+
+libEGL warning: MESA-LOADER: failed to open radeonsi (search paths /run/opengl-driver/lib/dri)
+
+libEGL warning: MESA-LOADER: failed to open swrast (search paths /run/opengl-driver/lib/dri)
+
+libEGL warning: MESA-LOADER: failed to open swrast (search paths /run/opengl-driver/lib/dri)
+
+[fatal  ] irr_driver: Couldn't initialise irrlicht device. Quitting.
+
+
+[pbb@onyx:~]$ SDL_VIDEODRIVER=x11 /nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/bin/supertuxkart
+[verbose  ] main: Error messages and other text output will be logged to /home/pbb/.config/supertuxkart/config-0.10/stdout.log.
+[error  ] User Config: Unknown value for soccer-player-list; expected true or false
+[error  ] User Config: Unknown value for addon-tux-online; expected true or false
+[error  ] User Config: Couldn't find parameter group stun-servers-ipv4
+[error  ] User Config: Unknown value for enable-network-splitscreen; expected true or false
+[error  ] User Config: Unknown value for ipv6-lan; expected true or false
+[info   ] [FileManager]: Data files will be fetched from: '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/'
+[info   ] [FileManager]: Data files will be fetched from: '/nix/store/awinswl7k10gv160hi3b0rmyp27pgii6-stk-assets/'
+[info   ] [FileManager]: User directory is '/home/pbb/.config/supertuxkart/config-0.10/'.
+[info   ] [FileManager]: Addons files will be stored in '/home/pbb/.local/share/supertuxkart/addons/'.
+[info   ] [FileManager]: Screenshots will be stored in '/home/pbb/.local/share/supertuxkart/screenshots/'.
+[info   ] [FileManager]: User-defined grand prix will be stored in '/home/pbb/.local/share/supertuxkart/grandprix/'.
+[info   ] [FileManager]: Asset 0 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/challenges/'.
+[info   ] [FileManager]: Asset 1 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/gfx/'.
+[info   ] [FileManager]: Asset 2 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/grandprix/'.
+[info   ] [FileManager]: Asset 3 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/gui/icons/'.
+[info   ] [FileManager]: Asset 4 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/gui/screens/'.
+[info   ] [FileManager]: Asset 5 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/gui/dialogs/'.
+[info   ] [FileManager]: Asset 6 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/replay/'.
+[info   ] [FileManager]: Asset 7 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/shaders/'.
+[info   ] [FileManager]: Asset 8 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/skins/'.
+[info   ] [FileManager]: Asset 9 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/ttf/'.
+[info   ] [FileManager]: Asset 10 will be loaded from '/nix/store/k1rnm29c2hnxjnzkgwhywj1530whbn95-supertuxkart-1.2/share/supertuxkart/data/po/'.
+[info   ] [FileManager]: Asset 11 will be loaded from '/nix/store/awinswl7k10gv160hi3b0rmyp27pgii6-stk-assets/library/'.
+[info   ] [FileManager]: Asset 12 will be loaded from '/nix/store/awinswl7k10gv160hi3b0rmyp27pgii6-stk-assets/models/'.
+[info   ] [FileManager]: Asset 13 will be loaded from '/nix/store/awinswl7k10gv160hi3b0rmyp27pgii6-stk-assets/music/'.
+[info   ] [FileManager]: Asset 14 will be loaded from '/nix/store/awinswl7k10gv160hi3b0rmyp27pgii6-stk-assets/sfx/'.
+[info   ] [FileManager]: Asset 15 will be loaded from '/nix/store/awinswl7k10gv160hi3b0rmyp27pgii6-stk-assets/textures/'.
+[info   ] [FileManager]: Asset 16 will be loaded from '/nix/store/awinswl7k10gv160hi3b0rmyp27pgii6-stk-assets/tracks/'.
+[verbose  ] translation: Env var LANGUAGE = 'en_US.UTF-8'.
+[verbose  ] translation: Language 'English (United States)'.
+[info   ] tinygettext: Adding language fallback en
+
+..:: Antarctica Rendering Engine 2.0 ::..
+X Error of failed request:  BadValue (integer parameter out of range for operation)
+  Major opcode of failed request:  151 (XFree86-VidModeExtension)
+  Minor opcode of failed request:  1 (XF86VidModeGetModeLine)
+  Value in failed request:  0x3cc
+  Serial number of failed request:  62
+  Current serial number in output stream:  62
+
+[pbb@onyx:~]$
+```
+CC @hexchen @spacekookie @Kloenk
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102407
+base-commit: e969834269e6d047ce55f4b58fba2d5ae3adc039
