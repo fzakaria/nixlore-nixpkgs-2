@@ -1,36 +1,35 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos.tests.networking.scripted.macvlan.x86_64-linux fails, blocking the channels
-Date: Mon, 02 Nov 2020 13:13:42 +0000
-Message-ID: <102482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] waybar: 0.9.3 -> 0.9.4
+Date: Mon, 02 Nov 2020 13:16:11 +0000
+Message-ID: <102483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102482
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102483
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Backport of #98797
 
-https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.networking.scripted.macvlan.x86_64-linux fails.
+###### Motivation for this change
 
-**To Reproduce**
+Fixes https://github.com/Alexays/Waybar/issues/739
 
-```sh
-nix build -f. -L nixosTests.networking.scripted.macvlan
-```
+###### Things done
 
-It will not fail immediately, but it will eventually, and it should not take long at all (see e.g for a [successful test](https://nix-cache.s3.amazonaws.com/log/m4si4pbh2kq2g5m7qndxyxh2br2nk7l4-vm-test-run-MACVLAN-Networking-Scripted.drv)).
-
-**Additional context**
-
-Couldn't find an interesting commit in the git log since the last successful test:
-
-https://hydra.nixos.org/api/scmdiff?rev2=4e57249fc365bd8b0e319e1dbcf47f5efb8b9395&uri=https%3A%2F%2Fgithub.com%2FNixOS%2Fnixpkgs.git&branch=&rev1=800ebd4561d6d4470fc53b51766fb1a600b65488&type=git
-
-**Notify maintainers**
-
-@flokli ?
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/102482
+GitHub: https://github.com/NixOS/nixpkgs/pull/102483
+base-commit: a48eb3880e0a4bd4381108ed7eb3d9dba4d0a3e0
