@@ -1,27 +1,18 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Make gdk-pixbuf support avif
-Date: Mon, 02 Nov 2020 14:46:53 +0000
-Message-ID: <102189.rc516021087@nixpkgs.nixlore.dev>
-In-Reply-To: <102189.patch.1cb61c654a74@nixpkgs.nixlore.dev>
-References: <102189@nixpkgs.nixlore.dev> <102189.patch.1cb61c654a74@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] ghc:8.10.2Binary bootstrap for 8.8 on aarch64 (NixOS#97407) #101214
+Date: Mon, 02 Nov 2020 14:47:56 +0000
+Message-ID: <102477.c720516813@nixpkgs.nixlore.dev>
+In-Reply-To: <102477@nixpkgs.nixlore.dev>
+References: <102477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102189#discussion_r516021087
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102477#issuecomment-720516813
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libavif/default.nix b/pkgs/development/libraries/libavif/default.nix
-> @@ -35,13 +39,21 @@ stdenv.mkDerivation rec {
-> [...]
->    ];
->  
-> +  postInstall = ''
-> +    mkdir -p ${placeholder "gdkPixbufLoader"}/share/thumbnailers
-> +    cat ${./thumbnailer} | sed "s|@bindir@|${gdk-pixbuf}/bin|g" > ${placeholder "gdkPixbufLoader"}/share/thumbnailers/libavif.thumbnailer
-> +  '';
-> +
-> +  outputs = [ "out" "gdkPixbufLoader" ];
+Oddly, the https://hydra.nixos.org/queue-summary page doesn't show me a row for `aarch64-linux`.
+@vcunat Did it change for you?
 
-This would typically go after pname + version, see see https://discourse.nixos.org/t/document-attribute-ordering-in-package-expressions/4887.
+I'm also seeing a lot of aborted build like this https://hydra.nixos.org/build/129460097, so I'm not sure if those builds can even succeed at this time.
