@@ -1,33 +1,104 @@
-From: "evax" <evax@users.noreply.github.com>
+From: "Evax Software" <contact@evax.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tsfresh: init at 0.17.0
-Date: Mon, 02 Nov 2020 09:08:14 +0000
-Message-ID: <102455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tsfresh: init at 0.17.0
+Date: Mon, 02 Nov 2020 09:08:15 +0000
+Message-ID: <102455.patch.93d2cd629b98@nixpkgs.nixlore.dev>
+In-Reply-To: <102455@nixpkgs.nixlore.dev>
+References: <102455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102455/commits/93d2cd629b989d7ef7ccfd084c4e992c0ed6e2df
 X-GitHub-Login: evax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Time Series Feature extraction based on scalable hypothesis tests
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102455
-base-commit: e686acb1556f28f4ec05a65a1872cfabc3194a10
+ .../python-modules/tsfresh/default.nix        | 65 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tsfresh/default.nix
+
+diff --git a/pkgs/development/python-modules/tsfresh/default.nix b/pkgs/development/python-modules/tsfresh/default.nix
+new file mode 100644
+index 000000000000..be10138ce2af
+--- /dev/null
++++ b/pkgs/development/python-modules/tsfresh/default.nix
+@@ -0,0 +1,65 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, fetchPypi
++, isPy27
++, pytestCheckHook
++, pytestcov
++, pytest_xdist
++, requests
++, numpy
++, pandas
++, scipy
++, statsmodels
++, patsy
++, scikitlearn
++, tqdm
++, dask
++, distributed
++}:
++
++buildPythonPackage rec {
++  pname = "tsfresh";
++  version = "0.17.0";
++  disabled = isPy27;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "f3db06063116c3cca6ef1ad30dcd50a0cc4a4d0688cc34cc8843d9bd400da969";
++  };
++
++  checkInputs = [
++    pytestCheckHook
++    pytestcov
++    pytest_xdist
++  ];
++
++  # Tries to access the network
++  pytestFlagsArray = [
++    "tests/"
++    "--ignore=tests/integrations"
++  ] ++  lib.optionals stdenv.isDarwin [
++      "--ignore=tests/units/utilities/test_distribution.py"
++  ];
++
++  propagatedBuildInputs = [
++    requests
++    numpy
++    pandas
++    scipy
++    statsmodels
++    patsy
++    scikitlearn
++    tqdm
++    dask
++    distributed
++  ];
++
++  meta = with lib; {
++    description = "Time Series Feature extraction based on scalable hypothesis tests";
++    homepage = "https://github.com/blue-yonder/tsfresh";
++    license = licenses.mit;
++    maintainers = with maintainers; [ evax ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 30802297181a..1ab4cf93d548 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7820,6 +7820,8 @@ in {
+ 
+   trytond = callPackage ../development/python-modules/trytond { };
+ 
++  tsfresh = callPackage ../development/python-modules/tsfresh { };
++
+   ttystatus = callPackage ../development/python-modules/ttystatus { };
+ 
+   tunigo = callPackage ../development/python-modules/tunigo { };
