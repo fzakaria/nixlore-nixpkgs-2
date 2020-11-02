@@ -1,44 +1,50 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [staging-20.09] Add ghc8102BinaryMinimal to stay within hydra limits on aarch64
-Date: Mon, 02 Nov 2020 17:31:15 +0000
-Message-ID: <102504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ghc8102BinaryMinimal: Re-add docs, remove more profiling files
+Date: Mon, 02 Nov 2020 17:31:16 +0000
+Message-ID: <102504.patch.7bd21d3e2da8@nixpkgs.nixlore.dev>
+In-Reply-To: <102504@nixpkgs.nixlore.dev>
+References: <102504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102504/commits/7bd21d3e2da8b9ae394258cef9f18bf0a8dd2d47
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Make ghc buildable on hydra for `aarch64`.
-
-It's currently failing with `Output limit exceeded` https://hydra.nixos.org/build/129487354#tabs-summary
-Hydra only allows outputs up to 231 NAR bytes.
-The new `ghc8102BinaryMinimal` is 2136668000 out of 2147483648 bytes; ~10M under the limit.
-This is achieved by removing the documentation and the profiling objects, neither of which are used for bootstrapping.
-
-I have a build of GHC 8.8.4 in that's in progress.
-
-TODO
- - [x] finish compilation of ghc884
- - [x] inline docs
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102504
-base-commit: f516d8169c3eb6479e31b7dfb213572b434543f7
+ pkgs/development/compilers/ghc/8.10.2-binary.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+index cc9491ede240..38454147e394 100644
+--- a/pkgs/development/compilers/ghc/8.10.2-binary.nix
++++ b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+@@ -7,8 +7,6 @@
+   # regular builds and GHC bootstrapping.
+   # This is "useful" for staying within hydra's output limits for at least the
+   # aarch64-linux architecture.
+-  # Examples of unnecessary files are the bundled documentation and files that
+-  # are only needed for profiling builds.
+ , minimal ? false
+ }:
+ 
+@@ -182,11 +180,15 @@ stdenv.mkDerivation rec {
+     done
+   '' +
+   stdenv.lib.optionalString minimal ''
+-    # Remove profiling objects
++    # Remove profiling files
+     find $out -type f -name '*.p_o' -delete
++    find $out -type f -name '*.p_hi' -delete
++    find $out -type f -name '*_p.a' -delete
+     rm $out/lib/ghc-*/bin/ghc-iserv-prof
+-    # Remove docs
+-    rm -r $out/share/{doc,man}
++    # Hydra will redistribute this derivation, so we have to keep the docs for
++    # legal reasons (retaining the legal notices etc)
++    # As a last resort we could unpack the docs separately and symlink them in.
++    # They're in $out/share/{doc,man}.
+   '';
+ 
+   doInstallCheck = true;
