@@ -1,48 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] indilib: 1.1.0 -> 1.8.6
-Date: Mon, 02 Nov 2020 22:05:17 +0000
-Message-ID: <102385.c720750562@nixpkgs.nixlore.dev>
-In-Reply-To: <102385@nixpkgs.nixlore.dev>
-References: <102385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] waybar: 0.9.3 -> 0.9.4
+Date: Mon, 02 Nov 2020 22:05:45 +0000
+Message-ID: <102483.c720750745@nixpkgs.nixlore.dev>
+In-Reply-To: <102483@nixpkgs.nixlore.dev>
+References: <102483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102385#issuecomment-720750562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102483#issuecomment-720750745
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102385` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- kstars
+Result of `nixpkgs-review pr 102483` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- indilib
-```
--- Found OpenGL: /nix/store/qmh5qmrxml57pmm156vrbbxh1pyygrgn-libGL-1.3.2/lib/libOpenGL.so
--- Looking for drand48
--- Looking for drand48 - found
--- Found ZLIB: /nix/store/63x53nvrc8f3g302ral5sczhjqc5pf0d-zlib-1.2.11/lib/libz.so (found version "1.2.11")
--- Looking for pthread.h
--- Looking for pthread.h - found
--- Performing Test CMAKE_HAVE_LIBC_PTHREAD
--- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
--- Looking for pthread_create in pthreads
--- Looking for pthread_create in pthreads - not found
--- Looking for pthread_create in pthread
--- Looking for pthread_create in pthread - found
--- Found Threads: TRUE
-CMake Error at cmake/modules/FindNova.cmake:56 (message):
-  libnova not found.  Please install libnova development package.
-Call Stack (most recent call first):
-  kstars/CMakeLists.txt:1064 (find_package)
-
-
--- Configuring incomplete, errors occurred!
-See also "/tmp/nix-build-kstars.drv-0/kstars-7acc527/build/CMakeFiles/CMakeOutput.log".
-See also "/tmp/nix-build-kstars.drv-0/kstars-7acc527/build/CMakeFiles/CMakeError.log".
-builder for '/nix/store/sa1n9zgzhpf1jr2jcs2wykizmlhc7aqc-kstars.drv' failed with exit code 1
-```
+- waybar
