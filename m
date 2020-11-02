@@ -1,19 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: 1.6.0 -> 1.6.2
-Date: Mon, 02 Nov 2020 23:53:27 +0000
-Message-ID: <102057.c720791682@nixpkgs.nixlore.dev>
-In-Reply-To: <102057@nixpkgs.nixlore.dev>
-References: <102057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sumtypes: init at 0.1a5
+Date: Mon, 02 Nov 2020 23:54:16 +0000
+Message-ID: <102516.c720791945@nixpkgs.nixlore.dev>
+In-Reply-To: <102516@nixpkgs.nixlore.dev>
+References: <102516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102057#issuecomment-720791682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102516#issuecomment-720791945
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000 if it's broken currently on master, we should just make this a linux only package.
-> 
-> Do you mind trying to build it on master?
+Result of `nixpkgs-review pr 102516` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Already broken in 1.6.0 and adding luajit does not fix the build error described in https://github.com/NixOS/nixpkgs/pull/102556.
+  3 packages built:
+
+- python27Packages.sumtypes
+- python37Packages.sumtypes
+- python38Packages.sumtypes
