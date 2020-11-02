@@ -1,19 +1,25 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vault: 1.5.4 -> 1.5.5
-Date: Mon, 02 Nov 2020 15:34:20 +0000
-Message-ID: <102402.r521738898@nixpkgs.nixlore.dev>
-In-Reply-To: <102402@nixpkgs.nixlore.dev>
-References: <102402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Refactor rabbitvcs
+Date: Mon, 02 Nov 2020 15:36:17 +0000
+Message-ID: <102378.c720547013@nixpkgs.nixlore.dev>
+In-Reply-To: <102378@nixpkgs.nixlore.dev>
+References: <102378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102402#pullrequestreview-521738898
-X-GitHub-Login: mkaito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102378#issuecomment-720547013
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 102378` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff looks good to me. ofborg has been building this for 16 hours? Is that normal?
+  7 packages built:
 
-Reviewed-by: mkaito <mkaito@users.noreply.github.com>
+- python27Packages.pycxx
+- python27Packages.pysvn
+- python37Packages.pycxx
+- python37Packages.pysvn
+- python38Packages.pycxx
+- python38Packages.pysvn
+- rabbitvcs
