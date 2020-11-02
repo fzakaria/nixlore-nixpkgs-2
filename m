@@ -1,15 +1,22 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can Systemd 247 "credentials" logic solve secret management for us?
-Date: Mon, 02 Nov 2020 05:50:27 +0000
-Message-ID: <102397.c720251872@nixpkgs.nixlore.dev>
-In-Reply-To: <102397@nixpkgs.nixlore.dev>
-References: <102397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-moduls: clarify future of vend tool
+Date: Mon, 02 Nov 2020 05:50:49 +0000
+Message-ID: <102426.rc515751956@nixpkgs.nixlore.dev>
+In-Reply-To: <102426.rc515747024@nixpkgs.nixlore.dev>
+References: <102426@nixpkgs.nixlore.dev> <102426.rc515747024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102397#issuecomment-720251872
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102426#discussion_r515751956
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also related: https://github.com/NixOS/nixpkgs/pull/93659
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -22,6 +22,7 @@
+>  , deleteVendor ? false
+>  # Whether to run the vend tool to regenerate the vendor directory.
+>  # This is useful if any dependency contain C files.
+> +# TODO: adapt to https://github.com/go-modules-by-example/index/blob/master/012_modvendor/README.md
+
+We want to add `goDeps` / `vgo2nix` support for `buildGoModule` not another method using FOD.
