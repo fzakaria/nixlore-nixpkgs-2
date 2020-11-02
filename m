@@ -1,13 +1,13 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go-moduls: clarify future of vend tool
-Date: Mon, 02 Nov 2020 06:20:46 +0000
-Message-ID: <102426.rc515759710@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2020 06:21:57 +0000
+Message-ID: <102426.rc515760052@nixpkgs.nixlore.dev>
 In-Reply-To: <102426.rc515747024@nixpkgs.nixlore.dev>
 References: <102426@nixpkgs.nixlore.dev> <102426.rc515747024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102426#discussion_r515759710
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102426#discussion_r515760052
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  # This is useful if any dependency contain C files.
 > +# TODO: adapt to https://github.com/go-modules-by-example/index/blob/master/012_modvendor/README.md
 
-So why is it deemed superior to ditch native tooling for custom one for dependency recording? To me it looks like a deliberate maintenance burden of the transliteration tooling. What am I missing?
+I'd suggest reading original PRs.
+
+There's also open issues on these subjects.
