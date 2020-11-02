@@ -1,15 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/prometheus: Support environmentFile
-Date: Sat, 31 Oct 2020 19:52:14 +0000
-Message-ID: <97933.merged.1604173934@nixpkgs.nixlore.dev>
-In-Reply-To: <97933@nixpkgs.nixlore.dev>
-References: <97933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bloop: add update.sh script
+Date: Mon, 02 Nov 2020 17:49:03 +0000
+Message-ID: <98041.closed.1604339343@nixpkgs.nixlore.dev>
+In-Reply-To: <98041@nixpkgs.nixlore.dev>
+References: <98041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97933
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98041
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec6b0950efcafeb6b431de068a7f61eca7797a85.
+Closed without merging.
