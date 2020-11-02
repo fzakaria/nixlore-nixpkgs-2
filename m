@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] blackmagic decklink: init pkg and module at 12.2
-Date: Mon, 02 Nov 2020 19:09:06 +0000
-Message-ID: <102512.rc516195587@nixpkgs.nixlore.dev>
-In-Reply-To: <102512.patch.aa691f07224b@nixpkgs.nixlore.dev>
-References: <102512@nixpkgs.nixlore.dev> <102512.patch.aa691f07224b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sumtypes: init at 0.1a5
+Date: Mon, 02 Nov 2020 19:10:38 +0000
+Message-ID: <102516.rc516196345@nixpkgs.nixlore.dev>
+In-Reply-To: <102516.patch.95381cf70514@nixpkgs.nixlore.dev>
+References: <102516@nixpkgs.nixlore.dev> <102516.patch.95381cf70514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102512#discussion_r516195587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102516#discussion_r516196345
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/video/blackmagic-desktop-video/default.nix b/pkgs/tools/video/blackmagic-desktop-video/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/development/python-modules/sumtypes/default.nix b/pkgs/development/python-modules/sumtypes/default.nix
+> @@ -0,0 +1,23 @@
 > [...]
-> +    patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker} \
-> +    --set-rpath "$out/lib:${lib.makeLibraryPath [ libcxx libcxxabi ]}" \
-> +    $out/bin/DesktopVideoHelper
-> +  '';
+> +    owner = "radix";
+> +    repo = "sumtypes";
+> +    rev = version;
+> +    sha256 = "0wcw1624xxx2h6lliv13b59blg60j8sgf5v2ni3cwx3j4wld4csr";
+> +  };
 > +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://www.blackmagicdesign.com/support/family/capture-and-playback";
-> +    maintainers = maintainers.hexchen;
+> +  propagatedBuildInputs = [ attrs ];
+> +  checkInputs = [ pytest ];
 
-```suggestion
-    maintainers = with maintainers; [ hexchen ];
-```
+Can you use pytestCheckHook?
