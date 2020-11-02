@@ -1,36 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipset: 7.6 -> 7.7
-Date: Mon, 02 Nov 2020 06:57:44 +0000
-Message-ID: <102438.patch.76db059c5a77@nixpkgs.nixlore.dev>
-In-Reply-To: <102438@nixpkgs.nixlore.dev>
-References: <102438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-moduls: clarify future of vend tool
+Date: Mon, 02 Nov 2020 06:57:58 +0000
+Message-ID: <102426.rc515770229@nixpkgs.nixlore.dev>
+In-Reply-To: <102426.rc515747024@nixpkgs.nixlore.dev>
+References: <102426@nixpkgs.nixlore.dev> <102426.rc515747024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102438/commits/76db059c5a77be52a703f7f5897cd26d72f1ea8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102426#discussion_r515770229
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/ipset/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -22,6 +22,7 @@
+>  , deleteVendor ? false
+>  # Whether to run the vend tool to regenerate the vendor directory.
+>  # This is useful if any dependency contain C files.
+> +# TODO: adapt to https://github.com/go-modules-by-example/index/blob/master/012_modvendor/README.md
 
-diff --git a/pkgs/os-specific/linux/ipset/default.nix b/pkgs/os-specific/linux/ipset/default.nix
-index 2c433ba8c29a..dada5c35f715 100644
---- a/pkgs/os-specific/linux/ipset/default.nix
-+++ b/pkgs/os-specific/linux/ipset/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ipset";
--  version = "7.6";
-+  version = "7.7";
- 
-   src = fetchurl {
-     url = "http://ipset.netfilter.org/${pname}-${version}.tar.bz2";
--    sha256 = "1ny2spcm6bmpj8vnazssg99k59impr7n84jzkdmdjly1m7548z8f";
-+    sha256 = "0ckc678l1431mb0q5ilfgy0ajjwi8n135c72h606imm43dc0v9a5";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+So all in all, I'm concluding as that it appears that leaving this code comment is a) valid & b) useful and c) likely going in the direction the community will be taking, no?
