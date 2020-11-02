@@ -1,36 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jackett: 0.16.1883 -> 0.16.1964
-Date: Mon, 02 Nov 2020 06:44:55 +0000
-Message-ID: <102436.patch.0f65faec308d@nixpkgs.nixlore.dev>
-In-Reply-To: <102436@nixpkgs.nixlore.dev>
-References: <102436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-moduls: clarify future of vend tool
+Date: Mon, 02 Nov 2020 06:48:54 +0000
+Message-ID: <102426.rc515767617@nixpkgs.nixlore.dev>
+In-Reply-To: <102426.rc515747024@nixpkgs.nixlore.dev>
+References: <102426@nixpkgs.nixlore.dev> <102426.rc515747024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102436/commits/0f65faec308d38bb7051e95d30e8ade93a489683
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102426#discussion_r515767617
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jackett/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -22,6 +22,7 @@
+>  , deleteVendor ? false
+>  # Whether to run the vend tool to regenerate the vendor directory.
+>  # This is useful if any dependency contain C files.
+> +# TODO: adapt to https://github.com/go-modules-by-example/index/blob/master/012_modvendor/README.md
 
-diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-index 3058ef5a4a62..27f816b269ac 100644
---- a/pkgs/servers/jackett/default.nix
-+++ b/pkgs/servers/jackett/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jackett";
--  version = "0.16.1883";
-+  version = "0.16.1964";
- 
-   src = fetchurl {
-     url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.Mono.tar.gz";
--    sha256 = "1l16zzjyvwq6rd4q6dg4m0a81fiw50c7naksa43g3yhv7wg7wfll";
-+    sha256 = "06mj9pahziwm77nqjiqcbg3zfxkjy7sp15h84iqcxp0lpz0w2z55";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+https://discourse.nixos.org/t/creating-vendor-directories-directly-in-srcs-of-go-and-rust-packages-so-fixed-output-derivations-wont-be-needed/7367/5  &mdash; I call this view my own. And haven't yet been convinced otherwise...
+
+Sorry, but it's really hard to productively get engaged in the discussion because its really hard to discover condensate reasoning throughout. That, in turn, boils the reasoning down to go-community vs nix-community. And if the nix community diverges from the mainstream reasoning, then at least a strong thought anchor need to be thrown somewhere discoverable. That doesn't seem to be the case, though.
+
+So I really don't know how I can be of help with this PR.
