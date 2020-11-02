@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tsfresh: init at 0.17.0
-Date: Mon, 02 Nov 2020 10:14:21 +0000
-Message-ID: <102455.rc515867517@nixpkgs.nixlore.dev>
-In-Reply-To: <102455.patch.93d2cd629b98@nixpkgs.nixlore.dev>
-References: <102455@nixpkgs.nixlore.dev> <102455.patch.93d2cd629b98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.xmljson: init at 0.2.1
+Date: Mon, 02 Nov 2020 10:14:23 +0000
+Message-ID: <102440.rc515867541@nixpkgs.nixlore.dev>
+In-Reply-To: <102440.rc515826680@nixpkgs.nixlore.dev>
+References: <102440@nixpkgs.nixlore.dev> <102440.rc515826680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102455#discussion_r515867517
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102440#discussion_r515867541
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tsfresh/default.nix b/pkgs/development/python-modules/tsfresh/default.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/pkgs/development/python-modules/xmljson/default.nix b/pkgs/development/python-modules/xmljson/default.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +    distributed
-> +  ];
+> +    inherit pname version;
+> +    sha256 = "b4158e66aa1e62ee39f7f80eb2fe4f767670ba3c0d5de9804420dc53427fdec8";
+> +  };
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "Time Series Feature extraction based on scalable hypothesis tests";
-> +    homepage = "https://github.com/blue-yonder/tsfresh";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ evax ];
+> +  checkInputs = [
+> +    lxml
+> +  ];
+> +  meta = with lib; {
 
-You are missing platforms.
+done.
