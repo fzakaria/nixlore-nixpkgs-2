@@ -1,17 +1,23 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bug: fix libnvidia-container build
-Date: Mon, 02 Nov 2020 14:12:51 +0000
-Message-ID: <101665.c720496245@nixpkgs.nixlore.dev>
-In-Reply-To: <101665@nixpkgs.nixlore.dev>
-References: <101665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-build-uncached: 1.0.0 -> 1.0.2
+Date: Mon, 02 Nov 2020 15:49:02 +0000
+Message-ID: <101707.r521753183@nixpkgs.nixlore.dev>
+In-Reply-To: <101707@nixpkgs.nixlore.dev>
+References: <101707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101665#issuecomment-720496245
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101707#pullrequestreview-521753183
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@theduke thanks ! An update would be awesome.
+Approved.
 
-I think it would be wise, still, to merge this for nvidia-docker to at least be usable, until your update is merged.
+LGTM
+
+Result of nixpkgs-review pr 101707 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- nix-build-uncached
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
