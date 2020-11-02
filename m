@@ -1,27 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3Packages.pyobjc: Reinit
-Date: Mon, 02 Nov 2020 17:13:56 +0000
-Message-ID: <102306.rc516127308@nixpkgs.nixlore.dev>
-In-Reply-To: <102306@nixpkgs.nixlore.dev>
-References: <102306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.5.0 -> 1.5.1
+Date: Mon, 02 Nov 2020 17:26:27 +0000
+Message-ID: <102461.r521846339@nixpkgs.nixlore.dev>
+In-Reply-To: <102461@nixpkgs.nixlore.dev>
+References: <102461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306#discussion_r516127308
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102461#pullrequestreview-521846339
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyobjc/default.nix.esh b/pkgs/development/python-modules/pyobjc/default.nix.esh
-> @@ -0,0 +1,108 @@
-> [...]
-> +    # AttributeError: MTLIndirectCommandBufferExecutionRangeMake
-> +    substituteInPlace PyObjCTest/test_mtlindirectcommandbuffer.py \
-> +      --replace 'def test_functions(self):' 'def disabled_test_functions(self):'
-> +<% fi -%>
-> +  '';
-> +<% else -%>
-> +  dontUseSetuptoolsCheck = true;
-> +  pythonImportcheck = [ "pyobjc-framework-<%= $framework %>" ];
+Approved.
 
-`pythonImportCheck` with Capital C
+Reviewed-by: vikanezrimaya <vikanezrimaya@users.noreply.github.com>
