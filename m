@@ -1,13 +1,13 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stunnel service: allow specifying listening ip
-Date: Mon, 02 Nov 2020 09:35:40 +0000
-Message-ID: <99003.rc515844043@nixpkgs.nixlore.dev>
-In-Reply-To: <99003.patch.1fb299064b98@nixpkgs.nixlore.dev>
-References: <99003@nixpkgs.nixlore.dev> <99003.patch.1fb299064b98@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2020 09:40:08 +0000
+Message-ID: <99003.rc515846673@nixpkgs.nixlore.dev>
+In-Reply-To: <99003.rc515844043@nixpkgs.nixlore.dev>
+References: <99003@nixpkgs.nixlore.dev> <99003.rc515844043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99003#discussion_r515844043
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99003#discussion_r515846673
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +	  so to listen on all IPv6 addresses on port 1234 one would use ':::1234'.
 > +	'';
 
-Thanks for the documentation, this looks great!
-
-Would you mind fixing the indentation here? Essentially the multi-line string start token should be on the same level as the end token. The white space in front should then be removed automatically.
+Are you sure? I see the indentation I used all over the place (`git grep -A 5 "description = ''"`)
+I had disabled documentation building but will turn it back on to check, will repost in a few minutes
