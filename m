@@ -1,22 +1,40 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-moduls: clarify future of vend tool
-Date: Mon, 02 Nov 2020 05:46:37 +0000
-Message-ID: <102426.rc515750879@nixpkgs.nixlore.dev>
-In-Reply-To: <102426.rc515747024@nixpkgs.nixlore.dev>
-References: <102426@nixpkgs.nixlore.dev> <102426.rc515747024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nss: fix build on ppc64[le]
+Date: Mon, 02 Nov 2020 05:46:55 +0000
+Message-ID: <102428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102426#discussion_r515750879
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102428
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-> @@ -22,6 +22,7 @@
->  , deleteVendor ? false
->  # Whether to run the vend tool to regenerate the vendor directory.
->  # This is useful if any dependency contain C files.
-> +# TODO: adapt to https://github.com/go-modules-by-example/index/blob/master/012_modvendor/README.md
+NSS configure scripts use the abbreviated form ppc64/ppc64le:
+https://github.com/nss-dev/nss/blob/NSS_3_57_RTM/coreconf/config.gypi#L209
 
-There was [no previous approach](https://github.com/NixOS/nixpkgs/commit/95be7b25be151b6186eb1f8641458f175cc45e84).
+Whereas nixpkgs uses the longer form:
+`nix eval nixpkgs.pkgsCross.powernv.hostPlatform.parsed.cpu.name`
+`powerpc64le`
+
+cc @CrystalGamma
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102428
+base-commit: c6afa8820b528cec7e889e462cbcab84c0313b41
