@@ -1,17 +1,37 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.js_of_ocaml: 3.7.0 -> 3.7.1
-Date: Mon, 02 Nov 2020 10:34:18 +0000
-Message-ID: <102451.r521509560@nixpkgs.nixlore.dev>
-In-Reply-To: <102451@nixpkgs.nixlore.dev>
-References: <102451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] httpie: 2.2.0 -> 2.3.0
+Date: Mon, 02 Nov 2020 10:37:38 +0000
+Message-ID: <102466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102451#pullrequestreview-521509560
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102466
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-This is SPAM
+Bump `httpie` to 2.3.0.
+- [x] Add `requests-toolbelt` dependency
+- [x] Update patch for `test_docs.py`
+- [x] Removed already fixed patch for `test_ssl.py`
+- [x] Disabled `doCheck` for darwin
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102466
+base-commit: d183736d699bf65c1fbf5b3b7bbfac2f28d726cd
