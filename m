@@ -1,27 +1,31 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [20.09] ghc:8.10.2Binary bootstrap for 8.8 on aarch64 (NixOS#97407) #101214
-Date: Mon, 02 Nov 2020 14:28:44 +0000
-Message-ID: <102477.r521676987@nixpkgs.nixlore.dev>
-In-Reply-To: <102477@nixpkgs.nixlore.dev>
-References: <102477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] backintime-qt4: unbreak
+Date: Mon, 02 Nov 2020 14:33:48 +0000
+Message-ID: <102417.c720508335@nixpkgs.nixlore.dev>
+In-Reply-To: <102417@nixpkgs.nixlore.dev>
+References: <102417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102477#pullrequestreview-521676987
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102417#issuecomment-720508335
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Updated to 1.2.1 and qt5, currently, there is a problem running the qt5 app, it complains on a missing QPA plugin:
 
-@roberth Thanks for backporting this.
+```
+Back In Time
+Version: 1.2.1
 
-I'm fine with merging this in as-is, but on the previous PR, @vcunat recommended that it should be merged into `staging-next` instead of `master` because there were a huge backlog of aarch builds on hydra.
+Back In Time comes with ABSOLUTELY NO WARRANTY.
+This is free software, and you are welcome to redistribute it
+under certain conditions; type `backintime --license' for details.
 
-However, as of right now, there are only 420 packages in the backlog for aarch64 (on https://hydra.nixos.org/queue-summary):
+qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
 
-![image](https://user-images.githubusercontent.com/64804/97879169-03f09b80-1d63-11eb-919f-9f857bdfca6a.png)
+Available platform plugins are: wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite-glx, eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, xcb, wayland-org.kde.kwin.qpa.
 
-@vcunat Is this a lot?  Or is 420 small?  Can this be merged directly into `release-20.09`?
-
-Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
+/nix/store/9rsxqq9n3rkcd3x8828a106d0ngvipb5-backintime-qt5-1.2.1/bin/.backintime-qt-wrapped: line 31: 22774 Aborted                 (core dumped) python3 -Es ${APP_PATH}/app.py "$@"
+```
