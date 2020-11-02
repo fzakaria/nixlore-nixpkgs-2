@@ -1,26 +1,15 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-moduls: clarify future of vend tool
-Date: Mon, 02 Nov 2020 15:17:27 +0000
-Message-ID: <102426.rc516042886@nixpkgs.nixlore.dev>
-In-Reply-To: <102426.rc515747024@nixpkgs.nixlore.dev>
-References: <102426@nixpkgs.nixlore.dev> <102426.rc515747024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] ghc:8.10.2Binary bootstrap for 8.8 on aarch64 (NixOS#97407) #101214
+Date: Mon, 02 Nov 2020 15:20:49 +0000
+Message-ID: <102477.c720537006@nixpkgs.nixlore.dev>
+In-Reply-To: <102477@nixpkgs.nixlore.dev>
+References: <102477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102426#discussion_r516042886
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102477#issuecomment-720537006
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-> @@ -22,6 +22,7 @@
->  , deleteVendor ? false
->  # Whether to run the vend tool to regenerate the vendor directory.
->  # This is useful if any dependency contain C files.
-> +# TODO: adapt to https://github.com/go-modules-by-example/index/blob/master/012_modvendor/README.md
-
-Ok. I unserstand where one branch of the discussion is heading to. Thank you! 
-
-Since it's clear folks will eventually change this, what alternative hint can we give, then at this line?
-
-Please feel free to make a github suggestion to change this line to get this right.
+OK, after fixing the missing maintainer it started to build: https://hydra.nixos.org/eval/1623733#tabs-unfinished
