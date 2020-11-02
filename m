@@ -1,58 +1,33 @@
-From: "Lars Jellema" <lars.jellema@gmail.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] calligra: remove overrides
-Date: Mon, 02 Nov 2020 15:30:05 +0000
-Message-ID: <102490.patch.2f31938faef0@nixpkgs.nixlore.dev>
-In-Reply-To: <102490@nixpkgs.nixlore.dev>
-References: <102490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3lock: 2.12 -> 2.13
+Date: Mon, 02 Nov 2020 15:30:39 +0000
+Message-ID: <102456.r521735446@nixpkgs.nixlore.dev>
+In-Reply-To: <102456@nixpkgs.nixlore.dev>
+References: <102456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102490/commits/2f31938faef0c3c1754dbfe1fd23fc94e7eafe16
-X-GitHub-Login: Lucus16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102456#pullrequestreview-521735446
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/calligra/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix               | 6 +-----
- 2 files changed, 3 insertions(+), 7 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/office/calligra/default.nix b/pkgs/applications/office/calligra/default.nix
-index a8ca37df36ad..97ab846432a1 100644
---- a/pkgs/applications/office/calligra/default.nix
-+++ b/pkgs/applications/office/calligra/default.nix
-@@ -8,7 +8,7 @@
-   kwindowsystem, kxmlgui, sonnet, threadweaver,
-   kcontacts, akonadi, akonadi-calendar, akonadi-contacts,
-   eigen, git, gsl, ilmbase, kproperty, kreport, lcms2, marble, pcre, libgit2, libodfgen,
--  librevenge, libvisio, libwpd, libwpg, libwps, okular, openexr, openjpeg, phonon,
-+  librevenge, libvisio, libwpd, libwpg, libwps, okular, openexr, phonon,
-   poppler, pstoedit, qca-qt5, vc
- # TODO: package Spnav, m2mml LibEtonyek, Libqgit2
- }:
-@@ -32,7 +32,7 @@ mkDerivation rec {
-     ktextwidgets kwallet kwidgetsaddons kwindowsystem kxmlgui sonnet threadweaver
-     kcontacts akonadi akonadi-calendar akonadi-contacts
-     eigen git gsl ilmbase kproperty kreport lcms2 marble pcre libgit2 libodfgen librevenge
--    libvisio libwpd libwpg libwps okular openexr openjpeg phonon poppler qca-qt5 vc
-+    libvisio libwpd libwpg libwps okular openexr phonon poppler qca-qt5 vc
-   ];
- 
-   propagatedUserEnvPkgs = [ kproperty ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d23f291175be..0cff2a9a4aa0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20646,11 +20646,7 @@ in
- 
-   calibre = calibre-py3;
- 
--  calligra = libsForQt5.callPackage ../applications/office/calligra {
--    openjpeg = openjpeg_1;
--    # Must use the same Qt version as Calligra itself:
--    poppler = libsForQt5.poppler_0_61;
--  };
-+  calligra = libsForQt5.callPackage ../applications/office/calligra { };
- 
-   perkeep = callPackage ../applications/misc/perkeep { };
- 
+LGTM
+
+Built and tested OK on `linux x64`
+
+Result of `nixpkgs-review pr 102456` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  3 packages built:
+
+- i3lock
+- i3lock-fancy-rapid
+- i3lock-pixeled
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
