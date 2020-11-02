@@ -1,28 +1,38 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pango: Import a patch to fix an issue with Pidgin
-Date: Mon, 02 Nov 2020 23:36:01 +0000
-Message-ID: <102534.rc516333777@nixpkgs.nixlore.dev>
-In-Reply-To: <102534.patch.85e1dad24430@nixpkgs.nixlore.dev>
-References: <102534@nixpkgs.nixlore.dev> <102534.patch.85e1dad24430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] freepops: remove
+Date: Mon, 02 Nov 2020 23:36:58 +0000
+Message-ID: <102551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102534#discussion_r516333777
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102551
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
-> @@ -27,6 +27,13 @@ in stdenv.mkDerivation rec {
->        url = "https://gitlab.gnome.org/GNOME/pango/commit/fe1ee773310bac83d8e5d3c062b13a51fb5fb4ad.patch";
->        sha256 = "1px66g31l2jx4baaqi4md59wlmvw0ywgspn6zr919fxl4h1kkh0h";
->      })
-> +    # Fix issue with Pango which is breaking Pidgin
-> +    # See https://gitlab.gnome.org/GNOME/pango/-/issues/490
-> +    # Remove on next release.
-> +    (pkgs.fetchpatch {
+this software has not received any update since 2014, the website
+is stating that it is unmaintained:
 
-Won't build without this
-```suggestion
-    (fetchpatch {
-```
+http://freepops.sourceforge.net/
+
+It is also marked broken since 6 years
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102551
+base-commit: 4f5156fdb90043ae73f45e0729057e687922e36a
