@@ -1,31 +1,35 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 20.03 -> 20.09: Unexpected change in behaviour of wpa_supplicant
-Date: Mon, 02 Nov 2020 12:58:11 +0000
-Message-ID: <102457.c720455811@nixpkgs.nixlore.dev>
-In-Reply-To: <102457@nixpkgs.nixlore.dev>
-References: <102457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.srsly: 2.3.0 -> 2.3.1
+Date: Mon, 02 Nov 2020 12:58:27 +0000
+Message-ID: <102480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102457#issuecomment-720455811
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102480
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In any case, I don't it's a good idea to change /etc manually while using NixOS.
+###### Motivation for this change
 
-I fully agree but reality sometimes is different from best practices 😉 
+Changelog:
 
-> To be fair, it seems (8e3da73) there is already warning that the file is not being used.
+https://github.com/explosion/srsly/releases/tag/v2.3.1
 
-The warning is being generated when it is already too late but it surely helps to figure out what is wrong. Perhaps we can extend it a bit to explain what conditions trigger the use of a generated config?
+###### Things done
 
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-My issue is more with that the behaviour changed unexpectely.
-I did not find any reference to the change in the release notes. Should I propose some addendum as a PR to warn other users?
-
-
-> If you are doing so because of the concern of storing the password/PSKs inside the Nix store, I guess it's a good time to add an option for external storage of passwords.
-
-Not at all as my primary usecase with wifi is a single-user laptop :)
-I often find myself in the situation to need ad-hoc changes to the config to get some connectivity. Is there perhaps a feasible way to do that while retaining the generated config? For example like having the generated config dynamically include my other file?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102480
+base-commit: 92781c27bd16862e50f6e9b65a01d12d843cca59
