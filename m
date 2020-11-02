@@ -1,15 +1,17 @@
-From: "ghedamat" <ghedamat@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build open-vm-tools due to missing libtirpc
-Date: Sun, 01 Nov 2020 17:25:12 +0000
-Message-ID: <101670.closed.1604251512@nixpkgs.nixlore.dev>
-In-Reply-To: <101670@nixpkgs.nixlore.dev>
-References: <101670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bug: fix libnvidia-container build
+Date: Mon, 02 Nov 2020 14:12:51 +0000
+Message-ID: <101665.c720496245@nixpkgs.nixlore.dev>
+In-Reply-To: <101665@nixpkgs.nixlore.dev>
+References: <101665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101670
-X-GitHub-Login: ghedamat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101665#issuecomment-720496245
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@theduke thanks ! An update would be awesome.
+
+I think it would be wise, still, to merge this for nvidia-docker to at least be usable, until your update is merged.
