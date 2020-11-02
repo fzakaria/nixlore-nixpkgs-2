@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tectonic: 0.2.0 -> 0.3.0
-Date: Mon, 02 Nov 2020 09:52:54 +0000
-Message-ID: <102382.c720364130@nixpkgs.nixlore.dev>
-In-Reply-To: <102382@nixpkgs.nixlore.dev>
-References: <102382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.git-filter-repo: 2.28.0 -> 2.29.0
+Date: Mon, 02 Nov 2020 09:53:14 +0000
+Message-ID: <102430.merged.1604310794@nixpkgs.nixlore.dev>
+In-Reply-To: <102430@nixpkgs.nixlore.dev>
+References: <102430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102382#issuecomment-720364130
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102430
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102382` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tectonic
+Merged into master as c1d13cde94640afb8aee376182083337e373e560.
