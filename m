@@ -1,35 +1,41 @@
-From: "sbruder" <sbruder@users.noreply.github.com>
+From: "Jake Gillberg" <jake.gillberg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] waybar: 0.9.3 -> 0.9.4
-Date: Mon, 02 Nov 2020 13:16:11 +0000
-Message-ID: <102483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waybar: 0.9.3 -> 0.9.4
+Date: Mon, 02 Nov 2020 13:16:12 +0000
+Message-ID: <102483.patch.f85aa07a4b4d@nixpkgs.nixlore.dev>
+In-Reply-To: <102483@nixpkgs.nixlore.dev>
+References: <102483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102483/commits/f85aa07a4b4dbbc3e7c0d33e017152a8d8becf44
 X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #98797
+Was frustrated with https://github.com/Alexays/Waybar/issues/739
 
-###### Motivation for this change
-
-Fixes https://github.com/Alexays/Waybar/issues/739
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 6535c9f1da5d863922ac42652e3b8a31fc2ee822)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102483
-base-commit: a48eb3880e0a4bd4381108ed7eb3d9dba4d0a3e0
+ pkgs/applications/misc/waybar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
+index 259eb93771b3..ae2c3ce86bcf 100644
+--- a/pkgs/applications/misc/waybar/default.nix
++++ b/pkgs/applications/misc/waybar/default.nix
+@@ -11,13 +11,13 @@
+ }:
+   stdenv.mkDerivation rec {
+     pname = "waybar";
+-    version = "0.9.3";
++    version = "0.9.4";
+ 
+     src = fetchFromGitHub {
+       owner = "Alexays";
+       repo = "Waybar";
+       rev = version;
+-      sha256 = "0ks719khhg2zwpyiwa2079i6962qcxpapm28hmr4ckpsp2n659ck";
++      sha256 = "038vnma7y7z81caywp45yr364bc1aq8d01j5vycyiyfv33nm76fy";
+     };
+ 
+     nativeBuildInputs = [
