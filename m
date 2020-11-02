@@ -1,24 +1,33 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-moduls: clarify future of vend tool
-Date: Mon, 02 Nov 2020 05:47:45 +0000
-Message-ID: <102426.rc515751126@nixpkgs.nixlore.dev>
-In-Reply-To: <102426.rc515747024@nixpkgs.nixlore.dev>
-References: <102426@nixpkgs.nixlore.dev> <102426.rc515747024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.mirage-channel: init at 4.0.1
+Date: Mon, 02 Nov 2020 05:48:03 +0000
+Message-ID: <102429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102426#discussion_r515751126
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102429
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-> @@ -22,6 +22,7 @@
->  , deleteVendor ? false
->  # Whether to run the vend tool to regenerate the vendor directory.
->  # This is useful if any dependency contain C files.
-> +# TODO: adapt to https://github.com/go-modules-by-example/index/blob/master/012_modvendor/README.md
+###### Motivation for this change
 
-> There was no previous approach.
+#23955
 
-I'm referring to https://github.com/NixOS/nixpkgs/pull/93513
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102429
+base-commit: c6afa8820b528cec7e889e462cbcab84c0313b41
