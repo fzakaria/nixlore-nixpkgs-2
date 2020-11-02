@@ -1,20 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mlxtend: init at 0.17.3
-Date: Mon, 02 Nov 2020 17:37:48 +0000
-Message-ID: <102463.c720620137@nixpkgs.nixlore.dev>
-In-Reply-To: <102463@nixpkgs.nixlore.dev>
-References: <102463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-media-sdk: 20.2.1 -> 20.3.1
+Date: Mon, 02 Nov 2020 17:40:10 +0000
+Message-ID: <102485.r521856876@nixpkgs.nixlore.dev>
+In-Reply-To: <102485@nixpkgs.nixlore.dev>
+References: <102485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102463#issuecomment-720620137
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102485#pullrequestreview-521856876
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102463` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Tested with ffmpeg on NixOS.
 
-- python37Packages.mlxtend
-- python38Packages.mlxtend
+Reviewed-by: midchildan <midchildan@users.noreply.github.com>
