@@ -1,24 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixUnstable: 3.0pre20201020_e0ca98c -> 2.4pre20201102_550e11f
-Date: Mon, 02 Nov 2020 21:42:15 +0000
-Message-ID: <102532.rc516271003@nixpkgs.nixlore.dev>
-In-Reply-To: <102532.rc516270503@nixpkgs.nixlore.dev>
-References: <102532@nixpkgs.nixlore.dev> <102532.rc516270503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.pyobjc: Reinit
+Date: Mon, 02 Nov 2020 21:43:19 +0000
+Message-ID: <102306.c720741277@nixpkgs.nixlore.dev>
+In-Reply-To: <102306@nixpkgs.nixlore.dev>
+References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102532#discussion_r516271003
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306#issuecomment-720741277
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -32,16 +32,17 @@ common =
->        inherit name src;
->        version = lib.getVersion name;
->  
-> -      is30 = lib.versionAtLeast version "3.0pre";
-> -      isExactly30 = lib.versionAtLeast version "2.3" && lib.versionOlder version "3.0";
-> +
+> Can I just rebase on staging and change the target branch or what is the correct way to do this?
 
-Fixup'd.
+Yes, this is how we usually do it. It may cause some unnecessary pings when you push staging-based branch into what is a PR targeting master. To my best understanding, there isn't a reliable solution to prevent that from happening.
