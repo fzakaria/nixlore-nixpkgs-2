@@ -1,33 +1,34 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plasma5.kdecoration: unbreak
-Date: Mon, 02 Nov 2020 01:34:47 +0000
-Message-ID: <102414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plasma5.kdecoration: unbreak
+Date: Mon, 02 Nov 2020 01:34:48 +0000
+Message-ID: <102414.patch.bb2ce89f3a4b@nixpkgs.nixlore.dev>
+In-Reply-To: <102414@nixpkgs.nixlore.dev>
+References: <102414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102414/commits/bb2ce89f3a4bf5aa9a7227617d9da8198a9f85f1
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package was marked broken with older Qt5, but now all Qt versions in nixpkgs are compatible, so we can remove the broken flag
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102414
-base-commit: 7afb8feb40aa65d8c86a1e682eac00746227af19
+ pkgs/desktops/plasma-5/kdecoration.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/desktops/plasma-5/kdecoration.nix b/pkgs/desktops/plasma-5/kdecoration.nix
+index 3f2e9be462d8..569da3c70349 100644
+--- a/pkgs/desktops/plasma-5/kdecoration.nix
++++ b/pkgs/desktops/plasma-5/kdecoration.nix
+@@ -2,11 +2,7 @@
+ 
+ mkDerivation {
+   name = "kdecoration";
+-  meta = {
+-    broken = builtins.compareVersions qtbase.version "5.12.0" < 0;
+-  };
+   nativeBuildInputs = [ extra-cmake-modules ];
+   buildInputs = [ qtbase ki18n ];
+   outputs = [ "out" "dev" ];
+-  broken = true;
+ }
