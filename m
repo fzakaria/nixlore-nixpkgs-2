@@ -1,36 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.hg-evolve: 10.0.2 -> 10.1.0
-Date: Mon, 02 Nov 2020 06:19:47 +0000
-Message-ID: <102434.patch.a5c0ebbd1943@nixpkgs.nixlore.dev>
-In-Reply-To: <102434@nixpkgs.nixlore.dev>
-References: <102434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-moduls: clarify future of vend tool
+Date: Mon, 02 Nov 2020 06:20:46 +0000
+Message-ID: <102426.rc515759710@nixpkgs.nixlore.dev>
+In-Reply-To: <102426.rc515747024@nixpkgs.nixlore.dev>
+References: <102426@nixpkgs.nixlore.dev> <102426.rc515747024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102434/commits/a5c0ebbd19435104405a961b19f8d851eb487002
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102426#discussion_r515759710
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hg-evolve/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -22,6 +22,7 @@
+>  , deleteVendor ? false
+>  # Whether to run the vend tool to regenerate the vendor directory.
+>  # This is useful if any dependency contain C files.
+> +# TODO: adapt to https://github.com/go-modules-by-example/index/blob/master/012_modvendor/README.md
 
-diff --git a/pkgs/development/python-modules/hg-evolve/default.nix b/pkgs/development/python-modules/hg-evolve/default.nix
-index 14cace859e92..434c6ffba2b9 100644
---- a/pkgs/development/python-modules/hg-evolve/default.nix
-+++ b/pkgs/development/python-modules/hg-evolve/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "hg-evolve";
--  version = "10.0.2";
-+  version = "10.1.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "75892623258339613528df45dcd1004786bf73e8d95407886d79bc4567fbde4d";
-+    sha256 = "a386e6ee2d9a0e332a49f1cb210c4c11ba9844bcd52808270f48e688314783d8";
-   };
- 
-   doCheck = false;
+So why is it deemed superior to ditch native tooling for custom one for dependency recording? To me it looks like a deliberate maintenance burden of the transliteration tooling. What am I missing?
