@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdevelop-unwrapped: 5.5.2 -> 5.6.0
-Date: Mon, 02 Nov 2020 17:12:10 +0000
-Message-ID: <102501.patch.14b5651165f9@nixpkgs.nixlore.dev>
-In-Reply-To: <102501@nixpkgs.nixlore.dev>
-References: <102501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.pyobjc: Reinit
+Date: Mon, 02 Nov 2020 17:13:56 +0000
+Message-ID: <102306.rc516127308@nixpkgs.nixlore.dev>
+In-Reply-To: <102306@nixpkgs.nixlore.dev>
+References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102501/commits/14b5651165f9df87ea3e5eb1876cf23bc2187e47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306#discussion_r516127308
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/kdevelop5/kdevelop.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyobjc/default.nix.esh b/pkgs/development/python-modules/pyobjc/default.nix.esh
+> @@ -0,0 +1,108 @@
+> [...]
+> +    # AttributeError: MTLIndirectCommandBufferExecutionRangeMake
+> +    substituteInPlace PyObjCTest/test_mtlindirectcommandbuffer.py \
+> +      --replace 'def test_functions(self):' 'def disabled_test_functions(self):'
+> +<% fi -%>
+> +  '';
+> +<% else -%>
+> +  dontUseSetuptoolsCheck = true;
+> +  pythonImportcheck = [ "pyobjc-framework-<%= $framework %>" ];
 
-diff --git a/pkgs/applications/editors/kdevelop5/kdevelop.nix b/pkgs/applications/editors/kdevelop5/kdevelop.nix
-index e07e7300048a..d8f41664e665 100644
---- a/pkgs/applications/editors/kdevelop5/kdevelop.nix
-+++ b/pkgs/applications/editors/kdevelop5/kdevelop.nix
-@@ -10,11 +10,11 @@
- 
- mkDerivation rec {
-   pname = "kdevelop";
--  version = "5.5.2";
-+  version = "5.6.0";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/${pname}/${version}/src/${pname}-${version}.tar.xz";
--    sha256 = "1nkl3z1n1l7ly2zvmbx2sdhx5q72wcvpwhzsz3qgw1474qd9i3i2";
-+    sha256 = "0cpmavxz5fi0f1rjinvn6id1nplvjwg00l0n36s0ybygqkacgb9q";
-   };
- 
-   nativeBuildInputs = [
+`pythonImportCheck` with Capital C
