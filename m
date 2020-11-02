@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go-moduls: clarify future of vend tool
-Date: Mon, 02 Nov 2020 05:50:49 +0000
-Message-ID: <102426.rc515751956@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2020 05:52:36 +0000
+Message-ID: <102426.rc515752391@nixpkgs.nixlore.dev>
 In-Reply-To: <102426.rc515747024@nixpkgs.nixlore.dev>
 References: <102426@nixpkgs.nixlore.dev> <102426.rc515747024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102426#discussion_r515751956
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102426#discussion_r515752391
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  # This is useful if any dependency contain C files.
 > +# TODO: adapt to https://github.com/go-modules-by-example/index/blob/master/012_modvendor/README.md
 
-We want to add `goDeps` / `vgo2nix` support for `buildGoModule` not another method using FOD.
+[`FOD`](https://en.wikipedia.org/wiki/Foreign_object_damage) ?
