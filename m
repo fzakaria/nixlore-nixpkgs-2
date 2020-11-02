@@ -1,37 +1,21 @@
-From: "Kai Harries" <kai.harries@posteo.de>
+From: "KaiHa" <KaiHa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] [20.09] git-mediate: enable Hydra build again
-Date: Mon, 02 Nov 2020 15:41:15 +0000
-Message-ID: <102491.patch.86a6c86f1638@nixpkgs.nixlore.dev>
-In-Reply-To: <102491@nixpkgs.nixlore.dev>
-References: <102491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] git-mediate: 1.0.8 -> 1.0.8.1
+Date: Mon, 02 Nov 2020 15:45:02 +0000
+Message-ID: <102353.rc516063227@nixpkgs.nixlore.dev>
+In-Reply-To: <102353.rc515707542@nixpkgs.nixlore.dev>
+References: <102353@nixpkgs.nixlore.dev> <102353.rc515707542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102491/commits/86a6c86f16382084f2c5d3f490e1e454af0a69e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102353#discussion_r516063227
 X-GitHub-Login: KaiHa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-git-mediate was unbroke in e5aef9821bf5ab8efa736f526a66de6396cdf25c
-but I forgot to enable the Hydra build again by removing the
-hydraPlatforms line.  Fixing my faux pas with this commit.
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -102193,7 +102193,7 @@ self: {
+>         description = "Tool to help resolving git conflicts";
+>         license = stdenv.lib.licenses.gpl2;
+>         hydraPlatforms = stdenv.lib.platforms.none;
 
-Additional I am removing the setting of broke to false, since false
-seems to be anyhow the default.
----
- pkgs/development/haskell-modules/hackage-packages.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index a8d75fd7c800..f864b54ca027 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -102192,8 +102192,6 @@ self: {
-        ];
-        description = "Tool to help resolving git conflicts";
-        license = stdenv.lib.licenses.gpl2;
--       hydraPlatforms = stdenv.lib.platforms.none;
--       broken = false;
-      }) {};
- 
-   "git-monitor" = callPackage
+@cdepillabout @bhipple Done, you can find my PR [here](https://github.com/NixOS/nixpkgs/pull/102491).
