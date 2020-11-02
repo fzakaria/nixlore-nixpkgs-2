@@ -1,17 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/initrd-network-ssh: fix test
-Date: Mon, 02 Nov 2020 20:56:29 +0000
-Message-ID: <102530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/initrd-network-ssh: fix test
+Date: Mon, 02 Nov 2020 20:56:30 +0000
+Message-ID: <102530.patch.819b0f4bb864@nixpkgs.nixlore.dev>
+In-Reply-To: <102530@nixpkgs.nixlore.dev>
+References: <102530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102530/commits/819b0f4bb864b21327672a5b9f2d94a75c312078
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 The test relied on moving `initrd` secrets from the store into the
 `initrd` which was fine here as it's only an integration test and not a
@@ -23,21 +22,22 @@ copied into the VM, I added a small script for this that takes care of
 this process while building the initial ramdisk.
 
 [1] d930466b7728e5515991cb73c060fc3f32bdc001
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102530
-base-commit: 0da76dab4c2acce5ebf404c400d38ad95c52b152
+ nixos/tests/initrd-network-ssh/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/tests/initrd-network-ssh/default.nix b/nixos/tests/initrd-network-ssh/default.nix
+index 017de6882081..0ad0563b0ce1 100644
+--- a/nixos/tests/initrd-network-ssh/default.nix
++++ b/nixos/tests/initrd-network-ssh/default.nix
+@@ -22,6 +22,10 @@ import ../make-test-python.nix ({ lib, ... }:
+             hostKeys = [ ./ssh_host_ed25519_key ];
+           };
+         };
++        boot.initrd.extraUtilsCommands = ''
++          mkdir -p $out/secrets/etc/ssh
++          cat "${./ssh_host_ed25519_key}" > $out/secrets/etc/ssh/sh_host_ed25519_key
++        '';
+         boot.initrd.preLVMCommands = ''
+           while true; do
+             if [ -f fnord ]; then
