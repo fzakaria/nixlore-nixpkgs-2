@@ -1,17 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsdist: Replace myself with SuperSandro2000
-Date: Mon, 02 Nov 2020 01:29:52 +0000
-Message-ID: <102410.r521288266@nixpkgs.nixlore.dev>
-In-Reply-To: <102410@nixpkgs.nixlore.dev>
-References: <102410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Added Orchis-Theme and Reversal-Icon-Theme
+Date: Mon, 02 Nov 2020 01:34:24 +0000
+Message-ID: <102406.r521289020@nixpkgs.nixlore.dev>
+In-Reply-To: <102406@nixpkgs.nixlore.dev>
+References: <102406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102410#pullrequestreview-521288266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102406#pullrequestreview-521289020
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+You are missing the meta section.
