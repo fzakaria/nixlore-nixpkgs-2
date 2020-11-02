@@ -1,15 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] conv{bin,img,font}: init at {3.0,8.3,1.0}
-Date: Mon, 02 Nov 2020 19:45:13 +0000
-Message-ID: <102017.merged.1604346313@nixpkgs.nixlore.dev>
-In-Reply-To: <102017@nixpkgs.nixlore.dev>
-References: <102017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mrsh: 2020-01-08 -> 2020-07-27 etc.
+Date: Mon, 02 Nov 2020 20:05:02 +0000
+Message-ID: <101910.c720695004@nixpkgs.nixlore.dev>
+In-Reply-To: <101910@nixpkgs.nixlore.dev>
+References: <101910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102017
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101910#issuecomment-720695004
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c3d91f77f853726b6051f567df8481ace929b3c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/271
