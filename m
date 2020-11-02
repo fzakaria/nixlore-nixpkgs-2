@@ -1,34 +1,24 @@
-From: "Bryan A. S" <bryanasdev000@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonobuoy: Fixes wrong "v" behaviour
-Date: Mon, 02 Nov 2020 06:06:13 +0000
-Message-ID: <102433.patch.bfa47f6b7c4d@nixpkgs.nixlore.dev>
-In-Reply-To: <102433@nixpkgs.nixlore.dev>
-References: <102433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-moduls: clarify future of vend tool
+Date: Mon, 02 Nov 2020 06:07:23 +0000
+Message-ID: <102426.rc515756073@nixpkgs.nixlore.dev>
+In-Reply-To: <102426.rc515747024@nixpkgs.nixlore.dev>
+References: <102426@nixpkgs.nixlore.dev> <102426.rc515747024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102433/commits/bfa47f6b7c4dede8a3425a5136d9766b63aa7884
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102426#discussion_r515756073
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adjust the generated manifests by placing the character v in the sonobuoy version, successfully pulling the image within the cluster and running smoothly.
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -22,6 +22,7 @@
+>  , deleteVendor ? false
+>  # Whether to run the vend tool to regenerate the vendor directory.
+>  # This is useful if any dependency contain C files.
+> +# TODO: adapt to https://github.com/go-modules-by-example/index/blob/master/012_modvendor/README.md
 
-Signed-off-by: Bryan A. S <bryanasdev000@gmail.com>
----
- pkgs/applications/networking/cluster/sonobuoy/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> The previous approach did not use GOPROXY.
 
-diff --git a/pkgs/applications/networking/cluster/sonobuoy/default.nix b/pkgs/applications/networking/cluster/sonobuoy/default.nix
-index c111f7eccfee..be5cb51d450d 100644
---- a/pkgs/applications/networking/cluster/sonobuoy/default.nix
-+++ b/pkgs/applications/networking/cluster/sonobuoy/default.nix
-@@ -13,7 +13,7 @@ buildGoModule rec {
-     let t = goPackagePath;
-     in ''
-       -ldflags=
--        -s -X ${t}/pkg/buildinfo.Version=${version}
-+        -s -X ${t}/pkg/buildinfo.Version=v${version}
-            -X ${t}/pkg/buildinfo.GitSHA=${rev}
-            -X ${t}/pkg/buildDate=unknown
-     '';
+Yes, it did: https://github.com/NixOS/nixpkgs/commit/a0ddea1d6a9f07b0631e0dbcd3b7240d2eb82ef7#diff-e54d94124e13491694e0b3354c33d1b7d03f8576628447bc8140d05c862cbae3R115
