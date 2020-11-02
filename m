@@ -1,21 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] blackmagic decklink: init pkg and module at 12.2
-Date: Mon, 02 Nov 2020 18:59:37 +0000
-Message-ID: <102512.c720663264@nixpkgs.nixlore.dev>
-In-Reply-To: <102512@nixpkgs.nixlore.dev>
-References: <102512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hr: 1.2 -> 1.3
+Date: Mon, 02 Nov 2020 18:59:51 +0000
+Message-ID: <102474.c720663373@nixpkgs.nixlore.dev>
+In-Reply-To: <102474@nixpkgs.nixlore.dev>
+References: <102474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102512#issuecomment-720663264
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102474#issuecomment-720663373
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe changing the meta.maintainers attributes will fix OfBorg. 
+Result of `nixpkgs-review pr 102474` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Please also change this to have three commits, one for the module and one for each package, all of them with commit messages that fit the contribution guidelines. They could look like this:
+  1 package built:
 
-linuxPackages.decklink: init at 1.16
-blackmagicDesktopVideo: init at 1.16
-nixos/decklink: init
+- hr
