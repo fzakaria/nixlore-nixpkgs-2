@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charliecloud: 0.19 -> 0.20
-Date: Mon, 02 Nov 2020 16:19:19 +0000
-Message-ID: <102024.r521782235@nixpkgs.nixlore.dev>
-In-Reply-To: <102024@nixpkgs.nixlore.dev>
-References: <102024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cytoscape: 3.8.1 -> 3.8.2
+Date: Mon, 02 Nov 2020 16:20:12 +0000
+Message-ID: <102042.r521783125@nixpkgs.nixlore.dev>
+In-Reply-To: <102042@nixpkgs.nixlore.dev>
+References: <102042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102024#pullrequestreview-521782235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102042#pullrequestreview-521783125
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 102024 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 102042 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- charliecloud
+- cytoscape
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
