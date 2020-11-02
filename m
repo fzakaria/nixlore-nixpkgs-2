@@ -1,41 +1,25 @@
-From: "Jake Gillberg" <jake.gillberg@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waybar: 0.9.3 -> 0.9.4
-Date: Mon, 02 Nov 2020 13:16:12 +0000
-Message-ID: <102483.patch.f85aa07a4b4d@nixpkgs.nixlore.dev>
-In-Reply-To: <102483@nixpkgs.nixlore.dev>
-References: <102483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Make gdk-pixbuf support avif
+Date: Mon, 02 Nov 2020 13:30:34 +0000
+Message-ID: <102189.c720472979@nixpkgs.nixlore.dev>
+In-Reply-To: <102189@nixpkgs.nixlore.dev>
+References: <102189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102483/commits/f85aa07a4b4dbbc3e7c0d33e017152a8d8becf44
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102189#issuecomment-720472979
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was frustrated with https://github.com/Alexays/Waybar/issues/739
+> Setting `services.xserver.gdk-pixbuf.modulePackages = with pkgs; [ libavif ];` should be enough to get it working, right?
 
-(cherry picked from commit 6535c9f1da5d863922ac42652e3b8a31fc2ee822)
----
- pkgs/applications/misc/waybar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No, packages using `wrapGAppsHook` will override the environment variable so they will not see it.
 
-diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
-index 259eb93771b3..ae2c3ce86bcf 100644
---- a/pkgs/applications/misc/waybar/default.nix
-+++ b/pkgs/applications/misc/waybar/default.nix
-@@ -11,13 +11,13 @@
- }:
-   stdenv.mkDerivation rec {
-     pname = "waybar";
--    version = "0.9.3";
-+    version = "0.9.4";
- 
-     src = fetchFromGitHub {
-       owner = "Alexays";
-       repo = "Waybar";
-       rev = version;
--      sha256 = "0ks719khhg2zwpyiwa2079i6962qcxpapm28hmr4ckpsp2n659ck";
-+      sha256 = "038vnma7y7z81caywp45yr364bc1aq8d01j5vycyiyfv33nm76fy";
-     };
- 
-     nativeBuildInputs = [
+> What is the cache then used for in the package itself?
+
+The environment variable is set in the wrapper to make it more hermetic. Images would not work otherwise on systems that do not set the environment variable globally.
+
+> Why should we have both? (cache in package and generated cache per nixOS options)
+
+I do not think we should have the NixOS option but some people disagree. **Edit:** https://github.com/NixOS/nixpkgs/pull/42562
