@@ -1,49 +1,38 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pango: Import a patch to fix an issue with Pidgin
-Date: Mon, 02 Nov 2020 21:27:22 +0000
-Message-ID: <102534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pango: Import a patch to fix an issue with Pidgin
+Date: Mon, 02 Nov 2020 21:27:23 +0000
+Message-ID: <102534.patch.85e1dad24430@nixpkgs.nixlore.dev>
+In-Reply-To: <102534@nixpkgs.nixlore.dev>
+References: <102534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102534/commits/85e1dad244300024385c589cc070d960c390af06
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There is a [bug](https://issues.imfreedom.org/issue/PIDGIN-17434) in Pidgin which seems to happen due to a [bug](https://gitlab.gnome.org/GNOME/pango/-/issues/490) in Pango.
-
-I have only tested the patch by using a custom derivation:
-```nix
-pkgs.pidgin.override {
-  gtk2 = (pkgs.gtk2.override {
-    pango = (pkgs.pango.overrideAttrs (old:
-      {
-        patches = old.patches ++ [
-          (pkgs.fetchpatch {
-            url = "https://gitlab.gnome.org/GNOME/pango/-/commit/948e0b0cb5319adfa956f08c40dd1ea85855a424.patch";
-            sha256 = "03vhqpnsq6gzvsd0sz7n5126zrp1b4kfbbfmhc1pmay3rp2ifz7w";
-          })
-        ];
-      }));
-  });
-}
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See: https://issues.imfreedom.org/issue/PIDGIN-17434
+     https://gitlab.gnome.org/GNOME/pango/-/issues/490
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102534
-base-commit: 0da76dab4c2acce5ebf404c400d38ad95c52b152
+ pkgs/development/libraries/pango/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
+index e3bdba9b3b1b..a7d8af412e53 100644
+--- a/pkgs/development/libraries/pango/default.nix
++++ b/pkgs/development/libraries/pango/default.nix
+@@ -27,6 +27,13 @@ in stdenv.mkDerivation rec {
+       url = "https://gitlab.gnome.org/GNOME/pango/commit/fe1ee773310bac83d8e5d3c062b13a51fb5fb4ad.patch";
+       sha256 = "1px66g31l2jx4baaqi4md59wlmvw0ywgspn6zr919fxl4h1kkh0h";
+     })
++    # Fix issue with Pango which is breaking Pidgin
++    # See https://gitlab.gnome.org/GNOME/pango/-/issues/490
++    # Remove on next release.
++    (pkgs.fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/pango/-/commit/948e0b0cb5319adfa956f08c40dd1ea85855a424.patch";
++      sha256 = "03vhqpnsq6gzvsd0sz7n5126zrp1b4kfbbfmhc1pmay3rp2ifz7w";
++    })
+   ];
+ 
+   # FIXME: docs fail on darwin
