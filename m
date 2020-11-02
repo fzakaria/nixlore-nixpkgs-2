@@ -1,17 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix broken pipe error on docker layer creation
-Date: Mon, 02 Nov 2020 18:18:56 +0000
-Message-ID: <101403.c720642513@nixpkgs.nixlore.dev>
-In-Reply-To: <101403@nixpkgs.nixlore.dev>
-References: <101403@nixpkgs.nixlore.dev>
+Subject: Re: Json Query-All fails on MacOS
+Date: Mon, 02 Nov 2020 18:39:39 +0000
+Message-ID: <101094.c720653052@nixpkgs.nixlore.dev>
+In-Reply-To: <101094@nixpkgs.nixlore.dev>
+References: <101094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101403#issuecomment-720642513
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101094#issuecomment-720653052
+X-GitHub-Login: jeff-hykin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When backporting changes, please follow https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes.
+@vcunat Thanks, this information is really helpful and changes my understanding. For #93327, I can probably skip some, and better yet, I can probably fill in the gaps using pname information and `nix search` from commits before/after to deduce when there are problems with a name. However, I can't afford to miss much because the whole point of #93327 is to catalog niche specific versions of niche tools (the kinds of tools that would have poorly formatted versions).
 
-Namely, you should be doing `git cherry-pick -x <rev>` from a commit that has already landed in master. If the branches have diverged, you may alter the commit or add another commit to ensure that the package is able to still evaluate and build
+However, your info presents a bigger problem: so just to confirm, @vcunat you're telling me that `nix-env -qa -f $commit` on one machine can have different output than `nix-env -qa -f $commit` on another machine/OS?
+
+I printed out and dug through all the pnames, versions, names, and attr names for a nixpkg hash so I got a better idea of what they're like
