@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos.tests.networking.scripted.macvlan.x86_64-linux fails, blocking the channels
-Date: Mon, 02 Nov 2020 13:41:18 +0000
-Message-ID: <102482.closed.1604324478@nixpkgs.nixlore.dev>
-In-Reply-To: <102482@nixpkgs.nixlore.dev>
-References: <102482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] istioctl: 1.7.3 -> 1.7.4
+Date: Mon, 02 Nov 2020 13:44:08 +0000
+Message-ID: <102439.merged.1604324648@nixpkgs.nixlore.dev>
+In-Reply-To: <102439@nixpkgs.nixlore.dev>
+References: <102439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102482
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102439
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 83204671b94a61ec9b2a1d11d5e5d298c47120e2.
