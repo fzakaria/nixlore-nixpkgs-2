@@ -1,19 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] python3Packages.azure*: update
-Date: Mon, 02 Nov 2020 17:49:49 +0000
-Message-ID: <102507.c720626652@nixpkgs.nixlore.dev>
-In-Reply-To: <102507@nixpkgs.nixlore.dev>
-References: <102507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgnurl: 7.70.0 -> 7.72.0
+Date: Mon, 02 Nov 2020 17:51:12 +0000
+Message-ID: <102305.r521865118@nixpkgs.nixlore.dev>
+In-Reply-To: <102305@nixpkgs.nixlore.dev>
+References: <102305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102507#issuecomment-720626652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102305#pullrequestreview-521865118
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
+
+LGTM
+shows usage
+
 ```
-https://github.com/NixOS/nixpkgs/pull/102507
-85 packages built:
-azure-cli dvc-with-remotes python27Packages.azure-datalake-store python27Packages.azure-mgmt-billing python27Packages.azure-mgmt-cognitiveservices python27Packages.azure-mgmt-containerservice python27Packages.azure-mgmt-datafactory python27Packages.azure-mgmt-media python27Packages.azure-mgmt-search python27Packages.azure-mgmt-servicebus python27Packages.azure-mgmt-sql python27Packages.azure-servicefabric python37Packages.azure-appconfiguration python37Packages.azure-core python37Packages.azure-datalake-store python37Packages.azure-identity python37Packages.azure-keyvault python37Packages.azure-keyvault-administration python37Packages.azure-keyvault-certificates python37Packages.azure-keyvault-keys python37Packages.azure-keyvault-secrets python37Packages.azure-mgmt-appconfiguration python37Packages.azure-mgmt-billing python37Packages.azure-mgmt-cognitiveservices python37Packages.azure-mgmt-compute python37Packages.azure-mgmt-containerservice python37Packages.azure-mgmt-core python37Packages.azure-mgmt-datafactory python37Packages.azure-mgmt-eventhub python37Packages.azure-mgmt-hdinsight python37Packages.azure-mgmt-keyvault python37Packages.azure-mgmt-media python37Packages.azure-mgmt-monitor python37Packages.azure-mgmt-network python37Packages.azure-mgmt-resource python37Packages.azure-mgmt-search python37Packages.azure-mgmt-security python37Packages.azure-mgmt-servicebus python37Packages.azure-mgmt-sql python37Packages.azure-mgmt-storage python37Packages.azure-multiapi-storage python37Packages.azure-servicefabric python37Packages.azure-storage-blob python37Packages.azure-storage-file-share python37Packages.azure-synapse-accesscontrol python37Packages.azure-synapse-artifacts python37Packages.azure-synapse-spark python37Packages.snowflake-connector-python python37Packages.snowflake-sqlalchemy python38Packages.azure-appconfiguration python38Packages.azure-core python38Packages.azure-datalake-store python38Packages.azure-keyvault python38Packages.azure-keyvault-administration python38Packages.azure-keyvault-certificates python38Packages.azure-keyvault-keys python38Packages.azure-keyvault-secrets python38Packages.azure-mgmt-appconfiguration python38Packages.azure-mgmt-billing python38Packages.azure-mgmt-cognitiveservices python38Packages.azure-mgmt-compute python38Packages.azure-mgmt-containerservice python38Packages.azure-mgmt-core python38Packages.azure-mgmt-datafactory python38Packages.azure-mgmt-eventhub python38Packages.azure-mgmt-hdinsight python38Packages.azure-mgmt-keyvault python38Packages.azure-mgmt-media python38Packages.azure-mgmt-monitor python38Packages.azure-mgmt-network python38Packages.azure-mgmt-resource python38Packages.azure-mgmt-search python38Packages.azure-mgmt-security python38Packages.azure-mgmt-servicebus python38Packages.azure-mgmt-sql python38Packages.azure-mgmt-storage python38Packages.azure-multiapi-storage python38Packages.azure-servicefabric python38Packages.azure-storage-blob python38Packages.azure-storage-file-share python38Packages.azure-synapse-accesscontrol python38Packages.azure-synapse-artifacts python38Packages.azure-synapse-spark python38Packages.snowflake-connector-python python38Packages.snowflake-sqlalchemy
+https://github.com/NixOS/nixpkgs/pull/102305
+3 packages built:
+gnunet gnunet-gtk libgnurl
+
 ```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
