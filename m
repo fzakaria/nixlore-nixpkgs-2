@@ -1,28 +1,33 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "lostnet" <lostnet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Decoupling desktopManagers/displayManagers from xorg
-Date: Mon, 02 Nov 2020 22:42:02 +0000
-Message-ID: <102542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spidermonkey: 78.1.0 -> 78.4.0
+Date: Mon, 02 Nov 2020 22:42:58 +0000
+Message-ID: <102543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102542
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102543
+X-GitHub-Login: lostnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently `desktopManager`s and `displayManager`s are part of the `serivces.xserver` namespace.
+###### Motivation for this change
 
-This is problematic as there are greeters such as `slimd` and `greetd` that support wayland and can run independently of X11.
+This is a minor update, but has some security fixes https://www.mozilla.org/en-US/firefox/78.4.0/releasenotes/
 
-The same is true for some `desktopManager`s such as gnome
+###### Things done
 
-A solution must be found that allows the user to choose the display server (wayland, xorg) and have the displayManager/desktopManager use it
-
-I propose:
-
-- moving `services.xserver.displayManagers` and `services.xserver.desktopManagers` into `services.displayManagers` and `services.desktopManagers`
-- adding assertions to both `displayManager`s and `desktopManager`s that check if a supported `displayServer` is enabled
-- adding the `services.displayServer` namespace which would include `xorg` and `wayland`, so that `services.displayServer.wayland.enable = true;` would enable all required services that need to be enabled in order to make Wayland work for example
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/102542
+GitHub: https://github.com/NixOS/nixpkgs/pull/102543
+base-commit: dd4bcb86d461c2e453813f9f3bab11496a9ca045
