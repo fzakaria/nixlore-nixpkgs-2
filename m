@@ -1,15 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] backintime-qt4: unbreak
-Date: Mon, 02 Nov 2020 16:34:53 +0000
-Message-ID: <102417.c720582861@nixpkgs.nixlore.dev>
-In-Reply-To: <102417@nixpkgs.nixlore.dev>
-References: <102417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nuclear: init at 0.6.6
+Date: Mon, 02 Nov 2020 16:36:24 +0000
+Message-ID: <102497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102417#issuecomment-720582861
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102497
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I meant not the hook, but an explicit call to `wrapQtApp` https://nixos.org/manual/nixpkgs/stable/#sec-language-qt
+
+###### Motivation for this change
+Building from source is a pain due to electron, so for now I've used the provided appimage.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102497
+base-commit: 205e4b6fe4bf6faf9f4c09626382b8443ff997db
