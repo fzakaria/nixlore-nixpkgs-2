@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox 82 and firefox-bin 82 do not run under Wayland when LTO is enabled
-Date: Mon, 02 Nov 2020 12:37:55 +0000
-Message-ID: <101429.c720446416@nixpkgs.nixlore.dev>
-In-Reply-To: <101429@nixpkgs.nixlore.dev>
-References: <101429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angle-grinder: init at 0.15.0
+Date: Mon, 02 Nov 2020 13:12:04 +0000
+Message-ID: <101503.merged.1604322724@nixpkgs.nixlore.dev>
+In-Reply-To: <101503@nixpkgs.nixlore.dev>
+References: <101503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101429#issuecomment-720446416
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101503
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can probably patch the rpath in the Mozilla wrapper as part of the Firefox build. I am still a bit irritated by the fact that this only occurs on LTO.
+Merged into master as ba84f8b1ba641e51d03262881a9f1092d0d52d15.
