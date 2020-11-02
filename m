@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-build-uncached: 1.0.0 -> 1.0.2
-Date: Mon, 02 Nov 2020 15:49:02 +0000
-Message-ID: <101707.r521753183@nixpkgs.nixlore.dev>
-In-Reply-To: <101707@nixpkgs.nixlore.dev>
-References: <101707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.37.1 -> 1.37.3
+Date: Mon, 02 Nov 2020 15:49:27 +0000
+Message-ID: <101713.r521753571@nixpkgs.nixlore.dev>
+In-Reply-To: <101713@nixpkgs.nixlore.dev>
+References: <101713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101707#pullrequestreview-521753183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101713#pullrequestreview-521753571
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 101707 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 101713 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- nix-build-uncached
+- omnisharp-roslyn
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
