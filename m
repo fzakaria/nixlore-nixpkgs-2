@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] byacc: 20200330 -> 20200910
-Date: Mon, 02 Nov 2020 16:08:16 +0000
-Message-ID: <101373.r521771897@nixpkgs.nixlore.dev>
-In-Reply-To: <101373@nixpkgs.nixlore.dev>
-References: <101373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catch2: 2.12.3 -> 2.13.2
+Date: Mon, 02 Nov 2020 16:20:15 +0000
+Message-ID: <101383.r521783172@nixpkgs.nixlore.dev>
+In-Reply-To: <101383@nixpkgs.nixlore.dev>
+References: <101383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101373#pullrequestreview-521771897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101383#pullrequestreview-521783172
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,26 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 101373 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+Result of nixpkgs-review pr 101383 [1](https://github.com/Mic92/nixpkgs-review)  1 package failed to build:
 
-- byacc
-- zmap
+- python27Packages.pc-ble-driver-py    17 packages built:
+
+- catch2
+- cloudcompare
+- d-seams
+- fcppt
+- giada
+- grip-search
+- irods
+- irods-icommands
+- nrfutil
+- nuspell
+- pc-ble-driver
+- pdal
+- python37Packages.pc-ble-driver-py
+- python37Packages.tiledb
+- python38Packages.pc-ble-driver-py
+- python38Packages.tiledb
+- tiledb
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
