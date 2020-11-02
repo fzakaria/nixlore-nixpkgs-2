@@ -1,83 +1,54 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixUnstable: 3.0pre20201020_e0ca98c -> 2.4pre20201102_550e11f
-Date: Mon, 02 Nov 2020 22:18:25 +0000
-Message-ID: <102538.patch.72c540d5396f@nixpkgs.nixlore.dev>
-In-Reply-To: <102538@nixpkgs.nixlore.dev>
-References: <102538@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools: image builds (post #91084) fail when multiple are run at once
+Date: Mon, 02 Nov 2020 22:20:49 +0000
+Message-ID: <102494.c720757098@nixpkgs.nixlore.dev>
+In-Reply-To: <102494@nixpkgs.nixlore.dev>
+References: <102494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102538/commits/72c540d5396f93791e53e0e9ce2995c7bfa8058e
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102494#issuecomment-720757098
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f4f9f307a458a1f6b6c2383f7309408f2c4dab63)
----
- pkgs/tools/package-management/nix/default.nix | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+Thank you for reporting the issue.
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index c38e8d369239..2e8ef85b5e56 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -33,8 +33,8 @@ common =
-       inherit name src;
-       version = lib.getVersion name;
- 
--      is30 = lib.versionAtLeast version "3.0pre";
--      isExactly30 = lib.versionAtLeast version "2.3" && lib.versionOlder version "3.0";
-+      is24 = lib.versionAtLeast version "2.4pre";
-+      isExactly24 = lib.versionAtLeast version "2.4" && lib.versionOlder version "2.4";
- 
-       VERSION_SUFFIX = suffix;
- 
-@@ -42,7 +42,7 @@ common =
- 
-       nativeBuildInputs =
-         [ pkgconfig ]
--        ++ lib.optionals is30
-+        ++ lib.optionals is24
-           [ autoreconfHook
-             autoconf-archive
-             bison flex
-@@ -55,7 +55,7 @@ common =
-           brotli boost editline
-         ]
-         ++ lib.optional (stdenv.isLinux || stdenv.isDarwin) libsodium
--        ++ lib.optionals is30 [ libarchive gmock ]
-+        ++ lib.optionals is24 [ libarchive gmock ]
-         ++ lib.optional withLibseccomp libseccomp
-         ++ lib.optional withAWS
-             ((aws-sdk-cpp.override {
-@@ -94,9 +94,9 @@ common =
-             patchelf --set-rpath $out/lib:${stdenv.cc.cc.lib}/lib $out/lib/libboost_thread.so.*
-           ''}
-         '' +
--        # For Nix 3.0, patch around an issue where the Nix configure step pulls in the
-+        # For Nix 2.4, patch around an issue where the Nix configure step pulls in the
-         # build system's bash and other utilities when cross-compiling
--        lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform && isExactly30) ''
-+        lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform && isExactly24) ''
-           mkdir tmp/
-           substitute corepkgs/config.nix.in tmp/config.nix.in \
-             --subst-var-by bash ${bash}/bin/bash \
-@@ -201,14 +201,14 @@ in rec {
-   });
- 
-   nixUnstable = lib.lowPrio (callPackage common rec {
--    name = "nix-3.0${suffix}";
--    suffix = "pre20201020_e0ca98c";
-+    name = "nix-2.4${suffix}";
-+    suffix = "pre20201102_550e11f";
- 
-     src = fetchFromGitHub {
-       owner = "NixOS";
-       repo = "nix";
--      rev = "e0ca98c2071b815578470e280df8fdb750c7e23b";
--      hash = "sha256-KVS/Z6FzMBOl5XCyOLwfiVoX7G2LQRa9HMGNnJRPCoo=";
-+      rev = "550e11f077ae508abde5a33998a9d4029880e7b2";
-+      sha256 = "186grfxsfqg7r92wgwbma66xc7p3iywn43ff7s59m4g6bvb0qgcl";
-     };
- 
-     inherit storeDir stateDir confDir boehmgc;
+However, I can not reproduce it on my system. I prepared this file which builds five images at the same time:
+
+```nix
+{ arg }:
+
+let
+nixpkgs = ../github.com/nixos/nixpkgs;
+pkgs = import nixpkgs {};
+in
+builtins.map
+  (i: pkgs.dockerTools.buildLayeredImage {
+    name = "testfoo-${i}";
+    maxLayers = 4;
+    tag = "latest";
+    contents = [
+      (pkgs.writeScriptBin "test" "echo ${arg}")
+      pkgs.qt4
+    ];
+  })
+  (builtins.map
+    (i: "${arg}-${toString i}")
+    (pkgs.lib.range 0 5))
+```
+
+And called it with `nix-build repro.nix --argstr arg $RANDOM  --builders "" -j 5`, but the build finished successfully.
+
+Since Nix runs the builds inside a sandbox, it should be unlikely for different builds to affect each other. However, I suspect that a system resource issue might cause this:
+
+* Maybe your system is going out-of-memory, and it causes something to fail.
+* Or, running multiple builds at the same time slows down some process which surfaces a concurrency issue.
+
+But unfortunately, it is hard for me to figure out the reason without a reproducer, or more details.
+
+Could also post:
+
+* If your system is approaching its memory limits
+* If you can reliably reproduce it with using smaller docker images (eg. the example I posted above)
+* The full log of the build, in case there is a clue hidden there. If this is not possible, could you double check if there is anything pointing out to a failing thread or another Python exception.
