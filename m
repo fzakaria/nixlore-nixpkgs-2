@@ -1,19 +1,21 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hr: 1.2 -> 1.3
-Date: Mon, 02 Nov 2020 13:01:46 +0000
-Message-ID: <102474.r521606304@nixpkgs.nixlore.dev>
-In-Reply-To: <102474@nixpkgs.nixlore.dev>
-References: <102474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Unbreak paperspace
+Date: Mon, 02 Nov 2020 13:02:21 +0000
+Message-ID: <102424.rc515955661@nixpkgs.nixlore.dev>
+In-Reply-To: <102424.patch.a1735ae5237a@nixpkgs.nixlore.dev>
+References: <102424@nixpkgs.nixlore.dev> <102424.patch.a1735ae5237a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102474#pullrequestreview-521606304
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102424#discussion_r515955661
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/gradient_statsd/default.nix b/pkgs/development/python-modules/gradient_statsd/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib, stdenv, fetchPypi, buildPythonPackage
 
-Built & tested.
-
-Reviewed-by: wamserma <wamserma@users.noreply.github.com>
+```suggestion
+{ lib, stdenv, fetchPypi, buildPythonPackage, isPy3k
+```
