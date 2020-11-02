@@ -1,12 +1,12 @@
 From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stunnel service: allow specifying listening ip
-Date: Mon, 02 Nov 2020 09:47:31 +0000
-Message-ID: <99003.rc515851231@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2020 09:51:51 +0000
+Message-ID: <99003.rc515853845@nixpkgs.nixlore.dev>
 In-Reply-To: <99003.rc515844043@nixpkgs.nixlore.dev>
 References: <99003@nixpkgs.nixlore.dev> <99003.rc515844043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99003#discussion_r515851231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99003#discussion_r515853845
 X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,21 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +	  so to listen on all IPv6 addresses on port 1234 one would use ':::1234'.
 > +	'';
 
-I'm quite certain Nix will strip the whitespace. It might be nitpicking, though I think this identation style is more common (and more pleasing to look at):
-
-```
-$ cat test.nix 
-let 
-  a = ''
-    test
-  '';
-
-in
-  a
-
-$ nix repl
-Welcome to Nix version 2.3.6. Type :? for help.
-
-nix-repl> import ./test.nix
-"test\n"
-```
+Oh, I just now realize you've been using tabs, which render for me as 2 spaces, though probably will render as 8 spaces for you. :) Given that the rest of the file uses spaces, that might be more reliable.
