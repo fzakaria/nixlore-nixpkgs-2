@@ -1,20 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] kernel/linuxManualConfig: add variant metadata
-Date: Mon, 02 Nov 2020 04:49:21 +0000
-Message-ID: <102425.c720233827@nixpkgs.nixlore.dev>
-In-Reply-To: <102425@nixpkgs.nixlore.dev>
-References: <102425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] backintime-qt4: unbreak
+Date: Mon, 02 Nov 2020 05:04:31 +0000
+Message-ID: <102417.c720237539@nixpkgs.nixlore.dev>
+In-Reply-To: <102417@nixpkgs.nixlore.dev>
+References: <102417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102425#issuecomment-720233827
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102417#issuecomment-720237539
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix-env -f /home/jon/.cache/nixpkgs-review/pr-102425/nixpkgs -qaP --xml --out-path --show-trace --meta
-Nothing to be built.
-https://github.com/NixOS/nixpkgs/pull/102425
-$ nix-shell /home/jon/.cache/nixpkgs-review/pr-102425/shell.nix
-```
+
+> On Nov 1, 2020, at 10:57 PM, freezeboy <notifications@github.com> wrote:
+>
+> ﻿
+> true for the substitute I can remove it
+> but the install are ... in $out, so what is the problem?
+>
+> —
+> You are receiving this because you commented.
+> Reply to this email directly, view it on GitHub, or unsubscribe.
+>
+/nix/store/etc/dbus... is a path pointing inside the store but should not be valid to use. This may work poorly for builds without sandboxing. I’m also not sure how this doesn’t fail in the sandboxed build.
+
+On the other note, if backintime-common is not usable without backintime-qt4, we could delete them as broken.
