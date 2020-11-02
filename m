@@ -1,13 +1,13 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go-moduls: clarify future of vend tool
-Date: Mon, 02 Nov 2020 05:52:36 +0000
-Message-ID: <102426.rc515752391@nixpkgs.nixlore.dev>
+Date: Mon, 02 Nov 2020 05:52:47 +0000
+Message-ID: <102426.rc515752433@nixpkgs.nixlore.dev>
 In-Reply-To: <102426.rc515747024@nixpkgs.nixlore.dev>
 References: <102426@nixpkgs.nixlore.dev> <102426.rc515747024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102426#discussion_r515752391
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102426#discussion_r515752433
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  # This is useful if any dependency contain C files.
 > +# TODO: adapt to https://github.com/go-modules-by-example/index/blob/master/012_modvendor/README.md
 
-[`FOD`](https://en.wikipedia.org/wiki/Foreign_object_damage) ?
+> Ah yeah that seems unrelated, though.
+
+No it isn't, it the PR that removed the method that you are now proposing here.
