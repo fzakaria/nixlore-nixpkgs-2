@@ -1,17 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [20.09] ghc:8.10.2Binary bootstrap for 8.8 on aarch64 (NixOS#97407) #101214
-Date: Mon, 02 Nov 2020 14:49:16 +0000
-Message-ID: <102477.c720517584@nixpkgs.nixlore.dev>
-In-Reply-To: <102477@nixpkgs.nixlore.dev>
-References: <102477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Make gdk-pixbuf support avif
+Date: Mon, 02 Nov 2020 14:51:27 +0000
+Message-ID: <102189.rc516024323@nixpkgs.nixlore.dev>
+In-Reply-To: <102189.patch.1cb61c654a74@nixpkgs.nixlore.dev>
+References: <102189@nixpkgs.nixlore.dev> <102189.patch.1cb61c654a74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102477#issuecomment-720517584
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102189#discussion_r516024323
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's empty now.   Partially thanks to many builds [being blocked](https://github.com/NixOS/nixos-org-configurations/issues/128) (including `staging-next`'s llvm and thus ghc).   So I guess it's convenient to utilize the window and binaries now, as ghc _itself_ shouldn't be blocked by that Hydra problem.
+> diff --git a/pkgs/development/libraries/libavif/default.nix b/pkgs/development/libraries/libavif/default.nix
+> @@ -35,13 +39,21 @@ stdenv.mkDerivation rec {
+> [...]
+>      libpng
+>      libjpeg
+>      dav1d
+>    ];
+>  
+> +  postInstall = ''
+> +    mkdir -p ${placeholder "gdkPixbufLoader"}/share/thumbnailers
+> +    cat ${./thumbnailer} | sed "s|@bindir@|${gdk-pixbuf}/bin|g" > ${placeholder "gdkPixbufLoader"}/share/thumbnailers/libavif.thumbnailer
 
-On this commit the build seems OK &ndash; on the community machine (someone's cached it there already).
+You should be able to use
+
+```suggestion
+    substitute "${./thumbnailer}" "${placeholder "gdkPixbufLoader"}/share/thumbnailers/libavif.thumbnailer" --subst-var-by bindir "${gdk-pixbuf}/bin"
+```
