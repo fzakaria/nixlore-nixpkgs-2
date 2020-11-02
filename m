@@ -1,15 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-media-sdk: 20.2.1 -> 20.3.1
-Date: Mon, 02 Nov 2020 18:23:32 +0000
-Message-ID: <102485.merged.1604341412@nixpkgs.nixlore.dev>
-In-Reply-To: <102485@nixpkgs.nixlore.dev>
-References: <102485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Re-enable the Systemd remote support
+Date: Mon, 02 Nov 2020 18:25:14 +0000
+Message-ID: <102244.c720645771@nixpkgs.nixlore.dev>
+In-Reply-To: <102244@nixpkgs.nixlore.dev>
+References: <102244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102485
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102244#issuecomment-720645771
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dc3b02863220bdcd6e2c298e63e0c4420c1cb31.
+This should target `release-20.09`, not `nixos-20.09`.
+
+It kinda backports the commtis from https://github.com/NixOS/nixpkgs/pull/102448 - even though it's not a real cherry-pick, but a logical backport, can we add the `(cherry picked from commit xxx) to the commit mesages, and align the commit messages themselves, to better cross-link this?
