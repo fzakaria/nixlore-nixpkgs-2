@@ -1,68 +1,58 @@
 From: "Lars Jellema" <lars.jellema@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] kdeApplications: remove qtwebkit dependency
-Date: Mon, 02 Nov 2020 15:30:04 +0000
-Message-ID: <102490.patch.a9953c012777@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] calligra: remove overrides
+Date: Mon, 02 Nov 2020 15:30:05 +0000
+Message-ID: <102490.patch.2f31938faef0@nixpkgs.nixlore.dev>
 In-Reply-To: <102490@nixpkgs.nixlore.dev>
 References: <102490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102490/commits/a9953c012777cbf73fd25eb7eb18d34e16f02f57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102490/commits/2f31938faef0c3c1754dbfe1fd23fc94e7eafe16
 X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These packages don't seem to need qtwebkit anymore:
-
-k3b
-kreport
-rocs
 ---
- pkgs/applications/kde/rocs.nix                 | 4 ++--
- pkgs/development/libraries/kreport/default.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/office/calligra/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix               | 6 +-----
+ 2 files changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/kde/rocs.nix b/pkgs/applications/kde/rocs.nix
-index feae7ca81dec..2d322e109c58 100644
---- a/pkgs/applications/kde/rocs.nix
-+++ b/pkgs/applications/kde/rocs.nix
-@@ -1,7 +1,7 @@
- {
-   mkDerivation, lib,
-   extra-cmake-modules, boost,
--  qtbase, qtscript, qtquickcontrols, qtwebkit, qtxmlpatterns, grantlee,
-+  qtbase, qtscript, qtquickcontrols, qtxmlpatterns, grantlee,
-   kdoctools, karchive, kxmlgui, kcrash, kdeclarative, ktexteditor, kguiaddons
+diff --git a/pkgs/applications/office/calligra/default.nix b/pkgs/applications/office/calligra/default.nix
+index a8ca37df36ad..97ab846432a1 100644
+--- a/pkgs/applications/office/calligra/default.nix
++++ b/pkgs/applications/office/calligra/default.nix
+@@ -8,7 +8,7 @@
+   kwindowsystem, kxmlgui, sonnet, threadweaver,
+   kcontacts, akonadi, akonadi-calendar, akonadi-contacts,
+   eigen, git, gsl, ilmbase, kproperty, kreport, lcms2, marble, pcre, libgit2, libodfgen,
+-  librevenge, libvisio, libwpd, libwpg, libwps, okular, openexr, openjpeg, phonon,
++  librevenge, libvisio, libwpd, libwpg, libwps, okular, openexr, phonon,
+   poppler, pstoedit, qca-qt5, vc
+ # TODO: package Spnav, m2mml LibEtonyek, Libqgit2
  }:
- 
-@@ -19,7 +19,7 @@ mkDerivation {
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
-     boost
--    qtbase qtscript qtquickcontrols qtwebkit qtxmlpatterns grantlee
-+    qtbase qtscript qtquickcontrols qtxmlpatterns grantlee
-     kxmlgui kcrash kdeclarative karchive ktexteditor kguiaddons
+@@ -32,7 +32,7 @@ mkDerivation rec {
+     ktextwidgets kwallet kwidgetsaddons kwindowsystem kxmlgui sonnet threadweaver
+     kcontacts akonadi akonadi-calendar akonadi-contacts
+     eigen git gsl ilmbase kproperty kreport lcms2 marble pcre libgit2 libodfgen librevenge
+-    libvisio libwpd libwpg libwps okular openexr openjpeg phonon poppler qca-qt5 vc
++    libvisio libwpd libwpg libwps okular openexr phonon poppler qca-qt5 vc
    ];
- }
-diff --git a/pkgs/development/libraries/kreport/default.nix b/pkgs/development/libraries/kreport/default.nix
-index 46d55b1f550d..a4577b0bc9d4 100644
---- a/pkgs/development/libraries/kreport/default.nix
-+++ b/pkgs/development/libraries/kreport/default.nix
-@@ -1,7 +1,7 @@
- {
-   mkDerivation, lib, fetchurl,
-   extra-cmake-modules,
--  qtdeclarative, qtwebkit, kconfig, kcoreaddons, kwidgetsaddons, kguiaddons, kproperty, marble, python2
-+  qtdeclarative, kconfig, kcoreaddons, kwidgetsaddons, kguiaddons, kproperty, marble, python2
- }:
  
- mkDerivation rec {
-@@ -15,7 +15,7 @@ mkDerivation rec {
+   propagatedUserEnvPkgs = [ kproperty ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d23f291175be..0cff2a9a4aa0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20646,11 +20646,7 @@ in
  
-   nativeBuildInputs = [ extra-cmake-modules ];
+   calibre = calibre-py3;
  
--  buildInputs = [ qtdeclarative qtwebkit kconfig kcoreaddons kwidgetsaddons kguiaddons kproperty marble python2 ];
-+  buildInputs = [ qtdeclarative kconfig kcoreaddons kwidgetsaddons kguiaddons kproperty marble python2 ];
+-  calligra = libsForQt5.callPackage ../applications/office/calligra {
+-    openjpeg = openjpeg_1;
+-    # Must use the same Qt version as Calligra itself:
+-    poppler = libsForQt5.poppler_0_61;
+-  };
++  calligra = libsForQt5.callPackage ../applications/office/calligra { };
  
-   meta = with lib; {
-     description = "A framework for creation and generation of reports in multiple formats";
+   perkeep = callPackage ../applications/misc/perkeep { };
+ 
