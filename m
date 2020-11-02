@@ -1,15 +1,28 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Re-enable the Systemd remote support
-Date: Mon, 02 Nov 2020 22:38:23 +0000
-Message-ID: <102244.merged.1604356703@nixpkgs.nixlore.dev>
-In-Reply-To: <102244@nixpkgs.nixlore.dev>
-References: <102244@nixpkgs.nixlore.dev>
+Subject: Decoupling desktopManagers/displayManagers from xorg
+Date: Mon, 02 Nov 2020 22:42:02 +0000
+Message-ID: <102542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102244
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102542
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-20.09 as b40ed80591d6cf5a370b5402f8839d241849af45.
+Currently `desktopManager`s and `displayManager`s are part of the `serivces.xserver` namespace.
+
+This is problematic as there are greeters such as `slimd` and `greetd` that support wayland and can run independently of X11.
+
+The same is true for some `desktopManager`s such as gnome
+
+A solution must be found that allows the user to choose the display server (wayland, xorg) and have the displayManager/desktopManager use it
+
+I propose:
+
+- moving `services.xserver.displayManagers` and `services.xserver.desktopManagers` into `services.displayManagers` and `services.desktopManagers`
+- adding assertions to both `displayManager`s and `desktopManager`s that check if a supported `displayServer` is enabled
+- adding the `services.displayServer` namespace which would include `xorg` and `wayland`, so that `services.displayServer.wayland.enable = true;` would enable all required services that need to be enabled in order to make Wayland work for example
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/102542
