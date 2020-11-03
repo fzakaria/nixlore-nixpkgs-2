@@ -1,38 +1,38 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] rocm-opencl-runtime: 3.8.0 -> 3.9.0
-Date: Tue, 03 Nov 2020 08:17:58 +0000
-Message-ID: <102602.patch.e3154db1078f@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] rocm-smi: 3.8.0 -> 3.9.0
+Date: Tue, 03 Nov 2020 08:17:59 +0000
+Message-ID: <102602.patch.92719cca782c@nixpkgs.nixlore.dev>
 In-Reply-To: <102602@nixpkgs.nixlore.dev>
 References: <102602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102602/commits/e3154db1078f16447ddb29b57d21aea0913594ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102602/commits/92719cca782cfde89867b47c7f344906712d2761
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/rocm-opencl-runtime/default.nix | 4 ++--
+ pkgs/tools/system/rocm-smi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/rocm-opencl-runtime/default.nix b/pkgs/development/libraries/rocm-opencl-runtime/default.nix
-index 6504ae100434..69ca18318ac3 100644
---- a/pkgs/development/libraries/rocm-opencl-runtime/default.nix
-+++ b/pkgs/development/libraries/rocm-opencl-runtime/default.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/tools/system/rocm-smi/default.nix b/pkgs/tools/system/rocm-smi/default.nix
+index 69f523773107..1ef25fd08237 100644
+--- a/pkgs/tools/system/rocm-smi/default.nix
++++ b/pkgs/tools/system/rocm-smi/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "rocm-opencl-runtime";
+ buildPythonApplication rec {
+   pname = "rocm-smi";
 -  version = "3.8.0";
 +  version = "3.9.0";
  
    src = fetchFromGitHub {
      owner = "RadeonOpenCompute";
-     repo = "ROCm-OpenCL-Runtime";
+     repo = "ROC-smi";
      rev = "rocm-${version}";
--    sha256 = "07zc6ww92nsq1z0gcp1sfhqsk0jkrjnv9cnw5akh471f7n7jiznm";
-+    sha256 = "1qsgswm1wl2wknhgy6c9l6dnj0z1kwddimdzjmvjcpyxq987y2gv";
+-    sha256 = "00g9cbni73x9da05lx7hiffp303mdkj1wpxiavfylr4q4z84yhrz";
++    sha256 = "190x31s7mjpyp7hr6cgdnvn2s20qj3sqcxywycjm2i9ar429l2ni";
    };
  
-   nativeBuildInputs = [ cmake rocm-cmake ];
+   format = "other";
