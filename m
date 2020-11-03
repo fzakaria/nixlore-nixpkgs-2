@@ -1,15 +1,18 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "NikolayTach" <NikolayTach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bug: fix libnvidia-container build
-Date: Tue, 03 Nov 2020 12:17:35 +0000
-Message-ID: <101665.c721082065@nixpkgs.nixlore.dev>
-In-Reply-To: <101665@nixpkgs.nixlore.dev>
-References: <101665@nixpkgs.nixlore.dev>
+Subject: Re: Thank you for indexing these packages
+Date: Tue, 03 Nov 2020 17:47:53 +0000
+Message-ID: <101631.c721281699@nixpkgs.nixlore.dev>
+In-Reply-To: <101631@nixpkgs.nixlore.dev>
+References: <101631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101665#issuecomment-721082065
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101631#issuecomment-721281699
+X-GitHub-Login: NikolayTach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, thank you! :)
+```while evaluating the attribute 'config.system.build.toplevel' at /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/system/activation/top-level.nix:275:5:
+while evaluating 'foldr' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/lists.nix:52:20, called from /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/system/activation/top-level.nix:139:12:
+while evaluating 'fold'' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/lists.nix:55:15, called from /nix/var/nix/profiles/per-user/root/channels/nixos/lib/lists.nix:59:8:```
+set boot.loader.grub.devices
