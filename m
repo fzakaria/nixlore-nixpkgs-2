@@ -1,27 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] tilp2: init at 1.18
-Date: Tue, 03 Nov 2020 01:26:50 +0000
-Message-ID: <101796.rc516382952@nixpkgs.nixlore.dev>
-In-Reply-To: <101796.patch.1900b6e2d705@nixpkgs.nixlore.dev>
-References: <101796@nixpkgs.nixlore.dev> <101796.patch.1900b6e2d705@nixpkgs.nixlore.dev>
+Subject: Re: Convert remaining python2 applications over to python3
+Date: Tue, 03 Nov 2020 02:01:11 +0000
+Message-ID: <101964.c720865501@nixpkgs.nixlore.dev>
+In-Reply-To: <101964@nixpkgs.nixlore.dev>
+References: <101964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101796#discussion_r516382952
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101964#issuecomment-720865501
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/tilp2.nix b/nixos/modules/programs/tilp2.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +      description = ''
-> +        Enable tilp2 and udev rules for supported calculators.
-> +      '';
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    services.udev.packages = [
-
-How come it has to be a NixOS module?
+@rvl I noticed that, looks like they have a multi-language build now with cmake, go, and python https://github.com/DataDog/datadog-agent#getting-started
