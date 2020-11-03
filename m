@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextdns: 1.8.3 -> 1.8.8
-Date: Tue, 03 Nov 2020 08:26:57 +0000
-Message-ID: <102604.patch.2ea47e98bb93@nixpkgs.nixlore.dev>
-In-Reply-To: <102604@nixpkgs.nixlore.dev>
-References: <102604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] neovim: take into account vi(m)Alias
+Date: Tue, 03 Nov 2020 08:32:45 +0000
+Message-ID: <102605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102604/commits/2ea47e98bb93beafe9b335de2b73cff5187bd457
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102605
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/nextdns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+restore feature broken by compatibility layer.
 
-diff --git a/pkgs/applications/networking/nextdns/default.nix b/pkgs/applications/networking/nextdns/default.nix
-index 8cdacf6d8380..16f1d7ebd1bb 100644
---- a/pkgs/applications/networking/nextdns/default.nix
-+++ b/pkgs/applications/networking/nextdns/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "nextdns";
--  version = "1.8.3";
-+  version = "1.8.8";
- 
-   src = fetchFromGitHub {
-     owner = "nextdns";
-     repo = "nextdns";
-     rev = "v${version}";
--    sha256 = "1bl6ky258hnai4v7d0gskn6nf5sdsc3xlwl959iwzqhpp0j3q9xg";
-+    sha256 = "17grlia9vxjly7hnwdgw8xfrynibj9h839kxs3wbdgp86b4lf5xf";
-   };
- 
-   vendorSha256 = "09whpzsn16znyrknfm5zlhla253r69j6d751czza4c83m4r36swj";
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102605
+base-commit: 27e4b4df9502cf045ec858652b52991a77c84b97
