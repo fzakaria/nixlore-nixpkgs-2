@@ -1,27 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orc: 0.4.29 -> 0.4.32
-Date: Tue, 03 Nov 2020 02:29:25 +0000
-Message-ID: <102529.rc516397490@nixpkgs.nixlore.dev>
-In-Reply-To: <102529.patch.e291e6a63070@nixpkgs.nixlore.dev>
-References: <102529@nixpkgs.nixlore.dev> <102529.patch.e291e6a63070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-libvirt: 0.6.1.4.2017-11-08-unstable -> 0.6.1.5
+Date: Tue, 03 Nov 2020 02:34:03 +0000
+Message-ID: <102533.rc516398528@nixpkgs.nixlore.dev>
+In-Reply-To: <102533.patch.8db180fe8e3f@nixpkgs.nixlore.dev>
+References: <102533@nixpkgs.nixlore.dev> <102533.patch.8db180fe8e3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102529#discussion_r516397490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102533#discussion_r516398528
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/orc/default.nix b/pkgs/development/compilers/orc/default.nix
-> @@ -1,23 +1,31 @@
+> diff --git a/pkgs/development/ocaml-modules/ocaml-libvirt/default.nix b/pkgs/development/ocaml-modules/ocaml-libvirt/default.nix
+> @@ -1,26 +1,26 @@
 > [...]
-> -    sha256 = "1cisbbn69p9c8vikn0nin14q0zscby5m8cyvzxyw2pjb2kwh32ag";
-> +    url = "https://gstreamer.freedesktop.org/src/orc/${pname}-${version}.tar.xz";
-> +    sha256 = "1w0qmyj3v9sb2g7ff39pp38b9850y9hyy0bag26ifrby5f7ksvm6";
->    };
->  
-> -  outputs = [ "out" "dev" ];
-> +  outputs = [ "out" "dev" ]
-> +     ++ optional buildDevDoc "devdoc"
+> -  src = fetchgit {
+> -    url = "git://git.annexia.org/git/ocaml-libvirt.git";
+> -    rev = rev;
+> -    sha256 = "0vxgx1n58fp4qmly6i5zxiacr7303127d6j78a295xin1p3a8xcw";
+> +  src = fetchFromGitLab {
+> +    owner = "libvirt";
+> +    repo = "libvirt-ocaml";
+> +    rev = "refs/tags/v${version}";
 
-Isn't this normally named doc?
+```suggestion
+    rev = "v${version}";
+```
+
+Shouldn't this just be the long of my change?
