@@ -1,74 +1,84 @@
 From: "EuAndreh" <eu@euandre.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pymd4c: init at 0.4.6.0b1
-Date: Tue, 03 Nov 2020 21:15:09 +0000
-Message-ID: <102668.patch.8301ae9f7b67@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.mdpo: init at 0.3.5
+Date: Tue, 03 Nov 2020 21:15:10 +0000
+Message-ID: <102668.patch.536cb7e40563@nixpkgs.nixlore.dev>
 In-Reply-To: <102668@nixpkgs.nixlore.dev>
 References: <102668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102668/commits/8301ae9f7b673b159a0766a62073f6fa38317f45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102668/commits/536cb7e40563b005446b57d0f07138664fb401f8
 X-GitHub-Login: EuAndreh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pymd4c/default.nix         | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 +++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymd4c/default.nix
+ .../python-modules/mdpo/default.nix           | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mdpo/default.nix
 
-diff --git a/pkgs/development/python-modules/pymd4c/default.nix b/pkgs/development/python-modules/pymd4c/default.nix
+diff --git a/pkgs/development/python-modules/mdpo/default.nix b/pkgs/development/python-modules/mdpo/default.nix
 new file mode 100644
-index 000000000000..c7e1a66bd5cb
+index 000000000000..70d0ef8e6236
 --- /dev/null
-+++ b/pkgs/development/python-modules/pymd4c/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/mdpo/default.nix
+@@ -0,0 +1,31 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, md4c
-+, pkg-config  # pkgs
-+, pkgconfig   # pythonPackages
++, polib
++, pymd4c
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pymd4c";
-+  version = "0.4.6.0b1";
++  pname = "mdpo";
++  version = "0.3.5";
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "07s3arn85ri92im6x3ipljdmrxmpik7irs06i6lm17j1x6j9841d";
++    sha256 = "0d5w759k0a8kfyclxdvfihlbmk19vp81w1mh9fc3nx13wcc64581";
 +  };
 +
-+  nativeBuildInputs = [ pkg-config ];
-+  propagatedBuildInputs = [ md4c pkgconfig ];
++  propagatedBuildInputs = [ polib pymd4c ];
 +
-+  # package does not contain any test
++  # package does not contain any tests
 +  doCheck = false;
-+  pythonImportsCheck = [ "md4c" ];
++  pythonImportsCheck = [ "mdpo" ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Python bindings for MD4C";
-+    homepage = "https://github.com/dominickpastore/pymd4c";
-+    license = licenses.mit;
++    description = "Markdown file translation utilities using pofiles";
++    homepage = "https://github.com/mondeja/mdpo";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ euandreh ];
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 87ab29eac793..4840bcf075ae 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2474,6 +2474,8 @@ in
+ 
+   maxcso = callPackage ../tools/archivers/maxcso {};
+ 
++  mdpo = with python3Packages; toPythonApplication mdpo;
++
+   medusa = callPackage ../tools/security/medusa { };
+ 
+   megasync = libsForQt515.callPackage ../applications/misc/megasync { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 195fee99a907..2615bbc87706 100644
+index 2615bbc87706..1109022ed66a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5534,6 +5534,10 @@ in {
+@@ -3917,6 +3917,8 @@ in {
  
-   pymc3 = callPackage ../development/python-modules/pymc3 { };
+   MDP = callPackage ../development/python-modules/mdp { };
  
-+  pymd4c = callPackage ../development/python-modules/pymd4c {
-+    inherit (pkgs) pkg-config;
-+  };
++  mdpo = callPackage ../development/python-modules/mdpo { };
 +
-   pymediainfo = callPackage ../development/python-modules/pymediainfo { };
+   measurement = callPackage ../development/python-modules/measurement { };
  
-   pymeeus = callPackage ../development/python-modules/pymeeus { };
+   mecab-python3 = callPackage ../development/python-modules/mecab-python3 { };
