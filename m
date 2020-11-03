@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] wrap neovim but without its configuration file
-Date: Tue, 03 Nov 2020 00:45:47 +0000
-Message-ID: <101265.c720808561@nixpkgs.nixlore.dev>
-In-Reply-To: <101265@nixpkgs.nixlore.dev>
-References: <101265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc9: add patches required for target musl
+Date: Tue, 03 Nov 2020 00:53:04 +0000
+Message-ID: <101189.c720810338@nixpkgs.nixlore.dev>
+In-Reply-To: <101189@nixpkgs.nixlore.dev>
+References: <101189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101265#issuecomment-720808561
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101189#issuecomment-720810338
+X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Users of the home-manager neovim module are also broken by this.
+@dtzWill Right, that's certainly more safe. I'll revert the bump in that case.
