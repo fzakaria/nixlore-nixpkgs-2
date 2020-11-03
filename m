@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "moinessim" <moinessim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdk: 1.2.10 -> 1.3.0
-Date: Tue, 03 Nov 2020 04:05:04 +0000
-Message-ID: <102578.patch.08529284988c@nixpkgs.nixlore.dev>
-In-Reply-To: <102578@nixpkgs.nixlore.dev>
-References: <102578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] MSBuild: Move to backup file to change LICENSE to lowercase.
+Date: Tue, 03 Nov 2020 04:18:06 +0000
+Message-ID: <102579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102578/commits/08529284988c6b7487e53ea0f8604e9c96652a35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102579
+X-GitHub-Login: moinessim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/mdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+I got this error while installing fsharp41, which depends on msbuild.
 
-diff --git a/pkgs/development/tools/mdk/default.nix b/pkgs/development/tools/mdk/default.nix
-index 2a0b18806011..5c8924ee21be 100644
---- a/pkgs/development/tools/mdk/default.nix
-+++ b/pkgs/development/tools/mdk/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, fetchurl, intltool, pkgconfig, glib }:
- 
- stdenv.mkDerivation {
--  name = "gnu-mdk-1.2.10";
-+  name = "gnu-mdk-1.3.0";
-   src = fetchurl {
--    url = "https://ftp.gnu.org/gnu/mdk/v1.2.10/mdk-1.2.10.tar.gz";
--    sha256 = "1rwcq2b5vvv7318j92nxc5dayj27dpfhzc4rjiv4ccvsc0x35x5h";
-+    url = "https://ftp.gnu.org/gnu/mdk/v1.3.0/mdk-1.3.0.tar.gz";
-+    sha256 = "0bhk3c82kyp8167h71vdpbcr852h5blpnwggcswqqwvvykbms7lb";
-   };
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ intltool glib ];
+> mv: 'LICENSE' and 'license' are the same file
+> builder for '/nix/store/kyqil2bm40m4ngz8shjyz64156wl6yfg-msbuild-16.3+xamarinxplat.2019.07.26.14.57.drv' failed with exit code 1
+
+Tried to use `use-case-hack = true` in nix.conf with no success (I'm using nix-darwin).
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102579
+base-commit: 428701ba392d7edf97b40a08516bd4663f8b2f80
