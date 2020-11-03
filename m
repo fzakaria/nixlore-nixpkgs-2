@@ -1,17 +1,15 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add support for static capnproto libs
-Date: Tue, 03 Nov 2020 15:17:48 +0000
-Message-ID: <102084.c721192420@nixpkgs.nixlore.dev>
-In-Reply-To: <102084@nixpkgs.nixlore.dev>
-References: <102084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-20.09] Add ghc8102BinaryMinimal to stay within hydra limits on aarch64
+Date: Tue, 03 Nov 2020 15:25:35 +0000
+Message-ID: <102504.c721197226@nixpkgs.nixlore.dev>
+In-Reply-To: <102504@nixpkgs.nixlore.dev>
+References: <102504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102084#issuecomment-721192420
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102504#issuecomment-721197226
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah libtool is weird with static libs
-
-I think pkgsStatic came later and is trying to force the use of musl libc to ease the process, but I am not sure how it really works
+It built successfully on my machine.
