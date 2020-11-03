@@ -1,45 +1,47 @@
 From: "alfianguide" <alfianguide@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] introduce patch(.diff) to slstatus and dmenu
-Date: Tue, 03 Nov 2020 00:21:42 +0000
-Message-ID: <102559.patch.1995b9285315@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] fixing dmenu-wayland not taking patches arg
+Date: Tue, 03 Nov 2020 00:21:43 +0000
+Message-ID: <102559.patch.03300fbd902e@nixpkgs.nixlore.dev>
 In-Reply-To: <102559@nixpkgs.nixlore.dev>
 References: <102559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102559/commits/1995b928531535aca7ff1cc9b527078e58d07ff7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102559/commits/03300fbd902e689168313d89d5539ebe93bf31ed
 X-GitHub-Login: ahdyt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/dmenu/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix          | 6 ++----
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
+diff --git a/pkgs/applications/misc/dmenu/default.nix b/pkgs/applications/misc/dmenu/default.nix
+index e4d0c82c4176..168746bd6bda 100644
+--- a/pkgs/applications/misc/dmenu/default.nix
++++ b/pkgs/applications/misc/dmenu/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, libX11, libXinerama, libXft, zlib, patches ? [ ./xim.patch ] }:
++{ stdenv, fetchurl, libX11, libXinerama, libXft, zlib, patches }:
+ 
+ stdenv.mkDerivation rec {
+   name = "dmenu-4.9";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 12510a70e9d0..514c96393fa3 100644
+index 514c96393fa3..f3f119314943 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7165,6 +7165,7 @@ in
-   slsnif = callPackage ../tools/misc/slsnif { };
- 
-   slstatus = callPackage ../applications/misc/slstatus {
-+    patches = config.slstatus.patches or [];
-     conf = config.slstatus.conf or null;
-   };
- 
-@@ -20428,8 +20429,12 @@ in
-   djview = libsForQt5.callPackage ../applications/graphics/djview { };
+@@ -20430,11 +20430,9 @@ in
    djview4 = pkgs.djview;
  
--  dmenu = callPackage ../applications/misc/dmenu { };
--  dmenu-wayland = callPackage ../applications/misc/dmenu/wayland.nix { };
-+  dmenu = callPackage ../applications/misc/dmenu {
-+    patches = config.dmenu.patches or [];
-+  };
-+  dmenu-wayland = callPackage ../applications/misc/dmenu/wayland.nix {
-+    patches = config.dmenu.patches or [];
-+  };
+   dmenu = callPackage ../applications/misc/dmenu {
+-    patches = config.dmenu.patches or [];
+-  };
+-  dmenu-wayland = callPackage ../applications/misc/dmenu/wayland.nix {
+-    patches = config.dmenu.patches or [];
++    patches = config.dmenu.patches or [ ../applications/misc/dmenu/xim.patch ];
+   };
++  dmenu-wayland = callPackage ../applications/misc/dmenu/wayland.nix {};
  
    dmensamenu = callPackage ../applications/misc/dmensamenu {
      inherit (python3Packages) buildPythonApplication requests;
