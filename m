@@ -1,31 +1,49 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "Andrey Kuznetsov" <fear@loathing.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-ls: 0.7.0 -> 0.11.0, switch to buildGoModule
-Date: Tue, 03 Nov 2020 00:40:08 +0000
-Message-ID: <102563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-ls: 0.7.0 -> 0.10.0, switch to buildGoModule
+Date: Tue, 03 Nov 2020 00:40:09 +0000
+Message-ID: <102563.patch.401ab9f095a3@nixpkgs.nixlore.dev>
+In-Reply-To: <102563@nixpkgs.nixlore.dev>
+References: <102563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102563/commits/401ab9f095a3ee6a4354e27b4ae1dfff181388da
 X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102563
-base-commit: 7ff5e241a2b96fff7912b7d793a06b4374bd846c
+ pkgs/development/tools/misc/terraform-ls/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/terraform-ls/default.nix b/pkgs/development/tools/misc/terraform-ls/default.nix
+index 4d999f32446b..763cd4fcdb45 100644
+--- a/pkgs/development/tools/misc/terraform-ls/default.nix
++++ b/pkgs/development/tools/misc/terraform-ls/default.nix
+@@ -1,18 +1,22 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "terraform-ls";
+-  version = "0.7.0";
++  version = "0.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1afdd1zs242nh1cync5ip1fbah34wc3gbsx3hwwiisc8yziwiq18";
++    sha256 = "XOKaNpYR31lKpA33+7WU2KYjgEx4g6gpp3IAjWtb3Zk=";
+   };
++  vendorSha256 = "8NdeCD558r0tV+ZR4MvLl5CzeNj8cUGtqwvJ2ZhS7mI=";
+ 
+   goPackagePath = "github.com/hashicorp/terraform-ls";
+ 
++  # tests fail in sandbox mode because of trying to download stuff from releases.hashicorp.com
++  doCheck = false;
++
+   buildFlagsArray = [ "-ldflags=-s -w -X main.version=${version}" ];
+ 
+   meta = with lib; {
