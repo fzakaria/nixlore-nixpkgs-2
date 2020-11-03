@@ -1,27 +1,19 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "igsha" <igsha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soil: fix dead url, enable on darwin
-Date: Tue, 03 Nov 2020 04:55:21 +0000
-Message-ID: <101042.rc516427962@nixpkgs.nixlore.dev>
-In-Reply-To: <101042.rc515032004@nixpkgs.nixlore.dev>
-References: <101042@nixpkgs.nixlore.dev> <101042.rc515032004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyelftools: disable tests on Darwin
+Date: Tue, 03 Nov 2020 04:56:55 +0000
+Message-ID: <100602.r522189823@nixpkgs.nixlore.dev>
+In-Reply-To: <100602@nixpkgs.nixlore.dev>
+References: <100602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101042#discussion_r516427962
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100602#pullrequestreview-522189823
+X-GitHub-Login: igsha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/soil/default.nix b/pkgs/development/libraries/soil/default.nix
-> @@ -1,28 +1,41 @@
-> [...]
->    name = "soil";
->  
-> -  src = fetchurl {
-> -    url    = "http://www.lonesock.net/files/soil.zip";
-> -    sha256 = "00gpwp9dldzhsdhksjvmbhsd2ialraqbv6v6dpikdmpncj6mnc52";
-> +  src = fetchzip {
-> +    url = "https://web.archive.org/web/20200104042737id_/http://www.lonesock.net/files/soil.zip";
-> +    sha256 = "1c05nwbnfdgwaz8ywn7kg2xrcvrcbpdyhcfkkiiwk69zvil0pbgd";
+Approved.
 
-Ok, done
+LGTM
+
+Reviewed-by: igsha <igsha@users.noreply.github.com>
