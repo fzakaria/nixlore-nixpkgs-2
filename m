@@ -1,17 +1,37 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tor-browser-bundle-bin: fix (noscript) extension startup
-Date: Tue, 03 Nov 2020 20:43:36 +0000
-Message-ID: <102622.c721364450@nixpkgs.nixlore.dev>
-In-Reply-To: <102622@nixpkgs.nixlore.dev>
-References: <102622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ungoogled-chromium: 85.0.4183.102-1 -> 86.0.4240.111-1
+Date: Tue, 03 Nov 2020 20:51:22 +0000
+Message-ID: <102666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102622#issuecomment-721364450
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102666
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Has this been verified to not introduce impurities in the profile dir? If not, please ensure that the profile does not capture any Nix store paths in a way that may allow them to become stale.
+This updates ungoogled-chromium. This change was created by manually copying the regular chromium expressions and applying a small diff to support the ungoogled patchset.
 
-The only store paths I can see captured are from `onboarding@mozilla.org`, in the startup cache and such (so likely unrelated to this).
+Performed a cursory test and everything looks good.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @danielfullmer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102666
+base-commit: 84884a4938b6f552db7a3aa5478521ce7bcbac5f
