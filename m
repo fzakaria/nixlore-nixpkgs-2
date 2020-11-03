@@ -1,22 +1,29 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-20.09] Add ghc8102BinaryMinimal to stay within hydra limits on aarch64
-Date: Tue, 03 Nov 2020 09:49:51 +0000
-Message-ID: <102504.c721012547@nixpkgs.nixlore.dev>
-In-Reply-To: <102504@nixpkgs.nixlore.dev>
-References: <102504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/promtail: Add a promtail module
+Date: Tue, 03 Nov 2020 09:51:01 +0000
+Message-ID: <102541.rc516540423@nixpkgs.nixlore.dev>
+In-Reply-To: <102541.patch.54217cac698f@nixpkgs.nixlore.dev>
+References: <102541@nixpkgs.nixlore.dev> <102541.patch.54217cac698f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102504#issuecomment-721012547
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102541#discussion_r516540423
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've
-  - tested this PR locally and it can still bootstrap ghc despite removing the files that take it below the limit :tada: 
-  - rebased it, cleaned up and has inline docs
-  - `hydraPlatforms = []` when the docs are stripped, for legal reasons
+> diff --git a/nixos/modules/services/logging/promtail.nix b/nixos/modules/services/logging/promtail.nix
+> @@ -0,0 +1,95 @@
+> +{ config, lib, pkgs, ... }: with lib;
+> +let
+> +  cfg = config.services.promtail;
+> +
+> +  prettyJSON = conf: pkgs.runCommand "promtail-config.json" {} ''
+> +    echo '${builtins.toJSON conf}' | ${pkgs.jq}/bin/jq 'del(._module)' > $out
+> +  '';
 
-Presumably hydra will still allow it to be built for use as a dependency.
-
-Thanks @cole-h. I suppose ofborg was failing in the comparison step because the old version was bad, so it seems like ofborg should work now :tada:
+```suggestion
+  prettyJSON = conf: pkgs.runCommandLocal "promtail-config.json" {} ''
+    echo '${builtins.toJSON conf}' | ${pkgs.buildPackages.jq}/bin/jq 'del(._module)' > $out
+  '';
+```
