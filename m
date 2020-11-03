@@ -1,21 +1,33 @@
-From: "braunse" <braunse@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.1.7 -> 2.1.9
-Date: Tue, 03 Nov 2020 16:24:49 +0000
-Message-ID: <102623.c721233712@nixpkgs.nixlore.dev>
-In-Reply-To: <102623@nixpkgs.nixlore.dev>
-References: <102623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crun: 0.15 -> 0.15.1
+Date: Tue, 03 Nov 2020 16:27:52 +0000
+Message-ID: <102640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102623#issuecomment-721233712
-X-GitHub-Login: braunse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102640
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On NixOS 20.09:
 
-Result of `nixpkgs-review pr 102623` [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update crun to the latest release.
 
-  1 package built:
+###### Things done
 
-- nats-server
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102640
+base-commit: 8230e62f57c75ba05a3d49b9f9df19b1ffff0845
