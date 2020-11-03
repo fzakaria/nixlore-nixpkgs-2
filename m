@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kapacitor: 1.5.6 -> 1.5.7
-Date: Tue, 03 Nov 2020 16:56:12 +0000
-Message-ID: <102486.r522697660@nixpkgs.nixlore.dev>
-In-Reply-To: <102486@nixpkgs.nixlore.dev>
-References: <102486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.kdsoap: 1.9.0 -> 1.9.1
+Date: Tue, 03 Nov 2020 16:56:58 +0000
+Message-ID: <102500.r522698391@nixpkgs.nixlore.dev>
+In-Reply-To: <102500@nixpkgs.nixlore.dev>
+References: <102500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102486#pullrequestreview-522697660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102500#pullrequestreview-522698391
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,11 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 102486 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 102500 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
 
-- kapacitor
+- kdeApplications.kio-extras
+- libsForQt5.kdsoap (libsForQt515.kdsoap)
+- libsForQt512.kdsoap
+- libsForQt514.kdsoap
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
