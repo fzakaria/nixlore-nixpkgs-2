@@ -1,19 +1,20 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/initrd-network-ssh: fix test
-Date: Tue, 03 Nov 2020 18:03:47 +0000
-Message-ID: <102530.r522752547@nixpkgs.nixlore.dev>
-In-Reply-To: <102530@nixpkgs.nixlore.dev>
-References: <102530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: 1.14.1 -> 1.14.2
+Date: Tue, 03 Nov 2020 18:13:50 +0000
+Message-ID: <102524.c721294848@nixpkgs.nixlore.dev>
+In-Reply-To: <102524@nixpkgs.nixlore.dev>
+References: <102524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102530#pullrequestreview-522752547
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102524#issuecomment-721294848
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 102524` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Seems reasonable to me.
+  2 packages built:
 
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+- docker-machine-hyperkit
+- minikube
