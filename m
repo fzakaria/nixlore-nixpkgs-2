@@ -1,15 +1,19 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libassuan: 2.5.3 -> 2.5.4
-Date: Tue, 03 Nov 2020 13:23:44 +0000
-Message-ID: <102570.merged.1604409824@nixpkgs.nixlore.dev>
-In-Reply-To: <102570@nixpkgs.nixlore.dev>
-References: <102570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09 backport] tor-browser-bundle-bin: mark as broken
+Date: Tue, 03 Nov 2020 13:29:21 +0000
+Message-ID: <102628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102570
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102628
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 973061f05b5dd5114cbcd0f51ac8a6b639371a54.
+###### Motivation for this change
+
+see https://github.com/NixOS/nixpkgs/pull/102540
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102628
+base-commit: 9408f56ccb5f1c04d12a3b45abe91b3cde3b0e1e
