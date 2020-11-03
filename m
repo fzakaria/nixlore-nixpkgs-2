@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] update tmux-resurrect and tmux-continuum
-Date: Mon, 02 Nov 2020 23:49:08 +0000
-Message-ID: <101971.merged.1604360948@nixpkgs.nixlore.dev>
-In-Reply-To: <101971@nixpkgs.nixlore.dev>
-References: <101971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-audit: 2.3.0 -> 2.3.1
+Date: Tue, 03 Nov 2020 01:08:08 +0000
+Message-ID: <102019.r522136662@nixpkgs.nixlore.dev>
+In-Reply-To: <102019@nixpkgs.nixlore.dev>
+References: <102019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101971
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102019#pullrequestreview-522136662
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93fc868d7c2d6e8dfd14780c3d4848a728a27f8c.
+Approved.
+
+LGTM
+
+Built and tested OK on `linux x64`
+
+Result of `nixpkgs-review pr 102019` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ssh-audit
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
