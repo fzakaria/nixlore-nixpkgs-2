@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "ahdyt" <ahdyt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/qemu-vm: Fix and update system.requiredKernelConfig entries
-Date: Fri, 30 Oct 2020 21:47:48 +0000
-Message-ID: <96912.c719815083@nixpkgs.nixlore.dev>
-In-Reply-To: <96912@nixpkgs.nixlore.dev>
-References: <96912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make slstatus able to patch from diff
+Date: Tue, 03 Nov 2020 00:22:40 +0000
+Message-ID: <96675.c720801331@nixpkgs.nixlore.dev>
+In-Reply-To: <96675@nixpkgs.nixlore.dev>
+References: <96675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96912#issuecomment-719815083
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96675#issuecomment-720801331
+X-GitHub-Login: ahdyt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+@oxzi ok, at least I managed to do it, checkout my new pull request Alv, https://github.com/NixOS/nixpkgs/pull/102559
