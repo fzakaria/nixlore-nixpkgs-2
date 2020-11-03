@@ -1,25 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update vim plugins and add LanguageTool.nvim
-Date: Tue, 03 Nov 2020 20:36:40 +0000
-Message-ID: <102657.r522855789@nixpkgs.nixlore.dev>
-In-Reply-To: <102657@nixpkgs.nixlore.dev>
-References: <102657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btc1: remove
+Date: Tue, 03 Nov 2020 20:41:51 +0000
+Message-ID: <102652.rc516943319@nixpkgs.nixlore.dev>
+In-Reply-To: <102652.patch.dc0f5ed6d20b@nixpkgs.nixlore.dev>
+References: <102652@nixpkgs.nixlore.dev> <102652.patch.dc0f5ed6d20b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102657#pullrequestreview-522855789
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102652#discussion_r516943319
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -65,6 +65,7 @@ mapAliases ({
+>    bittorrentSync = throw "bittorrentSync has been deprecated by resilio-sync."; # added 2019-06-03
+>    bittorrentSync14 = throw "bittorrentSync14 has been deprecated by resilio-sync."; # added 2019-06-03
+>    bittorrentSync20 = throw "bittorrentSync20 has been deprecated by resilio-sync."; # added 2019-06-03
+> +  btc1 = throw "btc1 has been removed, it was abandonned by upstream"; # added 2020-11-03
 
-LGTM
-
-```
-https://github.com/NixOS/nixpkgs/pull/102657
-22 packages built:
-vimPlugins.LanguageTool-nvim vimPlugins.coc-explorer vimPlugins.coc-markdownlint vimPlugins.coc-nvim vimPlugins.defx-nvim vimPlugins.dracula-vim vimPlugins.float-preview-nvim vimPlugins.fzf-vim vimPlugins.kotlin-vim vimPlugins.neoformat vimPlugins.nvim-treesitter vimPlugins.tagbar vimPlugins.telescope-nvim vimPlugins.vim-clap vimPlugins.vim-dirdiff vimPlugins.vim-plug vimPlugins.vim-polyglot vimPlugins.vim-prosession vimPlugins.vim-qml vimPlugins.vim-snippets vimPlugins.vim-wakatime vimPlugins.vimsence
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+abandoned with one n
