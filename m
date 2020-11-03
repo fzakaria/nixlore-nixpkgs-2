@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/initrd-network-ssh: fix test
-Date: Tue, 03 Nov 2020 23:01:10 +0000
-Message-ID: <102530.merged.1604444470@nixpkgs.nixlore.dev>
-In-Reply-To: <102530@nixpkgs.nixlore.dev>
-References: <102530@nixpkgs.nixlore.dev>
+Subject: Re: docker-compose leaks python in PATH
+Date: Tue, 03 Nov 2020 23:03:51 +0000
+Message-ID: <102468.c721419872@nixpkgs.nixlore.dev>
+In-Reply-To: <102468@nixpkgs.nixlore.dev>
+References: <102468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102530
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102468#issuecomment-721419872
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6b804db2f590f6c7c7c5cc1affc583a3307d5e5.
+thank you all for the details, I will try bumping see if that changes the behavior (and report back). For my usage, it was enough to swap both in the buildInputs, to:
+```  
+buildInputs = with nixpkgs; [
+    myPythonEnv
+   old.docker-compose
+    
+  ];
+```
+so that myPythonEnv's appears in PATH first. closing.
