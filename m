@@ -1,15 +1,36 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/40] Merge remote-tracking branch 'upstream/release-20.09' into staging-20.09
-Date: Tue, 03 Nov 2020 20:08:11 +0000
-Message-ID: <102662.patch.67a1b4981dd2@nixpkgs.nixlore.dev>
-In-Reply-To: <102662@nixpkgs.nixlore.dev>
-References: <102662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hugo: 0.77.0 -> 0.78.0
+Date: Tue, 03 Nov 2020 20:10:12 +0000
+Message-ID: <102663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102662/commits/67a1b4981dd22261afc761f5c5d176433d7b489b
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102663
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 67a1b4981dd22261afc761f5c5d176433d7b489b is a merge and has no patch of its own.]
+###### Motivation for this change
+
+https://github.com/gohugoio/hugo/releases/tag/v0.78.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+This change is [https://reviewable.io/review_button.svg](https://reviewable.io/reviews/nixos/nixpkgs/102663)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102663
+base-commit: cc496fd42dcd5a902f920045a537cba700b94a9a
