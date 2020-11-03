@@ -1,37 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] memcached: 1.6.6 -> 1.6.8
-Date: Tue, 03 Nov 2020 07:15:10 +0000
-Message-ID: <102593.patch.1c63f359933b@nixpkgs.nixlore.dev>
-In-Reply-To: <102593@nixpkgs.nixlore.dev>
-References: <102593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Move some qt5 style packages to qt5-packages.nix
+Date: Tue, 03 Nov 2020 07:16:51 +0000
+Message-ID: <102594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102593/commits/1c63f359933b97e00dfc27478d669513ee836637
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102594
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/memcached/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/memcached/default.nix b/pkgs/servers/memcached/default.nix
-index b6c6031f1509..182ca6bcd90e 100644
---- a/pkgs/servers/memcached/default.nix
-+++ b/pkgs/servers/memcached/default.nix
-@@ -1,12 +1,12 @@
- {stdenv, fetchurl, cyrus_sasl, libevent, nixosTests }:
- 
- stdenv.mkDerivation rec {
--  version = "1.6.6";
-+  version = "1.6.8";
-   pname = "memcached";
- 
-   src = fetchurl {
-     url = "https://memcached.org/files/${pname}-${version}.tar.gz";
--    sha256 = "1xrj7vy05nc6bky4wnrmrbxfibvk5vq4dp2fwk4jk4amzbn0x3wh";
-+    sha256 = "0fbrrn7mkhv5xci4cffxxb8qzr9c0n3y58jymq2aqlpzyq8klfz2";
-   };
- 
-   configureFlags = [
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/issues/98009
+
+###### Things done
+
+Didn't test a thing.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102594
+base-commit: c1e00f694bf1cf14937a8c41e1ce5d75a940a9b1
