@@ -1,33 +1,65 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tempo: init at 0.2.0
-Date: Tue, 03 Nov 2020 13:30:13 +0000
-Message-ID: <102629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tempo: init at 0.2.0
+Date: Tue, 03 Nov 2020 13:30:14 +0000
+Message-ID: <102629.patch.03cb3521f823@nixpkgs.nixlore.dev>
+In-Reply-To: <102629@nixpkgs.nixlore.dev>
+References: <102629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102629/commits/03cb3521f823df150e3a09488a3d9f080bfd480e
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This adds a package for Grafana Labs' new tracing backend "Tempo".
-https://grafana.com/oss/tempo/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102629
-base-commit: 6c13df3fc0df9ad0c8f1006ee8ad417406eb2fb0
+ pkgs/servers/tracing/tempo/default.nix | 26 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/servers/tracing/tempo/default.nix
+
+diff --git a/pkgs/servers/tracing/tempo/default.nix b/pkgs/servers/tracing/tempo/default.nix
+new file mode 100644
+index 000000000000..c97f8344c91b
+--- /dev/null
++++ b/pkgs/servers/tracing/tempo/default.nix
+@@ -0,0 +1,26 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  version = "0.2.0";
++  pname = "tempo";
++
++  src = fetchFromGitHub {
++    rev = "v${version}";
++    owner = "grafana";
++    repo = "tempo";
++    sha256 = "061l72il8arxa53zfbasiwyjdxc4bf498glxrdj5ijcwgvx14275";
++  };
++
++  vendorSha256 = null;
++
++  # tests use docker
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A high volume, minimal dependency trace storage";
++    license = licenses.asl20;
++    homepage = "https://grafana.com/oss/tempo/";
++    maintainers = with maintainers; [ willibutz ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f66f57699132..8ff3917ff2b7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23730,6 +23730,8 @@ in
+ 
+   teleprompter = callPackage ../applications/misc/teleprompter {};
+ 
++  tempo = callPackage ../servers/tracing/tempo {};
++
+   tendermint = callPackage ../tools/networking/tendermint { };
+ 
+   termdown = python3Packages.callPackage ../applications/misc/termdown { };
