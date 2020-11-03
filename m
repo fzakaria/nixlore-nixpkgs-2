@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "Bad file descriptor" and "Too many open files"
-Date: Tue, 03 Nov 2020 15:04:33 +0000
-Message-ID: <101459.c721184167@nixpkgs.nixlore.dev>
-In-Reply-To: <101459@nixpkgs.nixlore.dev>
-References: <101459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.fauna-shell: init at 0.11.5
+Date: Tue, 03 Nov 2020 16:44:27 +0000
+Message-ID: <101217.c721245311@nixpkgs.nixlore.dev>
+In-Reply-To: <101217@nixpkgs.nixlore.dev>
+References: <101217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101459#issuecomment-721184167
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101217#issuecomment-721245311
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nix/issues/4046. regarding leaking file descriptors.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/275
