@@ -1,43 +1,39 @@
-From: "ajs124" <git@ajs124.de>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/40] tzdata: 2019c -> 2020c
-Date: Tue, 03 Nov 2020 20:07:42 +0000
-Message-ID: <102662.patch.f7360dc54ad8@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/40] postgresql: Fix timetz test failure
+Date: Tue, 03 Nov 2020 20:07:43 +0000
+Message-ID: <102662.patch.e2f1066417e8@nixpkgs.nixlore.dev>
 In-Reply-To: <102662@nixpkgs.nixlore.dev>
 References: <102662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102662/commits/f7360dc54ad8c450f0015cba03d9633f13db746b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102662/commits/e2f1066417e81d5b897a3289021a9daccee8f4ff
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8904ce243aa885e0295610bd4e1dc7ca293e8919)
----
- pkgs/data/misc/tzdata/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+A recent addition to the test suite turned out to be sensitive to
+DST. The main code is ok. Patch only required to make test succeed.
 
-diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
-index 367ee06390cd..dc80580ff5ec 100644
---- a/pkgs/data/misc/tzdata/default.nix
-+++ b/pkgs/data/misc/tzdata/default.nix
-@@ -2,16 +2,16 @@
+See https://git.postgresql.org/gitweb/?p=postgresql.git;a=commit;h=4a071afbd056282746a5bc9362e87f579a56402d
+
+(cherry picked from commit 09a59b3ba43e4b68f7cea9c5685b424c83382a6f)
+---
+ pkgs/servers/sql/postgresql/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index e759a62c2eb9..1308426d05ae 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -64,7 +64,9 @@ let
+         (if atLeast "9.6" then ./patches/hardcode-pgxs-path-96.patch       else ./patches/hardcode-pgxs-path.patch)
+         ./patches/specify_pkglibdir_at_runtime.patch
+         ./patches/findstring.patch
+-      ] ++ lib.optional stdenv.isLinux ./patches/socketdir-in-run.patch;
++      ]
++      ++ lib.optional (atLeast "10") ./patches/stabilize-timetz-dst.patch
++      ++ lib.optional stdenv.isLinux ./patches/socketdir-in-run.patch;
  
- stdenv.mkDerivation rec {
-   pname = "tzdata";
--  version = "2019c";
-+  version = "2020c";
- 
-   srcs =
-     [ (fetchurl {
-         url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
--        sha256 = "0z7w1yv37cfk8yhix2cillam091vgp1j4g8fv84261q9mdnq1ivr";
-+        sha256 = "1nab36g5ibs88wg2mzpzygi1wh5gh2al1qjvbk8sb90sbw8ar43q";
-       })
-       (fetchurl {
-         url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
--        sha256 = "1m3y2rnf1nggxxhxplab5zdd5whvar3ijyrv7lifvm82irkd7szn";
-+        sha256 = "1r5zrk1k3jhhilkhrx82fd19rvysji8jk05gq5v0rndmyx07zacs";
-       })
-     ];
+     installTargets = [ "install-world" ];
  
