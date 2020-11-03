@@ -1,29 +1,55 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_adwaita-qt:_dark_theme_for_Qt_applications_doesn=E2=80=99t_?= =?utf-8?q?work_on_NixOS_20.09?=
-Date: Mon, 02 Nov 2020 22:36:55 +0000
-Message-ID: <98009.c720763848@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2020 03:15:59 +0000
+Message-ID: <98009.c720881738@nixpkgs.nixlore.dev>
 In-Reply-To: <98009@nixpkgs.nixlore.dev>
 References: <98009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98009#issuecomment-720763848
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98009#issuecomment-720881738
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar It doesn’t seem it fixes anything for me.
+@unclechu 
+vlc is still built with 5.14
+I suppose this should resolve issue for both Qt 5.14 and Qt 5.15 programs
+```diff
+diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+index 1a90c610a5b..0e3bc2ae5cd 100644
+--- a/pkgs/development/libraries/qt-5/5.15/default.nix
++++ b/pkgs/development/libraries/qt-5/5.15/default.nix
+@@ -66,6 +66,11 @@ let
+         ./qtbase.patch.d/0009-qtbase-qtpluginpath.patch
+         ./qtbase.patch.d/0010-qtbase-assert.patch
+         ./qtbase.patch.d/0011-fix-header_module.patch
++        (fetchpatch {
++          url = "https://codereview.qt-project.org/gitweb?p=qt/qtbase.git;a=patch;h=7218665699e31ac8eebab17afd684d1a56d12ac3";
++          name = "Ensure-styles-always-get-to-polish-the-application-palette";
++          sha256 = "1nwpds9rd7sfx7mw79d2vk3xynnqijn36mgvi7c8kyss1hp7g6iz";
++        })
+       ];
+     qtdeclarative = [ ./qtdeclarative.patch ];
+     qtscript = [ ./qtscript.patch ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1b04ab9e25b..f02bb999ae2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18799,7 +18799,13 @@ in
+ 
+   adementary-theme = callPackage ../data/themes/adementary { };
+ 
+-  adwaita-qt = libsForQt5.callPackage ../data/themes/adwaita-qt { };
++  adwaita-qt = symlinkJoin {
++    name = "adwaita-qt";
++    paths = [
++      (libsForQt5.callPackage ../data/themes/adwaita-qt { })
++      (libsForQt514.callPackage ../data/themes/adwaita-qt { })
++    ];
++  };
+ 
+   agave = callPackage ../data/fonts/agave { };
+ 
 
-The command I used to run `vlc` to test it:
-``` sh
-nix-shell -E 'let pkgs=import (fetchTarball {url="https://github.com/NixOS/nixpkgs/archive/54f7498601dcfc884c42a6d29f15475e6e1a802b.tar.gz";}) {}; in pkgs.mkShell {buildInputs = [pkgs.vlc];}' --run vlc
 ```
-```
-VLC media player 3.0.11.1 Vetinari (revision 3.0.11.1-0-g52483f3ca2)
-[0000000000fba610] main libvlc: Running vlc with the default interface. Use 'cvlc' to use vlc without interface.
-QApplication: invalid style override 'adwaita-dark' passed, ignoring it.
-	Available styles: Windows, Fusion
-[0000000001047380] main playlist: playlist is empty
-QObject::~QObject: Timers cannot be stopped from another thread
-```
-*See https://github.com/NixOS/nixpkgs/commit/54f7498601dcfc884c42a6d29f15475e6e1a802b*
