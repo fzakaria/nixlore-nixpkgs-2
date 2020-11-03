@@ -1,15 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsoap: 2.8.53 -> 2.8.108
-Date: Tue, 03 Nov 2020 00:56:11 +0000
-Message-ID: <102149.merged.1604364971@nixpkgs.nixlore.dev>
-In-Reply-To: <102149@nixpkgs.nixlore.dev>
-References: <102149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] junit: remove (broken since 2015)
+Date: Tue, 03 Nov 2020 01:11:41 +0000
+Message-ID: <102423.r522137664@nixpkgs.nixlore.dev>
+In-Reply-To: <102423@nixpkgs.nixlore.dev>
+References: <102423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102149
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102423#pullrequestreview-522137664
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25eb2e3edd47e5591b3bd161e01a223b83c94a67.
+Approved.
+
+Reviewed-by: asbachb <asbachb@users.noreply.github.com>
