@@ -1,19 +1,17 @@
-From: "igsha" <igsha@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyelftools: disable tests on Darwin
-Date: Tue, 03 Nov 2020 04:56:55 +0000
-Message-ID: <100602.r522189823@nixpkgs.nixlore.dev>
-In-Reply-To: <100602@nixpkgs.nixlore.dev>
-References: <100602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-lib: Create flipped version of haskell-lib
+Date: Tue, 03 Nov 2020 07:23:19 +0000
+Message-ID: <100732.c720949410@nixpkgs.nixlore.dev>
+In-Reply-To: <100732@nixpkgs.nixlore.dev>
+References: <100732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100602#pullrequestreview-522189823
-X-GitHub-Login: igsha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100732#issuecomment-720949410
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+In the meantime, I've done some work with hnix to make making programs to modify nix code even nicer than the aforementioned hacky script, https://github.com/expipiplus1/update-nix-fetchgit/blob/master/src/Nix/Match/Typed.hs
 
-LGTM
-
-Reviewed-by: igsha <igsha@users.noreply.github.com>
+If a polished script to generate the flipped version is required, it could be done.
