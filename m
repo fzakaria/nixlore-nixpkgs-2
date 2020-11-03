@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mosquitto: 1.6.11 -> 1.6.12
-Date: Tue, 03 Nov 2020 12:36:03 +0000
-Message-ID: <102621.patch.5190c86c159d@nixpkgs.nixlore.dev>
-In-Reply-To: <102621@nixpkgs.nixlore.dev>
-References: <102621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tor-browser-bundle-bin: fix (noscript) extension startup
+Date: Tue, 03 Nov 2020 12:38:44 +0000
+Message-ID: <102622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102621/commits/5190c86c159ddecb65a251e776fd129a3092af35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102622
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mqtt/mosquitto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+#### Motivation for this change
 
-diff --git a/pkgs/servers/mqtt/mosquitto/default.nix b/pkgs/servers/mqtt/mosquitto/default.nix
-index b2c52d77df59..e956e3b7cfd4 100644
---- a/pkgs/servers/mqtt/mosquitto/default.nix
-+++ b/pkgs/servers/mqtt/mosquitto/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mosquitto";
--  version = "1.6.11";
-+  version = "1.6.12";
- 
-   src = fetchFromGitHub {
-     owner  = "eclipse";
-     repo   = "mosquitto";
-     rev    = "v${version}";
--    sha256 = "05mwghfmp459f7c0yph0xp1a5k6c0wghxzqm0n8jw7yfj7qixv88";
-+    sha256 = "0y9jna2p7wg57vv2g6ls1dj6w89vaw828y9z1wb3vwz1yhvs35s8";
-   };
- 
-   postPatch = ''
+Fix the `noscript` part of https://github.com/NixOS/nixpkgs/issues/83096
+
+
+###### Things done
+
+Tested locally; this seems to fix the issue.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102622
+base-commit: 53b793e048da276f79462067ec3ec341ecd2b446
