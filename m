@@ -1,15 +1,19 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/keycloak: Init
-Date: Tue, 03 Nov 2020 17:31:19 +0000
-Message-ID: <99906.merged.1604424679@nixpkgs.nixlore.dev>
-In-Reply-To: <99906@nixpkgs.nixlore.dev>
-References: <99906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode.fhs: add buildFHSUserEnv wrapped version
+Date: Tue, 03 Nov 2020 18:29:27 +0000
+Message-ID: <99968.c721302521@nixpkgs.nixlore.dev>
+In-Reply-To: <99968@nixpkgs.nixlore.dev>
+References: <99968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99906
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99968#issuecomment-721302521
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf2d180a124284ccaaaae60ca928071eec9f0a1d.
+> Latest commit has resolved the `zinputrc` error, but still Git is not found. I do have my ZSH aliases though.
+
+how do you have git installed?
+
+I have it configured through home-manager, and it's able to be found
