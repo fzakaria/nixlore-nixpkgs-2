@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.77.0 -> 0.78.0
-Date: Tue, 03 Nov 2020 23:13:28 +0000
-Message-ID: <102663.merged.1604445208@nixpkgs.nixlore.dev>
-In-Reply-To: <102663@nixpkgs.nixlore.dev>
-References: <102663@nixpkgs.nixlore.dev>
+Subject: Re: [20.09, regression] LUKS2 password not accepted on boot
+Date: Tue, 03 Nov 2020 23:14:04 +0000
+Message-ID: <102665.c721423258@nixpkgs.nixlore.dev>
+In-Reply-To: <102665@nixpkgs.nixlore.dev>
+References: <102665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102663
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102665#issuecomment-721423258
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13839daecc61e898d03748145e61a29c8d2a2c42.
+> Do you set `boot.initrd.luks.cryptoModules` manually? If so try not setting it
+
+I do and unsetting didn't solve it.
