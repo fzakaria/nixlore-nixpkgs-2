@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.git-absorb: 0.6.5 -> 0.6.6
-Date: Tue, 03 Nov 2020 22:22:25 +0000
-Message-ID: <102574.c721404980@nixpkgs.nixlore.dev>
-In-Reply-To: <102574@nixpkgs.nixlore.dev>
-References: <102574@nixpkgs.nixlore.dev>
+Subject: Re: Please add the packages group `agdaPackages.*`
+Date: Tue, 03 Nov 2020 22:24:21 +0000
+Message-ID: <102630.c721405705@nixpkgs.nixlore.dev>
+In-Reply-To: <102630@nixpkgs.nixlore.dev>
+References: <102630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102574#issuecomment-721404980
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102630#issuecomment-721405705
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102574` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gitAndTools.git-absorb
+Have you seen https://nixos.org/manual/nixpkgs/stable/#agda and https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/agda-packages.nix?
