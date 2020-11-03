@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freepops: remove
-Date: Tue, 03 Nov 2020 02:18:11 +0000
-Message-ID: <102551.r522154297@nixpkgs.nixlore.dev>
-In-Reply-To: <102551@nixpkgs.nixlore.dev>
-References: <102551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grpc: 1.32.0 -> 1.33.2
+Date: Tue, 03 Nov 2020 02:18:16 +0000
+Message-ID: <102316.merged.1604369896@nixpkgs.nixlore.dev>
+In-Reply-To: <102316@nixpkgs.nixlore.dev>
+References: <102316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102551#pullrequestreview-522154297
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102316
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 34ad166a830d3ac1541dcce571c52231f2f0865a.
