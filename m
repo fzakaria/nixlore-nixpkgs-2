@@ -1,33 +1,35 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] coconut: init at 1.4.3
-Date: Tue, 03 Nov 2020 23:17:01 +0000
-Message-ID: <102675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add fabianhjr
+Date: Tue, 03 Nov 2020 23:17:02 +0000
+Message-ID: <102675.patch.de21c941977e@nixpkgs.nixlore.dev>
+In-Reply-To: <102675@nixpkgs.nixlore.dev>
+References: <102675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102675/commits/de21c941977e7ac2473b30423064e2fc3e5b7877
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [Coconut](http://coconut-lang.org/) interpreter.
-
-Includes a patch that affected building: https://github.com/evhub/coconut/pull/560
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102675
-base-commit: 5f9adc68508aedb60b544c1b0c5e70c76f844422
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bacd3dab9aae..cf506e58001e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2827,6 +2827,12 @@
+       fingerprint = "50B7 11F4 3DFD 2018 DCE6  E8D0 8A52 A140 BEBF 7D2C";
+     }];
+   };
++  fabianhjr = {
++    email = "fabianhjr@protonmail.com";
++    github = "fabianhjr";
++    githubId = 303897;
++    name = "Fabián Heredia Montiel";
++  };
+   fadenb = {
+     email = "tristan.helmich+nixos@gmail.com";
+     github = "fadenb";
