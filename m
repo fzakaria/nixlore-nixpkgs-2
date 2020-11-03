@@ -1,22 +1,23 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.smugline,pythonPackages.smugpy: remove
-Date: Tue, 03 Nov 2020 16:55:36 +0000
-Message-ID: <102610.rc516816304@nixpkgs.nixlore.dev>
-In-Reply-To: <102610.rc516804821@nixpkgs.nixlore.dev>
-References: <102610@nixpkgs.nixlore.dev> <102610.rc516804821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcabber: 1.1.0 -> 1.1.2
+Date: Tue, 03 Nov 2020 17:17:08 +0000
+Message-ID: <102575.r522715771@nixpkgs.nixlore.dev>
+In-Reply-To: <102575@nixpkgs.nixlore.dev>
+References: <102575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102610#discussion_r516816304
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102575#pullrequestreview-522715771
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7187,8 +7187,6 @@ in
->  
->    smu = callPackage ../tools/text/smu { };
->  
-> -  smugline = python3Packages.smugline;
+Approved.
 
-OK, thank you for advice!
+LGTM
+
+Result of nixpkgs-review pr 102575 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- mcabber
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
