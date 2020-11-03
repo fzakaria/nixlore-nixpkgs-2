@@ -1,15 +1,27 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] python3Packages.google_auth: 1.20.1 -> 1.22.1
-Date: Tue, 03 Nov 2020 01:20:54 +0000
-Message-ID: <101029.c720825439@nixpkgs.nixlore.dev>
-In-Reply-To: <101029@nixpkgs.nixlore.dev>
-References: <101029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soil: fix dead url, enable on darwin
+Date: Tue, 03 Nov 2020 04:55:21 +0000
+Message-ID: <101042.rc516427962@nixpkgs.nixlore.dev>
+In-Reply-To: <101042.rc515032004@nixpkgs.nixlore.dev>
+References: <101042@nixpkgs.nixlore.dev> <101042.rc515032004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101029#issuecomment-720825439
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101042#discussion_r516427962
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer would you mind taking another look? I think this is good to go.
+> diff --git a/pkgs/development/libraries/soil/default.nix b/pkgs/development/libraries/soil/default.nix
+> @@ -1,28 +1,41 @@
+> [...]
+>    name = "soil";
+>  
+> -  src = fetchurl {
+> -    url    = "http://www.lonesock.net/files/soil.zip";
+> -    sha256 = "00gpwp9dldzhsdhksjvmbhsd2ialraqbv6v6dpikdmpncj6mnc52";
+> +  src = fetchzip {
+> +    url = "https://web.archive.org/web/20200104042737id_/http://www.lonesock.net/files/soil.zip";
+> +    sha256 = "1c05nwbnfdgwaz8ywn7kg2xrcvrcbpdyhcfkkiiwk69zvil0pbgd";
+
+Ok, done
