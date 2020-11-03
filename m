@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun: 0.15 -> 0.15.1
-Date: Tue, 03 Nov 2020 22:28:23 +0000
-Message-ID: <102640.merged.1604442503@nixpkgs.nixlore.dev>
-In-Reply-To: <102640@nixpkgs.nixlore.dev>
-References: <102640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btc1: remove
+Date: Tue, 03 Nov 2020 22:28:26 +0000
+Message-ID: <102652.c721407161@nixpkgs.nixlore.dev>
+In-Reply-To: <102652@nixpkgs.nixlore.dev>
+References: <102652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102640
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102652#issuecomment-721407161
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d48026dc5b91ed27425c1d91940b38919ea91a35.
+Can you please update release notes?
