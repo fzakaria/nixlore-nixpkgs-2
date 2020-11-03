@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs26Packages.prolog-mode: unbreak
-Date: Tue, 03 Nov 2020 10:05:43 +0000
-Message-ID: <102411.c721020433@nixpkgs.nixlore.dev>
-In-Reply-To: <102411@nixpkgs.nixlore.dev>
-References: <102411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vmpk: 0.5.1 -> 0.7.2
+Date: Tue, 03 Nov 2020 10:05:44 +0000
+Message-ID: <102521.c721020443@nixpkgs.nixlore.dev>
+In-Reply-To: <102521@nixpkgs.nixlore.dev>
+References: <102521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102411#issuecomment-721020433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102521#issuecomment-721020443
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
