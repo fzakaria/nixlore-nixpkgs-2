@@ -1,31 +1,33 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-ls: 0.7.0 -> 0.11.0, switch to buildGoModule
-Date: Tue, 03 Nov 2020 02:44:11 +0000
-Message-ID: <102563.c720875195@nixpkgs.nixlore.dev>
-In-Reply-To: <102563@nixpkgs.nixlore.dev>
-References: <102563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.nix-kernel: disable on Python 2
+Date: Tue, 03 Nov 2020 02:45:59 +0000
+Message-ID: <102571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102563#issuecomment-720875195
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102571
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix build --no-link --keep-going --option build-use-sandbox relaxed -f /home/bhipple/.cache/nixpkgs-review/pr-102563/build.nix
-builder for '/nix/store/n61ca2204r8vbi0xmmmsdvx7r90200q0-terraform-ls-0.8.0.drv' failed with exit code 1; last 10 log lines:
-  ok       github.com/hashicorp/terraform-ls/internal/terraform/addrs      0.003s
-  === RUN   TestExec_timeout
-      exec_test.go:71: error fetching checksums: Get "https://releases.hashicorp.com/terraform/0.13.1/terraform_0.13.1_SHA256SUMS": dial tcp: lookup releases.hashicorp.com on [::1]:53: read udp [::1]:43802->[::1]:53: read: connection refused
-  --- FAIL: TestExec_timeout (0.00s)
-  === RUN   TestExec_cancel
-      exec_test.go:71: error fetching checksums: Get "https://releases.hashicorp.com/terraform/0.13.1/terraform_0.13.1_SHA256SUMS": dial tcp: lookup releases.hashicorp.com on [::1]:53: read udp [::1]:55281->[::1]:53: read: connection refused
-  --- FAIL: TestExec_cancel (0.00s)
-  FAIL
-  FAIL      github.com/hashicorp/terraform-ls/internal/terraform/exec       0.008s
-  FAIL
-cannot build derivation '/nix/store/acnc7gzrip1ffzyjwb2lk89rzriblxiy-env.drv': 1 dependencies couldn't be built
-[2 built (1 failed), 0.0 MiB DL]
-```
-Can you rebuild your FOD with `--check` to see if it's reproducible for you?
+###### Motivation for this change
+
+Part of https://github.com/NixOS/nixpkgs/issues/101964
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102571
+base-commit: 34ad166a830d3ac1541dcce571c52231f2f0865a
