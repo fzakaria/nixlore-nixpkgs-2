@@ -1,15 +1,15 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/40] Merge remote-tracking branch 'upstream/release-20.09' into staging-20.09
-Date: Tue, 03 Nov 2020 20:07:40 +0000
-Message-ID: <102662.patch.d041d3a11429@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_10/40]_Merge_remote-tracking_branch_'hercules-ci/minimal?= =?utf-8?q?-ghc-to-please-hydra=E2=80=A6?=
+Date: Tue, 03 Nov 2020 20:07:41 +0000
+Message-ID: <102662.patch.a508cfec64e5@nixpkgs.nixlore.dev>
 In-Reply-To: <102662@nixpkgs.nixlore.dev>
 References: <102662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102662/commits/d041d3a11429a41eefabfd9b456d0677b90d5526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102662/commits/a508cfec64e592112b1936b12be51bbe16ddab12
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d041d3a11429a41eefabfd9b456d0677b90d5526 is a merge and has no patch of its own.]
+[nixlore: commit a508cfec64e592112b1936b12be51bbe16ddab12 is a merge and has no patch of its own.]
