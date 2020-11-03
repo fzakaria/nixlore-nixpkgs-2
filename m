@@ -1,19 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mickours" <mickours@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] wrap neovim but without its configuration file
-Date: Tue, 03 Nov 2020 01:42:13 +0000
-Message-ID: <101265.c720848976@nixpkgs.nixlore.dev>
-In-Reply-To: <101265@nixpkgs.nixlore.dev>
-References: <101265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix broken pipe error on docker layer creation
+Date: Tue, 03 Nov 2020 09:55:12 +0000
+Message-ID: <101403.c721015142@nixpkgs.nixlore.dev>
+In-Reply-To: <101403@nixpkgs.nixlore.dev>
+References: <101403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101265#issuecomment-720848976
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101403#issuecomment-721015142
+X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-honestly, i think this should all be reverted, and continued in another branch. 
+Sorry @jonringer  I should have read the Contributing Guide before, thanks for the advice.
 
-EDIT: This has evolved over several years, and many users consume this in non-obvious ways. There's a nixos module, home-manager module, and wiki's which have code in which this does not play well with these changes.
-
-At the very least, move this over to a different top-level attr, and allow some people some time to migrate over to the "new API" with some deprecation process similar to @LnL7  was saying.
+I've change the commit to what you've suggested and rebase my contribution on master. I'll make another PR for the backport into 20.09.
