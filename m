@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openldap: 2.4.51 -> 2.4.55
-Date: Tue, 03 Nov 2020 19:05:10 +0000
-Message-ID: <102651.patch.0a17c0432c85@nixpkgs.nixlore.dev>
-In-Reply-To: <102651@nixpkgs.nixlore.dev>
-References: <102651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] btc1: remove
+Date: Tue, 03 Nov 2020 19:14:04 +0000
+Message-ID: <102652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102651/commits/0a17c0432c85086ce884241a7dee5245b09ca2ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102652
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openldap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
-index 7f9c2dbf3ee9..5bb7f6a6528e 100644
---- a/pkgs/development/libraries/openldap/default.nix
-+++ b/pkgs/development/libraries/openldap/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, openssl, cyrus_sasl, db, groff, libtool }:
- 
- stdenv.mkDerivation rec {
--  name = "openldap-2.4.51";
-+  name = "openldap-2.4.55";
- 
-   src = fetchurl {
-     url = "https://www.openldap.org/software/download/OpenLDAP/openldap-release/${name}.tgz";
--    sha256 = "0qmy2jkk6v9iqwrsdsn8s7lwzaplr01a2mgf21r6nl66lig7g47l";
-+    sha256 = "0d44x6xjj4maay89i7vpkq6dd5xbwv2hi0hz9hh3vxwgpbb7ndcp";
-   };
- 
-   # TODO: separate "out" and "bin"
+Github project is untouched since 2017 and archived since 2019, so we can say it is dead now
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102652
+base-commit: f838052d4f8c63db19e7b066c37dd0964ebc6d9b
