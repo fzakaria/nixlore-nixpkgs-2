@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kpt: 0.35.0 -> 0.36.1
-Date: Tue, 03 Nov 2020 23:41:49 +0000
-Message-ID: <102492.c721432089@nixpkgs.nixlore.dev>
-In-Reply-To: <102492@nixpkgs.nixlore.dev>
-References: <102492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3status-rust: 0.14.1 -> 0.14.2
+Date: Tue, 03 Nov 2020 23:43:30 +0000
+Message-ID: <102199.c721432667@nixpkgs.nixlore.dev>
+In-Reply-To: <102199@nixpkgs.nixlore.dev>
+References: <102199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102492#issuecomment-721432089
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102199#issuecomment-721432667
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102492` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- kpt
+Damn, sorry for that! Feel free to do this now since I'm going to bed now, otherwise I'll take care oft it tomorrow :)
