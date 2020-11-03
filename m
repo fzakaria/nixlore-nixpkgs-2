@@ -1,15 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sozu: 0.11.46 -> 0.11.50; fix Darwin build
-Date: Mon, 02 Nov 2020 17:04:09 +0000
-Message-ID: <100290.merged.1604336649@nixpkgs.nixlore.dev>
-In-Reply-To: <100290@nixpkgs.nixlore.dev>
-References: <100290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riak-cs: delete
+Date: Tue, 03 Nov 2020 15:01:28 +0000
+Message-ID: <100495.c721182135@nixpkgs.nixlore.dev>
+In-Reply-To: <100495@nixpkgs.nixlore.dev>
+References: <100495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100290
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100495#issuecomment-721182135
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b31e05234ea75bf79fec4f583a4935be67a2dc00.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/274
