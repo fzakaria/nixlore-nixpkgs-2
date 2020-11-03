@@ -1,17 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] junit: remove (broken since 2015)
-Date: Tue, 03 Nov 2020 10:27:00 +0000
-Message-ID: <102423.r522360487@nixpkgs.nixlore.dev>
-In-Reply-To: <102423@nixpkgs.nixlore.dev>
-References: <102423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/initrd-network-ssh: fix test
+Date: Tue, 03 Nov 2020 10:31:03 +0000
+Message-ID: <102530.c721032696@nixpkgs.nixlore.dev>
+In-Reply-To: <102530@nixpkgs.nixlore.dev>
+References: <102530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102423#pullrequestreview-522360487
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102530#issuecomment-721032696
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-No. Keep junixsocket, see https://github.com/NixOS/nixpkgs/pull/98130
+@emilazy what do you think? :)
