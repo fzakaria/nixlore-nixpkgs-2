@@ -1,67 +1,33 @@
-From: "pulsation" <philippe.sam-long@laposte.net>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klog: init at 1.3.2
-Date: Tue, 03 Nov 2020 21:55:20 +0000
-Message-ID: <102669.patch.0a15ad3eb932@nixpkgs.nixlore.dev>
-In-Reply-To: <102669@nixpkgs.nixlore.dev>
-References: <102669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mlc: init at 3.9
+Date: Tue, 03 Nov 2020 21:58:16 +0000
+Message-ID: <102670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102669/commits/0a15ad3eb932d8047c0a213c339c88836e6f462c
-X-GitHub-Login: pulsation
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102670
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/klog/default.nix | 28 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/applications/radio/klog/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/radio/klog/default.nix b/pkgs/applications/radio/klog/default.nix
-new file mode 100644
-index 000000000000..8a062c591b51
---- /dev/null
-+++ b/pkgs/applications/radio/klog/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, fetchurl, hamlib, pkgconfig, qt5, qtbase, qttools, qtserialport, qtcharts, qmake, wrapQtAppsHook }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "klog";
-+  version = "1.3.2";
-+
-+  src = fetchurl {
-+    url = "https://download.savannah.nongnu.org/releases/klog/${pname}-${version}.tar.gz";
-+    sha256 = "1d5x7rq0mgfrqws3q1y4z8wh2qa3gvsmd0ssf2yqgkyq3fhdrb5c";
-+  };
-+
-+  nativeBuildInputs = [ pkgconfig wrapQtAppsHook qmake qttools ];
-+  buildInputs = [ hamlib qtbase qtserialport qtcharts ];
-+
-+  qmakeFlags = [ "KLog.pro" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A multiplatform free hamradio logger";
-+    longDescription = ''
-+      KLog provides QSO management, useful QSL management DX-Cluster client, DXCC management,
-+      ClubLog integration, WSJT-X, DX-Marathon support and much more.
-+      '';
-+    homepage = "https://www.klog.xyz/";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ pulsation ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 95007595ddb2..176d296ca603 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2302,6 +2302,8 @@ in
- 
-   klipper = callPackage ../servers/klipper { };
- 
-+  klog = qt5.callPackage ../applications/radio/klog { };
-+
-   lcdproc = callPackage ../servers/monitoring/lcdproc { };
- 
-   languagetool = callPackage ../tools/text/languagetool {  };
+https://software.intel.com/content/www/us/en/develop/articles/intelr-memory-latency-checker.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102670
+base-commit: 84884a4938b6f552db7a3aa5478521ce7bcbac5f
