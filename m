@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 28.14.2 -> 28.15.0
-Date: Tue, 03 Nov 2020 20:31:24 +0000
-Message-ID: <102154.c721359199@nixpkgs.nixlore.dev>
-In-Reply-To: <102154@nixpkgs.nixlore.dev>
-References: <102154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vault: 1.5.4 -> 1.5.5
+Date: Tue, 03 Nov 2020 20:49:37 +0000
+Message-ID: <102402.c721367447@nixpkgs.nixlore.dev>
+In-Reply-To: <102402@nixpkgs.nixlore.dev>
+References: <102402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102154#issuecomment-721359199
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102402#issuecomment-721367447
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+```
+nix-build -A nixosTests.vault
+error: assertion (stdenv).isLinux failed at /Users/user/nixpkgs2/pkgs/os-specific/linux/kernel/generic.nix:66:1
+(use '--show-trace' to show detailed location information)
+```
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/276
+Does not run on darwin.
