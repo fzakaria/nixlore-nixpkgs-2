@@ -1,63 +1,105 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.cpyparsing: init at 2.4.5.0.1.1
-Date: Tue, 03 Nov 2020 23:17:03 +0000
-Message-ID: <102675.patch.cd2cd7469582@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] coconut: init at 1.4.3
+Date: Tue, 03 Nov 2020 23:17:04 +0000
+Message-ID: <102675.patch.4a59bd1444d6@nixpkgs.nixlore.dev>
 In-Reply-To: <102675@nixpkgs.nixlore.dev>
 References: <102675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102675/commits/cd2cd7469582e18cc1115a10728e2a4881baa204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102675/commits/4a59bd1444d621131a86f070918cce6e773e6683
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cpyparsing/default.nix     | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/cpyparsing/default.nix
+ .../python-modules/coconut/default.nix        | 52 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/coconut/default.nix
 
-diff --git a/pkgs/development/python-modules/cpyparsing/default.nix b/pkgs/development/python-modules/cpyparsing/default.nix
+diff --git a/pkgs/development/python-modules/coconut/default.nix b/pkgs/development/python-modules/coconut/default.nix
 new file mode 100644
-index 000000000000..66f173106e49
+index 000000000000..b75a82b6c2b2
 --- /dev/null
-+++ b/pkgs/development/python-modules/cpyparsing/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, cython, python }:
++++ b/pkgs/development/python-modules/coconut/default.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildPythonApplication,
++  fetchFromGitHub,
++  fetchpatch,
 +
-+buildPythonPackage rec {
-+  pname = "cpyparsing";
-+  version = "2.4.5.0.1.1";
++  cpyparsing,
++  ipykernel,
++  mypy,
++  pygments,
++  pytest,
++  prompt_toolkit,
++  tkinter,
++  watchdog
++}:
++
++buildPythonApplication rec {
++  pname = "coconut";
++  version = "1.4.3";
 +
 +  src = fetchFromGitHub {
 +    owner = "evhub";
-+    repo = pname;
-+    rev = "aa8ee45daec5c55328446bad7202ab8f799ab0ce"; # No tags on repo
-+    sha256 = "1mxa5q41cb0k4lkibs0d4lzh1w6kmhhdrsm0w0r1m3s80m05ffmw";
++    repo = "coconut";
++    rev = "v${version}";
++    sha256 = "1pz13vza3yy95dbylnq89fzc3mwgcqr7ds096wy25k6vxd9dp9c3";
 +  };
 +
-+  nativeBuildInputs = [ cython ];
++  propagatedBuildInputs = [ cpyparsing pygments prompt_toolkit ipykernel mypy watchdog ];
 +
-+  checkPhase = "${python.interpreter} tests/cPyparsing_test.py";
++  patches = [
++    (fetchpatch {
++      name = "fix-setuptools-version-check.patch";
++      url = "https://github.com/LibreCybernetics/coconut/commit/2916a087da1e063cc4438b68d4077347fd1ea4a2.patch";
++      sha256 = "136jbd2rvnifw30y73vv667002nf7sbkm5qyihshj4db7ngysr6q";
++    })
++  ];
++
++  checkInputs = [ pytest tkinter ];
++  # Currently most tests do not work on Hydra due to external fetches.
++  checkPhase = ''
++    pytest tests/constants_test.py
++    pytest tests/main_test.py::TestShell::test_compile_to_file
++    pytest tests/main_test.py::TestShell::test_convenience
++  '';
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/evhub/cpyparsing";
-+    description = "Cython PyParsing implementation";
++    homepage = "http://coconut-lang.org/";
++    description = "Simple, elegant, Pythonic functional programming";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ fabianhjr ];
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0488e78521bf..65c209f15c2b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1061,6 +1061,8 @@ in
+ 
+   cloud-custodian = python3Packages.callPackage ../tools/networking/cloud-custodian  { };
+ 
++  coconut = with python3Packages; toPythonApplication coconut;
++
+   cod = callPackage ../tools/misc/cod { };
+ 
+   codespell = with python3Packages; toPythonApplication codespell;
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 305bd7934d5c..5f962516b243 100644
+index 5f962516b243..035b6a054000 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1347,6 +1347,8 @@ in {
+@@ -1246,6 +1246,8 @@ in {
  
-   cppy = callPackage ../development/python-modules/cppy { };
+   cnvkit = callPackage ../development/python-modules/cnvkit { };
  
-+  cpyparsing = callPackage ../development/python-modules/cpyparsing { };
++  coconut = callPackage ../development/python-modules/coconut { };
 +
-   cram = callPackage ../development/python-modules/cram { };
+   cocotb = callPackage ../development/python-modules/cocotb { };
  
-   crashtest = callPackage ../development/python-modules/crashtest { };
+   codecov = callPackage ../development/python-modules/codecov { };
