@@ -1,29 +1,19 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] documentation: add documentation for buildMaven
-Date: Tue, 03 Nov 2020 08:50:32 +0000
-Message-ID: <100660.rc516503979@nixpkgs.nixlore.dev>
-In-Reply-To: <100660.rc516502690@nixpkgs.nixlore.dev>
-References: <100660@nixpkgs.nixlore.dev> <100660.rc516502690@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2020 08:51:12 +0000
+Message-ID: <100660.r522276786@nixpkgs.nixlore.dev>
+In-Reply-To: <100660@nixpkgs.nixlore.dev>
+References: <100660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100660#discussion_r516503979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100660#pullrequestreview-522276786
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/maven.section.md b/doc/languages-frameworks/maven.section.md
-> @@ -0,0 +1,355 @@
-> [...]
-> +    # this should be the paths from the dependency derivation
-> +    makeWrapper ${jre}/bin/java $out/bin/${pname} \
-> +          --add-flags "-jar $out/share/java/${pname}-${version}.jar"
-> +  '';
-> +}
-> +```
-> +
-> +> Our script produces a dependency on _jre_ rather than _jdk_ to restrict the runtime closure necessary to run the application.
+Changes requested.
 
-See also:
+Content really looks great now! Thanks @fzakaria :tada:.
 
-https://github.com/NixOS/nixpkgs/pull/98383
+Only some slight formatting nitpicks, if you don't mind :).
