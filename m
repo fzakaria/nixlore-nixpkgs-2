@@ -1,15 +1,15 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] junit: remove (broken since 2015)
-Date: Tue, 03 Nov 2020 10:46:50 +0000
-Message-ID: <102423.c721040355@nixpkgs.nixlore.dev>
-In-Reply-To: <102423@nixpkgs.nixlore.dev>
-References: <102423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-20.09] Add ghc8102BinaryMinimal to stay within hydra limits on aarch64
+Date: Tue, 03 Nov 2020 10:48:24 +0000
+Message-ID: <102504.c721041192@nixpkgs.nixlore.dev>
+In-Reply-To: <102504@nixpkgs.nixlore.dev>
+References: <102504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102423#issuecomment-721040355
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102504#issuecomment-721041192
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, so this PR has to wait for your change before being merged
+Why did you touch `platforms` instead of `hydraPlatforms`?
