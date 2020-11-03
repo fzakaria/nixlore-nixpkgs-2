@@ -1,33 +1,51 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mcoudron@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] neovim: take into account vi(m)Alias
-Date: Tue, 03 Nov 2020 08:32:45 +0000
-Message-ID: <102605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] neovim: take into account vi(m)Alias
+Date: Tue, 03 Nov 2020 08:32:46 +0000
+Message-ID: <102605.patch.86d7ed8d1070@nixpkgs.nixlore.dev>
+In-Reply-To: <102605@nixpkgs.nixlore.dev>
+References: <102605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102605/commits/86d7ed8d107042fa577e5975f37e372998e56fd9
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-restore feature broken by compatibility layer.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+restore feature broken by compatibility layer
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102605
-base-commit: 27e4b4df9502cf045ec858652b52991a77c84b97
+ pkgs/applications/editors/neovim/utils.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
+index 906a726924f9..d992ccd3f6a4 100644
+--- a/pkgs/applications/editors/neovim/utils.nix
++++ b/pkgs/applications/editors/neovim/utils.nix
+@@ -35,7 +35,7 @@ let
+ 
+     # for forward compability, when adding new environments, haskell etc.
+     , ...
+-    }:
++    }@args:
+     let
+       rubyEnv = bundlerEnv {
+         name = "neovim-ruby-env";
+@@ -99,7 +99,7 @@ let
+       manifestRc = vimUtils.vimrcContent (configure // { customRC = ""; });
+       neovimRcContent = vimUtils.vimrcContent configure;
+     in
+-    {
++    args // {
+       wrapperArgs = makeWrapperArgs;
+       inherit neovimRcContent;
+       inherit manifestRc;
+@@ -142,8 +142,7 @@ let
+         extraPythonPackages = compatFun extraPythonPackages;
+         inherit withPython3;
+         extraPython3Packages = compatFun extraPython3Packages;
+-        inherit withNodeJs withRuby;
+-
++        inherit withNodeJs withRuby viAlias vimAlias;
+         inherit configure;
+       };
+     in
