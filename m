@@ -1,23 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] WIP: Python: wrap and patch using `requiredPythonModules` instead of `propagatedBuildInputs`
-Date: Tue, 03 Nov 2020 11:10:44 +0000
-Message-ID: <102613.rc516588819@nixpkgs.nixlore.dev>
-In-Reply-To: <102613.patch.90835a3658ff@nixpkgs.nixlore.dev>
-References: <102613@nixpkgs.nixlore.dev> <102613.patch.90835a3658ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] munin: 2.0.64 -> 2.0.65
+Date: Tue, 03 Nov 2020 11:13:48 +0000
+Message-ID: <102612.r522395758@nixpkgs.nixlore.dev>
+In-Reply-To: <102612@nixpkgs.nixlore.dev>
+References: <102612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102613#discussion_r516588819
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102612#pullrequestreview-522395758
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -79,7 +79,7 @@ let
->        passthru = (oldAttrs.passthru or {})// {
->          pythonModule = python;
->          pythonPath = [ ]; # Deprecated, for compatibility.
-> -        requiredPythonModules = computeRequiredPythonModules drv.propagatedBuildInputs;
-> +        requiredPythonModules = computeRequiredPythonModules [ drv ] ++ drv.requiredPythonModules;
+Approved.
 
-need parenthesis
+LGTM
+
+Built and tested OK on `linux x64`
+
+Result of `nixpkgs-review pr 102612` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- munin
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
