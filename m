@@ -1,58 +1,44 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/40] python3Packages.cryptography: 3.1.1 -> 3.2 (security, CVE-2020-25659)
-Date: Tue, 03 Nov 2020 20:07:33 +0000
-Message-ID: <102662.patch.692ad4acfa87@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/40] openldap: add patch to fix unauthenticated nullptr dereference in slapd
+Date: Tue, 03 Nov 2020 20:07:34 +0000
+Message-ID: <102662.patch.9b02189990a0@nixpkgs.nixlore.dev>
 In-Reply-To: <102662@nixpkgs.nixlore.dev>
 References: <102662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102662/commits/692ad4acfa877b835f8d5f4d54d076ab3d4b0f5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102662/commits/9b02189990a0e3cc93bb610944453df052074758
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SECURITY ISSUE: Attempted to make RSA PKCS#1v1.5 decryption more
-constant time, to protect against Bleichenbacher vulnerabilities. Due to
-limitations imposed by our API, we cannot completely mitigate this
-vulnerability and a future release will contain a new API which is
-designed to be resilient to these for contexts where it is required.
-Credit to Hubert Kario for reporting the issue. CVE-2020-25659
+This vulnerability does not have a CVE yet.
 
-(cherry picked from commit 1083cdd279dc71b8aebb1e600fe9ad52d9e47b70)
+https://security-tracker.debian.org/tracker/TEMP-0000000-DD4835
+https://bugs.openldap.org/show_bug.cgi?id=9370
+(cherry picked from commit 307abd9eae0d02de7a517a309145d0d9f162706f)
 ---
- pkgs/development/python-modules/cryptography/default.nix | 4 ++--
- pkgs/development/python-modules/cryptography/vectors.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/openldap/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index 426f6af7aa61..b9d66203d8d7 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -22,11 +22,11 @@
- 
- buildPythonPackage rec {
-   pname = "cryptography";
--  version = "3.1.1"; # Also update the hash in vectors.nix
-+  version = "3.2"; # Also update the hash in vectors.nix
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0z81q4d1nangw3r0v5f41mfl4d9r04qnbayl5ll5v5jpcfhwd7wx";
-+    sha256 = "1afcw79yg4bvw4v4l6dvkhnphi3jzrdpq7s4900ikpyyz229ny74";
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index 7f9c2dbf3ee9..1304799f56c9 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -8,6 +8,16 @@ stdenv.mkDerivation rec {
+     sha256 = "0qmy2jkk6v9iqwrsdsn8s7lwzaplr01a2mgf21r6nl66lig7g47l";
    };
  
-   outputs = [ "out" "dev" ];
-diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
-index c7b244ff0417..90fbda940b38 100644
---- a/pkgs/development/python-modules/cryptography/vectors.nix
-+++ b/pkgs/development/python-modules/cryptography/vectors.nix
-@@ -7,7 +7,7 @@ buildPythonPackage rec {
++  patches = [
++    (fetchurl {
++      # Fix a null-ptr dereference for unauthenticated packet in slapd
++      # NO CVE yet
++      # https://bugs.openldap.org/show_bug.cgi?id=9370
++      url = "https://git.openldap.org/openldap/openldap/-/commit/4c774220a752bf8e3284984890dc0931fe73165d.patch";
++      sha256 = "1vkbb6szscnhch5zzf6iq104l3dkwd50rih8jk9y0s2vgyz76mil";
++    })
++  ];
++
+   # TODO: separate "out" and "bin"
+   outputs = [ "out" "dev" "man" "devdoc" ];
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1xp2j79c1y8qj4b97ygx451gzp8l4cp830hnvg3zw8j134bcaaam";
-+    sha256 = "1r4qzmm15mrmlblrmxxvqg3jfy3s5bbn9cfhd7fkpixvs3zhcpvq";
-   };
- 
-   # No tests included
