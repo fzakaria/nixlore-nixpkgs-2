@@ -1,35 +1,33 @@
-From: "Yury Bulka" <setthemfree@privacyrequired.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: mark as broken
-Date: Tue, 03 Nov 2020 13:29:22 +0000
-Message-ID: <102628.patch.e26e810f8658@nixpkgs.nixlore.dev>
-In-Reply-To: <102628@nixpkgs.nixlore.dev>
-References: <102628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tempo: init at 0.2.0
+Date: Tue, 03 Nov 2020 13:30:13 +0000
+Message-ID: <102629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102628/commits/e26e810f8658008d537c4469a15f3490ad29a27e
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102629
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NoScript is missing / broken; Highest Security Level doesn't disable
-JavaScript.
+###### Motivation for this change
+This adds a package for Grafana Labs' new tracing backend "Tempo".
+https://grafana.com/oss/tempo/
 
-See issue #83096 for more info.
+###### Things done
 
-(cherry picked from commit 968348bd188315597c94e40b19442b45b2da4ec5)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../networking/browsers/tor-browser-bundle-bin/default.nix       | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 70b11a642c94..c947727d2d6e 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -410,5 +410,6 @@ stdenv.mkDerivation rec {
-     # the compound is "libre" in a strict sense (some components place certain
-     # restrictions on redistribution), it's free enough for our purposes.
-     license = licenses.free;
-+    broken = true;
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/102629
+base-commit: 6c13df3fc0df9ad0c8f1006ee8ad417406eb2fb0
