@@ -1,101 +1,103 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/37] treewide: further convert propagatedBuildInputs to requiredPythonModules
-Date: Tue, 03 Nov 2020 11:05:42 +0000
-Message-ID: <102613.patch.1a9747c1d67b@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/37] fixup get rid of propagation altogether
+Date: Tue, 03 Nov 2020 11:05:43 +0000
+Message-ID: <102613.patch.7ddbdffd5985@nixpkgs.nixlore.dev>
 In-Reply-To: <102613@nixpkgs.nixlore.dev>
 References: <102613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102613/commits/1a9747c1d67b6fae316986eed7c48bf7e9927bd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102613/commits/7ddbdffd5985e61b8ca56202bff7c44963a49a50
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-tweak/default.nix                       | 2 +-
- .../python-modules/azure-synapse-artifacts/default.nix          | 2 +-
- pkgs/development/python-modules/genshi/default.nix              | 2 +-
- pkgs/development/python-modules/pandas-datareader/default.nix   | 2 +-
- pkgs/development/python-modules/pyserial-asyncio/default.nix    | 2 +-
- pkgs/development/python-modules/pytest-timeout/default.nix      | 2 +-
- 6 files changed, 6 insertions(+), 6 deletions(-)
+ .../interpreters/python/default.nix           |  2 +-
+ .../python/mk-python-derivation.nix           | 22 ++++++++++++++++---
+ pkgs/top-level/python-packages.nix            |  4 +++-
+ 3 files changed, 23 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-tweak/default.nix b/pkgs/desktops/mate/mate-tweak/default.nix
-index 9609d832f6b1..ccfc2213eb96 100644
---- a/pkgs/desktops/mate/mate-tweak/default.nix
-+++ b/pkgs/desktops/mate/mate-tweak/default.nix
-@@ -41,7 +41,7 @@ python3Packages.buildPythonApplication rec {
-     mate.mate-session-manager
-   ];
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index c27a89d549c2..a7d30d020de5 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -18,7 +18,7 @@ with pkgs;
+     , self
+     }: let
+       pythonPackages = callPackage ../../../top-level/python-packages.nix {
+-        python = self;
++        python_ = self;
+         overrides = packageOverrides;
+       };
+     in rec {
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index f9857065c666..32597f604925 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -113,6 +113,8 @@ let
+   # Propagating Python modules is in principle fine, it is however unlikely one
+   # would actually want to do that.
+   # This is to be released in nixos-21.03 and should thus be removed in nixos-21.09.
++  drvName = drv: drv.pname or (builtins.parseDrvName drv.name).name;
++
+   partitionedPropagatedInputs = lib.lists.partition (x: lib.hasAttr "pythonModule" x) (lib.filter (x: x != null) propagatedBuildInputs);
+   propagatedPythonInputs = if lib.length partitionedPropagatedInputs.right > 0
+     then
+@@ -121,9 +123,9 @@ let
+         
+         Your code may need to look like:
  
--  propagatedBuildInputs = with python3Packages; [
-+  requiredPythonModules = with python3Packages; [
-     distro
-     pygobject3
-     psutil
-diff --git a/pkgs/development/python-modules/azure-synapse-artifacts/default.nix b/pkgs/development/python-modules/azure-synapse-artifacts/default.nix
-index 85ec70f704c7..10dd0250c0d0 100644
---- a/pkgs/development/python-modules/azure-synapse-artifacts/default.nix
-+++ b/pkgs/development/python-modules/azure-synapse-artifacts/default.nix
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-     sha256 = "0p43zmw96fh3wp75phf3fcqdfb36adqvxfc945yfda6fi555nw1a";
-   };
+-          requiredPythonModules = [ ${lib.concatMapStringsSep " " (drv: drv.pname or drv.name) partitionedPropagatedInputs.right} ];
++          requiredPythonModules = [ ${lib.concatMapStringsSep " " drvName partitionedPropagatedInputs.right} ];
  
--  propagatedBuildInputs = [
-+  requiredPythonModules = [
-     azure-common
-     azure-core
-     msrest
-diff --git a/pkgs/development/python-modules/genshi/default.nix b/pkgs/development/python-modules/genshi/default.nix
-index a0033eb658b1..62c838990f1e 100644
---- a/pkgs/development/python-modules/genshi/default.nix
-+++ b/pkgs/development/python-modules/genshi/default.nix
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   # FAIL: test_sanitize_remove_src_javascript (genshi.filters.tests.html.HTMLSanitizerTestCase)
-   doCheck = false;
+-          propagatedBuildInputs = [ ${lib.concatMapStringsSep " " (drv: drv.pname or drv.name) partitionedPropagatedInputs.wrong} ];
++          propagatedBuildInputs = [ ${lib.concatMapStringsSep " " drvName partitionedPropagatedInputs.wrong} ];
  
--  propagatedBuildInputs = [
-+  requiredPythonModules = [
-     setuptools six
-   ];
+         Note the exact attribute names may be incorrect. Not resolving this issue may result in incorrect wrappers.
  
-diff --git a/pkgs/development/python-modules/pandas-datareader/default.nix b/pkgs/development/python-modules/pandas-datareader/default.nix
-index 92adfb9d3f16..fcf1306dc3c7 100644
---- a/pkgs/development/python-modules/pandas-datareader/default.nix
-+++ b/pkgs/development/python-modules/pandas-datareader/default.nix
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-   doCheck = false;
-   pythonImportsCheck = [ "pandas_datareader" ];
+@@ -133,7 +135,21 @@ let
+       [ ];
+   propagatedDerivationInputs = partitionedPropagatedInputs.wrong;
  
--  propagatedBuildInputs = [ pandas lxml requests ];
-+  requiredPythonModules = [ pandas lxml requests ];
+-  requiredPythonModules_ = computeRequiredPythonModules (requiredPythonModules ++ propagatedPythonInputs);
++  # Warn in case a non-Python dependency is in `requiredPythonModules`.
++  # Such warning could be moved into the function `computeRequiredPythonModules`, however, there is no way then to indicate
++  # where the trace is generated.
++  partitionedRequiredPythonModules = lib.lists.partition (x: lib.hasAttr "pythonModule" x) (lib.filter (x: x != null) requiredPythonModules);
++  requiredPythonModulesChecked =  if lib.length partitionedRequiredPythonModules.wrong > 0
++    then let
++      list = ''[ ${lib.concatMapStringsSep " " drvName partitionedRequiredPythonModules.wrong} ]'';
++      in lib.warn ''
++        ${name}: Non-Python packages are in `requiredPythonModules`: ${list}
++        These are likely meant to be in `buildInputs`. If their executables need to be included in wrappers, set `makeWrapperArgs=["--prefix PATH : ''${lib.makeBinPath ${list} }";`.
++      '' partitionedRequiredPythonModules.right
++    else
++      partitionedRequiredPythonModules.right;
++
++  requiredPythonModules_ = computeRequiredPythonModules (requiredPythonModulesChecked ++ propagatedPythonInputs);
  
-   meta = with stdenv.lib; {
-     description = "Up to date remote data access for pandas, works for multiple versions of pandas";
-diff --git a/pkgs/development/python-modules/pyserial-asyncio/default.nix b/pkgs/development/python-modules/pyserial-asyncio/default.nix
-index cf90275cd19c..61868d29a3aa 100644
---- a/pkgs/development/python-modules/pyserial-asyncio/default.nix
-+++ b/pkgs/development/python-modules/pyserial-asyncio/default.nix
-@@ -12,7 +12,7 @@ buildPythonPackage rec {
-     sha256 = "1vlsb0d03krxlj7vpvyhpinnyxyy8s3lk5rs8ba2932dhyl7f1n4";
-   };
+   self = toPythonModule (stdenv.mkDerivation ((builtins.removeAttrs attrs [
+     "disabled" "checkPhase" "checkInputs" "doCheck" "doInstallCheck" "dontWrapPythonPrograms" "catchConflicts" "format" "requiredPythonModules"
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 02062b1a7c11..94b13aae0a3a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8,7 +8,7 @@
  
--  propagatedBuildInputs = [ pyserial ];
-+  requiredPythonModules = [ pyserial ];
+ { pkgs
+ , stdenv
+-, python
++, python_
+ , overrides ? (self: super: {})
+ }:
  
-   meta = with stdenv.lib; {
-     description = "asyncio extension package for pyserial";
-diff --git a/pkgs/development/python-modules/pytest-timeout/default.nix b/pkgs/development/python-modules/pytest-timeout/default.nix
-index 6bf3483d40f9..d2a076bf97ec 100644
---- a/pkgs/development/python-modules/pytest-timeout/default.nix
-+++ b/pkgs/development/python-modules/pytest-timeout/default.nix
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     sha256 = "0xnsigs0kmpq1za0d4i522sp3f71x5bgpdh3ski0rs74yqy13cr0";
-   };
+@@ -18,6 +18,8 @@ let
+   packages = ( self:
  
--  propagatedBuildInputs = [ pytest ];
-+  requiredPythonModules = [ pytest ];
+ let
++  python = toPythonModule python_;
++
+   inherit (python.passthru) isPy27 isPy35 isPy36 isPy37 isPy38 isPy39 isPy3k isPyPy pythonAtLeast pythonOlder;
  
-   checkInputs = [ pytestCheckHook pexpect pytestcov ];
- 
+   callPackage = pkgs.newScope self;
