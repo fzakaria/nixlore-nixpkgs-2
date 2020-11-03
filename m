@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/resolved: fix systemd-resolve user group assignment
-Date: Tue, 03 Nov 2020 06:00:48 +0000
-Message-ID: <91727.c720921426@nixpkgs.nixlore.dev>
-In-Reply-To: <91727@nixpkgs.nixlore.dev>
-References: <91727@nixpkgs.nixlore.dev>
+Subject: Re: Too many old Julia versions, 1.5 is not packaged, and all versions fail in tests
+Date: Tue, 03 Nov 2020 07:20:15 +0000
+Message-ID: <91930.c720948494@nixpkgs.nixlore.dev>
+In-Reply-To: <91930@nixpkgs.nixlore.dev>
+References: <91930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91727#issuecomment-720921426
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91930#issuecomment-720948494
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Guix has a Julia package and it works quite well. Perhaps some ideas can be borrowed from there: [git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/julia.scm](https://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/julia.scm)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/356
+I tried to copy their expressions in https://github.com/NixOS/nixpkgs/pull/98043 and it doesn't work yet, but there's also another seemingly working attempt by @cstich at https://github.com/NixOS/nixpkgs/pull/101933 .
