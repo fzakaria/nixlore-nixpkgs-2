@@ -1,19 +1,27 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: 1.10.3 -> 1.12.2
-Date: Tue, 03 Nov 2020 01:20:23 +0000
-Message-ID: <102181.c720825058@nixpkgs.nixlore.dev>
-In-Reply-To: <102181@nixpkgs.nixlore.dev>
-References: <102181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flameshot: 0.8.4 -> 0.8.5
+Date: Tue, 03 Nov 2020 01:21:55 +0000
+Message-ID: <102335.r522140469@nixpkgs.nixlore.dev>
+In-Reply-To: <102335@nixpkgs.nixlore.dev>
+References: <102335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102181#issuecomment-720825058
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102335#pullrequestreview-522140469
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fix issue which caused wrangler publish to nuke sites
+Approved.
 
-https://github.com/cloudflare/wrangler/releases/tag/v1.12.2
+LGTM
 
-updated to 1.12.2
+Built and tested OK on i3wm
+
+Result of `nixpkgs-review pr 102335` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- flameshot
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
