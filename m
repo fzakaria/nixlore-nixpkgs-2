@@ -1,15 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/initrd-network-ssh: fix test
-Date: Tue, 03 Nov 2020 10:31:03 +0000
-Message-ID: <102530.c721032696@nixpkgs.nixlore.dev>
-In-Reply-To: <102530@nixpkgs.nixlore.dev>
-References: <102530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-20.09] Add ghc8102BinaryMinimal to stay within hydra limits on aarch64
+Date: Tue, 03 Nov 2020 10:32:53 +0000
+Message-ID: <102504.c721033606@nixpkgs.nixlore.dev>
+In-Reply-To: <102504@nixpkgs.nixlore.dev>
+References: <102504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102530#issuecomment-721032696
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102504#issuecomment-721033606
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy what do you think? :)
+I'm happy to add the forward port there, but I don't think we should delay this PR for it.
