@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nsd: 4.3.2 -> 4.3.3
-Date: Tue, 03 Nov 2020 11:57:57 +0000
-Message-ID: <102617.patch.e763a9fd703c@nixpkgs.nixlore.dev>
-In-Reply-To: <102617@nixpkgs.nixlore.dev>
-References: <102617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] terraform-providers.*: update
+Date: Tue, 03 Nov 2020 12:01:02 +0000
+Message-ID: <102618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102617/commits/e763a9fd703cddebb62e275d7620879957e5d91a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102618
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/nsd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This bumps some terraform providers. I had to move the `hcloud` provider into a separate derivation, as it removed the `vendor` folder, and `vendorSha256` needs to be set (like others).
 
-diff --git a/pkgs/servers/dns/nsd/default.nix b/pkgs/servers/dns/nsd/default.nix
-index 2dfdf108c4fa..35f76943e14c 100644
---- a/pkgs/servers/dns/nsd/default.nix
-+++ b/pkgs/servers/dns/nsd/default.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nsd";
--  version = "4.3.2";
-+  version = "4.3.3";
- 
-   src = fetchurl {
-     url = "https://www.nlnetlabs.nl/downloads/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "0ac3mbn5z4nc18782m9aswdpi2m9f4665vidw0ciyigdh0pywp2v";
-+    sha256 = "0lgdiqnkfvy245h6kkiqic586qjwmg51lsfs86vlc0kwjwddiijz";
-   };
- 
-   prePatch = ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102618
+base-commit: a3c92172a7a301a1adc9e7247ff79b218dfcd773
