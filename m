@@ -1,19 +1,34 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun: 0.15 -> 0.15.1
-Date: Tue, 03 Nov 2020 16:51:21 +0000
-Message-ID: <102640.r522692955@nixpkgs.nixlore.dev>
-In-Reply-To: <102640@nixpkgs.nixlore.dev>
-References: <102640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] SBT: Add test, update script, 1.4.0 -> 1.4.2
+Date: Tue, 03 Nov 2020 16:53:14 +0000
+Message-ID: <102642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102640#pullrequestreview-522692955
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102642
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+- Update
+- Update script
+- Test
 
-LGTM :tiger:
+###### Things done
 
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+- [X]  Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102642
+base-commit: 0aaf9d61432d6fae51a8164bbb9fe97bd636441f
