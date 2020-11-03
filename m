@@ -1,15 +1,15 @@
-From: "eraserhd" <eraserhd@users.noreply.github.com>
+From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakoune-unwrapped: 2020.08.04 -> 2020.09.01
-Date: Mon, 02 Nov 2020 14:40:02 +0000
-Message-ID: <97180.closed.1604328002@nixpkgs.nixlore.dev>
-In-Reply-To: <97180@nixpkgs.nixlore.dev>
-References: <97180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix compiling and linking the php plugin in uwsgi
+Date: Tue, 03 Nov 2020 19:21:16 +0000
+Message-ID: <97536.c721327217@nixpkgs.nixlore.dev>
+In-Reply-To: <97536@nixpkgs.nixlore.dev>
+References: <97536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97180
-X-GitHub-Login: eraserhd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97536#issuecomment-721327217
+X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hmmm, I tested this on my server and all my web pages are blank. Could these changes have caused it?
