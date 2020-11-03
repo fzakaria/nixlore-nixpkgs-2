@@ -1,21 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode.fhs: add buildFHSUserEnv wrapped version
-Date: Tue, 03 Nov 2020 22:19:17 +0000
-Message-ID: <99968.c721403790@nixpkgs.nixlore.dev>
-In-Reply-To: <99968@nixpkgs.nixlore.dev>
-References: <99968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvm{8,11}-ce: init at 20.2.0
+Date: Tue, 03 Nov 2020 23:01:26 +0000
+Message-ID: <99631.c721418996@nixpkgs.nixlore.dev>
+In-Reply-To: <99631@nixpkgs.nixlore.dev>
+References: <99631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99968#issuecomment-721403790
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99631#issuecomment-721418996
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But I'm really not very qualified to comment on this :)
+**Reminder: Please review!**
 
-Well, it's still nice to get feedback, in case you're going down the wrong path. Thanks for your input.
-
-The FHS "regressions" are more around creating kernel namespaces, which makes it feel like you're developing on "someone else's machine" rather than your own.
-
-I think I will use the `vscode.fhs` path for now, and then when we are "stable enough" maybe switch it.
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
