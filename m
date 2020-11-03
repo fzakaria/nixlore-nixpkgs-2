@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] credstash: fix nativeBuildInputs
-Date: Tue, 03 Nov 2020 15:00:39 +0000
-Message-ID: <92561.c721181056@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2020 18:53:48 +0000
+Message-ID: <92561.r522788164@nixpkgs.nixlore.dev>
 In-Reply-To: <92561@nixpkgs.nixlore.dev>
 References: <92561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92561#issuecomment-721181056
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92561#pullrequestreview-522788164
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/357
+LGTM
+
+Result of nixpkgs-review pr 92561 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- credstash (python38Packages.credstash)
+- python27Packages.credstash
+- python37Packages.credstash
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
