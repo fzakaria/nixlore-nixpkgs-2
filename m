@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.kaitaistruct: 0.8 -> 0.9
-Date: Tue, 03 Nov 2020 16:54:25 +0000
-Message-ID: <102446.r522695638@nixpkgs.nixlore.dev>
-In-Reply-To: <102446@nixpkgs.nixlore.dev>
-References: <102446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i2c-tools: 4.1 -> 4.2
+Date: Tue, 03 Nov 2020 16:56:03 +0000
+Message-ID: <102460.r522697531@nixpkgs.nixlore.dev>
+In-Reply-To: <102460@nixpkgs.nixlore.dev>
+References: <102460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102446#pullrequestreview-522695638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102460#pullrequestreview-522697531
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,16 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 102446 [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+Result of nixpkgs-review pr 102460 [1](https://github.com/Mic92/nixpkgs-review)  9 packages built:
 
-- mitmproxy (python38Packages.mitmproxy)
-- python27Packages.kaitaistruct
-- python37Packages.kaitaistruct
-- python37Packages.mitmproxy
-- python38Packages.kaitaistruct
+- clight
+- clightd
+- ddcui
+- ddcutil
+- enlightenment.enlightenment
+- i2c-tools
+- plasma5.powerdevil (libsForQt5.powerdevil)
+- libsForQt512.powerdevil
+- libsForQt514.powerdevil
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
