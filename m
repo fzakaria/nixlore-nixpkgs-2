@@ -1,28 +1,15 @@
-From: "srid" <srid@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Blanket GNOME app
-Date: Tue, 03 Nov 2020 18:50:35 +0000
-Message-ID: <102650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc8102BinaryMinimal: init
+Date: Tue, 03 Nov 2020 18:55:07 +0000
+Message-ID: <102614.merged.1604429707@nixpkgs.nixlore.dev>
+In-Reply-To: <102614@nixpkgs.nixlore.dev>
+References: <102614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102650
-X-GitHub-Login: srid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102614
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-> Blanket is a new desktop app for Linux designed solely for the purpose of playing background noises like nature sounds (e.g., rain, storm), indistinct ambient noise (e.g., coffee shop), as well as white noise and pink noise. Nothing more, nothing less.
-
-https://www.reddit.com/r/gnome/comments/jn7ldo/cool_gnomeish_app_i_found_on_flathub_blanket/
-
-![image](https://user-images.githubusercontent.com/3998/98028042-86b53d00-1ddb-11eb-95be-681eacb056e5.png)
-
-**Metadata**
-
-* homepage URL: https://github.com/rafaelmardojai/blanket/
-* source URL: https://github.com/rafaelmardojai/blanket/
-* license: gpl3
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/102650
+Merged into staging-next as a31fd3cb7fd07dab0e84860c687a3fda5d0df083.
