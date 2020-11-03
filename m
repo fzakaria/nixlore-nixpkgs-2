@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "groodt" <groodt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libimagequant: 2.12.6 -> 2.13.0
-Date: Tue, 03 Nov 2020 02:00:00 +0000
-Message-ID: <102564.c720865211@nixpkgs.nixlore.dev>
-In-Reply-To: <102564@nixpkgs.nixlore.dev>
-References: <102564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubeseal: 0.12.6 -> 0.13.1
+Date: Tue, 03 Nov 2020 02:05:48 +0000
+Message-ID: <102560.r522151234@nixpkgs.nixlore.dev>
+In-Reply-To: <102560@nixpkgs.nixlore.dev>
+References: <102560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102564#issuecomment-720865211
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102560#pullrequestreview-522151234
+X-GitHub-Login: groodt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2Packages.pillow python3Packages.pillow
+Approved.
+
+LGTM
+
+Reviewed-by: groodt <groodt@users.noreply.github.com>
