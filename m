@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xautoclick: 0.31 -> 0.34
-Date: Tue, 03 Nov 2020 10:05:45 +0000
-Message-ID: <102544.c721020449@nixpkgs.nixlore.dev>
-In-Reply-To: <102544@nixpkgs.nixlore.dev>
-References: <102544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flvtool2: remove (broken since 2018)
+Date: Tue, 03 Nov 2020 10:05:46 +0000
+Message-ID: <102412.c721020466@nixpkgs.nixlore.dev>
+In-Reply-To: <102412@nixpkgs.nixlore.dev>
+References: <102412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102544#issuecomment-721020449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102412#issuecomment-721020466
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
