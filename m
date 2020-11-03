@@ -1,48 +1,99 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: mutually exclusive services; application to acme
-Date: Tue, 03 Nov 2020 19:29:57 +0000
-Message-ID: <102387.c721331205@nixpkgs.nixlore.dev>
-In-Reply-To: <102387@nixpkgs.nixlore.dev>
-References: <102387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] retroarch: fix build on Darwin
+Date: Tue, 03 Nov 2020 19:48:23 +0000
+Message-ID: <102230.c721340091@nixpkgs.nixlore.dev>
+In-Reply-To: <102230@nixpkgs.nixlore.dev>
+References: <102230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102387#issuecomment-721331205
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102230#issuecomment-721340091
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This seems to me to overlap somewhat with the Conflicts= relationship? It certainly feels awkward… :/
+Result of `nixpkgs-review pr 102230` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-It is different from Conflict in a way similar to how Wants is different from After.
-The manpage reads:
+  6 packages marked as broken and skipped:
 
->        Conflicts=
-           A space-separated list of unit names. Configures negative requirement dependencies. If a unit has a Conflicts= setting on another unit, starting the former will stop the latter and
-           vice versa.
-           Note that this setting does not imply an ordering dependency, similarly to the Wants= and Requires= dependencies described above. This means that to ensure that the conflicting unit
-           is stopped before the other unit is started, an After= or Before= dependency must be declared. It doesn't matter which of the two ordering dependencies is used, because stop jobs
-           are always ordered before start jobs, see the discussion in Before=/After= below.
-           If unit A that conflicts with unit B is scheduled to be started at the same time as B, the transaction will either fail (in case both are required parts of the transaction) or be
-           modified to be fixed (in case one or both jobs are not a required part of the transaction). In the latter case, the job that is not required will be removed, or in case both are not
-           required, the unit that conflicts will be started and the unit that is conflicted is stopped.
+- libretro.beetle-psx-hw
+- libretro.citra
+- libretro.fbalpha2012
+- libretro.fbneo
+- libretro.mupen64plus
+- libretro.picodrive
 
+  1 package failed to build:
 
+- libretro.mame
 
+  66 packages built:
 
-You cannot start conflicting services at the same time, whereas you can start services in the same mutex, they will just be queued and actually started one at a time. This is what the nixos test tests.
+- libretro.atari800
+- libretro.beetle-gba
+- libretro.beetle-lynx
+- libretro.beetle-ngp
+- libretro.beetle-pce-fast
+- libretro.beetle-pcfx
+- libretro.beetle-psx
+- libretro.beetle-snes
+- libretro.beetle-supergrafx
+- libretro.beetle-vb
+- libretro.beetle-wswan
+- libretro.bluemsx
+- libretro.bsnes-mercury
+- libretro.desmume
+- libretro.desmume2015
+- libretro.dolphin
+- libretro.dosbox
+- libretro.eightyone
+- libretro.fceumm
+- libretro.fmsx
+- libretro.freeintv
+- libretro.gambatte
+- libretro.genesis-plus-gx
+- libretro.gpsp
+- libretro.gw
+- libretro.handy
+- libretro.hatari
+- libretro.mame2000
+- libretro.mame2003
+- libretro.mame2003-plus
+- libretro.mame2010
+- libretro.mame2015
+- libretro.mame2016
+- libretro.mesen
+- libretro.meteor
+- libretro.mgba
+- libretro.neocd
+- libretro.nestopia
+- libretro.np2kai
+- libretro.o2em
+- libretro.opera
+- libretro.parallel-n64
+- libretro.pcsx_rearmed
+- libretro.play
+- libretro.ppsspp
+- libretro.prboom
+- libretro.prosystem
+- libretro.quicknes
+- libretro.sameboy
+- libretro.scummvm
+- libretro.smsplus-gx
+- libretro.snes9x
+- libretro.snes9x2002
+- libretro.snes9x2005
+- libretro.snes9x2010
+- libretro.stella
+- libretro.stella2014
+- libretro.tgbdual
+- libretro.tic80
+- libretro.vba-m
+- libretro.vba-next
+- libretro.vecx
+- libretro.virtualjaguar
+- libretro.yabause
+- retroarch
+- retroarchBare
 
------
-
-> RandomizedDelaySec= in the relevant .timer files set to a big value might also help you.
-
-It does not help if it is really true that lego corrupts its state when two renewal are started at the same time. Especially because nixos-rebuild tends to start them all at the same time.
-
-
-----
-
-
-
-> Doesn't this seem like a shortcoming of upstream systemd if the software can't do this? The NixOS community has had success in the recent past asking upstream for features.
-
-This is a valid point. Personally I'm not interested in doing this work, but if it is estimated that this is the better way to go, I'll close this.
+https://termbin.com/ly8a
