@@ -1,24 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Add md4c, pymd4c and mdpo packages
-Date: Tue, 03 Nov 2020 22:03:22 +0000
-Message-ID: <102668.rc516981854@nixpkgs.nixlore.dev>
-In-Reply-To: <102668.patch.4f983e41c692@nixpkgs.nixlore.dev>
-References: <102668@nixpkgs.nixlore.dev> <102668.patch.4f983e41c692@nixpkgs.nixlore.dev>
+Date: Tue, 03 Nov 2020 22:03:36 +0000
+Message-ID: <102668.rc516981956@nixpkgs.nixlore.dev>
+In-Reply-To: <102668.patch.ac8750731400@nixpkgs.nixlore.dev>
+References: <102668@nixpkgs.nixlore.dev> <102668.patch.ac8750731400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102668#discussion_r516981854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102668#discussion_r516981956
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -2733,6 +2733,10 @@
->        fingerprint = "67FE 98F2 8C44 CF22 1828  E12F D57E FA62 5C9A 925F";
->      }];
->    };
-> +  euandreh = {
-> +    name = "EuAndreh";
-> +    email = "eu@euandre.org";
+> diff --git a/pkgs/development/libraries/md4c/default.nix b/pkgs/development/libraries/md4c/default.nix
+> @@ -0,0 +1,23 @@
+> +{ stdenv
+> +, fetchFromGitHub
+> +, cmake
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "md4c";
+> +  version = "release-0.4.6";
 
-please add github (name) and githubId
+nit
+```suggestion
+  version = "release-0.4.6";
+
+```
