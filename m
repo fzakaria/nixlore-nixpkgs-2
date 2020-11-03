@@ -1,15 +1,17 @@
-From: "pkern" <pkern@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden_rs: 1.16.3 -> 1.17.0
-Date: Tue, 03 Nov 2020 11:21:20 +0000
-Message-ID: <100864.c721056796@nixpkgs.nixlore.dev>
-In-Reply-To: <100864@nixpkgs.nixlore.dev>
-References: <100864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_zen: 5.8.13 -> 5.9.3
+Date: Tue, 03 Nov 2020 13:44:20 +0000
+Message-ID: <100645.r522506389@nixpkgs.nixlore.dev>
+In-Reply-To: <100645@nixpkgs.nixlore.dev>
+References: <100645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100864#issuecomment-721056796
-X-GitHub-Login: pkern
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100645#pullrequestreview-522506389
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It also keeps logging me out in the FF extension, so I had to update locally which worked as-is.
+Approved.
+
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
