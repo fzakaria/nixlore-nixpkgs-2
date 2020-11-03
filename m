@@ -1,19 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsidplayfp: 2.0.4 -> 2.0.5
-Date: Tue, 03 Nov 2020 23:22:30 +0000
-Message-ID: <102589.c721426225@nixpkgs.nixlore.dev>
-In-Reply-To: <102589@nixpkgs.nixlore.dev>
-References: <102589@nixpkgs.nixlore.dev>
+Subject: Re: [20.09, regression] LUKS2 password not accepted on boot
+Date: Tue, 03 Nov 2020 23:23:45 +0000
+Message-ID: <102665.c721426643@nixpkgs.nixlore.dev>
+In-Reply-To: <102665@nixpkgs.nixlore.dev>
+References: <102665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102589#issuecomment-721426225
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102665#issuecomment-721426643
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102589` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- libsidplayfp
+Solved! I had
+```
+boot.initrd.luks.devices.enc-pv-disk.allowDiscards = true;
+```
+in my config.
+Maybe related to this:
+https://cdn.kernel.org/pub/linux/utils/cryptsetup/v2.3/v2.3.2-ReleaseNotes
+> ... this option cannot be used for LUKS2 authenticated encryption (that uses dm-integrity for storing additional per-sector metadata).
+At least there was a waning about DISCARD/TRIM not being usable after entering the password, thou I didn't relate this to the issue at first.
