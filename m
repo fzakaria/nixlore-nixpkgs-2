@@ -1,40 +1,35 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/40] shadow: 4.8 -> 4.8.1
-Date: Tue, 03 Nov 2020 20:08:02 +0000
-Message-ID: <102662.patch.ad287284cabb@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/40] thunderbird: set build timeout at eight hours
+Date: Tue, 03 Nov 2020 20:08:03 +0000
+Message-ID: <102662.patch.1733d517a931@nixpkgs.nixlore.dev>
 In-Reply-To: <102662@nixpkgs.nixlore.dev>
 References: <102662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102662/commits/ad287284cabb6190a8b82798a2d4ccc78a393f77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102662/commits/1733d517a931f133cc291a0bde117ab6b199036c
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nvd.nist.gov/vuln/detail/CVE-2019-19882
-(cherry picked from commit 17d4902614c6e097f208be0f7cff8bc5a4af23e1)
----
- pkgs/os-specific/linux/shadow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This matches a similar change made to Firefox in #96767.
+A lot of code is shared between Firefox and Thunderbird
+so it makes sense to increase timeouts for Thunderbird
+as well.
 
-diff --git a/pkgs/os-specific/linux/shadow/default.nix b/pkgs/os-specific/linux/shadow/default.nix
-index fbcecf05f188..7399ac90586c 100644
---- a/pkgs/os-specific/linux/shadow/default.nix
-+++ b/pkgs/os-specific/linux/shadow/default.nix
-@@ -19,13 +19,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "shadow";
--  version = "4.8";
-+  version = "4.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "shadow-maint";
-     repo = "shadow";
-     rev = version;
--    sha256 = "05a636dqxip09l5jjrrs30lvwq6xkhjrdgjbbj3bg6b6z7hc67qk";
-+    sha256 = "13407r6qwss00504qy740jghb2dzd561la7dhp47rg8w3g8jarpn";
+(cherry picked from commit 4897591ab17f05754e8ab94e5a35396c30c84fbe)
+---
+ pkgs/applications/networking/mailreaders/thunderbird/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+index 7494c1138058..d284ca140902 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+@@ -332,5 +332,6 @@ stdenv.mkDerivation rec {
+     ];
+     platforms = platforms.linux;
+     license = licenses.mpl20;
++    timeout = 28800; # eight hours
    };
- 
-   buildInputs = stdenv.lib.optional (pam != null && stdenv.isLinux) pam;
+ }
