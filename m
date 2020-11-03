@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gpg path of pinentry listed by nixos is not installed ...
-Date: Tue, 03 Nov 2020 20:34:22 +0000
-Message-ID: <97861.c721360541@nixpkgs.nixlore.dev>
-In-Reply-To: <97861@nixpkgs.nixlore.dev>
-References: <97861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-iscsi: install systemd files
+Date: Tue, 03 Nov 2020 23:04:30 +0000
+Message-ID: <97793.c721420103@nixpkgs.nixlore.dev>
+In-Reply-To: <97793@nixpkgs.nixlore.dev>
+References: <97793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97861#issuecomment-721360541
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97793#issuecomment-721420103
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/yubikey-smartcard-challenge-mode-usable-on-remote-ssh/8936/20
+I don't have merge rights. @zimbatm, could you please have a look? We interacted before on some other PR.
