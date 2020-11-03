@@ -1,15 +1,17 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: enable homed
-Date: Mon, 02 Nov 2020 20:50:52 +0000
-Message-ID: <98299.c720717118@nixpkgs.nixlore.dev>
-In-Reply-To: <98299@nixpkgs.nixlore.dev>
-References: <98299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add kdeapps
+Date: Tue, 03 Nov 2020 10:05:46 +0000
+Message-ID: <98212.c721020456@nixpkgs.nixlore.dev>
+In-Reply-To: <98212@nixpkgs.nixlore.dev>
+References: <98212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98299#issuecomment-720717118
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98212#issuecomment-721020456
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will try to rebase and recheck tomorrow
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/272
