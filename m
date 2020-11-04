@@ -1,36 +1,40 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "Red Davies" <red@infect.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] ant: 1.10.8 -> 1.10.9
-Date: Wed, 04 Nov 2020 23:02:25 +0000
-Message-ID: <102835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ant: 1.10.8 -> 1.10.9
+Date: Wed, 04 Nov 2020 23:02:26 +0000
+Message-ID: <102835.patch.03afb254f21f@nixpkgs.nixlore.dev>
+In-Reply-To: <102835@nixpkgs.nixlore.dev>
+References: <102835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102835/commits/03afb254f21f0ef0d527aef4fc7661cf5a86eb2b
 X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Addresses #101143 - CVE-2020-11979
-
-See also #102827 for PR for master.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 9d1977e45ecbafe85a8fec2768a071f9ef5222dc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102835
-base-commit: a6a3a368dda12910ab8948361fda319fb5278ab7
+ pkgs/development/tools/build-managers/apache-ant/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/apache-ant/default.nix b/pkgs/development/tools/build-managers/apache-ant/default.nix
+index b0411090fbe5..caa9bc3b9eb7 100644
+--- a/pkgs/development/tools/build-managers/apache-ant/default.nix
++++ b/pkgs/development/tools/build-managers/apache-ant/default.nix
+@@ -1,6 +1,6 @@
+ { fetchurl, stdenv, coreutils, makeWrapper }:
+ 
+-let version = "1.10.8"; in
++let version = "1.10.9"; in
+ 
+ stdenv.mkDerivation {
+   pname = "ant";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "mirror://apache/ant/binaries/apache-ant-${version}-bin.tar.bz2";
+-    sha256 = "0zh94csb2hl6ir2ccn18ps506mjgh3mffnrb8wpsmp1x5fcykha5";
++    sha256 = "1ab8ybczvk12501dnj450a3d4v43ca0pjhk33s175hax46s58z47";
+   };
+ 
+   contrib = fetchurl {
