@@ -1,38 +1,39 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] kdeconnect: Use Qt 5.12
-Date: Wed, 04 Nov 2020 23:07:40 +0000
-Message-ID: <102837.patch.7b8c86ed16c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] kdeconnect: 20.08.1 -> 20.08.2
+Date: Wed, 04 Nov 2020 23:07:41 +0000
+Message-ID: <102837.patch.7de510989df3@nixpkgs.nixlore.dev>
 In-Reply-To: <102837@nixpkgs.nixlore.dev>
 References: <102837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/7b8c86ed16c4970faec7c2fc269c6769e914ecbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/7de510989df3cccecf6ae436f870965e73deaed0
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #99951.
+Fixes an invalid MIME type.
 
-  $ kdeconnect-app
-  Cannot mix incompatible Qt library (5.12.7) with this library (5.15.0)
-  Aborted (core dumped)
-
-(cherry picked from commit fa08ce096ef911f18b7a222f7e2389ecad1bc392)
+(cherry picked from commit 42bf61811b1e78d4bba2c644c38c50e756234ce3)
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/misc/kdeconnect/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 05b0deef75cd..1e1e2304c777 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21435,7 +21435,7 @@ in
+diff --git a/pkgs/applications/misc/kdeconnect/default.nix b/pkgs/applications/misc/kdeconnect/default.nix
+index 31e919e37706..d042f011bb78 100644
+--- a/pkgs/applications/misc/kdeconnect/default.nix
++++ b/pkgs/applications/misc/kdeconnect/default.nix
+@@ -28,11 +28,11 @@
  
-   k4dirstat = libsForQt5.callPackage ../applications/misc/k4dirstat { };
+ mkDerivation rec {
+   pname = "kdeconnect";
+-  version = "20.08.1";
++  version = "20.08.2";
  
--  kdeconnect = libsForQt5.callPackage ../applications/misc/kdeconnect { };
-+  kdeconnect = libsForQt512.callPackage ../applications/misc/kdeconnect { };
+   src = fetchurl {
+     url = "https://download.kde.org/stable/release-service/${version}/src/${pname}-kde-${version}.tar.xz";
+-    sha256 = "0s76djgpx08jfmh99c7kx18mnr3w7bv4hdra120nicq89mmy7gwf";
++    sha256 = "0rzfnkgkv759d4pa16qk0sw87wqzwgkd99yzrzfy2zcq423f6hvd";
+   };
  
-   inherit (kdeFrameworks) kdesu;
- 
+   patches = [
