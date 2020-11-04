@@ -1,33 +1,68 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miniscript: init at unstable-20201104
-Date: Wed, 04 Nov 2020 16:17:02 +0000
-Message-ID: <102808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miniscript: init at unstable-2020-11-04
+Date: Wed, 04 Nov 2020 16:17:03 +0000
+Message-ID: <102808.patch.c52b54f2a598@nixpkgs.nixlore.dev>
+In-Reply-To: <102808@nixpkgs.nixlore.dev>
+References: <102808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102808/commits/c52b54f2a5984d8f007f7b914c6d2d091a67f4e6
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Miniscript is a tool to compile and work with the miniscript Bitcoin policy language.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102808
-base-commit: 0aaf9d61432d6fae51a8164bbb9fe97bd636441f
+ .../blockchains/miniscript/default.nix        | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/blockchains/miniscript/default.nix
+
+diff --git a/pkgs/applications/blockchains/miniscript/default.nix b/pkgs/applications/blockchains/miniscript/default.nix
+new file mode 100644
+index 000000000000..235dde52eed1
+--- /dev/null
++++ b/pkgs/applications/blockchains/miniscript/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "miniscript";
++  version = "unstable-2020-11-04";
++
++  src = fetchFromGitHub {
++    owner = "sipa";
++    repo = pname;
++    rev = "5115dd0bdf70c3e3b728c2c0e9c8af4b7edd13ed";
++    sha256 = "0bklhlnl4wkb90rpqhs5n0h6rmnyb3js8ldgynppn27b2kbbmik5";
++  };
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    cp miniscript $out/bin/miniscript
++    runHook postInstall
++  '';
++
++  meta = with stdenv.lib; {
++    description     = "Compiler and inspector for the miniscript Bitcoin policy language";
++    longDescription = "Miniscript is a language for writing (a subset of) Bitcoin Scripts in a structured way, enabling analysis, composition, generic signing and more.";
++    homepage        = "http://bitcoin.sipa.be/miniscript/";
++    license         = licenses.mit;
++    platforms       = platforms.all;
++    maintainers     = with maintainers; [ RaghavSood ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5e0130cc1c1b..ede52a562d04 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2363,6 +2363,8 @@ in
+ 
+   mididings = callPackage ../tools/audio/mididings { };
+ 
++  miniscript = callPackage ../applications/blockchains/miniscript { };
++
+   miniserve = callPackage ../tools/misc/miniserve {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
