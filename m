@@ -1,39 +1,15 @@
-From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] installation-cd-graphical-gnome: add firefox to favorite-apps
-Date: Wed, 04 Nov 2020 23:08:36 +0000
-Message-ID: <102837.patch.157744e9546f@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] Merge pull request #101704 from worldofpeace/backport-101516
+Date: Wed, 04 Nov 2020 23:08:37 +0000
+Message-ID: <102837.patch.9f5b72bfd780@nixpkgs.nixlore.dev>
 In-Reply-To: <102837@nixpkgs.nixlore.dev>
 References: <102837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/157744e9546f1caa875a9778f5443ce2ed1847a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/9f5b72bfd78066510f9ef2d3548dc44a74188dae
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 39d15997672831054d13c10e0eb1a6823d2526a2)
----
- .../installer/cd-dvd/installation-cd-graphical-gnome.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix
-index 8c98691116dc..803bae4212ef 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-gnome.nix
-@@ -9,7 +9,14 @@ with lib;
- 
-   isoImage.edition = "gnome";
- 
--  services.xserver.desktopManager.gnome3.enable = true;
-+  services.xserver.desktopManager.gnome3 = {
-+    # Add firefox to favorite-apps
-+    favoriteAppsOverride = ''
-+      [org.gnome.shell]
-+      favorite-apps=[ 'firefox.desktop', 'org.gnome.Geary.desktop', 'org.gnome.Calendar.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop' ]
-+    '';
-+    enable = true;
-+  };
- 
-   services.xserver.displayManager = {
-     gdm = {
+[nixlore: commit 9f5b72bfd78066510f9ef2d3548dc44a74188dae is a merge and has no patch of its own.]
