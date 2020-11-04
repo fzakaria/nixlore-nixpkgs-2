@@ -1,27 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.apron: split into multiple outputs
-Date: Wed, 04 Nov 2020 16:10:46 +0000
-Message-ID: <102720.rc517458701@nixpkgs.nixlore.dev>
-In-Reply-To: <102720.rc517455501@nixpkgs.nixlore.dev>
-References: <102720@nixpkgs.nixlore.dev> <102720.rc517455501@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 96: kdeconnect-1.3.5: 1 advisory [5.5]
+Date: Wed, 04 Nov 2020 16:12:02 +0000
+Message-ID: <102799.c721825244@nixpkgs.nixlore.dev>
+In-Reply-To: <102799@nixpkgs.nixlore.dev>
+References: <102799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102720#discussion_r517458701
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102799#issuecomment-721825244
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/apron/default.nix b/pkgs/development/ocaml-modules/apron/default.nix
-> @@ -13,8 +13,21 @@ stdenv.mkDerivation rec {
-> [...]
-> +    ./configure -prefix $out
-> +    mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/stublibs
-> +    runHook postConfigure
-> +  '';
-> +
-> +  postInstall = ''
-> +    mkdir -p $dev/lib
-> +    mv $out/lib/ocaml $dev/lib/
-
-What do you mean?
+false positive
