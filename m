@@ -1,12 +1,12 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/57] amarok: migrate to Qt5.15
-Date: Wed, 04 Nov 2020 23:24:32 +0000
-Message-ID: <102840.patch.28ea56deb992@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/57] communi: migrate to Qt5.15
+Date: Wed, 04 Nov 2020 23:24:33 +0000
+Message-ID: <102840.patch.78e3620fdc72@nixpkgs.nixlore.dev>
 In-Reply-To: <102840@nixpkgs.nixlore.dev>
 References: <102840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102840/commits/28ea56deb992658211fda3514e7954b2b4ce91d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102840/commits/78e3620fdc727162e4445656d48566f614bd8ec9
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 22a15d26d66b..3f5c6529ceac 100644
+index 3f5c6529ceac..6c6f15265bc9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20023,7 +20023,7 @@ in
+@@ -20455,7 +20455,7 @@ in
  
-   msgviewer = callPackage ../applications/networking/mailreaders/msgviewer { };
+   cntr = callPackage ../applications/virtualization/cntr { };
  
--  amarok = libsForQt514.callPackage ../applications/audio/amarok { };
-+  amarok = libsForQt5.callPackage ../applications/audio/amarok { };
-   amarok-kf5 = amarok; # for compatibility
+-  communi = libsForQt514.callPackage ../applications/networking/irc/communi { };
++  communi = libsForQt5.callPackage ../applications/networking/irc/communi { };
  
-   amfora = callPackage ../applications/networking/browsers/amfora { };
+   confclerk = callPackage ../applications/misc/confclerk { };
+ 
