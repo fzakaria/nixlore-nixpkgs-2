@@ -1,32 +1,15 @@
-From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] nixos/gnome3: don't put epiphany in favorite apps
-Date: Wed, 04 Nov 2020 23:08:31 +0000
-Message-ID: <102837.patch.6e4e94d96929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [20.09] openjdk: 1.8.0_265 -> 1.8.0_272
+Date: Wed, 04 Nov 2020 23:08:32 +0000
+Message-ID: <102837.c722023262@nixpkgs.nixlore.dev>
 In-Reply-To: <102837@nixpkgs.nixlore.dev>
 References: <102837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/6e4e94d969290d3a8dfb279aad544846b58bc447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837#issuecomment-722023262
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 70dc25abd9a63ca3839c08bba8cba9e7bc974b04)
----
- nixos/modules/services/x11/desktop-managers/gnome3.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index 97eb74991abf..9291500c62fc 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -43,7 +43,7 @@ let
-        picture-uri='file://${pkgs.nixos-artwork.wallpapers.simple-dark-gray-bottom.gnomeFilePath}'
- 
-        [org.gnome.shell]
--       favorite-apps=[ 'org.gnome.Epiphany.desktop', 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Software.desktop' ]
-+       favorite-apps=[ 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Software.desktop' ]
- 
-        ${cfg.extraGSettingsOverrides}
-      EOF
+Sorry. Wrong branch.
