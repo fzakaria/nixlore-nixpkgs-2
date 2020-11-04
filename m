@@ -1,31 +1,32 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] xmonad_log_applet: Mark as broken
-Date: Wed, 04 Nov 2020 09:51:49 +0000
-Message-ID: <102739.patch.6d94553dde87@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] release-notes: Mention GNOME 3.38
+Date: Wed, 04 Nov 2020 09:51:50 +0000
+Message-ID: <102739.patch.346e1f020e4a@nixpkgs.nixlore.dev>
 In-Reply-To: <102739@nixpkgs.nixlore.dev>
 References: <102739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/6d94553dde873a44a5d44bd5bb95c7b517cee478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/346e1f020e4aab6cb899ed483593cf2a5c77dd4d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libpanel-applet was removed in favour of libgnome-applet
 ---
- pkgs/applications/window-managers/xmonad/log-applet/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/doc/manual/release-notes/rl-2103.xml | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/window-managers/xmonad/log-applet/default.nix b/pkgs/applications/window-managers/xmonad/log-applet/default.nix
-index 7c6041b576e3..ffd804eaba0e 100644
---- a/pkgs/applications/window-managers/xmonad/log-applet/default.nix
-+++ b/pkgs/applications/window-managers/xmonad/log-applet/default.nix
-@@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/kalj/xmonad-log-applet";
-     license = licenses.bsd3;
-+    broken = desktopSupport == "gnomeflashback";
-     description = "An applet that will display XMonad log information (${desktopSupport} version)";
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ abbradar ];
+diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
+index c160ab5783d3..c6b0753ff9a2 100644
+--- a/nixos/doc/manual/release-notes/rl-2103.xml
++++ b/nixos/doc/manual/release-notes/rl-2103.xml
+@@ -23,6 +23,9 @@
+      Support is planned until the end of October 2021, handing over to 21.09.
+     </para>
+    </listitem>
++   <listitem>
++    <para>GNOME desktop environment was upgraded to 3.38, see its <link xlink:href="https://help.gnome.org/misc/release-notes/3.38/">release notes</link>.</para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ 
