@@ -1,15 +1,20 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: limesurvey-3.23.0+200813: 2 advisories [6.1]
-Date: Wed, 04 Nov 2020 11:07:52 +0000
-Message-ID: <99807.closed.1604488072@nixpkgs.nixlore.dev>
-In-Reply-To: <99807@nixpkgs.nixlore.dev>
-References: <99807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoneminder: fix CVE-2020-25729
+Date: Wed, 04 Nov 2020 12:43:57 +0000
+Message-ID: <99907.c721710246@nixpkgs.nixlore.dev>
+In-Reply-To: <99907@nixpkgs.nixlore.dev>
+References: <99907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99807
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99907#issuecomment-721710246
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> > Meh, sorry this got delayed.
+> > I think we can update to 1.34.22 for master and 20.09 and only apply the patch for 20.03. https://github.com/ZoneMinder/zoneminder/releases/tag/1.34.22
+> 
+> lol, I merged the patch for stable already. That also sounds good to me
+
+Can you be more specific? I can't see anything that would conflict this.
