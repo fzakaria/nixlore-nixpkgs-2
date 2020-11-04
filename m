@@ -1,35 +1,30 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "Guillaume Bouchard" <guillaum.bouchard@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] antlr: 4.7 -> 4.8
-Date: Wed, 04 Nov 2020 19:35:29 +0000
-Message-ID: <102820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] azure-cli: loosen antlr4 version bounds
+Date: Wed, 04 Nov 2020 19:35:30 +0000
+Message-ID: <102820.patch.2e68e778bdd3@nixpkgs.nixlore.dev>
+In-Reply-To: <102820@nixpkgs.nixlore.dev>
+References: <102820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102820/commits/2e68e778bdd3463e27cd654badfb4cd3c1710bee
 X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to new antlr 4.8
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"` --> yes but I may do it wrongly because it says "no change detected".
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after) (same. `511.2 M`)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I tested the compilation of `mysql-workbench` which depends on `antlr4_7` and also I tested a few `antlr` binaires as well as the jar on my project.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102820
-base-commit: 4cacea5a16879a460087afd84d01a633a24c9d8b
+ pkgs/tools/admin/azure-cli/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/admin/azure-cli/default.nix b/pkgs/tools/admin/azure-cli/default.nix
+index a7dd4a6ae82c..5f636dcf747a 100644
+--- a/pkgs/tools/admin/azure-cli/default.nix
++++ b/pkgs/tools/admin/azure-cli/default.nix
+@@ -23,6 +23,7 @@ py.pkgs.toPythonApplication (py.pkgs.buildAzureCliPackage {
+     substituteInPlace setup.py \
+       --replace "javaproperties==0.5.1" "javaproperties" \
+       --replace "pytz==2019.1" "pytz" \
++      --replace "antlr4-python3-runtime~=4.7.2" "antlr4-python3-runtime~=4.7" \
+       --replace "mock~=4.0" "mock"
+ 
+     # remove namespace hacks
