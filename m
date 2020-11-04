@@ -1,15 +1,17 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 95: gitea-1.11.8: 1 advisory [7.2]
-Date: Wed, 04 Nov 2020 11:14:48 +0000
-Message-ID: <101155.closed.1604488488@nixpkgs.nixlore.dev>
-In-Reply-To: <101155@nixpkgs.nixlore.dev>
-References: <101155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udig: init at 2.0.0
+Date: Wed, 04 Nov 2020 11:21:15 +0000
+Message-ID: <101520.c721674318@nixpkgs.nixlore.dev>
+In-Reply-To: <101520@nixpkgs.nixlore.dev>
+References: <101520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101155
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101520#issuecomment-721674318
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/360
