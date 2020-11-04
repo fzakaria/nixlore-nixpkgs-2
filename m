@@ -1,27 +1,36 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Initial implementation of cross-compilation to Knuth's MMIX
-Date: Wed, 04 Nov 2020 17:00:37 +0000
-Message-ID: <102766.rc517493879@nixpkgs.nixlore.dev>
-In-Reply-To: <102766.patch.445dde63041d@nixpkgs.nixlore.dev>
-References: <102766@nixpkgs.nixlore.dev> <102766.patch.445dde63041d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfsUnstable: 2.0.0-rc4 -> 2.0.0-rc5
+Date: Wed, 04 Nov 2020 17:02:06 +0000
+Message-ID: <102813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102766#discussion_r517493879
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102813
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-> @@ -109,6 +109,10 @@ rec {
->      platform = platforms.riscv-multiplatform "32";
->    };
->  
-> +  mmix = {
-> +    config = "mmix";
+###### Motivation for this change
+latest zfsUnstable release
 
-~~I think I would rather that this be~~
-```suggestion
-    config = "mmix-none";
-```
-which is a bit more of a normal form?
+https://github.com/openzfs/zfs/releases/tag/zfs-2.0.0-rc5
+
+some linux  5.10 support, and other bug fixes
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102813
+base-commit: 0aaf9d61432d6fae51a8164bbb9fe97bd636441f
