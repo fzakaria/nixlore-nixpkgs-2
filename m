@@ -1,35 +1,36 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "Redvers Davies" <red@infect.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] mediawiki: update 1.34.2 -> 1.34.4
-Date: Wed, 04 Nov 2020 04:51:22 +0000
-Message-ID: <102706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mediawiki: 1.34.2 -> 1.34.4
+Date: Wed, 04 Nov 2020 04:51:23 +0000
+Message-ID: <102706.patch.60544f9b1745@nixpkgs.nixlore.dev>
+In-Reply-To: <102706@nixpkgs.nixlore.dev>
+References: <102706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102706/commits/60544f9b174541043cec61c4a8aff994343e4df9
 X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bringing this up to current - same version that is in current master.
-
-Fixes Security Issues:
-#100310
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102706
-base-commit: 96e921baee4b3b218fb5d9ae7eea0f49ddd50daa
+ pkgs/servers/web-apps/mediawiki/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/mediawiki/default.nix b/pkgs/servers/web-apps/mediawiki/default.nix
+index b9e0acfedb8f..eb24f8f716d5 100644
+--- a/pkgs/servers/web-apps/mediawiki/default.nix
++++ b/pkgs/servers/web-apps/mediawiki/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mediawiki";
+-  version = "1.34.2";
++  version = "1.34.4";
+ 
+   src = with stdenv.lib; fetchurl {
+     url = "https://releases.wikimedia.org/mediawiki/${versions.majorMinor version}/${pname}-${version}.tar.gz";
+-    sha256 = "1mi46a14b2080x6mh61mb49xq0ky27g0lbm3gqgvkgckc1zmbp0f";
++    sha256 = "09sj7xsfsnki8pw1hx5dwikwqgr9pcwhfpklsszsdywdj35wqs9b";
+   };
+ 
+   prePatch = ''
