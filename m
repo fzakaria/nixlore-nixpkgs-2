@@ -1,20 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.qiskit-{aer,aqua} tests take way too long
-Date: Wed, 04 Nov 2020 07:23:44 +0000
-Message-ID: <102724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.0.2 -> 3.0.3
+Date: Wed, 04 Nov 2020 07:24:39 +0000
+Message-ID: <102609.r523095476@nixpkgs.nixlore.dev>
+In-Reply-To: <102609@nixpkgs.nixlore.dev>
+References: <102609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102609#pullrequestreview-523095476
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The unit tests for python packages should be ~5 mins or less on a reasonable desktop. I think they've been going for >=1hr between `qiskit-aer` and `qiskit-aqua` on my review server.
+Approved.
 
-Unit tests are highly encouraged to ensure packages are still coherent as we are often "more flexible" about version bounds than most upstream packages. We don't need to be as thorough as upstream is about regressions, we just need to ensure compatibility.
+LGTM
 
-cc @drewrisinger
+Result of nixpkgs-review pr 102609 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/102724
+- nextcloud-client
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
