@@ -1,15 +1,44 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] Merge pull request #101435 from nh2/pitivi-fix-startup-svg-error-20.09
-Date: Wed, 04 Nov 2020 23:07:57 +0000
-Message-ID: <102837.patch.1d10a2af91d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] pythonPackages.pyotp: disable on Python27
+Date: Wed, 04 Nov 2020 23:07:58 +0000
+Message-ID: <102837.patch.f041a6d0778e@nixpkgs.nixlore.dev>
 In-Reply-To: <102837@nixpkgs.nixlore.dev>
 References: <102837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/1d10a2af91d31e0da00b3259cc976c7c0033ba85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/f041a6d0778e5f424f4c637802abafcacf66f88a
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1d10a2af91d31e0da00b3259cc976c7c0033ba85 is a merge and has no patch of its own.]
+(cherry picked from commit 7a348085020e35f7f8bbe7f7fad59081f2aad025)
+---
+ pkgs/development/python-modules/pyotp/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyotp/default.nix b/pkgs/development/python-modules/pyotp/default.nix
+index 40efd6012910..310ad95808ac 100644
+--- a/pkgs/development/python-modules/pyotp/default.nix
++++ b/pkgs/development/python-modules/pyotp/default.nix
+@@ -1,17 +1,16 @@
+-{ lib, buildPythonPackage, fetchPypi, isPy27, urllib3 }:
++{ lib, buildPythonPackage, fetchPypi, isPy27 }:
+ 
+ buildPythonPackage rec {
+   pname = "pyotp";
+   version = "2.4.0";
++  disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "01eceab573181188fe038d001e42777884a7f5367203080ef5bda0e30fe82d28";
+   };
+ 
+-  doCheck = (!isPy27); # Tests import urllib3 in a way python27 does not support
+-
+-  checkInputs = [ urllib3 ];
++  pythonImportsCheck = [ "pyotp" ];
+ 
+   meta = with lib; {
+     description = "Python One Time Password Library";
