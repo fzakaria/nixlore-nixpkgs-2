@@ -1,15 +1,24 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onefetch: 2.5.0 -> 2.6.0
-Date: Wed, 04 Nov 2020 16:55:43 +0000
-Message-ID: <102811.c721850668@nixpkgs.nixlore.dev>
-In-Reply-To: <102811@nixpkgs.nixlore.dev>
-References: <102811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Initial implementation of cross-compilation to Knuth's MMIX
+Date: Wed, 04 Nov 2020 16:56:36 +0000
+Message-ID: <102766.rc517491077@nixpkgs.nixlore.dev>
+In-Reply-To: <102766.rc517445358@nixpkgs.nixlore.dev>
+References: <102766@nixpkgs.nixlore.dev> <102766.rc517445358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102811#issuecomment-721850668
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102766#discussion_r517491077
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added myself as maintainer, as the last updates came from me.
+> diff --git a/pkgs/development/tools/mmixware/default.nix b/pkgs/development/tools/mmixware/default.nix
+> @@ -0,0 +1,42 @@
+> +{ stdenv, fetchurl, tetex }:
+> +
+> +stdenv.mkDerivation {
+> +  name = "mmixware";
+
+```suggestion
+  pname = "mmixware";
+```
