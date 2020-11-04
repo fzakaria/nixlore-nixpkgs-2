@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qtcurve, kde2-decoration: fix for Qt 5.15
-Date: Wed, 04 Nov 2020 21:40:24 +0000
-Message-ID: <102727.r523755118@nixpkgs.nixlore.dev>
-In-Reply-To: <102727@nixpkgs.nixlore.dev>
-References: <102727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antlr: 4.7 -> 4.8
+Date: Wed, 04 Nov 2020 21:42:29 +0000
+Message-ID: <102820.c721990693@nixpkgs.nixlore.dev>
+In-Reply-To: <102820@nixpkgs.nixlore.dev>
+References: <102820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102727#pullrequestreview-523755118
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102820#issuecomment-721990693
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+@jonringer I've added the losen bound for `azure-cli`. I did not detected it because I basically `grep`ed for `antlr4_7` in the repo. Thank you!
