@@ -1,38 +1,27 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_100/100]_gnome3.gnome-panel:_3.37.1_=E2=86=92_3.38.0?=
-Date: Wed, 04 Nov 2020 09:52:14 +0000
-Message-ID: <102739.patch.71064f875f94@nixpkgs.nixlore.dev>
-In-Reply-To: <102739@nixpkgs.nixlore.dev>
-References: <102739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] introduce patch(.diff) to slstatus and dmenu
+Date: Wed, 04 Nov 2020 10:04:06 +0000
+Message-ID: <102559.c721636432@nixpkgs.nixlore.dev>
+In-Reply-To: <102559@nixpkgs.nixlore.dev>
+References: <102559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/71064f875f948c05f1c86e363e21adf7e51282dd
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102559#issuecomment-721636432
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/misc/gnome-panel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Sorry if I offended you, that was not my intend.
 
-diff --git a/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix b/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
-index b06bf1bcbea7..518d8e198343 100644
---- a/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/gnome-panel/default.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-panel";
--  version = "3.37.1";
-+  version = "3.38.0";
- 
-   outputs = [ "out" "dev" "man" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-HVmP1okz52AY8vsRanhxy8ADPB8Qm/v+CKHstWBn0VI=";
-+    hash = "sha256-GosVrvCgKmyqm5IJyNP7Q+e5h6OAB2aRwj8DFOwwLxU=";
-   };
- 
-   # make .desktop Exec absolute
+I was just asking questions, about how you do things, and if you realized how your changes might affect others, as you overwrite current default behaviour with the patch for `dmenu` beeing basically "deleted".
+
+Also I pointed out that another of your changes does not build at all.
+
+Last but not least, I realise that your work is based on prior art and because of that has to be considered "okay", even though I do not agree with the prior art.
+
+If you want to, you can totally ignore my comment about not liking the way how the changes use the modules, but still, the breaking build of `dmenu-wayland` remains and my question about your intend of dropping the `./xim.patch` for `dmenu`.
+
+I'm totally fine with the intend of making those software easier to configure via modules, though not at the cost of failing builds or unintentionally dropped patches.
+
+So please fix the build for `dmenu-wayland`, or the PR can't be merged, as its not even passing simple evaluation checks. This is the bare minimum to get a proper and meaningful review of someone more experienced with the suckless ecosystem and their integration into nixos/nixpkgs.
