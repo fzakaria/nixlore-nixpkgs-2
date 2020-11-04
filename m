@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09-staging] openssh: 8.3p1 -> 8.4p1
-Date: Wed, 04 Nov 2020 11:26:16 +0000
-Message-ID: <102656.merged.1604489176@nixpkgs.nixlore.dev>
-In-Reply-To: <102656@nixpkgs.nixlore.dev>
-References: <102656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qtcurve, kde2-decoration: fix for Qt 5.15
+Date: Wed, 04 Nov 2020 11:30:02 +0000
+Message-ID: <102727.r523275209@nixpkgs.nixlore.dev>
+In-Reply-To: <102727@nixpkgs.nixlore.dev>
+References: <102727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102656
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102727#pullrequestreview-523275209
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-20.09 as f516d8169c3eb6479e31b7dfb213572b434543f7.
+Approved.
+
+Reviewed-by: FRidh <FRidh@users.noreply.github.com>
