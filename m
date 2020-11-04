@@ -1,17 +1,40 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xdg-utils: add missing dependencies
-Date: Mon, 02 Nov 2020 08:47:41 +0000
-Message-ID: <95675.c720329474@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2020 15:34:52 +0000
+Message-ID: <95675.c721803557@nixpkgs.nixlore.dev>
 In-Reply-To: <95675@nixpkgs.nixlore.dev>
 References: <95675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95675#issuecomment-720329474
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95675#issuecomment-721803557
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Result of `nixpkgs-review pr 95675` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
+  2 packages marked as broken and skipped:
+
+- far2l
+- fff
+
+  2 packages failed to build:
+
+- eureka-editor
+- manim
+
+  4 packages built:
+
+- alacritty
+- gitAndTools.git-open
+- mkvtoolnix-cli
+- xdg_utils
+```
+src/main.cc:55:10: fatal error: 'OSXCalls.h' file not found
+#include "OSXCalls.h"
+         ^~~~~~~~~~~~
+5 warnings and 1 error generated.
+make: *** [Makefile:120: obj_linux/main.o] Error 1
+make: *** Waiting for unfinished jobs....
+```
