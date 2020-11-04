@@ -1,22 +1,33 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "cosarara" <cosarara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] mediawiki: update 1.34.2 -> 1.34.4
-Date: Wed, 04 Nov 2020 19:25:56 +0000
-Message-ID: <102706.c721927961@nixpkgs.nixlore.dev>
-In-Reply-To: <102706@nixpkgs.nixlore.dev>
-References: <102706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dosemu2: init at git 2020-11-04
+Date: Wed, 04 Nov 2020 19:30:41 +0000
+Message-ID: <102819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102706#issuecomment-721927961
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102819
+X-GitHub-Login: cosarara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```diff
-> - mediawiki: update 1.34.2 -> 1.34.4 
-> + mediawiki: 1.34.2 -> 1.34.4 
-> ```
+###### Motivation for this change
 
-Thanks for taking the time to sweat the details.  I'm working my way through all the rest of the PRs I've opened which have similar issues.
+I wanted to run dosemu2 on nixos so I made a package.
 
-Appreciate it.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102819
+base-commit: fc680fea0a46eaac1a25ff3d449451021b6b9a06
