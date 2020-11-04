@@ -1,91 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sddm: 0.18.1 -> 0.19.0
-Date: Wed, 04 Nov 2020 12:29:54 +0000
-Message-ID: <102759.patch.0b5bcd88a29e@nixpkgs.nixlore.dev>
-In-Reply-To: <102759@nixpkgs.nixlore.dev>
-References: <102759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] sddm: add patch for CVE-2020-28049
+Date: Wed, 04 Nov 2020 12:39:06 +0000
+Message-ID: <102760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102759/commits/0b5bcd88a29e0b9caf8a32e92231e07dd2afc873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102760
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sddm/sddm/releases/tag/v0.19.0
+
+###### Motivation for this change
+
+> Local privilege escalation due to race condition in creation of the Xauthority file.
+
+https://www.openwall.com/lists/oss-security/2020/11/04/2
 
 Fixes: CVE-2020-28049
----
- .../applications/display-managers/sddm/default.nix |  4 ++--
- .../sddm/sddm-ignore-config-mtime.patch            | 14 ++++++++------
- 2 files changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
-index 3ebeaa6262b7..fd02536589fb 100644
---- a/pkgs/applications/display-managers/sddm/default.nix
-+++ b/pkgs/applications/display-managers/sddm/default.nix
-@@ -4,7 +4,7 @@
- }:
- 
- let
--  version = "0.18.1";
-+  version = "0.19.0";
- 
- in mkDerivation {
-   pname = "sddm";
-@@ -14,7 +14,7 @@ in mkDerivation {
-     owner = "sddm";
-     repo = "sddm";
-     rev = "v${version}";
--    sha256 = "0an1zafz0yhxd9jgd3gzdwmaw5f9vs4c924q56lp2yxxddbmzjcq";
-+    sha256 = "1s6icb5r1n6grfs137gdzfrcvwsb3hvlhib2zh6931x8pkl1qvxa";
-   };
- 
-   patches = [
-diff --git a/pkgs/applications/display-managers/sddm/sddm-ignore-config-mtime.patch b/pkgs/applications/display-managers/sddm/sddm-ignore-config-mtime.patch
-index aac09dfe876b..a4d41e3e6f52 100644
---- a/pkgs/applications/display-managers/sddm/sddm-ignore-config-mtime.patch
-+++ b/pkgs/applications/display-managers/sddm/sddm-ignore-config-mtime.patch
-@@ -1,8 +1,8 @@
- diff --git a/src/common/ConfigReader.cpp b/src/common/ConfigReader.cpp
--index 4b5983c..911c511 100644
-+index 041e5ed..efb1324 100644
- --- a/src/common/ConfigReader.cpp
- +++ b/src/common/ConfigReader.cpp
--@@ -147,16 +147,13 @@ namespace SDDM {
-+@@ -148,17 +148,14 @@ namespace SDDM {
-          // * m_path (classic fallback /etc/sddm.conf)
-  
-          QStringList files;
-@@ -13,18 +13,20 @@ index 4b5983c..911c511 100644
-              QDir dir(m_sysConfigDir);
-              if (dir.exists()) {
- -                latestModificationTime = std::max(latestModificationTime,  QFileInfo(m_sysConfigDir).lastModified());
--                 foreach (const QFileInfo &file, dir.entryInfoList(QDir::Files | QDir::NoDotAndDotDot, QDir::LocaleAware)) {
-+                 const auto dirFiles = dir.entryInfoList(QDir::Files | QDir::NoDotAndDotDot, QDir::LocaleAware);
-+                 for (const QFileInfo &file : dirFiles) {
-                      files << (file.absoluteFilePath());
- -                    latestModificationTime = std::max(latestModificationTime, file.lastModified());
-                  }
-              }
-          }
--@@ -164,21 +161,14 @@ namespace SDDM {
-+@@ -166,22 +163,15 @@ namespace SDDM {
-              //include the configDir in modification time so we also reload on any files added/removed
-              QDir dir(m_configDir);
-              if (dir.exists()) {
- -                latestModificationTime = std::max(latestModificationTime,  QFileInfo(m_configDir).lastModified());
--                 foreach (const QFileInfo &file, dir.entryInfoList(QDir::Files | QDir::NoDotAndDotDot, QDir::LocaleAware)) {
-+                 const auto dirFiles = dir.entryInfoList(QDir::Files | QDir::NoDotAndDotDot, QDir::LocaleAware);
-+                 for (const QFileInfo &file : dirFiles) {
-                      files << (file.absoluteFilePath());
- -                    latestModificationTime = std::max(latestModificationTime, file.lastModified());
-                  }
-@@ -38,6 +40,6 @@ index 4b5983c..911c511 100644
- -        }
- -        m_fileModificationTime = latestModificationTime;
- -
--         foreach (const QString &filepath, files) {
-+         for (const QString &filepath : qAsConst(files)) {
-              loadInternal(filepath);
-          }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102760
+base-commit: 8d8c3ff77cf9c933882008c257b5c8736ed388df
