@@ -1,45 +1,33 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rspamd for aarch64 is broken on latest unstable
-Date: Wed, 04 Nov 2020 10:57:01 +0000
-Message-ID: <102751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libhandy: 1.0.0 -> 1.0.1, reenable checks
+Date: Wed, 04 Nov 2020 10:59:21 +0000
+Message-ID: <102752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102751
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102752
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-rspamd for aarch64 can't find luajit and fails to build.
+###### Motivation for this change
 
-**To Reproduce**
-`nix build github:NixOS/nixpkgs#legacyPackages.aarch64-linux.rspamd`
+Bump to latest version, fix checkPhase.
 
-At the moment of writing, the latest unstable seems to be `34ad166a830d3ac1541dcce571c52231f2f0865a`.
+###### Things done
 
-**Expected behavior**
-Build succeeds
-
-**Screenshots**
-n/a
-
-**Additional context**
-Hydra build log: https://hydra.nixos.org/build/128842971/nixlog/1
-
-**Notify maintainers**
-@avnik @fpletz @globin
-
-**Metadata**
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
- - rspamd
-# a list of nixos modules affected by the problem
-module:
- - rspamd
-```
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/102751
+GitHub: https://github.com/NixOS/nixpkgs/pull/102752
+base-commit: 9eb00b9a71ad3fc215a7a39114db929806132278
