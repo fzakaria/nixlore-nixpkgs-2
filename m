@@ -1,13 +1,13 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] sublime-music: 0.11.7 -> 0.11.10
-Date: Wed, 04 Nov 2020 17:41:47 +0000
-Message-ID: <99663.rc517519868@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2020 17:50:12 +0000
+Message-ID: <99663.rc517524929@nixpkgs.nixlore.dev>
 In-Reply-To: <99663.rc517257884@nixpkgs.nixlore.dev>
 References: <99663@nixpkgs.nixlore.dev> <99663.rc517257884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99663#discussion_r517519868
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99663#discussion_r517524929
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    install -Dm444 sublime-music.desktop      -t $out/share/applications
 
-I don't want to hard-code the installation of the `.desktop` and icon files into the upstream package. Even if Poetry supported it, I think it would cause issues if users do a `--user` install.
+They would be installed to `$prefix` so for user install, it would be under `~/.local`.
