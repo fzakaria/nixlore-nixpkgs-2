@@ -1,27 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhandy: 1.0.0 -> 1.0.1, reenable checks
-Date: Wed, 04 Nov 2020 12:29:40 +0000
-Message-ID: <102752.rc517309005@nixpkgs.nixlore.dev>
-In-Reply-To: <102752.patch.3f857b887d9c@nixpkgs.nixlore.dev>
-References: <102752@nixpkgs.nixlore.dev> <102752.patch.3f857b887d9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sddm: 0.18.1 -> 0.19.0
+Date: Wed, 04 Nov 2020 12:29:53 +0000
+Message-ID: <102759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102752#discussion_r517309005
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102759
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libhandy/default.nix b/pkgs/development/libraries/libhandy/default.nix
-> @@ -64,13 +69,10 @@ stdenv.mkDerivation rec {
-> [...]
-> -  # The name org.a11y.Bus was not provided by any .service files
-> -  doCheck = false;
-> +  doCheck = true;
->  
->    checkPhase = ''
-> -    NO_AT_BRIDGE=1 \
-> +    export NO_AT_BRIDGE=1 \
->      XDG_DATA_DIRS="$XDG_DATA_DIRS:${hicolor-icon-theme}/share"
+###### Motivation for this change
 
-Hmm, looks like missing `\`, then `export` should not be necessary.
+https://github.com/sddm/sddm/releases/tag/v0.19.0
+
+Fixes: CVE-2020-28049
+
+https://www.openwall.com/lists/oss-security/2020/11/04/2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102759
+base-commit: 0d3256564447e8cca0b0df4400790abff73c5401
