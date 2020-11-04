@@ -1,39 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.cssselect2: 0.3.0 -> 0.4.1
-Date: Wed, 04 Nov 2020 20:51:43 +0000
-Message-ID: <102825.r523725499@nixpkgs.nixlore.dev>
-In-Reply-To: <102825@nixpkgs.nixlore.dev>
-References: <102825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dasel: init at 1.1.0
+Date: Wed, 04 Nov 2020 20:53:46 +0000
+Message-ID: <102822.rc517625029@nixpkgs.nixlore.dev>
+In-Reply-To: <102822.rc517616053@nixpkgs.nixlore.dev>
+References: <102822@nixpkgs.nixlore.dev> <102822.rc517616053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102825#pullrequestreview-523725499
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102822#discussion_r517625029
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/dasel/default.nix b/pkgs/applications/misc/dasel/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "sha256:11xm47p7n79mq2zkv9q9m5v4a1gga01pkzi2j42gq1ma9hwz4idz";
+> +  };
+> +
+> +  vendorSha256 = "sha256:1552k85z4s6gv7sss7dccv3h8x22j2sr12icp6s7s0a3i4iwyksw";
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Query and update data structures from the command line. Comparable to jq/yq but supports JSON, TOML, YAML and XML with zero runtime dependencies.";
 
-LGTM
-
-Result of nixpkgs-review pr 102825 [1](https://github.com/Mic92/nixpkgs-review)  2 packages marked as broken and skipped:
-
-- python37Packages.qasm2image
-- python38Packages.qasm2image    14 packages built:
-
-- mirage-im
-- python37Packages.cairosvg
-- python37Packages.cssselect2
-- python37Packages.pygal
-- python37Packages.svglib
-- python37Packages.weasyprint
-- python37Packages.xml2rfc
-- python38Packages.cairosvg
-- python38Packages.cssselect2
-- python38Packages.pygal
-- python38Packages.svglib
-- python38Packages.weasyprint
-- xml2rfc (python38Packages.xml2rfc)
-- sourcehut.metasrht
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Thanks, fixed.
