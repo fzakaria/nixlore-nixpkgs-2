@@ -1,27 +1,24 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melmatcheq.lv2: init at 0.1
-Date: Wed, 04 Nov 2020 14:39:34 +0000
-Message-ID: <102743.rc517391345@nixpkgs.nixlore.dev>
-In-Reply-To: <102743.rc517292453@nixpkgs.nixlore.dev>
-References: <102743@nixpkgs.nixlore.dev> <102743.rc517292453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tree-sitter: 0.17.1 -> 0.17.3; run make install
+Date: Wed, 04 Nov 2020 14:40:05 +0000
+Message-ID: <102763.rc517391750@nixpkgs.nixlore.dev>
+In-Reply-To: <102763.patch.a63c72212cb6@nixpkgs.nixlore.dev>
+References: <102763@nixpkgs.nixlore.dev> <102763.patch.a63c72212cb6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102743#discussion_r517391345
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102763#discussion_r517391750
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/melmatcheq.lv2/default.nix b/pkgs/applications/audio/melmatcheq.lv2/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  installFlags = [ "INSTALL_DIR=$(out)/lib/lv2" ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = "https://github.com/brummer10/MelMatchEQ.lv2";
-> +    description = "a profiling EQ using a 26 step Mel Frequency Band";
-> +    maintainers = [ maintainers.magnetophon ];
-> +    license = licenses.gpl3;
+> diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+> @@ -68,6 +68,11 @@ in rustPlatform.buildRustPackage {
+>      bash ./script/build-wasm --debug
+>    '';
+>  
+> +  postInstall = ''
+> +    export PREFIX=$out
+> +    make install
 
-Fixed upstream, and PR adapted accordingly.
+that looks wrong. make install should be called by default. If you need to export PREFIX, it can be done via configureFlags.
