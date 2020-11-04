@@ -1,31 +1,67 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] melmatcheq.lv2: init at 0.1
-Date: Wed, 04 Nov 2020 10:22:49 +0000
-Message-ID: <102743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] melmatcheq.lv2: init at 0.1
+Date: Wed, 04 Nov 2020 10:22:50 +0000
+Message-ID: <102743.patch.65a524b45eb0@nixpkgs.nixlore.dev>
+In-Reply-To: <102743@nixpkgs.nixlore.dev>
+References: <102743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102743/commits/65a524b45eb092554a3d14fa4be70527f1bec4da
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102743
-base-commit: 9f61ae8e672618cce6827feb272bb2a04ccc5b33
+ .../audio/melmatcheq.lv2/default.nix          | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/audio/melmatcheq.lv2/default.nix
+
+diff --git a/pkgs/applications/audio/melmatcheq.lv2/default.nix b/pkgs/applications/audio/melmatcheq.lv2/default.nix
+new file mode 100644
+index 000000000000..d5aa481e8233
+--- /dev/null
++++ b/pkgs/applications/audio/melmatcheq.lv2/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchFromGitHub, xorg, xorgproto, cairo, lv2, pkg-config }:
++
++stdenv.mkDerivation rec {
++  pname = "MelMatchEQ.lv2";
++  version = "0.1";
++
++  src = fetchFromGitHub {
++    owner = "brummer10";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1s805jgb9msxfq9047s7pxrngizb00w8sm4z94iii80ba65rd20x";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [
++    xorg.libX11 xorgproto cairo lv2
++  ];
++
++  installFlags = [ "INSTALL_DIR=$(out)/lib/lv2" ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/brummer10/MelMatchEQ.lv2";
++    description = "a profiling EQ using a 26 step Mel Frequency Band";
++    maintainers = with maintainers; [ magnetophon ];
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f3b4ebdcb940..f74a34f53872 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21924,6 +21924,8 @@ in
+ 
+   meli = callPackage ../applications/networking/mailreaders/meli { };
+ 
++  melmatcheq.lv2 = callPackage ../applications/audio/melmatcheq.lv2 { };
++
+   melonDS = callPackage ../misc/emulators/melonDS { };
+ 
+   meme = callPackage ../applications/graphics/meme { };
