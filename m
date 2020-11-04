@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.bitarray: 1.5.3 -> 1.6.0
-Date: Wed, 04 Nov 2020 17:22:51 +0000
-Message-ID: <102772.r523577795@nixpkgs.nixlore.dev>
-In-Reply-To: <102772@nixpkgs.nixlore.dev>
-References: <102772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.btchip: 0.1.30 -> 0.1.31
+Date: Wed, 04 Nov 2020 17:23:09 +0000
+Message-ID: <102767.r523578043@nixpkgs.nixlore.dev>
+In-Reply-To: <102767@nixpkgs.nixlore.dev>
+References: <102767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102772#pullrequestreview-523577795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102767#pullrequestreview-523578043
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,15 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 102772 [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+Result of nixpkgs-review pr 102767 [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
 
-- glasgow (python38Packages.glasgow)
-- python27Packages.bitarray
-- python37Packages.bitarray
-- python37Packages.glasgow
-- python38Packages.bitarray
+- electron-cash
+- electrum
+- electrum-ltc
+- hwi (python38Packages.hwi)
+- python27Packages.btchip
+- python37Packages.btchip
+- python37Packages.hwi
+- python38Packages.btchip
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
