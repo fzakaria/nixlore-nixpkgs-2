@@ -1,12 +1,12 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/57] rsibreak: migrate to Qt5.15
-Date: Wed, 04 Nov 2020 23:24:12 +0000
-Message-ID: <102840.patch.0ed2faf655c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/57] birdtray: migrate to Qt5.15
+Date: Wed, 04 Nov 2020 23:24:13 +0000
+Message-ID: <102840.patch.0c1c70653d57@nixpkgs.nixlore.dev>
 In-Reply-To: <102840@nixpkgs.nixlore.dev>
 References: <102840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102840/commits/0ed2faf655c3a33cc8638380da3a70426f6f7a52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102840/commits/0c1c70653d57620b911daaabcc78f075dd1b6895
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2865746bc071..8cbd77e2d673 100644
+index 8cbd77e2d673..fd6b72521aae 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6935,7 +6935,7 @@ in
+@@ -1481,7 +1481,7 @@ in
  
-   rshijack = callPackage ../tools/networking/rshijack { };
+   bindfs = callPackage ../tools/filesystems/bindfs { };
  
--  rsibreak = libsForQt514.callPackage ../applications/misc/rsibreak { };
-+  rsibreak = libsForQt5.callPackage ../applications/misc/rsibreak { };
+-  birdtray = libsForQt514.callPackage ../applications/misc/birdtray { };
++  birdtray = libsForQt5.callPackage ../applications/misc/birdtray { };
  
-   rss2email = callPackage ../applications/networking/feedreaders/rss2email {
-     pythonPackages = python3Packages;
+   bitbucket-cli = python2Packages.bitbucket-cli;
+ 
