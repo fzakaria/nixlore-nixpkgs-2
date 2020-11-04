@@ -1,19 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] ant: 1.10.2 -> 1.10.9 [20.03]
-Date: Wed, 04 Nov 2020 23:31:53 +0000
-Message-ID: <102838.r523811844@nixpkgs.nixlore.dev>
-In-Reply-To: <102838@nixpkgs.nixlore.dev>
-References: <102838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add md4c, pymd4c and mdpo packages
+Date: Wed, 04 Nov 2020 23:32:03 +0000
+Message-ID: <102668.c722030781@nixpkgs.nixlore.dev>
+In-Reply-To: <102668@nixpkgs.nixlore.dev>
+References: <102668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102838#pullrequestreview-523811844
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102668#issuecomment-722030781
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> I didn't want to tie being a package maintainer with my GitHub profile. The file says this is an optional step [0], so I chose to not add it.
 
-Please backport all version bumps leading up to this one from master.
-
-https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes
+I'll try to find related topic, but they are needed as we had some issues with people changing their name and not being able to find them easily
