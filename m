@@ -1,107 +1,130 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Claudio Bley" <cbley@exa-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] Merge #100446: python*Packages.apprise: fix dependencies
-Date: Wed, 04 Nov 2020 23:08:24 +0000
-Message-ID: <102837.patch.708c2daa3932@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] fritzing: 0.9.3b -> 0.9.4
+Date: Wed, 04 Nov 2020 23:08:25 +0000
+Message-ID: <102837.patch.f5ad6d9f774f@nixpkgs.nixlore.dev>
 In-Reply-To: <102837@nixpkgs.nixlore.dev>
 References: <102837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/708c2daa3932a0a129682342151fa917c408ae52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/f5ad6d9f774f803a67668946ad4c2469062acea0
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ed217bcc358cc499104d8f214b1237d3c24d8597)
----
- maintainers/maintainer-list.nix               | 10 ++++++++
- .../python-modules/apprise/default.nix        |  4 ++--
- .../python-modules/gntp/default.nix           | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 4 files changed, 37 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/python-modules/gntp/default.nix
+Notes:
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index ebd45285e752..acdae46c763b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3851,6 +3851,16 @@
-     githubId = 2736480;
-     name = "Johannes Frankenau";
-   };
-+  jfroche = {
-+    name = "Jean-François Roche";
-+    email = "jfroche@pyxel.be";
-+    github = "jfroche";
-+    githubId = 207369;
-+    keys = [{
-+      longkeyid = "dsa1024/0xD1D09DE169EA19A0";
-+      fingerprint = "7EB1 C02A B62B B464 6D7C  E4AE D1D0 9DE1 69EA 19A0";
-+    }];
-+  };
-   jgeerds = {
-     email = "jascha@geerds.org";
-     github = "jgeerds";
-diff --git a/pkgs/development/python-modules/apprise/default.nix b/pkgs/development/python-modules/apprise/default.nix
-index 1c140266b9eb..4dac5602b370 100644
---- a/pkgs/development/python-modules/apprise/default.nix
-+++ b/pkgs/development/python-modules/apprise/default.nix
-@@ -1,6 +1,6 @@
- { lib, buildPythonPackage, fetchPypi
- , Babel, requests, requests_oauthlib, six, click, markdown, pyyaml
--, pytestrunner, coverage, flake8, mock, pytest, pytestcov, tox
-+, pytestrunner, coverage, flake8, mock, pytest, pytestcov, tox, gntp, sleekxmpp
+* fritzing still needs an older version of libgit2
+* releases no longer directly correspond to tags in the git repository, they are
+  using build numbers instead
+* the fritzing-parts repository is no longer versioned at all, the master branch
+  contains the latest stable release
+* a `parts.db` file needs to be generated from the fritzing-parts files during
+  the build
+
+(cherry picked from commit 0f6b8b79649d160c1d60211af584a0b82f52226d)
+Otherwise it wouldn't build.  Master PR: #98381.
+---
+ .../science/electronics/fritzing/default.nix  | 68 +++++++++++++++----
+ 1 file changed, 54 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/fritzing/default.nix b/pkgs/applications/science/electronics/fritzing/default.nix
+index 275100ac7fd4..27fee0616199 100644
+--- a/pkgs/applications/science/electronics/fritzing/default.nix
++++ b/pkgs/applications/science/electronics/fritzing/default.nix
+@@ -1,41 +1,81 @@
+ { mkDerivation, stdenv, fetchpatch, fetchFromGitHub, qmake, pkgconfig
+-, qtbase, qtsvg, qtserialport, boost, libgit2
++, qtbase, qtsvg, qttools, qtserialport, boost, libgit2
  }:
  
- buildPythonPackage rec {
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   ];
++let
++  # build number corresponding to a release, has no further relation
++  # see https://github.com/fritzing/fritzing-app/releases/tag/CD-498
++  fritzingBuild = "498";
++  # SHA256 of the fritzing-parts HEAD on the master branch,
++  # which contains the latest stable parts definitions
++  partsSha = "e79a69765026f3fda8aab1b3e7a4952c28047a62";
++in
++
+ mkDerivation rec {
+   pname = "fritzing";
+-  version = "0.9.3b";
++  version = "0.9.4-${fritzingBuild}";
  
-   checkInputs = [
--    pytestrunner coverage flake8 mock pytest pytestcov tox
-+    pytestrunner coverage flake8 mock pytest pytestcov tox gntp sleekxmpp
-   ];
+   src = fetchFromGitHub {
+     owner = "fritzing";
+     repo = "fritzing-app";
+-    rev = version;
+-    sha256 = "0hpyc550xfhr6gmnc85nq60w00rm0ljm0y744dp0z88ikl04f4s3";
++    rev = "CD-${fritzingBuild}";
++    sha256 = "0aljj2wbmm1vd64nhj6lh9qy856pd5avlgydsznya2vylyz20p34";
+   };
  
-   meta = with lib; {
-diff --git a/pkgs/development/python-modules/gntp/default.nix b/pkgs/development/python-modules/gntp/default.nix
-new file mode 100644
-index 000000000000..cde1f9bb8ca6
---- /dev/null
-+++ b/pkgs/development/python-modules/gntp/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchPypi, nose }:
-+
-+buildPythonPackage rec {
-+  pname = "gntp";
-+  version = "1.0.3";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1q6scs8lp84v0aph6b5c9jhv51rhq2vmzpdd38db92ybkq0g597l";
-+  };
-+
-+  pythonImportsCheck = [ "gntp" "gntp.notifier" ];
-+
-+  # requires a growler service to be running
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/kfdm/gntp/";
-+    description = "Python library for working with the Growl Notification Transport Protocol";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.jfroche ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cb9a7bae48e5..4e6bd7090785 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2361,6 +2361,8 @@ in {
+   parts = fetchFromGitHub {
+     owner = "fritzing";
+     repo = "fritzing-parts";
+-    rev = version;
+-    sha256 = "1d2v8k7p176j0lczx4vx9n9gbg3vw09n2c4b6w0wj5wqmifywhc1";
++    name = "fritzing-parts";
++    rev = partsSha;
++    sha256 = "0spka33a5qq34aq79j01arw1aly4vh0hzv7mahryhdlcdk22qqvc";
+   };
  
-   gmusicapi = callPackage ../development/python-modules/gmusicapi { };
- 
-+  gntp = callPackage ../development/python-modules/gntp { };
++  buildInputs = [ qtbase qtsvg qtserialport boost libgit2 ];
 +
-   gnureadline = callPackage ../development/python-modules/gnureadline { };
++  nativeBuildInputs = [ qmake pkgconfig qttools ];
++
+   patches = [(fetchpatch {
+-    name = "0001-Squashed-commit-of-the-following.patch";
+-    url = "https://aur.archlinux.org/cgit/aur.git/plain/0001-Squashed-commit-of-the-following.patch?h=fritzing";
+-    sha256 = "1cv6myidxhy28i8m8v13ghzkvx5978p9dcd8v7885y0l1h3108mf";
++    name = "fix-libgit2-version.patch";
++    url = "https://github.com/fritzing/fritzing-app/commit/472951243d70eeb40a53b1f7e16e6eab0588d079.patch";
++    sha256 = "0v1zi609cjnqac80xgnk23n54z08g1lia37hbzfl8jcq9sn9adak";
+   })];
  
-   gnutls = callPackage ../development/python-modules/gnutls { };
+-  buildInputs = [ qtbase qtsvg qtserialport boost libgit2 ];
++  postPatch = ''
++    substituteInPlace phoenix.pro \
++      --replace 'LIBGIT_STATIC = true' 'LIBGIT_STATIC = false'
+ 
+-  nativeBuildInputs = [ qmake pkgconfig ];
++    substituteInPlace tools/linux_release_script/release.sh \
++      --replace 'git status' 'echo >/dev/null' \
++      --replace 'git clean' 'echo >/dev/null' \
++      --replace 'git clone' 'echo >/dev/null' \
++      --replace 'release_folder="' 'release_folder="$out" #' \
++      --replace './Fritzing -db' '# run after fixup'
+ 
+-  qmakeFlags = [ "phoenix.pro" ];
++    substituteInPlace src/fapplication.cpp \
++      --replace 'PartsChecker::getSha(dir.absolutePath());' '"${partsSha}";'
++  '';
+ 
+-  preConfigure = ''
+-    ln -s "$parts" parts
++  buildPhase = ''
++    bash tools/linux_release_script/release.sh ${version}
+   '';
+ 
++  installPhase = ''
++    rm "$out/Fritzing" # remove script file
++    mkdir "$out/bin"
++    mv "$out/lib/Fritzing" "$out/bin/Fritzing"
++    mkdir --parents "$out/share/applications" "$out/share/metainfo"
++    mv --target-directory="$out/share/applications" "$out/org.fritzing.Fritzing.desktop"
++    mv --target-directory="$out/share/metainfo" "$out/org.fritzing.Fritzing.appdata.xml"
++    cp --recursive --no-target-directory "$parts" "$out/fritzing-parts"
++  '';
++
++  postFixup = ''
++    # generate the parts.db file
++    QT_QPA_PLATFORM=offscreen "$out/bin/Fritzing" -db "$out/fritzing-parts/parts.db" -pp "$out/fritzing-parts" -folder "$out"
++  '';
++
++  qmakeFlags = [ "phoenix.pro" ];
++
+   meta = {
+     description = "An open source prototyping tool for Arduino-based projects";
+     homepage = "http://fritzing.org/";
