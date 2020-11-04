@@ -1,26 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Initial implementation of cross-compilation to Knuth's MMIX
-Date: Wed, 04 Nov 2020 17:02:24 +0000
-Message-ID: <102766.rc517495139@nixpkgs.nixlore.dev>
-In-Reply-To: <102766.rc517493879@nixpkgs.nixlore.dev>
-References: <102766@nixpkgs.nixlore.dev> <102766.rc517493879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsUnstable: 2.0.0-rc4 -> 2.0.0-rc5
+Date: Wed, 04 Nov 2020 17:03:08 +0000
+Message-ID: <102813.c721855026@nixpkgs.nixlore.dev>
+In-Reply-To: <102813@nixpkgs.nixlore.dev>
+References: <102813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102766#discussion_r517495139
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102813#issuecomment-721855026
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-> @@ -109,6 +109,10 @@ rec {
->      platform = platforms.riscv-multiplatform "32";
->    };
->  
-> +  mmix = {
-> +    config = "mmix";
-
-~~Actually, How does the GNU hello example work? Is this using glibc? In that case we should call it:~~
-```suggestion
-    config = "mmix-unknown-linux-gnu";
-```
+@GrahamcOfBorg test zfs.unstable
