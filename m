@@ -1,38 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulseaudio-ctl: 1.67 -> 1.68
-Date: Wed, 04 Nov 2020 06:55:21 +0000
-Message-ID: <102722.patch.5a4e77806320@nixpkgs.nixlore.dev>
-In-Reply-To: <102722@nixpkgs.nixlore.dev>
-References: <102722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libhandy: 0.0.13 -> 1.0.1
+Date: Wed, 04 Nov 2020 06:57:59 +0000
+Message-ID: <102678.c721549510@nixpkgs.nixlore.dev>
+In-Reply-To: <102678@nixpkgs.nixlore.dev>
+References: <102678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102722/commits/5a4e7780632031b29886437cb601dc781ebfd652
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102678#issuecomment-721549510
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pulseaudio-ctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@worldofpeace Ah, I had missed [the PR](https://github.com/NixOS/nixpkgs/pull/98316) was to staging (just saw that the Gnome 3.38 was merged and somehow assumed it was to master where this update was missing). Good to know I don't have to fix all the breakage on my own.
 
-diff --git a/pkgs/applications/audio/pulseaudio-ctl/default.nix b/pkgs/applications/audio/pulseaudio-ctl/default.nix
-index 6cabdc6534dd..6a19d959a23d 100644
---- a/pkgs/applications/audio/pulseaudio-ctl/default.nix
-+++ b/pkgs/applications/audio/pulseaudio-ctl/default.nix
-@@ -7,13 +7,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
--  version = "1.67";
-+  version = "1.68";
- 
-   src = fetchFromGitHub {
-     owner = "graysky2";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1mf5r7x6aiqmx9mz7gpckrqvvzxnr5gs2q1k4m42rjk6ldkpdb46";
-+    sha256 = "0wrzfanwy18wyawpg8rfvfgjh3lwngqwmfpi4ww3530rfmi84cf0";
-   };
- 
-   postPatch = ''
+w.r.t. to the above PR, this bumps the version to current (one minor release) and fixes the checkPhase - shall I retarget this to staging or wait until it has landed in master? If so, should `librsvg` go to the propagatedBuildInputs?
