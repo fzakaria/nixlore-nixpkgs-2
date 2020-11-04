@@ -1,15 +1,35 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] SBT: Add test, update script, 1.4.0 -> 1.4.2
-Date: Wed, 04 Nov 2020 17:49:34 +0000
-Message-ID: <102642.merged.1604512174@nixpkgs.nixlore.dev>
-In-Reply-To: <102642@nixpkgs.nixlore.dev>
-References: <102642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluez: 5.54 -> 5.55
+Date: Wed, 04 Nov 2020 17:51:05 +0000
+Message-ID: <102816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102642
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102816
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac9ba67ec5b5a5380aedabefe7c15f59469876be.
+###### Motivation for this change
+
+#102782
+
+https://git.kernel.org/pub/scm/bluetooth/bluez.git/tree/ChangeLog?h=5.55#n1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102816
+base-commit: ac9ba67ec5b5a5380aedabefe7c15f59469876be
