@@ -1,40 +1,31 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qgis: 3.10.10 -> 3.10.11
-Date: Wed, 04 Nov 2020 09:34:45 +0000
-Message-ID: <102736.patch.14766c59c83a@nixpkgs.nixlore.dev>
-In-Reply-To: <102736@nixpkgs.nixlore.dev>
-References: <102736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mamba: 1.6 -> 1.7
+Date: Wed, 04 Nov 2020 09:44:14 +0000
+Message-ID: <102737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102736/commits/14766c59c83a192b46202aa14e346f35d87fef6b
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102737
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/qgis/unwrapped.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
-index da66b0d9d252..13990c338751 100644
---- a/pkgs/applications/gis/qgis/unwrapped.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped.nix
-@@ -10,7 +10,7 @@ let
-     [ qscintilla-qt5 gdal jinja2 numpy psycopg2
-       chardet dateutil pyyaml pytz requests urllib3 pygments pyqt5 sip owslib six ];
- in mkDerivation rec {
--  version = "3.10.10";
-+  version = "3.10.11";
-   pname = "qgis";
-   name = "${pname}-unwrapped-${version}";
- 
-@@ -18,7 +18,7 @@ in mkDerivation rec {
-     owner = "qgis";
-     repo = "QGIS";
-     rev = "final-${lib.replaceStrings ["."] ["_"] version}";
--    sha256 = "yZBG+bpJA7iKkUEjVo45d+bmRp9WS7mk8z96FLf0ZQ0=";
-+    sha256 = "157hwi9sgnsf0csbfg4x3c7vh0zgf1hnqgn04lhg9xa1n8jjbv2q";
-   };
- 
-   passthru = {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102737
+base-commit: d4905b1370d2f72da5d7543a4d9f12766c8e18e7
