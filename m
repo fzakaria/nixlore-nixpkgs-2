@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages: fix pythonImportsCheck typos and capitalization
-Date: Wed, 04 Nov 2020 16:09:35 +0000
-Message-ID: <102690.c721823866@nixpkgs.nixlore.dev>
-In-Reply-To: <102690@nixpkgs.nixlore.dev>
-References: <102690@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 96: kanboard-1.2.16: 1 advisory [4.3]
+Date: Wed, 04 Nov 2020 16:10:00 +0000
+Message-ID: <102798.c721824118@nixpkgs.nixlore.dev>
+In-Reply-To: <102798@nixpkgs.nixlore.dev>
+References: <102798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102690#issuecomment-721823866
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102798#issuecomment-721824118
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think there should be an easy way to test for this. This is probably going to happen again and I wouldn't be surprised if you fixed some mistakes I did.
+False positive: this one is for the Jenkins Kanboard plugin
