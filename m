@@ -1,17 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: 1.10.1.645 -> 1.10.1.727
-Date: Wed, 04 Nov 2020 16:49:15 +0000
-Message-ID: <102272.c721847017@nixpkgs.nixlore.dev>
-In-Reply-To: <102272@nixpkgs.nixlore.dev>
-References: <102272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [20.09] kdeApplications: Use latest qt515 by default
+Date: Wed, 04 Nov 2020 17:16:09 +0000
+Message-ID: <102347.c721862670@nixpkgs.nixlore.dev>
+In-Reply-To: <102347@nixpkgs.nixlore.dev>
+References: <102347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102272#issuecomment-721847017
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102347#issuecomment-721862670
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
+Hopefully next year we can just package the latest non-lts version. So that we have plasma using a more recent version of Qt. Would save a lot of this mess. https://discourse.nixos.org/t/what-should-stable-nixos-prioritize/9646/56
