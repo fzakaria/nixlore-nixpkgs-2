@@ -1,23 +1,22 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 96: motion-4.3.0: 1 advisory [7.5]
-Date: Wed, 04 Nov 2020 15:51:57 +0000
-Message-ID: <102807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Initial implementation of cross-compilation to Knuth's MMIX
+Date: Wed, 04 Nov 2020 15:52:43 +0000
+Message-ID: <102766.rc517445358@nixpkgs.nixlore.dev>
+In-Reply-To: <102766.patch.445dde63041d@nixpkgs.nixlore.dev>
+References: <102766@nixpkgs.nixlore.dev> <102766.patch.445dde63041d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102807
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102766#discussion_r517445358
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=motion&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=motion+in%3Apath&type=Code)
+> diff --git a/pkgs/development/tools/mmixware/default.nix b/pkgs/development/tools/mmixware/default.nix
+> @@ -0,0 +1,42 @@
+> +{ stdenv, fetchurl, tetex }:
+> +
+> +stdenv.mkDerivation {
+> +  name = "mmixware";
 
-* [ ] [CVE-2020-26566](https://nvd.nist.gov/vuln/detail/CVE-2020-26566) CVSSv3=7.5 (nixos-20.03)
-
-Scanned versions: nixos-20.03: fbd345dd005.
-
-Cc @puffnfresh
-Cc @veprbl
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/102807
+version number missing.
