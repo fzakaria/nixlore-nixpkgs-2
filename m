@@ -1,43 +1,39 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] goaccess: fix build on darwin
-Date: Wed, 04 Nov 2020 23:08:38 +0000
-Message-ID: <102837.patch.edfbd838c453@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] nixos/dnscrypt-wrapper: fix key rotation script
+Date: Wed, 04 Nov 2020 23:08:39 +0000
+Message-ID: <102837.patch.22515f10eb5d@nixpkgs.nixlore.dev>
 In-Reply-To: <102837@nixpkgs.nixlore.dev>
 References: <102837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/edfbd838c45300f0c2d113b2b5940f470a4cc4a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/22515f10eb5d368b9cdfe4ff8dcc3e3dc505537c
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d8b38de1e10f7a09480766da9d8f3b6d2e55f7ec)
----
- pkgs/tools/misc/goaccess/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Fix an error in the validation code when the public key is in a
+nonstandard location. The check command fails and the key is
+incorrectly assumed to be expiring.
 
-diff --git a/pkgs/tools/misc/goaccess/default.nix b/pkgs/tools/misc/goaccess/default.nix
-index 1906c9d56656..d14ef9d526ad 100644
---- a/pkgs/tools/misc/goaccess/default.nix
-+++ b/pkgs/tools/misc/goaccess/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, ncurses, glib, libmaxminddb }:
-+{ stdenv, fetchurl, pkgconfig, ncurses, glib, libmaxminddb, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   version = "1.4";
-@@ -9,6 +9,13 @@ stdenv.mkDerivation rec {
-     sha256 = "1gkpjg39f3afdwm9128jqjsfap07p8s027czzlnxfmi5hpzvkyz8";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/allinurl/goaccess/commit/514618cdd69453497fbf67913ccb37a0a0b07391.patch";
-+      sha256 = "11lp7mabfl6ibgzsd9nw10k2xvcm0hrimrwidl06r8dqn2jzjxf6";
-+    })
-+  ];
-+
-   configureFlags = [
-     "--enable-geoip=mmdb"
-     "--enable-utf8"
+(cherry picked from commit 9e04bba0af3c3d39fe004d55ddb6601ca4caa077)
+---
+ nixos/modules/services/networking/dnscrypt-wrapper.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/dnscrypt-wrapper.nix b/nixos/modules/services/networking/dnscrypt-wrapper.nix
+index b9333cd19a2a..ee7e9b0454de 100644
+--- a/nixos/modules/services/networking/dnscrypt-wrapper.nix
++++ b/nixos/modules/services/networking/dnscrypt-wrapper.nix
+@@ -55,7 +55,10 @@ let
+   rotateKeys = ''
+     # check if keys are not expired
+     keyValid() {
+-      fingerprint=$(dnscrypt-wrapper --show-provider-publickey | awk '{print $(NF)}')
++      fingerprint=$(dnscrypt-wrapper \
++        --show-provider-publickey \
++        --provider-publickey-file=${publicKey} \
++        | awk '{print $(NF)}')
+       dnscrypt-proxy --test=${toString (cfg.keys.checkInterval + 1)} \
+         --resolver-address=127.0.0.1:${toString cfg.port} \
+         --provider-name=${cfg.providerName} \
