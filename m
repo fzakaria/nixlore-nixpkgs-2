@@ -1,12 +1,12 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python2.pkgs.dbus-python: disable tests
-Date: Wed, 04 Nov 2020 09:51:41 +0000
-Message-ID: <102739.patch.06fc53857aa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] onioncircuits: Switch to Python 3
+Date: Wed, 04 Nov 2020 09:51:42 +0000
+Message-ID: <102739.patch.9b64ebbeb7e5@nixpkgs.nixlore.dev>
 In-Reply-To: <102739@nixpkgs.nixlore.dev>
 References: <102739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/06fc53857aa20db7cfcfdc330a4ce5308025437f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/9b64ebbeb7e5ff96cfd72cb132f0804d794575d7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 PyGObject no longer supports Python 2.
 ---
- pkgs/development/python-modules/dbus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/onioncircuits/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbus/default.nix b/pkgs/development/python-modules/dbus/default.nix
-index 5d1fd9ef0be4..aadf53e99255 100644
---- a/pkgs/development/python-modules/dbus/default.nix
-+++ b/pkgs/development/python-modules/dbus/default.nix
-@@ -1,5 +1,5 @@
- { lib, fetchPypi, buildPythonPackage, python, pkgconfig, dbus, dbus-glib, isPyPy
--, ncurses, pygobject3 }:
-+, ncurses, pygobject3, isPy3k }:
+diff --git a/pkgs/tools/security/onioncircuits/default.nix b/pkgs/tools/security/onioncircuits/default.nix
+index 0eb0f7b401ee..92888a8de2a1 100644
+--- a/pkgs/tools/security/onioncircuits/default.nix
++++ b/pkgs/tools/security/onioncircuits/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, fetchgit, pythonPackages, intltool, gtk3, gobject-introspection, gnome3 }:
++{ stdenv, fetchgit, python3, intltool, gtk3, gobject-introspection, gnome3 }:
  
- buildPythonPackage rec {
-   pname = "dbus-python";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     # It seems not to retain the dependency anyway.
-     ++ lib.optional (! python ? modules) ncurses;
+-pythonPackages.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "onioncircuits";
+   version = "0.5";
  
--  doCheck = true;
-+  doCheck = isPy3k;
-   checkInputs = [ dbus.out pygobject3 ];
+@@ -12,7 +12,7 @@ pythonPackages.buildPythonApplication rec {
  
-   meta = {
+   nativeBuildInputs = [ intltool ];
+   buildInputs = [ intltool gtk3 gobject-introspection ];
+-  propagatedBuildInputs =  with pythonPackages; [ stem distutils_extra pygobject3 ];
++  propagatedBuildInputs =  with python3.pkgs; [ stem distutils_extra pygobject3 ];
+ 
+   postFixup = ''
+     wrapProgram "$out/bin/onioncircuits" \
