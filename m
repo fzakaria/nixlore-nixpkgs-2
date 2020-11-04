@@ -1,32 +1,50 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "Finn Behrens" <me@kloenk.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] onefetch: 2.5.0 -> 2.6.0
-Date: Wed, 04 Nov 2020 16:51:45 +0000
-Message-ID: <102811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onefetch: 2.5.0 -> 2.6.0
+Date: Wed, 04 Nov 2020 16:51:46 +0000
+Message-ID: <102811.patch.c4384a1f87d7@nixpkgs.nixlore.dev>
+In-Reply-To: <102811@nixpkgs.nixlore.dev>
+References: <102811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102811/commits/c4384a1f87d7a3a1e5d19f905a49c3f87bbc2602
 X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-onefetch release [2.6.0](https://github.com/o2sh/onefetch/releases/tag/v2.6.0)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102811
-base-commit: 0aaf9d61432d6fae51a8164bbb9fe97bd636441f
+ pkgs/tools/misc/onefetch/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/onefetch/default.nix b/pkgs/tools/misc/onefetch/default.nix
+index 426c5f212036..61f6fdde5d3a 100644
+--- a/pkgs/tools/misc/onefetch/default.nix
++++ b/pkgs/tools/misc/onefetch/default.nix
+@@ -3,16 +3,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "onefetch";
+-  version = "2.5.0";
++  version = "2.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "o2sh";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-F1NbzcMoct0mjWKY2itz4cBqVToY7HpoaRzk3l683fY=";
++    sha256 = "sha256-KdPr/6wGyoHhEwfPektL+B1khyoRfxDHI4aFcKNU0TM=";
+   };
+ 
+-  cargoSha256 = "sha256-eBY+34VEPEAv5bqerxR3i7cJrVb1GtvmWyrM7uuef2E=";
++  cargoSha256 = "sha256-MLlGz7Sid0G52//XekqkZgzLqFL7xoUwT6OvpaF4jm0=";
+ 
+   buildInputs = with stdenv;
+     lib.optionals isDarwin [ CoreFoundation libiconv libresolv Security ];
+@@ -21,6 +21,6 @@ rustPlatform.buildRustPackage rec {
+     description = "Git repository summary on your terminal";
+     homepage = "https://github.com/o2sh/onefetch";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ filalex77 ];
++    maintainers = with maintainers; [ filalex77 kloenk ];
+   };
+ }
