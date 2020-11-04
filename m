@@ -1,27 +1,23 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coconut: init at 1.4.3
-Date: Wed, 04 Nov 2020 06:38:26 +0000
-Message-ID: <102675.rc517123947@nixpkgs.nixlore.dev>
-In-Reply-To: <102675.rc517110536@nixpkgs.nixlore.dev>
-References: <102675@nixpkgs.nixlore.dev> <102675.rc517110536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picard: 2.5 -> 2.5.1
+Date: Wed, 04 Nov 2020 06:40:17 +0000
+Message-ID: <102713.r523076233@nixpkgs.nixlore.dev>
+In-Reply-To: <102713@nixpkgs.nixlore.dev>
+References: <102713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102675#discussion_r517123947
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102713#pullrequestreview-523076233
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/coconut/default.nix b/pkgs/development/python-modules/coconut/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "02rccpjnfxafp7csh49niba239yggp18cgjd2n9agalg71vfhlsh";
-> +  };
-> +
-> +  nativeBuildInputs = [ dos2unix findutils ];
-> +  propagatedBuildInputs = [ cpyparsing pygments prompt_toolkit ipykernel mypy watchdog ];
-> +
+Approved.
 
-Tests added but not all are passing; looking into it and leaving this review comment open for now.
+LGTM
+
+Result of nixpkgs-review pr 102713 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- picard
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
