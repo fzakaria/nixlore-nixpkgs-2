@@ -1,15 +1,19 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php73Extensions.event: 2.5.7 -> 3.0.0
-Date: Wed, 04 Nov 2020 17:29:41 +0000
-Message-ID: <102734.merged.1604510981@nixpkgs.nixlore.dev>
-In-Reply-To: <102734@nixpkgs.nixlore.dev>
-References: <102734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minixml: 3.1 -> 3.2
+Date: Wed, 04 Nov 2020 17:30:10 +0000
+Message-ID: <102611.c721870105@nixpkgs.nixlore.dev>
+In-Reply-To: <102611@nixpkgs.nixlore.dev>
+References: <102611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102734
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102611#issuecomment-721870105
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4902a941c63017968161e1c56a70ba35400da16.
+Result of `nixpkgs-review pr 102611` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- aj-snapshot
