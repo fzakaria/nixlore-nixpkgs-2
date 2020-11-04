@@ -1,54 +1,58 @@
 From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] pantheon.switchboard-plug-about: patch some bugfixes
-Date: Wed, 04 Nov 2020 23:08:18 +0000
-Message-ID: <102837.patch.b387760d1ba4@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] pantheon.wingpanel-indicator-session: 2.2.8 -> 2020-09-13
+Date: Wed, 04 Nov 2020 23:08:19 +0000
+Message-ID: <102837.patch.77d3b0f5d749@nixpkgs.nixlore.dev>
 In-Reply-To: <102837@nixpkgs.nixlore.dev>
 References: <102837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/b387760d1ba4a3a40e9b7b16da61c1779f840f60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/77d3b0f5d7493e953158132c44171cade95187b9
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully fix https://github.com/NixOS/nixpkgs/issues/101221.
-Though that issue is flaky on the reproducibility.
+Lots of bugfixes but mostly https://github.com/elementary/wingpanel-indicator-session/pull/126
+which fixes https://github.com/NixOS/nixpkgs/issues/95658
 
-(cherry picked from commit 372e3a118dbf4b02a5c99aff69688d3e7672e34d)
+(cherry picked from commit 95c05e6c44404ff13e506fe487ffab177d422bcf)
 ---
- .../apps/switchboard-plugs/about/default.nix      | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ .../wingpanel-indicators/session/default.nix  | 19 +++----------------
+ 1 file changed, 3 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
-index 86db11a3dc31..f174c41abc7b 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/about/default.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , fetchFromGitHub
-+, fetchpatch
- , nix-update-script
- , pantheon
- , substituteAll
-@@ -47,6 +48,20 @@ stdenv.mkDerivation rec {
-   ];
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/session/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/session/default.nix
+index 4812e2bc91df..914db6cc8a94 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/session/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/session/default.nix
+@@ -16,28 +16,15 @@
  
-   patches = [
-+    # Get OS Info from GLib.Environment
-+    # https://github.com/elementary/switchboard-plug-about/pull/128
-+    (fetchpatch {
-+      url = "https://github.com/elementary/switchboard-plug-about/commit/5ed29988e3a895b2df66e5529df0f12a94d5517c.patch";
-+      sha256 = "1ipDxnpDZjpSEzZdtOeNe5U+QOXiB5M+hC3yDAsl/rQ=";
-+    })
-+
-+    # Use Pretty Name
-+    # https://github.com/elementary/switchboard-plug-about/pull/134
-+    (fetchpatch {
-+      url = "https://github.com/elementary/switchboard-plug-about/commit/653d131dc8fac10ae7523f2bf6b179ffffa9c0fd.patch";
-+      sha256 = "AsM49Dc9/yn2tG6fqjfedeOlDXUu+iEoyNUmNYLH+zE=";
-+    })
-+
-     (substituteAll {
-       src = ./fix-paths.patch;
-       inherit pciutils;
+ stdenv.mkDerivation rec {
+   pname = "wingpanel-indicator-session";
+-  version = "2.2.8";
++  version = "unstable-2020-09-13";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = pname;
+-    rev = version;
+-    sha256 = "sha256-iBbYOeGlv2lUFSK1qcd+4UJlCP/KCtdkx6i73jq6Ngo=";
++    rev = "e65c95f46adbfd598ad61933394d7bc3c5998278";
++    sha256 = "sha256-QKOfgAc6pDQYpETrFunZB6+rF1P8XIf0pjft/t9aWW0=";
+   };
+ 
+-  patches = [
+-    # build failure in vala 0.48.7
+-    # https://github.com/elementary/gala/pull/869#issuecomment-657147695
+-    (fetchpatch {
+-      url = "https://github.com/elementary/wingpanel-indicator-session/commit/ead6971c708eed8b844bd9acd7eed2ab8a97e803.patch";
+-      sha256 = "1v7w7zdia82d38ycr5zhckaxgf7gr15hsv05cv5khlki8frryn2x";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/elementary/wingpanel-indicator-session/commit/85347e676054635ac878fc542bd057398ca70d3e.patch";
+-      sha256 = "1vw4zx0qbhxmfzqhdcmwdp4fxvij7n3f5lwcplf5v3k9qsr3wm0n";
+-    })
+-  ];
+-
+   passthru = {
+     updateScript = nix-update-script {
+       attrPath = "pantheon.${pname}";
