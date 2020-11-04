@@ -1,69 +1,27 @@
-From: "leonardp" <leonardp@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.ceph.client.extraConfig not working as expected
-Date: Wed, 04 Nov 2020 11:49:43 +0000
-Message-ID: <102756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melmatcheq.lv2: init at 0.1
+Date: Wed, 04 Nov 2020 11:57:26 +0000
+Message-ID: <102743.rc517292453@nixpkgs.nixlore.dev>
+In-Reply-To: <102743.patch.65a524b45eb0@nixpkgs.nixlore.dev>
+References: <102743@nixpkgs.nixlore.dev> <102743.patch.65a524b45eb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102756
-X-GitHub-Login: leonardp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102743#discussion_r517292453
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The example given for [services.ceph.client.extraConfig](https://github.com/NixOS/nixpkgs/blob/nixos-20.09/nixos/modules/services/network-filesystems/ceph.nix#L327) does not seem work as expected.
+> diff --git a/pkgs/applications/audio/melmatcheq.lv2/default.nix b/pkgs/applications/audio/melmatcheq.lv2/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  installFlags = [ "INSTALL_DIR=$(out)/lib/lv2" ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/brummer10/MelMatchEQ.lv2";
+> +    description = "a profiling EQ using a 26 step Mel Frequency Band";
+> +    maintainers = [ maintainers.magnetophon ];
+> +    license = licenses.gpl3;
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. add the following to configuration.nix:
-```nix
-{    
-  services.ceph = {    
-    enable = true;    
-    global = {    
-      fsid = "fsid";
-      monHost = "127.0.0.1";
-    };            
-    client = {
-      enable = true;
-      extraConfig = {
-        "client.radosgw.node0" = { "some config option" = "true"; };
-      };
-    };
-  };
-}
-
-```
-2. run nixos-rebuild switch
-3.
-```
-error: The option value `services.ceph.client.extraConfig.client.radosgw.node0' in `/etc/nixos/example.nix' is not of type `string'.
-```
-
-**Expected behavior**
-Creation of a proper ceph client configuration.
-
-**Additional context**
-I am trying to build a NixOS configuration with a minimal ceph client configuration.
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.73, NixOS, 20.09.1599.d105075a1fd (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-20.09.1599.d105075a1fd, nixpkgs-unstable-21.03pre250093.0da76dab4c2"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: services.ceph.client.extraConfig
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/102756
+It's `gpl3` according to [LICENSE](https://github.com/brummer10/MelMatchEQ.lv2/blob/master/LICENSE), but `gpl2Plus` according to [sources](https://github.com/brummer10/MelMatchEQ.lv2/blob/3d91ab9eefe130986d2e6b7700c14726d85d044c/plugin/gx_melmatcheq.h#L6)...
