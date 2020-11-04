@@ -1,36 +1,51 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] brave: 1.12.112 -> 1.15.76
-Date: Wed, 04 Nov 2020 23:08:03 +0000
-Message-ID: <102837.patch.f46995886957@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] pango: 1.45.3 -> 1.45.5
+Date: Wed, 04 Nov 2020 23:08:04 +0000
+Message-ID: <102837.patch.b0930596688d@nixpkgs.nixlore.dev>
 In-Reply-To: <102837@nixpkgs.nixlore.dev>
 References: <102837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/f46995886957d6dca17e1bb3ea9abb2e3170c792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/b0930596688d0b82c36c481bd5642c853192aad7
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/pango/default.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index ceceffb8da08..fc4b5521b0d9 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -86,11 +86,11 @@ in
+diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
+index e3bdba9b3b1b..2797ca9375b9 100644
+--- a/pkgs/development/libraries/pango/default.nix
++++ b/pkgs/development/libraries/pango/default.nix
+@@ -9,26 +9,15 @@ with stdenv.lib;
  
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.12.112";
-+  version = "1.15.76";
+ let
+   pname = "pango";
+-  version = "1.45.3";
++  version = "1.45.5";
+ in stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
  
    src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "0nvxmz1wrr6cfyhbnrfjsy9szbjmvjl6080pgkp25xa8rcql5gmb";
-+    sha256 = "3b054584c2272a9eeb9029f754cabaf4804db295fd0e6b84ead680b08af38d48";
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "0zg6gvzk227q997jf1c9p7j5ra87nm008hlgq6q8na9xmgmw2x8z";
++    sha256 = "018p3j5dy1lcj9w47vm1328nz91p2qkvsmmw7fs1hcrdvq8xj7gn";
    };
  
-   dontConfigure = true;
+-  patches = [
+-    # Fix issue with Pango loading unsupported formats that
+-    # breaks mixed x11/opentype font packages.
+-    # See https://gitlab.gnome.org/GNOME/pango/issues/457
+-    # Remove on next release.
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/pango/commit/fe1ee773310bac83d8e5d3c062b13a51fb5fb4ad.patch";
+-      sha256 = "1px66g31l2jx4baaqi4md59wlmvw0ywgspn6zr919fxl4h1kkh0h";
+-    })
+-  ];
+-
+   # FIXME: docs fail on darwin
+   outputs = [ "bin" "dev" "out" ] ++ optional (!stdenv.isDarwin) "devdoc";
+ 
