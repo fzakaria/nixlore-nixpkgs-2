@@ -1,82 +1,30 @@
-From: "Flakebi" <flakebi@t-online.de>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.vim-markdown-composer: init at 2020-08-15
-Date: Wed, 04 Nov 2020 20:41:13 +0000
-Message-ID: <102824.patch.0c7318a22de0@nixpkgs.nixlore.dev>
-In-Reply-To: <102824@nixpkgs.nixlore.dev>
-References: <102824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antlr: 4.7 -> 4.8
+Date: Wed, 04 Nov 2020 20:41:29 +0000
+Message-ID: <102820.r523719083@nixpkgs.nixlore.dev>
+In-Reply-To: <102820@nixpkgs.nixlore.dev>
+References: <102820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102824/commits/0c7318a22de068d211e7f34ee5d21e8a91fcecab
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102820#pullrequestreview-523719083
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 13 +++++++++++++
- pkgs/misc/vim-plugins/overrides.nix    | 15 +++++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 3 files changed, 29 insertions(+)
+regression in azure-cli. Do you mind leaving the 4_7 package?
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index e1d8171ea0cd..21d16a3cc8c6 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -5497,6 +5497,19 @@ let
-     meta.homepage = "https://github.com/plasticboy/vim-markdown/";
-   };
- 
-+  vim-markdown-composer = buildVimPluginFrom2Nix {
-+    pname = "vim-markdown-composer";
-+    version = "2020-08-15";
-+    src = fetchFromGitHub {
-+      owner = "euclio";
-+      repo = "vim-markdown-composer";
-+      rev = "c0f98ec3d6c4cb49455c18f2aeb83c0dcbad1bc4";
-+      sha256 = "10vb3p8gksjy8zfzlkhirdsjwgvh1yv19plxwr404x87j393rs7n";
-+      fetchSubmodules = true;
-+    };
-+    meta.homepage = "https://github.com/euclio/vim-markdown-composer/";
-+  };
-+
-   vim-matchup = buildVimPluginFrom2Nix {
-     pname = "vim-matchup";
-     version = "2020-09-07";
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index 88e535da5b03..0031b6e7dc72 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -468,6 +468,21 @@ self: super: {
-     '';
-   });
- 
-+  vim-markdown-composer =
-+  let
-+    vim-markdown-composer-bin = rustPlatform.buildRustPackage rec {
-+      pname = "vim-markdown-composer-bin";
-+      inherit (super.vim-markdown-composer) src version;
-+      cargoSha256 = "iuhq2Zhdkib8hw4uvXBjwE5ZiN1kzairlzufaGuVkWc=";
-+    };
-+  in super.vim-markdown-composer.overrideAttrs(oldAttrs: rec {
-+    preFixup = ''
-+      substituteInPlace "$out"/share/vim-plugins/vim-markdown-composer/after/ftplugin/markdown/composer.vim \
-+        --replace "let l:args = [s:plugin_root . '/target/release/markdown-composer']" \
-+        "let l:args = ['${vim-markdown-composer-bin}/bin/markdown-composer']"
-+    '';
-+  });
-+
-   vim-metamath = super.vim-metamath.overrideAttrs(old: {
-     preInstall = "cd vim";
-   });
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index d161392ef16d..952de17e78c7 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -103,6 +103,7 @@ enricobacis/vim-airline-clock
- ensime/ensime-vim
- ervandew/supertab
- esneider/YUNOcommit.vim
-+euclio/vim-markdown-composer
- fannheyward/coc-markdownlint
- farmergreg/vim-lastplace
- fatih/vim-go
+```
+builder for '/nix/store/mij0zarqvrqwaa1c61dkq1lsj7cfycva-python3.7-azure-cli-2.14.0.drv' failed with exit code 1; last 10 log lines:
+  Processing ./azure_cli-2.14.0-py3-none-any.whl
+  Requirement already satisfied: azure-mgmt-reservations==0.6.0 in /nix/store/lrbr2qfvz277xd0y072gzlh9s5d2wcmr-python3.7-azure-mgmt-reservations-0.8.0/lib/python3.7/site-packages (from azure-cli==2.14.0) (0.6.0)
+  Requirement already satisfied: websocket-client~=0.56.0 in /nix/store/j22x6k4qha7dyx56k85gpsylkjdf53x5-python3.7-websocket_client-0.56.0/lib/python3.7/site-packages (from azure-cli==2.14.0) (0.56.0)
+  Requirement already satisfied: azure-mgmt-compute~=14.0 in /nix/store/6vyyg3y3wh1jfwxnji28w0h4qb3zsa73-python3.7-azure-mgmt-compute-17.0.0/lib/python3.7/site-packages (from azure-cli==2.14.0) (14.0.0)
+  Requirement already satisfied: azure-mgmt-synapse~=0.3.0 in /nix/store/myjf2z8nvm6hwfba8knziz44wkm43s0b-python3.7-azure-mgmt-synapse-0.4.0/lib/python3.7/site-packages (from azure-cli==2.14.0) (0.3.0)
+  Requirement already satisfied: azure-mgmt-imagebuilder~=0.4.0 in /nix/store/f8nl125m5bfhsffy0lhbhk717dv6d79b-python3.7-azure-mgmt-imagebuilder-0.4.0/lib/python3.7/site-packages (from azure-cli==2.14.0) (0.4.0)
+  Requirement already satisfied: azure-mgmt-containerservice~=9.4.0 in /nix/store/1cpd30pvh11h8rgp33pdlaw001ry3j9x-python3.7-azure-mgmt-containerservice-10.0.0/lib/python3.7/site-packages (from azure-cli==2.14.0) (9.4.0)
+  Requirement already satisfied: azure-mgmt-botservice~=0.2.0 in /nix/store/29a55fqkw9yv96d2cgyr452ngrwdfm8d-python3.7-azure-mgmt-botservice-0.2.0/lib/python3.7/site-packages (from azure-cli==2.14.0) (0.2.0)
+  ERROR: Could not find a version that satisfies the requirement antlr4-python3-runtime~=4.7.2 (from azure-cli==2.14.0) (from versions: none)
+  ERROR: No matching distribution found for antlr4-python3-runtime~=4.7.2 (from azure-cli==2.14.0)
+```
+I'm good with bumping `antlr4` to be `antlr4_8` though
