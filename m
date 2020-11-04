@@ -1,34 +1,36 @@
-From: "Masanori Ogino" <167209+omasanori@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mstflint: add description
-Date: Wed, 04 Nov 2020 23:00:33 +0000
-Message-ID: <102834.patch.3db4b04eb75c@nixpkgs.nixlore.dev>
-In-Reply-To: <102834@nixpkgs.nixlore.dev>
-References: <102834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] ant: 1.10.8 -> 1.10.9
+Date: Wed, 04 Nov 2020 23:02:25 +0000
+Message-ID: <102835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102834/commits/3db4b04eb75c3815e6651785a6111d3e1f3da28e
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102835
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While I am aware of a new version 4.15.0-1, I avoided touching the
-package itself as I can not test the package with real hardware.
 
-Signed-off-by: Masanori Ogino <167209+omasanori@users.noreply.github.com>
+###### Motivation for this change
+
+Addresses #101143 - CVE-2020-11979
+
+See also #102827 for PR for master.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/misc/mstflint/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/misc/mstflint/default.nix b/pkgs/tools/misc/mstflint/default.nix
-index 20d7110944d8..be3993d81ecf 100644
---- a/pkgs/tools/misc/mstflint/default.nix
-+++ b/pkgs/tools/misc/mstflint/default.nix
-@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
-   dontDisableStatic = true;  # the build fails without this. should probably be reported upstream
- 
-   meta = with stdenv.lib; {
-+    description = "Open source version of Mellanox Firmware Tools (MFT)";
-     homepage = "https://github.com/Mellanox/mstflint";
-     license = with licenses; [ gpl2 bsd2 ];
-     platforms = platforms.linux;
+GitHub: https://github.com/NixOS/nixpkgs/pull/102835
+base-commit: a6a3a368dda12910ab8948361fda319fb5278ab7
