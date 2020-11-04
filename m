@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv/native: provide patchelf on linux
-Date: Fri, 30 Oct 2020 18:32:14 +0000
-Message-ID: <96318.merged.1604082734@nixpkgs.nixlore.dev>
-In-Reply-To: <96318@nixpkgs.nixlore.dev>
-References: <96318@nixpkgs.nixlore.dev>
+Subject: Re: pinentry-tty: skip build qt5 and gtk2 libraries
+Date: Wed, 04 Nov 2020 08:09:08 +0000
+Message-ID: <96306.reopened.1604477348@nixpkgs.nixlore.dev>
+In-Reply-To: <96306@nixpkgs.nixlore.dev>
+References: <96306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96318
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96306
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 989b403c7feabeaf0dcd62c67670aa6f9f1786a2.
+Reopened.
