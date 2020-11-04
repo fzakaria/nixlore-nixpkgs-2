@@ -1,21 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.smugline,pythonPackages.smugpy: remove
-Date: Wed, 04 Nov 2020 17:13:15 +0000
-Message-ID: <102610.r523569825@nixpkgs.nixlore.dev>
-In-Reply-To: <102610@nixpkgs.nixlore.dev>
-References: <102610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coconut: init at 1.4.3
+Date: Wed, 04 Nov 2020 17:13:49 +0000
+Message-ID: <102675.c721861313@nixpkgs.nixlore.dev>
+In-Reply-To: <102675@nixpkgs.nixlore.dev>
+References: <102675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102610#pullrequestreview-523569825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102675#issuecomment-721861313
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+yea, tests which do impure things like doing git commands, should be deselected.
 
-LGTM
-
-Result of nixpkgs-review pr 102610 [1](https://github.com/Mic92/nixpkgs-review)
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Really, we just want to make sure that the package is usable at runtime and there's not any assumptions broken. E.g.  shell commands not working `/bin/bash`, or version incompatibilities with dependencies.
