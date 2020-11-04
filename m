@@ -1,66 +1,32 @@
 From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] nixos/gnome3: add favoriteAppsOverride option
-Date: Wed, 04 Nov 2020 23:08:34 +0000
-Message-ID: <102837.patch.dca668313aa4@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] nixos/gnome3: add gnome-calendar to favorites
+Date: Wed, 04 Nov 2020 23:08:35 +0000
+Message-ID: <102837.patch.b38395cb4a28@nixpkgs.nixlore.dev>
 In-Reply-To: <102837@nixpkgs.nixlore.dev>
 References: <102837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/dca668313aa4fba9ee277a4c5635d1e5b72da9db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/b38395cb4a285f0d11f6ab9ce3e01d567b452454
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rather messy and only needed for the installation cd, so it's
-an internal option.
-
-(cherry picked from commit 9cee7772e67c4e081c4d6f40d711dff108d7b9be)
+(cherry picked from commit 7df6af303e78986fa208c84f349afd928874fe62)
 ---
- .../services/x11/desktop-managers/gnome3.nix  | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ nixos/modules/services/x11/desktop-managers/gnome3.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index c378df567ee3..c25bc097230d 100644
+index c25bc097230d..9dfac56c7fea 100644
 --- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
 +++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -17,6 +17,11 @@ let
-     '';
-   };
+@@ -19,7 +19,7 @@ let
  
-+  defaultFavoriteAppsOverride = ''
-+    [org.gnome.shell]
-+    favorite-apps=[ 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop' ]
-+  '';
-+
+   defaultFavoriteAppsOverride = ''
+     [org.gnome.shell]
+-    favorite-apps=[ 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop' ]
++    favorite-apps=[ 'org.gnome.Geary.desktop', 'org.gnome.Calendar.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop' ]
+   '';
+ 
    nixos-gsettings-desktop-schemas = let
-     defaultPackages = with pkgs; [ gsettings-desktop-schemas gnome3.gnome-shell ];
-   in
-@@ -42,8 +47,7 @@ let
-        [org.gnome.desktop.screensaver]
-        picture-uri='file://${pkgs.nixos-artwork.wallpapers.simple-dark-gray-bottom.gnomeFilePath}'
- 
--       [org.gnome.shell]
--       favorite-apps=[ 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop' ]
-+       ${cfg.favoriteAppsOverride}
- 
-        ${cfg.extraGSettingsOverrides}
-      EOF
-@@ -123,6 +127,17 @@ in
-         apply = list: list ++ [ pkgs.gnome3.gnome-shell pkgs.gnome3.gnome-shell-extensions ];
-       };
- 
-+      favoriteAppsOverride = mkOption {
-+        internal = true; # this is messy
-+        default = defaultFavoriteAppsOverride;
-+        type = types.lines;
-+        example = literalExample ''
-+          [org.gnome.shell]
-+          favorite-apps=[ 'firefox.desktop', 'org.gnome.Calendar.desktop' ]
-+        '';
-+        description = "List of desktop files to put as favorite apps into gnome-shell. These need to be installed somehow globally.";
-+      };
-+
-       extraGSettingsOverrides = mkOption {
-         default = "";
-         type = types.lines;
