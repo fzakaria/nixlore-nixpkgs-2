@@ -1,17 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/services/network-filesystems/ipfs: refactor
-Date: Wed, 04 Nov 2020 00:13:43 +0000
-Message-ID: <102676.c721441545@nixpkgs.nixlore.dev>
-In-Reply-To: <102676@nixpkgs.nixlore.dev>
-References: <102676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libhandy: 0.0.13 -> 1.0.1
+Date: Wed, 04 Nov 2020 00:14:23 +0000
+Message-ID: <102678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102676#issuecomment-721441545
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102678
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good. If you don't mind, I rebased this on top of the common ancestor of master and 20.09, so it can be merged to both branches which I find easier for backporting a few changes in a row.
+###### Motivation for this change
 
-If you could check the boxing allow maintainers to push to the PR, I can just force push. Otherwise I will just merge this as-is and back port the normal way.
+Project became a proper GNOME project, version updated and URL changed.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 102678"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102678
+base-commit: e84d30d4dd63686e2a8e06b676b88af7ad722cda
