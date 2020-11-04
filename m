@@ -1,42 +1,36 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] kwave: build requires Qt5.14
-Date: Wed, 04 Nov 2020 12:51:02 +0000
-Message-ID: <102761.patch.212efc3dd462@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] minuet: build requires Qt5.14
+Date: Wed, 04 Nov 2020 12:51:03 +0000
+Message-ID: <102761.patch.5f42a3884e39@nixpkgs.nixlore.dev>
 In-Reply-To: <102761@nixpkgs.nixlore.dev>
 References: <102761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102761/commits/212efc3dd46206f1c17e8fbb6c89b277e4b5d0ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102761/commits/5f42a3884e399d6b45f275e1fa1c0ab08435550b
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/kwave.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/applications/kde/minuet.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/kde/kwave.nix b/pkgs/applications/kde/kwave.nix
-index 78a3d9ab4a54..1a831c7c8dd8 100644
---- a/pkgs/applications/kde/kwave.nix
-+++ b/pkgs/applications/kde/kwave.nix
-@@ -1,14 +1,17 @@
--{ mkDerivation, lib, extra-cmake-modules, kdoctools, qtmultimedia, kcompletion, kconfig, kcrash, kiconthemes, kio, audiofile, libsamplerate
--, alsaLib, libpulseaudio, flac, id3lib, libogg, libmad, libopus, libvorbis, fftw, librsvg }:
-+{ mkDerivation, lib, extra-cmake-modules, kdoctools, qtmultimedia, kcompletion, kconfig
-+, kcrash, kiconthemes, kio, audiofile, libsamplerate, alsaLib, libpulseaudio, flac, id3lib
-+, libogg, libmad, libopus, libvorbis, fftw, librsvg, qtbase }:
- 
- mkDerivation {
-   name = "kwave";
-+
+diff --git a/pkgs/applications/kde/minuet.nix b/pkgs/applications/kde/minuet.nix
+index cd98d56b86dd..2c0f0a5092d8 100644
+--- a/pkgs/applications/kde/minuet.nix
++++ b/pkgs/applications/kde/minuet.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation
++{ mkDerivation, qtbase
+ , lib, extra-cmake-modules, gettext, python
+ , drumstick, fluidsynth
+ , kcoreaddons, kcrash, kdoctools
+@@ -10,6 +10,7 @@ mkDerivation {
    meta = with lib; {
-     homepage = "https://kde.org/applications/en/multimedia/org.kde.kwave";
-     description = "A simple media player";
-     maintainers = with maintainers; [ freezeboy ];
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
+     license = with licenses; [ lgpl21 gpl3 ];
+     maintainers = with maintainers; [ peterhoeg HaoZeke ];
 +    broken = lib.versionOlder qtbase.version "5.14";
    };
-   nativeBuildInputs = [
-     extra-cmake-modules
+ 
+   nativeBuildInputs = [ extra-cmake-modules gettext kdoctools python qtdeclarative ];
