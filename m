@@ -1,39 +1,46 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] cinnamon.cinnamon-session: 4.6.1 -> 4.6.2
-Date: Wed, 04 Nov 2020 23:08:45 +0000
-Message-ID: <102837.patch.7b97ce6f8e40@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] cinnamon.cjs: don't use fork, 4.6.0 -> 2020-10-19
+Date: Wed, 04 Nov 2020 23:08:46 +0000
+Message-ID: <102837.patch.53b104bfdbc9@nixpkgs.nixlore.dev>
 In-Reply-To: <102837@nixpkgs.nixlore.dev>
 References: <102837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/7b97ce6f8e407e94b750e49e45419999f1f5c3cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/53b104bfdbc9ca4d05f42ec4181287ba799e2fc0
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7e6fd55ec6676fbe4fe5f5df6f8817bbf833ec3f)
----
- pkgs/desktops/cinnamon/cinnamon-session/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The code in that fork was been integrated into cjs master https://github.com/linuxmint/cjs/pull/84
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-session/default.nix b/pkgs/desktops/cinnamon/cinnamon-session/default.nix
-index 9e1420959619..4e9c09f4d735 100644
---- a/pkgs/desktops/cinnamon/cinnamon-session/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-session/default.nix
-@@ -27,13 +27,13 @@
+(cherry picked from commit feac386ca98d0e285c7468d0f2728de8922c95d3)
+---
+ pkgs/desktops/cinnamon/cjs/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/desktops/cinnamon/cjs/default.nix b/pkgs/desktops/cinnamon/cjs/default.nix
+index a810bdcc03e1..6471d06cd517 100644
+--- a/pkgs/desktops/cinnamon/cjs/default.nix
++++ b/pkgs/desktops/cinnamon/cjs/default.nix
+@@ -27,14 +27,14 @@
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "cinnamon-session";
--  version = "4.6.1";
-+  version = "4.6.2";
+-  pname = "cjs";
+-  version = "4.6.0-gjs-1.66.0";
++  pname = "cjs-unstable";
++  version = "2020-10-19";
  
    src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    sha256 = "13qqi3zqybz00czh0g5nqjx5iwna54cxd7mk9wkp30kj6raa4qca";
-+    sha256 = "133vpgs0dqr16pvx5wyxhfcargn9wl14z0q99m2pn93hf6zycmsv";
+-    owner = "leigh123linux";
+-    repo = pname;
+-    rev = "gjs-1.66.0";
+-    sha256 = "1pccz7h8mwljziflhn04gmfnbl99pvcj1byz1c6zn947v5gqskj1";
++    owner = "linuxmint";
++    repo = "cjs";
++    rev = "befc11adb5ba10681464e6fa81b1a79f108ce61c";
++    hash = "sha256-F2t8uKV2r29NxX2+3mYp5x1bug2lwihJZTK1dSS8rPg=";
    };
  
-   patches = [
+   outputs = [ "out" "dev" ];
