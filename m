@@ -1,20 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mondeja" <mondeja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtins: 4.2 -> 4.3
-Date: Wed, 04 Nov 2020 19:46:45 +0000
-Message-ID: <102581.c721938298@nixpkgs.nixlore.dev>
-In-Reply-To: <102581@nixpkgs.nixlore.dev>
-References: <102581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add md4c, pymd4c and mdpo packages
+Date: Wed, 04 Nov 2020 20:10:40 +0000
+Message-ID: <102668.c721949458@nixpkgs.nixlore.dev>
+In-Reply-To: <102668@nixpkgs.nixlore.dev>
+References: <102668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102581#issuecomment-721938298
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102668#issuecomment-721949458
+X-GitHub-Login: mondeja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102581` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- compactor
-- libtins
+Done, as of [v0.3.0](https://github.com/mondeja/mdpo/releases/tag/v0.3.0), mdpo releases will be made through tags and it will strictly comply with semantic versioning.
