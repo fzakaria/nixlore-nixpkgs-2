@@ -1,51 +1,41 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] pango: 1.45.3 -> 1.45.5
-Date: Wed, 04 Nov 2020 23:08:04 +0000
-Message-ID: <102837.patch.b0930596688d@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] mumble: 1.3.2 -> 1.3.3
+Date: Wed, 04 Nov 2020 23:08:05 +0000
+Message-ID: <102837.patch.7cfeb7ae7a4b@nixpkgs.nixlore.dev>
 In-Reply-To: <102837@nixpkgs.nixlore.dev>
 References: <102837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/b0930596688d0b82c36c481bd5642c853192aad7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/7cfeb7ae7a4be22f4e7aba84df9145f983d2dd8b
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/mumble-voip/mumble/releases/tag/1.3.3
+(cherry picked from commit 1bc72b3494593ea3e6ac5c46d246c92c378a884b)
 ---
- pkgs/development/libraries/pango/default.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+ pkgs/applications/networking/mumble/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
-index e3bdba9b3b1b..2797ca9375b9 100644
---- a/pkgs/development/libraries/pango/default.nix
-+++ b/pkgs/development/libraries/pango/default.nix
-@@ -9,26 +9,15 @@ with stdenv.lib;
+diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+index c205f18e3663..fd2fb4a8fb7b 100644
+--- a/pkgs/applications/networking/mumble/default.nix
++++ b/pkgs/applications/networking/mumble/default.nix
+@@ -133,14 +133,14 @@ let
+   } source;
  
- let
-   pname = "pango";
--  version = "1.45.3";
-+  version = "1.45.5";
- in stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
+   source = rec {
+-    version = "1.3.2";
++    version = "1.3.3";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0zg6gvzk227q997jf1c9p7j5ra87nm008hlgq6q8na9xmgmw2x8z";
-+    sha256 = "018p3j5dy1lcj9w47vm1328nz91p2qkvsmmw7fs1hcrdvq8xj7gn";
+     # Needs submodules
+     src = fetchFromGitHub {
+       owner = "mumble-voip";
+       repo = "mumble";
+       rev = version;
+-      sha256 = "1ljn7h7dr9iyhvq7rdh0prl7hzn9d2hhnxv0ni6dha6f7d9qbfy6";
++      sha256 = "1jaq5bl5gdpzd4pskpcd2j93g2w320znn4s8ck8f4jz5f46da1bj";
+       fetchSubmodules = true;
+     };
    };
- 
--  patches = [
--    # Fix issue with Pango loading unsupported formats that
--    # breaks mixed x11/opentype font packages.
--    # See https://gitlab.gnome.org/GNOME/pango/issues/457
--    # Remove on next release.
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/pango/commit/fe1ee773310bac83d8e5d3c062b13a51fb5fb4ad.patch";
--      sha256 = "1px66g31l2jx4baaqi4md59wlmvw0ywgspn6zr919fxl4h1kkh0h";
--    })
--  ];
--
-   # FIXME: docs fail on darwin
-   outputs = [ "bin" "dev" "out" ] ++ optional (!stdenv.isDarwin) "devdoc";
- 
