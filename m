@@ -1,41 +1,69 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "leonardp" <leonardp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 1.37.2 -> 1.37.3
-Date: Wed, 04 Nov 2020 11:43:31 +0000
-Message-ID: <102755.patch.9505b1644166@nixpkgs.nixlore.dev>
-In-Reply-To: <102755@nixpkgs.nixlore.dev>
-References: <102755@nixpkgs.nixlore.dev>
+Subject: services.ceph.client.extraConfig not working as expected
+Date: Wed, 04 Nov 2020 11:49:43 +0000
+Message-ID: <102756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102755/commits/9505b1644166fe0d87f0ad93bb0d07977a760967
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102756
+X-GitHub-Login: leonardp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 013dc4c263b2ec35f9736a2a4f6b4fe8a99ea890)
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+The example given for [services.ceph.client.extraConfig](https://github.com/NixOS/nixpkgs/blob/nixos-20.09/nixos/modules/services/network-filesystems/ceph.nix#L327) does not seem work as expected.
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 5603ff13b19a..9656db0bd843 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -25,7 +25,7 @@ let
-       else "");
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "1.37.2"; # Please backport all updates to the stable channel.
-+  version = "1.37.3"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "0n4g2fh1ibw6fl5vbnnchx2vafasqrq8rl9w0ch7lai665zkxsk3";
-+    sha256 = "0gyg67qhrqqn1676m7ki8h9akhn29fh1sxmj0kw5j7dx4cyc4mid";
-   };
- 
-   nativeBuildInputs = [
+**To Reproduce**
+Steps to reproduce the behavior:
+1. add the following to configuration.nix:
+```nix
+{    
+  services.ceph = {    
+    enable = true;    
+    global = {    
+      fsid = "fsid";
+      monHost = "127.0.0.1";
+    };            
+    client = {
+      enable = true;
+      extraConfig = {
+        "client.radosgw.node0" = { "some config option" = "true"; };
+      };
+    };
+  };
+}
+
+```
+2. run nixos-rebuild switch
+3.
+```
+error: The option value `services.ceph.client.extraConfig.client.radosgw.node0' in `/etc/nixos/example.nix' is not of type `string'.
+```
+
+**Expected behavior**
+Creation of a proper ceph client configuration.
+
+**Additional context**
+I am trying to build a NixOS configuration with a minimal ceph client configuration.
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.73, NixOS, 20.09.1599.d105075a1fd (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-20.09.1599.d105075a1fd, nixpkgs-unstable-21.03pre250093.0da76dab4c2"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: services.ceph.client.extraConfig
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/102756
