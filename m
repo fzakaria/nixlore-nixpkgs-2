@@ -1,104 +1,73 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] gnome3.gnome-online-miners: Apply some pending patches
-Date: Wed, 04 Nov 2020 09:51:52 +0000
-Message-ID: <102739.patch.c9f3736a209b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_079/100]_tracker=5F2:_2.3.4_=E2=86=92_2.3.6?=
+Date: Wed, 04 Nov 2020 09:51:53 +0000
+Message-ID: <102739.patch.a737f6eee175@nixpkgs.nixlore.dev>
 In-Reply-To: <102739@nixpkgs.nixlore.dev>
 References: <102739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/c9f3736a209b2b98201a8d67e24c2bb14ede9999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/a737f6eee17574dfd2d375e6b80fce4853ed7b87
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mainly to support Tracker 3.
+Disables autostart.
 ---
- .../core/gnome-online-miners/default.nix      | 47 ++++++++++++++++++-
- 1 file changed, 45 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/tracker/2.x/default.nix   | 12 ++----------
+ .../libraries/tracker/2.x/fix-paths.patch            | 12 ------------
+ 2 files changed, 2 insertions(+), 22 deletions(-)
+ delete mode 100644 pkgs/development/libraries/tracker/2.x/fix-paths.patch
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-online-miners/default.nix b/pkgs/desktops/gnome-3/core/gnome-online-miners/default.nix
-index 779e77fdabce..9a940458679f 100644
---- a/pkgs/desktops/gnome-3/core/gnome-online-miners/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-online-miners/default.nix
-@@ -1,5 +1,8 @@
- { stdenv
- , fetchurl
-+, fetchpatch
-+, autoconf-archive
-+, autoreconfHook
- , pkg-config
- , glib
- , gnome3
-@@ -10,7 +13,7 @@
- , grilo-plugins
- , gnome-online-accounts
- , libmediaart
--, tracker_2
-+, tracker
- , gfbgraph
- , librest
- , libsoup
-@@ -30,7 +33,43 @@ stdenv.mkDerivation rec {
-     sha256 = "1n2jz9i8a42zwxx5h8j2gdy6q1vyydh4vl00r0al7w8jzdh24p44";
+diff --git a/pkgs/development/libraries/tracker/2.x/default.nix b/pkgs/development/libraries/tracker/2.x/default.nix
+index fb111829c7e1..4c6f2292244b 100644
+--- a/pkgs/development/libraries/tracker/2.x/default.nix
++++ b/pkgs/development/libraries/tracker/2.x/default.nix
+@@ -26,27 +26,19 @@
+ , json-glib
+ , systemd
+ , dbus
+-, substituteAll
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "tracker";
+-  version = "2.3.4";
++  version = "2.3.6";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0vai0qz9jn3z5dlzysynwhbbmslp84ygdql81f5wfxxr98j54yap";
++    sha256 = "1wpfgzwzazyi1d6m73hbdk8gfb30xnh3y73vnnknya9m449b87mx";
    };
  
-+  patches = [
-+    # Fix use after free
-+    # https://gitlab.gnome.org/GNOME/gnome-online-miners/merge_requests/4
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gnome-online-miners/commit/9eb57c6a8cd1a925c508646edae936eee0a8e46b.patch";
-+      sha256 = "O1GRnzs33I0mFzrNDFkTGiBKstq5krYg7fwj60367TA=";
-+    })
-+
-+    # Port to Tracker 3
-+    # https://gitlab.gnome.org/GNOME/gnome-online-miners/merge_requests/3
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gnome-online-miners/commit/2d3798252807cad9eb061ed2b37e35170c1a1daf.patch";
-+      sha256 = "hwrkxroMpTfOwJAPkYQFdDCroZ2qSsvOgDetrJDig20=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gnome-online-miners/commit/1548c0c527f0e4389047448d7d3b6cff55278c8e.patch";
-+      sha256 = "U9w81c9Kze7kv5KHeGqvDeSNHzSayVrUG0XYsYMa1sg=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gnome-online-miners/commit/941ebd8890c9ac4f75a1f58ccbea9731f46ad912.patch";
-+      sha256 = "JHtDlZ54/BlSiUA3ROHfCTtTKSin3g6JNm8NS6pYML8=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gnome-online-miners/commit/d1681a64bc3f65894af2549e3ba2bffbaf6f539a.patch";
-+      sha256 = "9ZEatz5I81UAnjS1qCGWYDQQOxg/qp9Tg3xG/a+3goc=";
-+    })
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gnome-online-miners/commit/3d2af8785c84d6e50d8a8e6a2569a4b709184e94.patch";
-+      sha256 = "7bdUE2k6g3Z8sdGYEb6pUm1/wbKDe4BHbylXUzfuTG0=";
-+    })
-+  ];
-+
+-  patches = [
+-    (substituteAll {
+-      src = ./fix-paths.patch;
+-      gdbus = "${glib.bin}/bin/gdbus";
+-    })
+-  ];
+-
    nativeBuildInputs = [
-+    # patch changes configure.ac
-+    autoconf-archive
-+    autoreconfHook
-+
-     pkg-config
-     wrapGAppsHook
-   ];
-@@ -47,13 +86,17 @@ stdenv.mkDerivation rec {
-     grilo-plugins
-     gnome-online-accounts
-     libmediaart
--    tracker_2
-+    tracker
-     gfbgraph
-     json-glib
-     librest
-     dleyna-server
-   ];
- 
-+  NIX_CFLAGS_COMPILE = [
-+    "-Wno-error=format-security" # https://gitlab.gnome.org/GNOME/gnome-online-miners/merge_requests/3/diffs#note_942747
-+  ];
-+
-   enableParallelBuilding = true;
- 
-   passthru = {
+     meson
+     ninja
+diff --git a/pkgs/development/libraries/tracker/2.x/fix-paths.patch b/pkgs/development/libraries/tracker/2.x/fix-paths.patch
+deleted file mode 100644
+index f5c13c3fcdaf..000000000000
+--- a/pkgs/development/libraries/tracker/2.x/fix-paths.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+---- a/src/tracker-store/tracker-store.desktop.in
+-+++ b/src/tracker-store/tracker-store.desktop.in
+-@@ -1,8 +1,8 @@
+- [Desktop Entry]
+- Name=Tracker Store
+- Comment=Metadata database store and lookup manager
+--Exec=gdbus call -e -d org.freedesktop.DBus -o /org/freedesktop/DBus -m org.freedesktop.DBus.StartServiceByName org.freedesktop.Tracker1 0
+-+Exec=@gdbus@ call -e -d org.freedesktop.DBus -o /org/freedesktop/DBus -m org.freedesktop.DBus.StartServiceByName org.freedesktop.Tracker1 0
+- Terminal=false
+- Type=Application
+- Categories=Utility;
+- X-GNOME-Autostart-enabled=true
