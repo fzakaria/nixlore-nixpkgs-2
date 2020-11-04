@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.apron: split into multiple outputs
-Date: Wed, 04 Nov 2020 16:06:19 +0000
-Message-ID: <102720.rc517455501@nixpkgs.nixlore.dev>
-In-Reply-To: <102720.patch.ceb5821984e5@nixpkgs.nixlore.dev>
-References: <102720@nixpkgs.nixlore.dev> <102720.patch.ceb5821984e5@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 96: influxdb-1.8.3: 1 advisory [8.8]
+Date: Wed, 04 Nov 2020 16:06:22 +0000
+Message-ID: <102795.c721821873@nixpkgs.nixlore.dev>
+In-Reply-To: <102795@nixpkgs.nixlore.dev>
+References: <102795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102720#discussion_r517455501
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102795#issuecomment-721821873
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/apron/default.nix b/pkgs/development/ocaml-modules/apron/default.nix
-> @@ -13,8 +13,21 @@ stdenv.mkDerivation rec {
-> [...]
-> +    ./configure -prefix $out
-> +    mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/stublibs
-> +    runHook postConfigure
-> +  '';
-> +
-> +  postInstall = ''
-> +    mkdir -p $dev/lib
-> +    mv $out/lib/ocaml $dev/lib/
-
-Can we use install here?
+False positive: this affects the Jenkins InfluxDB Plugin
