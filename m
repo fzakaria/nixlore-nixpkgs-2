@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawiki: update 1.34.0 -> 1.34.4 [20.03]
-Date: Wed, 04 Nov 2020 14:37:52 +0000
-Message-ID: <102708.c721769497@nixpkgs.nixlore.dev>
-In-Reply-To: <102708@nixpkgs.nixlore.dev>
-References: <102708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melmatcheq.lv2: init at 0.1
+Date: Wed, 04 Nov 2020 14:39:34 +0000
+Message-ID: <102743.rc517391345@nixpkgs.nixlore.dev>
+In-Reply-To: <102743.rc517292453@nixpkgs.nixlore.dev>
+References: <102743@nixpkgs.nixlore.dev> <102743.rc517292453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102708#issuecomment-721769497
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102743#discussion_r517391345
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there breaking changes? If so it is maybe a better idea to update to 1.34.4.
+> diff --git a/pkgs/applications/audio/melmatcheq.lv2/default.nix b/pkgs/applications/audio/melmatcheq.lv2/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  installFlags = [ "INSTALL_DIR=$(out)/lib/lv2" ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/brummer10/MelMatchEQ.lv2";
+> +    description = "a profiling EQ using a 26 step Mel Frequency Band";
+> +    maintainers = [ maintainers.magnetophon ];
+> +    license = licenses.gpl3;
+
+Fixed upstream, and PR adapted accordingly.
