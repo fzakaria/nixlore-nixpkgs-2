@@ -1,35 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bennyandresen" <bennyandresen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coconut: init at 1.4.3
-Date: Wed, 04 Nov 2020 05:50:53 +0000
-Message-ID: <102675.rc517110536@nixpkgs.nixlore.dev>
-In-Reply-To: <102675.patch.4a59bd1444d6@nixpkgs.nixlore.dev>
-References: <102675@nixpkgs.nixlore.dev> <102675.patch.4a59bd1444d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babashka,clj-kondo: Depend on graalvm-ce
+Date: Wed, 04 Nov 2020 05:51:10 +0000
+Message-ID: <102693.r523059216@nixpkgs.nixlore.dev>
+In-Reply-To: <102693@nixpkgs.nixlore.dev>
+References: <102693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102675#discussion_r517110536
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102693#pullrequestreview-523059216
+X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/coconut/default.nix b/pkgs/development/python-modules/coconut/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "02rccpjnfxafp7csh49niba239yggp18cgjd2n9agalg71vfhlsh";
-> +  };
-> +
-> +  nativeBuildInputs = [ dos2unix findutils ];
-> +  propagatedBuildInputs = [ cpyparsing pygments prompt_toolkit ipykernel mypy watchdog ];
-> +
+Approved.
 
-There are no tests included. Please try to checkout from source and check if they have unit tests, and try to run them. Unit tests give a good indication that they package has a high degree of validity and correctness given the python package set.
+LGTM.
 
-If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors. Please see [pythonImportsCheck documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck) for more information.
+Both packages build and ran. I'm excited to update them to the latest version.
 
-```
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-```
+Reviewed-by: bennyandresen <bennyandresen@users.noreply.github.com>
