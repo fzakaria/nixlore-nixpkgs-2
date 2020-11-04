@@ -1,22 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vala-language-server: init at 0.48.1
-Date: Wed, 04 Nov 2020 00:13:12 +0000
-Message-ID: <102664.r522960943@nixpkgs.nixlore.dev>
-In-Reply-To: <102664@nixpkgs.nixlore.dev>
-References: <102664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/services/network-filesystems/ipfs: refactor
+Date: Wed, 04 Nov 2020 00:13:43 +0000
+Message-ID: <102676.c721441545@nixpkgs.nixlore.dev>
+In-Reply-To: <102676@nixpkgs.nixlore.dev>
+References: <102676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102664#pullrequestreview-522960943
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102676#issuecomment-721441545
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This looks good. If you don't mind, I rebased this on top of the common ancestor of master and 20.09, so it can be merged to both branches which I find easier for backporting a few changes in a row.
 
-Hi, overall copying the other expression and the dependency declaration is all good.
-
-Could we make additional changes as improvements?
-* gnome-builder support would be cool https://github.com/benwaffle/vala-language-server/blob/master/plugins/gnome-builder/meson.build
-
-It adds the following native dependencies https://github.com/benwaffle/vala-language-server/blob/master/plugins/gnome-builder/meson.build#L7
+If you could check the boxing allow maintainers to push to the PR, I can just force push. Otherwise I will just merge this as-is and back port the normal way.
