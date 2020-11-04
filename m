@@ -1,46 +1,57 @@
-From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
+From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] cinnamon.cjs: don't use fork, 4.6.0 -> 2020-10-19
-Date: Wed, 04 Nov 2020 23:08:46 +0000
-Message-ID: <102837.patch.53b104bfdbc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] pythonPackages.myfitnesspal: fix build
+Date: Wed, 04 Nov 2020 23:08:47 +0000
+Message-ID: <102837.patch.f2980aa9b12d@nixpkgs.nixlore.dev>
 In-Reply-To: <102837@nixpkgs.nixlore.dev>
 References: <102837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/53b104bfdbc9ca4d05f42ec4181287ba799e2fc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/f2980aa9b12dd4cb272d0ca16dc5a60dad17f313
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The code in that fork was been integrated into cjs master https://github.com/linuxmint/cjs/pull/84
-
-(cherry picked from commit feac386ca98d0e285c7468d0f2728de8922c95d3)
+(cherry picked from commit 7cea8833ebe5cdbb18f51c7c0c2bcd5d5bbbed85)
 ---
- pkgs/desktops/cinnamon/cjs/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../python-modules/myfitnesspal/default.nix     | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/cjs/default.nix b/pkgs/desktops/cinnamon/cjs/default.nix
-index a810bdcc03e1..6471d06cd517 100644
---- a/pkgs/desktops/cinnamon/cjs/default.nix
-+++ b/pkgs/desktops/cinnamon/cjs/default.nix
-@@ -27,14 +27,14 @@
- }:
+diff --git a/pkgs/development/python-modules/myfitnesspal/default.nix b/pkgs/development/python-modules/myfitnesspal/default.nix
+index 53e5f8253449..0638ce5d1ee5 100644
+--- a/pkgs/development/python-modules/myfitnesspal/default.nix
++++ b/pkgs/development/python-modules/myfitnesspal/default.nix
+@@ -1,6 +1,9 @@
+ { lib, fetchPypi, buildPythonPackage
+-, blessed, keyring, keyrings-alt, lxml, measurement, python-dateutil, requests, six
+-, mock, nose }:
++, blessed, keyring, keyrings-alt, lxml, measurement, python-dateutil, requests, six, rich
++, pytestCheckHook, mock, nose }:
++
++# TODO: Define this package in "all-packages.nix" using "toPythonApplication".
++# This currently errors out, complaining about not being able to find "etree" from "lxml" even though "lxml" is defined in "propagatedBuildInputs".
  
- stdenv.mkDerivation rec {
--  pname = "cjs";
--  version = "4.6.0-gjs-1.66.0";
-+  pname = "cjs-unstable";
-+  version = "2020-10-19";
- 
-   src = fetchFromGitHub {
--    owner = "leigh123linux";
--    repo = pname;
--    rev = "gjs-1.66.0";
--    sha256 = "1pccz7h8mwljziflhn04gmfnbl99pvcj1byz1c6zn947v5gqskj1";
-+    owner = "linuxmint";
-+    repo = "cjs";
-+    rev = "befc11adb5ba10681464e6fa81b1a79f108ce61c";
-+    hash = "sha256-F2t8uKV2r29NxX2+3mYp5x1bug2lwihJZTK1dSS8rPg=";
+ buildPythonPackage rec {
+   pname = "myfitnesspal";
+@@ -11,14 +14,18 @@ buildPythonPackage rec {
+     sha256 = "c2275e91c794a3569a76c47c78cf2ff04d7f569a98558227e899ead7b30af0d6";
    };
  
-   outputs = [ "out" "dev" ];
+-  # Remove overly restrictive version constraints on keyring and keyrings.alt
++  # Remove overly restrictive version constraints
+   postPatch = ''
+     sed -i 's/keyring>=.*/keyring/' requirements.txt
+     sed -i 's/keyrings.alt>=.*/keyrings.alt/' requirements.txt
++    sed -i 's/rich>=.*/rich/' requirements.txt
+   '';
+ 
+-  checkInputs = [ mock nose ];
+-  propagatedBuildInputs = [ blessed keyring keyrings-alt lxml measurement python-dateutil requests six ];
++  propagatedBuildInputs = [ blessed keyring keyrings-alt lxml measurement python-dateutil requests six rich ];
++
++  # Integration tests require an account to be set
++  disabledTests = [ "test_integration" ];
++  checkInputs = [ pytestCheckHook mock nose ];
+ 
+   meta = with lib; {
+     description = "Access your meal tracking data stored in MyFitnessPal programatically";
