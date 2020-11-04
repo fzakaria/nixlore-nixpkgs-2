@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] php73Extensions.blackfire: 1.41.0 -> 1.43.0
-Date: Wed, 04 Nov 2020 05:38:53 +0000
-Message-ID: <102711.patch.1581e7ed746d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_blackfire:_1.44.1_=E2=86=92_1.44.2?=
+Date: Wed, 04 Nov 2020 05:38:54 +0000
+Message-ID: <102711.patch.f76171b0dbb4@nixpkgs.nixlore.dev>
 In-Reply-To: <102711@nixpkgs.nixlore.dev>
 References: <102711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102711/commits/1581e7ed746db7a677451fd2f134ae01511e4a04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102711/commits/f76171b0dbb45708ecb7a626c642f4762cb989c8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/blackfire/php-probe.nix | 4 ++--
+ pkgs/development/tools/misc/blackfire/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/blackfire/php-probe.nix b/pkgs/development/tools/misc/blackfire/php-probe.nix
-index 5de2a05349a6..a14f5b0edb6b 100644
---- a/pkgs/development/tools/misc/blackfire/php-probe.nix
-+++ b/pkgs/development/tools/misc/blackfire/php-probe.nix
-@@ -17,11 +17,11 @@ let
-   }.${lib.versions.majorMinor php.version} or (throw "Unsupported PHP version.");
- in stdenv.mkDerivation rec {
-   pname = "php-blackfire";
--  version = "1.41.0";
-+  version = "1.43.0";
+diff --git a/pkgs/development/tools/misc/blackfire/default.nix b/pkgs/development/tools/misc/blackfire/default.nix
+index 08496d9f5202..27e043a9ac49 100644
+--- a/pkgs/development/tools/misc/blackfire/default.nix
++++ b/pkgs/development/tools/misc/blackfire/default.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "blackfire-agent";
+-  version = "1.44.1";
++  version = "1.44.2";
  
    src = fetchurl {
-     url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire-php/blackfire-php_${version}_amd64.deb";
--    sha256 = "0vbl48bccswk9ygb4sshn24cl33fk0xg8d1bcg7ihvdc45any9ww";
-+    sha256 = "1038qbpqkamd51ip25z6fbbz69faggahhdw75lnsd8prrwjcpli7";
+     url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire-php/blackfire-agent_${version}_amd64.deb";
+-    sha256 = "1p00flipm5x6r36gblfrfrd14byipilybrhfzv8rzpahz2b7r5hb";
++    sha256 = "1bam4sb0yhxciykph7wn41zs8fa7c9iwnbihd5kza0cylbb7fbkb";
    };
  
    nativeBuildInputs = [
