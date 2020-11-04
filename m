@@ -1,48 +1,51 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] chromium: 86.0.4240.75 -> 86.0.4240.111
-Date: Wed, 04 Nov 2020 23:07:37 +0000
-Message-ID: <102837.patch.35e7dd32bbcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] grafana: 7.2.1 -> 7.2.2
+Date: Wed, 04 Nov 2020 23:07:38 +0000
+Message-ID: <102837.patch.b08a6294e7ec@nixpkgs.nixlore.dev>
 In-Reply-To: <102837@nixpkgs.nixlore.dev>
 References: <102837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/35e7dd32bbcb853bd472a57ebfcde81a7e7807b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/b08a6294e7ec1619f9f928691d3c338ee5b27a34
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2020/10/stable-channel-update-for-desktop_20.html
-
-CVE-2020-16000 CVE-2020-16001 CVE-2020-16002 CVE-2020-15999 CVE-2020-16003
-
-(cherry picked from commit 7dc2d9f819c2180d1ae15b78b2eb4a7d35a299df)
-Backport of #101306.
+(cherry picked from commit f7bc6be76c9de2e691e240f65f18f1cc673e2ea5)
 ---
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/servers/monitoring/grafana/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 7523a6653f24..8a8bce3a194a 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,13 +1,13 @@
- {
-   "stable": {
--    "version": "86.0.4240.75",
--    "sha256": "1ddw4p9zfdzhi5hrd8x14k4w326znljzprnpfi2f917rlpnl2ynx",
--    "sha256bin64": "17isxkd80rccqim6izzl08vw4yr52qsk6djp1rmhhijzg9rsvghz"
-+    "version": "86.0.4240.111",
-+    "sha256": "05y7lwr89awkhvgmwkx3br9j4ap2aypg2wsc0nz8mi7kxc1dnyzj",
-+    "sha256bin64": "10aqiiydw4i3jxnw8xxdgkgcqbfqc67n1fbrg40y54kg0v5dz8l6"
-   },
-   "beta": {
--    "version": "87.0.4280.20",
--    "sha256": "1lqdxy6pm72h8ym5ij713rp055csqn19agy3sp6wnmp3pj688ic8",
--    "sha256bin64": "0r9wk2kgn7z0jjzpppr799jp5izxvh1ig4mv12iadz4y7dl47kaw"
-+    "version": "87.0.4280.27",
-+    "sha256": "0w0asxj7jlsw69cssfia8km4q9cx1c2mliks2rmhf4jk0hsghasm",
-+    "sha256bin64": "1lsx4mhy8nachfb8c9f3mrx5nqw2bi046dqirb4lnv7y80jjjs1k"
-   },
-   "dev": {
-     "version": "88.0.4292.2",
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index 9992e121616c..fc84afcf3844 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "grafana";
+-  version = "7.2.1";
++  version = "7.2.2";
+ 
+   excludedPackages = [ "release_publisher" ];
+ 
+@@ -10,15 +10,15 @@ buildGoModule rec {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "grafana";
+-    sha256 = "0hf5i7190qvcypr1x8j516k2q90n2fhxvaf84m5axzmyb4i4ym0r";
++    sha256 = "14i1h0v6bwb3y1xqs71dabriyd7gdgihb8wkf3gpjr4gnsywvsgm";
+   };
+ 
+   srcStatic = fetchurl {
+     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
+-    sha256 = "15kys49c4kwzh73ar54v9q3277m4vql2pi8y3pji6jq9gpw0piwr";
++    sha256 = "03jf5wnf89a3fawdayl5x5rfyc3dsf9wm5dm1ldz9fqk31biq8ky";
+   };
+ 
+-  vendorSha256 = "1b33kibvfa1qgalqb9ngxqimcn92cy8sllsc81wc9gmz4giz9mn1";
++  vendorSha256 = "03zvhznzdbi61kd0y0ldhx2n9zh3pwg1ias1shqgqyx46c9ysdzm";
+ 
+   postPatch = ''
+     substituteInPlace pkg/cmd/grafana-server/main.go \
