@@ -1,33 +1,46 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.gsl: fix building on darwin
-Date: Wed, 04 Nov 2020 17:03:24 +0000
-Message-ID: <102814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.gsl: fix building on darwin
+Date: Wed, 04 Nov 2020 17:03:25 +0000
+Message-ID: <102814.patch.9f9176d321cc@nixpkgs.nixlore.dev>
+In-Reply-To: <102814@nixpkgs.nixlore.dev>
+References: <102814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102814/commits/9f9176d321cc233814a3003115726dcf41a0ea36
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/102671#issuecomment-721845636
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102814
-base-commit: 0aaf9d61432d6fae51a8164bbb9fe97bd636441f
+ pkgs/development/ocaml-modules/gsl/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/gsl/default.nix b/pkgs/development/ocaml-modules/gsl/default.nix
+index c292c3d6ab5f..aebdf4adb27f 100644
+--- a/pkgs/development/ocaml-modules/gsl/default.nix
++++ b/pkgs/development/ocaml-modules/gsl/default.nix
+@@ -1,6 +1,4 @@
+-{ lib, fetchurl, buildDunePackage, pkg-config, gsl
+-, dune-configurator
+-}:
++{ stdenv, fetchurl, buildDunePackage, pkg-config, gsl, darwin, dune-configurator }:
+ 
+ buildDunePackage rec {
+   pname = "gsl";
+@@ -14,11 +12,12 @@ buildDunePackage rec {
+   };
+ 
+   buildInputs = [ dune-configurator gsl pkg-config ];
++  propagatedBuildInputs = stdenv.lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Accelerate ];
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = "https://mmottl.github.io/gsl-ocaml/";
+     description = "OCaml bindings to the GNU Scientific Library";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = [ lib.maintainers.vbgl ];
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ vbgl ];
+   };
+ }
