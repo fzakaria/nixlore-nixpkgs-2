@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseeffects: 4.8.1 -> 4.8.2
-Date: Wed, 04 Nov 2020 10:46:53 +0000
-Message-ID: <102738.merged.1604486813@nixpkgs.nixlore.dev>
-In-Reply-To: <102738@nixpkgs.nixlore.dev>
-References: <102738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09-staging] openssh: 8.3p1 -> 8.4p1
+Date: Wed, 04 Nov 2020 10:48:27 +0000
+Message-ID: <102656.r523245215@nixpkgs.nixlore.dev>
+In-Reply-To: <102656@nixpkgs.nixlore.dev>
+References: <102656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102738
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102656#pullrequestreview-523245215
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f838052d4f8c63db19e7b066c37dd0964ebc6d9b.
+Approved.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
