@@ -1,41 +1,52 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_096/100]_gobject-introspection:_1.66.0_=E2=86=92_1.66.1?=
-Date: Wed, 04 Nov 2020 09:52:10 +0000
-Message-ID: <102739.patch.1e314c363d6c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_097/100]_gnome3.gdm:_3.38.0_=E2=86=92_3.38.1?=
+Date: Wed, 04 Nov 2020 09:52:11 +0000
+Message-ID: <102739.patch.7665d285678c@nixpkgs.nixlore.dev>
 In-Reply-To: <102739@nixpkgs.nixlore.dev>
 References: <102739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/1e314c363d6c477200f14a4b9bfc5df6833552fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/7665d285678c357cdcf7d887584d8d677aa1115d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix vips build.
 ---
- pkgs/development/libraries/gobject-introspection/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome-3/core/gdm/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
-index 9bac8bc71a19..97b3ea9a8f10 100644
---- a/pkgs/development/libraries/gobject-introspection/default.nix
-+++ b/pkgs/development/libraries/gobject-introspection/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/desktops/gnome-3/core/gdm/default.nix b/pkgs/desktops/gnome-3/core/gdm/default.nix
+index f068ab531d98..98257c80f0f0 100644
+--- a/pkgs/desktops/gnome-3/core/gdm/default.nix
++++ b/pkgs/desktops/gnome-3/core/gdm/default.nix
+@@ -47,13 +47,13 @@ in
  
  stdenv.mkDerivation rec {
-   pname = "gobject-introspection";
--  version = "1.66.0";
-+  version = "1.66.1";
+   pname = "gdm";
+-  version = "3.38.0";
++  version = "3.38.1";
  
-   # outputs TODO: share/gobject-introspection-1.0/tests is needed during build
-   # by pygobject3 (and maybe others), but it's only searched in $out
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0q00llz0p7qik19a9fxq4bf6mqqqivkv77fqhcgqygvwxhxflrix";
-+    sha256 = "078n0q7b6z682mf4irclrksm73cyixq295mqnqifl9plwmgaai6x";
+     url = "mirror://gnome/sources/gdm/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1fimhklb204rflz8k345756jikgbw8113hms3zlcwk6975f43m26";
++    sha256 = "0wkzy5mrxq963fm4pmn6bhml73zmc8bq61frm77a175046c590q8";
    };
  
-   patches = [
+   mesonFlags = [
+@@ -122,13 +122,6 @@ stdenv.mkDerivation rec {
+     # Set up the environment properly when launching sessions
+     # https://github.com/NixOS/nixpkgs/issues/48255
+     ./reset-environment.patch
+-
+-    # Fix runtime patch location.
+-    # https://gitlab.gnome.org/GNOME/gdm/-/merge_requests/114
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/gdm/-/commit/9d841d681f3d1c58e3df51a98421257f774cd185.patch";
+-      sha256 = "0lf5kpz9ghylqlbybc0mpfsvr4i29z1ag8wf6j1918hjrfcipnxj";
+-    })
+   ];
+ 
+   postPatch = ''
