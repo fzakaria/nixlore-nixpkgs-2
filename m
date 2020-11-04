@@ -1,32 +1,60 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] tepl: split to multiple outputs
-Date: Wed, 04 Nov 2020 09:50:55 +0000
-Message-ID: <102739.patch.5a3749e3b342@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] tracker: clean up dependencies
+Date: Wed, 04 Nov 2020 09:50:56 +0000
+Message-ID: <102739.patch.3c4de3121053@nixpkgs.nixlore.dev>
 In-Reply-To: <102739@nixpkgs.nixlore.dev>
 References: <102739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/5a3749e3b3426d42051cc6af7f742c3b9d3b2092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/3c4de3121053b327965f4ec844e4602d71136fc6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So that gtk3.dev is not pulled into the closure.
 ---
- pkgs/development/libraries/tepl/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/tracker/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/tepl/default.nix b/pkgs/development/libraries/tepl/default.nix
-index aa055b2dc279..77cf9fd0247d 100644
---- a/pkgs/development/libraries/tepl/default.nix
-+++ b/pkgs/development/libraries/tepl/default.nix
-@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
-   pname = "tepl";
-   version = "5.0.0";
- 
-+  outputs = [ "out" "dev" ];
-+
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-     sha256 = "0x2s0ks575b57jdqnp9r9miz40pm705n2dlj2k8bfj1hyl22kgf6";
+diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
+index cde81146d4c4..8073188ceb95 100644
+--- a/pkgs/development/libraries/tracker/default.nix
++++ b/pkgs/development/libraries/tracker/default.nix
+@@ -8,9 +8,7 @@
+ , gobject-introspection
+ , python3
+ , gtk-doc
+-, docbook_xsl
+-, docbook_xml_dtd_412
+-, docbook_xml_dtd_43
++, docbook-xsl-nons
+ , docbook_xml_dtd_45
+ , libxml2
+ , glib
+@@ -22,7 +20,6 @@
+ , gnome3
+ , icu
+ , libuuid
+-, networkmanager
+ , libsoup
+ , json-glib
+ , systemd
+@@ -59,9 +56,7 @@ stdenv.mkDerivation rec {
+     wrapGAppsHook
+     gobject-introspection
+     gtk-doc
+-    docbook_xsl
+-    docbook_xml_dtd_412
+-    docbook_xml_dtd_43
++    docbook-xsl-nons
+     docbook_xml_dtd_45
+     python3 # for data-generators
+     systemd # used for checks to install systemd user service
+@@ -73,7 +68,6 @@ stdenv.mkDerivation rec {
+     libxml2
+     sqlite
+     icu
+-    networkmanager
+     libsoup
+     libuuid
+     json-glib
