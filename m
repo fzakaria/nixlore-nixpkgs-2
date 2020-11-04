@@ -1,36 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdfsam-basic: 4.1.4 -> 4.2.0
-Date: Wed, 04 Nov 2020 02:45:45 +0000
-Message-ID: <102695.patch.566c7012c018@nixpkgs.nixlore.dev>
-In-Reply-To: <102695@nixpkgs.nixlore.dev>
-References: <102695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vala-language-server: init at 0.48.1
+Date: Wed, 04 Nov 2020 02:49:30 +0000
+Message-ID: <102664.c721481803@nixpkgs.nixlore.dev>
+In-Reply-To: <102664@nixpkgs.nixlore.dev>
+References: <102664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102695/commits/566c7012c018bfb5795cb99d904f5279b16f60ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102664#issuecomment-721481803
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pdfsam-basic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Result of `nixpkgs-review pr 102664` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 1 package failed to build:
+> 
+> ```
+> Found ninja-1.10.1 at /nix/store/ba77flp1iya22w2v7yih1vwz8z4zwdnb-ninja-1.10.1/bin/ninja
+> Using 'STRIP' from environment with value: 'strip'
+> Using 'STRIP' from environment with value: 'strip'
+> meson: enabled parallel building
+> @nix { "action": "setPhase", "phase": "buildPhase" }
+> building
+> build flags: -j8 -l8
+> ^M[0/34] Generating vala-language-server.1 with a custom commandninja: fatal: posix_spawn: No such file or directory
+> ```
 
-diff --git a/pkgs/applications/misc/pdfsam-basic/default.nix b/pkgs/applications/misc/pdfsam-basic/default.nix
-index a6dd86393ff1..d8e55e113b28 100644
---- a/pkgs/applications/misc/pdfsam-basic/default.nix
-+++ b/pkgs/applications/misc/pdfsam-basic/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pdfsam-basic";
--  version = "4.1.4";
-+  version = "4.2.0";
- 
-   src = fetchurl {
-     url = "https://github.com/torakiki/pdfsam/releases/download/v${version}/pdfsam_${version}-1_amd64.deb";
--    sha256 = "1gw3cmc8c1xxc55bm71v1dz9x9560lbhx9nkwprarhxlmn0m0zzp";
-+    sha256 = "0dhwaadk2qw7avpfnw0mgqv3yhjsm4qm88yyy4w24a3cqzrvb56g";
-   };
- 
-   unpackPhase = ''
+Interesting, it passed on ofborg. Will try to reproduce
