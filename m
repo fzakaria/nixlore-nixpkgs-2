@@ -1,44 +1,37 @@
-From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] pythonPackages.pyotp: disable on Python27
-Date: Wed, 04 Nov 2020 23:07:58 +0000
-Message-ID: <102837.patch.f041a6d0778e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_025/100]_cryptoverif:_2.01pl1_=E2=86=92_2.03pl1?=
+Date: Wed, 04 Nov 2020 23:07:59 +0000
+Message-ID: <102837.patch.3179e7f34445@nixpkgs.nixlore.dev>
 In-Reply-To: <102837@nixpkgs.nixlore.dev>
 References: <102837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/f041a6d0778e5f424f4c637802abafcacf66f88a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/3179e7f344457933392960bfee5ec5aa6865d28c
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7a348085020e35f7f8bbe7f7fad59081f2aad025)
+(cherry picked from commit 2cb651ad144e5cbfb5c0eae53bea2b9c81797873)
 ---
- pkgs/development/python-modules/pyotp/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/applications/science/logic/cryptoverif/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyotp/default.nix b/pkgs/development/python-modules/pyotp/default.nix
-index 40efd6012910..310ad95808ac 100644
---- a/pkgs/development/python-modules/pyotp/default.nix
-+++ b/pkgs/development/python-modules/pyotp/default.nix
-@@ -1,17 +1,16 @@
--{ lib, buildPythonPackage, fetchPypi, isPy27, urllib3 }:
-+{ lib, buildPythonPackage, fetchPypi, isPy27 }:
+diff --git a/pkgs/applications/science/logic/cryptoverif/default.nix b/pkgs/applications/science/logic/cryptoverif/default.nix
+index 6877060d36d6..28295ea28922 100644
+--- a/pkgs/applications/science/logic/cryptoverif/default.nix
++++ b/pkgs/applications/science/logic/cryptoverif/default.nix
+@@ -2,11 +2,11 @@
  
- buildPythonPackage rec {
-   pname = "pyotp";
-   version = "2.4.0";
-+  disabled = isPy27;
+ stdenv.mkDerivation rec {
+   pname = "cryptoverif";
+-  version = "2.01pl1";
++  version = "2.03pl1";
  
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "01eceab573181188fe038d001e42777884a7f5367203080ef5bda0e30fe82d28";
+   src = fetchurl {
+     url    = "http://prosecco.gforge.inria.fr/personal/bblanche/cryptoverif/cryptoverif${version}.tar.gz";
+-    sha256 = "1bkmrv3wsy8mwhrxd3z3br9zgv37c2w6443rm4s9jl0aphcgnbiw";
++    sha256 = "0q7qa1qm7mbky3m36445gdmgmkb9mrhrdsk7mmwn8fzw0rfc6z00";
    };
  
--  doCheck = (!isPy27); # Tests import urllib3 in a way python27 does not support
--
--  checkInputs = [ urllib3 ];
-+  pythonImportsCheck = [ "pyotp" ];
- 
-   meta = with lib; {
-     description = "Python One Time Password Library";
+   buildInputs = [ ocaml ];
