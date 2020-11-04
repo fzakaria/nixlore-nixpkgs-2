@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] sddm: add patch for CVE-2020-28049
-Date: Wed, 04 Nov 2020 12:41:06 +0000
-Message-ID: <102760.c721709030@nixpkgs.nixlore.dev>
-In-Reply-To: <102760@nixpkgs.nixlore.dev>
-References: <102760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babashka,clj-kondo: Depend on graalvm-ce
+Date: Wed, 04 Nov 2020 12:43:55 +0000
+Message-ID: <102693.r523325018@nixpkgs.nixlore.dev>
+In-Reply-To: <102693@nixpkgs.nixlore.dev>
+References: <102693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102760#issuecomment-721709030
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102693#pullrequestreview-523325018
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this changeset applies to 20.03 as well, so when merged I'll pick this commit.
+Approved.
+
+Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>
