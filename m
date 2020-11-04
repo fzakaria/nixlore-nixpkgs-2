@@ -1,68 +1,34 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] treewide: mark broken, q-z
-Date: Wed, 04 Nov 2020 23:09:01 +0000
-Message-ID: <102837.patch.9a0b14b097d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] rl-2009: release on a Tuesday
+Date: Wed, 04 Nov 2020 23:09:02 +0000
+Message-ID: <102837.patch.d352ff3024c0@nixpkgs.nixlore.dev>
 In-Reply-To: <102837@nixpkgs.nixlore.dev>
 References: <102837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/9a0b14b097d6e15ed718d38df5c48cec6caa98be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/d352ff3024c08000577ac8b423fb5854a5c5e3d2
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/misc/qmk_firmware/default.nix | 1 +
- pkgs/servers/rt/default.nix                    | 1 +
- pkgs/top-level/ruby-packages.nix               | 4 +++-
- 3 files changed, 5 insertions(+), 1 deletion(-)
+Because hydra took it's good old time
 
-diff --git a/pkgs/development/misc/qmk_firmware/default.nix b/pkgs/development/misc/qmk_firmware/default.nix
-index 38b1df3ca3b5..45fae5bd3051 100644
---- a/pkgs/development/misc/qmk_firmware/default.nix
-+++ b/pkgs/development/misc/qmk_firmware/default.nix
-@@ -36,4 +36,5 @@ in stdenv.mkDerivation {
-     dfu-programmer
-     dfu-util
-   ];
-+  meta.broken = true;
- }
-diff --git a/pkgs/servers/rt/default.nix b/pkgs/servers/rt/default.nix
-index 94fd1661c3f5..300bfbb890e2 100644
---- a/pkgs/servers/rt/default.nix
-+++ b/pkgs/servers/rt/default.nix
-@@ -98,5 +98,6 @@ stdenv.mkDerivation rec {
+(cherry picked from commit 5a08ab936ba779d8ec043f5e01727e30a9b24af5)
+---
+ nixos/doc/manual/release-notes/rl-2009.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index 1659eeb75f4b..3dfc6cd47ae3 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -3,7 +3,7 @@
+          xmlns:xi="http://www.w3.org/2001/XInclude"
+          version="5.0"
+          xml:id="sec-release-20.09">
+- <title>Release 20.09 (“Nightingale”, 2020.10/26)</title>
++ <title>Release 20.09 (“Nightingale”, 2020.10/27)</title>
  
-   meta = {
-     platforms = stdenv.lib.platforms.unix;
-+    broken = true;
-   };
- }
-diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
-index ef82be30b620..26eb44fb3ca0 100644
---- a/pkgs/top-level/ruby-packages.nix
-+++ b/pkgs/top-level/ruby-packages.nix
-@@ -1132,6 +1132,7 @@
-       type = "gem";
-     };
-     version = "3.4.1";
-+    meta.broken = true;
-   };
-   hashie = {
-     groups = ["default"];
-@@ -1721,6 +1722,7 @@
-       type = "gem";
-     };
-     version = "3.4.1";
-+    meta.broken = true;
-   };
-   parallel = {
-     groups = ["default"];
-@@ -2643,4 +2645,4 @@
-     };
-     version = "1.4.11";
-   };
--}
-\ No newline at end of file
-+}
+   <para>
+    Support is planned until the end of April 2021, handing over to 21.03.
