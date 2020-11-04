@@ -1,39 +1,40 @@
 From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] nixos/gnome3: add gnome-connections to core-utilities
-Date: Wed, 04 Nov 2020 09:50:39 +0000
-Message-ID: <102739.patch.0b767c8b3d5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] nixos/gnome3: update links
+Date: Wed, 04 Nov 2020 09:50:40 +0000
+Message-ID: <102739.patch.cd48c50e3583@nixpkgs.nixlore.dev>
 In-Reply-To: <102739@nixpkgs.nixlore.dev>
 References: <102739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/0b767c8b3d5a9de3e55b8196f8f0984a70dc61fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/cd48c50e35831c5c3f5e51d02433bb18ac09c24a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When we redid the default apps we didn't add gnome-boxes for
-rdp/vnc. (plus it doesn't really work well in nixos). With gnome-connections
-we can now have this functionality, as file sharing is a default function
-in g-c-c Sharing.
 ---
- nixos/modules/services/x11/desktop-managers/gnome3.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ nixos/modules/services/x11/desktop-managers/gnome3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index acccbdb9950a..1fd7797a873a 100644
+index 1fd7797a873a..93a46f005bf3 100644
 --- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
 +++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -393,11 +393,10 @@ in
-         gnome-system-monitor
-         gnome-weather
-         nautilus
-+        pkgs.gnome-connections
-         simple-scan
-         totem
-         yelp
--        # Unsure if sensible for NixOS
--        /* gnome-boxes */
-       ] config.environment.gnome3.excludePackages);
+@@ -323,7 +323,7 @@ in
+         source-sans-pro
+       ];
  
-       # Enable default program modules
+-      # Adapt from https://gitlab.gnome.org/GNOME/gnome-build-meta/blob/gnome-3-36/elements/core/meta-gnome-core-shell.bst
++      # Adapt from https://gitlab.gnome.org/GNOME/gnome-build-meta/blob/gnome-3-38/elements/core/meta-gnome-core-shell.bst
+       environment.systemPackages = with pkgs.gnome3; [
+         adwaita-icon-theme
+         gnome-backgrounds
+@@ -368,7 +368,7 @@ in
+       };
+     })
+ 
+-    # Adapt from https://gitlab.gnome.org/GNOME/gnome-build-meta/blob/gnome-3-36/elements/core/meta-gnome-core-utilities.bst
++    # Adapt from https://gitlab.gnome.org/GNOME/gnome-build-meta/blob/gnome-3-38/elements/core/meta-gnome-core-utilities.bst
+     (mkIf serviceCfg.core-utilities.enable {
+       environment.systemPackages = (with pkgs.gnome3; removePackagesByName [
+         baobab
