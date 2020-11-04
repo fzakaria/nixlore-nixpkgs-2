@@ -1,38 +1,43 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] sddm: add patch for CVE-2020-28049
-Date: Wed, 04 Nov 2020 12:39:06 +0000
-Message-ID: <102760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sddm: add patch for CVE-2020-28049
+Date: Wed, 04 Nov 2020 12:39:07 +0000
+Message-ID: <102760.patch.faf436ea7915@nixpkgs.nixlore.dev>
+In-Reply-To: <102760@nixpkgs.nixlore.dev>
+References: <102760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102760/commits/faf436ea7915672835fce7a6b99576f491595d15
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 > Local privilege escalation due to race condition in creation of the Xauthority file.
 
-https://www.openwall.com/lists/oss-security/2020/11/04/2
-
 Fixes: CVE-2020-28049
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102760
-base-commit: 8d8c3ff77cf9c933882008c257b5c8736ed388df
+ pkgs/applications/display-managers/sddm/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
+index 3ebeaa6262b7..f5549cb28e0f 100644
+--- a/pkgs/applications/display-managers/sddm/default.nix
++++ b/pkgs/applications/display-managers/sddm/default.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation, lib, fetchFromGitHub
++{ mkDerivation, lib, fetchFromGitHub, fetchpatch
+ , cmake, extra-cmake-modules, pkgconfig, libxcb, libpthreadstubs
+ , libXdmcp, libXau, qtbase, qtdeclarative, qtquickcontrols2, qttools, pam, systemd
+ }:
+@@ -19,6 +19,11 @@ in mkDerivation {
+ 
+   patches = [
+     ./sddm-ignore-config-mtime.patch
++    (fetchpatch {
++      name = "CVE-2020-28049.patch";
++      url = "https://github.com/sddm/sddm/commit/be202f533ab98a684c6a007e8d5b4357846bc222.patch";
++      sha256 = "119zqfldaqs4066wifn64n1xmhv1qd2acd9hcshw9hyl2j84pz8h";
++    })
+   ];
+ 
+   postPatch =
