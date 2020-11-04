@@ -1,15 +1,35 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] antlr: 4.7 -> 4.8
-Date: Wed, 04 Nov 2020 21:42:29 +0000
-Message-ID: <102820.c721990693@nixpkgs.nixlore.dev>
-In-Reply-To: <102820@nixpkgs.nixlore.dev>
-References: <102820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifiBeta: 6.0.23 -> 6.0.28
+Date: Wed, 04 Nov 2020 21:46:25 +0000
+Message-ID: <102829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102820#issuecomment-721990693
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102829
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer I've added the losen bound for `azure-cli`. I did not detected it because I basically `grep`ed for `antlr4_7` in the repo. Thank you!
+###### Motivation for this change
+
+Update Unifi "beta" controller to 6.0.28.
+
+https://community.ui.com/releases/UniFi-Network-Controller-6-0-28/23c77a99-0957-449a-b3c0-58a37d4df81f
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102829
+base-commit: 4cacea5a16879a460087afd84d01a633a24c9d8b
