@@ -1,15 +1,27 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "cmcaine" <cmcaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: fix on darwin
-Date: Wed, 04 Nov 2020 05:59:32 +0000
-Message-ID: <101840.merged.1604469572@nixpkgs.nixlore.dev>
-In-Reply-To: <101840@nixpkgs.nixlore.dev>
-References: <101840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] julia: init at 1.5
+Date: Wed, 04 Nov 2020 11:09:30 +0000
+Message-ID: <101933.rc517267390@nixpkgs.nixlore.dev>
+In-Reply-To: <101933.rc514580275@nixpkgs.nixlore.dev>
+References: <101933@nixpkgs.nixlore.dev> <101933.rc514580275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101840
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101933#discussion_r517267390
+X-GitHub-Login: cmcaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18723740d9f0b03c9e77ff1438b0658f27506c02.
+> diff --git a/pkgs/development/compilers/julia/1.5.nix b/pkgs/development/compilers/julia/1.5.nix
+> @@ -0,0 +1,163 @@
+> [...]
+> +    # LibGit2 fails with a weird error, so we skip it as well now
+> +    rm stdlib/LibGit2/test/runtests.jl && touch stdlib/LibGit2/test/runtests.jl
+> +    sed -e 's/Invalid Content-Type:/invalid Content-Type:/g' -i ./stdlib/LibGit2/test/libgit2.jl
+> +    sed -e 's/Failed to resolve /failed to resolve /g' -i ./stdlib/LibGit2/test/libgit2.jl
+> +  '';
+> +
+> +  buildInputs = [
+> +    arpack fftw fftwSinglePrec gmp libgit2 libunwind mpfr
+
+Deffo should not use system GMP.
