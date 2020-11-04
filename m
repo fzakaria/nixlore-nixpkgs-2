@@ -1,31 +1,41 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/57] rssguard: migrate to Qt5.15
-Date: Wed, 04 Nov 2020 23:24:38 +0000
-Message-ID: <102840.patch.5c2d391f7366@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/57] obs-studio,obs-v4l2sink: migrate to Qt5.15
+Date: Wed, 04 Nov 2020 23:24:39 +0000
+Message-ID: <102840.patch.8b0dee1dc67e@nixpkgs.nixlore.dev>
 In-Reply-To: <102840@nixpkgs.nixlore.dev>
 References: <102840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102840/commits/5c2d391f7366176a0d2dbe46d584c5b71432d3d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102840/commits/8b0dee1dc67ebbd16aefdaf0015503b1c8de2e84
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+obs-nvi was not touched but should be modified as well,
+it requires a custom download that I don't use, so I prefer to
+let official maintainer do it.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ac393e98251..bdbcb00a8608 100644
+index bdbcb00a8608..601b9e2bedf3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22681,7 +22681,7 @@ in
+@@ -22853,13 +22853,13 @@ in
+     inherit (gnome2) libglade;
+   };
  
-   qbec = callPackage ../applications/networking/cluster/qbec { };
+-  obs-studio = libsForQt514.callPackage ../applications/video/obs-studio { };
++  obs-studio = libsForQt5.callPackage ../applications/video/obs-studio { };
  
--  rssguard = libsForQt514.callPackage ../applications/networking/feedreaders/rssguard { };
-+  rssguard = libsForQt5.callPackage ../applications/networking/feedreaders/rssguard { };
+   obs-wlrobs = callPackage ../applications/video/obs-studio/wlrobs.nix { };
  
-   scudcloud = callPackage ../applications/networking/instant-messengers/scudcloud { };
+   obs-move-transition = callPackage ../applications/video/obs-studio/obs-move-transition.nix { };
+ 
+-  obs-v4l2sink = libsForQt514.callPackage ../applications/video/obs-studio/v4l2sink.nix { };
++  obs-v4l2sink = libsForQt5.callPackage ../applications/video/obs-studio/v4l2sink.nix { };
+ 
+   obs-ndi = libsForQt514.callPackage ../applications/video/obs-studio/obs-ndi.nix { };
  
