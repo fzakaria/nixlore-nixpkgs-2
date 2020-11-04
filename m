@@ -1,33 +1,33 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] canta-theme: restrict platform to linux
-Date: Wed, 04 Nov 2020 16:49:37 +0000
-Message-ID: <102810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] canta-theme: restrict platform to linux
+Date: Wed, 04 Nov 2020 16:49:38 +0000
+Message-ID: <102810.patch.3bcca127385e@nixpkgs.nixlore.dev>
+In-Reply-To: <102810@nixpkgs.nixlore.dev>
+References: <102810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102810/commits/3bcca127385e859c5ac838534137fa306bfa80c0
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The dependency `numix-icon-theme-circle` (a parent of `canta-icon-theme`) is unavailable in darwin.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The dependency numix-icon-theme-circle (a parent of canta-icon-theme)
+is unavailable in darwin.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102810
-base-commit: 0aaf9d61432d6fae51a8164bbb9fe97bd636441f
+ pkgs/data/themes/canta/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/data/themes/canta/default.nix b/pkgs/data/themes/canta/default.nix
+index 8534fe7a5064..c6a6678b98c7 100644
+--- a/pkgs/data/themes/canta/default.nix
++++ b/pkgs/data/themes/canta/default.nix
+@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
+     description = "Flat Design theme for GTK based desktop environments";
+     homepage = "https://github.com/vinceliuice/Canta-theme";
+     license = licenses.gpl2;
+-    platforms = platforms.unix;
++    platforms = platforms.linux; # numix-icon-theme-circle unavailable in darwin
+     maintainers = [ maintainers.romildo ];
+   };
+ }
