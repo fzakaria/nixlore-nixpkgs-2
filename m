@@ -1,40 +1,40 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] contrast: use libhandy_0
-Date: Wed, 04 Nov 2020 09:50:48 +0000
-Message-ID: <102739.patch.8cfb2ead4718@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] gnome-podcasts: use libhandy_0
+Date: Wed, 04 Nov 2020 09:50:49 +0000
+Message-ID: <102739.patch.703a72f4d3d6@nixpkgs.nixlore.dev>
 In-Reply-To: <102739@nixpkgs.nixlore.dev>
 References: <102739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/8cfb2ead47180aaa87f9a70d56ef236b48969ade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/703a72f4d3d6da9f617ac7d4ac679708037bd9ee
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/accessibility/contrast/default.nix | 4 ++--
+ pkgs/applications/audio/gnome-podcasts/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/accessibility/contrast/default.nix b/pkgs/applications/accessibility/contrast/default.nix
-index 192bf041c64e..8f70f632cd6e 100644
---- a/pkgs/applications/accessibility/contrast/default.nix
-+++ b/pkgs/applications/accessibility/contrast/default.nix
-@@ -6,7 +6,7 @@
- , gettext
+diff --git a/pkgs/applications/audio/gnome-podcasts/default.nix b/pkgs/applications/audio/gnome-podcasts/default.nix
+index c7df55118c7a..cf3a8ae4197b 100644
+--- a/pkgs/applications/audio/gnome-podcasts/default.nix
++++ b/pkgs/applications/audio/gnome-podcasts/default.nix
+@@ -10,7 +10,7 @@
+ , python3
+ , pkgconfig
  , glib
- , gtk3
 -, libhandy
 +, libhandy_0
- , meson
- , ninja
- , pango
+ , gtk3
+ , dbus
+ , openssl
 @@ -48,7 +48,7 @@ rustPlatform.buildRustPackage rec {
-     dbus
+   buildInputs = [
      glib
      gtk3
 -    libhandy
 +    libhandy_0
-     pango
-   ];
- 
+     dbus
+     openssl
+     sqlite
