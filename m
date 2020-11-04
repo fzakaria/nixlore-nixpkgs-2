@@ -1,25 +1,21 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Initial implementation of cross-compilation to Knuth's MMIX
-Date: Wed, 04 Nov 2020 17:10:42 +0000
-Message-ID: <102766.rc517500486@nixpkgs.nixlore.dev>
-In-Reply-To: <102766.rc517493879@nixpkgs.nixlore.dev>
-References: <102766@nixpkgs.nixlore.dev> <102766.rc517493879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.smugline,pythonPackages.smugpy: remove
+Date: Wed, 04 Nov 2020 17:13:15 +0000
+Message-ID: <102610.r523569825@nixpkgs.nixlore.dev>
+In-Reply-To: <102610@nixpkgs.nixlore.dev>
+References: <102610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102766#discussion_r517500486
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102610#pullrequestreview-523569825
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-> @@ -109,6 +109,10 @@ rec {
->      platform = platforms.riscv-multiplatform "32";
->    };
->  
-> +  mmix = {
-> +    config = "mmix";
+Approved.
 
-```suggestion
-    config = "mmix-unknown-mmixware";
-```
+LGTM
+
+Result of nixpkgs-review pr 102610 [1](https://github.com/Mic92/nixpkgs-review)
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
