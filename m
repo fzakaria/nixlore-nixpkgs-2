@@ -1,33 +1,58 @@
-From: "Taneb" <Taneb@users.noreply.github.com>
+From: "Nathan van Doorn" <nvd1234@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zfs: remove unused forceImportAll option
-Date: Wed, 04 Nov 2020 16:45:11 +0000
-Message-ID: <102809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zfs: remove unused forceImportAll option
+Date: Wed, 04 Nov 2020 16:45:12 +0000
+Message-ID: <102809.patch.740fccc5c2cc@nixpkgs.nixlore.dev>
+In-Reply-To: <102809@nixpkgs.nixlore.dev>
+References: <102809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102809/commits/740fccc5c2cc0729d5815aa08e01e5e53d7eb4e0
 X-GitHub-Login: Taneb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 It looks like its functionality was (possibly accidentally) removed in #42269
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102809
-base-commit: 0aaf9d61432d6fae51a8164bbb9fe97bd636441f
+ nixos/modules/tasks/filesystems/zfs.nix | 21 ---------------------
+ 1 file changed, 21 deletions(-)
+
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index 9ca7c6fb3431..bd823f85523d 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -173,23 +173,6 @@ in
+         '';
+       };
+ 
+-      forceImportAll = mkOption {
+-        type = types.bool;
+-        default = true;
+-        description = ''
+-          Forcibly import all ZFS pool(s).
+-
+-          This is enabled by default for backwards compatibility purposes, but it is highly
+-          recommended to disable this option, as it bypasses some of the safeguards ZFS uses
+-          to protect your ZFS pools.
+-
+-          If you set this option to <literal>false</literal> and NixOS subsequently fails to
+-          import your non-root ZFS pool(s), you should manually import each pool with
+-          "zpool import -f &lt;pool-name&gt;", and then reboot. You should only need to do
+-          this once.
+-        '';
+-      };
+-
+       requestEncryptionCredentials = mkOption {
+         type = types.either types.bool (types.listOf types.str);
+         default = true;
+@@ -364,10 +347,6 @@ in
+           assertion = config.networking.hostId != null;
+           message = "ZFS requires networking.hostId to be set";
+         }
+-        {
+-          assertion = !cfgZfs.forceImportAll || cfgZfs.forceImportRoot;
+-          message = "If you enable boot.zfs.forceImportAll, you must also enable boot.zfs.forceImportRoot";
+-        }
+       ];
+ 
+       virtualisation.lxd.zfsSupport = true;
