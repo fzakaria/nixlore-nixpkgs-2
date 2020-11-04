@@ -1,51 +1,84 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] grafana: 7.2.1 -> 7.2.2
-Date: Wed, 04 Nov 2020 23:07:38 +0000
-Message-ID: <102837.patch.b08a6294e7ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] freetype: patch CVE-2020-15999
+Date: Wed, 04 Nov 2020 23:07:39 +0000
+Message-ID: <102837.patch.259b0ce0f7b1@nixpkgs.nixlore.dev>
 In-Reply-To: <102837@nixpkgs.nixlore.dev>
 References: <102837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/b08a6294e7ec1619f9f928691d3c338ee5b27a34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/259b0ce0f7b1c27cedcd1f2af1d9881c8360fe2c
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f7bc6be76c9de2e691e240f65f18f1cc673e2ea5)
+We can't backport https://github.com/NixOS/nixpkgs/pull/101199 as it
+would break freetype API, but this patch should fix the issue.
 ---
- pkgs/servers/monitoring/grafana/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../libraries/freetype/CVE-2020-15999.patch   | 44 +++++++++++++++++++
+ .../libraries/freetype/default.nix            |  1 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/libraries/freetype/CVE-2020-15999.patch
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 9992e121616c..fc84afcf3844 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/libraries/freetype/CVE-2020-15999.patch b/pkgs/development/libraries/freetype/CVE-2020-15999.patch
+new file mode 100644
+index 000000000000..a78397980560
+--- /dev/null
++++ b/pkgs/development/libraries/freetype/CVE-2020-15999.patch
+@@ -0,0 +1,44 @@
++commit 9128f4fccd4f40e414ac9d7d66ae4260a47b0078
++Author: Werner Lemberg <wl@gnu.org>
++Date:   Mon Oct 19 23:45:28 2020 +0200
++
++    [sfnt] Fix heap buffer overflow (#59308).
++    
++    This is CVE-2020-15999.
++    
++    * src/sfnt/pngshim.c (Load_SBit_Png): Test bitmap size earlier.
++    
++    (cherry picked from commit a3bab162b2ae616074c8877a04556932998aeacd)
++
++diff --git a/src/sfnt/pngshim.c b/src/sfnt/pngshim.c
++index 523b30a74..550210881 100644
++--- a/src/sfnt/pngshim.c
+++++ b/src/sfnt/pngshim.c
++@@ -328,6 +328,13 @@
++ 
++     if ( populate_map_and_metrics )
++     {
+++      /* reject too large bitmaps similarly to the rasterizer */
+++      if ( imgHeight > 0x7FFF || imgWidth > 0x7FFF )
+++      {
+++        error = FT_THROW( Array_Too_Large );
+++        goto DestroyExit;
+++      }
+++
++       metrics->width  = (FT_UShort)imgWidth;
++       metrics->height = (FT_UShort)imgHeight;
++ 
++@@ -336,13 +343,6 @@
++       map->pixel_mode = FT_PIXEL_MODE_BGRA;
++       map->pitch      = (int)( map->width * 4 );
++       map->num_grays  = 256;
++-
++-      /* reject too large bitmaps similarly to the rasterizer */
++-      if ( map->rows > 0x7FFF || map->width > 0x7FFF )
++-      {
++-        error = FT_THROW( Array_Too_Large );
++-        goto DestroyExit;
++-      }
++     }
++ 
++     /* convert palette/gray image to rgb */
+diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
+index 24757af09e3d..8757702bb8e0 100644
+--- a/pkgs/development/libraries/freetype/default.nix
++++ b/pkgs/development/libraries/freetype/default.nix
+@@ -45,6 +45,7 @@ in stdenv.mkDerivation rec {
  
- buildGoModule rec {
-   pname = "grafana";
--  version = "7.2.1";
-+  version = "7.2.2";
+   patches =
+     [ ./enable-table-validation.patch
++      ./CVE-2020-15999.patch
+     ] ++
+     optional useEncumberedCode ./enable-subpixel-rendering.patch;
  
-   excludedPackages = [ "release_publisher" ];
- 
-@@ -10,15 +10,15 @@ buildGoModule rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "0hf5i7190qvcypr1x8j516k2q90n2fhxvaf84m5axzmyb4i4ym0r";
-+    sha256 = "14i1h0v6bwb3y1xqs71dabriyd7gdgihb8wkf3gpjr4gnsywvsgm";
-   };
- 
-   srcStatic = fetchurl {
-     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "15kys49c4kwzh73ar54v9q3277m4vql2pi8y3pji6jq9gpw0piwr";
-+    sha256 = "03jf5wnf89a3fawdayl5x5rfyc3dsf9wm5dm1ldz9fqk31biq8ky";
-   };
- 
--  vendorSha256 = "1b33kibvfa1qgalqb9ngxqimcn92cy8sllsc81wc9gmz4giz9mn1";
-+  vendorSha256 = "03zvhznzdbi61kd0y0ldhx2n9zh3pwg1ias1shqgqyx46c9ysdzm";
- 
-   postPatch = ''
-     substituteInPlace pkg/cmd/grafana-server/main.go \
