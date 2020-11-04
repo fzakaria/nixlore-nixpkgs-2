@@ -1,18 +1,15 @@
-From: "rimmington" <rimmington@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: latte-dock broken after update
-Date: Wed, 04 Nov 2020 03:05:16 +0000
-Message-ID: <101756.c721485848@nixpkgs.nixlore.dev>
-In-Reply-To: <101756@nixpkgs.nixlore.dev>
-References: <101756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: fix on darwin
+Date: Wed, 04 Nov 2020 05:59:32 +0000
+Message-ID: <101840.merged.1604469572@nixpkgs.nixlore.dev>
+In-Reply-To: <101840@nixpkgs.nixlore.dev>
+References: <101840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101756#issuecomment-721485848
-X-GitHub-Login: rimmington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101840
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran into this after upgrading to 20.09. Fixed by building with `libsForQt512`; I guess `unstable` is ahead of 20.09 there.
-```
-latte-dock = pkgs.libsForQt512.callPackage <nixpkgs/pkgs/applications/misc/latte-dock> {};
-```
+Merged into master as 18723740d9f0b03c9e77ff1438b0658f27506c02.
