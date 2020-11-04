@@ -1,29 +1,39 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] antlr: 4.7 -> 4.8
-Date: Wed, 04 Nov 2020 20:46:58 +0000
-Message-ID: <102820.c721966535@nixpkgs.nixlore.dev>
-In-Reply-To: <102820@nixpkgs.nixlore.dev>
-References: <102820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.cssselect2: 0.3.0 -> 0.4.1
+Date: Wed, 04 Nov 2020 20:51:43 +0000
+Message-ID: <102825.r523725499@nixpkgs.nixlore.dev>
+In-Reply-To: <102825@nixpkgs.nixlore.dev>
+References: <102825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102820#issuecomment-721966535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102825#pullrequestreview-523725499
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you mind applying this diff in a `azure-cli: loosen antlr4 version bounds` commit?
+Approved.
 
-```
-$ git diff
-diff --git a/pkgs/tools/admin/azure-cli/default.nix b/pkgs/tools/admin/azure-cli/default.nix
-index a7dd4a6ae82..5f636dcf747 100644
---- a/pkgs/tools/admin/azure-cli/default.nix
-+++ b/pkgs/tools/admin/azure-cli/default.nix
-@@ -23,6 +23,7 @@ py.pkgs.toPythonApplication (py.pkgs.buildAzureCliPackage {
-     substituteInPlace setup.py \
-       --replace "javaproperties==0.5.1" "javaproperties" \
-       --replace "pytz==2019.1" "pytz" \
-+      --replace "antlr4-python3-runtime~=4.7.2" "antlr4-python3-runtime~=4.7" \
-       --replace "mock~=4.0" "mock"
-```
+LGTM
+
+Result of nixpkgs-review pr 102825 [1](https://github.com/Mic92/nixpkgs-review)  2 packages marked as broken and skipped:
+
+- python37Packages.qasm2image
+- python38Packages.qasm2image    14 packages built:
+
+- mirage-im
+- python37Packages.cairosvg
+- python37Packages.cssselect2
+- python37Packages.pygal
+- python37Packages.svglib
+- python37Packages.weasyprint
+- python37Packages.xml2rfc
+- python38Packages.cairosvg
+- python38Packages.cssselect2
+- python38Packages.pygal
+- python38Packages.svglib
+- python38Packages.weasyprint
+- xml2rfc (python38Packages.xml2rfc)
+- sourcehut.metasrht
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
