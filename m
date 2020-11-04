@@ -1,22 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] mediawiki: update 1.34.2 -> 1.34.4
-Date: Wed, 04 Nov 2020 19:08:53 +0000
-Message-ID: <102706.c721919049@nixpkgs.nixlore.dev>
-In-Reply-To: <102706@nixpkgs.nixlore.dev>
-References: <102706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfortivpn: 1.14.1 -> 1.15.0
+Date: Wed, 04 Nov 2020 19:23:30 +0000
+Message-ID: <102653.c721926726@nixpkgs.nixlore.dev>
+In-Reply-To: <102653@nixpkgs.nixlore.dev>
+References: <102653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102706#issuecomment-721919049
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102653#issuecomment-721926726
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message is still off:
+Result of `nixpkgs-review pr 102653` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```diff
-- mediawiki: update 1.34.2 -> 1.34.4 
-+ mediawiki: 1.34.2 -> 1.34.4 
-```
+  1 package marked as broken and skipped:
 
-Your branch name is immaterial after merging this, don't worry about it.
+- openfortivpn
