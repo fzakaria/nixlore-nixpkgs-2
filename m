@@ -1,103 +1,36 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] python3Packages.azure*: update
-Date: Wed, 04 Nov 2020 00:34:51 +0000
-Message-ID: <102507.c721447441@nixpkgs.nixlore.dev>
-In-Reply-To: <102507@nixpkgs.nixlore.dev>
-References: <102507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Refactor rabbitvcs
+Date: Wed, 04 Nov 2020 00:37:41 +0000
+Message-ID: <102378.c721448120@nixpkgs.nixlore.dev>
+In-Reply-To: <102378@nixpkgs.nixlore.dev>
+References: <102378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102507#issuecomment-721447441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102378#issuecomment-721448120
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102507` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 102378` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  85 packages built:
+  3 packages failed to build:
 
-- azure-cli
-- dvc-with-remotes
-- python27Packages.azure-datalake-store
-- python27Packages.azure-mgmt-billing
-- python27Packages.azure-mgmt-cognitiveservices
-- python27Packages.azure-mgmt-containerservice
-- python27Packages.azure-mgmt-datafactory
-- python27Packages.azure-mgmt-media
-- python27Packages.azure-mgmt-search
-- python27Packages.azure-mgmt-servicebus
-- python27Packages.azure-mgmt-sql
-- python27Packages.azure-servicefabric
-- python37Packages.azure-appconfiguration
-- python37Packages.azure-core
-- python37Packages.azure-datalake-store
-- python37Packages.azure-identity
-- python37Packages.azure-keyvault
-- python37Packages.azure-keyvault-administration
-- python37Packages.azure-keyvault-certificates
-- python37Packages.azure-keyvault-keys
-- python37Packages.azure-keyvault-secrets
-- python37Packages.azure-mgmt-appconfiguration
-- python37Packages.azure-mgmt-billing
-- python37Packages.azure-mgmt-cognitiveservices
-- python37Packages.azure-mgmt-compute
-- python37Packages.azure-mgmt-containerservice
-- python37Packages.azure-mgmt-core
-- python37Packages.azure-mgmt-datafactory
-- python37Packages.azure-mgmt-eventhub
-- python37Packages.azure-mgmt-hdinsight
-- python37Packages.azure-mgmt-keyvault
-- python37Packages.azure-mgmt-media
-- python37Packages.azure-mgmt-monitor
-- python37Packages.azure-mgmt-network
-- python37Packages.azure-mgmt-resource
-- python37Packages.azure-mgmt-search
-- python37Packages.azure-mgmt-security
-- python37Packages.azure-mgmt-servicebus
-- python37Packages.azure-mgmt-sql
-- python37Packages.azure-mgmt-storage
-- python37Packages.azure-multiapi-storage
-- python37Packages.azure-servicefabric
-- python37Packages.azure-storage-blob
-- python37Packages.azure-storage-file-share
-- python37Packages.azure-synapse-accesscontrol
-- python37Packages.azure-synapse-artifacts
-- python37Packages.azure-synapse-spark
-- python37Packages.snowflake-connector-python
-- python37Packages.snowflake-sqlalchemy
-- python38Packages.azure-appconfiguration
-- python38Packages.azure-core
-- python38Packages.azure-datalake-store
-- python38Packages.azure-keyvault
-- python38Packages.azure-keyvault-administration
-- python38Packages.azure-keyvault-certificates
-- python38Packages.azure-keyvault-keys
-- python38Packages.azure-keyvault-secrets
-- python38Packages.azure-mgmt-appconfiguration
-- python38Packages.azure-mgmt-billing
-- python38Packages.azure-mgmt-cognitiveservices
-- python38Packages.azure-mgmt-compute
-- python38Packages.azure-mgmt-containerservice
-- python38Packages.azure-mgmt-core
-- python38Packages.azure-mgmt-datafactory
-- python38Packages.azure-mgmt-eventhub
-- python38Packages.azure-mgmt-hdinsight
-- python38Packages.azure-mgmt-keyvault
-- python38Packages.azure-mgmt-media
-- python38Packages.azure-mgmt-monitor
-- python38Packages.azure-mgmt-network
-- python38Packages.azure-mgmt-resource
-- python38Packages.azure-mgmt-search
-- python38Packages.azure-mgmt-security
-- python38Packages.azure-mgmt-servicebus
-- python38Packages.azure-mgmt-sql
-- python38Packages.azure-mgmt-storage
-- python38Packages.azure-multiapi-storage
-- python38Packages.azure-servicefabric
-- python38Packages.azure-storage-blob
-- python38Packages.azure-storage-file-share
-- python38Packages.azure-synapse-accesscontrol
-- python38Packages.azure-synapse-artifacts
-- python38Packages.azure-synapse-spark
-- python38Packages.snowflake-connector-python
-- python38Packages.snowflake-sqlalchemy
+- python27Packages.pysvn
+- python37Packages.pysvn
+- python38Packages.pysvn
+
+  3 packages built:
+
+- python27Packages.pycxx
+- python37Packages.pycxx
+- python38Packages.pycxx
+```
+building
+build flags: SHELL=/nix/store/8i9kyqfxhk2s9dzx32x0sgdk7kyx9wjc-bash-4.4-p23/bin/bash
+Info: Make generate_svn_error_codes.hpp
+/nix/store/65gmh01007csxmd6bbkvas8zkhlw0k7n-python3-3.8.6/bin/python3.8 -u generate_svn_error_codes/create_svn_error_codes_hpp.py /nix/store/hhs26sndnd1pgfdjx28laj6z3a0mmpr0-subversion-1.12.2-dev/include/subversion-1
+Compile: generate_svn_error_codes/generate_svn_error_codes.cpp into generate_svn_error_codes.o
+/nix/store/8i9kyqfxhk2s9dzx32x0sgdk7kyx9wjc-bash-4.4-p23/bin/bash: g++: command not found
+make: *** [Makefile:203: generate_svn_error_codes.o] Error 127
+```
