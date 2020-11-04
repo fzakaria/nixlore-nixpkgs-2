@@ -1,54 +1,32 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhandy: 0.0.13 -> 1.0.1
-Date: Wed, 04 Nov 2020 03:18:18 +0000
-Message-ID: <102678.c721489154@nixpkgs.nixlore.dev>
-In-Reply-To: <102678@nixpkgs.nixlore.dev>
-References: <102678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvchecker: 2.1 -> 2.2
+Date: Wed, 04 Nov 2020 03:18:54 +0000
+Message-ID: <102697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102678#issuecomment-721489154
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102697
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102678` [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+https://github.com/lilydjwg/nvchecker/compare/v2.1...v2.2
 
-  31 packages failed to build:
+###### Things done
 
-- adapta-gtk-theme
-- calls
-- chrome-gnome-shell
-- contrast
-- deja-dup
-- epiphany (gnome3.epiphany)
-- fractal
-- gnome-passwordsafe
-- gnome-podcasts
-- gnome3.bijiben (gnome3.gnome-notes)
-- gnome3.geary
-- gnome3.gnome-calendar
-- gnome3.gnome-clocks
-- gnome3.gnome-control-center (gnome3.gnome_control_center)
-- gnome3.gnome-session (gnome3.gnome_session)
-- gnome3.gnome-shell (gnome3.gnome_shell)
-- gnome3.gnome-terminal (gnome3.gnome_terminal)
-- gnome3.gnome-tweaks (gnome3.gnome-tweak-tool)
-- gnome3.pomodoro
-- gnome3.seahorse
-- gnomeExtensions.gsconnect
-- gnomeExtensions.night-theme-switcher
-- newsflash
-- pantheon.appcenter
-- pantheon.elementary-greeter
-- pantheon.elementary-gsettings-schemas
-- pantheon.elementary-onboarding
-- pantheon.elementary-session-settings
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-with-indicators
-- shortwave
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 packages built:
-
-- gnome3.gnome-contacts
-- libhandy
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102697
+base-commit: 39ed1364d4f79b7e38a5f018ff96bfcac348b745
