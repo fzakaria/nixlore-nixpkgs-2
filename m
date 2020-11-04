@@ -1,38 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pspg: 3.1.3 -> 3.1.5
-Date: Wed, 04 Nov 2020 07:39:18 +0000
-Message-ID: <102726.patch.157889a3e24c@nixpkgs.nixlore.dev>
-In-Reply-To: <102726@nixpkgs.nixlore.dev>
-References: <102726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09 backport] tor-browser-bundle-bin: mark as broken
+Date: Wed, 04 Nov 2020 07:43:55 +0000
+Message-ID: <102628.c721567307@nixpkgs.nixlore.dev>
+In-Reply-To: <102628@nixpkgs.nixlore.dev>
+References: <102628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102726/commits/157889a3e24c359d857cfb212066b503a33c2278
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102628#issuecomment-721567307
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pspg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > Backports are commonly done using `git cherry-pick -x` to keep a reference to the commit on master. Also, please add the word backport to the PR title.
+> 
+> Ok, hope I did that right, since its a merge commit.
+> I will happily add "backport" to the title, but maybe we should update the [docs](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) on this then, if it is desired?
+> (currently it says:
+> 
+> > The pull request title should be the commit title with the release version as prefix, e.g. [20.09]."
+> 
+> )
 
-diff --git a/pkgs/tools/misc/pspg/default.nix b/pkgs/tools/misc/pspg/default.nix
-index 4af7a0009af5..a2048132e078 100644
---- a/pkgs/tools/misc/pspg/default.nix
-+++ b/pkgs/tools/misc/pspg/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pspg";
--  version = "3.1.3";
-+  version = "3.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "okbob";
-     repo = pname;
-     rev = version;
--    sha256 = "16pajhzr4aahyhdzkp9g3ld2insnlk2z2w2pfab8bghw4f69j5xf";
-+    sha256 = "000h4yiaym7i5bcm268rvsjbs2brz2is9lhm6vm3dx0q7k1pcx45";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Contribution guidelines are mandatory, having backport in the title is just a matter of personal taste.
