@@ -1,52 +1,38 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Roberto Di Remigio" <robertodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] libpsl: disable valgrind tests on darwin
-Date: Wed, 04 Nov 2020 09:52:08 +0000
-Message-ID: <102739.patch.d126f0b8c6a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] gnome-shell-extension-paperwm: 36.0 -> 38.0
+Date: Wed, 04 Nov 2020 09:52:09 +0000
+Message-ID: <102739.patch.07e63834beb4@nixpkgs.nixlore.dev>
 In-Reply-To: <102739@nixpkgs.nixlore.dev>
 References: <102739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/d126f0b8c6a8b50786d21ed0da0b7343779a6e00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/07e63834beb419e00c5f64dfaa3724ed55a4a9f6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libpsl/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/desktops/gnome-3/extensions/paperwm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libpsl/default.nix b/pkgs/development/libraries/libpsl/default.nix
-index fb9e5b12bc61..67e87a5faab4 100644
---- a/pkgs/development/libraries/libpsl/default.nix
-+++ b/pkgs/development/libraries/libpsl/default.nix
-@@ -31,8 +31,9 @@ stdenv.mkDerivation rec {
-     lzip
-     pkgconfig
-     python3
--    (stdenv.lib.optionalString (!stdenv.isDarwin) valgrind)
-     libxslt
-+  ] ++ stdenv.lib.optionals (!stdenv.isDarwin) [
-+    valgrind
-   ];
+diff --git a/pkgs/desktops/gnome-3/extensions/paperwm/default.nix b/pkgs/desktops/gnome-3/extensions/paperwm/default.nix
+index f5ffac9b2f34..fb6ce614119b 100644
+--- a/pkgs/desktops/gnome-3/extensions/paperwm/default.nix
++++ b/pkgs/desktops/gnome-3/extensions/paperwm/default.nix
+@@ -2,13 +2,13 @@
  
-   buildInputs = [
-@@ -56,15 +57,16 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-     # "--enable-gtk-doc"
-     "--enable-man"
--    "--enable-valgrind-tests"
-     "--with-psl-distfile=${publicsuffix-list}/share/publicsuffix/public_suffix_list.dat"
-     "--with-psl-file=${publicsuffix-list}/share/publicsuffix/public_suffix_list.dat"
-     "--with-psl-testfile=${publicsuffix-list}/share/publicsuffix/test_psl.txt"
-+  ] ++ stdenv.lib.optionals (!stdenv.isDarwin) [
-+    "--enable-valgrind-tests"
-   ];
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-extension-paperwm";
+-  version = "36.0";
++  version = "38.0";
  
-   enableParallelBuilding = true;
+   src = fetchFromGitHub {
+     owner = "paperwm";
+     repo = "PaperWM";
+     rev = version;
+-    sha256 = "1ssnabwxrns36c61ppspjkr9i3qifv08pf2jpwl7cjv3pvyn4kly";
++    sha256 = "01r2ifwrl8w735d0ckzlwhvclax9dxd2ld5y2svv5bp444zbjsag";
+   };
  
--  doCheck = !stdenv.isDarwin;
-+  doCheck = true;
- 
-   meta = with stdenv.lib; {
-     description = "C library for the Publix Suffix List";
+   uuid = "paperwm@hedning:matrix.org";
