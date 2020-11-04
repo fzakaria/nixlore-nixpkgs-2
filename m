@@ -1,75 +1,17 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libhandy: 1.0.0 -> 1.0.1, reenable checks
-Date: Wed, 04 Nov 2020 10:59:22 +0000
-Message-ID: <102752.patch.3f857b887d9c@nixpkgs.nixlore.dev>
-In-Reply-To: <102752@nixpkgs.nixlore.dev>
-References: <102752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libhandy: 0.0.13 -> 1.0.1
+Date: Wed, 04 Nov 2020 11:00:44 +0000
+Message-ID: <102678.c721664521@nixpkgs.nixlore.dev>
+In-Reply-To: <102678@nixpkgs.nixlore.dev>
+References: <102678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102752/commits/3f857b887d9cdf35d2633d11ac20d6105a72db5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102678#issuecomment-721664521
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/libhandy/default.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+> shall I retarget this to staging 
 
-diff --git a/pkgs/development/libraries/libhandy/default.nix b/pkgs/development/libraries/libhandy/default.nix
-index 835eaeac2bf4..a008052c0ca8 100644
---- a/pkgs/development/libraries/libhandy/default.nix
-+++ b/pkgs/development/libraries/libhandy/default.nix
-@@ -17,18 +17,20 @@
- , gdk-pixbuf
- , librsvg
- , hicolor-icon-theme
-+, at-spi2-atk
-+, at-spi2-core
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "libhandy";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   outputs = [ "out" "dev" "devdoc" "glade" ];
-   outputBin = "dev";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-qTmFgvR7fXKSBdbqwMBo/vNarySf3Vfuo3JPhRjSZpk=";
-+    sha256 = "106qa4d2rcbvd3g3avbgkd59aq0bjvwpx8vfz1cikvwrarnfvql4";
-   };
- 
-   nativeBuildInputs = [
-@@ -52,8 +54,11 @@ stdenv.mkDerivation rec {
- 
-   checkInputs = [
-     dbus
--    hicolor-icon-theme
-     xvfb_run
-+    at-spi2-atk
-+    at-spi2-core
-+    librsvg
-+    hicolor-icon-theme
-   ];
- 
-   mesonFlags = [
-@@ -64,14 +69,11 @@ stdenv.mkDerivation rec {
-   PKG_CONFIG_GLADEUI_2_0_MODULEDIR = "${placeholder "glade"}/lib/glade/modules";
-   PKG_CONFIG_GLADEUI_2_0_CATALOGDIR = "${placeholder "glade"}/share/glade/catalogs";
- 
--  # Bail out! dbind-FATAL-WARNING:
--  # AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown:
--  # The name org.a11y.Bus was not provided by any .service files
--  doCheck = false;
-+  doCheck = true;
- 
-   checkPhase = ''
-     NO_AT_BRIDGE=1 \
--    XDG_DATA_DIRS="$XDG_DATA_DIRS:${hicolor-icon-theme}/share"
-+    XDG_DATA_DIRS="$XDG_DATA_DIRS:${hicolor-icon-theme}/share" \
-     GDK_PIXBUF_MODULE_FILE="${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache" \
-     xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
-       --config-file=${dbus.daemon}/share/dbus-1/session.conf \
+Done here: https://github.com/NixOS/nixpkgs/pull/102752
