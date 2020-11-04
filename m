@@ -1,42 +1,31 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_074/100]_vala-lint:_2019-10-11_=E2=86=92_2020-08-18?=
-Date: Wed, 04 Nov 2020 09:51:48 +0000
-Message-ID: <102739.patch.099242454244@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] xmonad_log_applet: Mark as broken
+Date: Wed, 04 Nov 2020 09:51:49 +0000
+Message-ID: <102739.patch.6d94553dde87@nixpkgs.nixlore.dev>
 In-Reply-To: <102739@nixpkgs.nixlore.dev>
 References: <102739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/09924245424478db1c5d28b7d0ff8a54e33713bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/6d94553dde873a44a5d44bd5bb95c7b517cee478
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix build.
-
-https://github.com/vala-lang/vala-lint/compare/a077bbec30dea128616a23583ce3f8364ff2ef11...fc5dd9e95bc61540b404d5bc070c0629903baad9
+libpanel-applet was removed in favour of libgnome-applet
 ---
- pkgs/development/tools/vala-lint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/window-managers/xmonad/log-applet/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/vala-lint/default.nix b/pkgs/development/tools/vala-lint/default.nix
-index 199f1626c891..378bc935e22a 100644
---- a/pkgs/development/tools/vala-lint/default.nix
-+++ b/pkgs/development/tools/vala-lint/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vala-lint-unstable";
--  version = "2019-10-11";
-+  version = "2020-08-18";
- 
-   src = fetchFromGitHub {
-     owner = "vala-lang";
-     repo = "vala-lint";
--    rev = "a077bbec30dea128616a23583ce3f8364ff2ef11";
--    sha256 = "0w0rmaj4v42wc4vq2lfjnj6airag5ahv6522xkw3j1nmccxq3s72";
-+    rev = "fc5dd9e95bc61540b404d5bc070c0629903baad9";
-+    sha256 = "n6pp6vYGaRF8B3phWp/e9KnpKGf0Op+xGVdT6HHe0rM=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/applications/window-managers/xmonad/log-applet/default.nix b/pkgs/applications/window-managers/xmonad/log-applet/default.nix
+index 7c6041b576e3..ffd804eaba0e 100644
+--- a/pkgs/applications/window-managers/xmonad/log-applet/default.nix
++++ b/pkgs/applications/window-managers/xmonad/log-applet/default.nix
+@@ -38,6 +38,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     homepage = "https://github.com/kalj/xmonad-log-applet";
+     license = licenses.bsd3;
++    broken = desktopSupport == "gnomeflashback";
+     description = "An applet that will display XMonad log information (${desktopSupport} version)";
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ abbradar ];
