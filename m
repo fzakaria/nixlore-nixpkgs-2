@@ -1,41 +1,105 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/57] treewide: Qt5.X -> Qt5.15 (when possible)
-Date: Wed, 04 Nov 2020 23:23:42 +0000
-Message-ID: <102840@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/57] digitalbitbox: 2.2.2 -> 3.0.0
+Date: Wed, 04 Nov 2020 23:23:43 +0000
+Message-ID: <102840.patch.7ad0ca11ce34@nixpkgs.nixlore.dev>
+In-Reply-To: <102840@nixpkgs.nixlore.dev>
+References: <102840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102840/commits/7ad0ca11ce349d47d1008a7da703e7eca2abba06
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I tried to migrate the software still using Qt5.12 to a newer version, sometimes I had to update the software to make it work.
-
-Among the reasons blocking the packages, I already spotted:
-
- * Dependency to qtwebkit which is broken with Qt5.15
- * Use of QPainterPath class, apparently the header definition has moved between 5.14 and 5.15
- * Some package build configurations forbid deprecated members use ... and there are such in Qt5.15
- * Other oddities in the code that is not more valid (changing, return types)
- * A few of them compile .. then segfault (digitalbitbox)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102840
-base-commit: 57412940e5c4cf3d0b22e25ee2c66eef3dee4a91
+ .../misc/digitalbitbox/default.nix            | 23 +++++++++----------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/misc/digitalbitbox/default.nix b/pkgs/applications/misc/digitalbitbox/default.nix
+index 95159d1927ab..0c731aca713f 100644
+--- a/pkgs/applications/misc/digitalbitbox/default.nix
++++ b/pkgs/applications/misc/digitalbitbox/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv
++{ mkDerivation
++, lib
+ , autoreconfHook
+ , curl
+ , fetchFromGitHub
+@@ -7,7 +8,7 @@
+ , libtool
+ , qrencode
+ , udev
+-, libusb-compat-0_1
++, libusb1
+ , makeWrapper
+ , pkgconfig
+ , qtbase
+@@ -46,18 +47,18 @@
+ let
+   copyUdevRuleToOutput = name: rule:
+     "cp ${writeText name rule} $out/etc/udev/rules.d/${name}";
+-in stdenv.mkDerivation rec {
++in mkDerivation rec {
+   pname = "digitalbitbox";
+-  version = "2.2.2";
++  version = "3.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "digitalbitbox";
+     repo = "dbb-app";
+     rev = "v${version}";
+-    sha256 = "1r77fvqrlaryzij5dfbnigzhvg1d12g96qb2gp8dy3xph1j0k3s1";
++    sha256 = "ig3+TdYv277D9GVnkRSX6nc6D6qruUOw/IQdQCK6FoA=";
+   };
+ 
+-  nativeBuildInputs = with stdenv.lib; [
++  nativeBuildInputs = with lib; [
+     autoreconfHook
+     curl
+     git
+@@ -70,7 +71,7 @@ in stdenv.mkDerivation rec {
+     libevent
+     libtool
+     udev
+-    libusb-compat-0_1
++    libusb1
+     qrencode
+ 
+     qtbase
+@@ -93,6 +94,8 @@ in stdenv.mkDerivation rec {
+     "format"
+   ];
+ 
++  qtWrapperArgs = [ ''--prefix LD_LIBRARY_PATH : $out/lib'' ];
++
+   postInstall = ''
+     mkdir -p "$out/lib"
+     cp src/libbtc/.libs/*.so* $out/lib
+@@ -103,9 +106,6 @@ in stdenv.mkDerivation rec {
+     # [RPATH][patchelf] Avoid forbidden reference error
+     rm -rf $PWD
+ 
+-    wrapProgram "$out/bin/dbb-cli" --prefix LD_LIBRARY_PATH : "$out/lib"
+-    wrapProgram "$out/bin/dbb-app" --prefix LD_LIBRARY_PATH : "$out/lib"
+-
+     # Provide udev rules as documented in https://digitalbitbox.com/start_linux
+     mkdir -p "$out/etc/udev/rules.d"
+     ${copyUdevRuleToOutput "51-hid-digitalbox.rules" udevRule51}
+@@ -114,7 +114,7 @@ in stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "A QT based application for the Digital Bitbox hardware wallet";
+     longDescription = ''
+       Digital Bitbox provides dbb-app, a GUI tool, and dbb-cli, a CLI tool, to manage Digital Bitbox devices.
+@@ -138,6 +138,5 @@ in stdenv.mkDerivation rec {
+       vidbina
+     ];
+     platforms = platforms.linux;
+-    broken = true;
+   };
+ }
