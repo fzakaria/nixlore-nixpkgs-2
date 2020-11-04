@@ -1,31 +1,26 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qt5-packages.nix: consistently make all libraries with same qt5 version
-Date: Wed, 04 Nov 2020 15:25:42 +0000
-Message-ID: <102168.c721797992@nixpkgs.nixlore.dev>
-In-Reply-To: <102168@nixpkgs.nixlore.dev>
-References: <102168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.pyobjc: Reinit
+Date: Wed, 04 Nov 2020 16:16:13 +0000
+Message-ID: <102306.c721827643@nixpkgs.nixlore.dev>
+In-Reply-To: <102306@nixpkgs.nixlore.dev>
+References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102168#issuecomment-721797992
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306#issuecomment-721827643
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Long term thinking: How about changing a bit the attributes layout to look like this (json5):
+> seeing as this largely only builds for darwin, it's going to be on darwin contributors to keep this up-to-date.
 
-```json5
-qt5 = {
-  // Same as today
-  qtbase = ..
-  // Other qt modules
-  libraries = {
-    // All what was previously in libsForQt5
-  },
-  apps = {
-    // the apps from qt5-applications.nix
-  }
-}
-```
+This PR is basically darwin only.
 
-And so on, with `qt515` and `qt514` etc.
+> and the current python-unstable workflow doesn't build darwin packages.
+> I aren't going to be aware of breakages, and will likely not contribute much either.
+
+I have planned to maintain this at least in the near future. If someone from darwin wants to jump on and help me feel free to raise your voice.
+
+> It seems that this package is also a good test for apple_sdk as it make sure everything is specified properly and can be linked/included.
+
+You are right. It does not test everything possible but it is a good starting point to find low hanging bugs.
