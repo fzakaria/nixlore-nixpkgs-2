@@ -1,34 +1,51 @@
 From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] nixos/telepathy: add sessionPath
-Date: Wed, 04 Nov 2020 09:50:43 +0000
-Message-ID: <102739.patch.e1317b8b7bb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] zeitgeist: drop dbus-glib and telepathy
+Date: Wed, 04 Nov 2020 09:50:44 +0000
+Message-ID: <102739.patch.4d61e42de4fc@nixpkgs.nixlore.dev>
 In-Reply-To: <102739@nixpkgs.nixlore.dev>
 References: <102739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/e1317b8b7bb297ce80a0265ae742a141b5d20d9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/4d61e42de4fc38d772e57d6b68927c771a20934e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/desktops/telepathy.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/zeitgeist/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/desktops/telepathy.nix b/nixos/modules/services/desktops/telepathy.nix
-index 34596bf78184..8c50d860e5bb 100644
---- a/nixos/modules/services/desktops/telepathy.nix
-+++ b/nixos/modules/services/desktops/telepathy.nix
-@@ -38,6 +38,11 @@ with lib;
+diff --git a/pkgs/development/libraries/zeitgeist/default.nix b/pkgs/development/libraries/zeitgeist/default.nix
+index 98c94cfeccaa..a17a65885aba 100644
+--- a/pkgs/development/libraries/zeitgeist/default.nix
++++ b/pkgs/development/libraries/zeitgeist/default.nix
+@@ -11,11 +11,9 @@
+ , libtool
+ , gettext
+ , dbus
+-, telepathy-glib
+ , gtk3
+ , json-glib
+ , librdf_raptor2
+-, dbus-glib
+ , pythonSupport ? true
+ , python2Packages
+ }:
+@@ -57,8 +55,6 @@ stdenv.mkDerivation rec {
+     glib
+     sqlite
+     dbus
+-    telepathy-glib
+-    dbus-glib
+     gtk3
+     json-glib
+     librdf_raptor2
+@@ -67,6 +63,7 @@ stdenv.mkDerivation rec {
  
-     services.dbus.packages = [ pkgs.telepathy-mission-control ];
+   configureFlags = [
+     "--with-session-bus-services-dir=${placeholder "out"}/share/dbus-1/services"
++    "--disable-telepathy"
+   ];
  
-+    # Enable runtime optional telepathy in gnome-shell
-+    services.xserver.desktopManager.gnome3.sessionPath = with pkgs; [
-+      telepathy-glib
-+      telepathy-logger
-+    ];
-   };
- 
- }
+   enableParallelBuilding = true;
