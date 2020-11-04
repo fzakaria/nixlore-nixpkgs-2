@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.btchip: 0.1.30 -> 0.1.31
-Date: Wed, 04 Nov 2020 14:47:44 +0000
-Message-ID: <102767.patch.bc3d7d307b90@nixpkgs.nixlore.dev>
-In-Reply-To: <102767@nixpkgs.nixlore.dev>
-References: <102767@nixpkgs.nixlore.dev>
+Subject: OCI containers output in systemd journal
+Date: Wed, 04 Nov 2020 14:57:13 +0000
+Message-ID: <102768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102767/commits/bc3d7d307b903fd4b8c91e007ba8c34234f5a008
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102768
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/btchip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+The log output for OCI containers is no longer linked to the systemd service in the systemd journal. So it is no longer possible to use `journalctl -u <service_name>` to filter out the log output of a specific container.
 
-diff --git a/pkgs/development/python-modules/btchip/default.nix b/pkgs/development/python-modules/btchip/default.nix
-index 7370d3db7dbf..c84ee0f0be7f 100644
---- a/pkgs/development/python-modules/btchip/default.nix
-+++ b/pkgs/development/python-modules/btchip/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "btchip-python";
--  version = "0.1.30";
-+  version = "0.1.31";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1mraf2lmh70b038k934adxi7d40431j7yq93my3aws99f5xccsb8";
-+    sha256 = "4167f3c6ea832dd189d447d0d7a8c2a968027671ae6f43c680192f2b72c39b2c";
-   };
- 
-   propagatedBuildInputs = [ hidapi pyscard ecdsa ];
+This change is due to the introduction of lines 233 and 234 [here][source].
+
+[source]: https://github.com/NixOS/nixpkgs/blob/42dfa16df49a6a247385858e933dcebee18cdb81/nixos/modules/virtualisation/oci-containers.nix#L233
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Define a container outputting logs to stdout and start it
+2. Run `journalctl -u <service_name>`
+3. The logs are not being shown as they were before
+
+**Expected behavior**
+In 20.03 the logs could easily be filtered by using the above-mentioned command.
+
+**Notify maintainers**
+@adisbladis
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/102768
