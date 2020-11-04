@@ -1,27 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dasel: init at 1.1.0
-Date: Wed, 04 Nov 2020 20:35:36 +0000
-Message-ID: <102822.rc517616053@nixpkgs.nixlore.dev>
-In-Reply-To: <102822.patch.d5edfc50ef44@nixpkgs.nixlore.dev>
-References: <102822@nixpkgs.nixlore.dev> <102822.patch.d5edfc50ef44@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mrsh: 2020-07-27 -> 2020-11-04
+Date: Wed, 04 Nov 2020 20:36:14 +0000
+Message-ID: <102823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102822#discussion_r517616053
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102823
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/dasel/default.nix b/pkgs/applications/misc/dasel/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256:11xm47p7n79mq2zkv9q9m5v4a1gga01pkzi2j42gq1ma9hwz4idz";
-> +  };
-> +
-> +  vendorSha256 = "sha256:1552k85z4s6gv7sss7dccv3h8x22j2sr12icp6s7s0a3i4iwyksw";
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Query and update data structures from the command line. Comparable to jq/yq but supports JSON, TOML, YAML and XML with zero runtime dependencies.";
+###### Motivation for this change
 
-Can you convert this into longDescription and add a short one for description ?
+This change updates `mrsh` to a newer snapshot. The commit log is available at https://github.com/emersion/mrsh/compare/0da902c0ee...1738e41b2a.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102823
+base-commit: 1eaf05fbaf6a84c3037fe718aba46bbf061504e4
