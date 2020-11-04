@@ -1,35 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluez: 5.54 -> 5.55
-Date: Wed, 04 Nov 2020 17:51:05 +0000
-Message-ID: <102816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluez: 5.54 -> 5.55
+Date: Wed, 04 Nov 2020 17:51:06 +0000
+Message-ID: <102816.patch.c495a6306845@nixpkgs.nixlore.dev>
+In-Reply-To: <102816@nixpkgs.nixlore.dev>
+References: <102816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102816/commits/c495a6306845347e8c97be9d7567e7178bb73e3f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#102782
-
-https://git.kernel.org/pub/scm/bluetooth/bluez.git/tree/ChangeLog?h=5.55#n1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102816
-base-commit: ac9ba67ec5b5a5380aedabefe7c15f59469876be
+ pkgs/os-specific/linux/bluez/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
+index 401ab39bca36..8e110fb13ace 100644
+--- a/pkgs/os-specific/linux/bluez/default.nix
++++ b/pkgs/os-specific/linux/bluez/default.nix
+@@ -19,11 +19,11 @@
+   ];
+ in stdenv.mkDerivation rec {
+   pname = "bluez";
+-  version = "5.54";
++  version = "5.55";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/bluetooth/${pname}-${version}.tar.xz";
+-    sha256 = "1p2ncvjz6alr9n3l5wvq2arqgc7xjs6dqyar1l9jp0z8cfgapkb8";
++    sha256 = "124v9s4y1s7s6klx5vlmzpk1jlr4x84ch7r7scm7x2f42dqp2qw8";
+   };
+ 
+   buildInputs = [
