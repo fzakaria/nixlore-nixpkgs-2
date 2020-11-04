@@ -1,34 +1,27 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "ranfdev" <ranfdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.qiskit-{aer,aqua} tests take way too long
-Date: Wed, 04 Nov 2020 16:21:50 +0000
-Message-ID: <102724.c721831006@nixpkgs.nixlore.dev>
-In-Reply-To: <102724@nixpkgs.nixlore.dev>
-References: <102724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onlykey-cli: init 1.2.2
+Date: Wed, 04 Nov 2020 16:22:33 +0000
+Message-ID: <102674.rc517466948@nixpkgs.nixlore.dev>
+In-Reply-To: <102674.rc517035967@nixpkgs.nixlore.dev>
+References: <102674@nixpkgs.nixlore.dev> <102674.rc517035967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102724#issuecomment-721831006
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102674#discussion_r517466948
+X-GitHub-Login: ranfdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Qiskit-aer build log: 
-```
-========== 1070 passed, 940 skipped, 98 warnings in 161.72s (0:02:41) ==========
-/build/source
-Finished executing pytestCheckPhase
-pytestcachePhase
-/nix/store/7d3pbjzxl13nprxkfpswfiipsbh4nywg-python3.8-qiskit-aer-0.6.1
+> diff --git a/pkgs/tools/security/onlykey-cli/default.nix b/pkgs/tools/security/onlykey-cli/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +  src = python3Packages.fetchPypi {
+> +    inherit version;
+> +    pname = "onlykey";
+> +    sha256 = "1qkbgab5xlg7bd0jfzf8k5ppb1zhib76r050fiaqi5wibrqrfwdi";
+> +  };
+> +
+> +  # Requires onlykey
 
-Total time (nothing else running): 4m 20s
-```
-
-Qiskit-aqua build log:
-```
-== 1228 passed, 177 skipped, 153 deselected, 25 warnings in 188.13s (0:03:08) ==
-Finished executing pytestCheckPhase
-pytestcachePhase
-/nix/store/yf4rpfcs5s2kjgqq6fp08kw2fy61f1aj-python3.8-qiskit-aqua-0.7.5
-
-Total time (nothing else running): 3m 32s
-```
+```# Requires onlykey``` means: requires having the physical onlykey (a usb security key)
