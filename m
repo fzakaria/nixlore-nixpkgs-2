@@ -1,15 +1,30 @@
-From: "ahdyt" <ahdyt@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] introduce patch(.diff) to slstatus and dmenu
-Date: Wed, 04 Nov 2020 10:39:29 +0000
-Message-ID: <102559.c721654107@nixpkgs.nixlore.dev>
-In-Reply-To: <102559@nixpkgs.nixlore.dev>
-References: <102559@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_mu-repo:_1.8.0_=E2=86=92_1.8.1?=
+Date: Wed, 04 Nov 2020 10:44:09 +0000
+Message-ID: <102748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102559#issuecomment-721654107
-X-GitHub-Login: ahdyt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102748
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it's my fault, I have no idea what xim patch do, and the wayland one, thought it was take patches args, ah.
+###### Motivation for this change
+
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102748
+base-commit: d116fe2924e18869d13ea8647d5aff23b94c37db
