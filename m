@@ -1,48 +1,23 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pass-secret-service: init at unstable-2020-04-12
-Date: Wed, 04 Nov 2020 18:00:54 +0000
-Message-ID: <102764.rc517531511@nixpkgs.nixlore.dev>
-In-Reply-To: <102764.rc517449744@nixpkgs.nixlore.dev>
-References: <102764@nixpkgs.nixlore.dev> <102764.rc517449744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Initial implementation of cross-compilation to Knuth's MMIX
+Date: Wed, 04 Nov 2020 18:01:28 +0000
+Message-ID: <102766.rc517531831@nixpkgs.nixlore.dev>
+In-Reply-To: <102766.rc517493879@nixpkgs.nixlore.dev>
+References: <102766@nixpkgs.nixlore.dev> <102766.rc517493879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102764#discussion_r517531511
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102766#discussion_r517531831
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pypass/default.nix b/pkgs/development/python-modules/pypass/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [
-> +    click
-> +    colorama
-> +    pexpect
-> +  ] ++ optionals (pythonOlder "3.4") enum34;
-> +
-> +  # It seemed difficult to get the tests working..
+> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+> @@ -109,6 +109,10 @@ rec {
+>      platform = platforms.riscv-multiplatform "32";
+>    };
+>  
+> +  mmix = {
+> +    config = "mmix";
 
-The tests require, for instance, gpg and then I get errors like:
-
-```
-gpg: Fatal: can't create directory '/homeless-shelter/.gnupg': No such file or directory
-```
-
-Do you have ideas how to solve this? Should I create some temporary directory and set it as the home directory in the check phase?
-
-Similary, the tests seem to require git for some reason and then i get errors that some basic information needs to be set. I set them in `preCheck` as follows:
-
-```
-    git config --global user.email "you@example.com"
-    git config --global user.name "Your Name"
-```
-
-But then I get an error:
-
-```
-error: could not lock config file /homeless-shelter/.gitconfig: No such file or directory
-```
-
-So, a similar home directory issue.
+Ok, trying.
