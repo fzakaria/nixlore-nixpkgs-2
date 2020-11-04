@@ -1,29 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] coconut: init at 1.4.3
-Date: Wed, 04 Nov 2020 04:34:48 +0000
-Message-ID: <102675.rc517092546@nixpkgs.nixlore.dev>
-In-Reply-To: <102675@nixpkgs.nixlore.dev>
-References: <102675@nixpkgs.nixlore.dev>
+Date: Wed, 04 Nov 2020 04:35:53 +0000
+Message-ID: <102675.rc517092778@nixpkgs.nixlore.dev>
+In-Reply-To: <102675.patch.4a59bd1444d6@nixpkgs.nixlore.dev>
+References: <102675@nixpkgs.nixlore.dev> <102675.patch.4a59bd1444d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102675#discussion_r517092546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102675#discussion_r517092778
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cPyparsing/default.nix b/pkgs/development/python-modules/cPyparsing/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +  version = "2.4.5.0.1.1";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1kcr8v9yx9whbdn7c7rnfg4b6bk3agpa1wblhr2y6n93r8a4bxwy";
-> +  };
-> +
-> +  buildInputs = [ cython ];
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -1347,6 +1349,8 @@ in {
+>  
+>    cppy = callPackage ../development/python-modules/cppy { };
+>  
+> +  cPyparsing = callPackage ../development/python-modules/cPyparsing { };
 
 ```suggestion
-  nativeBuildInputs = [ cython ];
+  cpyparsing = callPackage ../development/python-modules/cpyparsing { };
 ```
+Please normalize the attribute name. According to the [python contributing guidelines](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#contributing-guidelines), package names within nix should follow [PEP 0503](https://www.python.org/dev/peps/pep-0503/#normalized-names)
