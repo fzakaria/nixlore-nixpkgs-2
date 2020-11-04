@@ -1,15 +1,15 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge pull request #101845 from helsinki-systems/bp/mariadb-perl
-Date: Wed, 04 Nov 2020 23:09:14 +0000
-Message-ID: <102837.patch.44c4060f38d7@nixpkgs.nixlore.dev>
-In-Reply-To: <102837@nixpkgs.nixlore.dev>
-References: <102837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ammonite: Add test reference, update script
+Date: Wed, 04 Nov 2020 23:10:07 +0000
+Message-ID: <102817.merged.1604531407@nixpkgs.nixlore.dev>
+In-Reply-To: <102817@nixpkgs.nixlore.dev>
+References: <102817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102837/commits/44c4060f38d73e475e994ac6778a9b55b9d44dd5
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102817
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 44c4060f38d73e475e994ac6778a9b55b9d44dd5 is a merge and has no patch of its own.]
+Merged into master as 18d375cae7df73383db7382d9704ac4beab875a2.
