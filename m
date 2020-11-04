@@ -1,12 +1,12 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/57] mendeley: comment why it needs qt5.14
-Date: Wed, 04 Nov 2020 23:24:30 +0000
-Message-ID: <102840.patch.3b4598feb46a@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/57] merkaator: comment why it needs qt5.14
+Date: Wed, 04 Nov 2020 23:24:31 +0000
+Message-ID: <102840.patch.c240827cbe9c@nixpkgs.nixlore.dev>
 In-Reply-To: <102840@nixpkgs.nixlore.dev>
 References: <102840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102840/commits/3b4598feb46a0103f00b4fd8e3e15728b2b2fa44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102840/commits/c240827cbe9c2dc067621faff1f30fb7f30f79fd
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,14 +17,14 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7c92e423bbc4..3c08f0876b37 100644
+index 3c08f0876b37..22a15d26d66b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22313,6 +22313,7 @@ in
+@@ -22329,6 +22329,7 @@ in
  
-   meme = callPackage ../applications/graphics/meme { };
+   mercurialFull = appendToName "full" (pkgs.mercurial.override { guiSupport = true; });
  
 +  # Needs qtwebkit which is broken on qt5.15
-   mendeley = libsForQt514.callPackage ../applications/office/mendeley {
-     gconf = pkgs.gnome2.GConf;
-   };
+   merkaartor = libsForQt514.callPackage ../applications/misc/merkaartor { };
+ 
+   meshlab = libsForQt5.callPackage ../applications/graphics/meshlab { };
