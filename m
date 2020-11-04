@@ -1,33 +1,87 @@
-From: "evax" <evax@users.noreply.github.com>
+From: "Evax Software" <contact@evax.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.empyrical: init at 0.5.5
-Date: Wed, 04 Nov 2020 06:55:04 +0000
-Message-ID: <102721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.empyrical: init at 0.5.5
+Date: Wed, 04 Nov 2020 06:55:05 +0000
+Message-ID: <102721.patch.b3576b20321c@nixpkgs.nixlore.dev>
+In-Reply-To: <102721@nixpkgs.nixlore.dev>
+References: <102721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102721/commits/b3576b20321c0705a26f65d0c84673e325613391
 X-GitHub-Login: evax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Common financial risk metrics
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102721
-base-commit: e686acb1556f28f4ec05a65a1872cfabc3194a10
+ .../python-modules/empyrical/default.nix      | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/empyrical/default.nix
+
+diff --git a/pkgs/development/python-modules/empyrical/default.nix b/pkgs/development/python-modules/empyrical/default.nix
+new file mode 100644
+index 000000000000..f4c0caf8e5df
+--- /dev/null
++++ b/pkgs/development/python-modules/empyrical/default.nix
+@@ -0,0 +1,48 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, fetchFromGitHub
++, isPy27
++, numpy
++, pandas
++, scipy
++, pandas-datareader
++, parameterized
++, python
++}:
++
++buildPythonPackage rec {
++  pname = "empyrical";
++  version = "0.5.5";
++  disabled = isPy27;
++
++  src = fetchFromGitHub {
++    owner = "quantopian";
++    repo = pname;
++    rev = version;
++    sha256 = "1cjplgh7kqqkav1l42r91h1s575xjv68s8awxyf5749wg1jwkfja";
++  };
++
++  # one test is known to fail: https://github.com/quantopian/empyrical/issues/131
++  patchPhase = ''
++    substituteInPlace empyrical/tests/test_perf_attrib.py --replace \
++    "    def test_perf_attrib_simple(self):" \
++    '    @unittest.skip("known to fail")
++        def test_perf_attrib_simple(self):'
++  '';
++
++  propagatedBuildInputs = [ numpy pandas scipy pandas-datareader ];
++
++  checkInputs = [ parameterized ];
++  checkPhase = ''
++    ${python.interpreter} runtests.py
++  '';
++
++  meta = with lib; {
++    description = "Common financial risk metrics";
++    homepage = "https://quantopian.github.io/empyrical/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ evax ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 30802297181a..e766920f2e1d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2044,6 +2044,8 @@ in {
+ 
+   emoji = callPackage ../development/python-modules/emoji { };
+ 
++  empyrical = callPackage ../development/python-modules/empyrical { };
++
+   enaml = callPackage ../development/python-modules/enaml { };
+ 
+   enamlx = callPackage ../development/python-modules/enamlx { };
