@@ -1,17 +1,23 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09-staging] openssh: 8.3p1 -> 8.4p1
-Date: Wed, 04 Nov 2020 10:48:27 +0000
-Message-ID: <102656.r523245215@nixpkgs.nixlore.dev>
-In-Reply-To: <102656@nixpkgs.nixlore.dev>
-References: <102656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] CODEOWNERS: maintainers for `dockerTools`
+Date: Wed, 04 Nov 2020 10:54:41 +0000
+Message-ID: <102749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102656#pullrequestreview-523245215
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102749
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+The `dockerTools` currently don't have any documented maintainers. Maintainers for functions go into the `CODEOWNERS` file.
+
+Would you want to be listed as `dockerTools` maintainer? 
+
+cc recent contributors that made multiple/larger changes @roberth @utdemir @zowoq @nlewo @adisbladis @nagisa @grahamc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102749
+base-commit: f838052d4f8c63db19e7b066c37dd0964ebc6d9b
