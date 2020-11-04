@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: Fix timetz test failure
-Date: Wed, 04 Nov 2020 08:58:10 +0000
-Message-ID: <102659.merged.1604480290@nixpkgs.nixlore.dev>
-In-Reply-To: <102659@nixpkgs.nixlore.dev>
-References: <102659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc8102BinaryMinimal: init
+Date: Wed, 04 Nov 2020 08:59:51 +0000
+Message-ID: <102614.c721602502@nixpkgs.nixlore.dev>
+In-Reply-To: <102614@nixpkgs.nixlore.dev>
+References: <102614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102659
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102614#issuecomment-721602502
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 83163b43e47de20c20315920afd4b7d0d8ae46a0.
+@FRidh: eval of what?  At a quick glance I can't see any problem &ndash; [on Hydra](https://hydra.nixos.org/jobset/nixpkgs/staging-next#tabs-evaluations) or locally.
