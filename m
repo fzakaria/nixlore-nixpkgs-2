@@ -1,25 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racket: 7.8 -> 7.9
-Date: Wed, 04 Nov 2020 07:19:41 +0000
-Message-ID: <102701.r523093093@nixpkgs.nixlore.dev>
-In-Reply-To: <102701@nixpkgs.nixlore.dev>
-References: <102701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09 backport] tor-browser-bundle-bin: mark as broken
+Date: Wed, 04 Nov 2020 07:19:48 +0000
+Message-ID: <102628.c721557919@nixpkgs.nixlore.dev>
+In-Reply-To: <102628@nixpkgs.nixlore.dev>
+References: <102628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102701#pullrequestreview-523093093
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102628#issuecomment-721557919
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Backports are commonly done using `git cherry-pick -x` to keep a reference to the commit on master. Also, please add the word backport to the PR title.
 
-LGTM
+Ok, hope I did that right, since its a merge commit.
+I will happily add "backport" to the title, but maybe we should update the [docs](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) on this then, if it is desired?
+(currently it says:
 
-Result of nixpkgs-review pr 102701 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+> The pull request title should be the commit title with the release version as prefix, e.g. [20.09]."
 
-- fluxus
-- racket
-- racket-minimal
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+)
