@@ -1,15 +1,25 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] iosevka: 3.2.2 -> 3.7.1
-Date: Wed, 04 Nov 2020 07:31:46 +0000
-Message-ID: <99004.c721562389@nixpkgs.nixlore.dev>
-In-Reply-To: <99004@nixpkgs.nixlore.dev>
-References: <99004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stunnel service: allow specifying listening ip
+Date: Wed, 04 Nov 2020 09:40:40 +0000
+Message-ID: <99003.r523189982@nixpkgs.nixlore.dev>
+In-Reply-To: <99003@nixpkgs.nixlore.dev>
+References: <99003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99004#issuecomment-721562389
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99003#pullrequestreview-523189982
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could also (after the version increment issue will be solved) kindly ask @cideM to grab the commits from here (and perhaps along [this](https://github.com/NixOS/nixpkgs/commit/db7a346d485b890fa68424880fb88368d1615cdf) commit [please](https://discourse.nixos.org/t/call-for-nodepackages-maintainers/9176/27) :pray:) and then put them both in a separate PR and then run `./generate.sh`.
+Approved.
+
+Great, thanks!
+
+> you'd think by 2020 editors could automatically expand tabs based on context... :/
+
+We [don't use tabs](https://github.com/NixOS/nixpkgs/blob/master/doc/contributing/coding-conventions.xml#L16) at all ;)
+
+You can use `:set expandtab` to expand the tabs always to the same amount.
+
+Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>
