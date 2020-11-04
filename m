@@ -1,15 +1,32 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdfsam-basic: 4.1.4 -> 4.2.0
-Date: Wed, 04 Nov 2020 20:59:34 +0000
-Message-ID: <102695.merged.1604523574@nixpkgs.nixlore.dev>
-In-Reply-To: <102695@nixpkgs.nixlore.dev>
-References: <102695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] shotcut: 20.09.13 -> 20.10.31
+Date: Wed, 04 Nov 2020 21:00:54 +0000
+Message-ID: <102826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102695
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102826
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 440a3a497c3dc7b1b5cb0ceda3793b884a5b40a1.
+###### Motivation for this change
+backport #98964
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102826
+base-commit: a6a3a368dda12910ab8948361fda319fb5278ab7
