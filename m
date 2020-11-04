@@ -1,60 +1,66 @@
 From: "Nick Hu" <me@nickhu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] tree-sitter: make shared/static libraries configurable
-Date: Wed, 04 Nov 2020 14:18:29 +0000
-Message-ID: <102763.patch.aea7f1b5401c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] tree-sitter: macOS compatibility
+Date: Wed, 04 Nov 2020 14:18:30 +0000
+Message-ID: <102763.patch.a63c72212cb6@nixpkgs.nixlore.dev>
 In-Reply-To: <102763@nixpkgs.nixlore.dev>
 References: <102763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102763/commits/aea7f1b5401c6e96b418f67e540ee5779d97fcdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102763/commits/a63c72212cb63c288a336e0eaf6264aa97c921d7
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/parsing/tree-sitter/default.nix | 7 +++++--
- pkgs/top-level/static.nix                              | 5 +++++
- 2 files changed, 10 insertions(+), 2 deletions(-)
+ pkgs/development/tools/parsing/tree-sitter/default.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix                        | 4 +++-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-index ba1a03b89b99..dc8da1af447b 100644
+index dc8da1af447b..e34350615636 100644
 --- a/pkgs/development/tools/parsing/tree-sitter/default.nix
 +++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
-@@ -3,6 +3,8 @@
- , writeShellScript, runCommand, which
- , rustPlatform, jq, nix-prefetch-git, xe, curl, emscripten
+@@ -5,6 +5,7 @@
  , callPackage
-+, enableShared ? true
-+, enableStatic ? false
+ , enableShared ? true
+ , enableStatic ? false
++, Security
  }:
  
  # TODO: move to carnix or https://github.com/kolloch/crate2nix
-@@ -69,8 +71,9 @@ in rustPlatform.buildRustPackage {
-   '';
+@@ -51,6 +52,8 @@ in rustPlatform.buildRustPackage {
+   pname = "tree-sitter";
+   inherit src version cargoSha256;
  
-   postInstall = ''
--    export PREFIX=$out
--    make install
-+    PREFIX=$out make install
-+    ${lib.optionalString (!enableShared) "rm $out/lib/*.so{,.*}"}
-+    ${lib.optionalString (!enableStatic) "rm $out/lib/*.a"}
-   '';
- 
-   # test result: FAILED. 120 passed; 13 failed; 0 ignored; 0 measured; 0 filtered out
-diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
-index 865e5cf2900e..b3851ba20f09 100644
---- a/pkgs/top-level/static.nix
-+++ b/pkgs/top-level/static.nix
-@@ -286,6 +286,11 @@ in {
- 
-   libexecinfo = super.libexecinfo.override { enableShared = false; };
- 
-+  tree-sitter = super.tree-sitter.override {
-+    enableShared = false;
-+    enableStatic = true;
-+  };
++  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
 +
-   xorg = super.xorg.overrideScope' (xorgself: xorgsuper: {
-     libX11 = xorgsuper.libX11.overrideAttrs (attrs: {
-       depsBuildBuild = attrs.depsBuildBuild ++ [ (self.buildPackages.stdenv.cc.libc.static or null) ];
+   nativeBuildInputs = [ emscripten which ];
+ 
+   postPatch = ''
+@@ -103,9 +106,8 @@ in rustPlatform.buildRustPackage {
+     '';
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ Profpatsch ];
+-    # Darwin needs some more work with default libraries
+     # Aarch has test failures with how tree-sitter compiles the generated C files
+-    broken = stdenv.isDarwin || stdenv.isAarch64;
++    broken = stdenv.isAarch64;
+   };
+ 
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5e0130cc1c1b..8687d77a8249 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11885,7 +11885,9 @@ in
+ 
+   travis = callPackage ../development/tools/misc/travis { };
+ 
+-  tree-sitter = callPackage ../development/tools/parsing/tree-sitter { };
++  tree-sitter = callPackage ../development/tools/parsing/tree-sitter {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
+   trellis = callPackage ../development/tools/trellis { };
+ 
