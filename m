@@ -1,38 +1,48 @@
 From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] gnome3.gnome-contacts: drop telepathy-glib
-Date: Wed, 04 Nov 2020 09:50:46 +0000
-Message-ID: <102739.patch.2517a751079a@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] gnome3.gnome-shell: drop direct telepathy support
+Date: Wed, 04 Nov 2020 09:50:47 +0000
+Message-ID: <102739.patch.93f93c84b4e1@nixpkgs.nixlore.dev>
 In-Reply-To: <102739@nixpkgs.nixlore.dev>
 References: <102739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/2517a751079a6f884fb213d7cf63c3ead56492d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739/commits/93f93c84b4e17ce0d079ea71be871ab61503f49f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It is now runtime optional
 ---
- pkgs/desktops/gnome-3/core/gnome-contacts/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/desktops/gnome-3/core/gnome-shell/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix b/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
-index d9337629b3f9..23e3821ac8cc 100644
---- a/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
-@@ -3,7 +3,6 @@
- , libchamplain, clutter-gtk, geocode-glib, gnome-desktop, gnome-online-accounts
- , wrapGAppsHook, folks, libxml2, gnome3
- , vala, meson, ninja, libhandy, gsettings-desktop-schemas
--# , telepathy-glib
- }:
+diff --git a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
+index cc8430d0b8a5..4dba3fb76768 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-shell/default.nix
+@@ -17,8 +17,6 @@
+ , docbook-xsl-nons
+ , at-spi2-core
+ , libstartup_notification
+-, telepathy-glib
+-, telepathy-logger
+ , unzip
+ , shared-mime-info
+ , libgweather
+@@ -146,7 +144,6 @@ stdenv.mkDerivation rec {
+     librsvg
+     networkmanager
+     libstartup_notification
+-    telepathy-glib
+     gjs
+     mutter
+     libpulseaudio
+@@ -162,7 +159,6 @@ stdenv.mkDerivation rec {
+     upower
+     ibus
+     gnome-desktop
+-    telepathy-logger
+     gnome-settings-daemon
+     gobject-introspection
  
- stdenv.mkDerivation rec {
-@@ -26,7 +25,6 @@ stdenv.mkDerivation rec {
-     folks gnome-desktop libhandy
-     libxml2 gnome-online-accounts cheese
-     gnome3.adwaita-icon-theme libchamplain clutter-gtk geocode-glib
--    # telepathy-glib 3.35.90 fails to build with telepathy
-   ];
- 
-   mesonFlags = [
