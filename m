@@ -1,39 +1,22 @@
-From: "Red Davies" <red@infect.me>
+From: "EuAndreh" <EuAndreh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ant: 1.10.8 -> 1.10.9
-Date: Wed, 04 Nov 2020 21:16:18 +0000
-Message-ID: <102827.patch.89cd50903d2e@nixpkgs.nixlore.dev>
-In-Reply-To: <102827@nixpkgs.nixlore.dev>
-References: <102827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add md4c, pymd4c and mdpo packages
+Date: Wed, 04 Nov 2020 21:18:38 +0000
+Message-ID: <102668.c721980540@nixpkgs.nixlore.dev>
+In-Reply-To: <102668@nixpkgs.nixlore.dev>
+References: <102668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102827/commits/89cd50903d2eebf8c7ba821b54a1665cc232db0a
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102668#issuecomment-721980540
+X-GitHub-Login: EuAndreh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/apache-ant/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Jonathan Ringer <notifications@github.com> writes:
 
-diff --git a/pkgs/development/tools/build-managers/apache-ant/default.nix b/pkgs/development/tools/build-managers/apache-ant/default.nix
-index b0411090fbe5..caa9bc3b9eb7 100644
---- a/pkgs/development/tools/build-managers/apache-ant/default.nix
-+++ b/pkgs/development/tools/build-managers/apache-ant/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl, stdenv, coreutils, makeWrapper }:
- 
--let version = "1.10.8"; in
-+let version = "1.10.9"; in
- 
- stdenv.mkDerivation {
-   pname = "ant";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "mirror://apache/ant/binaries/apache-ant-${version}-bin.tar.bz2";
--    sha256 = "0zh94csb2hl6ir2ccn18ps506mjgh3mffnrb8wpsmp1x5fcykha5";
-+    sha256 = "1ab8ybczvk12501dnj450a3d4v43ca0pjhk33s175hax46s58z47";
-   };
- 
-   contrib = fetchurl {
+> This explanation should be added to the "motivation for this change"
+> section of the PR template.
+
+ACK. Will do next time.
+
+I've addressed the comments and updated to 0.3.0.
