@@ -1,46 +1,34 @@
-From: "volth" <volth@volth.com>
+From: "conferno" <conferno@camfex.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] chromium: build on $NIX_BUILD_CORES
-Date: Wed, 04 Nov 2020 12:10:21 +0000
-Message-ID: <102758.patch.a8287a01361e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] chromium: fix build on i686 (#100512)
+Date: Wed, 04 Nov 2020 12:10:22 +0000
+Message-ID: <102758.patch.9e47bd3de57b@nixpkgs.nixlore.dev>
 In-Reply-To: <102758@nixpkgs.nixlore.dev>
 References: <102758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102758/commits/a8287a01361ed1e7188a05194dd1bfd4b9ad67aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102758/commits/9e47bd3de57be388d2d5a9aeedec028e1e55eebd
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8e861c07ce4bbfb7814c477d0852ca9dd2f78d0c)
+ld.gold runs out of memory on i686.
+
+(cherry picked from commit c557c27ac37f0e820eff82dc28b83cf9d366d869)
 ---
- pkgs/applications/networking/browsers/chromium/common.nix       | 2 +-
- .../networking/browsers/ungoogled-chromium/common.nix           | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/chromium/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index babb8aef2836..5a861fec66fb 100644
+index 5a861fec66fb..94c28200eeec 100644
 --- a/pkgs/applications/networking/browsers/chromium/common.nix
 +++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -314,7 +314,7 @@ let
+@@ -238,7 +238,7 @@ let
  
-     buildPhase = let
-       buildCommand = target: ''
--        ninja -C "${buildPath}" "${target}"
-+        ninja -C "${buildPath}" -j$NIX_BUILD_CORES -l$NIX_BUILD_CORES "${target}"
-         (
-           source chrome/installer/linux/common/installer.include
-           PACKAGE=$packageName
-diff --git a/pkgs/applications/networking/browsers/ungoogled-chromium/common.nix b/pkgs/applications/networking/browsers/ungoogled-chromium/common.nix
-index c6bcd831d09f..0ae8207277a6 100644
---- a/pkgs/applications/networking/browsers/ungoogled-chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/ungoogled-chromium/common.nix
-@@ -351,7 +351,7 @@ let
+     gnFlags = mkGnFlags ({
+       use_lld = false;
+-      use_gold = true;
++      use_gold = stdenv.buildPlatform.is64bit;  # ld.gold outs-of-memory on i686
+       gold_path = "${stdenv.cc}/bin";
+       is_debug = false;
  
-     buildPhase = let
-       buildCommand = target: ''
--        ninja -C "${buildPath}" "${target}"
-+        ninja -C "${buildPath}" -j$NIX_BUILD_CORES -l$NIX_BUILD_CORES "${target}"
-         (
-           source chrome/installer/linux/common/installer.include
-           PACKAGE=$packageName
