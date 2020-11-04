@@ -1,89 +1,55 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.pyairvisual: 1.0.0 -> 5.0.4
-Date: Wed, 04 Nov 2020 12:00:45 +0000
-Message-ID: <102757.patch.80b0f73b5ed2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.pyatmo: 4.1.0 -> 4.2.0
+Date: Wed, 04 Nov 2020 12:00:46 +0000
+Message-ID: <102757.patch.c9d85ac0f2a4@nixpkgs.nixlore.dev>
 In-Reply-To: <102757@nixpkgs.nixlore.dev>
 References: <102757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102757/commits/80b0f73b5ed27381e2af9a9e8a75374170679858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102757/commits/c9d85ac0f2a4412568aec1c7a26c8cb7ac1c9aa6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Relax their oauthlib pin to 3.1.0, we have already move on to an unstable
+version for the latest PyJWT support.
 ---
- .../python-modules/pyairvisual/default.nix    | 49 ++++++++++++++-----
- 1 file changed, 37 insertions(+), 12 deletions(-)
+ .../python-modules/pyatmo/default.nix           | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyairvisual/default.nix b/pkgs/development/python-modules/pyairvisual/default.nix
-index 58eb5f7028ac..084852fa5371 100644
---- a/pkgs/development/python-modules/pyairvisual/default.nix
-+++ b/pkgs/development/python-modules/pyairvisual/default.nix
-@@ -1,29 +1,54 @@
--{ lib, buildPythonPackage, isPy3k, fetchFromGitHub, requests
--, requests-mock, pytest
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchFromGitHub
-+, poetry
-+, aiohttp
-+, numpy
-+, pysmb
-+, aresponses
-+, asynctest
-+, pytest-aiohttp
-+, pytest-asyncio
-+, pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/pyatmo/default.nix b/pkgs/development/python-modules/pyatmo/default.nix
+index b0e8ac5d250f..971b43147c6c 100644
+--- a/pkgs/development/python-modules/pyatmo/default.nix
++++ b/pkgs/development/python-modules/pyatmo/default.nix
+@@ -12,17 +12,26 @@
  
  buildPythonPackage rec {
-   pname = "pyairvisual";
--  version = "1.0.0";
-+  version = "5.0.4";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.6";
+   pname = "pyatmo";
+-  version = "4.1.0";
+-  disabled = pythonOlder "3.5"; # uses type hints
++  version = "4.2.0";
++  disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
-     owner = "bachya";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "0ng6k07n91k5l68zk3hl4fywb33admp84wqdm20qmmw9yc9c64fd";
-+    rev = version;
-+    sha256 = "0z769xrb6w6bhqcq02sjryl1qyvk9dc1xfn06fc3mdqnrbr0xxj3";
+     owner = "jabesq";
+     repo = "netatmo-api-python";
+     rev = "v${version}";
+-    sha256 = "0x3xq6ni9rl5k3vi0ydqafdzvza785ycnlgyikgqbkppbh3j33ig";
++    sha256 = "0b2k1814zg3994k60xdw5gpsl8k1wy9zndd0b1p4dfb5qkx9f8kp";
    };
  
--  checkInputs = [ pytest requests-mock ];
--  propagatedBuildInputs = [ requests ];
-+  nativeBuildInputs = [ poetry ];
+-  propagatedBuildInputs = [ oauthlib requests requests_oauthlib ];
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "oauthlib==3.1.0" "oauthlib"
++  '';
 +
 +  propagatedBuildInputs = [
-+    aiohttp
-+    numpy
-+    pysmb
++    oauthlib
++    requests
++    requests_oauthlib
 +  ];
  
--  checkPhase = ''
--    py.test tests
--  '';
-+  checkInputs = [
-+    aresponses
-+    asynctest
-+    pytest-aiohttp
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
- 
--  disabled = !isPy3k;
-+  pytestFlagsArray = [
-+    "tests"
-+  ];
- 
-   meta = with lib; {
--    description = "A thin Python wrapper for the AirVisual API";
-+    description = "A simple, clean, well-tested Python library for interacting with AirVisual©";
-     license = licenses.mit;
-     homepage = "https://github.com/bachya/pyairvisual";
-   };
+   checkInputs = [
+     freezegun
