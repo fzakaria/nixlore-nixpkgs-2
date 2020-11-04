@@ -1,19 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mu-repo:_1.8.0_=E2=86=92_1.8.1?=
-Date: Wed, 04 Nov 2020 15:47:09 +0000
-Message-ID: <102748.c721810771@nixpkgs.nixlore.dev>
-In-Reply-To: <102748@nixpkgs.nixlore.dev>
-References: <102748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melmatcheq.lv2: init at 0.1
+Date: Wed, 04 Nov 2020 15:50:27 +0000
+Message-ID: <102743.rc517443666@nixpkgs.nixlore.dev>
+In-Reply-To: <102743.patch.65a524b45eb0@nixpkgs.nixlore.dev>
+References: <102743@nixpkgs.nixlore.dev> <102743.patch.65a524b45eb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102748#issuecomment-721810771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102743#discussion_r517443666
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102748` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/audio/melmatcheq.lv2/default.nix b/pkgs/applications/audio/melmatcheq.lv2/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  ];
+> +
+> +  installFlags = [ "INSTALL_DIR=$(out)/lib/lv2" ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/brummer10/MelMatchEQ.lv2";
+> +    description = "a profiling EQ using a 26 step Mel Frequency Band";
+> +    maintainers = [ maintainers.magnetophon ];
 
-  1 package built:
-
-- mu-repo
+```suggestion
+    maintainers = with maintainers; [ magnetophon ];
+```
