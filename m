@@ -1,15 +1,39 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler_data: 0.4.9 -> 0.4.10
-Date: Wed, 04 Nov 2020 14:14:54 +0000
-Message-ID: <102703.c721756068@nixpkgs.nixlore.dev>
-In-Reply-To: <102703@nixpkgs.nixlore.dev>
-References: <102703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] zsh: 5.7.1 -> 5.8
+Date: Wed, 04 Nov 2020 14:15:09 +0000
+Message-ID: <102762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102703#issuecomment-721756068
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102762
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar it's because Repology has it under poppler-glib and they're alphabetically sorted by the bot.
+Backport of #80227 for nixos-20-03
+
+Fixes #91037
+
+It's comments are repeated below.  I cherry-picked and tested it.
+
+https://www.zsh.org/mla/zsh-announce/141
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102762
+base-commit: fbd345dd005222eed9cf27d724cc7abdd54c048f
