@@ -1,15 +1,15 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 94: archiver-3.3.2: 1 advisory [5.5]
-Date: Thu, 05 Nov 2020 04:37:10 +0000
-Message-ID: <100296.closed.1604551030@nixpkgs.nixlore.dev>
-In-Reply-To: <100296@nixpkgs.nixlore.dev>
-References: <100296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starboard: 0.5.0 -> 0.6.0
+Date: Thu, 05 Nov 2020 11:42:50 +0000
+Message-ID: <100524.c722326184@nixpkgs.nixlore.dev>
+In-Reply-To: <100524@nixpkgs.nixlore.dev>
+References: <100524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100296
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100524#issuecomment-722326184
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thank you @06kellyjac!
