@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.gsl: fix building on darwin
-Date: Thu, 05 Nov 2020 07:26:15 +0000
-Message-ID: <102814.merged.1604561175@nixpkgs.nixlore.dev>
-In-Reply-To: <102814@nixpkgs.nixlore.dev>
-References: <102814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/modules/config/pulseaudio: add support for custom ALSA paths and profiles
+Date: Thu, 05 Nov 2020 07:39:42 +0000
+Message-ID: <102691.c722201727@nixpkgs.nixlore.dev>
+In-Reply-To: <102691@nixpkgs.nixlore.dev>
+References: <102691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102814
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102691#issuecomment-722201727
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff48d9500eaa663be951b90627569f2704b86112.
+Yeah, this being mass rebuild means it should be targetted to staging.
+
+It might also make sense to find the profiles under `XDG_DATA_DIRS` instead of introducing new variables.
