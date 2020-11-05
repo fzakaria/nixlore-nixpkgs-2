@@ -1,17 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] WIP: Python: wrap and patch using `requiredPythonModules` instead of `propagatedBuildInputs`
-Date: Thu, 05 Nov 2020 17:23:34 +0000
-Message-ID: <102613.c722520686@nixpkgs.nixlore.dev>
-In-Reply-To: <102613@nixpkgs.nixlore.dev>
-References: <102613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] [20.09] Staging next
+Date: Thu, 05 Nov 2020 17:23:35 +0000
+Message-ID: <102662.c722520701@nixpkgs.nixlore.dev>
+In-Reply-To: <102662@nixpkgs.nixlore.dev>
+References: <102662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102613#issuecomment-722520686
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102662#issuecomment-722520701
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's unfortunately not possible, because there are still legitimate cases for using `propagatedBuildInputs`
+@FRidh It looks minor, but the breakage has already delayed this iteration of `staging-20.09` while it wasn't even the right solution. See #102946 . A real compatibility problem was masked by disabled tests.
+I don't think users for the preceding commits should have to wait this long because we're still fussing around with "one more change".
 
-I'm not saying breaking it, I'm just saying emit a `trace.warn` and continue the old behavior until people are aware of it. Maybe after the next release, then remove it. Not a lot of people have the "luxury" of watching nixpkgs super closely.
+I guess a `staging`/`staging next` workflow for the releases would be an improvement, but until we decide that, I'd like to have somewhat bounded iterations.
