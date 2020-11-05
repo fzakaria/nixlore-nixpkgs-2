@@ -1,27 +1,16 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: 0.12.0 -> 1.0.0-alpha
-Date: Thu, 05 Nov 2020 23:35:50 +0000
-Message-ID: <102968.rc518435117@nixpkgs.nixlore.dev>
-In-Reply-To: <102968.rc518422899@nixpkgs.nixlore.dev>
-References: <102968@nixpkgs.nixlore.dev> <102968.rc518422899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pkgs/*: add final newline to multiple files
+Date: Thu, 05 Nov 2020 23:37:00 +0000
+Message-ID: <102950.c722706611@nixpkgs.nixlore.dev>
+In-Reply-To: <102950@nixpkgs.nixlore.dev>
+References: <102950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102968#discussion_r518435117
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102950#issuecomment-722706611
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/anu/default.nix b/pkgs/applications/version-management/anu/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +, clang
-> +, libclang
-> +, libsodium
-> +, openssl
-> +, xxHash
-> +, zstd
-> +, CoreServices
-> +, Security
-
-Ah, I see. Thank you for sharing your situation.
+Ugh I somehow commited a testing branch full of generated files, this pr changes way fewer files now.
+Sorry for all the pings.
