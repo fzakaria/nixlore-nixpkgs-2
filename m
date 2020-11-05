@@ -1,65 +1,40 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.crytic-compile: init at 0.1.9
-Date: Thu, 05 Nov 2020 21:05:14 +0000
-Message-ID: <102966.patch.5e6554868141@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.slither-analyzer: Fix missing dependency on crytic-compile
+Date: Thu, 05 Nov 2020 21:05:15 +0000
+Message-ID: <102966.patch.046d4c752b86@nixpkgs.nixlore.dev>
 In-Reply-To: <102966@nixpkgs.nixlore.dev>
 References: <102966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102966/commits/5e6554868141571ab662f0d9cc7b9f3a7b533efc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102966/commits/046d4c752b8615588bf6293ae6c75cd3e3e98d05
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/crytic-compile/default.nix | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/crytic-compile/default.nix
+ .../development/python-modules/slither-analyzer/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/crytic-compile/default.nix b/pkgs/development/python-modules/crytic-compile/default.nix
-new file mode 100644
-index 000000000000..e6f82c6d8ad8
---- /dev/null
-+++ b/pkgs/development/python-modules/crytic-compile/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder, pysha3 }:
-+
-+buildPythonPackage rec {
-+  pname = "crytic-compile";
-+  version = "0.1.9";
-+
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "crytic";
-+    repo = "crytic-compile";
-+    rev = version;
-+    sha256 = "01mis7bqsh0l5vjl6jwibzy99djza35fxmywy56q8k4jbxwmdcna";
-+  };
-+
-+  propagatedBuildInputs = [ pysha3 ];
-+
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Abstraction layer for smart contract build systems";
-+    homepage = "https://github.com/crytic/crytic-compile";
-+    license = licenses.agpl3;
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 305bd7934d5c..e52d78f0f3c2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1379,6 +1379,8 @@ in {
-   else
-     callPackage ../development/python-modules/cryptography/vectors.nix { };
+diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
+index d4f332b44750..001c5f57f415 100644
+--- a/pkgs/development/python-modules/slither-analyzer/default.nix
++++ b/pkgs/development/python-modules/slither-analyzer/default.nix
+@@ -1,7 +1,5 @@
+ { lib, buildPythonPackage, fetchPypi, makeWrapper, pythonOlder
+-, prettytable
+-, setuptools
+-, solc
++, crytic-compile, prettytable, setuptools, solc
+ }:
  
-+  crytic-compile = callPackage ../development/python-modules/crytic-compile { };
-+
-   csscompressor = callPackage ../development/python-modules/csscompressor { };
+ buildPythonPackage rec {
+@@ -19,7 +17,7 @@ buildPythonPackage rec {
+   };
  
-   cssmin = callPackage ../development/python-modules/cssmin { };
+   nativeBuildInputs = [ makeWrapper ];
+-  propagatedBuildInputs = [ prettytable setuptools ];
++  propagatedBuildInputs = [ crytic-compile prettytable setuptools ];
+ 
+   postFixup = ''
+     wrapProgram $out/bin/slither \
