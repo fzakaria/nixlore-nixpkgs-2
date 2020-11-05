@@ -1,18 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] [20.09] Staging next
-Date: Thu, 05 Nov 2020 17:23:35 +0000
-Message-ID: <102662.c722520701@nixpkgs.nixlore.dev>
-In-Reply-To: <102662@nixpkgs.nixlore.dev>
-References: <102662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seaweedfs: init at 2.07
+Date: Thu, 05 Nov 2020 17:28:52 +0000
+Message-ID: <102939.rc518228340@nixpkgs.nixlore.dev>
+In-Reply-To: <102939.patch.aec3bd0bcb79@nixpkgs.nixlore.dev>
+References: <102939@nixpkgs.nixlore.dev> <102939.patch.aec3bd0bcb79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102662#issuecomment-722520701
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102939#discussion_r518228340
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh It looks minor, but the breakage has already delayed this iteration of `staging-20.09` while it wasn't even the right solution. See #102946 . A real compatibility problem was masked by disabled tests.
-I don't think users for the preceding commits should have to wait this long because we're still fussing around with "one more change".
+> diff --git a/pkgs/applications/networking/seaweedfs/default.nix b/pkgs/applications/networking/seaweedfs/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +  subPackages = [ "weed" ];
+> +
+> +  meta = with lib; {
+> +    description = "Simple and highly scalable distributed file system";
+> +    homepage = "https://github.com/chrislusf/seaweedfs";
+> +    license = licenses.asl20;
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-I guess a `staging`/`staging next` workflow for the releases would be an improvement, but until we decide that, I'd like to have somewhat bounded iterations.
+I am not 100% sure here but I think this defaults to the platforms go supports and should only be changed if not all of those are supported.
