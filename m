@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "j0xaf" <j0xaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] documentation: add documentation for buildMaven
-Date: Wed, 04 Nov 2020 17:04:16 +0000
-Message-ID: <100660.c721855747@nixpkgs.nixlore.dev>
-In-Reply-To: <100660@nixpkgs.nixlore.dev>
-References: <100660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gtk+: refactor name
+Date: Thu, 05 Nov 2020 07:56:38 +0000
+Message-ID: <100947.c722209042@nixpkgs.nixlore.dev>
+In-Reply-To: <100947@nixpkgs.nixlore.dev>
+References: <100947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100660#issuecomment-721855747
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100947#issuecomment-722209042
+X-GitHub-Login: j0xaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Build is not working for me since this was merged. I get
 
-https://discourse.nixos.org/t/maintained-usable-tooling-for-building-clojure-projects-in-nix/1556/6
+```shell
+error: attribute 'passthru' at /nix/store/wi4k17dgd5yj7gg6lb0smc9pflgfm5zi-nixpkgs-21.03pre250093.0da76dab4c2/nixpkgs/pkgs/development/libraries/gtk/2.x.nix:80:3 already defined at /nix/store/wi4k17dgd5yj7gg6lb0smc9pflgfm5zi-nixpkgs-21.03pre250093.0da76dab4c2/nixpkgs/pkgs/development/libraries/gtk/2.x.nix:23:3
+```
