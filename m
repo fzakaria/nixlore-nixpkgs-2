@@ -1,15 +1,19 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-lfs: 2.12.0 -> 2.12.1
-Date: Thu, 05 Nov 2020 12:19:45 +0000
-Message-ID: <102857.merged.1604578785@nixpkgs.nixlore.dev>
-In-Reply-To: <102857@nixpkgs.nixlore.dev>
-References: <102857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] archiver: 3.3.0 -> 3.3.2 [20.09]
+Date: Thu, 05 Nov 2020 12:24:59 +0000
+Message-ID: <102860.c722345898@nixpkgs.nixlore.dev>
+In-Reply-To: <102860@nixpkgs.nixlore.dev>
+References: <102860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102860#issuecomment-722345898
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51f2519a68b505cfc13be23052c4375cb1c62f90.
+Result of `nixpkgs-review pr 102860` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- archiver
