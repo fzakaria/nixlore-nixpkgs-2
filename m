@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-20.09] tzdata 2020c
-Date: Thu, 05 Nov 2020 10:16:36 +0000
-Message-ID: <102879.c722282173@nixpkgs.nixlore.dev>
-In-Reply-To: <102879@nixpkgs.nixlore.dev>
-References: <102879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Initial implementation of cross-compilation to Knuth's MMIX
+Date: Thu, 05 Nov 2020 10:22:47 +0000
+Message-ID: <102766.c722285383@nixpkgs.nixlore.dev>
+In-Reply-To: <102766@nixpkgs.nixlore.dev>
+References: <102766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102879#issuecomment-722282173
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102766#issuecomment-722285383
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is https://github.com/NixOS/nixpkgs/pull/101207/commits/83163b43e47de20c20315920afd4b7d0d8ae46a0 needed here as well?
+Please clarify: can this architecture run the Linux kernel or is it just bare-metal for now?
