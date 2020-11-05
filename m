@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_stdenv/check-meta:_add_hint_to_NIXPKGS=5FALLOW?= =?utf-8?q?=5F*_for_unfree/broken/=E2=80=A6?=
-Date: Thu, 05 Nov 2020 14:12:29 +0000
-Message-ID: <101833.merged.1604585549@nixpkgs.nixlore.dev>
-In-Reply-To: <101833@nixpkgs.nixlore.dev>
-References: <101833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] libass 0.14.0 -> 0.15.0
+Date: Thu, 05 Nov 2020 14:52:12 +0000
+Message-ID: <101983.c722427300@nixpkgs.nixlore.dev>
+In-Reply-To: <101983@nixpkgs.nixlore.dev>
+References: <101983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101833
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101983#issuecomment-722427300
+X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e371443a1e663d385b78d9f47b6a49f2620698e2.
+i hope that's what you meant @mweinelt, good point :)
