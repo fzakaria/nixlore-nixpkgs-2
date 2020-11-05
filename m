@@ -1,42 +1,34 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shadowsocks-rust: 1.8.18 -> 1.8.23
-Date: Thu, 05 Nov 2020 03:24:01 +0000
-Message-ID: <102856.patch.6ebbc312aaff@nixpkgs.nixlore.dev>
-In-Reply-To: <102856@nixpkgs.nixlore.dev>
-References: <102856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-lfs: 2.12.0 -> 2.12.1
+Date: Thu, 05 Nov 2020 03:24:29 +0000
+Message-ID: <102857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102856/commits/6ebbc312aaff485eafe258e6872ea6bf6d19c703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102857
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/shadowsocks-rust/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/shadowsocks-rust/default.nix b/pkgs/tools/networking/shadowsocks-rust/default.nix
-index 9726cde61e54..ed793a50cb8f 100644
---- a/pkgs/tools/networking/shadowsocks-rust/default.nix
-+++ b/pkgs/tools/networking/shadowsocks-rust/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "shadowsocks-rust";
--  version = "1.8.18";
-+  version = "1.8.23";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "shadowsocks";
-     repo = pname;
--    sha256 = "1kxf0qcyg5mhddrzwv0hd1fy901wl0ydmxi6b1k2217xmgiyi2s6";
-+    sha256 = "1ylasv33478cgwmr8wrd4705azfzrw495w629ncynamv7z17w3k3";
-   };
- 
--  cargoSha256 = "0vmd4sjagyhrc7q7fszwcjh4nhhmhckmx48i1h2xhr68bwncmyif";
-+  cargoSha256 = "060k2dil38bx4zb5nnkr3mj6aayginbhr3aqjv0h071q0vlvp05p";
- 
-   SODIUM_USE_PKG_CONFIG = 1;
- 
+###### Motivation for this change
+
+https://github.com/git-lfs/git-lfs/releases/tag/v2.12.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102857
+base-commit: 79e22b46e8a0535e791b2ff80e5d204b4859b68b
