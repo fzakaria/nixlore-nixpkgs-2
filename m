@@ -1,27 +1,24 @@
-From: "evax" <evax@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages: init shap at 0.36.0
-Date: Thu, 05 Nov 2020 07:39:55 +0000
-Message-ID: <102729.rc517844524@nixpkgs.nixlore.dev>
-In-Reply-To: <102729.rc517434652@nixpkgs.nixlore.dev>
-References: <102729@nixpkgs.nixlore.dev> <102729.rc517434652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] json_c: 0.14 -> 0.15
+Date: Thu, 05 Nov 2020 07:45:31 +0000
+Message-ID: <102872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102729#discussion_r517844524
-X-GitHub-Login: evax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102872
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/shap/default.nix b/pkgs/development/python-modules/shap/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "slundberg";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "1wxnxvbz6avzzfqjfbcqd4v879hvpq4021v31fhdpccr2q317rr9";
-> +  };
-> +
-> +  # tests are accessing the network
+###### Motivation for this change
+https://github.com/json-c/json-c/blob/json-c-0.15-20200726/ChangeLog
 
-@SuperSandro2000 there were tests accessing the network, but also an issue with the C extension not being found during tests, all fixed now, thanks for insisting :)
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102872
+base-commit: 1a5556867ea2784bf12b31381666b6ef936fc0e3
