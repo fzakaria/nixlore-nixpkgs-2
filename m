@@ -1,15 +1,15 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 96: sympa-6.2.56: 1 advisory [7.8]
-Date: Thu, 05 Nov 2020 12:35:16 +0000
-Message-ID: <102900.c722350682@nixpkgs.nixlore.dev>
-In-Reply-To: <102900@nixpkgs.nixlore.dev>
-References: <102900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] openjdk: 11.0.8 -> 11.0.9
+Date: Thu, 05 Nov 2020 12:36:54 +0000
+Message-ID: <102831.c722351424@nixpkgs.nixlore.dev>
+In-Reply-To: <102831@nixpkgs.nixlore.dev>
+References: <102831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102900#issuecomment-722350682
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102831#issuecomment-722351424
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you. I've subscribed to upstream [issue](https://github.com/sympa-community/sympa/issues/1009) and will follow-up when they release a fix.
+@timokau since this is a point release of JDK, I wouldn't expect any breaking changes, only bugfixes and security patches. https://foojay.io/java-11/?quarter=102020&tab=highlights&version=11.0.9 confirms my suspicions - lots of bugfixes, some security patches.
