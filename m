@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercury: 20.06 -> 20.06.1
-Date: Thu, 05 Nov 2020 01:21:12 +0000
-Message-ID: <102848.c722065231@nixpkgs.nixlore.dev>
-In-Reply-To: <102848@nixpkgs.nixlore.dev>
-References: <102848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mbuffer: 20200505 -> 20200929
+Date: Thu, 05 Nov 2020 01:23:22 +0000
+Message-ID: <102577.merged.1604539402@nixpkgs.nixlore.dev>
+In-Reply-To: <102577@nixpkgs.nixlore.dev>
+References: <102577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102848#issuecomment-722065231
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102577
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When this is merged you can follow https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes to backport it.
+Merged into master as 2a8341b6080402c9fd5369e659856389b6fc6e48.
