@@ -1,39 +1,32 @@
-From: "braunse" <braunse@users.noreply.github.com>
+From: "Sebastien Braun" <sebastien@sebbraun.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elixir_1_11: 1.11.1 -> 1.11.2
-Date: Thu, 05 Nov 2020 14:21:16 +0000
-Message-ID: <102931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elixir_1_11: 1.11.1 -> 1.11.2
+Date: Thu, 05 Nov 2020 14:21:17 +0000
+Message-ID: <102931.patch.b48248539b9c@nixpkgs.nixlore.dev>
+In-Reply-To: <102931@nixpkgs.nixlore.dev>
+References: <102931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102931/commits/b48248539b9cd853e95e2ff9badffbb264449cde
 X-GitHub-Login: braunse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream release: https://github.com/elixir-lang/elixir/releases/tag/v1.11.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### Package closure size impact:
-```
-/nix/store/s0fy5r3s0j74cadsnr045w3y52hy1p8b-elixir-1.11.2         605687792
-/nix/store/b2a9cgvzjj4dbhdwm8krpd64kj441lpw-elixir-1.11.1         615837792
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102931
-base-commit: e371443a1e663d385b78d9f47b6a49f2620698e2
+ pkgs/development/interpreters/elixir/1.11.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/elixir/1.11.nix b/pkgs/development/interpreters/elixir/1.11.nix
+index 3dcd8c19ba84..8f9d869abf3c 100644
+--- a/pkgs/development/interpreters/elixir/1.11.nix
++++ b/pkgs/development/interpreters/elixir/1.11.nix
+@@ -3,7 +3,7 @@
+ # How to obtain `sha256`:
+ # nix-prefetch-url --unpack https://github.com/elixir-lang/elixir/archive/v${version}.tar.gz
+ mkDerivation {
+-  version = "1.11.1";
+-  sha256 = "0czyv98sq9drlvdwv3gw9vnhn8qa3va4xh5vdqpg7m6b93l1r3p1";
++  version = "1.11.2";
++  sha256 = "0b4nfgxhmi4gwba9h9k103zrkpbxxvk0gmdl0ggrd5xlg6v288ky";
+   minimumOTPVersion = "21";
+ }
