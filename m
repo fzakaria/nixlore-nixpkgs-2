@@ -1,65 +1,62 @@
 From: "Francois-Rene Rideau" <fare@tunes.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] gerbilPackages-unstable.gerbil-libp2p: init at 2018-12-27
-Date: Thu, 05 Nov 2020 15:16:10 +0000
-Message-ID: <102936.patch.3d33e4f7995f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] go-libp2p-daemon: init at 0.3.0
+Date: Thu, 05 Nov 2020 15:16:11 +0000
+Message-ID: <102936.patch.9bf2cf0a7329@nixpkgs.nixlore.dev>
 In-Reply-To: <102936@nixpkgs.nixlore.dev>
 References: <102936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102936/commits/3d33e4f7995fb666fc594016a67ada374b1fdf36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102936/commits/9bf2cf0a73293d448f5c96d97cc0a80e6d5d414e
 X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/gerbil/gerbil-libp2p.nix        | 27 +++++++++++++++++++
- .../compilers/gerbil/gerbil-support.nix       |  1 +
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/compilers/gerbil/gerbil-libp2p.nix
+ pkgs/servers/go-libp2p-daemon/default.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/servers/go-libp2p-daemon/default.nix
 
-diff --git a/pkgs/development/compilers/gerbil/gerbil-libp2p.nix b/pkgs/development/compilers/gerbil/gerbil-libp2p.nix
+diff --git a/pkgs/servers/go-libp2p-daemon/default.nix b/pkgs/servers/go-libp2p-daemon/default.nix
 new file mode 100644
-index 000000000000..336f5af89c3b
+index 000000000000..995cfe2d26dc
 --- /dev/null
-+++ b/pkgs/development/compilers/gerbil/gerbil-libp2p.nix
-@@ -0,0 +1,27 @@
-+{ pkgs, lib, fetchFromGitHub, gerbil-unstable, gerbil-support, gambit-support }:
++++ b/pkgs/servers/go-libp2p-daemon/default.nix
+@@ -0,0 +1,23 @@
++{ lib, buildGoModule, fetchFromGitHub }:
 +
-+gerbil-support.gerbilPackage {
-+  pname = "gerbil-libp2p";
-+  version = "unstable-2018-12-27";
-+  git-version = "2376b3f";
-+  gerbil-package = "vyzo";
-+  gerbil = gerbil-unstable;
-+  gerbilInputs = [];
-+  buildInputs = []; # Note: at *runtime*, depends on go-libp2p-daemon
-+  gambit-params = gambit-support.unstable-params;
-+  version-path = "version";
-+  softwareName = "Gerbil-libp2p";
++buildGoModule {
++  pname = "go-libp2p-daemon";
++  version = "0.3.0";
++
 +  src = fetchFromGitHub {
-+    owner = "vyzo";
-+    repo = "gerbil-libp2p";
-+    rev = "2376b3f39cee04dd4ec455c8ea4e5faa93c2bf88";
-+    sha256 = "0jcy7hfg953078msigyfwp2g4ii44pi6q7vcpmq01cbbvxpxz6zw";
++    owner = "libp2p";
++    repo = "go-libp2p-daemon";
++    rev = "bfa207ed34c27947f0828a4ae8d10bda62aa49a9";
++    sha256 = "1f3gjkmpqngajjpijpjdmkmsjfm9bdgakb5r28fnc6w9dmfyj51x";
 +  };
-+  meta = {
-+    description = "Gerbil libp2p: use libp2p from Gerbil";
-+    homepage    = "https://github.com/vyzo/gerbil-libp2p";
-+    license     = lib.licenses.mit;
-+    platforms   = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ fare ];
++
++  vendorSha256 = "0g25r7wd1hvnwxxq18mpx1r1wig6dnlnvzkpvgw79q6nymxlppmv";
++
++  doCheck = false;
++
++  meta = with lib; {
++    homepage = "https://github.com/libp2p/go-libp2p-daemon";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fare ];
 +  };
 +}
-diff --git a/pkgs/development/compilers/gerbil/gerbil-support.nix b/pkgs/development/compilers/gerbil/gerbil-support.nix
-index 37f5c00efdb4..9cb9954544c7 100644
---- a/pkgs/development/compilers/gerbil/gerbil-support.nix
-+++ b/pkgs/development/compilers/gerbil/gerbil-support.nix
-@@ -4,6 +4,7 @@
- rec {
-   # Gerbil libraries
-   gerbilPackages-unstable = {
-+    gerbil-libp2p = callPackage ./gerbil-libp2p.nix { };
-     gerbil-utils = callPackage ./gerbil-utils.nix { };
-     gerbil-crypto = callPackage ./gerbil-crypto.nix { };
-     gerbil-poo = callPackage ./gerbil-poo.nix { };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d9379d6a618f..3bdee66d7d14 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20726,6 +20726,8 @@ in
+ 
+   exercism = callPackage ../applications/misc/exercism { };
+ 
++  go-libp2p-daemon = callPackage ../servers/go-libp2p-daemon { };
++
+   go-motion = callPackage ../development/tools/go-motion { };
+ 
+   gpg-mdp = callPackage ../applications/misc/gpg-mdp { };
