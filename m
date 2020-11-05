@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shattered-pixel-dungeon: 0.8.2d -> 0.9.0b
-Date: Thu, 05 Nov 2020 15:11:01 +0000
-Message-ID: <99885.c722438951@nixpkgs.nixlore.dev>
-In-Reply-To: <99885@nixpkgs.nixlore.dev>
-References: <99885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] librepcb: 0.1.4 -> 0.1.5
+Date: Thu, 05 Nov 2020 17:11:38 +0000
+Message-ID: <99659.r524481984@nixpkgs.nixlore.dev>
+In-Reply-To: <99659@nixpkgs.nixlore.dev>
+References: <99659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99885#issuecomment-722438951
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99659#pullrequestreview-524481984
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 0.9.0b
+Approved.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
