@@ -1,19 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vk-messenger:_5.0.1_=E2=86=92_5.2.3,_enable_on_?= =?utf-8?q?darwin?=
-Date: Thu, 05 Nov 2020 19:02:37 +0000
-Message-ID: <102927.c722577534@nixpkgs.nixlore.dev>
-In-Reply-To: <102927@nixpkgs.nixlore.dev>
-References: <102927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pkgs/*: add final newline to multiple files
+Date: Thu, 05 Nov 2020 19:02:53 +0000
+Message-ID: <102950.rc518291515@nixpkgs.nixlore.dev>
+In-Reply-To: <102950.patch.16c88a9a1bc0@nixpkgs.nixlore.dev>
+References: <102950@nixpkgs.nixlore.dev> <102950.patch.16c88a9a1bc0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102927#issuecomment-722577534
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102950#discussion_r518291515
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102927` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/idris-modules/TODO.md b/pkgs/development/idris-modules/TODO.md
+> @@ -1,3 +1,3 @@
+>  * Build the RTS separately from Idris
+>  * idris2nix
+> -* Only require gmp, rts when compiling executables
 
-  1 package built:
-
-- vk-messenger
+GitHub does not show the final missing new line here. Maybe an error?
