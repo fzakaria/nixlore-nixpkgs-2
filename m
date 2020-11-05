@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Convert remaining python2 applications over to python3
-Date: Thu, 05 Nov 2020 17:20:38 +0000
-Message-ID: <101964.c722518919@nixpkgs.nixlore.dev>
-In-Reply-To: <101964@nixpkgs.nixlore.dev>
-References: <101964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] libass 0.14.0 -> 0.15.0
+Date: Thu, 05 Nov 2020 17:31:44 +0000
+Message-ID: <101983.c722525279@nixpkgs.nixlore.dev>
+In-Reply-To: <101983@nixpkgs.nixlore.dev>
+References: <101983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101964#issuecomment-722518919
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101983#issuecomment-722525279
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR #102919 removes Python2 from Mono.
+That commit is still missing the explanation for why harfbuzz isn't optional anymore.
