@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vala-language-server: init at 0.48.1
-Date: Thu, 05 Nov 2020 21:30:50 +0000
-Message-ID: <102664.c722657400@nixpkgs.nixlore.dev>
-In-Reply-To: <102664@nixpkgs.nixlore.dev>
-References: <102664@nixpkgs.nixlore.dev>
+Subject: Re: update-python-libraries: write in commit messages it was generated automatically
+Date: Thu, 05 Nov 2020 21:34:43 +0000
+Message-ID: <102933.c722659201@nixpkgs.nixlore.dev>
+In-Reply-To: <102933@nixpkgs.nixlore.dev>
+References: <102933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102664#issuecomment-722657400
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102933#issuecomment-722659201
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102664` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> The header of the script or the `--help` should then describe how to use it (but that's a separate issue imo).
 
-  1 package built:
-
-- vala-language-server
+the header does briefly, but it would be nice for the usage to include.... usage of it :)
