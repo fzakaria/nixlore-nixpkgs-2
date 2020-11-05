@@ -1,15 +1,32 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "mbrgm" <mbrgm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 85.0.4183.102-1 -> 86.0.4240.111-1
-Date: Thu, 05 Nov 2020 18:57:01 +0000
-Message-ID: <102666.c722574393@nixpkgs.nixlore.dev>
-In-Reply-To: <102666@nixpkgs.nixlore.dev>
-References: <102666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lazygit: 0.22.8 -> 0.23.7
+Date: Thu, 05 Nov 2020 18:58:50 +0000
+Message-ID: <102956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102666#issuecomment-722574393
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102956
+X-GitHub-Login: mbrgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and briefly tested on `x86_64-linux`. It'd be nice if https://github.com/Eloston/ungoogled-chromium/pull/1229 was merged so we could get the latest security fixes as well.
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102956
+base-commit: 966791f44776fb4a4bac3b319601b3613753e52b
