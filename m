@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/availableKernelModules: add microsoft hid
-Date: Thu, 05 Nov 2020 19:03:41 +0000
-Message-ID: <96639.c722578126@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2020 19:33:50 +0000
+Message-ID: <96639.merged.1604604830@nixpkgs.nixlore.dev>
 In-Reply-To: <96639@nixpkgs.nixlore.dev>
 References: <96639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96639#issuecomment-722578126
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96639
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Considering the Logitechs are in there already, we can probably add the MS one. But this shouldn't get out of control and eventually end up behind some switch :)
+Merged into master as 1fd1c2ad880d2d3c37896222a7dff37e654dcd83.
