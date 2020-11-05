@@ -1,35 +1,33 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Merge ungoogled-chromium back into the chromium expressions?
-Date: Thu, 05 Nov 2020 20:58:44 +0000
-Message-ID: <102965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Slither analyzer
+Date: Thu, 05 Nov 2020 21:05:13 +0000
+Message-ID: <102966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102965
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102966
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Note: This issue is still WIP, please add feedback, your opinion, advantages/disadvantages, etc. Thanks!**
+###### Motivation for this change
 
-## Issue description
+https://github.com/NixOS/nixpkgs/pull/101873#issuecomment-722622599
 
-In short: To ensure timely security updates (for a web browser, which is a very security critical component) and to avoid an unnecessary duplication of the Nix expressions for building `ungoogled-chromium` we should integrate it into `chromium` by using conditionals for the `ungoogled-chromium` specific parts. IIRC this was also the initial approach in #76082.
+###### Things done
 
-Advantages:
-- More timely security updates (since we update Chromium much more timely)
-- Less work for the `ungoogled-chromium` maintainer? (I assume since this requires regularly copying the Chromium expressions)
-- Security updates will be backported to the stable NixOS release (though we'll probably do so without any additional testing for `ungoogled-chromium`; normally it should be fine if `chromium` is fine and if not users could also use it from the unstable channel).
-- Reviewing `ungoogled-chromium` PRs would become easier (currently the diff will also contain changes from Chromium).
-
-Drawbacks:
-- Requires twice the amount of build time to test changes. Maybe @danielfullmer could help testing Chromium PRs (apart from the regular updates, which @squalus can likely test, there should be few PRs that change/improve our build expressions) for `ungoogled-chromium` by building it and running a test (we could reuse `nixosTests.chromium`)?
-- ~~Could delay Chromium updates in case the `ungoogled-chromium` build fails.~~ I propose adding a new entry for `ungoogled-chromium` to `upstream-info.json` so that we can update them separately if required (e.g. if the `ungoogled-chromium` build fails after major updates or if the ungoogled patches aren't available yet).
-- ~~The Nix expressions will become more complex.~~ I don't think that it'll make a huge difference and at least we avoid the code duplication.
-
-cc:
-- ungoogled-chromium maintainer @squalus 
-- Chromium maintainer @primeos @thefloweringash @bendlas
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/102965
+GitHub: https://github.com/NixOS/nixpkgs/pull/102966
+base-commit: da09d6550270e2258e7304452bfc1dc71e67731c
