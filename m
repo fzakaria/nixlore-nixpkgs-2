@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.param: 1.9.3 -> 1.10.0
-Date: Thu, 05 Nov 2020 11:27:16 +0000
-Message-ID: <102862.c722318574@nixpkgs.nixlore.dev>
-In-Reply-To: <102862@nixpkgs.nixlore.dev>
-References: <102862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] openjdk: 11.0.8 -> 11.0.9
+Date: Thu, 05 Nov 2020 11:36:39 +0000
+Message-ID: <102831.r524174106@nixpkgs.nixlore.dev>
+In-Reply-To: <102831@nixpkgs.nixlore.dev>
+References: <102831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102862#issuecomment-722318574
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102831#pullrequestreview-524174106
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3.pkgs.panel
+Approved.
+
+Reviewed-by: vikanezrimaya <vikanezrimaya@users.noreply.github.com>
