@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 96: mysql-8.0.17: 47 advisories [8.0]
-Date: Thu, 05 Nov 2020 10:35:12 +0000
-Message-ID: <102884.closed.1604572512@nixpkgs.nixlore.dev>
-In-Reply-To: <102884@nixpkgs.nixlore.dev>
-References: <102884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Initial implementation of cross-compilation to Knuth's MMIX
+Date: Thu, 05 Nov 2020 10:36:52 +0000
+Message-ID: <102766.c722292929@nixpkgs.nixlore.dev>
+In-Reply-To: <102766@nixpkgs.nixlore.dev>
+References: <102766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102884
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102766#issuecomment-722292929
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+It appears possible to boot a patched Linux kernel, see http://mmix.cs.hm.edu/examples/Linux/index.html
