@@ -1,13 +1,13 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pijul: 0.12.0 -> 1.0.0-alpha
-Date: Thu, 05 Nov 2020 23:41:54 +0000
-Message-ID: <102968.rc518437187@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2020 23:52:25 +0000
+Message-ID: <102968.rc518440749@nixpkgs.nixlore.dev>
 In-Reply-To: <102968.rc518422899@nixpkgs.nixlore.dev>
 References: <102968@nixpkgs.nixlore.dev> <102968.rc518422899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102968#discussion_r518437187
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102968#discussion_r518440749
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +, CoreServices
 > +, Security
 
-Strange, I built it on NixOS just fine without that...
+As reference, I am on NixOS 20.09 with `nix-unstable` as the user channel. I used `nix-build -E "with import <nixpkgs> {}; callPackage ./anu.nix { libclang = llvmPackages.libclang; }"` to build this expression and that required the suggested changes.
