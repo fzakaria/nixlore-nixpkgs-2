@@ -1,33 +1,34 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "Henri Menke" <henri@henrimenke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zfsUnstable: 2.0.0-rc4 -> 2.0.0-rc5
-Date: Thu, 05 Nov 2020 11:07:42 +0000
-Message-ID: <102915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfsUnstable: 2.0.0-rc4 -> 2.0.0-rc5
+Date: Thu, 05 Nov 2020 11:07:43 +0000
+Message-ID: <102915.patch.6b84996f8074@nixpkgs.nixlore.dev>
+In-Reply-To: <102915@nixpkgs.nixlore.dev>
+References: <102915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102915/commits/6b84996f807472f43aac226c5d0433438f919102
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bug fix release: https://github.com/openzfs/zfs/releases/tag/zfs-2.0.0-rc5
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102915
-base-commit: a06d6186b8c54ee064a2fe1c42bdf0c2fb750f58
+ pkgs/os-specific/linux/zfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index c6bd7ad93364..bb4a2dcf9796 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -202,9 +202,9 @@ in {
+     # incompatibleKernelVersion = "4.19";
+ 
+     # this package should point to a version / git revision compatible with the latest kernel release
+-    version = "2.0.0-rc4";
++    version = "2.0.0-rc5";
+ 
+-    sha256 = "12ydycmmzqm70p6hgmmg7q93j8n1xlkk3j56vvqh1zmazr3sr6r0";
++    sha256 = "0vnldx95c36yy18v1hfr8r4cmmh3hw4n6pwz30drkwgywakjwnsd";
+     isUnstable = true;
+   };
+ }
