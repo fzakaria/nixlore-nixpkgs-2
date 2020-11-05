@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flood: init at 3.1.0
-Date: Thu, 05 Nov 2020 23:09:07 +0000
-Message-ID: <102552.c722697273@nixpkgs.nixlore.dev>
-In-Reply-To: <102552@nixpkgs.nixlore.dev>
-References: <102552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capitaine-cursors: fix build with inkscape => 1.0
+Date: Thu, 05 Nov 2020 23:28:58 +0000
+Message-ID: <102526.r524752517@nixpkgs.nixlore.dev>
+In-Reply-To: <102526@nixpkgs.nixlore.dev>
+References: <102526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102552#issuecomment-722697273
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102526#pullrequestreview-524752517
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the license and rebased at 4440ec3.
+Approved.
+
+Works fine.
+
+Reviewed-by: eadwu <eadwu@users.noreply.github.com>
