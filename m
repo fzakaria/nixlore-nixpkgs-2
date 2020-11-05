@@ -1,33 +1,65 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Slither analyzer
-Date: Thu, 05 Nov 2020 21:05:13 +0000
-Message-ID: <102966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.crytic-compile: init at 0.1.9
+Date: Thu, 05 Nov 2020 21:05:14 +0000
+Message-ID: <102966.patch.5e6554868141@nixpkgs.nixlore.dev>
+In-Reply-To: <102966@nixpkgs.nixlore.dev>
+References: <102966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102966/commits/5e6554868141571ab662f0d9cc7b9f3a7b533efc
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/101873#issuecomment-722622599
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102966
-base-commit: da09d6550270e2258e7304452bfc1dc71e67731c
+ .../python-modules/crytic-compile/default.nix | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/crytic-compile/default.nix
+
+diff --git a/pkgs/development/python-modules/crytic-compile/default.nix b/pkgs/development/python-modules/crytic-compile/default.nix
+new file mode 100644
+index 000000000000..e6f82c6d8ad8
+--- /dev/null
++++ b/pkgs/development/python-modules/crytic-compile/default.nix
+@@ -0,0 +1,26 @@
++{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder, pysha3 }:
++
++buildPythonPackage rec {
++  pname = "crytic-compile";
++  version = "0.1.9";
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "crytic";
++    repo = "crytic-compile";
++    rev = version;
++    sha256 = "01mis7bqsh0l5vjl6jwibzy99djza35fxmywy56q8k4jbxwmdcna";
++  };
++
++  propagatedBuildInputs = [ pysha3 ];
++
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Abstraction layer for smart contract build systems";
++    homepage = "https://github.com/crytic/crytic-compile";
++    license = licenses.agpl3;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 305bd7934d5c..e52d78f0f3c2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1379,6 +1379,8 @@ in {
+   else
+     callPackage ../development/python-modules/cryptography/vectors.nix { };
+ 
++  crytic-compile = callPackage ../development/python-modules/crytic-compile { };
++
+   csscompressor = callPackage ../development/python-modules/csscompressor { };
+ 
+   cssmin = callPackage ../development/python-modules/cssmin { };
