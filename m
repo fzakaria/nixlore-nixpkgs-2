@@ -1,37 +1,39 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixUnstable: 2.4pre20201102_550e11f -> 2.4pre20201105_387f824
-Date: Thu, 05 Nov 2020 14:28:56 +0000
-Message-ID: <102932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixUnstable: 2.4pre20201102_550e11f -> 2.4pre20201105_cdc840d
+Date: Thu, 05 Nov 2020 14:28:57 +0000
+Message-ID: <102932.patch.a6c21163c5c8@nixpkgs.nixlore.dev>
+In-Reply-To: <102932@nixpkgs.nixlore.dev>
+References: <102932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102932/commits/a6c21163c5c81399557ae826792c6635c01962fa
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Most notably
-
- - Fix a memory corruption and deadlock caused by new constant-memory source filtering implementation (+ fix implementation error)
- - Fix nix-copy-closure with drvs
- - Fix a varargs error in an error message (also a crash?)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102932
-base-commit: 24c8927c4a80db656c535893b65eb75e8cf0fcf0
+ pkgs/tools/package-management/nix/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 2762a3df7381..edca8d3bf83d 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -199,13 +199,13 @@ in rec {
+ 
+   nixUnstable = lib.lowPrio (callPackage common rec {
+     name = "nix-2.4${suffix}";
+-    suffix = "pre20201102_550e11f";
++    suffix = "pre20201105_cdc840d";
+ 
+     src = fetchFromGitHub {
+       owner = "NixOS";
+       repo = "nix";
+-      rev = "550e11f077ae508abde5a33998a9d4029880e7b2";
+-      sha256 = "186grfxsfqg7r92wgwbma66xc7p3iywn43ff7s59m4g6bvb0qgcl";
++      rev = "cdc840d60be6a9082de6d2a845d393e0fb2f1475";
++      sha256 = "0jgfmrwln2drgwfrhkyr8xksg3i0cx0hl8262jys8kgpg1jxw59x";
+     };
+ 
+     inherit storeDir stateDir confDir boehmgc;
