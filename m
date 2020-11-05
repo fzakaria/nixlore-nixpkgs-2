@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] WIP: wrapAppsHook: unify wrapper generation Gapps/Python/Qt/...
-Date: Thu, 05 Nov 2020 18:11:56 +0000
-Message-ID: <102949.rc518261817@nixpkgs.nixlore.dev>
-In-Reply-To: <102949.rc518248452@nixpkgs.nixlore.dev>
-References: <102949@nixpkgs.nixlore.dev> <102949.rc518248452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] WIP: Python: wrap and patch using `requiredPythonModules` instead of `propagatedBuildInputs`
+Date: Thu, 05 Nov 2020 18:16:09 +0000
+Message-ID: <102613.c722551426@nixpkgs.nixlore.dev>
+In-Reply-To: <102613@nixpkgs.nixlore.dev>
+References: <102613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102949#discussion_r518261817
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102613#issuecomment-722551426
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/wrap-apps-hook/wrap-apps-hook.sh b/pkgs/build-support/setup-hooks/wrap-apps-hook/wrap-apps-hook.sh
-> @@ -0,0 +1,79 @@
-> [...]
-> +        [ -d "$targetDir" ] || continue
-> +
-> +        find "$targetDir" ! -type d -executable -print0 | while IFS= read -r -d '' file
-> +        do
-> +            # TODO: further checks
-> +            # Following is done e.g. for Qt
-> +            #
-> +            # patchelf --print-interpreter "$file" >/dev/null 2>&1 || continue
+With b273cacf01dc3ecca2c915a79eedc09ee98fa0c5 we could have the Python setup hook, and the wrapper hook read those files as well. That way, we effectively implement our own propagation entirely and don't use `propagatedBuildInputs` anymore at all.
 
-Yup, we should wrap those too – we had issues where PyQt programs were not properly wrapped.
+That reminds me again. The issue right now is that the wrappers won't be generated. That is the main problem regarding backwards compatibility. But in case of `buildPython*` we could assign `propagatedBuildInputs` to `requiredPythonModules` as well, so that issue is solved.
