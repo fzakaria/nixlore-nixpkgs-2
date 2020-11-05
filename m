@@ -1,19 +1,33 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: fix cargoSha256
-Date: Thu, 05 Nov 2020 11:07:14 +0000
-Message-ID: <102912.c722308580@nixpkgs.nixlore.dev>
-In-Reply-To: <102912@nixpkgs.nixlore.dev>
-References: <102912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfsUnstable: 2.0.0-rc4 -> 2.0.0-rc5
+Date: Thu, 05 Nov 2020 11:07:42 +0000
+Message-ID: <102915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102912#issuecomment-722308580
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102915
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102912` [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+Bug fix release: https://github.com/openzfs/zfs/releases/tag/zfs-2.0.0-rc5
 
-- polkadot
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102915
+base-commit: a06d6186b8c54ee064a2fe1c42bdf0c2fb750f58
