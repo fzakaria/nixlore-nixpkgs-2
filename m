@@ -1,34 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tmux: update completions
-Date: Thu, 05 Nov 2020 16:01:32 +0000
-Message-ID: <102940.patch.e3a6b9c27d7a@nixpkgs.nixlore.dev>
-In-Reply-To: <102940@nixpkgs.nixlore.dev>
-References: <102940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.03] tmux: apply patch for CVE-2020-27347
+Date: Thu, 05 Nov 2020 16:04:29 +0000
+Message-ID: <102941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102940/commits/e3a6b9c27d7a5768643e8fe8cf120487afbc9652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102941
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5a2d63f5e2742b9013f2fb18293ef7a074a186ae)
----
- pkgs/tools/misc/tmux/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/tmux/default.nix b/pkgs/tools/misc/tmux/default.nix
-index 431a45bcc7c3..7fa33ed82f21 100644
---- a/pkgs/tools/misc/tmux/default.nix
-+++ b/pkgs/tools/misc/tmux/default.nix
-@@ -13,8 +13,8 @@ let
-   bashCompletion = fetchFromGitHub {
-     owner = "imomaliev";
-     repo = "tmux-bash-completion";
--    rev = "fcda450d452f07d36d2f9f27e7e863ba5241200d";
--    sha256 = "092jpkhggjqspmknw7h3icm0154rg21mkhbc71j5bxfmfjdxmya8";
-+    rev = "f5d53239f7658f8e8fbaf02535cc369009c436d6";
-+    sha256 = "0sq2g3w0h3mkfa6qwqdw93chb5f1hgkz5vdl8yw8mxwdqwhsdprr";
-   };
- 
- in
+Fixes a buffer overflow in the escape sequence parser.
+
+Fixes: CVE-2020-27347
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102941
+base-commit: 688286e5e9ce2339b2a77fbeae258c23730bcbd1
