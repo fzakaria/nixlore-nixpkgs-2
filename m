@@ -1,32 +1,31 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: 0.12.0 -> 1.0.0-alpha
-Date: Thu, 05 Nov 2020 23:02:50 +0000
-Message-ID: <102968.rc518422899@nixpkgs.nixlore.dev>
-In-Reply-To: <102968@nixpkgs.nixlore.dev>
-References: <102968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] go_1_15: 1.15.3 -> 1.15.4, go_1_14: 1.14.10 -> 1.14.11
+Date: Thu, 05 Nov 2020 23:05:24 +0000
+Message-ID: <102971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102968#discussion_r518422899
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102971
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/anu/default.nix b/pkgs/applications/version-management/anu/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +, clang
-> +, libclang
-> +, libsodium
-> +, openssl
-> +, xxHash
-> +, zstd
-> +, CoreServices
-> +, Security
+###### Motivation for this change
 
-These are darwin-specific; might be best to leave them as optional? (Not really sure how this is normally handled, first time I have seen this platform specific dependencies)
+###### Things done
 
-```suggestion
-, CoreServices ? null
-, Security ? null
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102971
+base-commit: 76d4a93444141d020946133048fe04b14bb05729
