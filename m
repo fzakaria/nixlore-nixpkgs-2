@@ -1,22 +1,17 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "sayanarijit" <sayanarijit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-resolved: fix incorrect user
-Date: Thu, 05 Nov 2020 13:56:32 +0000
-Message-ID: <102924.r524283445@nixpkgs.nixlore.dev>
-In-Reply-To: <102924@nixpkgs.nixlore.dev>
-References: <102924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-generator-cli-unstable: 5.0.0-2020-02-04 -> 5.0.0-2020-11-04
+Date: Thu, 05 Nov 2020 13:57:08 +0000
+Message-ID: <102881.c722394032@nixpkgs.nixlore.dev>
+In-Reply-To: <102881@nixpkgs.nixlore.dev>
+References: <102881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102924#pullrequestreview-524283445
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102881#issuecomment-722394032
+X-GitHub-Login: sayanarijit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Closing this because it doesn't really release the bug.
 
-Oh, I wasn't aware of this issue. I just checked the original PR (#74084), where this was already mentioned before, which I did not notice until now.
-The motivation for the change was the usage of `nogroup` in those services and the need for networkd to access wireguard keys via group permissions.
-
-Thank you for fixing it :+1:
-
-Reviewed-by: WilliButz <WilliButz@users.noreply.github.com>
+Ref: https://github.com/OpenAPITools/openapi-generator/issues/7889
