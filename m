@@ -1,33 +1,36 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsStatic.brotli: fix patch
-Date: Thu, 05 Nov 2020 21:28:28 +0000
-Message-ID: <102967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsStatic.brotli: fix patch
+Date: Thu, 05 Nov 2020 21:28:29 +0000
+Message-ID: <102967.patch.23c9f188796d@nixpkgs.nixlore.dev>
+In-Reply-To: <102967@nixpkgs.nixlore.dev>
+References: <102967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102967/commits/23c9f188796ded2d66dcaa75ae77b9f2ba62297b
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixing #102957
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102967
-base-commit: da04a8e39741bbf336344b75b9842f2a7dc76ac1
+ pkgs/tools/compression/brotli/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/compression/brotli/default.nix b/pkgs/tools/compression/brotli/default.nix
+index fd4872cf8442..a69740ea1ffe 100644
+--- a/pkgs/tools/compression/brotli/default.nix
++++ b/pkgs/tools/compression/brotli/default.nix
+@@ -16,9 +16,10 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ];
+ 
+   patches = stdenv.lib.optional staticOnly (fetchpatch {
+-    # from https://github.com/google/brotli/pull/655
+-    url = "https://github.com/google/brotli/commit/7289e5a378ba13801996a84d89d8fe95c3fc4c11.patch";
+-    sha256 = "1bghbdvj24jrvb0sqfdif9vwg7wx6pn8dvl6flkrcjkhpj0gi0jg";
++    # context from https://github.com/google/brotli/pull/655
++    # updated patch from https://github.com/google/brotli/pull/655
++    url = "https://github.com/google/brotli/commit/47a554804ceabb899ae924aaee54df806053d0d1.patch";
++    sha256 = "sOeXNVsCaBSD9i82GRUDrkyreGeQ7qaJWjjy/uLL0/0=";
+   });
+ 
+   cmakeFlags = []
