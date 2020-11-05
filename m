@@ -1,17 +1,25 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update ROCm to 3.9.0
-Date: Thu, 05 Nov 2020 03:46:28 +0000
-Message-ID: <102602.c722123530@nixpkgs.nixlore.dev>
-In-Reply-To: <102602@nixpkgs.nixlore.dev>
-References: <102602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.jq: 1.0.2 -> 1.1.1
+Date: Thu, 05 Nov 2020 03:46:45 +0000
+Message-ID: <102854.r523906034@nixpkgs.nixlore.dev>
+In-Reply-To: <102854@nixpkgs.nixlore.dev>
+References: <102854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102602#issuecomment-722123530
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102854#pullrequestreview-523906034
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good to go!
+Approved.
 
-The patch applied cleanly to the overlay, but `hip` took a bit of work to update. I'm not seeing any issues yet with `rocm-smi`, but I will report back if anything comes up.
+LGTM
+
+Result of nixpkgs-review pr 102854 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- python27Packages.jq
+- python37Packages.jq
+- python38Packages.jq
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
