@@ -1,37 +1,31 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Luz" <Luz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythia: 8.244 -> 8.245
-Date: Thu, 05 Nov 2020 18:41:08 +0000
-Message-ID: <102953.patch.4fd35492c8c8@nixpkgs.nixlore.dev>
-In-Reply-To: <102953@nixpkgs.nixlore.dev>
-References: <102953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librepcb: 0.1.4 -> 0.1.5
+Date: Thu, 05 Nov 2020 18:41:40 +0000
+Message-ID: <102954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102953/commits/4fd35492c8c81efecb967df2e64b56ed24f53644
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102954
+X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A bugfix release for 8.2 branch.
----
- pkgs/development/libraries/physics/pythia/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/physics/pythia/default.nix b/pkgs/development/libraries/physics/pythia/default.nix
-index c10e81b9a0e8..4f6a8102830d 100644
---- a/pkgs/development/libraries/physics/pythia/default.nix
-+++ b/pkgs/development/libraries/physics/pythia/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pythia";
--  version = "8.244";
-+  version = "8.245";
- 
-   src = fetchurl {
-     url = "http://home.thep.lu.se/~torbjorn/pythia8/pythia${builtins.replaceStrings ["."] [""] version}.tgz";
--    sha256 = "1jlj9hgmk2gcm5p0zqsiz0dpv9vvj8ip261si7frrwfsk7wq0j73";
-+    sha256 = "05dcjzmixn5m46d2h7pdklxc591n7zgcgab30v245cpnv74yii93";
-   };
- 
-   buildInputs = [ boost fastjet hepmc2 zlib rsync lhapdf ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ x ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ x ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102954
+base-commit: dfb9e8689dfbe633f6f7ac579f89593ab0a0368b
