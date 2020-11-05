@@ -1,39 +1,22 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _1password-gui: 0.9.1 -> 0.9.2-1
-Date: Thu, 05 Nov 2020 19:45:54 +0000
-Message-ID: <102958.patch.4653f62f44b1@nixpkgs.nixlore.dev>
-In-Reply-To: <102958@nixpkgs.nixlore.dev>
-References: <102958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Initial implementation of cross-compilation to Knuth's MMIX
+Date: Thu, 05 Nov 2020 19:48:06 +0000
+Message-ID: <102766.c722604900@nixpkgs.nixlore.dev>
+In-Reply-To: <102766@nixpkgs.nixlore.dev>
+References: <102766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102958/commits/4653f62f44b1062c41eaad7d3bc5bbaf2f298d18
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102766#issuecomment-722604900
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
+```
+$ nix-build --arg pkgs 'import ./. {}' ./lib/tests/release.nix
+warning: unknown setting 'extra-sandbox-paths'
+error: --- ThrownError ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ nix-build
+[{"expected":["aarch64-darwin","aarch64-genode","aarch64-linux","aarch64-none","arm-none","armv5tel-linux","armv6l-linux","armv6l-none","armv7a-darwin","armv7a-linux","armv7l-linux","avr-none","i686-cygwin","i686-darwin","i686-freebsd","i686-genode","i686-linux","i686-netbsd","i686-none","i686-openbsd","i686-windows","js-ghcjs","mipsel-linux","msp430-none","powerpc-none","powerpc64le-linux","riscv32-linux","riscv32-none","riscv64-linux","riscv64-none","vc4-none","wasm32-wasi","wasm64-wasi","x86_64-cygwin","x86_64-darwin","x86_64-freebsd","x86_64-genode","x86_64-linux","x86_64-netbsd","x86_64-none","x86_64-openbsd","x86_64-redox","x86_64-solaris","x86_64-windows"],"name":"testall","result":["aarch64-darwin","aarch64-genode","aarch64-linux","aarch64-none","arm-none","armv5tel-linux","armv6l-linux","armv6l-none","armv7a-darwin","armv7a-linux","armv7l-linux","avr-none","i686-cygwin","i686-darwin","i686-freebsd","i686-genode","i686-linux","i686-netbsd","i686-none","i686-openbsd","i686-windows","js-ghcjs","mipsel-linux","mmix-mmixware","msp430-none","powerpc-none","powerpc64le-linux","riscv32-linux","riscv32-none","riscv64-linux","riscv64-none","vc4-none","wasm32-wasi","wasm64-wasi","x86_64-cygwin","x86_64-darwin","x86_64-freebsd","x86_64-genode","x86_64-linux","x86_64-netbsd","x86_64-none","x86_64-openbsd","x86_64-redox","x86_64-solaris","x86_64-windows"]}]
+```
 
-https://1password.community/discussion/116663/1password-beta-0-9-2
----
- pkgs/tools/security/1password-gui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/1password-gui/default.nix b/pkgs/tools/security/1password-gui/default.nix
-index b9e668aaa403..0a76a04196c3 100644
---- a/pkgs/tools/security/1password-gui/default.nix
-+++ b/pkgs/tools/security/1password-gui/default.nix
-@@ -13,11 +13,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "1password";
--  version = "0.9.1";
-+  version = "0.9.2-1";
- 
-   src = fetchurl {
-     url = "https://onepassword.s3.amazonaws.com/linux/appimage/${pname}-${version}.AppImage";
--    sha256 = "04hv7hw4s3f65kf3ggh9l0nrx25k5yj2kqv83nl7pvam5lvnv8sz";
-+    sha256 = "19m8qfhmdzgz76xba9wi5cb12jqwr17afqzajvgq681i52fij0lr";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Passing that through `jq '.[0].result - .[0].expected'` gets me `["mmix-mmixware"]` - it means that the lib test suite doesn't expect to see the new double in the list of available doubles.
