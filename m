@@ -1,35 +1,93 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] verilog: unstable-2020-08-24 -> 11.0
-Date: Thu, 05 Nov 2020 16:28:42 +0000
-Message-ID: <102943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] verilog: unstable-2020-10-24 -> 11.0
+Date: Thu, 05 Nov 2020 16:28:43 +0000
+Message-ID: <102943.patch.960b4816a54c@nixpkgs.nixlore.dev>
+In-Reply-To: <102943@nixpkgs.nixlore.dev>
+References: <102943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102943/commits/960b4816a54ce683392ffb6225c982675467087d
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-1. update to the latest stable version of verilog
-2. re-enable verilog tests on aarch64 as they work now
-3. fix vhd2vl compatibility with verilog 11 on aarch64
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102943
-base-commit: 4d187fc6b9f0ed1a652cce5365701932a4942794
+ .../science/electronics/verilog/default.nix   | 37 +++++++++++--------
+ 1 file changed, 22 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/verilog/default.nix b/pkgs/applications/science/electronics/verilog/default.nix
+index abe80378024d..6217df2db8f8 100644
+--- a/pkgs/applications/science/electronics/verilog/default.nix
++++ b/pkgs/applications/science/electronics/verilog/default.nix
+@@ -1,40 +1,47 @@
+-{ stdenv, fetchFromGitHub, autoconf, gperf, flex, bison, readline, ncurses
+-, bzip2, zlib
+-# Test inputs
++{ stdenv
++, fetchFromGitHub
++, autoconf
++, bison
++, bzip2
++, flex
++, gperf
++, ncurses
+ , perl
++, readline
++, zlib
+ }:
+ 
+ let
+   iverilog-test = fetchFromGitHub {
+     owner  = "steveicarus";
+     repo   = "ivtest";
+-    rev    = "d4c80beb845cad92136c05074b3910b822a9315f";
+-    sha256 = "13cpnkki3xmhsh2v4bp2s35mhwknapcikdh85g4q6925ka940r45";
++    rev    = "253609b89576355b3bef2f91e90db62223ecf2be";
++    sha256 = "18i7jlr2csp7mplcrwjhllwvb6w3v7x7mnx7vdw48nd3g5scrydx";
+   };
+ in
+ stdenv.mkDerivation rec {
+   pname   = "iverilog";
+-  version = "unstable-2020-10-24";
++  version = "11.0";
+ 
+   src = fetchFromGitHub {
+     owner  = "steveicarus";
+     repo   = pname;
+-    rev    = "d6e01d0c557253414109a4dde46b2966a5a3fb08";
+-    sha256 = "1bl75mbycj9zpjbpay8z12384yk9ih5q9agsrjh9pva0vv3h4y4y";
++    rev    = "v${stdenv.lib.replaceStrings ["."] ["_"] version}";
++    sha256 = "0nzcyi6l2zv9wxzsv9i963p3igyjds0n55x0ph561mc3pfbc7aqp";
+   };
+ 
+-  nativeBuildInputs = [ autoconf gperf flex bison ];
+-  buildInputs = [ readline ncurses bzip2 zlib ];
++  nativeBuildInputs = [ autoconf bison flex gperf ];
+ 
+-  preConfigure = "bash $PWD/autoconf.sh";
++  buildInputs = [ bzip2 ncurses readline zlib ];
++
++  preConfigure = "sh autoconf.sh";
+ 
+   enableParallelBuilding = true;
++
+   doCheck = true;
+ 
+-  # most tests pass, but some that rely on exact text of floating-point numbers
+-  # fail on aarch64.
+-  doInstallCheck = !stdenv.isAarch64;
+   installCheckInputs = [ perl ];
++
+   installCheckPhase = ''
+     # copy tests to allow writing results
+     export TESTDIR=$(mktemp -d)
+@@ -53,7 +60,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Icarus Verilog compiler";
+-    homepage    = "http://iverilog.icarus.com/";
++    homepage    = "http://iverilog.icarus.com/";  # https does not work
+     license     = with licenses; [ gpl2Plus lgpl21Plus ];
+     maintainers = with maintainers; [ winden thoughtpolice ];
+     platforms   = platforms.all;
