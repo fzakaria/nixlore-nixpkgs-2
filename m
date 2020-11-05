@@ -1,49 +1,44 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] WIP: wrapAppsHook: unify wrapper generation Gapps/Python/Qt/...
-Date: Thu, 05 Nov 2020 17:48:24 +0000
-Message-ID: <102949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] Python wrap.sh: remove unused createBuildInputsPth
+Date: Thu, 05 Nov 2020 17:48:25 +0000
+Message-ID: <102949.patch.9a2d7fb7f18e@nixpkgs.nixlore.dev>
+In-Reply-To: <102949@nixpkgs.nixlore.dev>
+References: <102949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102949/commits/9a2d7fb7f18e229be726038936cf498e73c9a632
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We have several hooks that generate wrappers. When multiple of these are used in a build, this results in nested wrappers. Typically, we disable the wrapper generation of all but one of the hooks then, but this is a manual step.
-
-With this change, a new hook is created that is propagated by the other hooks (GApps/Python/Qt). These hooks export to an environment variable of their own, but also to a common variable which the new hook will then use.
-
-This is a prerequisite to go to declarative wrappers as well.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-## TODO
-
-This is not functioning yet.
-
-- [ ] Agree about the name of the hook and the environment variable that is used
-- [ ] Qt used to not wrap scripts. This hook no longer distinguishes between scripts and binaries. OK?
-- [ ] Python. Not implemented yet. Needs https://github.com/NixOS/nixpkgs/pull/102613
-- [ ] Tests
-- [ ] GApps. Needs testing. GApps hook has tests.
-- [ ] Update docs
-- [ ] release notes
-
+Long ago we used pth files for finding Python dependencies. Around the
+time we changed to the wheel builder that feature was no longer used.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102949
-base-commit: 820f3be9b49101f554054051bb84c678f445a46b
+ pkgs/development/interpreters/python/wrap.sh | 16 ----------------
+ 1 file changed, 16 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/wrap.sh b/pkgs/development/interpreters/python/wrap.sh
+index f10ba003432b..a21c657f9a49 100644
+--- a/pkgs/development/interpreters/python/wrap.sh
++++ b/pkgs/development/interpreters/python/wrap.sh
+@@ -121,19 +121,3 @@ _addToPythonPath() {
+         done
+     fi
+ }
+-
+-createBuildInputsPth() {
+-    local category="$1"
+-    local inputs="$2"
+-    if [ foo"$inputs" != foo ]; then
+-        for x in $inputs; do
+-            if $(echo -n $x |grep -q python-recursive-pth-loader); then
+-                continue
+-            fi
+-            if test -d "$x"/@sitePackages@; then
+-                echo $x/@sitePackages@ \
+-                    >> "$out"/@sitePackages@/${name}-nix-python-$category.pth
+-            fi
+-        done
+-    fi
+-}
