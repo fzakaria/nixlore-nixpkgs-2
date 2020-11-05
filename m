@@ -1,27 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vk-messenger:_5.0.1_=E2=86=92_5.2.3,_enable_on_?= =?utf-8?q?darwin?=
-Date: Thu, 05 Nov 2020 17:19:21 +0000
-Message-ID: <102927.rc518221986@nixpkgs.nixlore.dev>
-In-Reply-To: <102927.rc518185251@nixpkgs.nixlore.dev>
-References: <102927@nixpkgs.nixlore.dev> <102927.rc518185251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] WIP: Python: wrap and patch using `requiredPythonModules` instead of `propagatedBuildInputs`
+Date: Thu, 05 Nov 2020 17:20:14 +0000
+Message-ID: <102613.c722518630@nixpkgs.nixlore.dev>
+In-Reply-To: <102613@nixpkgs.nixlore.dev>
+References: <102613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102927#discussion_r518221986
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102613#issuecomment-722518630
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix b/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix
-> @@ -1,54 +1,74 @@
-> [...]
->      };
->      x86_64-linux = fetchurl {
->        url = "https://desktop.userapi.com/rpm/master/vk-${version}.x86_64.rpm";
-> -      sha256 = "01vvmia2qrxvrvavk9hkkyvfg4pg15m01grwb28884vy4nqw400y";
-> +      sha256 = "0619qsyd499iqfzwi3fx9w5ww8lygl9vq1m4ax9kj09ydcm45r2c";
-> +    };
-> +    x86_64-darwin = fetchurl {
-> +      url = "https://desktop.userapi.com/mac/master/vk.dmg";
+Yes, backporting is more difficult, and out-of-tree code will break.
 
-@sikmir That should be ok, see https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/fonts/babelstone-han/default.nix#L8
+> It might be nice to do have some deprecation where, "Using propagatedBuildInputs in a buildPython{Package,Application} has been deprecated, please use requirePythonModules instead".
+
+That's unfortunately not possible, because there are still legitimate cases for using `propagatedBuildInputs`. Now, typically we try to avoid propagation, but it is a feature of `mkDerivation` which I don't think we should break.
