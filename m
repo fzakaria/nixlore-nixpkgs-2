@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] openjdk: 1.8.0_265 -> 1.8.0_272
-Date: Thu, 05 Nov 2020 12:58:04 +0000
-Message-ID: <102839.merged.1604581084@nixpkgs.nixlore.dev>
-In-Reply-To: <102839@nixpkgs.nixlore.dev>
-References: <102839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] openjdk: 11.0.8 -> 11.0.9
+Date: Thu, 05 Nov 2020 13:00:39 +0000
+Message-ID: <102831.c722363039@nixpkgs.nixlore.dev>
+In-Reply-To: <102831@nixpkgs.nixlore.dev>
+References: <102831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102839
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102831#issuecomment-722363039
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as ab6b05f9e9c20e0941c6f4ae80c3a27199ca7a9d.
+@kisik21 I guess normally you'd adjust `java.security` file. I think in NixOs there's currently no way todo adjustments to that file via configuration. So the only way for an end user would be to pass a system argument `java.security.properties` to set an own `java.security` file.
