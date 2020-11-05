@@ -1,118 +1,166 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] wrapGAppsHook: migrate to wrapAppsHook
-Date: Thu, 05 Nov 2020 17:48:30 +0000
-Message-ID: <102949.patch.e3d42d5ad043@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] wrapQtAppsHook: migrate to wrapAppsHook
+Date: Thu, 05 Nov 2020 17:48:31 +0000
+Message-ID: <102949.patch.e574fa76996e@nixpkgs.nixlore.dev>
 In-Reply-To: <102949@nixpkgs.nixlore.dev>
 References: <102949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102949/commits/e3d42d5ad0436c5b75018da7d6880a5dfd35d77a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102949/commits/e574fa76996ef7b7dc75082c26f9816e6b0a01c7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../setup-hooks/wrap-gapps-hook/default.nix   |  4 +-
- .../wrap-gapps-hook/wrap-gapps-hook.sh        | 59 +++----------------
- 2 files changed, 9 insertions(+), 54 deletions(-)
+ .../libraries/qt-5/5.12/default.nix           |  4 +-
+ .../libraries/qt-5/5.14/default.nix           |  4 +-
+ .../libraries/qt-5/5.15/default.nix           |  4 +-
+ .../libraries/qt-5/hooks/wrap-qt-apps-hook.sh | 57 +++----------------
+ 4 files changed, 13 insertions(+), 56 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-index 5a87893d9726..3a6cfd830492 100644
---- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-+++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/default.nix
-@@ -1,7 +1,7 @@
- { stdenv
- , lib
- , makeSetupHook
--, makeWrapper
-+, wrapAppsHook
- , gobject-introspection
- , gtk3
- , librsvg
-@@ -32,7 +32,7 @@ makeSetupHook {
-     librsvg
+diff --git a/pkgs/development/libraries/qt-5/5.12/default.nix b/pkgs/development/libraries/qt-5/5.12/default.nix
+index fcceb6d6cf2b..e48f8e6c7679 100644
+--- a/pkgs/development/libraries/qt-5/5.12/default.nix
++++ b/pkgs/development/libraries/qt-5/5.12/default.nix
+@@ -16,7 +16,7 @@ top-level attribute to `top-level/all-packages.nix`.
  
-     # We use the wrapProgram function.
--    makeWrapper
-+    wrapAppsHook
-   ];
-   substitutions = {
-     passthru.tests = let
-diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
-index 1a46e075dbe7..6cfb4e6a5f27 100644
---- a/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
-+++ b/pkgs/build-support/setup-hooks/wrap-gapps-hook/wrap-gapps-hook.sh
-@@ -1,6 +1,10 @@
- # shellcheck shell=bash
+ {
+   newScope,
+-  stdenv, fetchurl, fetchpatch, fetchFromGitHub, makeSetupHook, makeWrapper,
++  stdenv, fetchurl, fetchpatch, fetchFromGitHub, makeSetupHook, wrapAppsHook,
+   bison, cups ? null, harfbuzz, libGL, perl,
+   gstreamer, gst-plugins-base, gtk3, dconf,
+   llvmPackages_5,
+@@ -203,7 +203,7 @@ let
+ 
+       wrapQtAppsHook = makeSetupHook {
+         deps =
+-          [ self.qtbase.dev makeWrapper ]
++          [ self.qtbase.dev wrapAppsHook ]
+           ++ optional stdenv.isLinux self.qtwayland.dev;
+       } ../hooks/wrap-qt-apps-hook.sh;
+     };
+diff --git a/pkgs/development/libraries/qt-5/5.14/default.nix b/pkgs/development/libraries/qt-5/5.14/default.nix
+index 469157a5f727..c6004d11f8bc 100644
+--- a/pkgs/development/libraries/qt-5/5.14/default.nix
++++ b/pkgs/development/libraries/qt-5/5.14/default.nix
+@@ -16,7 +16,7 @@ top-level attribute to `top-level/all-packages.nix`.
+ 
+ {
+   newScope,
+-  stdenv, fetchurl, fetchpatch, fetchFromGitHub, makeSetupHook, makeWrapper,
++  stdenv, fetchurl, fetchpatch, fetchFromGitHub, makeSetupHook, wrapApps,
+   bison, cups ? null, harfbuzz, libGL, perl,
+   gstreamer, gst-plugins-base, gtk3, dconf,
+   llvmPackages_5,
+@@ -172,7 +172,7 @@ let
+ 
+       wrapQtAppsHook = makeSetupHook {
+         deps =
+-          [ self.qtbase.dev makeWrapper ]
++          [ self.qtbase.dev warpApps ]
+           ++ optional stdenv.isLinux self.qtwayland.dev;
+       } ../hooks/wrap-qt-apps-hook.sh;
+     };
+diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+index 1a90c610a5b5..1c0c2ab177ef 100644
+--- a/pkgs/development/libraries/qt-5/5.15/default.nix
++++ b/pkgs/development/libraries/qt-5/5.15/default.nix
+@@ -16,7 +16,7 @@ top-level attribute to `top-level/all-packages.nix`.
+ 
+ {
+   newScope,
+-  stdenv, fetchurl, fetchpatch, fetchFromGitHub, makeSetupHook, makeWrapper,
++  stdenv, fetchurl, fetchpatch, fetchFromGitHub, makeSetupHook, wrapAppsHook,
+   bison, cups ? null, harfbuzz, libGL, perl,
+   gstreamer, gst-plugins-base, gtk3, dconf,
+   llvmPackages_5,
+@@ -166,7 +166,7 @@ let
+ 
+       wrapQtAppsHook = makeSetupHook {
+         deps =
+-          [ self.qtbase.dev makeWrapper ]
++          [ self.qtbase.dev wrapAppsHook ]
+           ++ optional stdenv.isLinux self.qtwayland.dev;
+       } ../hooks/wrap-qt-apps-hook.sh;
+     };
+diff --git a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
+index 7356c8ee3560..204834b15ff7 100644
+--- a/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
++++ b/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh
+@@ -1,3 +1,7 @@
++# shellcheck shell=bash
 +appsWrapperArgs=()
- gappsWrapperArgs=()
- 
-+# Inherit arguments given in mkDerivation
-+gappsWrapperArgs=( ${gappsWrapperArgs-} )
++qtWrapperArgs=()
 +
- find_gio_modules() {
-     if [ -d "$1/lib/gio/modules" ] && [ -n "$(ls -A "$1/lib/gio/modules")" ] ; then
-         gappsWrapperArgs+=(--prefix GIO_EXTRA_MODULES : "$1/lib/gio/modules")
-@@ -36,58 +40,9 @@ gappsWrapperArgsHook() {
-             gappsWrapperArgs+=(--prefix "$v" : "${!v}")
-         fi
-     done
+ # Inherit arguments given in mkDerivation
+ qtWrapperArgs=( ${qtWrapperArgs-} )
+ 
+@@ -33,19 +37,6 @@ qtHostPathHook() {
+ }
+ addEnvHooks "$hostOffset" qtHostPathHook
+ 
+-makeQtWrapper() {
+-    local original="$1"
+-    local wrapper="$2"
+-    shift 2
+-    makeWrapper "$original" "$wrapper" "${qtWrapperArgs[@]}" "$@"
 -}
 -
--preFixupPhases+=" gappsWrapperArgsHook"
--
--wrapGApp() {
+-wrapQtApp() {
 -    local program="$1"
 -    shift 1
--    wrapProgram "$program" "${gappsWrapperArgs[@]}" "$@"
+-    wrapProgram "$program" "${qtWrapperArgs[@]}" "$@"
 -}
+-
+ qtOwnPathsHook() {
+     local xdgDataDir="${!outputBin}/share"
+     if [ -d "$xdgDataDir" ]
+@@ -60,43 +51,9 @@ qtOwnPathsHook() {
+     fi
  
--# Note: $gappsWrapperArgs still gets defined even if ${dontWrapGApps-} is set.
--wrapGAppsHook() {
+     qtHostPathHook "${!outputBin}"
+-}
+-
+-preFixupPhases+=" qtOwnPathsHook"
+ 
+-# Note: $qtWrapperArgs still gets defined even if ${dontWrapQtApps-} is set.
+-wrapQtAppsHook() {
+-    # skip this hook when requested
+-    [ -z "${dontWrapQtApps-}" ] || return 0
+-
 -    # guard against running multiple times (e.g. due to propagation)
--    [ -z "$wrapGAppsHookHasRun" ] || return 0
--    wrapGAppsHookHasRun=1
+-    [ -z "$wrapQtAppsHookHasRun" ] || return 0
+-    wrapQtAppsHookHasRun=1
 -
--    if [[ -z "${dontWrapGApps:-}" ]]; then
--        targetDirsThatExist=()
--        targetDirsRealPath=()
+-    local targetDirs=( "$prefix/bin" "$prefix/sbin" "$prefix/libexec"  )
+-    echo "wrapping Qt applications in ${targetDirs[@]}"
 -
--        # wrap binaries
--        targetDirs=("${prefix}/bin" "${prefix}/libexec")
--        for targetDir in "${targetDirs[@]}"; do
--            if [[ -d "${targetDir}" ]]; then
--                targetDirsThatExist+=("${targetDir}")
--                targetDirsRealPath+=("$(realpath "${targetDir}")/")
--                find "${targetDir}" -type f -executable -print0 |
--                    while IFS= read -r -d '' file; do
--                        echo "Wrapping program '${file}'"
--                        wrapGApp "${file}"
--                    done
+-    for targetDir in "${targetDirs[@]}"
+-    do
+-        [ -d "$targetDir" ] || continue
+-
+-        find "$targetDir" ! -type d -executable -print0 | while IFS= read -r -d '' file
+-        do
+-            patchelf --print-interpreter "$file" >/dev/null 2>&1 || continue
+-
+-            if [ -f "$file" ]
+-            then
+-                echo "wrapping $file"
+-                wrapQtApp "$file"
+-            elif [ -h "$file" ]
+-            then
+-                target="$(readlink -e "$file")"
+-                echo "wrapping $file -> $target"
+-                rm "$file"
+-                makeQtWrapper "$target" "$file"
 -            fi
 -        done
--
--        # wrap links to binaries that point outside targetDirs
--        # Note: links to binaries within targetDirs do not need
--        #       to be wrapped as the binaries have already been wrapped
--        if [[ ${#targetDirsThatExist[@]} -ne 0 ]]; then
--            find "${targetDirsThatExist[@]}" -type l -xtype f -executable -print0 |
--                while IFS= read -r -d '' linkPath; do
--                    linkPathReal=$(realpath "${linkPath}")
--                    for targetPath in "${targetDirsRealPath[@]}"; do
--                        if [[ "$linkPathReal" == "$targetPath"* ]]; then
--                            echo "Not wrapping link: '$linkPath' (already wrapped)"
--                            continue 2
--                        fi
--                    done
--                    echo "Wrapping link: '$linkPath'"
--                    wrapGApp "${linkPath}"
--                done
--        fi
--    fi
+-    done
 +    # Extend the appsWrapperArgs for wrapAppsHook
-+    appsWrapperArgs+=gappsWrapperArgs
++    appsWrapperArgs+=qtWrapperArgs
  }
  
--fixupOutputHooks+=(wrapGAppsHook)
-+preFixupPhases+=" gappsWrapperArgsHook"
+-fixupOutputHooks+=(wrapQtAppsHook)
++preFixupPhases+=" qtOwnPathsHook"
