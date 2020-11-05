@@ -1,31 +1,52 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <cloud@standard.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia_x11.persistenced: fix build on master
-Date: Thu, 05 Nov 2020 20:32:46 +0000
-Message-ID: <102963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia_x11.persistenced: fix build on master
+Date: Thu, 05 Nov 2020 20:32:47 +0000
+Message-ID: <102963.patch.aca16d25b1e5@nixpkgs.nixlore.dev>
+In-Reply-To: <102963@nixpkgs.nixlore.dev>
+References: <102963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102963/commits/aca16d25b1e589b723acbb9a0e63164b697e34c6
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102963
-base-commit: 8fb56a487fe57e420209d9f37a085fcc89a5d108
+ pkgs/os-specific/linux/nvidia-x11/persistenced.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
+index ff2792ac315d..5979f7e9a224 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
+@@ -1,6 +1,10 @@
+ nvidia_x11: sha256:
+ 
+-{ stdenv, fetchFromGitHub, m4 }:
++{ stdenv
++, fetchFromGitHub
++, m4
++, libtirpc
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "nvidia-persistenced";
+@@ -14,6 +18,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ m4 ];
++  buildInputs = [ libtirpc ];
+ 
+   installFlags = [ "PREFIX=$(out)" ];
+ 
+@@ -27,6 +32,9 @@ stdenv.mkDerivation rec {
+       $out/bin/nvidia-persistenced
+   '';
+ 
++  NIX_CFLAGS_COMPILE = [ "-I${libtirpc.dev}/include/tirpc" ];
++  NIX_LDFLAGS = [ "-ltirpc" ];
++
+   meta = with stdenv.lib; {
+     homepage = "https://www.nvidia.com/object/unix.html";
+     description = "Settings application for NVIDIA graphics cards";
