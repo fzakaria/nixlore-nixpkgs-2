@@ -1,15 +1,23 @@
-From: "sayanarijit" <sayanarijit@users.noreply.github.com>
+From: "EuAndreh" <EuAndreh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-generator-cli-unstable: 5.0.0-2020-02-04 -> 5.0.0-2020-11-04
-Date: Thu, 05 Nov 2020 13:58:12 +0000
-Message-ID: <102880.closed.1604584692@nixpkgs.nixlore.dev>
-In-Reply-To: <102880@nixpkgs.nixlore.dev>
-References: <102880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add md4c, pymd4c and mdpo packages
+Date: Thu, 05 Nov 2020 14:00:41 +0000
+Message-ID: <102668.c722396036@nixpkgs.nixlore.dev>
+In-Reply-To: <102668@nixpkgs.nixlore.dev>
+References: <102668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102880
-X-GitHub-Login: sayanarijit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102668#issuecomment-722396036
+X-GitHub-Login: EuAndreh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+EuAndreh <eu@euandre.org> writes:
+
+>
+> Well, this is exactly what I mean. I'll first delete my GitHub account
+> than my email address. So the email is more important than the GitHub account.
+
+I don't want it to block this contribution, though. If you're willing to
+merge withouth the `githubId`, great. Otherwise I'll accept your
+suggestion, too
