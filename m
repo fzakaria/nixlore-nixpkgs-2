@@ -1,31 +1,39 @@
-From: "samsartor" <samsartor@users.noreply.github.com>
+From: "Sam Sartor" <me@samsartor.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evdi: v1.7.0 -> v1.8.0
-Date: Thu, 05 Nov 2020 07:47:58 +0000
-Message-ID: <102873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evdi: v1.7.0 -> v1.8.0
+Date: Thu, 05 Nov 2020 07:47:59 +0000
+Message-ID: <102873.patch.fbd7ceb0a7c3@nixpkgs.nixlore.dev>
+In-Reply-To: <102873@nixpkgs.nixlore.dev>
+References: <102873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102873/commits/fbd7ceb0a7c3090abb07bd96b94d0749e1a7db34
 X-GitHub-Login: samsartor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Using Linux 5.17 and evdi 1.7 resulted in compilation errors.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-  - i loaded the resulting kernel module if that counts.
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102873
-base-commit: ff48d9500eaa663be951b90627569f2704b86112
+ pkgs/os-specific/linux/evdi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
+index 119ba22ca264..a3cda9280c7a 100644
+--- a/pkgs/os-specific/linux/evdi/default.nix
++++ b/pkgs/os-specific/linux/evdi/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "evdi";
+-  version = "unstable-20200416";
++  version = "unstable-20200731";
+ 
+   src = fetchFromGitHub {
+     owner = "DisplayLink";
+     repo = pname;
+-    rev = "dc595db636845aef39490496bc075f6bf067106c";
+-    sha256 = "1yrny6jj9403z0rxbd3nxf49xc4w0rfpl7xsq03pq32pb3vlbqw7";
++    rev = "1e6bf705cb21efb3272cc488d5b7caee69413f28";
++    sha256 = "0r902j54pbcl1cb1gbwqrdkr4klgak98rd5nvxx0nrcymy91pn32";
+   };
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
