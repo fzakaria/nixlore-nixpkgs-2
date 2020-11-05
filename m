@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: init at 2.07
-Date: Thu, 05 Nov 2020 18:20:52 +0000
-Message-ID: <102939.c722554105@nixpkgs.nixlore.dev>
-In-Reply-To: <102939@nixpkgs.nixlore.dev>
-References: <102939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09 backport] tor-browser-bundle-bin: mark as broken
+Date: Thu, 05 Nov 2020 18:22:13 +0000
+Message-ID: <102628.r524544015@nixpkgs.nixlore.dev>
+In-Reply-To: <102628@nixpkgs.nixlore.dev>
+References: <102628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102939#issuecomment-722554105
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102628#pullrequestreview-524544015
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102939` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM.
 
-- seaweedfs
+Reviewed-by: wamserma <wamserma@users.noreply.github.com>
