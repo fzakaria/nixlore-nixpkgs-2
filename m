@@ -1,43 +1,15 @@
-From: "Arijit Basu" <sayanarijit@gmail.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openapi-generator-cli-unstable: 5.0.0-2020-02-04 -> 5.0.0-2020-11-04
-Date: Thu, 05 Nov 2020 10:03:31 +0000
-Message-ID: <102881.patch.717fe28a562c@nixpkgs.nixlore.dev>
-In-Reply-To: <102881@nixpkgs.nixlore.dev>
-References: <102881@nixpkgs.nixlore.dev>
+Subject: Re: Mailman module in NixOS requires postfix even though Mailman supports other MTAs
+Date: Thu, 05 Nov 2020 10:09:11 +0000
+Message-ID: <102641.c722278115@nixpkgs.nixlore.dev>
+In-Reply-To: <102641@nixpkgs.nixlore.dev>
+References: <102641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102881/commits/717fe28a562cb6737e4642cbd2a3cbc955b63abb
-X-GitHub-Login: sayanarijit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102641#issuecomment-722278115
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes elm code generation for request query params.
----
- pkgs/tools/networking/openapi-generator-cli/unstable.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/networking/openapi-generator-cli/unstable.nix b/pkgs/tools/networking/openapi-generator-cli/unstable.nix
-index 01a0ef2242ed..2007e781af25 100644
---- a/pkgs/tools/networking/openapi-generator-cli/unstable.nix
-+++ b/pkgs/tools/networking/openapi-generator-cli/unstable.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, jre, makeWrapper }:
- 
- stdenv.mkDerivation rec {
--  version = "5.0.0-2020-02-04";
-+  version = "5.0.0-2020-11-04";
-   pname = "openapi-generator-cli";
- 
-   jarfilename = "${pname}-${version}.jar";
-@@ -11,8 +11,8 @@ stdenv.mkDerivation rec {
-   ];
- 
-   src = fetchurl {
--    url = "https://oss.sonatype.org/content/repositories/snapshots/org/openapitools/openapi-generator-cli/5.0.0-SNAPSHOT/openapi-generator-cli-5.0.0-20200204.091421-37.jar";
--    sha256 = "0swv976fcr2z8g53avr0r706c31xacb2dlnl8b4c8mzmi49byy7k";
-+    url = "https://oss.sonatype.org/content/repositories/snapshots/org/openapitools/openapi-generator-cli/5.0.0-SNAPSHOT/openapi-generator-cli-5.0.0-20201104.185152-853.jar";
-+    sha256 = "1g3wkzj6bavdagbmrg9j6nryawxphplvi5mw0zpdqy3jjb1d8z6q";
-   };
- 
-   phases = [ "installPhase" ];
+I see how I could make it work, but the first version of it will require manual editing of Exim's config files (because RFC42-ising Exim will be a pain, even though I have some drafts on how to translate Nix into the syntax that's required), and I'm not sure if it will be merge-worthy enough :3
