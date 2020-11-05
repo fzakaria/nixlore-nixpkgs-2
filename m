@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.python-sql: 1.1.0 -> 1.2.1
-Date: Thu, 05 Nov 2020 06:11:32 +0000
-Message-ID: <102865.patch.ce37e6e4f77b@nixpkgs.nixlore.dev>
-In-Reply-To: <102865@nixpkgs.nixlore.dev>
-References: <102865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] balsa: 2.5.9 -> 2.5.11 [20.03]
+Date: Thu, 05 Nov 2020 06:12:33 +0000
+Message-ID: <102866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102865/commits/ce37e6e4f77bb5f4e314c292e24bca8c56a81e30
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102866
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-sql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/python-sql/default.nix b/pkgs/development/python-modules/python-sql/default.nix
-index b6a489343721..90dc5835e458 100644
---- a/pkgs/development/python-modules/python-sql/default.nix
-+++ b/pkgs/development/python-modules/python-sql/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "python-sql";
--  version = "1.1.0";
-+  version = "1.2.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0f0g10y0whvax8yv0rfs7b4yd68lbxbss1za0mvbvr65b8r3pdxz";
-+    sha256 = "306999bd311fbf50804d76f346655af0a6ff18881ce46c1329256fee40f492c0";
-   };
- 
-   meta = {
+Addresses #90734 and #94729,  CVE-2020-13645 and CVE-2020-16118
+
+Also had to add libical as a dependency.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102866
+base-commit: d2f46002829c80756f19a36abd58a3a25f0cc202
