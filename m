@@ -1,25 +1,17 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Initial implementation of cross-compilation to Knuth's MMIX
-Date: Thu, 05 Nov 2020 03:45:39 +0000
-Message-ID: <102766.rc517775911@nixpkgs.nixlore.dev>
-In-Reply-To: <102766.rc517775501@nixpkgs.nixlore.dev>
-References: <102766@nixpkgs.nixlore.dev> <102766.rc517775501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update ROCm to 3.9.0
+Date: Thu, 05 Nov 2020 03:46:28 +0000
+Message-ID: <102602.c722123530@nixpkgs.nixlore.dev>
+In-Reply-To: <102602@nixpkgs.nixlore.dev>
+References: <102602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102766#discussion_r517775911
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102602#issuecomment-722123530
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-> @@ -393,6 +395,8 @@ rec {
->          then { cpu = elemAt l 0; vendor = elemAt l 1; kernel = "wasi";                       }
->        else if (elemAt l 2 == "redox")
->          then { cpu = elemAt l 0; vendor = elemAt l 1; kernel = "redox";                      }
-> +      else if (elemAt l 2 == "mmixware")
-> +        then { cpu = elemAt l 0; vendor = elemAt l 1; kernel = "none";                       }
+Good to go!
 
-```
-error: Unknown kernel: mmixware
-```
+The patch applied cleanly to the overlay, but `hip` took a bit of work to update. I'm not seeing any issues yet with `rocm-smi`, but I will report back if anything comes up.
