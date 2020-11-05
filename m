@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oneshot: 1.2.0 -> 1.3.1
-Date: Thu, 05 Nov 2020 03:27:41 +0000
-Message-ID: <102660.c722118353@nixpkgs.nixlore.dev>
-In-Reply-To: <102660@nixpkgs.nixlore.dev>
-References: <102660@nixpkgs.nixlore.dev>
+Subject: Re: Mailman module in NixOS requires postfix even though Mailman supports other MTAs
+Date: Thu, 05 Nov 2020 03:35:51 +0000
+Message-ID: <102641.c722120828@nixpkgs.nixlore.dev>
+In-Reply-To: <102641@nixpkgs.nixlore.dev>
+References: <102641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102660#issuecomment-722118353
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102641#issuecomment-722120828
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102660` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- oneshot
+It looks like exim's configuration should be RFC42-ised first if we want to inject Mailman-related settings into Exim config, which is a requirement (Mailman requires a custom Exim router and transport).
