@@ -1,22 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-lfs: 2.12.0 -> 2.12.1
-Date: Thu, 05 Nov 2020 12:19:12 +0000
-Message-ID: <102857.c722343132@nixpkgs.nixlore.dev>
-In-Reply-To: <102857@nixpkgs.nixlore.dev>
-References: <102857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] php74: 7.4.11 -> 7.4.12
+Date: Thu, 05 Nov 2020 12:19:21 +0000
+Message-ID: <102921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102857#issuecomment-722343132
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102921
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM. Built on `x86_64-linux`, currently checking if it builds on `aarch64-linux`
+###### Motivation for this change
+Backport of #102715
 
-```
-# file /nix/store/bd8vxj6143439y3djbafrmc31j43d24b-git-lfs-2.12.1/bin/git-lfs
-/nix/store/bd8vxj6143439y3djbafrmc31j43d24b-git-lfs-2.12.1/bin/git-lfs: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /nix/store/by6x4sx9l8i5isvjyicfrbmcpyb1gj9s-glibc-2.32/lib/ld-linux-aarch64.so.1, Go BuildID=Bjo0VgI-SNEKuUPg34dg/vJEpXXYPp03H28uqMyQ3/bKMvV4d9n945KD7LI35Q/FwhFTwqhv5F1XmqVhqsN, stripped
-```
+###### Things done
 
-LGTM.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102921
+base-commit: a6a3a368dda12910ab8948361fda319fb5278ab7
