@@ -1,13 +1,13 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pijul: 0.12.0 -> 1.0.0-alpha
-Date: Thu, 05 Nov 2020 23:33:00 +0000
-Message-ID: <102968.rc518434157@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2020 23:35:50 +0000
+Message-ID: <102968.rc518435117@nixpkgs.nixlore.dev>
 In-Reply-To: <102968.rc518422899@nixpkgs.nixlore.dev>
 References: <102968@nixpkgs.nixlore.dev> <102968.rc518422899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102968#discussion_r518434157
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102968#discussion_r518435117
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +, CoreServices
 > +, Security
 
-I tried building it on NixOS and had an issue of insufficient arguments. I also don't know how it is normally handled. :C
+Ah, I see. Thank you for sharing your situation.
