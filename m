@@ -1,23 +1,16 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Luz" <Luz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shattered-pixel-dungeon: 0.8.2d -> 0.9.0b
-Date: Thu, 05 Nov 2020 18:20:37 +0000
-Message-ID: <99885.c722553977@nixpkgs.nixlore.dev>
-In-Reply-To: <99885@nixpkgs.nixlore.dev>
-References: <99885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] librepcb: 0.1.4 -> 0.1.5
+Date: Thu, 05 Nov 2020 18:42:06 +0000
+Message-ID: <99659.c722566242@nixpkgs.nixlore.dev>
+In-Reply-To: <99659@nixpkgs.nixlore.dev>
+References: <99659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99885#issuecomment-722553977
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99659#issuecomment-722566242
+X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird null pointer runtime error only on arm:
-
-```
-Exception: java.lang.NullPointerException thrown from the UncaughtExceptionHandler in thread "main"
-```
-
-I wonder if it happens every time. Let's see
-
-@GrahamcOfBorg build shattered-pixel-dungeon.passthru.tests
+reopened a fresh one, hope thats ok...
+https://github.com/NixOS/nixpkgs/pull/102954
