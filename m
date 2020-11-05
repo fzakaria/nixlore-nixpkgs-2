@@ -1,27 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.emv: init at 1.0.11
-Date: Thu, 05 Nov 2020 02:12:27 +0000
-Message-ID: <102846.c722080618@nixpkgs.nixlore.dev>
-In-Reply-To: <102846@nixpkgs.nixlore.dev>
-References: <102846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs-15_x: 15.0.1 -> 15.1.0
+Date: Thu, 05 Nov 2020 02:13:49 +0000
+Message-ID: <102852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102846#issuecomment-722080618
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102852
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102846` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+###### Motivation for this change
+https://github.com/nodejs/node/releases/tag/v15.1.0
 
-- python27Packages.python-emv
+###### Things done
 
-  2 packages built:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python37Packages.python-emv
-- python38Packages.python-emv
-```
-ERROR: Package 'emv' requires a different Python: 2.7.18 not in '>=3.4'
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102852
+base-commit: 2a8341b6080402c9fd5369e659856389b6fc6e48
