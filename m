@@ -1,12 +1,12 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgsStatic.brotli: fix patch
-Date: Thu, 05 Nov 2020 22:31:22 +0000
-Message-ID: <102967.rc518409793@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2020 22:31:58 +0000
+Message-ID: <102967.rc518410067@nixpkgs.nixlore.dev>
 In-Reply-To: <102967.rc518403892@nixpkgs.nixlore.dev>
 References: <102967@nixpkgs.nixlore.dev> <102967.rc518403892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102967#discussion_r518409793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102967#discussion_r518410067
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  #  sha256 = "1bghbdvj24jrvb0sqfdif9vwg7wx6pn8dvl6flkrcjkhpj0gi0jg";
 > +  #});
 
-The patch was an not mergeable with their master/release branch, as another PR doing the things differently was merged, and the patch was not up to date.
-
-I thought it would be easier to keep the modification here
+Btw didn't meant to keep it as a comment, I can remove it
