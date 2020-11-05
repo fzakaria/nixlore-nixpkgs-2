@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pg_featureserv: init at 1.1.1
-Date: Wed, 04 Nov 2020 11:21:16 +0000
-Message-ID: <100226.c721674326@nixpkgs.nixlore.dev>
-In-Reply-To: <100226@nixpkgs.nixlore.dev>
-References: <100226@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 94: archiver-3.3.2: 1 advisory [5.5]
+Date: Thu, 05 Nov 2020 04:37:10 +0000
+Message-ID: <100296.c722136249@nixpkgs.nixlore.dev>
+In-Reply-To: <100296@nixpkgs.nixlore.dev>
+References: <100296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100226#issuecomment-721674326
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100296#issuecomment-722136249
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+According to changelog, this was fixed in archiver-3.3.2
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/360
+8217ed3 Prevent arbitrary file overwrite via path traversal (Zip Slip attack)
+https://github.com/mholt/archiver/releases/tag/v3.3.2
+
+This is a false positive.
