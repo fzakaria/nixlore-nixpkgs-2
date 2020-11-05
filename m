@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.jq: 1.0.2 -> 1.1.1
-Date: Thu, 05 Nov 2020 03:46:45 +0000
-Message-ID: <102854.r523906034@nixpkgs.nixlore.dev>
-In-Reply-To: <102854@nixpkgs.nixlore.dev>
-References: <102854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Initial implementation of cross-compilation to Knuth's MMIX
+Date: Thu, 05 Nov 2020 03:47:22 +0000
+Message-ID: <102766.c722123753@nixpkgs.nixlore.dev>
+In-Reply-To: <102766@nixpkgs.nixlore.dev>
+References: <102766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102854#pullrequestreview-523906034
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102766#issuecomment-722123753
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 102854 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- python27Packages.jq
-- python37Packages.jq
-- python38Packages.jq
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+There are these two `none`s left over. Note you will also need to make `mmixware` a "kernel". (We should really rename "kernel" to something better!!)
