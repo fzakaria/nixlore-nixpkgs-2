@@ -1,17 +1,32 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] WIP: Python: wrap and patch using `requiredPythonModules` instead of `propagatedBuildInputs`
-Date: Thu, 05 Nov 2020 17:38:42 +0000
-Message-ID: <102613.c722529569@nixpkgs.nixlore.dev>
-In-Reply-To: <102613@nixpkgs.nixlore.dev>
-References: <102613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keycloak: 11.0.2 -> 11.0.3
+Date: Thu, 05 Nov 2020 17:43:12 +0000
+Message-ID: <102948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102613#issuecomment-722529569
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102948
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given Nixpkgs will be fixed directly, it will only create warnings for user packages, which is I think acceptable. Also, it is possible to check whether `requiredPythonModules` is set, and only warn when not set.
+###### Motivation for this change
+Update `keycloak` to the [latest version](https://www.keycloak.org/2020/11/keycloak-1103-released.html).
 
-Note, however, this fixes only `buildPython*` usage, and not when using `mkDerivation` directly, unless a warning would also/instead be generated during build-time by `wrapPython`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102948
+base-commit: 820f3be9b49101f554054051bb84c678f445a46b
