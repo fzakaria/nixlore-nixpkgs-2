@@ -1,69 +1,65 @@
 From: "Francois-Rene Rideau" <fare@tunes.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] gambit: support targets, modules
-Date: Thu, 05 Nov 2020 15:16:09 +0000
-Message-ID: <102936.patch.0febc5788322@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] gerbilPackages-unstable.gerbil-libp2p: init at 2018-12-27
+Date: Thu, 05 Nov 2020 15:16:10 +0000
+Message-ID: <102936.patch.3d33e4f7995f@nixpkgs.nixlore.dev>
 In-Reply-To: <102936@nixpkgs.nixlore.dev>
 References: <102936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102936/commits/0febc5788322885bf5dcb092044f3d5cd29385bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102936/commits/3d33e4f7995fb666fc594016a67ada374b1fdf36
 X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gambit/build.nix          | 2 ++
- pkgs/development/compilers/gambit/gambit-support.nix | 6 ++++++
- 2 files changed, 8 insertions(+)
+ .../compilers/gerbil/gerbil-libp2p.nix        | 27 +++++++++++++++++++
+ .../compilers/gerbil/gerbil-support.nix       |  1 +
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/compilers/gerbil/gerbil-libp2p.nix
 
-diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
-index c6a48bd744e7..a4b884147db1 100644
---- a/pkgs/development/compilers/gambit/build.nix
-+++ b/pkgs/development/compilers/gambit/build.nix
-@@ -35,6 +35,7 @@ gccStdenv.mkDerivation rec {
-   #runtimeDeps = [ gnused gnugrep ];
- 
-   configureFlags = [
-+    "--enable-targets=${gambit-params.targets}"
-     "--enable-single-host"
-     "--enable-c-opt=${optimizationSetting}"
-     "--enable-gcc-opts"
-@@ -94,6 +95,7 @@ gccStdenv.mkDerivation rec {
- 
-     # Now use the bootstrap compiler to build the real thing!
-     make -j$NIX_BUILD_CORES from-scratch
-+    ${lib.optionalString gambit-params.modules "make -j$NIX_BUILD_CORES modules"}
-   '';
- 
-   postInstall = ''
-diff --git a/pkgs/development/compilers/gambit/gambit-support.nix b/pkgs/development/compilers/gambit/gambit-support.nix
-index 0e78831f2e4e..be745367ec03 100644
---- a/pkgs/development/compilers/gambit/gambit-support.nix
-+++ b/pkgs/development/compilers/gambit/gambit-support.nix
-@@ -2,12 +2,16 @@
- 
+diff --git a/pkgs/development/compilers/gerbil/gerbil-libp2p.nix b/pkgs/development/compilers/gerbil/gerbil-libp2p.nix
+new file mode 100644
+index 000000000000..336f5af89c3b
+--- /dev/null
++++ b/pkgs/development/compilers/gerbil/gerbil-libp2p.nix
+@@ -0,0 +1,27 @@
++{ pkgs, lib, fetchFromGitHub, gerbil-unstable, gerbil-support, gambit-support }:
++
++gerbil-support.gerbilPackage {
++  pname = "gerbil-libp2p";
++  version = "unstable-2018-12-27";
++  git-version = "2376b3f";
++  gerbil-package = "vyzo";
++  gerbil = gerbil-unstable;
++  gerbilInputs = [];
++  buildInputs = []; # Note: at *runtime*, depends on go-libp2p-daemon
++  gambit-params = gambit-support.unstable-params;
++  version-path = "version";
++  softwareName = "Gerbil-libp2p";
++  src = fetchFromGitHub {
++    owner = "vyzo";
++    repo = "gerbil-libp2p";
++    rev = "2376b3f39cee04dd4ec455c8ea4e5faa93c2bf88";
++    sha256 = "0jcy7hfg953078msigyfwp2g4ii44pi6q7vcpmq01cbbvxpxz6zw";
++  };
++  meta = {
++    description = "Gerbil libp2p: use libp2p from Gerbil";
++    homepage    = "https://github.com/vyzo/gerbil-libp2p";
++    license     = lib.licenses.mit;
++    platforms   = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ fare ];
++  };
++}
+diff --git a/pkgs/development/compilers/gerbil/gerbil-support.nix b/pkgs/development/compilers/gerbil/gerbil-support.nix
+index 37f5c00efdb4..9cb9954544c7 100644
+--- a/pkgs/development/compilers/gerbil/gerbil-support.nix
++++ b/pkgs/development/compilers/gerbil/gerbil-support.nix
+@@ -4,6 +4,7 @@
  rec {
-   stable-params = {
-+    stable = true;
-     defaultRuntimeOptions = "f8,-8,t8";
-     buildRuntimeOptions = "f8,-8,t8";
-     fix-stamp = git-version : "";
-+    targets = "java,js,php,python,ruby";
-+    modules = false;
-   };
- 
-   unstable-params = {
-+    stable = false;
-     defaultRuntimeOptions = "iL,fL,-L,tL";
-     buildRuntimeOptions = "i8,f8,-8,t8";
-     fix-stamp = git-version : ''
-@@ -15,6 +19,8 @@ rec {
-         --replace "$(grep '^PACKAGE_VERSION=.*$' configure)" 'PACKAGE_VERSION="v${git-version}"' \
-         --replace "$(grep '^PACKAGE_STRING=.*$' configure)" 'PACKAGE_STRING="Gambit v${git-version}"' ;
-     '';
-+    targets = "arm,java,js,php,python,riscv-32,riscv-64,ruby,x86,x86-64"; # eats 100% cpu on _digest
-+    modules = false;
-   };
- 
-   export-gambopt = params : "export GAMBOPT=${params.buildRuntimeOptions} ;";
+   # Gerbil libraries
+   gerbilPackages-unstable = {
++    gerbil-libp2p = callPackage ./gerbil-libp2p.nix { };
+     gerbil-utils = callPackage ./gerbil-utils.nix { };
+     gerbil-crypto = callPackage ./gerbil-crypto.nix { };
+     gerbil-poo = callPackage ./gerbil-poo.nix { };
