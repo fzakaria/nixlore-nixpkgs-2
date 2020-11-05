@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dmanam" <dmanam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages: init shap at 0.36.0
-Date: Thu, 05 Nov 2020 19:57:20 +0000
-Message-ID: <102729.c722609706@nixpkgs.nixlore.dev>
-In-Reply-To: <102729@nixpkgs.nixlore.dev>
-References: <102729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/modules/config/pulseaudio: add support for custom ALSA paths and profiles
+Date: Thu, 05 Nov 2020 20:03:34 +0000
+Message-ID: <102691.c722613052@nixpkgs.nixlore.dev>
+In-Reply-To: <102691@nixpkgs.nixlore.dev>
+References: <102691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102729#issuecomment-722609706
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102691#issuecomment-722613052
+X-GitHub-Login: dmanam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102729` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python37Packages.shap
-- python38Packages.shap
-- python37Packages.slicer
-- python38Packages.slicer
+Although using `XDG_DATA_DIRS` would make more sense, it would also involve more substantial changes to the upstream code, as it currently expects to find everything in one directory. Since the environment variables are likely mostly only going to be used within the systemd service anyways, it seems to me like it would be preferable to go with the low-maintenance option.
