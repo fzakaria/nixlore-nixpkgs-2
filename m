@@ -1,27 +1,34 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Initial implementation of cross-compilation to Knuth's MMIX
-Date: Thu, 05 Nov 2020 12:05:06 +0000
-Message-ID: <102766.rc518001144@nixpkgs.nixlore.dev>
-In-Reply-To: <102766.patch.445dde63041d@nixpkgs.nixlore.dev>
-References: <102766@nixpkgs.nixlore.dev> <102766.patch.445dde63041d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] opencv: 2.4.13 -> 2.4.13.7
+Date: Thu, 05 Nov 2020 12:06:02 +0000
+Message-ID: <102918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102766#discussion_r518001144
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102918
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/mmixware/default.nix b/pkgs/development/tools/mmixware/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    "substituteInPlace Makefile --replace 'rm abstime.h' ''"
-> +  (lib.optionalString stdenv.targetPlatform.isMmix ''
-> +    mmotype abstime
-> +    substituteInPlace Makefile --replace './abstime' 'mmix abstime'
-> +  '')]
-> +  ;
-> +
-> +  nativeBuildInputs = [ tetex ] ++ lib.optional stdenv.targetPlatform.isMmix mmixware;
+###### Motivation for this change
 
-Also, is this derivation... self-referencing? in L25 there's an undefined variable `mmixware`...
+This change updates OpenCV 2 to the latest version in 2.4 series hosted at `opencv/opencv`.
+`opencv2`, `p2pvc` and `pfstools` are built without errors but they are not really tested.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102918
+base-commit: caa71a3ee4a19aa7f32f3f53ec327cee989b910a
