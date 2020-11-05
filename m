@@ -1,27 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] python3Packages.pyobjc: Reinit
-Date: Thu, 05 Nov 2020 06:03:17 +0000
-Message-ID: <102306.rc517810221@nixpkgs.nixlore.dev>
-In-Reply-To: <102306.patch.f8c263cc358f@nixpkgs.nixlore.dev>
-References: <102306@nixpkgs.nixlore.dev> <102306.patch.f8c263cc358f@nixpkgs.nixlore.dev>
+Date: Thu, 05 Nov 2020 06:10:33 +0000
+Message-ID: <102306.rc517812342@nixpkgs.nixlore.dev>
+In-Reply-To: <102306.patch.424090232189@nixpkgs.nixlore.dev>
+References: <102306@nixpkgs.nixlore.dev> <102306.patch.424090232189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306#discussion_r517810221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306#discussion_r517812342
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyobjc-framework-Cocoa/tests.patch b/pkgs/development/python-modules/pyobjc-framework-Cocoa/tests.patch
-> @@ -0,0 +1,166 @@
+> diff --git a/pkgs/development/python-modules/pyobjc-framework-Metal/default.nix b/pkgs/development/python-modules/pyobjc-framework-Metal/default.nix
+> @@ -0,0 +1,64 @@
 > [...]
-> ++++ b/PyObjCTest/test_cffilesecurity.py
-> +@@ -21,16 +21,6 @@ class TestCFFileSecurity(TestCase):
-> +     def testConstants(self):
-> +         self.fail("kCFFileSecurityRemoveACL")
+> +      --replace 'v = Metal.MTLSamplePositionMake(0.5, 1.5)' "" \
+> +      --replace 'self.assertIsInstance(v, Metal.MTLSamplePosition)' "" \
+> +      --replace 'self.assertEqual(v, (0.5, 1.5))' ""
 > +
-> +-    @min_os_level("10.8")
-> +-    @expectedFailure
-> +-    def testConstants10_8(self):
+> +    # Remove Test which is probably missing a sdk check
+> +    # AttributeError: MTLIndirectCommandBufferExecutionRangeMake
+> +    substituteInPlace PyObjCTest/test_mtlindirectcommandbuffer.py \
+> +      --replace 'def test_functions(self):' 'def disabled_test_functions(self):'
 
-Also here I would rather ignore the tests with pytestCheckHook as a whole rather than patching, because patching causes too much maintenance overhead.
+pytestCheckHook.
