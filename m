@@ -1,40 +1,36 @@
-From: "Michiel Leenaars" <ml.software@leenaa.rs>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Sylk: 2.9.1 -> 2.9.2
-Date: Thu, 05 Nov 2020 16:38:26 +0000
-Message-ID: <102945.patch.d97d7220534f@nixpkgs.nixlore.dev>
-In-Reply-To: <102945@nixpkgs.nixlore.dev>
-References: <102945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tzdata: revert to fat format
+Date: Thu, 05 Nov 2020 16:43:52 +0000
+Message-ID: <102946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102945/commits/d97d7220534f8da36e298bdef609b70972b10f76
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102946
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/Sylk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/Sylk/default.nix b/pkgs/applications/networking/Sylk/default.nix
-index 164e2b1ea79c..3ba91b6abc55 100644
---- a/pkgs/applications/networking/Sylk/default.nix
-+++ b/pkgs/applications/networking/Sylk/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "Sylk";
--  version = "2.9.1";
-+  version = "2.9.2";
- in
- 
- appimageTools.wrapType2 rec {
-@@ -10,7 +10,7 @@ appimageTools.wrapType2 rec {
- 
-   src = fetchurl {
-     url = "http://download.ag-projects.com/Sylk/Sylk-${version}-x86_64.AppImage";
--    hash = "sha256-Y1FR1tYZTxhMFn6NL578otitmOsngMJBPK/9cpCqE/Q=";
-+    hash = "sha256-pfzTeKxY2fs98mgvhzaI/uBbYYkxfnQ+6jQ+gTSeEkA=";
-   };
- 
-   profile = ''
+###### Motivation for this change
+
+The tzdata default format has changed, breaking some packages. We'll want to stick to the old format until the libraries and applications actually support the new format.
+
+cc @zowoq, @jtojnar
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102946
+base-commit: 99fb79ae843e9bc29513365e17418d4f1aee4ce0
