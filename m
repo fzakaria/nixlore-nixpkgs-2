@@ -1,21 +1,33 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eureka-editor: mark broken on darwin
-Date: Thu, 05 Nov 2020 12:55:16 +0000
-Message-ID: <102775.c722360276@nixpkgs.nixlore.dev>
-In-Reply-To: <102775@nixpkgs.nixlore.dev>
-References: <102775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amdvlk: 2020.Q4.2 -> 2020.Q4.3
+Date: Thu, 05 Nov 2020 12:57:19 +0000
+Message-ID: <102925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102775#issuecomment-722360276
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102925
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`broken = stdenv.hostPlatform.isDarwin` seems better to me, see [Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#sec-allow-unsupported-system):
+###### Motivation for this change
+That felt like a short update cycle, here we go with 2020.Q4.3: https://github.com/GPUOpen-Drivers/AMDVLK/releases/tag/v-2020.Q4.3
+Tested with vkcube and Dota 2.
 
-> The difference between a package being unsupported on some system and being broken is admittedly a bit fuzzy. If a program ought to work on a certain platform, but doesn't, the platform should be included in `meta.platforms`, but marked as broken with e.g. `meta.broken = !hostPlatform.isWindows`.
+###### Things done
 
-It *should* work on Darwin: The source code has an `osx` directory for Darwin-specific code / build instructions and the website offers a DMG file to install a precompiled app bundle for macOS users.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I'm checking the source code of the latest git revision and it looks like `Makefile` unlike `CMakeLists.txt` never touches the `osx` directory that contains the missing `OSXCalls.h` file. A package update & move to CMake might be worth a try if you want to get this running on Darwin?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102925
+base-commit: 0de5ab3f20424c0dfb0a2a90ef2a136f7fa790d6
