@@ -1,39 +1,23 @@
-From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ant: 1.9.6 -> 1.9.15
-Date: Thu, 05 Nov 2020 00:48:34 +0000
-Message-ID: <102847.patch.f0957b5836c5@nixpkgs.nixlore.dev>
-In-Reply-To: <102847@nixpkgs.nixlore.dev>
-References: <102847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Initial implementation of cross-compilation to Knuth's MMIX
+Date: Thu, 05 Nov 2020 01:04:26 +0000
+Message-ID: <102766.rc517721517@nixpkgs.nixlore.dev>
+In-Reply-To: <102766.rc517493879@nixpkgs.nixlore.dev>
+References: <102766@nixpkgs.nixlore.dev> <102766.rc517493879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102847/commits/f0957b5836c518dc9679e590394bbd78caf45b57
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102766#discussion_r517721517
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/apache-ant/1.9.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+> @@ -109,6 +109,10 @@ rec {
+>      platform = platforms.riscv-multiplatform "32";
+>    };
+>  
+> +  mmix = {
+> +    config = "mmix";
 
-diff --git a/pkgs/development/tools/build-managers/apache-ant/1.9.nix b/pkgs/development/tools/build-managers/apache-ant/1.9.nix
-index 661e16d83e82..58a351d259e3 100644
---- a/pkgs/development/tools/build-managers/apache-ant/1.9.nix
-+++ b/pkgs/development/tools/build-managers/apache-ant/1.9.nix
-@@ -1,6 +1,6 @@
- { fetchurl, stdenv, coreutils, makeWrapper }:
- 
--let version = "1.9.6"; in
-+let version = "1.9.15"; in
- 
- stdenv.mkDerivation {
-   pname = "ant";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "mirror://apache/ant/binaries/apache-ant-${version}-bin.tar.bz2";
--    sha256 = "1cwd5vq175gyicw0hkm8idwa33zxwhf7xlxywaqxcqqdjql0jfx4";
-+    sha256 = "0yfx5qsvrg12lar4908ndbnlpppy7g7qk8ay41y4sz9g873v07mr";
-   };
- 
-   contrib = fetchurl {
+Done.
