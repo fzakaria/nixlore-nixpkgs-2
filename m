@@ -1,16 +1,17 @@
 From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] openjdk: 1.8.0_265 -> 1.8.0_272
-Date: Thu, 05 Nov 2020 12:43:59 +0000
-Message-ID: <102839.c722354702@nixpkgs.nixlore.dev>
-In-Reply-To: <102839@nixpkgs.nixlore.dev>
-References: <102839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] openjdk: 11.0.8 -> 11.0.9
+Date: Thu, 05 Nov 2020 12:48:49 +0000
+Message-ID: <102831.c722357098@nixpkgs.nixlore.dev>
+In-Reply-To: <102831@nixpkgs.nixlore.dev>
+References: <102831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102839#issuecomment-722354702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102831#issuecomment-722357098
 X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://foojay.io/java-8/?quarter=102020&tab=highlights
-Security Fixes: https://foojay.io/java-8/?quarter=102020&tab=cve
+@timokau @kisik21 I guess the only thing which may generate some trouble is: https://bugs.java.com/bugdatabase/view_bug.do?bug_id=JDK-8233228
+
+At least this popped in one of my projects.
