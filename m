@@ -1,15 +1,19 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 96: nomad-0.11.4: 1 advisory [9.1]
-Date: Thu, 05 Nov 2020 13:32:07 +0000
-Message-ID: <102886.c722379763@nixpkgs.nixlore.dev>
-In-Reply-To: <102886@nixpkgs.nixlore.dev>
-References: <102886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Initial implementation of cross-compilation to Knuth's MMIX
+Date: Thu, 05 Nov 2020 13:32:22 +0000
+Message-ID: <102766.r524261055@nixpkgs.nixlore.dev>
+In-Reply-To: <102766@nixpkgs.nixlore.dev>
+References: <102766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102886#issuecomment-722379763
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102766#pullrequestreview-524261055
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already covered by this but I'm waiting on a merge https://github.com/NixOS/nixpkgs/pull/97918
+Approved.
+
+Built and run the provided example successfully!
+
+Reviewed-by: vikanezrimaya <vikanezrimaya@users.noreply.github.com>
