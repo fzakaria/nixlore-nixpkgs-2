@@ -1,29 +1,34 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] WIP: wrapAppsHook: unify wrapper generation Gapps/Python/Qt/...
-Date: Thu, 05 Nov 2020 17:56:46 +0000
-Message-ID: <102949.rc518249599@nixpkgs.nixlore.dev>
-In-Reply-To: <102949.patch.e2017f4a26dc@nixpkgs.nixlore.dev>
-References: <102949@nixpkgs.nixlore.dev> <102949.patch.e2017f4a26dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] pkgs/*: add final newline to multiple files
+Date: Thu, 05 Nov 2020 17:56:52 +0000
+Message-ID: <102950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102949#discussion_r518249599
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102950
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/wrap.sh b/pkgs/development/interpreters/python/wrap.sh
-> @@ -35,6 +53,33 @@ patchPythonScript() {
-> [...]
-> +    fi
-> +
-> +    # Add any additional arguments provided by makeWrapperArgs
-> +    # argument to buildPythonPackage.
-> +    # We need to support both the case when makeWrapperArgs
-> +    # is an array and a IFS-separated string.
-> +    # TODO: remove the string branch when __structuredAttrs are used.
-> +    if [[ "${makeWrapperArgs+defined}" == "defined" && "$(declare -p makeWrapperArgs)" =~ ^'declare -a makeWrapperArgs=' ]]; then
+Done by running `sed -i '$a\' $(fd -t f)` and selectively commiting the changed files. I made sure not to commit binary files, crypto keys, .patch/.diff files and files created via update scripts.
+I seperated the changes by file type to make this easier to review.
 
-`makeWrapperArgs` would disappear, because we will have the `appsWrapperArgs`.
+###### Motivation for this change
 
-There is some code here for backwards-compatibiltiy as well that will be removed.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102950
+base-commit: f15a00e2a0ed14023b91f72292d8ec9199b64b1c
