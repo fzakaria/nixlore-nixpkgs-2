@@ -1,19 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procs: 0.10.4 -> 0.10.5
-Date: Thu, 05 Nov 2020 21:09:52 +0000
-Message-ID: <102714.c722646825@nixpkgs.nixlore.dev>
-In-Reply-To: <102714@nixpkgs.nixlore.dev>
-References: <102714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Slither analyzer
+Date: Thu, 05 Nov 2020 21:16:53 +0000
+Message-ID: <102966.c722650257@nixpkgs.nixlore.dev>
+In-Reply-To: <102966@nixpkgs.nixlore.dev>
+References: <102966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102714#issuecomment-722646825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102966#issuecomment-722650257
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102714` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 102966` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  4 packages built:
 
-- procs
+- python37Packages.crytic-compile
+- python37Packages.slither-analyzer
+- python38Packages.crytic-compile
+- slither-analyzer (python38Packages.slither-analyzer)
