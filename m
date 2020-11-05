@@ -1,15 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undervolt: expose power limits as Nixopts
-Date: Fri, 30 Oct 2020 11:38:55 +0000
-Message-ID: <95011.c719503542@nixpkgs.nixlore.dev>
-In-Reply-To: <95011@nixpkgs.nixlore.dev>
-References: <95011@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 91: balsa-2.5.9: 1 advisory [7.5]
+Date: Thu, 05 Nov 2020 06:10:00 +0000
+Message-ID: <94729.c722164852@nixpkgs.nixlore.dev>
+In-Reply-To: <94729@nixpkgs.nixlore.dev>
+References: <94729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95011#issuecomment-719503542
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94729#issuecomment-722164852
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I think that would be fine, since its purely a feature-addition without risk of breakge. Its not my decision though. I think it would be best to open a backport PR and ping one of the release managers.
+NVD entry is incorrect - Changelog shows it's remediated: https://gitlab.gnome.org/GNOME/balsa/-/blob/2.5.11/ChangeLog
+
+Bumping to 2.5.11
