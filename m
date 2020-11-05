@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 96: ruby-2.5.8: 1 advisory [7.5]
-Date: Thu, 05 Nov 2020 10:29:59 +0000
-Message-ID: <102892@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 96: ruby-2.6.6: 1 advisory [7.5]
+Date: Thu, 05 Nov 2020 10:30:00 +0000
+Message-ID: <102893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102893
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Cc @marsam
 Cc @vrthra
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/102892
+GitHub: https://github.com/NixOS/nixpkgs/issues/102893
