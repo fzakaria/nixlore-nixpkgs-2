@@ -1,15 +1,17 @@
 From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: ant-1.9.6: 1 advisory [6.3]
-Date: Wed, 04 Nov 2020 23:19:35 +0000
-Message-ID: <90746.c722026893@nixpkgs.nixlore.dev>
-In-Reply-To: <90746@nixpkgs.nixlore.dev>
-References: <90746@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: antiword-0.37: 1 advisory
+Date: Thu, 05 Nov 2020 04:29:59 +0000
+Message-ID: <90755.c722134255@nixpkgs.nixlore.dev>
+In-Reply-To: <90755@nixpkgs.nixlore.dev>
+References: <90755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90746#issuecomment-722026893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90755#issuecomment-722134255
 X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumping to 1.9.15, same as master & 20.09.
+Requires writing and applying a patch: http://www.winfield.demon.nl/ is not updating upstream.
+
+Patch is here - need help verifying it's safe please.
