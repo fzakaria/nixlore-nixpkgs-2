@@ -1,27 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.pex: 2.1.15 -> 2.1.20
-Date: Thu, 05 Nov 2020 07:19:37 +0000
-Message-ID: <102868.r523979075@nixpkgs.nixlore.dev>
-In-Reply-To: <102868@nixpkgs.nixlore.dev>
-References: <102868@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.owl:_0.9.0_=E2=86=92_0.10.0?=
+Date: Thu, 05 Nov 2020 07:19:43 +0000
+Message-ID: <102871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102868#pullrequestreview-523979075
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102871
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+Fixes & improvements: https://github.com/owlbarn/owl/releases/tag/0.10.0
 
-Result of nixpkgs-review pr 102868 [1](https://github.com/Mic92/nixpkgs-review)  1 package marked as broken and skipped:
+###### Things done
 
-- pants    3 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python27Packages.pex
-- python37Packages.pex
-- python38Packages.pex
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102871
+base-commit: 0f0f3d53df523d2a3173e19528e4f40c07b3553f
