@@ -1,34 +1,32 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Initial implementation of cross-compilation to Knuth's MMIX
-Date: Thu, 05 Nov 2020 12:18:38 +0000
-Message-ID: <102766.c722342873@nixpkgs.nixlore.dev>
-In-Reply-To: <102766@nixpkgs.nixlore.dev>
-References: <102766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] php73: 7.3.23 -> 7.3.24
+Date: Thu, 05 Nov 2020 12:19:04 +0000
+Message-ID: <102920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102766#issuecomment-722342873
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102920
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 I added this target locally, and it works.
-```nix
-  mmix-embedded = {
-    config = "mmix";
-    libc = "newlib";
-  };
-```
-However GNU hello's diff seems to be very small. Are they really different targets?
-```diff
-diff --git a/hello_mmixware.txt b/hello_mmixware-embedded.txt
-index 99e4e08..0ca8e94 100644
---- a/hello_mmixware.txt
-+++ b/hello_mmixware-embedded.txt
-@@ -1,4 +1,4 @@
--00000000: 9809 0101 5fa2 a96c 9801 0002 0000 0000  ...._..l........
-+00000000: 9809 0101 5fa3 ea56 9801 0002 0000 0000  ...._..V........
- 00000010: 0000 0100 6000 0000 0000 0000 0000 0000  ....`...........
- 00000020: 0002 9758 0000 0000 0002 983c 2000 0000  ...X.......< ...
- 00000030: 0000 0000 2000 0000 0000 1480 e3ff 0020  .... .......... 
-```
+###### Motivation for this change
+Backport of #102716
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102920
+base-commit: a6a3a368dda12910ab8948361fda319fb5278ab7
