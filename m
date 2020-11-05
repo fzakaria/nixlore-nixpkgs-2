@@ -1,72 +1,22 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: brotli: static build is broken
-Date: Thu, 05 Nov 2020 18:59:54 +0000
-Message-ID: <102957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Gerbil Update
+Date: Thu, 05 Nov 2020 19:00:33 +0000
+Message-ID: <102936.rc518290192@nixpkgs.nixlore.dev>
+In-Reply-To: <102936.patch.0febc5788322@nixpkgs.nixlore.dev>
+References: <102936@nixpkgs.nixlore.dev> <102936.patch.0febc5788322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102957
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102936#discussion_r518290192
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/development/compilers/gambit/build.nix b/pkgs/development/compilers/gambit/build.nix
+> @@ -94,6 +95,7 @@ gccStdenv.mkDerivation rec {
+>  
+>      # Now use the bootstrap compiler to build the real thing!
+>      make -j$NIX_BUILD_CORES from-scratch
+> +    ${if gambit-params.modules then "make -j$NIX_BUILD_CORES modules" else ""}
 
-The static build of `brotli` is broken.
-
-**To Reproduce**
-
-Steps to reproduce the behavior:
-```console
-$ nix build -f channel:nixos-20.09 pkgsStatic.brotli
-builder for '/nix/store/qbs9w5kdqm5skiqn6cixiy3lp0qvfaak-brotli-1.0.9-x86_64-unknown-linux-musl.drv' failed with exit code 1; last 10 log lines:
-  Perhaps you used the wrong -p or --strip option?
-  The text leading up to this was:
-  --------------------------
-  |--- a/c/fuzz/test_fuzzer.sh
-  |+++ b/c/fuzz/test_fuzzer.sh
-  --------------------------
-  File to patch: 
-  Skip this patch? [y] 
-  Skipping patch.
-  1 out of 1 hunk ignored
-[0 built (1 failed), 14.9 MiB DL]
-error: build of '/nix/store/qbs9w5kdqm5skiqn6cixiy3lp0qvfaak-brotli-1.0.9-x86_64-unknown-linux-musl.drv' failed
-```
-**Expected behavior**
-
-It builds.
-
-**Screenshots**
-
-See log output.
-
-**Additional context**
-
-In https://github.com/NixOS/nixpkgs/commit/347696a30b5bdb9747a4ecfb9e6f7903ca00775a the version was bumped but the patch was not adjusted.
-
-**Notify maintainers**
-
-@vcunat (+ author of https://github.com/NixOS/nixpkgs/commit/347696a30b5bdb9747a4ecfb9e6f7903ca00775a @freezeboy ?)
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.73, NixOS, 20.09.1599.d105075a1fd (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `""`
- - nixpkgs: `/etc/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: pkgsStatic.nix
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/102957
+Can you use optionalString?
