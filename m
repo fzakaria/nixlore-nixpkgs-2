@@ -1,15 +1,15 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Initial implementation of cross-compilation to Knuth's MMIX
-Date: Thu, 05 Nov 2020 10:22:47 +0000
-Message-ID: <102766.c722285383@nixpkgs.nixlore.dev>
-In-Reply-To: <102766@nixpkgs.nixlore.dev>
-References: <102766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-20.09] tzdata 2020c
+Date: Thu, 05 Nov 2020 10:23:57 +0000
+Message-ID: <102879.c722286010@nixpkgs.nixlore.dev>
+In-Reply-To: <102879@nixpkgs.nixlore.dev>
+References: <102879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102766#issuecomment-722285383
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102879#issuecomment-722286010
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please clarify: can this architecture run the Linux kernel or is it just bare-metal for now?
+@FRidh that one has already been backported. It was trigger by a recent DST switch rather than a tzdata update. Time is a lot of fun ;)
