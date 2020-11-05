@@ -1,21 +1,42 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: update-python-libraries: write in commit messages it was generated automatically
-Date: Thu, 05 Nov 2020 14:42:45 +0000
-Message-ID: <102933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pam_mount: add support for LUKS2
+Date: Thu, 05 Nov 2020 14:44:23 +0000
+Message-ID: <102934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102933
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102934
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The commits generated sometimes break things. It would be useful if it was clear from the commit message that it was an update generated with a tool and maybe not have been checked.
+###### Motivation for this change
 
-Also, recording how the tool was invoked could be useful.
+Shortly after v2.16 was released, a single commit was added to master
+that adds support for mounting LUKS2 volumes which is now the default
+for `cryptsetup`. This adds that.
 
-cc @jonringer
+As there is no easy way to fetch that commit as a patch, I have added it
+to nixpkgs.
+
+Tested on both LUKS1 and LUKS2 volumes.
+
+Also some build cleanups.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/102933
+GitHub: https://github.com/NixOS/nixpkgs/pull/102934
+base-commit: 13ed0cce2f73031fe7d8020ae4f9c10cfb487baf
