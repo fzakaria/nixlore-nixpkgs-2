@@ -1,19 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] WIP: Python: wrap and patch using `requiredPythonModules` instead of `propagatedBuildInputs`
-Date: Thu, 05 Nov 2020 17:15:35 +0000
-Message-ID: <102613.c722515797@nixpkgs.nixlore.dev>
-In-Reply-To: <102613@nixpkgs.nixlore.dev>
-References: <102613@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vk-messenger:_5.0.1_=E2=86=92_5.2.3,_enable_on_?= =?utf-8?q?darwin?=
+Date: Thu, 05 Nov 2020 17:19:21 +0000
+Message-ID: <102927.rc518221986@nixpkgs.nixlore.dev>
+In-Reply-To: <102927.rc518185251@nixpkgs.nixlore.dev>
+References: <102927@nixpkgs.nixlore.dev> <102927.rc518185251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102613#issuecomment-722515797
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102927#discussion_r518221986
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One consequence of this is that it will make backporting certain changes more difficult for people who are not aware of these changes.
+> diff --git a/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix b/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix
+> @@ -1,54 +1,74 @@
+> [...]
+>      };
+>      x86_64-linux = fetchurl {
+>        url = "https://desktop.userapi.com/rpm/master/vk-${version}.x86_64.rpm";
+> -      sha256 = "01vvmia2qrxvrvavk9hkkyvfg4pg15m01grwb28884vy4nqw400y";
+> +      sha256 = "0619qsyd499iqfzwi3fx9w5ww8lygl9vq1m4ax9kj09ydcm45r2c";
+> +    };
+> +    x86_64-darwin = fetchurl {
+> +      url = "https://desktop.userapi.com/mac/master/vk.dmg";
 
-It might be nice to do have some deprecation where, "Using `propagatedBuildInputs` in a `buildPython{Package,Application}` has been deprecated, please use requirePythonModules instead". There may be some cases where someone wanted to propagate an actual build dependency and they will need to "endure" the warning for a period, but i would say in the 99% case, it's going to be just python packages.
-
-I have some locally packaged python packages that I use for work, and it would be a terrible user experience to try and debug why my previously working python packages aren't working.
+@sikmir That should be ok, see https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/fonts/babelstone-han/default.nix#L8
