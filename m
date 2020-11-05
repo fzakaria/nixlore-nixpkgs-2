@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitAndTools.git-chglog: init at 0.9.1
-Date: Thu, 05 Nov 2020 21:39:07 +0000
-Message-ID: <100582.merged.1604612347@nixpkgs.nixlore.dev>
-In-Reply-To: <100582@nixpkgs.nixlore.dev>
-References: <100582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: 3.6.3 -> 3.6.4
+Date: Thu, 05 Nov 2020 23:13:37 +0000
+Message-ID: <100777.merged.1604618017@nixpkgs.nixlore.dev>
+In-Reply-To: <100777@nixpkgs.nixlore.dev>
+References: <100777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100582
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100777
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 349288d101de36dfe27d2695036dbfe74d8d85c4.
+Merged into master as b580137d406d978e68f8b4f8f276936ce1fb83c3.
