@@ -1,26 +1,15 @@
-From: "afontaine" <afontaine@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexamp: 3.2.0 -> 3.3.1
-Date: Fri, 06 Nov 2020 16:15:26 +0000
-Message-ID: <102972.rc518854919@nixpkgs.nixlore.dev>
-In-Reply-To: <102972.rc518470469@nixpkgs.nixlore.dev>
-References: <102972@nixpkgs.nixlore.dev> <102972.rc518470469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Move some qt5 style packages to qt5-packages.nix
+Date: Fri, 06 Nov 2020 16:16:39 +0000
+Message-ID: <102594.c723166313@nixpkgs.nixlore.dev>
+In-Reply-To: <102594@nixpkgs.nixlore.dev>
+References: <102594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102972#discussion_r518854919
-X-GitHub-Login: afontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102594#issuecomment-723166313
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/plexamp/default.nix b/pkgs/applications/audio/plexamp/default.nix
-> @@ -2,13 +2,13 @@
->  
->  let
->    pname = "plexamp";
-> -  version = "3.2.0";
-> +  version = "3.3.1";
->    name = "${pname}-${version}";
-
-Ah but it is used in the `installPhase` when linking  the binary.
-
-Is there a way to access the generated version?
+OK, sorry to put you into the effort before testing myself. Indeed qgnomeplatform 0.6.1 doesn't build with qt5.15, without an upstream patch I included only now. I tested all new packages and now all of them build.
