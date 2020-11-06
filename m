@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.tz is incompatible with new tzdata format
-Date: Fri, 06 Nov 2020 11:54:31 +0000
-Message-ID: <102937.c723041611@nixpkgs.nixlore.dev>
-In-Reply-To: <102937@nixpkgs.nixlore.dev>
-References: <102937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tzdata: revert to fat format
+Date: Fri, 06 Nov 2020 11:57:17 +0000
+Message-ID: <102946.c723042732@nixpkgs.nixlore.dev>
+In-Reply-To: <102946@nixpkgs.nixlore.dev>
+References: <102946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102937#issuecomment-723041611
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102946#issuecomment-723042732
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was in the description, but here it is again https://github.com/nilcons/haskell-tz/issues/26
+@GrahamcOfBorg build libical
