@@ -1,35 +1,34 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Postgresql dbgsym version
-Date: Fri, 06 Nov 2020 16:25:20 +0000
-Message-ID: <103024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pylance: init at 220.11.0
+Date: Fri, 06 Nov 2020 16:25:55 +0000
+Message-ID: <103025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103024
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103025
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be great to be able to obtain a version of postgres including debug symbols.
-(For people actually getting segfaults to properly report a backtrace for example. I know it doesn't seem like there are many bugs in postgres, but I'm actually running into on on version 13)
+###### Motivation for this change
 
-It's a matter of passing the flags `--enable-debug` when building from source.
-so It seems that it should be another configure flag to add here https://github.com/NixOS/nixpkgs/blob/nixos-20.09/pkgs/servers/sql/postgresql/default.nix#L51.
-However I'm not sure what's the best way to go about it, since each version should have a dbgsym version associated.
+pylance is the new Python language server by Microsoft for vscode. Probably very useful for a
+lot of developers.
 
-perhaps just like version is inherited for every single package, add a `dbgsym` attribute that would be defined in each package and add a new dbgsym version of each package?
-So far it seems to be what makes the most sense to me. I'm curious to have your opinion when you have a moment.
+###### Things done
 
-@ocharles @thoughtpolice @danbst @globin @marsam 
-
-Let me know if I'm missing anything.
-
-* homepage URL: postgresql.org/
-
-
-PS: completely unrelated, but it seems there is a typo here
-https://github.com/NixOS/nixpkgs/blob/nixos-20.09/pkgs/servers/sql/postgresql/default.nix#L12
-postgreql -> postgresql
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x ] Ensured that relevant documentation is up to date
+- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/103024
+GitHub: https://github.com/NixOS/nixpkgs/pull/103025
+base-commit: 0cc3500c5c2409a6043663e2123c628e0cb1970c
