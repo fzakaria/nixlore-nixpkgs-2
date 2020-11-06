@@ -1,43 +1,35 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] cockroachdb: workaround trimpath build failure
-Date: Fri, 06 Nov 2020 04:27:16 +0000
-Message-ID: <102986.patch.6949816a26f9@nixpkgs.nixlore.dev>
-In-Reply-To: <102986@nixpkgs.nixlore.dev>
-References: <102986@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] influxdb: 1.8.2 -> 1.8.3 [20.09]
+Date: Fri, 06 Nov 2020 04:29:21 +0000
+Message-ID: <102987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102986/commits/6949816a26f9058b6c54e521ff509b566da0a8cb
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102987
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/cockroachdb/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+(cherry picked from commit 26f82d4246fa212e340ea3baa18aaa89a119af5b)
 
-diff --git a/pkgs/servers/sql/cockroachdb/default.nix b/pkgs/servers/sql/cockroachdb/default.nix
-index 3418335d418f..fb127640535d 100644
---- a/pkgs/servers/sql/cockroachdb/default.nix
-+++ b/pkgs/servers/sql/cockroachdb/default.nix
-@@ -2,6 +2,7 @@
- , cmake, xz, which, autoconf
- , ncurses6, libedit, libunwind
- , installShellFiles
-+, removeReferencesTo, go
- }:
- 
- let
-@@ -53,6 +54,12 @@ buildGoPackage rec {
- 
-   outputs = [ "out" "man" ];
- 
-+  # fails with `GOFLAGS=-trimpath`
-+  allowGoReference = true;
-+  preFixup = ''
-+    find $out -type f -exec ${removeReferencesTo}/bin/remove-references-to -t ${go} '{}' +
-+  '';
-+
-   meta = with stdenv.lib; {
-     homepage    = "https://www.cockroachlabs.com";
-     description = "A scalable, survivable, strongly-consistent SQL database";
+###### Motivation for this change
+
+Addresses: #99790 -   CVE-2019-10329
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102987
+base-commit: cfab198c1665492a8d92fefe2ff938f214196ad0
