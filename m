@@ -1,18 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus: docs: make id's reproducible
-Date: Fri, 06 Nov 2020 17:12:14 +0000
-Message-ID: <102961.r525342266@nixpkgs.nixlore.dev>
-In-Reply-To: <102961@nixpkgs.nixlore.dev>
-References: <102961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mruby: 2.1.1 -> 2.1.2 [20.09]
+Date: Fri, 06 Nov 2020 17:13:24 +0000
+Message-ID: <102990.r525343140@nixpkgs.nixlore.dev>
+In-Reply-To: <102990@nixpkgs.nixlore.dev>
+References: <102990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102961#pullrequestreview-525342266
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102990#pullrequestreview-525343140
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Thank you soo much. I was just looking at this the other day and noticed the ids.
-Could you add a comment with links to the documentation on the flag?
+LGTM
+
+Result of nixpkgs-review pr 102990 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- mruby
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
