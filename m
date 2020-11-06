@@ -1,52 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.poetry: 1.1.1 -> 1.1.4
-Date: Fri, 06 Nov 2020 17:13:24 +0000
-Message-ID: <102994.r525343139@nixpkgs.nixlore.dev>
-In-Reply-To: <102994@nixpkgs.nixlore.dev>
-References: <102994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] libraw: 0.20.0 -> 0.20.2
+Date: Fri, 06 Nov 2020 17:13:49 +0000
+Message-ID: <102988.rc518889718@nixpkgs.nixlore.dev>
+In-Reply-To: <102988.rc518521286@nixpkgs.nixlore.dev>
+References: <102988@nixpkgs.nixlore.dev> <102988.rc518521286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102994#pullrequestreview-525343139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102988#discussion_r518889718
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libraw/default.nix b/pkgs/development/libraries/libraw/default.nix
+> @@ -1,25 +1,29 @@
+> [...]
+> +
+> +  meta = with stdenv.lib; {
+>      description = "Library for reading RAW files obtained from digital photo cameras (CRW/CR2, NEF, RAF, DNG, and others)";
+>      homepage = "https://www.libraw.org/";
+> -    license = stdenv.lib.licenses.gpl2Plus;
+> -    platforms = stdenv.lib.platforms.unix;
+> +    license = licenses.gpl2Plus;
+> +    platforms = platforms.unix;
 
-LGTM
-
-Result of nixpkgs-review pr 102994 [1](https://github.com/Mic92/nixpkgs-review)  30 packages built:
-
-- ansible-lint (python38Packages.ansible-lint)
-- cmake-language-server
-- lexicon
-- python37Packages.ansible-lint
-- python37Packages.aria2p
-- python37Packages.backoff
-- python37Packages.goobook
-- python37Packages.hypothesis-auto
-- python37Packages.myfitnesspal
-- python37Packages.perfplot
-- python37Packages.poetry
-- python37Packages.pyairvisual
-- python37Packages.pysnow
-- python37Packages.rich
-- python37Packages.tinydb
-- python37Packages.wled
-- python37Packages.xdg
-- python38Packages.aria2p
-- python38Packages.backoff
-- python38Packages.goobook
-- python38Packages.hypothesis-auto
-- python38Packages.myfitnesspal
-- python38Packages.perfplot
-- python38Packages.poetry
-- python38Packages.pyairvisual
-- python38Packages.pysnow
-- python38Packages.rich
-- python38Packages.tinydb
-- python38Packages.wled
-- python38Packages.xdg
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+this is a cherry-picked commit, should reflect the on one master
