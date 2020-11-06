@@ -1,37 +1,38 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] transmission: fix #98904
-Date: Fri, 06 Nov 2020 22:21:37 +0000
-Message-ID: <103043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] transmission: fix #98904
+Date: Fri, 06 Nov 2020 22:21:38 +0000
+Message-ID: <103043.patch.bf5d8e1a9946@nixpkgs.nixlore.dev>
+In-Reply-To: <103043@nixpkgs.nixlore.dev>
+References: <103043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103043/commits/bf5d8e1a9946ad2715c5f43d9e7b715a65f0f5d6
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix #98904
-
-###### Things done
-- [X] Add `/run` in `BindReadOnlyPaths`.
-  This is a proposal, more sensible alternatives could be:
-   - Adding only `/run/systemd` in `BindReadOnlyPaths`.
-   - Adding `/run` in `BindPaths`.
-- [X] Add `apparmor` rule `r /run/systemd/resolve/stub-resolv.conf`.
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103043
-base-commit: 5e6fec2d66a7031210ccaa2b372e37f3f746fb73
+ nixos/modules/services/torrent/transmission.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+index aeb58a7194f9..717c18d367f0 100644
+--- a/nixos/modules/services/torrent/transmission.nix
++++ b/nixos/modules/services/torrent/transmission.nix
+@@ -236,6 +236,7 @@ in
+           # an AppArmor profile is provided to get a confinement based upon paths and rights.
+           builtins.storeDir
+           "/etc"
++          "/run"
+           ] ++
+           optional (cfg.settings.script-torrent-done-enabled &&
+                     cfg.settings.script-torrent-done-filename != "")
+@@ -408,6 +409,7 @@ in
+           #r @{PROC}/@{pid}/environ,
+           r @{PROC}/@{pid}/mounts,
+           rwk /tmp/tr_session_id_*,
++          r /run/systemd/resolve/stub-resolv.conf,
+ 
+           r ${pkgs.openssl.out}/etc/**,
+           r ${config.systemd.services.transmission.environment.CURL_CA_BUNDLE},
