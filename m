@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CODEOWNERS: maintainers for `dockerTools`
-Date: Fri, 06 Nov 2020 09:19:54 +0000
-Message-ID: <102749.c722971841@nixpkgs.nixlore.dev>
-In-Reply-To: <102749@nixpkgs.nixlore.dev>
-References: <102749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.packagekit-qt: 1.0.1 -> 1.0.2
+Date: Fri, 06 Nov 2020 09:23:16 +0000
+Message-ID: <102700.c722973477@nixpkgs.nixlore.dev>
+In-Reply-To: <102700@nixpkgs.nixlore.dev>
+References: <102700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102749#issuecomment-722971841
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102700#issuecomment-722973477
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently no longer building Docker images with Nix, but i would be happy to open a PR if i work on this topic again.
+@SuperSandro2000 why do you run `nixpkgs-review` upon merged PRs ? :)
