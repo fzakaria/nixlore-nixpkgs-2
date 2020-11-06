@@ -1,17 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: download from mercurial repository to GitHub
-Date: Fri, 06 Nov 2020 03:19:43 +0000
-Message-ID: <102418.r524830919@nixpkgs.nixlore.dev>
-In-Reply-To: <102418@nixpkgs.nixlore.dev>
-References: <102418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Paperwork 2.0
+Date: Fri, 06 Nov 2020 06:49:26 +0000
+Message-ID: <102235.c722909058@nixpkgs.nixlore.dev>
+In-Reply-To: <102235@nixpkgs.nixlore.dev>
+References: <102235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102418#pullrequestreview-524830919
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102235#issuecomment-722909058
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
+No it's just surprisingly slow. All the waiting time is due to a tesseract child process.
