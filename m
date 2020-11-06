@@ -1,29 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octoprint: add marlingcodedocumentation
-Date: Fri, 06 Nov 2020 14:16:34 +0000
-Message-ID: <103004.rc518778626@nixpkgs.nixlore.dev>
-In-Reply-To: <103004.patch.1122d28e9f81@nixpkgs.nixlore.dev>
-References: <103004@nixpkgs.nixlore.dev> <103004.patch.1122d28e9f81@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkl: fix .pc file, add test
+Date: Fri, 06 Nov 2020 14:17:39 +0000
+Message-ID: <103005.rc518779247@nixpkgs.nixlore.dev>
+In-Reply-To: <103005.patch.b5d27eb87c99@nixpkgs.nixlore.dev>
+References: <103005@nixpkgs.nixlore.dev> <103005.patch.b5d27eb87c99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103004#discussion_r518778626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103005#discussion_r518779247
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
-> @@ -109,6 +109,25 @@ in {
+> diff --git a/pkgs/development/libraries/science/math/mkl/test/default.nix b/pkgs/development/libraries/science/math/mkl/test/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
->  
-> +  marlingcodedocumentation = buildPlugin rec {
-> +    pname = "MarlinGcodeDocumentation";
-> +    version = "0.11.0";
+> +    # Check regular Nix build.
+> +    gcc $(pkg-config --cflags --libs mkl-dynamic-ilp64-seq) test.c -o test
 > +
-> +    src = fetchFromGitHub {
-> +      owner = "costas-basdekis";
-> +      repo = "${pname}";
+> +    # Clear flags to ensure that we are purely relying on options
+> +    # provided by pkg-config.
+> +    NIX_CFLAGS_COMPILE="" \
+> +    NIX_LDFLAGS="" \
+> +      gcc $(pkg-config --cflags --libs mkl-dynamic-ilp64-seq) test.c -o test
 
 ```suggestion
-      repo = pname;
+    NIX_LDFLAGS="" \
+    gcc $(pkg-config --cflags --libs mkl-dynamic-ilp64-seq) test.c -o test
 ```
