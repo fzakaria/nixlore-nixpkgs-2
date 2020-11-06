@@ -1,17 +1,24 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libvorbis: 1.3.6 -> 1.3.7 [20.09]
-Date: Fri, 06 Nov 2020 08:55:41 +0000
-Message-ID: <102989.r524961444@nixpkgs.nixlore.dev>
-In-Reply-To: <102989@nixpkgs.nixlore.dev>
-References: <102989@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2020 08:58:24 +0000
+Message-ID: <102989.rc518608772@nixpkgs.nixlore.dev>
+In-Reply-To: <102989.rc518521715@nixpkgs.nixlore.dev>
+References: <102989@nixpkgs.nixlore.dev> <102989.rc518521715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102989#pullrequestreview-524961444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102989#discussion_r518608772
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libvorbis/default.nix b/pkgs/development/libraries/libvorbis/default.nix
+> @@ -1,28 +1,15 @@
+> -{ stdenv, fetchurl, libogg, pkgconfig, fetchpatch }:
+> +{ stdenv, fetchurl, libogg, pkgconfig }:
+>  
+>  stdenv.mkDerivation rec {
+> -  name = "libvorbis-1.3.6";
+> +  name = "libvorbis-1.3.7";
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Its a backport so better to minimize the changes.
