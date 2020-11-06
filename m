@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Doc -> Languages & Frameworks -> Rust: Update
-Date: Thu, 05 Nov 2020 14:10:59 +0000
-Message-ID: <95165.merged.1604585459@nixpkgs.nixlore.dev>
-In-Reply-To: <95165@nixpkgs.nixlore.dev>
-References: <95165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nar-serve: init at 0.3.0
+Date: Fri, 06 Nov 2020 15:29:38 +0000
+Message-ID: <95420.c723141657@nixpkgs.nixlore.dev>
+In-Reply-To: <95420@nixpkgs.nixlore.dev>
+References: <95420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95165
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95420#issuecomment-723141657
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de57e3b630bad2626fbd569825cd6fd0d53d524d.
+@ofborg test nar-serve
