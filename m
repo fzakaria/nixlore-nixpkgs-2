@@ -1,27 +1,20 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octoprint: add marlingcodedocumentation
-Date: Fri, 06 Nov 2020 19:48:17 +0000
-Message-ID: <103004.rc518968219@nixpkgs.nixlore.dev>
-In-Reply-To: <103004.rc518778626@nixpkgs.nixlore.dev>
-References: <103004@nixpkgs.nixlore.dev> <103004.rc518778626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-20.09] shadow: 4.8 -> 4.8.1
+Date: Fri, 06 Nov 2020 19:48:39 +0000
+Message-ID: <102992.c723267819@nixpkgs.nixlore.dev>
+In-Reply-To: <102992@nixpkgs.nixlore.dev>
+References: <102992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103004#discussion_r518968219
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102992#issuecomment-723267819
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
-> @@ -109,6 +109,25 @@ in {
-> [...]
->  
-> +  marlingcodedocumentation = buildPlugin rec {
-> +    pname = "MarlinGcodeDocumentation";
-> +    version = "0.11.0";
-> +
-> +    src = fetchFromGitHub {
-> +      owner = "costas-basdekis";
-> +      repo = "${pname}";
-
-Done, thanks!
+ah, you cloned from your fork:
+```
+git rebase --onto=upstream/staging-20.09 HEAD^
+git push .. .. --force
+```
+should work
