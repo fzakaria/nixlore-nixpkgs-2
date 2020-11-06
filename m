@@ -1,31 +1,31 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/54] apple_sdk.frameworks.IMServicePlugIN: Fix ld: framework not found GameKit
-Date: Fri, 06 Nov 2020 07:46:16 +0000
-Message-ID: <103002.patch.33338452cefe@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/54] apple_sdk.frameworks: Add OSLog
+Date: Fri, 06 Nov 2020 07:46:17 +0000
+Message-ID: <103002.patch.315ed8f8ea07@nixpkgs.nixlore.dev>
 In-Reply-To: <103002@nixpkgs.nixlore.dev>
 References: <103002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103002/commits/33338452cefeb8671011fc23a681fa2ae7b2eeb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103002/commits/315ed8f8ea07a3859733697e401b1539426c24d0
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/apple-sdk/frameworks.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/darwin/apple-sdk/frameworks.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-index cfe750817a8c..4d6c278acc34 100644
+index 4d6c278acc34..ebb936ee9cc7 100644
 --- a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
 +++ b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-@@ -63,7 +63,7 @@ with frameworks; with libs; {
-   GameplayKit             = [ SpriteKit ];
-   Hypervisor              = [];
-   ICADevices              = [ Carbon IOBluetooth ];
--  IMServicePlugIn         = [];
-+  IMServicePlugIn         = [ GameKit ];
-   IOBluetoothUI           = [ IOBluetooth ];
-   IOKit                   = [];
-   IOSurface               = [ IOKit xpc ];
+@@ -98,6 +98,8 @@ with frameworks; with libs; {
+   OpenAL                  = [];
+   OpenCL                  = [ IOSurface OpenGL ];
+   OpenGL                  = [];
++  # Available with SDK 10.15
++  OSLog                   = [];
+   PCSC                    = [ CoreData ];
+   Photos                  = [ CoreImage CoreMedia CoreVideo ];
+   PhotosUI                = [ AppKit Photos ];
