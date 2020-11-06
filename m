@@ -1,30 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libngspice: 31 -> 33
-Date: Fri, 06 Nov 2020 18:11:37 +0000
-Message-ID: <102607.c723224548@nixpkgs.nixlore.dev>
-In-Reply-To: <102607@nixpkgs.nixlore.dev>
-References: <102607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11.persistenced: fix build on master
+Date: Fri, 06 Nov 2020 18:12:12 +0000
+Message-ID: <102963.r525384468@nixpkgs.nixlore.dev>
+In-Reply-To: <102963@nixpkgs.nixlore.dev>
+References: <102963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102607#issuecomment-723224548
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102963#pullrequestreview-525384468
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102607` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
 
-  4 packages marked as broken and skipped:
+This can be done without `git rebase -i` by doing:
+```
+git reset HEAD~1                    # move fix-up commits into unstaged
+git add -- pkgs/                    # move changes into staged
+git commit --amend --no-edit        # add changes to previous commit
+git push ... ... --force            # modify current PR branch
+```
 
-- kicad-small
-- kicad-unstable-small
-- python37Packages.kicad
-- python38Packages.kicad
-
-  5 packages built:
-
-- libngspice
-- python37Packages.pyspice
-- python37Packages.skidl
-- python38Packages.pyspice
-- python38Packages.skidl
+However, `git rebase -i` is a more powerful alternative, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
