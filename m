@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postfix: Replaced config key by recommendation and introduced usage of system trust store
-Date: Thu, 05 Nov 2020 07:38:07 +0000
-Message-ID: <90115.c722201009@nixpkgs.nixlore.dev>
-In-Reply-To: <90115@nixpkgs.nixlore.dev>
-References: <90115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-c-common: 0.3.11 -> 0.4.42
+Date: Fri, 06 Nov 2020 15:28:57 +0000
+Message-ID: <90300.c723141309@nixpkgs.nixlore.dev>
+In-Reply-To: <90300@nixpkgs.nixlore.dev>
+References: <90300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90115#issuecomment-722201009
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90300#issuecomment-723141309
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ajs124 there is already a PR open to fix that: https://github.com/NixOS/nixpkgs/pull/94484
+There are much newer releases; closing so that the bot will open a new PR on the new version.
