@@ -1,22 +1,35 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rust-analyzer build fails on latest master
-Date: Fri, 06 Nov 2020 16:19:58 +0000
-Message-ID: <103009.c723168066@nixpkgs.nixlore.dev>
-In-Reply-To: <103009@nixpkgs.nixlore.dev>
-References: <103009@nixpkgs.nixlore.dev>
+Subject: Postgresql dbgsym version
+Date: Fri, 06 Nov 2020 16:25:20 +0000
+Message-ID: <103024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103009#issuecomment-723168066
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103024
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rust 1.47.0 moved sources of libraries (liballoc, libstd, etc) to a separated directory `library` https://github.com/rust-lang/rust/tree/1.47.0/library
-And our `rustPlatform.rustcSrc` still extract `src` directory which contains only sources of rustc itself.
+It would be great to be able to obtain a version of postgres including debug symbols.
+(For people actually getting segfaults to properly report a backtrace for example. I know it doesn't seem like there are many bugs in postgres, but I'm actually running into on on version 13)
 
-But `rust-analyzer` and other analyzing tools like `rls` and `racer` currently use `rustPlatform.rustcSrc` for sources of libraries.
-I'm not sure if we should make `rustPlatform.rustcSrc` to extract `library` directory of the rustc tarball, cause it will be inconsistent with the attribute name `rustcSrc`.
-Should be introduce something like `rustPlatform.rustLibSrc` for this usage?
+It's a matter of passing the flags `--enable-debug` when building from source.
+so It seems that it should be another configure flag to add here https://github.com/NixOS/nixpkgs/blob/nixos-20.09/pkgs/servers/sql/postgresql/default.nix#L51.
+However I'm not sure what's the best way to go about it, since each version should have a dbgsym version associated.
 
-EDIT: I think the name `rustLibSrc` is better than `rustcLibSrc`.
+perhaps just like version is inherited for every single package, add a `dbgsym` attribute that would be defined in each package and add a new dbgsym version of each package?
+So far it seems to be what makes the most sense to me. I'm curious to have your opinion when you have a moment.
+
+@ocharles @thoughtpolice @danbst @globin @marsam 
+
+Let me know if I'm missing anything.
+
+* homepage URL: postgresql.org/
+
+
+PS: completely unrelated, but it seems there is a typo here
+https://github.com/NixOS/nixpkgs/blob/nixos-20.09/pkgs/servers/sql/postgresql/default.nix#L12
+postgreql -> postgresql
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/103024
