@@ -1,25 +1,19 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pass-secret-service: init at unstable-2020-04-12
-Date: Fri, 06 Nov 2020 08:29:14 +0000
-Message-ID: <102764.rc518593583@nixpkgs.nixlore.dev>
-In-Reply-To: <102764.rc517657215@nixpkgs.nixlore.dev>
-References: <102764@nixpkgs.nixlore.dev> <102764.rc517657215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mruby: 2.1.1 -> 2.1.2 [20.09]
+Date: Fri, 06 Nov 2020 08:48:30 +0000
+Message-ID: <102990.c722956964@nixpkgs.nixlore.dev>
+In-Reply-To: <102990@nixpkgs.nixlore.dev>
+References: <102990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102764#discussion_r518593583
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102990#issuecomment-722956964
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pass-secret-service/default.nix b/pkgs/applications/misc/pass-secret-service/default.nix
-> @@ -0,0 +1,37 @@
-> +{ stdenv, fetchFromGitHub, python3 }:
-> +
-> +with stdenv.lib;
-> +with python3.pkgs;
-> +
-> +buildPythonApplication rec {
-> +  pname = "pass_secret_service";
+Result of `nixpkgs-review pr 102990` [1](https://github.com/Mic92/nixpkgs-review)
 
-Ok, I'll make that change! :+1:
+  1 package built:
+
+- mruby
