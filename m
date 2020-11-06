@@ -1,19 +1,19 @@
-From: "scalavision" <scalavision@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pylance: init at 220.11.0
-Date: Fri, 06 Nov 2020 16:28:42 +0000
-Message-ID: <103025.c723172449@nixpkgs.nixlore.dev>
-In-Reply-To: <103025@nixpkgs.nixlore.dev>
-References: <103025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.50.1 -> 1.51.0
+Date: Fri, 06 Nov 2020 16:38:46 +0000
+Message-ID: <103012.r525316311@nixpkgs.nixlore.dev>
+In-Reply-To: <103012@nixpkgs.nixlore.dev>
+References: <103012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103025#issuecomment-723172449
-X-GitHub-Login: scalavision
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103012#pullrequestreview-525316311
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't find an easy way of testing this package, basically I added it to my global `configuration.nix` and built the system pointing vscode's nixpkgs to this branch. Basically using this hack:
+Approved.
 
-* https://discourse.nixos.org/t/vscode-extensions-setup/1801/2
+Works for me on NixOS
 
-Running `vscode`, the plugin seems to be picked up and everything seems magically to work :-)
+Reviewed-by: Synthetica9 <Synthetica9@users.noreply.github.com>
