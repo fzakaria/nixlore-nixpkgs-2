@@ -1,15 +1,15 @@
 From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: avahi-0.7: 1 advisory [9.1]
-Date: Fri, 06 Nov 2020 20:25:23 +0000
-Message-ID: <99734.c723283928@nixpkgs.nixlore.dev>
-In-Reply-To: <99734@nixpkgs.nixlore.dev>
-References: <99734@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: libraw-0.20.0: 1 advisory [5.5]
+Date: Fri, 06 Nov 2020 21:07:52 +0000
+Message-ID: <99802.c723300123@nixpkgs.nixlore.dev>
+In-Reply-To: <99802@nixpkgs.nixlore.dev>
+References: <99802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99734#issuecomment-723283928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99802#issuecomment-723300123
 X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problemo <3
+merged.
