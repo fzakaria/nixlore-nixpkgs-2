@@ -1,15 +1,15 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pari: 2.11.4 -> 2.13.0
-Date: Fri, 06 Nov 2020 03:55:27 +0000
-Message-ID: <102699.c722796856@nixpkgs.nixlore.dev>
-In-Reply-To: <102699@nixpkgs.nixlore.dev>
-References: <102699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_1_15: 1.15.3 -> 1.15.4, go_1_14: 1.14.10 -> 1.14.11
+Date: Fri, 06 Nov 2020 03:55:34 +0000
+Message-ID: <102971.merged.1604634934@nixpkgs.nixlore.dev>
+In-Reply-To: <102971@nixpkgs.nixlore.dev>
+References: <102971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102699#issuecomment-722796856
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102971
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current patches are applied to the SageMath (CyPari2) side.
+Merged into master as d1febbeb1bfc6a0b2a7be5112e2c1f255a07cb15.
