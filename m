@@ -1,19 +1,17 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capitaine-cursors: fix build with inkscape => 1.0
-Date: Thu, 05 Nov 2020 23:28:58 +0000
-Message-ID: <102526.r524752517@nixpkgs.nixlore.dev>
-In-Reply-To: <102526@nixpkgs.nixlore.dev>
-References: <102526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Paperwork 2.0
+Date: Fri, 06 Nov 2020 00:20:47 +0000
+Message-ID: <102235.c722721983@nixpkgs.nixlore.dev>
+In-Reply-To: <102235@nixpkgs.nixlore.dev>
+References: <102235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102526#pullrequestreview-524752517
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102235#issuecomment-722721983
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Scanning looks buggy, I still have to investigate.
 
-Works fine.
-
-Reviewed-by: eadwu <eadwu@users.noreply.github.com>
+Is this also still the case?
