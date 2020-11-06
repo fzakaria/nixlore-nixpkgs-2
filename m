@@ -1,30 +1,34 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] minio: drop redundant trimpath flag
-Date: Fri, 06 Nov 2020 04:27:13 +0000
-Message-ID: <102986.patch.003766e8d03d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] direnv: workaround hardcoded GOFLAGS
+Date: Fri, 06 Nov 2020 04:27:14 +0000
+Message-ID: <102986.patch.05a731d614b0@nixpkgs.nixlore.dev>
 In-Reply-To: <102986@nixpkgs.nixlore.dev>
 References: <102986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102986/commits/003766e8d03db5880b7bf8b0450b9c962057d62f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102986/commits/05a731d614b0965860205dd303e2016507bb82c6
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/minio/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/tools/misc/direnv/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index 4a14dca660b3..c333450aace7 100644
---- a/pkgs/servers/minio/default.nix
-+++ b/pkgs/servers/minio/default.nix
-@@ -29,7 +29,6 @@ buildGoModule rec {
+diff --git a/pkgs/tools/misc/direnv/default.nix b/pkgs/tools/misc/direnv/default.nix
+index f0c7aefc69ab..a659c576d8fb 100644
+--- a/pkgs/tools/misc/direnv/default.nix
++++ b/pkgs/tools/misc/direnv/default.nix
+@@ -18,6 +18,11 @@ buildGoModule rec {
+     stdenv.lib.optionalString (!stdenv.hostPlatform.isWindows)
+     "${bash}/bin/bash";
  
-   buildFlagsArray = [
-     "-tags=kqueue"
--    "-trimpath"
-   ];
- 
-   passthru.tests.minio = nixosTests.minio;
++  # fix hardcoded GOFLAGS in makefile. remove once https://github.com/direnv/direnv/issues/718 is closed.
++  postPatch = ''
++    substituteInPlace GNUmakefile --replace "export GOFLAGS=-mod=vendor" ""
++  '';
++
+   # replace the build phase to use the GNUMakefile instead
+   buildPhase = ''
+     make BASH_PATH=$BASH_PATH
