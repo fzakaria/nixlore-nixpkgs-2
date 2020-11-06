@@ -1,35 +1,36 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.asn1-combinators:_0.2.3_=E2=86=92_0.2?= =?utf-8?q?.4?=
-Date: Fri, 06 Nov 2020 12:34:32 +0000
-Message-ID: <103015@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_ocamlPackages.asn1-combinators:_0.2.3_=E2=86=92_0.2?= =?utf-8?q?.4?=
+Date: Fri, 06 Nov 2020 12:34:33 +0000
+Message-ID: <103015.patch.3501fd23be58@nixpkgs.nixlore.dev>
+In-Reply-To: <103015@nixpkgs.nixlore.dev>
+References: <103015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103015/commits/3501fd23be58ebb9594b508ca9fbafe0dc664923
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[OCaml 4.12 support](https://github.com/mirleft/ocaml-asn1-combinators/releases/tag/v0.2.4)
-
-cc @vbgl
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103015
-base-commit: da04a8e39741bbf336344b75b9842f2a7dc76ac1
+ pkgs/development/ocaml-modules/asn1-combinators/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/asn1-combinators/default.nix b/pkgs/development/ocaml-modules/asn1-combinators/default.nix
+index 556c749011fa..ed314bde06fb 100644
+--- a/pkgs/development/ocaml-modules/asn1-combinators/default.nix
++++ b/pkgs/development/ocaml-modules/asn1-combinators/default.nix
+@@ -6,11 +6,11 @@ buildDunePackage rec {
+   minimumOCamlVersion = "4.05";
+ 
+   pname = "asn1-combinators";
+-  version = "0.2.3";
++  version = "0.2.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/mirleft/ocaml-asn1-combinators/releases/download/v${version}/asn1-combinators-v${version}.tbz";
+-    sha256 = "1z73hc17f5m2i4bfxw0g94fsri67f8vha812mm8klz4ggs8y7d6r";
++    sha256 = "09rn5wwqhwg7x51b9ycl15s7007hgha6lwaz2bpw85fr70jq3i9r";
+   };
+ 
+   propagatedBuildInputs = [ cstruct zarith bigarray-compat stdlib-shims ptime ];
