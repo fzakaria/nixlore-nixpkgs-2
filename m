@@ -1,19 +1,26 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.50.1 -> 1.51.0
-Date: Fri, 06 Nov 2020 16:38:46 +0000
-Message-ID: <103012.r525316311@nixpkgs.nixlore.dev>
-In-Reply-To: <103012@nixpkgs.nixlore.dev>
-References: <103012@nixpkgs.nixlore.dev>
+Subject: vdirsyncer: why is there a default plus a stable?
+Date: Fri, 06 Nov 2020 16:42:03 +0000
+Message-ID: <103026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103012#pullrequestreview-525316311
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103026
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Describe the bug**
 
-Works for me on NixOS
+Currently, there is a [default](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/vdirsyncer/default.nix), which points to an upstream commit from 2018, and a [stable](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/vdirsyncer/stable.nix), which points to the latest release, from 2020-07-09.
 
-Reviewed-by: Synthetica9 <Synthetica9@users.noreply.github.com>
+Why not have only default, pointing to the release?
+I can do a PR, if wanted.
+
+**Notify maintainers**
+
+Pinging the maintainer and the people that made the last few commits:
+@loewenheim @DamienCassou @marsam @doronbehar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/103026
