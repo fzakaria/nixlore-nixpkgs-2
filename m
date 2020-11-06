@@ -1,15 +1,18 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maxima: 5.42.2 -> 5.44.0
-Date: Fri, 06 Nov 2020 20:13:56 +0000
-Message-ID: <102861.c723279362@nixpkgs.nixlore.dev>
-In-Reply-To: <102861@nixpkgs.nixlore.dev>
-References: <102861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kent: add to all-packages.nix
+Date: Fri, 06 Nov 2020 20:14:46 +0000
+Message-ID: <103036.c723279710@nixpkgs.nixlore.dev>
+In-Reply-To: <103036@nixpkgs.nixlore.dev>
+References: <103036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102861#issuecomment-723279362
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103036#issuecomment-723279710
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sage has unfortunately been broken on master for a while (context: https://github.com/NixOS/nixpkgs/pull/70474#issuecomment-591714839, https://github.com/NixOS/nixpkgs/pull/70474#issuecomment-712666618). @omasanori is currently working on fixing it up, so they have probably taken the implications on sage into account.
+Result of `nixpkgs-review pr 103036` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+- kent
