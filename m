@@ -1,37 +1,30 @@
-From: "Joe Hermaszewski" <git@monoid.al>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/28] haskell: whitespace fixes
-Date: Fri, 06 Nov 2020 21:07:36 +0000
-Message-ID: <103038.patch.407bb3ba3fa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/28] haskellPackages.quickcheck-instances: no longer needs doJailbreak in ghc-8.8.
+Date: Fri, 06 Nov 2020 21:07:37 +0000
+Message-ID: <103038.patch.01a403fb717f@nixpkgs.nixlore.dev>
 In-Reply-To: <103038@nixpkgs.nixlore.dev>
 References: <103038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103038/commits/407bb3ba3fa6a0e4313007e3d3eac768ff550c02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103038/commits/01a403fb717f55ff3db000d02f4b555a2da6a696
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/lib.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
-index 192a531e5d14..4d0954a5d7af 100644
---- a/pkgs/development/haskell-modules/lib.nix
-+++ b/pkgs/development/haskell-modules/lib.nix
-@@ -86,11 +86,11 @@ rec {
-      future.
- 
-      Instead of jailbreaking, you can patch the cabal file.
--     
-+
-      Note that jailbreaking at this time, doesn't lift bounds on
--     conditional branches. 
-+     conditional branches.
-      https://github.com/peti/jailbreak-cabal/issues/7 has further details.
--     
-+
-    */
-   doJailbreak = drv: overrideCabal drv (drv: { jailbreak = true; });
- 
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+index 220a8e5c207a..d0a070a72e15 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-8.8.x.nix
+@@ -69,7 +69,6 @@ self: super: {
+   integer-logarithms = doJailbreak super.integer-logarithms;
+   lucid = doJailbreak super.lucid;
+   parallel = doJailbreak super.parallel;
+-  quickcheck-instances = doJailbreak super.quickcheck-instances;
+   setlocale = doJailbreak super.setlocale;
+   split = doJailbreak super.split;
+   system-fileio = doJailbreak super.system-fileio;
