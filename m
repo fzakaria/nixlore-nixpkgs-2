@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soil: fix dead url, enable on darwin
-Date: Fri, 06 Nov 2020 10:32:06 +0000
-Message-ID: <101042.c723006035@nixpkgs.nixlore.dev>
-In-Reply-To: <101042@nixpkgs.nixlore.dev>
-References: <101042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiv: init at 1.1.0
+Date: Fri, 06 Nov 2020 11:16:59 +0000
+Message-ID: <100585.c723026107@nixpkgs.nixlore.dev>
+In-Reply-To: <100585@nixpkgs.nixlore.dev>
+References: <100585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101042#issuecomment-723006035
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100585#issuecomment-723026107
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build soil
+Thank you too, @roberth!
