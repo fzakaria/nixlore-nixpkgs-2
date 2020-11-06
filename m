@@ -1,38 +1,29 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-hardened: Do not block channel
-Date: Fri, 06 Nov 2020 01:35:09 +0000
-Message-ID: <102977.patch.0f0af1dbd49c@nixpkgs.nixlore.dev>
-In-Reply-To: <102977@nixpkgs.nixlore.dev>
-References: <102977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.brotli: fix patch
+Date: Fri, 06 Nov 2020 01:36:05 +0000
+Message-ID: <102967.rc518472558@nixpkgs.nixlore.dev>
+In-Reply-To: <102967.rc518403892@nixpkgs.nixlore.dev>
+References: <102967@nixpkgs.nixlore.dev> <102967.rc518403892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102977/commits/0f0af1dbd49c4637e8d40efa237e3b0de5206294
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102967#discussion_r518472558
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/release-combined.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/tools/compression/brotli/default.nix b/pkgs/tools/compression/brotli/default.nix
+> @@ -15,11 +15,12 @@ stdenv.mkDerivation rec {
+> [...]
+> -    sha256 = "1bghbdvj24jrvb0sqfdif9vwg7wx6pn8dvl6flkrcjkhpj0gi0jg";
+> -  });
+> +  patches = stdenv.lib.optional staticOnly ./static.patch;
+> +  #(fetchpatch {
+> +  #  # from https://github.com/google/brotli/pull/655
+> +  #  url = "https://github.com/google/brotli/commit/7289e5a378ba13801996a84d89d8fe95c3fc4c11.patch";
+> +  #  sha256 = "1bghbdvj24jrvb0sqfdif9vwg7wx6pn8dvl6flkrcjkhpj0gi0jg";
+> +  #});
 
-diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
-index 945ba90e3454..384ae5765b8c 100644
---- a/nixos/release-combined.nix
-+++ b/nixos/release-combined.nix
-@@ -71,7 +71,6 @@ in rec {
-         (onFullSupported "nixos.tests.fontconfig-default-fonts")
-         (onFullSupported "nixos.tests.gnome3")
-         (onFullSupported "nixos.tests.gnome3-xorg")
--        (onFullSupported "nixos.tests.hardened")
-         (onSystems ["x86_64-linux"] "nixos.tests.hibernate")
-         (onFullSupported "nixos.tests.i3wm")
-         (onSystems ["x86_64-linux"] "nixos.tests.installer.btrfsSimple")
-@@ -93,7 +92,6 @@ in rec {
-         (onFullSupported "nixos.tests.keymap.dvp")
-         (onFullSupported "nixos.tests.keymap.neo")
-         (onFullSupported "nixos.tests.keymap.qwertz")
--        (onFullSupported "nixos.tests.latestKernel.hardened")
-         (onFullSupported "nixos.tests.latestKernel.login")
-         (onFullSupported "nixos.tests.lightdm")
-         (onFullSupported "nixos.tests.login")
+> Btw didn't meant to keep it as a comment, I can remove it
+
+You generally don't comment out things that don't work in git. You can fix it, remove it or comment it our with a comment why it is commented and a TODO.
