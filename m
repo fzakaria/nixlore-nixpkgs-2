@@ -1,33 +1,33 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wally-cli: enable on darwin
-Date: Fri, 06 Nov 2020 05:18:56 +0000
-Message-ID: <102993.patch.b79b4c0eb099@nixpkgs.nixlore.dev>
-In-Reply-To: <102993@nixpkgs.nixlore.dev>
-References: <102993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.poetry: 1.1.1 -> 1.1.4
+Date: Fri, 06 Nov 2020 05:26:03 +0000
+Message-ID: <102994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102993/commits/b79b4c0eb09932669a731410bb1df773cd03336e
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102994
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/wally-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/wally-cli/default.nix b/pkgs/development/tools/wally-cli/default.nix
-index d9abe6163a26..ffa666468595 100644
---- a/pkgs/development/tools/wally-cli/default.nix
-+++ b/pkgs/development/tools/wally-cli/default.nix
-@@ -27,8 +27,8 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "A tool to flash firmware to mechanical keyboards";
-     homepage = "https://ergodox-ez.com/pages/wally-planck";
--    platforms = platforms.linux;
-+    platforms = with platforms; linux ++ darwin;
-     license = licenses.mit;
--    maintainers = [ maintainers.spacekookie ];
-+    maintainers = with maintainers; [ spacekookie r-burns ];
-   };
- }
+Package upgrade.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102994
+base-commit: 7eb64f7603d7f97c03e02375a9f4c15602539812
