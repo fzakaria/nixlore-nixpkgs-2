@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3: 4.18.2 -> 4.18.3
-Date: Fri, 06 Nov 2020 18:52:58 +0000
-Message-ID: <102615.c723243504@nixpkgs.nixlore.dev>
-In-Reply-To: <102615@nixpkgs.nixlore.dev>
-References: <102615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melmatcheq.lv2: init at 0.1
+Date: Fri, 06 Nov 2020 18:54:52 +0000
+Message-ID: <102743.rc518942854@nixpkgs.nixlore.dev>
+In-Reply-To: <102743.rc517443666@nixpkgs.nixlore.dev>
+References: <102743@nixpkgs.nixlore.dev> <102743.rc517443666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102615#issuecomment-723243504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102743#discussion_r518942854
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we just mark i3 broken on darwin to reduce random build failures in future PRs?
+> diff --git a/pkgs/applications/audio/melmatcheq.lv2/default.nix b/pkgs/applications/audio/melmatcheq.lv2/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  ];
+> +
+> +  installFlags = [ "INSTALL_DIR=$(out)/lib/lv2" ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/brummer10/MelMatchEQ.lv2";
+> +    description = "a profiling EQ using a 26 step Mel Frequency Band";
+> +    maintainers = [ maintainers.magnetophon ];
+
+If there are two in the future you don't need to change it.
