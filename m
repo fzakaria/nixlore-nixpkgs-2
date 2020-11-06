@@ -1,27 +1,31 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldc: 1.20.1 -> 1.24.0
-Date: Fri, 06 Nov 2020 15:54:25 +0000
-Message-ID: <102964.rc518842138@nixpkgs.nixlore.dev>
-In-Reply-To: <102964.rc518835770@nixpkgs.nixlore.dev>
-References: <102964@nixpkgs.nixlore.dev> <102964.rc518835770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.vulkan: add 32 bit platforms to unsupported-platforms
+Date: Fri, 06 Nov 2020 15:57:17 +0000
+Message-ID: <103020.c723156129@nixpkgs.nixlore.dev>
+In-Reply-To: <103020@nixpkgs.nixlore.dev>
+References: <103020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102964#discussion_r518842138
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103020#issuecomment-723156129
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ldc/generic.nix b/pkgs/development/compilers/ldc/generic.nix
-> @@ -56,16 +56,14 @@ stdenv.mkDerivation rec {
-> [...]
->    nativeBuildInputs = [
-> -    cmake ninja makeWrapper unzip ldcBootstrap lit lit.python
-> +    cmake ldcBootstrap lit lit.python llvm_11 makeWrapper ninja unzip
->    ]
->    ++ stdenv.lib.optionals stdenv.hostPlatform.isDarwin [
->      darwin.apple_sdk.frameworks.Foundation
->      # https://github.com/NixOS/nixpkgs/issues/57120
->      # https://github.com/NixOS/nixpkgs/pull/59197#issuecomment-481972515
+Yeah, that was my thinking
 
-Don't think so, those are build dependencies and I didn't saw dependency changes on the release notes of LDC.
+On Fri, Nov 6, 2020, 11:27 PM Sandro <notifications@github.com> wrote:
+
+> This isn't an exhaustive list of 32 bit platforms, would that be worth
+> spelling out?
+>
+> All others don't have the full list of all 32 bit platforms either.
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/103020#issuecomment-723139937>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAGRJXC4YPYCVYSK5CZFZBTSOQITLANCNFSM4TMYRSFA>
+> .
+>
