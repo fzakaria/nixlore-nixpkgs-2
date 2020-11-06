@@ -1,27 +1,19 @@
-From: "lionello" <lionello@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldc: 1.20.1 -> 1.24.0
-Date: Fri, 06 Nov 2020 16:17:16 +0000
-Message-ID: <102964.rc518856005@nixpkgs.nixlore.dev>
-In-Reply-To: <102964.rc518835770@nixpkgs.nixlore.dev>
-References: <102964@nixpkgs.nixlore.dev> <102964.rc518835770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Move some qt5 style packages to qt5-packages.nix
+Date: Fri, 06 Nov 2020 16:18:15 +0000
+Message-ID: <102594.c723167146@nixpkgs.nixlore.dev>
+In-Reply-To: <102594@nixpkgs.nixlore.dev>
+References: <102594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102964#discussion_r518856005
-X-GitHub-Login: lionello
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102594#issuecomment-723167146
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ldc/generic.nix b/pkgs/development/compilers/ldc/generic.nix
-> @@ -56,16 +56,14 @@ stdenv.mkDerivation rec {
-> [...]
->    nativeBuildInputs = [
-> -    cmake ninja makeWrapper unzip ldcBootstrap lit lit.python
-> +    cmake ldcBootstrap lit lit.python llvm_11 makeWrapper ninja unzip
->    ]
->    ++ stdenv.lib.optionals stdenv.hostPlatform.isDarwin [
->      darwin.apple_sdk.frameworks.Foundation
->      # https://github.com/NixOS/nixpkgs/issues/57120
->      # https://github.com/NixOS/nixpkgs/pull/59197#issuecomment-481972515
+The command to build a system with this PR is:
 
-Those were comments for `llvm_5` so now that `llvm_5` got removed, I think we can remove the comments as well.
+```sh
+sudo nixos-rebuild switch -I nixpkgs=https://github.com/doronbehar/nixpkgs/archive/f54a8fb491a3f7914d24e1f605218f8081de7bfb.tar.gz
+```
