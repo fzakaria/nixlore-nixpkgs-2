@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.cryptokit:_1.14_=E2=86=92_1.16.1?=
-Date: Fri, 06 Nov 2020 09:09:40 +0000
-Message-ID: <102369.c722966814@nixpkgs.nixlore.dev>
-In-Reply-To: <102369@nixpkgs.nixlore.dev>
-References: <102369@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue for Qt/KDE issues on 20.09
+Date: Fri, 06 Nov 2020 09:14:10 +0000
+Message-ID: <102340.c722968937@nixpkgs.nixlore.dev>
+In-Reply-To: <102340@nixpkgs.nixlore.dev>
+References: <102340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102369#issuecomment-722966814
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102340#issuecomment-722968937
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, otherwise it would be broken by the update…
+I am currently working in PR #102840 to migrate most applications pinpointed to 5.14 to 5.15 (using libsForQt5, to follow future "current" versions).
