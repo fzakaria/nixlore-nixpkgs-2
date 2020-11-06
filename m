@@ -1,23 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-image-utils: init at 2012-08-08
-Date: Fri, 06 Nov 2020 01:32:54 +0000
-Message-ID: <102959.rc518471652@nixpkgs.nixlore.dev>
-In-Reply-To: <102959.patch.51ebd6183e0d@nixpkgs.nixlore.dev>
-References: <102959@nixpkgs.nixlore.dev> <102959.patch.51ebd6183e0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux-hardened: Do not block channel
+Date: Fri, 06 Nov 2020 01:35:08 +0000
+Message-ID: <102977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102959#discussion_r518471652
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102977
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/android-image-utils/default.nix b/pkgs/development/mobile/android-image-utils/default.nix
-> @@ -0,0 +1,26 @@
-> +{ stdenv, fetchFromGitHub, autoreconfHook, zlib }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "android-image-utils";
-> +  version = "2012-08-08";
+###### Motivation for this change
+#102974
+Do not block channel when the hardened kernels do not apply, we have had multiple issues recently.
 
-This package is really old and the last commit is 8 years old. Also it probably needs updates for newer Android versions past 4.4. Is there any good reason why it still should be added to nixpkgs?
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102977
+base-commit: 11fc05583669cf3cb8c99dc6cb6f6ca7d93fa01d
