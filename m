@@ -1,10 +1,12 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-20.09] shadow: 4.8 -> 4.8.1
-Date: Fri, 06 Nov 2020 05:16:12 +0000
-Message-ID: <102992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shadow: 4.8 -> 4.8.1
+Date: Fri, 06 Nov 2020 05:16:13 +0000
+Message-ID: <102992.patch.ad287284cabb@nixpkgs.nixlore.dev>
+In-Reply-To: <102992@nixpkgs.nixlore.dev>
+References: <102992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102992/commits/ad287284cabb6190a8b82798a2d4ccc78a393f77
 X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 https://nvd.nist.gov/vuln/detail/CVE-2019-19882
 (cherry picked from commit 17d4902614c6e097f208be0f7cff8bc5a4af23e1)
-
-###### Motivation for this change
-
-Addresses: #88398 - CVE-2019-19882
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102992
-base-commit: 29e9aa276fa60049d103cecdf7de1ba858c3bc69
+ pkgs/os-specific/linux/shadow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/shadow/default.nix b/pkgs/os-specific/linux/shadow/default.nix
+index fbcecf05f188..7399ac90586c 100644
+--- a/pkgs/os-specific/linux/shadow/default.nix
++++ b/pkgs/os-specific/linux/shadow/default.nix
+@@ -19,13 +19,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "shadow";
+-  version = "4.8";
++  version = "4.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "shadow-maint";
+     repo = "shadow";
+     rev = version;
+-    sha256 = "05a636dqxip09l5jjrrs30lvwq6xkhjrdgjbbj3bg6b6z7hc67qk";
++    sha256 = "13407r6qwss00504qy740jghb2dzd561la7dhp47rg8w3g8jarpn";
+   };
+ 
+   buildInputs = stdenv.lib.optional (pam != null && stdenv.isLinux) pam;
