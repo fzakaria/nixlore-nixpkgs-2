@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] photoflare: init at 1.6.5
-Date: Fri, 06 Nov 2020 00:23:09 +0000
-Message-ID: <99394.c722722966@nixpkgs.nixlore.dev>
-In-Reply-To: <99394@nixpkgs.nixlore.dev>
-References: <99394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-appservice-discord: patch to use new API endpoint
+Date: Fri, 06 Nov 2020 00:31:53 +0000
+Message-ID: <99298.c722726516@nixpkgs.nixlore.dev>
+In-Reply-To: <99298@nixpkgs.nixlore.dev>
+References: <99298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99394#issuecomment-722722966
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99298#issuecomment-722726516
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please resolve the merge conflict by rebasing and use `git rebase -i` to reorder the maintainer addition before the package addition.
+Obsoleted by https://github.com/NixOS/nixpkgs/pull/102973.
