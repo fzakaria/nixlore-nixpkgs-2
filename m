@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Paperwork 2.0
-Date: Fri, 06 Nov 2020 06:49:26 +0000
-Message-ID: <102235.c722909058@nixpkgs.nixlore.dev>
-In-Reply-To: <102235@nixpkgs.nixlore.dev>
-References: <102235@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.cryptokit:_1.14_=E2=86=92_1.16.1?=
+Date: Fri, 06 Nov 2020 09:04:38 +0000
+Message-ID: <102369.c722964462@nixpkgs.nixlore.dev>
+In-Reply-To: <102369@nixpkgs.nixlore.dev>
+References: <102369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102235#issuecomment-722909058
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102369#issuecomment-722964462
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No it's just surprisingly slow. All the waiting time is due to a tesseract child process.
+@vbgl Are you sure you want to remove email_message as well?
