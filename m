@@ -1,32 +1,33 @@
-From: "lionello" <lionello@users.noreply.github.com>
+From: "MajesticMullet" <MajesticMullet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldc: 1.20.1 -> 1.24.0
-Date: Fri, 06 Nov 2020 06:23:16 +0000
-Message-ID: <102964.c722888153@nixpkgs.nixlore.dev>
-In-Reply-To: <102964@nixpkgs.nixlore.dev>
-References: <102964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.swagger-ui-py: init at 0.3.0
+Date: Fri, 06 Nov 2020 06:24:32 +0000
+Message-ID: <102996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102964#issuecomment-722888153
-X-GitHub-Login: lionello
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102996
+X-GitHub-Login: MajesticMullet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails here on Darwin for me: 
-```
-llvm-config: unknown component name: windowsmanifest
-CMake Error at cmake/Modules/FindLLVM.cmake:50 (message):
-  Failed to execute llvm-config
-  ('/nix/store/9g4chijh9255y65vf3nsgg9258knli58-llvm-5.0.2/bin/llvm-config',
-  result code: '1)'
-Call Stack (most recent call first):
-  cmake/Modules/FindLLVM.cmake:97 (_LLVM_FAIL)
-  cmake/Modules/FindLLVM.cmake:122 (llvm_set_libs)
-  CMakeLists.txt:34 (find_package)
+###### Motivation for this change
 
+Adding swagger-ui-py package.
 
--- Configuring incomplete, errors occurred!
-See also "/private/var/folders/d5/5ybzst6d2wbggcfhkjwl56s80000gn/T/nix-build-ldc-1.24.0.drv-0/ldc-1.24.0-src/build/CMakeFiles/CMakeOutput.log".
-builder for '/nix/store/5k9zp5dzbw8s09qlv4a5jlv34s3hz0zh-ldc-1.24.0.drv' failed with exit code 1
-error: build of '/nix/store/5k9zp5dzbw8s09qlv4a5jlv34s3hz0zh-ldc-1.24.0.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102996
+base-commit: 8534368705255b0cc488f371d5fe5c0aa4d3469d
