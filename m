@@ -1,26 +1,28 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vdirsyncer: why is there a default plus a stable?
-Date: Fri, 06 Nov 2020 16:42:03 +0000
-Message-ID: <103026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.setuptools-rust: 0.11.3 -> 0.11.4
+Date: Fri, 06 Nov 2020 16:51:16 +0000
+Message-ID: <102960.r525326076@nixpkgs.nixlore.dev>
+In-Reply-To: <102960@nixpkgs.nixlore.dev>
+References: <102960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103026
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102960#pullrequestreview-525326076
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Approved.
 
-Currently, there is a [default](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/vdirsyncer/default.nix), which points to an upstream commit from 2018, and a [stable](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/vdirsyncer/stable.nix), which points to the latest release, from 2020-07-09.
+LGTM
 
-Why not have only default, pointing to the release?
-I can do a PR, if wanted.
+Result of nixpkgs-review pr 102960 [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
 
-**Notify maintainers**
+- python37Packages.setuptools-rust
+- python37Packages.tokenizers
+- python37Packages.transformers
+- python38Packages.setuptools-rust
+- python38Packages.tokenizers
+- python38Packages.transformers
 
-Pinging the maintainer and the people that made the last few commits:
-@loewenheim @DamienCassou @marsam @doronbehar
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/103026
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
