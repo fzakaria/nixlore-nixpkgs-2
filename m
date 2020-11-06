@@ -1,36 +1,32 @@
-From: "Benjamin Asbach" <asbachb@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix: 3.5.6 -> 3.5.7
-Date: Fri, 06 Nov 2020 02:11:22 +0000
-Message-ID: <102981.patch.0ed288f66778@nixpkgs.nixlore.dev>
-In-Reply-To: <102981@nixpkgs.nixlore.dev>
-References: <102981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coursier: Add update script
+Date: Fri, 06 Nov 2020 02:15:30 +0000
+Message-ID: <102982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102981/commits/0ed288f66778af9c3c8ba5cbb568ea166ed32830
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102982
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/postfix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Add update script
 
-diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
-index e449f4ae954e..9aee89db9b70 100644
---- a/pkgs/servers/mail/postfix/default.nix
-+++ b/pkgs/servers/mail/postfix/default.nix
-@@ -26,11 +26,11 @@ in stdenv.mkDerivation rec {
- 
-   pname = "postfix";
- 
--  version = "3.5.6";
-+  version = "3.5.7";
- 
-   src = fetchurl {
-     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${pname}-${version}.tar.gz";
--    sha256 = "0shyxk83adv4pbfilmskyrgjpb57vyhmvqbmfqawxbc22mksmh4f";
-+    sha256 = "0q89iwan5yd84yrzdv3sqg1zanmw56bl2f5gyv5wfg8m9vqp995p";
-   };
- 
-   nativeBuildInputs = [ makeWrapper m4 ];
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/102982
+base-commit: 93b0accc76ffccee15a1b34ff8206f84a64069cb
