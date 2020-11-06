@@ -1,35 +1,39 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.blis: 0.7.1 -> 0.7.2
-Date: Fri, 06 Nov 2020 07:08:30 +0000
-Message-ID: <102999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.blis: 0.7.1 -> 0.7.2
+Date: Fri, 06 Nov 2020 07:08:31 +0000
+Message-ID: <102999.patch.914e1a19ef74@nixpkgs.nixlore.dev>
+In-Reply-To: <102999@nixpkgs.nixlore.dev>
+References: <102999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102999/commits/914e1a19ef7499b789f1cf9d4543b10b56fd99b3
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Changelog:
 
 https://github.com/explosion/cython-blis/releases/tag/v0.7.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102999
-base-commit: 1d78dc8a8bfc928bcfa7c0aa5df076c6b8e677e8
+ pkgs/development/python-modules/blis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/blis/default.nix b/pkgs/development/python-modules/blis/default.nix
+index 5d4b9bcb5e21..1d6d7806b979 100644
+--- a/pkgs/development/python-modules/blis/default.nix
++++ b/pkgs/development/python-modules/blis/default.nix
+@@ -9,11 +9,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "blis";
+-  version = "0.7.1";
++  version = "0.7.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "014771a0f753a64ef5610c5b3d4a090b263073bdd59b8ad0d872ce1e06e7315a";
++    sha256 = "c14fb9ec3f5ed7c4940c132c7691469ac5d3e302891d95e935623bf1d4e17fbb";
+   };
+ 
+   nativeBuildInputs = [
