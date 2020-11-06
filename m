@@ -1,34 +1,44 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "Danielle Lancashire" <dani@builds.terrible.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xorg.xf86videointel: Fix build
-Date: Fri, 06 Nov 2020 14:17:59 +0000
-Message-ID: <103018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xorg.xf86videointel: Fix build
+Date: Fri, 06 Nov 2020 14:18:00 +0000
+Message-ID: <103018.patch.f7e691ac7e7c@nixpkgs.nixlore.dev>
+In-Reply-To: <103018@nixpkgs.nixlore.dev>
+References: <103018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103018/commits/f7e691ac7e7cda4ef5b2f46e16b0d50a1ad2a4b8
 X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Since c2526545844bdbb8347f9d9169a77728bf2bdd73, building xf86videointel (and therefore Xorg server) has been broken on my system due to missing libXv. This commit explicitly includes the dependency when building the package.
-
-Most recent Hydra Failure: https://hydra.nixos.org/build/129680307
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) - Tested using the gnome3-xorg and i3wm tests.
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`) (my system is running this branch right now)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Since c2526545844bdbb8347f9d9169a77728bf2bdd73, building xf86videointel
+has been broken on my system due to missing libXv. This commit
+explicitly includes the dependency when building the package to
+hopefully avoid things being broken for others.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103018
-base-commit: 115f769d65bf66edcdbfdacc21c2c27d15715296
+ pkgs/servers/x11/xorg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 96f40649c0f2..263ae993330b 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -1963,7 +1963,7 @@ lib.makeScope newScope (self: with self; {
+     meta.platforms = stdenv.lib.platforms.unix;
+   }) {};
+ 
+-  xf86videointel = callPackage ({ stdenv, pkgconfig, fetchurl, cairo, xorgproto, libdrm, libpng, udev, libpciaccess, libX11, xcbutil, libxcb, libXcursor, libXdamage, libXext, libXfixes, xorgserver, libXrandr, libXrender, libxshmfence, libXtst, libXvMC }: stdenv.mkDerivation {
++  xf86videointel = callPackage ({ stdenv, pkgconfig, fetchurl, cairo, xorgproto, libdrm, libpng, udev, libpciaccess, libX11, xcbutil, libxcb, libXcursor, libXdamage, libXext, libXfixes, xorgserver, libXrandr, libXrender, libxshmfence, libXtst, libXvMC, libXv }: stdenv.mkDerivation {
+     name = "xf86-video-intel-2.99.917";
+     builder = ./builder.sh;
+     src = fetchurl {
+@@ -1972,7 +1972,7 @@ lib.makeScope newScope (self: with self; {
+     };
+     hardeningDisable = [ "bindnow" "relro" ];
+     nativeBuildInputs = [ pkgconfig ];
+-    buildInputs = [ cairo xorgproto libdrm libpng udev libpciaccess libX11 xcbutil libxcb libXcursor libXdamage libXext libXfixes xorgserver libXrandr libXrender libxshmfence libXtst libXvMC ];
++    buildInputs = [ cairo xorgproto libdrm libpng udev libpciaccess libX11 xcbutil libxcb libXcursor libXdamage libXext libXfixes xorgserver libXrandr libXrender libxshmfence libXtst libXvMC libXv ];
+     meta.platforms = stdenv.lib.platforms.unix;
+   }) {};
+ 
