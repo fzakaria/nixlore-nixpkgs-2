@@ -1,16 +1,29 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.5.6 -> 3.5.7
-Date: Fri, 06 Nov 2020 02:24:03 +0000
-Message-ID: <102981.c722768948@nixpkgs.nixlore.dev>
-In-Reply-To: <102981@nixpkgs.nixlore.dev>
-References: <102981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coursier: Add update script
+Date: Fri, 06 Nov 2020 02:24:33 +0000
+Message-ID: <102982.rc518486423@nixpkgs.nixlore.dev>
+In-Reply-To: <102982.patch.8846bd9f79bc@nixpkgs.nixlore.dev>
+References: <102982@nixpkgs.nixlore.dev> <102982.patch.8846bd9f79bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102981#issuecomment-722768948
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102982#discussion_r518486423
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/development/tools/coursier/default.nix b/pkgs/development/tools/coursier/default.nix
+> @@ -1,18 +1,25 @@
+> [...]
+>    pname = "coursier";
+> -  version = "2.0.6";
+>  
+>    src = fetchurl {
+> -    url = "https://github.com/coursier/coursier/releases/download/v${version}/coursier";
+> -    sha256 = "0zg07bi44a5p0zfc77i1vmjz9rwzxzf6p0xsybsv3n1saq884wij";
+> +    url =
+> +      "https://github.com/coursier/coursier/releases/download/v${version}/coursier";
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+```suggestion
+    url = "https://github.com/coursier/coursier/releases/download/v${version}/coursier";
+```
