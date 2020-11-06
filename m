@@ -1,12 +1,12 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/54] apple_sdk.frameworks.CoreVideo: Fix Headers/CVMetalTextureCache.h:42:9: fatal error: 'Metal/MTLPixelFormat.h' file not found
-Date: Fri, 06 Nov 2020 07:45:36 +0000
-Message-ID: <103002.patch.654d3f2ae369@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/54] apple_sdk.frameworks.Quartz: Fix Headers/QCView.h:5:9: fatal error: 'AppKit/AppKit.h' file not found
+Date: Fri, 06 Nov 2020 07:45:37 +0000
+Message-ID: <103002.patch.75451373dd97@nixpkgs.nixlore.dev>
 In-Reply-To: <103002@nixpkgs.nixlore.dev>
 References: <103002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103002/commits/654d3f2ae369026782b95c16eeb90da7081a54bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103002/commits/75451373dd97dc2a58e44270f702b2faff8720a0
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-index 76d4156733ae..d3a827dd0613 100644
+index d3a827dd0613..16cb7797701e 100644
 --- a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
 +++ b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-@@ -36,7 +36,7 @@ with frameworks; with libs; {
-   CoreMedia               = [ ApplicationServices AudioToolbox AudioUnit CoreAudio CoreGraphics CoreVideo ];
-   CoreMediaIO             = [ CoreMedia ];
-   CoreText                = [ CoreGraphics ];
--  CoreVideo               = [ ApplicationServices CoreGraphics IOSurface OpenGL ];
-+  CoreVideo               = [ ApplicationServices CoreGraphics IOSurface Metal OpenGL ];
-   CoreWLAN                = [ SecurityFoundation ];
-   DVDPlayback             = [];
-   DirectoryService        = [];
+@@ -120,7 +120,7 @@ with frameworks; with libs; {
+   IOBluetooth         = [ IOKit ];
+   JavaVM              = [];
+   OpenDirectory       = [];
+-  Quartz              = [ QuickLook QTKit ];
++  Quartz              = [ AppKit QuickLook QTKit ];
+   QuartzCore          = [ ApplicationServices CoreVideo OpenCL CoreImage Metal ];
+   QuickTime           = [ ApplicationServices AudioUnit Carbon CoreAudio CoreServices OpenGL QuartzCore ];
+ 
