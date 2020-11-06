@@ -1,34 +1,50 @@
-From: "scalavision" <scalavision@users.noreply.github.com>
+From: "scalavision" <scalavision@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pylance: init at 220.11.0
-Date: Fri, 06 Nov 2020 16:25:55 +0000
-Message-ID: <103025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pylance: init at 2020.11.2
+Date: Fri, 06 Nov 2020 16:25:56 +0000
+Message-ID: <103025.patch.b2e7efe29fc4@nixpkgs.nixlore.dev>
+In-Reply-To: <103025@nixpkgs.nixlore.dev>
+References: <103025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103025/commits/b2e7efe29fc42e9036cb005c49db2eb82ea66e4f
 X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-pylance is the new Python language server by Microsoft for vscode. Probably very useful for a
-lot of developers.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x ] Ensured that relevant documentation is up to date
-- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103025
-base-commit: 0cc3500c5c2409a6043663e2123c628e0cb1970c
+ pkgs/misc/vscode-extensions/default.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 53796981e59c..da53874c4786 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, callPackage, vscode-utils, llvmPackages_8, llvmPackages_latest }:
++{ stdenv, callPackage, vscode-utils, nodePackages, llvmPackages_8, llvmPackages_latest }:
+ 
+ let
+   inherit (vscode-utils) buildVscodeMarketplaceExtension;
+@@ -155,6 +155,21 @@ stdenv.lib.mapAttrs (_n: stdenv.lib.recurseIntoAttrs)
+ 
+   ms-vscode.cpptools = callPackage ./cpptools {};
+ 
++  ms-python.vscode-pylance = buildVscodeMarketplaceExtension {
++    mktplcRef = {
++      name = "vscode-pylance";
++      publisher = "MS-python";
++      version = "2020.11.2";
++      sha256 = "0n2dm21vgzir3hx1m3pmx7jq4zy3hdxfsandd2wv5da4fs9b5g50";
++    };
++
++    buildInputs = [ nodePackages.pyright ];
++
++    meta = {
++      license = stdenv.lib.licenses.unfree;
++    };
++  };
++
+   ms-vscode-remote.remote-ssh = callPackage ./remote-ssh {};
+ 
+   ms-python.python = callPackage ./python {
