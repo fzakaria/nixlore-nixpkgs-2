@@ -1,17 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "lionello" <lionello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.opam-file-format: 2.0.0 -> 2.1.0
-Date: Fri, 06 Nov 2020 18:21:04 +0000
-Message-ID: <102671.c723229035@nixpkgs.nixlore.dev>
-In-Reply-To: <102671@nixpkgs.nixlore.dev>
-References: <102671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldc: 1.20.1 -> 1.24.0
+Date: Fri, 06 Nov 2020 18:21:49 +0000
+Message-ID: <102964.r525390956@nixpkgs.nixlore.dev>
+In-Reply-To: <102964@nixpkgs.nixlore.dev>
+References: <102964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102671#issuecomment-723229035
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102964#pullrequestreview-525390956
+X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` build is fine on x86_64 NixOS, update LGTM.
+Approved.
 
-@SuperSandro2000 can you test the failing packages on `master`? Maybe the build failure is unrelated to the update.
+Reviewed-by: lionello <lionello@users.noreply.github.com>
