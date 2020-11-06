@@ -1,31 +1,37 @@
 From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] update-nix-fetchgit: standalone small closure
-Date: Fri, 06 Nov 2020 06:35:36 +0000
-Message-ID: <102997.patch.cb0820673495@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] haskell: whitespace fixes
+Date: Fri, 06 Nov 2020 06:35:37 +0000
+Message-ID: <102997.patch.cd8f0bd0ac06@nixpkgs.nixlore.dev>
 In-Reply-To: <102997@nixpkgs.nixlore.dev>
 References: <102997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102997/commits/cb08206734957174bba53741bd5cb867d29362df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102997/commits/cd8f0bd0ac06e5c9aaf3bbdf3669b7d722e99f21
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/haskell-modules/lib.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8bc9fac15a2f..dfc7520dee44 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6180,6 +6180,8 @@ in
+diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
+index 192a531e5d14..4d0954a5d7af 100644
+--- a/pkgs/development/haskell-modules/lib.nix
++++ b/pkgs/development/haskell-modules/lib.nix
+@@ -86,11 +86,11 @@ rec {
+      future.
  
-   update-dotdee = with python3Packages; toPythonApplication update-dotdee;
- 
-+  update-nix-fetchgit = haskell.lib.justStaticExecutables haskellPackages.update-nix-fetchgit;
+      Instead of jailbreaking, you can patch the cabal file.
+-     
 +
-   update-resolv-conf = callPackage ../tools/networking/openvpn/update-resolv-conf.nix { };
+      Note that jailbreaking at this time, doesn't lift bounds on
+-     conditional branches. 
++     conditional branches.
+      https://github.com/peti/jailbreak-cabal/issues/7 has further details.
+-     
++
+    */
+   doJailbreak = drv: overrideCabal drv (drv: { jailbreak = true; });
  
-   update-systemd-resolved = callPackage ../tools/networking/openvpn/update-systemd-resolved.nix { };
