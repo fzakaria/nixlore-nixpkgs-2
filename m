@@ -1,35 +1,69 @@
 From: "Max Hausch" <cheriimoya@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add cheriimoya
-Date: Fri, 06 Nov 2020 16:05:50 +0000
-Message-ID: <103023.patch.f4e5080f07f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bluetooth_battery: init at 1.2.0
+Date: Fri, 06 Nov 2020 16:05:51 +0000
+Message-ID: <103023.patch.52d6ab301306@nixpkgs.nixlore.dev>
 In-Reply-To: <103023@nixpkgs.nixlore.dev>
 References: <103023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103023/commits/f4e5080f07f2e3b6a94eab2ec6371aee3241f985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103023/commits/52d6ab3013061a4189a3d01aaccac9ed1c0f93bb
 X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../misc/bluetooth_battery/default.nix        | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/misc/bluetooth_battery/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 953b7ae9423e..a54db42dad63 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1583,6 +1583,12 @@
-     githubId = 33503784;
-     name = "Yucheng Zhang";
-   };
-+  cheriimoya = {
-+    email = "github@hausch.xyz";
-+    github = "cheriimoya";
-+    githubId = 28303440;
-+    name = "Max Hausch";
+diff --git a/pkgs/applications/misc/bluetooth_battery/default.nix b/pkgs/applications/misc/bluetooth_battery/default.nix
+new file mode 100644
+index 000000000000..19c2f3b99a4d
+--- /dev/null
++++ b/pkgs/applications/misc/bluetooth_battery/default.nix
+@@ -0,0 +1,30 @@
++{ lib, fetchFromGitHub, buildPythonApplication, pybluez }:
++
++buildPythonApplication rec {
++  pname = "bluetooth_battery";
++  version = "1.2.0";
++
++  src = fetchFromGitHub {
++    owner = "TheWeirdDev";
++    repo = "Bluetooth_Headset_Battery_Level";
++    rev = "v${version}";
++    sha256 = "121pkaq9z8p2i35cqs32aygjvf82r961w0axirpmsrbmrwq2hh6g";
 +  };
-   chessai = {
-     email = "chessai1996@gmail.com";
-     github = "chessai";
++
++  propagatedBuildInputs = [ pybluez ];
++
++  format = "other";
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp $src/bluetooth_battery.py $out/bin/bluetooth_battery
++  '';
++
++  meta = with lib; {
++    description = "Fetch the battery charge level of some Bluetooth headsets";
++    homepage = "https://github.com/TheWeirdDev/Bluetooth_Headset_Battery_Level";
++    license = licenses.gpl3Plus;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ cheriimoya ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 393bb16da568..4397c4b58d9a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3217,6 +3217,8 @@ in
+ 
+   biosdevname = callPackage ../tools/networking/biosdevname { };
+ 
++  bluetooth_battery = python3Packages.callPackage ../applications/misc/bluetooth_battery { };
++
+   code-browser-qt = libsForQt5.callPackage ../applications/editors/code-browser { withQt = true;
+                                                                                 };
+   code-browser-gtk = callPackage ../applications/editors/code-browser { withGtk = true;
