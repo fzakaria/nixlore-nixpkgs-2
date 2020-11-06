@@ -1,38 +1,69 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plater: init at 2020-07-30
-Date: Fri, 06 Nov 2020 05:30:35 +0000
-Message-ID: <102995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plater: init at 2020-07-30
+Date: Fri, 06 Nov 2020 05:30:36 +0000
+Message-ID: <102995.patch.5cd0d6d710d1@nixpkgs.nixlore.dev>
+In-Reply-To: <102995@nixpkgs.nixlore.dev>
+References: <102995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102995/commits/5cd0d6d710d1156a248d334dd4775fa5934bc047
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I need this for my 3D printer.
-
-While they do have a 1.0 release that was before they got their build system
-working well and fixed some major bugs, so I opted to package the last commit,
-which I have tested to work.
-
-cc. @flokli
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102995
-base-commit: 56d09147f13293dc365d08f857c787f12904a1f2
+ pkgs/applications/misc/plater/default.nix | 30 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/misc/plater/default.nix
+
+diff --git a/pkgs/applications/misc/plater/default.nix b/pkgs/applications/misc/plater/default.nix
+new file mode 100644
+index 000000000000..9d29390870e8
+--- /dev/null
++++ b/pkgs/applications/misc/plater/default.nix
+@@ -0,0 +1,30 @@
++{ mkDerivation
++, cmake
++, fetchFromGitHub
++, lib
++, libGLU
++, qtbase
++}:
++
++mkDerivation rec {
++  pname = "plater";
++  version = "2020-07-30";
++
++  src = fetchFromGitHub {
++    owner = "Rhoban";
++    repo = "Plater";
++    rev = "f8de6d038f95a9edebfcfe142c8e9783697d5b47";
++    sha256 = "0r20mbzd16zv1aiadjqdy7z6sp09rr6lgfxhvir4ll3cpakkynr4";
++  };
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ libGLU qtbase ];
++
++  meta = with lib; {
++    description = "3D-printer parts placer and plate generator";
++    homepage = "https://github.com/Rhoban/Plater";
++    maintainers = with maintainers; [ lovesegfault ];
++    platforms = platforms.linux;
++    license = licenses.cc-by-nc-30;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb08f0ec578d..84cf77b2cfe8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22989,6 +22989,8 @@ in
+ 
+   pistol = callPackage ../tools/misc/pistol { };
+ 
++  plater = libsForQt5.callPackage ../applications/misc/plater { };
++
+   plexamp = callPackage ../applications/audio/plexamp { };
+ 
+   plex-media-player = libsForQt512.callPackage ../applications/video/plex-media-player { };
