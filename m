@@ -1,27 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.apron: split into multiple outputs
-Date: Fri, 06 Nov 2020 20:39:23 +0000
-Message-ID: <102720.rc518993610@nixpkgs.nixlore.dev>
-In-Reply-To: <102720.rc517455501@nixpkgs.nixlore.dev>
-References: <102720@nixpkgs.nixlore.dev> <102720.rc517455501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] [20.09] Staging next
+Date: Fri, 06 Nov 2020 20:40:37 +0000
+Message-ID: <102662.c723290003@nixpkgs.nixlore.dev>
+In-Reply-To: <102662@nixpkgs.nixlore.dev>
+References: <102662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102720#discussion_r518993610
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102662#issuecomment-723290003
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/apron/default.nix b/pkgs/development/ocaml-modules/apron/default.nix
-> @@ -13,8 +13,21 @@ stdenv.mkDerivation rec {
-> [...]
-> +    ./configure -prefix $out
-> +    mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/stublibs
-> +    runHook postConfigure
-> +  '';
-> +
-> +  postInstall = ''
-> +    mkdir -p $dev/lib
-> +    mv $out/lib/ocaml $dev/lib/
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-But `install` does not remove the source, does it?
+https://discourse.nixos.org/t/20-09-release-retrospective/9851/9
