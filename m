@@ -1,35 +1,39 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.thinc: 7.4.1 -> 7.4.2
-Date: Fri, 06 Nov 2020 06:48:42 +0000
-Message-ID: <102998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.thinc: 7.4.1 -> 7.4.2
+Date: Fri, 06 Nov 2020 06:48:43 +0000
+Message-ID: <102998.patch.380ecb3c91f8@nixpkgs.nixlore.dev>
+In-Reply-To: <102998@nixpkgs.nixlore.dev>
+References: <102998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102998/commits/380ecb3c91f856dbdaae1d97d02a692ac6441017
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Changelog:
 
 https://github.com/explosion/thinc/releases/tag/v7.4.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102998
-base-commit: 1d78dc8a8bfc928bcfa7c0aa5df076c6b8e677e8
+ pkgs/development/python-modules/thinc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
+index 9272e25a1ba3..5ac55f5f57dd 100644
+--- a/pkgs/development/python-modules/thinc/default.nix
++++ b/pkgs/development/python-modules/thinc/default.nix
+@@ -23,11 +23,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "thinc";
+-  version = "7.4.1";
++  version = "7.4.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "17lampllwq50yjl2djs9bs5rp29xw55gqj762npqi3cvvj2glf81";
++    sha256 = "772f1a27b9b31e51003d1d2a7476cc49cc81044dd87088112237f93bd2091f0b";
+   };
+ 
+   buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
