@@ -1,30 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cerebral-debugger: init at 3.1.0
-Date: Fri, 06 Nov 2020 17:38:54 +0000
-Message-ID: <103027.rc518903551@nixpkgs.nixlore.dev>
-In-Reply-To: <103027.patch.4e2edcd72800@nixpkgs.nixlore.dev>
-References: <103027@nixpkgs.nixlore.dev> <103027.patch.4e2edcd72800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bpytop: 1.0.21 -> 1.0.50
+Date: Fri, 06 Nov 2020 17:45:33 +0000
+Message-ID: <102836.c723211989@nixpkgs.nixlore.dev>
+In-Reply-To: <102836@nixpkgs.nixlore.dev>
+References: <102836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103027#discussion_r518903551
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102836#issuecomment-723211989
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cerebral-debugger/default.nix b/pkgs/development/cerebral-debugger/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +    '';
-> +    homepage = "https://github.com/cerebral/cerebral-debugger";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ scalavision ];
-> +    platforms = platforms.linux;
-> +
-> +  };
-> +
+When backporting changes, please follow https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes.
 
-```suggestion
-    platforms = platforms.linux;
-  };
-```
+Namely, you should be doing `git cherry-pick -x <rev>` from a commit that has already landed in master. If the branches have diverged, you may alter the commit or add another commit to ensure that the package is able to still evaluate and build
