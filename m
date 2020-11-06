@@ -1,17 +1,40 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] confluent-platform: update 5.3.0 -> 5.5.0
-Date: Tue, 03 Nov 2020 15:03:02 +0000
-Message-ID: <91231.c721183201@nixpkgs.nixlore.dev>
-In-Reply-To: <91231@nixpkgs.nixlore.dev>
-References: <91231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Merge nixos-hardware into nixpkgs under `/nixos/hardware`
+Date: Fri, 06 Nov 2020 17:51:55 +0000
+Message-ID: <91160.c723215100@nixpkgs.nixlore.dev>
+In-Reply-To: <91160@nixpkgs.nixlore.dev>
+References: <91160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91231#issuecomment-721183201
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91160#issuecomment-723215100
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+seems this can also sometimes confuse `git bisect`:
+```
+[clever@amd-nixos:~/apps/nixpkgs]$ git bisect bad
+Bisecting: 284 revisions left to test after this (roughly 8 steps)
+[c3b2ac63ff06e5dd4fa66f75bfab7892b3edfdc5] Add deepsleep to avoid wakeups during sleep mode (#136)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/358
+[clever@amd-nixos:~/apps/nixpkgs]$ nix-build -A platformio && ls -l result/
+attribute 'platformio' in selection path 'platformio' not found
+
+[clever@amd-nixos:~/apps/nixpkgs]$ nix repl .
+Welcome to Nix version 3.0pre20200829_f156513. Type :? for help.
+
+Loading '.'...
+Added 0 variables.
+
+nix-repl> :q
+
+[clever@amd-nixos:~/apps/nixpkgs]$ cat default.nix
+# This file is necessary so nix-env -qa does not break,
+# when nixos-hardware is used as a channel
+{}
+
+[clever@amd-nixos:~/apps/nixpkgs]$
+```
+
+bisect randomly switched over to commits from nixos-hardware, and then `nix-build` fails due to an empty set
