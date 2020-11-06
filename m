@@ -1,33 +1,38 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-hardened: Do not block channel
-Date: Fri, 06 Nov 2020 01:35:08 +0000
-Message-ID: <102977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-hardened: Do not block channel
+Date: Fri, 06 Nov 2020 01:35:09 +0000
+Message-ID: <102977.patch.0f0af1dbd49c@nixpkgs.nixlore.dev>
+In-Reply-To: <102977@nixpkgs.nixlore.dev>
+References: <102977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102977/commits/0f0af1dbd49c4637e8d40efa237e3b0de5206294
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#102974
-Do not block channel when the hardened kernels do not apply, we have had multiple issues recently.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102977
-base-commit: 11fc05583669cf3cb8c99dc6cb6f6ca7d93fa01d
+ nixos/release-combined.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index 945ba90e3454..384ae5765b8c 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -71,7 +71,6 @@ in rec {
+         (onFullSupported "nixos.tests.fontconfig-default-fonts")
+         (onFullSupported "nixos.tests.gnome3")
+         (onFullSupported "nixos.tests.gnome3-xorg")
+-        (onFullSupported "nixos.tests.hardened")
+         (onSystems ["x86_64-linux"] "nixos.tests.hibernate")
+         (onFullSupported "nixos.tests.i3wm")
+         (onSystems ["x86_64-linux"] "nixos.tests.installer.btrfsSimple")
+@@ -93,7 +92,6 @@ in rec {
+         (onFullSupported "nixos.tests.keymap.dvp")
+         (onFullSupported "nixos.tests.keymap.neo")
+         (onFullSupported "nixos.tests.keymap.qwertz")
+-        (onFullSupported "nixos.tests.latestKernel.hardened")
+         (onFullSupported "nixos.tests.latestKernel.login")
+         (onFullSupported "nixos.tests.lightdm")
+         (onFullSupported "nixos.tests.login")
