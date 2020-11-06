@@ -1,33 +1,31 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ocamlPackages.mirage: init at 3.9.0
-Date: Fri, 06 Nov 2020 21:24:46 +0000
-Message-ID: <103040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ocamlPackages.mirage-unix: use Dune 2
+Date: Fri, 06 Nov 2020 21:24:47 +0000
+Message-ID: <103040.patch.b685e494eadb@nixpkgs.nixlore.dev>
+In-Reply-To: <103040@nixpkgs.nixlore.dev>
+References: <103040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103040/commits/b685e494eadbb5327a334e2f67e5da49a295320f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#23955 
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103040
-base-commit: 6b47c89f66ee9d3b9896c231e0dcaee8697d91e1
+ pkgs/development/ocaml-modules/mirage-unix/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/ocaml-modules/mirage-unix/default.nix b/pkgs/development/ocaml-modules/mirage-unix/default.nix
+index 696181f7f602..1e6dc0ef144f 100644
+--- a/pkgs/development/ocaml-modules/mirage-unix/default.nix
++++ b/pkgs/development/ocaml-modules/mirage-unix/default.nix
+@@ -4,6 +4,8 @@ buildDunePackage rec {
+   pname = "mirage-unix";
+   version = "4.0.0";
+ 
++  useDune2 = true;
++
+   src = fetchurl {
+     url = "https://github.com/mirage/${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
+     sha256 = "0kyd83bkpjhn382b4mw3a4325xr8vms78znxqvifpcyfvfnlx7hj";
