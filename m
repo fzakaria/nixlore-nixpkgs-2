@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvpn: 2.4.9 -> 2.5.0
-Date: Fri, 06 Nov 2020 14:26:53 +0000
-Message-ID: <103019.rc518784677@nixpkgs.nixlore.dev>
-In-Reply-To: <103019.patch.414c8b3e90bc@nixpkgs.nixlore.dev>
-References: <103019@nixpkgs.nixlore.dev> <103019.patch.414c8b3e90bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkl: fix .pc file, add test
+Date: Fri, 06 Nov 2020 14:28:50 +0000
+Message-ID: <103005.rc518785864@nixpkgs.nixlore.dev>
+In-Reply-To: <103005.rc518779247@nixpkgs.nixlore.dev>
+References: <103005@nixpkgs.nixlore.dev> <103005.rc518779247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103019#discussion_r518784677
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103005#discussion_r518785864
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openvpn/default.nix b/pkgs/tools/networking/openvpn/default.nix
-> @@ -1,64 +1,95 @@
+> diff --git a/pkgs/development/libraries/science/math/mkl/test/default.nix b/pkgs/development/libraries/science/math/mkl/test/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
->  
-> -  buildInputs = [ lzo openssl ]
-> -                  ++ optionals stdenv.isLinux [ pam iproute ]
-> -                  ++ optional useSystemd systemd
-> -                  ++ optional pkcs11Support pkcs11helper;
-> +        configureFlags = [
-> +        ]
-> +        ++ optionals withIpRoute [
+> +    # Check regular Nix build.
+> +    gcc $(pkg-config --cflags --libs mkl-dynamic-ilp64-seq) test.c -o test
+> +
+> +    # Clear flags to ensure that we are purely relying on options
+> +    # provided by pkg-config.
+> +    NIX_CFLAGS_COMPILE="" \
+> +    NIX_LDFLAGS="" \
+> +      gcc $(pkg-config --cflags --libs mkl-dynamic-ilp64-seq) test.c -o test
 
-```suggestion
-        configureFlags = optionals withIpRoute [
-```
+I don't know, I like the original formatting better, it sets apart the variables from the command.
