@@ -1,37 +1,30 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] singularity: drop unneeded removeReferencesTo
-Date: Fri, 06 Nov 2020 04:27:12 +0000
-Message-ID: <102986.patch.0378380646ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] minio: drop redundant trimpath flag
+Date: Fri, 06 Nov 2020 04:27:13 +0000
+Message-ID: <102986.patch.003766e8d03d@nixpkgs.nixlore.dev>
 In-Reply-To: <102986@nixpkgs.nixlore.dev>
 References: <102986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102986/commits/0378380646ce64143c2dcdbe1f00c7d1eff70b9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102986/commits/003766e8d03db5880b7bf8b0450b9c962057d62f
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/singularity/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/servers/minio/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/applications/virtualization/singularity/default.nix b/pkgs/applications/virtualization/singularity/default.nix
-index a6d6cf76041d..8d04b871e49b 100644
---- a/pkgs/applications/virtualization/singularity/default.nix
-+++ b/pkgs/applications/virtualization/singularity/default.nix
-@@ -1,5 +1,4 @@
- {stdenv
--, removeReferencesTo
- , lib
- , fetchurl
- , utillinux
-@@ -28,7 +27,7 @@ buildGoPackage rec {
-   goPackagePath = "github.com/sylabs/singularity";
+diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
+index 4a14dca660b3..c333450aace7 100644
+--- a/pkgs/servers/minio/default.nix
++++ b/pkgs/servers/minio/default.nix
+@@ -29,7 +29,6 @@ buildGoModule rec {
  
-   buildInputs = [ gpgme openssl libuuid ];
--  nativeBuildInputs = [ removeReferencesTo utillinux which makeWrapper cryptsetup ];
-+  nativeBuildInputs = [ utillinux which makeWrapper cryptsetup ];
-   propagatedBuildInputs = [ coreutils squashfsTools ];
+   buildFlagsArray = [
+     "-tags=kqueue"
+-    "-trimpath"
+   ];
  
-   postPatch = ''
+   passthru.tests.minio = nixosTests.minio;
