@@ -1,19 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jeremyschlatter" <jeremyschlatter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.neuron-vim: ihsanturk/neuron.vim -> fiatjaf/neuron.vim
-Date: Thu, 05 Nov 2020 21:30:40 +0000
-Message-ID: <101385.r524687924@nixpkgs.nixlore.dev>
-In-Reply-To: <101385@nixpkgs.nixlore.dev>
-References: <101385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.nestedtext: init at 1.2
+Date: Fri, 06 Nov 2020 00:04:54 +0000
+Message-ID: <101109.rc518444865@nixpkgs.nixlore.dev>
+In-Reply-To: <101109.rc514843690@nixpkgs.nixlore.dev>
+References: <101109@nixpkgs.nixlore.dev> <101109.rc514843690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101385#pullrequestreview-524687924
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101109#discussion_r518444865
+X-GitHub-Login: jeremyschlatter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you mind squashing, and rebasing. This should only be one commit
+> diff --git a/pkgs/development/python-modules/inform/default.nix b/pkgs/development/python-modules/inform/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0dvc5klbnbryrvspp45nmlg02g40j7xspcz7lqsm0c0dj0z29zdz";
+> +  };
+> +
+> +  propagatedBuildInputs = [ arrow six ];
+> +
 
-Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
-
-`git rebase -i` is a great tool for this, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
+Resolved. There are apparently no tests in the copy on PyPI, but the source on GitHub comes with a lot of tests, which are now running and passing.
