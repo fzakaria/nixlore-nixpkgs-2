@@ -1,68 +1,42 @@
-From: "Joe Hermaszewski" <git@monoid.al>
+From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/28] haskell: Add cabal2nixOptions to developPackage
-Date: Fri, 06 Nov 2020 21:07:52 +0000
-Message-ID: <103038.patch.49e9758ef335@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/28] haskell-language-server: Fix build
+Date: Fri, 06 Nov 2020 21:07:53 +0000
+Message-ID: <103038.patch.0f1709ad236c@nixpkgs.nixlore.dev>
 In-Reply-To: <103038@nixpkgs.nixlore.dev>
 References: <103038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103038/commits/49e9758ef335d7266d755556d12e55c6df4feb31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103038/commits/0f1709ad236ca23fb2d935a7564e0fa891a56259
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also neaten documentation slightly
+Fixing a bound problem in ghcide and bumping ghc-exactprint
 ---
- .../haskell-modules/make-package-set.nix            | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ .../haskell-modules/configuration-common.nix           | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index 2ce8ad989f8d..4ae3f0b2427f 100644
---- a/pkgs/development/haskell-modules/make-package-set.nix
-+++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -222,19 +222,27 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-     #   , modifier : Defaulted
-     #   , returnShellEnv : Defaulted
-     #   , withHoogle : Defaulted
-+    #   , cabal2nixOptions : Defaulted
-     #   } -> NixShellAwareDerivation
-+    #
-     # Given a path to a haskell package directory, an optional package name
-     # which defaults to the base name of the path, an optional set of source
-     # overrides as appropriate for the 'packageSourceOverrides' function, an
-     # optional set of arbitrary overrides, and an optional haskell package
-     # modifier, return a derivation appropriate for nix-build or nix-shell to
-     # build that package.
-+    #
-     # If 'returnShellEnv' is true this returns a derivation which will give you
-     # an environment suitable for developing the listed packages with an
-     # incremental tool like cabal-install.
-+    #
-     # If 'withHoogle' is true (the default if a shell environment is requested)
-     # then 'ghcWithHoogle' is used to generate the derivation (instead of
-     # 'ghcWithPackages'), see the documentation there for more information.
-+    #
-+    # 'cabal2nixOptions' can contain extra command line arguments to pass to
-+    # 'cabal2nix' when generating the package derivation, for example setting
-+    # a cabal flag with '--flag=myflag'.
-     developPackage =
-       { root
-       , name ? builtins.baseNameOf root
-@@ -242,13 +250,14 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-       , overrides ? self: super: {}
-       , modifier ? drv: drv
-       , returnShellEnv ? pkgs.lib.inNixShell
--      , withHoogle ? returnShellEnv }:
-+      , withHoogle ? returnShellEnv
-+      , cabal2nixOptions ? "" }:
-       let drv =
-         (extensible-self.extend
-            (pkgs.lib.composeExtensions
-               (self.packageSourceOverrides source-overrides)
-               overrides))
--        .callCabal2nix name root {};
-+        .callCabal2nixWithOptions name root cabal2nixOptions {};
-       in if returnShellEnv
-            then (modifier drv).envFunc {inherit withHoogle;}
-            else modifier drv;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 20f5357f78a8..0a7070a34e66 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1463,10 +1463,16 @@ self: super: {
+     haskell-language-server = dontCheck super.haskell-language-server;
+     fourmolu = dontCheck super.fourmolu;
+     stylish-haskell = super.stylish-haskell_0_12_2_0;
+-    ghcide = dontCheck super.ghcide;
++    ghcide = dontCheck (appendPatch super.ghcide (pkgs.fetchpatch {
++      # 2020-11-13: Bumping bounds via an already upstream merged change
++      # https://github.com/haskell/ghcide/pull/905
++      url = https://github.com/haskell/ghcide/commit/9b8aaf9b06846571cc0b5d46680e686e4f9153a3.patch;
++      sha256 = "0j8980dmvwjcs72ahq2zc14hwkyd5ybgzyy1az3zq5flp383fai6";
++      includes = [ "ghcide.cabal" ];
++    }));
+     refinery = super.refinery_0_3_0_0;
+     data-tree-print = doJailbreak super.data-tree-print;
+-    ghc-exactprint = dontCheck super.ghc-exactprint_0_6_3_2;
++    ghc-exactprint = dontCheck super.ghc-exactprint_0_6_3_3;
+     hie-bios = dontCheck super.hie-bios_0_7_1;
+     lsp-test = dontCheck super.lsp-test_0_11_0_7;
+     hls-plugin-api = super.hls-plugin-api;
