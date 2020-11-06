@@ -1,27 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.msgpack-numpy: 0.4.6.1 -> 0.4.7.1
-Date: Fri, 06 Nov 2020 19:44:27 +0000
-Message-ID: <103031.r525442934@nixpkgs.nixlore.dev>
-In-Reply-To: <103031@nixpkgs.nixlore.dev>
-References: <103031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coconut: init at 1.4.3
+Date: Fri, 06 Nov 2020 19:45:41 +0000
+Message-ID: <102675.rc518967013@nixpkgs.nixlore.dev>
+In-Reply-To: <102675.rc517035062@nixpkgs.nixlore.dev>
+References: <102675@nixpkgs.nixlore.dev> <102675.rc517035062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103031#pullrequestreview-525442934
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102675#discussion_r518967013
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/cPyparsing/default.nix b/pkgs/development/python-modules/cPyparsing/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +
+> +  buildInputs = [ cython ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/evhub/cpyparsing";
+> +    description = "Cython PyParsing implementation";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ ];
 
-LGTM
-
-Result of nixpkgs-review pr 103031 [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
-
-- python27Packages.msgpack-numpy
-- python37Packages.intake
-- python37Packages.msgpack-numpy
-- python38Packages.intake
-- python38Packages.msgpack-numpy
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Sure go ahead.
