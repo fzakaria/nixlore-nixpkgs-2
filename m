@@ -1,50 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/54] apple_sdk: Sort alphabetically
-Date: Fri, 06 Nov 2020 07:46:00 +0000
-Message-ID: <103002.patch.44a7fbac5d1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/54] apple_sdk.frameworks.SpriteKit: Fix Headers/SKWarpGeometry.h:12:9: fatal error: 'simd/simd.h' file not found
+Date: Fri, 06 Nov 2020 07:46:01 +0000
+Message-ID: <103002.patch.af1c9fc2e544@nixpkgs.nixlore.dev>
 In-Reply-To: <103002@nixpkgs.nixlore.dev>
 References: <103002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103002/commits/44a7fbac5d1e4cf25ac2096fd704e8c28686e1ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103002/commits/af1c9fc2e54492199214ae9727d5664e3dea930c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/apple-sdk/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/os-specific/darwin/apple-sdk/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
-index 324088a069ae..aca7f3d9f602 100644
+index aca7f3d9f602..81d1a3f1f6ce 100644
 --- a/pkgs/os-specific/darwin/apple-sdk/default.nix
 +++ b/pkgs/os-specific/darwin/apple-sdk/default.nix
-@@ -217,6 +217,13 @@ in rec {
-       '';
+@@ -228,6 +228,13 @@ in rec {
+       setupHook = ./security-setup-hook.sh;
      });
  
-+    MetalKit = stdenv.lib.overrideDerivation super.MetalKit (drv: {
++    SpriteKit = stdenv.lib.overrideDerivation super.SpriteKit (drv: {
 +      installPhase = drv.installPhase + ''
 +        mkdir -p $out/include/simd
 +        cp ${lib.getDev sdk}/include/simd/*.h $out/include/simd/
 +      '';
 +    });
 +
-     Security = stdenv.lib.overrideDerivation super.Security (drv: {
-       setupHook = ./security-setup-hook.sh;
-     });
-@@ -228,13 +235,6 @@ in rec {
-           --replace "QuartzCore/../Frameworks/CoreImage.framework/Headers" "CoreImage"
-       '';
-     });
--
--    MetalKit = stdenv.lib.overrideDerivation super.MetalKit (drv: {
--      installPhase = drv.installPhase + ''
--        mkdir -p $out/include/simd
--        cp ${lib.getDev sdk}/include/simd/*.h $out/include/simd/
--      '';
--    });
-   };
- 
-   bareFrameworks = stdenv.lib.mapAttrs framework (import ./frameworks.nix {
+     QuartzCore = stdenv.lib.overrideDerivation super.QuartzCore (drv: {
+       installPhase = drv.installPhase + ''
+         f="$out/Library/Frameworks/QuartzCore.framework/Headers/CoreImage.h"
