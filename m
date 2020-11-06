@@ -1,17 +1,35 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mruby: 2.1.1 -> 2.1.2 [20.09]
-Date: Fri, 06 Nov 2020 08:50:49 +0000
-Message-ID: <102990.r524958084@nixpkgs.nixlore.dev>
-In-Reply-To: <102990@nixpkgs.nixlore.dev>
-References: <102990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] octoprint: add marlingcodedocumentation
+Date: Fri, 06 Nov 2020 08:54:46 +0000
+Message-ID: <103004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102990#pullrequestreview-524958084
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103004
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+This adds the marlingcodevisualizer plugin to octoprint. I also did a drive-by
+removal of references to a previously deprecated and removed plugin.
 
-Reviewed-by: omasanori <omasanori@users.noreply.github.com>
+cc. @flokli
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103004
+base-commit: 2a2f3d4aed78f665b1a7de5da3e89484dcd5730c
