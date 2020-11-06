@@ -1,47 +1,27 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "lionello" <lionello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Move some qt5 style packages to qt5-packages.nix
-Date: Fri, 06 Nov 2020 15:41:59 +0000
-Message-ID: <102594.c723147931@nixpkgs.nixlore.dev>
-In-Reply-To: <102594@nixpkgs.nixlore.dev>
-References: <102594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldc: 1.20.1 -> 1.24.0
+Date: Fri, 06 Nov 2020 15:44:25 +0000
+Message-ID: <102964.rc518835770@nixpkgs.nixlore.dev>
+In-Reply-To: <102964.patch.b936e6f3b307@nixpkgs.nixlore.dev>
+References: <102964@nixpkgs.nixlore.dev> <102964.patch.b936e6f3b307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102594#issuecomment-723147931
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102964#discussion_r518835770
+X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar Nope, it was something different:
-```
-unpacking source archive /nix/store/94gaa32fbdxgp10fgbimsrhcg8zy6gin-Lekton.zip
-qgnomeplatformdecoration.cpp: In member function 'virtual void QGnomePlatformDecoration::paint(QPaintDevice*)':
-qgnomeplatformdecoration.cpp:206:18: error: aggregate 'QPainterPath borderRect' has incomplete type and cannot be defined
-  206 |     QPainterPath borderRect;
-      |                  ^~~~~~~~~~
-qgnomeplatformdecoration.cpp:215:18: error: aggregate 'QPainterPath roundedRect' has incomplete type and cannot be defined
-  215 |     QPainterPath roundedRect;
-      |                  ^~~~~~~~~~~
-qgnomeplatformdecoration.cpp:226:18: error: aggregate 'QPainterPath borderPath' has incomplete type and cannot be defined
-  226 |     QPainterPath borderPath;
-      |                  ^~~~~~~~~~
-qgnomeplatformdecoration.cpp:293:22: error: aggregate 'QPainterPath path' has incomplete type and cannot be defined
-  293 |         QPainterPath path;
-      |                      ^~~~
-qgnomeplatformdecoration.cpp:312:26: error: aggregate 'QPainterPath path' has incomplete type and cannot be defined
-  312 |             QPainterPath path;
-      |                          ^~~~
-qgnomeplatformdecoration.cpp:335:26: error: aggregate 'QPainterPath path' has incomplete type and cannot be defined
-  335 |             QPainterPath path;
-      |                          ^~~~
-qgnomeplatformdecoration.cpp: In member function 'bool QGnomePlatformDecoration::updateButtonHoverState(Button)':
-qgnomeplatformdecoration.cpp:553:62: warning: unused parameter 'hoveredButton' [-Wunused-parameter]
-  553 | bool QGnomePlatformDecoration::updateButtonHoverState(Button hoveredButton)
-      |                                                       ~~~~~~~^~~~~~~~~~~~~
-unpacking source archive /nix/store/7s4w7hpgkrivlgd5c6101vb9c2mk5w08-LiberationMono.zip
-[ 4 of 28] Compiling General.Template ( src/General/Template.hs, dist/build/General/Template.o )
-make[1]: *** [Makefile:474: qgnomeplatformdecoration.o] Error 1
-make[1]: Leaving directory '/build/source/decoration'
-make: *** [Makefile:74: sub-decoration-make_first] Error 2
-builder for '/nix/store/j8jq717f0vm4f1554bym9qy1hz4fh0l4-qgnomeplatform-0.6.1.drv' failed with exit code 2
-```
+> diff --git a/pkgs/development/compilers/ldc/generic.nix b/pkgs/development/compilers/ldc/generic.nix
+> @@ -56,16 +56,14 @@ stdenv.mkDerivation rec {
+> [...]
+>    nativeBuildInputs = [
+> -    cmake ninja makeWrapper unzip ldcBootstrap lit lit.python
+> +    cmake ldcBootstrap lit lit.python llvm_11 makeWrapper ninja unzip
+>    ]
+>    ++ stdenv.lib.optionals stdenv.hostPlatform.isDarwin [
+>      darwin.apple_sdk.frameworks.Foundation
+>      # https://github.com/NixOS/nixpkgs/issues/57120
+>      # https://github.com/NixOS/nixpkgs/pull/59197#issuecomment-481972515
+
+What do these comments refer to now? Could probably remove these.
