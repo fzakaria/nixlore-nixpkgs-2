@@ -1,15 +1,27 @@
 From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-hardened: Do not block channel
-Date: Fri, 06 Nov 2020 03:10:22 +0000
-Message-ID: <102977.c722782400@nixpkgs.nixlore.dev>
-In-Reply-To: <102977@nixpkgs.nixlore.dev>
-References: <102977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coursier: Add update script
+Date: Fri, 06 Nov 2020 03:15:23 +0000
+Message-ID: <102982.rc518499966@nixpkgs.nixlore.dev>
+In-Reply-To: <102982.rc518486423@nixpkgs.nixlore.dev>
+References: <102982@nixpkgs.nixlore.dev> <102982.rc518486423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102977#issuecomment-722782400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102982#discussion_r518499966
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I misunderstood! Yes, we should :)
+> diff --git a/pkgs/development/tools/coursier/default.nix b/pkgs/development/tools/coursier/default.nix
+> @@ -1,18 +1,25 @@
+> [...]
+>    pname = "coursier";
+> -  version = "2.0.6";
+>  
+>    src = fetchurl {
+> -    url = "https://github.com/coursier/coursier/releases/download/v${version}/coursier";
+> -    sha256 = "0zg07bi44a5p0zfc77i1vmjz9rwzxzf6p0xsybsv3n1saq884wij";
+> +    url =
+> +      "https://github.com/coursier/coursier/releases/download/v${version}/coursier";
+
+@SuperSandro2000 What is this running? `nixfmt` disagrees with these suggestions.
