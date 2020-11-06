@@ -1,12 +1,12 @@
 From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.neuron-vim: ihsanturk/neuron.vim -> fiatjaf/neuron.vim
-Date: Fri, 06 Nov 2020 18:11:39 +0000
-Message-ID: <101385.rc518920803@nixpkgs.nixlore.dev>
-In-Reply-To: <101385.patch.f767fd39c0ec@nixpkgs.nixlore.dev>
-References: <101385@nixpkgs.nixlore.dev> <101385.patch.f767fd39c0ec@nixpkgs.nixlore.dev>
+Date: Fri, 06 Nov 2020 18:11:54 +0000
+Message-ID: <101385.rc518920939@nixpkgs.nixlore.dev>
+In-Reply-To: <101385.rc518920803@nixpkgs.nixlore.dev>
+References: <101385@nixpkgs.nixlore.dev> <101385.rc518920803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101385#discussion_r518920803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101385#discussion_r518920939
 X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      sha256 = "0myadiy6y2p73lhdzk2w55whg4i5rs004jaw1m21cz0dk8k8ibn2";
 > +      rev = "2b4321bf12a4d0b589cd8c26aabb7e31311dab26";
 
-Could you pick the latest rev (if it's not too much work)? There was a nice fix 2 days ago.
+https://github.com/fiatjaf/neuron.vim/commit/c62b5daa9bc9d734eca9db74e7e0895c85ceb2b8
