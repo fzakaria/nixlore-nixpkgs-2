@@ -1,33 +1,78 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "Tad Fisher" <tadfisher@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] remarkable2-toolchain: init at 2.5.2
-Date: Fri, 06 Nov 2020 18:58:59 +0000
-Message-ID: <103030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] remarkable2-toolchain: init at 2.5.2
+Date: Fri, 06 Nov 2020 18:59:00 +0000
+Message-ID: <103030.patch.cf20c83c4197@nixpkgs.nixlore.dev>
+In-Reply-To: <103030@nixpkgs.nixlore.dev>
+References: <103030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103030/commits/cf20c83c41973390722c1c8a6200560055475b92
 X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add the SDK for the reMarkable 2 tablet.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103030
-base-commit: 73db86659f61b734db5f729f1541ef52c7ae67a8
+ .../remarkable2-toolchain/default.nix         | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/remarkable/remarkable2-toolchain/default.nix
+
+diff --git a/pkgs/development/tools/misc/remarkable/remarkable2-toolchain/default.nix b/pkgs/development/tools/misc/remarkable/remarkable2-toolchain/default.nix
+new file mode 100644
+index 000000000000..f4f83f21840b
+--- /dev/null
++++ b/pkgs/development/tools/misc/remarkable/remarkable2-toolchain/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv, fetchurl, libarchive, python3, file }:
++
++stdenv.mkDerivation rec {
++  pname = "remarkable2-toolchain";
++  version = "2.5.2";
++
++  src = fetchurl {
++    url = "https://storage.googleapis.com/codex-public-bucket/codex-x86_64-cortexa7hf-neon-rm11x-toolchain-${version}.sh";
++    sha256 = "1v410q1jn8flisdpkrymxd4pa1ylawd0rh3rljjpkqw1bp8a5vw1";
++  };
++
++  nativeBuildInputs = [
++    libarchive
++    python3
++    file
++  ];
++
++  unpackCmd = ''
++    mkdir src
++    install $curSrc src/install-toolchain.sh
++  '';
++
++  dontBuild = true;
++
++  installPhase = ''
++    patchShebangs install-toolchain.sh
++    sed -i -e '3,9d' install-toolchain.sh # breaks PATH
++    sed -i 's|PYTHON=.*$|PYTHON=${python3}/bin/python|' install-toolchain.sh
++    ./install-toolchain.sh -D -y -d $out
++  '';
++
++  meta = with stdenv.lib; {
++    description = "A toolchain for cross-compiling to reMarkable 2 tablets";
++    homepage = "https://remarkable.engineering/";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ tadfisher ];
++    platforms = platforms.x86_64;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9fc8ca55e846..3a03d91f0aa3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9066,6 +9066,8 @@ in
+ 
+   remarkable-toolchain = callPackage ../development/tools/misc/remarkable/remarkable-toolchain { };
+ 
++  remarkable2-toolchain = callPackage ../development/tools/misc/remarkable/remarkable2-toolchain { };
++
+   tacacsplus = callPackage ../servers/tacacsplus { };
+ 
+   tamarin-prover =
