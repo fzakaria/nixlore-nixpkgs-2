@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mruby: 2.1.1 -> 2.1.2 [20.09]
+Subject: Re: [PATCH 0/1] python3Packages.poetry: 1.1.1 -> 1.1.4
 Date: Fri, 06 Nov 2020 17:13:24 +0000
-Message-ID: <102990.r525343140@nixpkgs.nixlore.dev>
-In-Reply-To: <102990@nixpkgs.nixlore.dev>
-References: <102990@nixpkgs.nixlore.dev>
+Message-ID: <102994.r525343139@nixpkgs.nixlore.dev>
+In-Reply-To: <102994@nixpkgs.nixlore.dev>
+References: <102994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102990#pullrequestreview-525343140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102994#pullrequestreview-525343139
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,37 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 102990 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 102994 [1](https://github.com/Mic92/nixpkgs-review)  30 packages built:
 
-- mruby
+- ansible-lint (python38Packages.ansible-lint)
+- cmake-language-server
+- lexicon
+- python37Packages.ansible-lint
+- python37Packages.aria2p
+- python37Packages.backoff
+- python37Packages.goobook
+- python37Packages.hypothesis-auto
+- python37Packages.myfitnesspal
+- python37Packages.perfplot
+- python37Packages.poetry
+- python37Packages.pyairvisual
+- python37Packages.pysnow
+- python37Packages.rich
+- python37Packages.tinydb
+- python37Packages.wled
+- python37Packages.xdg
+- python38Packages.aria2p
+- python38Packages.backoff
+- python38Packages.goobook
+- python38Packages.hypothesis-auto
+- python38Packages.myfitnesspal
+- python38Packages.perfplot
+- python38Packages.poetry
+- python38Packages.pyairvisual
+- python38Packages.pysnow
+- python38Packages.rich
+- python38Packages.tinydb
+- python38Packages.wled
+- python38Packages.xdg
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
