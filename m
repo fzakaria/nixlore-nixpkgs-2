@@ -1,15 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tzdata: revert to fat format
-Date: Fri, 06 Nov 2020 09:07:20 +0000
-Message-ID: <102946.c722965677@nixpkgs.nixlore.dev>
-In-Reply-To: <102946@nixpkgs.nixlore.dev>
-References: <102946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.bcc: 0.16.0 -> 0.17.0
+Date: Fri, 06 Nov 2020 09:07:34 +0000
+Message-ID: <103006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102946#issuecomment-722965677
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103006
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know how wide. It only shows when you miss an appointment. I don't know which time zones and time ranges are affected. `libical` apps seem to be affected, possibly more. It'd take considerable effort to figure that out, because test suites may or may not detect the problem.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103006
+base-commit: 75b59386b471a3809d3b6fd206f7ce90fd40d846
