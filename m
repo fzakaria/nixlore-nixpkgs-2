@@ -1,22 +1,19 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-20.09] shadow: 4.8 -> 4.8.1
-Date: Fri, 06 Nov 2020 17:50:07 +0000
-Message-ID: <102992.c723214192@nixpkgs.nixlore.dev>
-In-Reply-To: <102992@nixpkgs.nixlore.dev>
-References: <102992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cerebral-debugger: init at 3.1.0
+Date: Fri, 06 Nov 2020 17:51:51 +0000
+Message-ID: <103027.c723215069@nixpkgs.nixlore.dev>
+In-Reply-To: <103027@nixpkgs.nixlore.dev>
+References: <103027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102992#issuecomment-723214192
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103027#issuecomment-723215069
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> git rebase --onto=origin/staging-20.09 HEAD^
+Result of `nixpkgs-review pr 103027` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-[root@evil:/home/red/projects/nixpkgs]# git rebase --onto=origin/staging-20.09 HEAD^
-fatal: Does not point to a valid commit 'origin/staging-20.09'
-```
+  1 package marked as broken and skipped:
 
-Sorry - I'm git impaired :/
+- cerebral-debugger
