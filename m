@@ -1,21 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "afontaine" <afontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bluetooth_battery: init at 1.2.0
-Date: Fri, 06 Nov 2020 16:08:34 +0000
-Message-ID: <103023.rc518850700@nixpkgs.nixlore.dev>
-In-Reply-To: <103023.patch.52d6ab301306@nixpkgs.nixlore.dev>
-References: <103023@nixpkgs.nixlore.dev> <103023.patch.52d6ab301306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexamp: 3.2.0 -> 3.3.1
+Date: Fri, 06 Nov 2020 16:15:26 +0000
+Message-ID: <102972.rc518854919@nixpkgs.nixlore.dev>
+In-Reply-To: <102972.rc518470469@nixpkgs.nixlore.dev>
+References: <102972@nixpkgs.nixlore.dev> <102972.rc518470469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103023#discussion_r518850700
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102972#discussion_r518854919
+X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bluetooth_battery/default.nix b/pkgs/applications/misc/bluetooth_battery/default.nix
-> @@ -0,0 +1,30 @@
-> +{ lib, fetchFromGitHub, buildPythonPackage, pybluez }:
-> +
-> +buildPythonPackage rec {
+> diff --git a/pkgs/applications/audio/plexamp/default.nix b/pkgs/applications/audio/plexamp/default.nix
+> @@ -2,13 +2,13 @@
+>  
+>  let
+>    pname = "plexamp";
+> -  version = "3.2.0";
+> +  version = "3.3.1";
+>    name = "${pname}-${version}";
 
-This does not look like a library to me, but rather a case for `buildPythonApplication`.
+Ah but it is used in the `installPhase` when linking  the binary.
+
+Is there a way to access the generated version?
