@@ -1,10 +1,12 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] libraw: 0.20.0 -> 0.20.2
-Date: Fri, 06 Nov 2020 04:38:32 +0000
-Message-ID: <102988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libraw: 0.20.0 -> 0.20.2
+Date: Fri, 06 Nov 2020 04:38:33 +0000
+Message-ID: <102988.patch.2dfbda76dee0@nixpkgs.nixlore.dev>
+In-Reply-To: <102988@nixpkgs.nixlore.dev>
+References: <102988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102988/commits/2dfbda76dee096030d2f9896f990b30c7813966e
 X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,25 +17,50 @@ https://nvd.nist.gov/vuln/detail/CVE-2020-15365
 https://nvd.nist.gov/vuln/detail/CVE-2020-15503
 https://nvd.nist.gov/vuln/detail/CVE-2020-24890
 (cherry picked from commit 0594e27df32346d3953d3f025d283451bfd7561a)
-
-###### Motivation for this change
-
-Addresses: #99802 - CVE-2020-24890
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/102988
-base-commit: cfab198c1665492a8d92fefe2ff938f214196ad0
+ pkgs/development/libraries/libraw/default.nix | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/libraw/default.nix b/pkgs/development/libraries/libraw/default.nix
+index b190d36acb52..f59f63c38ac7 100644
+--- a/pkgs/development/libraries/libraw/default.nix
++++ b/pkgs/development/libraries/libraw/default.nix
+@@ -1,25 +1,29 @@
+-{ stdenv, fetchurl, lcms2, pkgconfig }:
++{ stdenv, fetchFromGitHub, autoreconfHook, lcms2, pkgconfig }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libraw";
+-  version = "0.20.0";
++  version = "0.20.2";
+ 
+-  src = fetchurl {
+-    url = "https://www.libraw.org/data/LibRaw-${version}.tar.gz";
+-    sha256 = "18wlsvj6c1rv036ph3695kknpgzc3lk2ikgshy8417yfl8ykh2hz";
++  src = fetchFromGitHub {
++    owner = "LibRaw";
++    repo = "LibRaw";
++    rev = version;
++    sha256 = "16nm4r2l5501c9zvz25pzajq5id592jhn068scjxhr8np2cblybc";
+   };
+ 
+   outputs = [ "out" "lib" "dev" "doc" ];
+ 
+   propagatedBuildInputs = [ lcms2 ];
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig ];
+ 
+-  meta = {
++  enableParallelBuilding = true;
++
++  meta = with stdenv.lib; {
+     description = "Library for reading RAW files obtained from digital photo cameras (CRW/CR2, NEF, RAF, DNG, and others)";
+     homepage = "https://www.libraw.org/";
+-    license = stdenv.lib.licenses.gpl2Plus;
+-    platforms = stdenv.lib.platforms.unix;
++    license = licenses.gpl2Plus;
++    platforms = platforms.unix;
+   };
+ }
+ 
