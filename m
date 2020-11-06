@@ -1,33 +1,37 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.tls:_0.12.5_=E2=86=92_0.12.6?=
-Date: Fri, 06 Nov 2020 12:30:31 +0000
-Message-ID: <103014@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.tls:_0.12.5_=E2=86=92_0.12.6?=
+Date: Fri, 06 Nov 2020 12:30:32 +0000
+Message-ID: <103014.patch.a91df131ec8b@nixpkgs.nixlore.dev>
+In-Reply-To: <103014@nixpkgs.nixlore.dev>
+References: <103014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103014/commits/a91df131ec8bac057a706fb5557817c629ae3d6e
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support for OCaml 4.12
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103014
-base-commit: da04a8e39741bbf336344b75b9842f2a7dc76ac1
+ pkgs/development/ocaml-modules/tls/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/tls/default.nix b/pkgs/development/ocaml-modules/tls/default.nix
+index b52561d760e9..375c2de27e0e 100644
+--- a/pkgs/development/ocaml-modules/tls/default.nix
++++ b/pkgs/development/ocaml-modules/tls/default.nix
+@@ -6,12 +6,12 @@
+ buildDunePackage rec {
+   minimumOCamlVersion = "4.08";
+ 
+-  version = "0.12.5";
++  version = "0.12.6";
+   pname = "tls";
+ 
+   src = fetchurl {
+     url = "https://github.com/mirleft/ocaml-tls/releases/download/v${version}/tls-v${version}.tbz";
+-    sha256 = "1zsh3fx8l3d9lc9w516apzabqsix2ss8nv6kbbzjmp2d4hwh818b";
++    sha256 = "14b2289nhb65qm8wrw51y8qgz5ysn8hcbrj5plznd1pdzl46zxc9";
+   };
+ 
+   useDune2 = true;
