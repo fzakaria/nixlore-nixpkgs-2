@@ -1,46 +1,59 @@
 From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/28] haskell: improve documentation on ghcWithHoogle and developPackage
-Date: Fri, 06 Nov 2020 21:07:50 +0000
-Message-ID: <103038.patch.07e697d22d91@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/28] haskell: add withHoogle option to developPackage
+Date: Fri, 06 Nov 2020 21:07:51 +0000
+Message-ID: <103038.patch.a32c231007af@nixpkgs.nixlore.dev>
 In-Reply-To: <103038@nixpkgs.nixlore.dev>
 References: <103038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103038/commits/07e697d22d91a4f1ae75da32c457a432f46d7bd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103038/commits/a32c231007afc4a934bcca47a9ac7edb44a5f784
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/make-package-set.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/haskell-modules/make-package-set.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index ac65fad35270..77060c8d8641 100644
+index 77060c8d8641..2ce8ad989f8d 100644
 --- a/pkgs/development/haskell-modules/make-package-set.nix
 +++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -228,6 +228,9 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-     # optional set of arbitrary overrides, and an optional haskell package
-     # modifier, return a derivation appropriate for nix-build or nix-shell to
-     # build that package.
-+    # If 'returnShellEnv' is true this returns a derivation which will give you
-+    # an environment suitable for developing the listed packages with an
-+    # incremental tool like cabal-install.
+@@ -221,6 +221,7 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
+     #   , overrides : Defaulted (HaskellPackageOverrideSet)
+     #   , modifier : Defaulted
+     #   , returnShellEnv : Defaulted
++    #   , withHoogle : Defaulted
+     #   } -> NixShellAwareDerivation
+     # Given a path to a haskell package directory, an optional package name
+     # which defaults to the base name of the path, an optional set of source
+@@ -231,20 +232,26 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
+     # If 'returnShellEnv' is true this returns a derivation which will give you
+     # an environment suitable for developing the listed packages with an
+     # incremental tool like cabal-install.
++    # If 'withHoogle' is true (the default if a shell environment is requested)
++    # then 'ghcWithHoogle' is used to generate the derivation (instead of
++    # 'ghcWithPackages'), see the documentation there for more information.
      developPackage =
        { root
        , name ? builtins.baseNameOf root
-@@ -245,6 +248,13 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
+       , source-overrides ? {}
+       , overrides ? self: super: {}
+       , modifier ? drv: drv
+-      , returnShellEnv ? pkgs.lib.inNixShell }:
++      , returnShellEnv ? pkgs.lib.inNixShell
++      , withHoogle ? returnShellEnv }:
+       let drv =
+         (extensible-self.extend
+            (pkgs.lib.composeExtensions
+               (self.packageSourceOverrides source-overrides)
+               overrides))
+         .callCabal2nix name root {};
+-      in if returnShellEnv then (modifier drv).env else modifier drv;
++      in if returnShellEnv
++           then (modifier drv).envFunc {inherit withHoogle;}
++           else modifier drv;
  
      ghcWithPackages = selectFrom: withPackages (selectFrom self);
  
-+    # Put 'hoogle' into the derivation's PATH with a database containing all
-+    # the package's dependencies; run 'hoogle server --local' in a shell to
-+    # host a search engine for the dependencies.
-+    #
-+    # To reload the Hoogle server automatically on .cabal file changes try
-+    # this:
-+    # echo *.cabal | entr -r -- nix-shell --run 'hoogle server --local'
-     ghcWithHoogle = selectFrom:
-       let
-         packages = selectFrom self;
