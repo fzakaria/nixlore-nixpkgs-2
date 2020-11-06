@@ -1,26 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Move some qt5 style packages to qt5-packages.nix
-Date: Fri, 06 Nov 2020 21:15:51 +0000
-Message-ID: <102594.c723303178@nixpkgs.nixlore.dev>
-In-Reply-To: <102594@nixpkgs.nixlore.dev>
-References: <102594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediawiki: update 1.34.0 -> 1.34.4 [20.03]
+Date: Fri, 06 Nov 2020 21:15:59 +0000
+Message-ID: <102708.c723303232@nixpkgs.nixlore.dev>
+In-Reply-To: <102708@nixpkgs.nixlore.dev>
+References: <102708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102594#issuecomment-723303178
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102708#issuecomment-723303232
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It’s still rebuilding... Takes a lot of time.
-
-@unclechu I don't know if you finished building **your system** with this PR, but you could also try this, and it should cost you less rebuilds:
-
-```
-# If you need to: git clone https://github.com/NixOS/nixpkgs
-cd nixpkgs
-git checkout nixos-unstable
-git pull
-curl -Ls https://github.com/NixOS/nixpkgs/pull/102594.patch | git apply
-sudo nixos-rebuild switch -I nixpkgs=$PWD
-```
+@andir
