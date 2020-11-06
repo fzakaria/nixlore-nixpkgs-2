@@ -1,15 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: enable ppc64le bootstrap
-Date: Thu, 05 Nov 2020 05:48:19 +0000
-Message-ID: <99056.merged.1604555299@nixpkgs.nixlore.dev>
-In-Reply-To: <99056@nixpkgs.nixlore.dev>
-References: <99056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] OpenAFS 1.8 fixups
+Date: Fri, 06 Nov 2020 00:13:36 +0000
+Message-ID: <99379.c722719198@nixpkgs.nixlore.dev>
+In-Reply-To: <99379@nixpkgs.nixlore.dev>
+References: <99379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99056
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99379#issuecomment-722719198
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd01bae1e947f0f7f058a607d3df60fd70026ea3.
+Please update the commit author with `git config`, `git rebase -i`, its `e` command and `git commit --reset-author`, or update your github e-mail settings to include a match with the existing commits at http://github.com/settings/emails
+Exceptions might be possible, but github behaves better when it matches.
