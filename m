@@ -1,19 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquidprompt: 1.12.0 -> 1.12.1
-Date: Fri, 06 Nov 2020 18:00:40 +0000
-Message-ID: <102591.c723219335@nixpkgs.nixlore.dev>
-In-Reply-To: <102591@nixpkgs.nixlore.dev>
-References: <102591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkl: fix .pc file, add test
+Date: Fri, 06 Nov 2020 18:02:41 +0000
+Message-ID: <103005.rc518916240@nixpkgs.nixlore.dev>
+In-Reply-To: <103005.rc518779247@nixpkgs.nixlore.dev>
+References: <103005@nixpkgs.nixlore.dev> <103005.rc518779247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102591#issuecomment-723219335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103005#discussion_r518916240
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102591` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/science/math/mkl/test/default.nix b/pkgs/development/libraries/science/math/mkl/test/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    # Check regular Nix build.
+> +    gcc $(pkg-config --cflags --libs mkl-dynamic-ilp64-seq) test.c -o test
+> +
+> +    # Clear flags to ensure that we are purely relying on options
+> +    # provided by pkg-config.
+> +    NIX_CFLAGS_COMPILE="" \
+> +    NIX_LDFLAGS="" \
+> +      gcc $(pkg-config --cflags --libs mkl-dynamic-ilp64-seq) test.c -o test
 
-  1 package built:
-
-- liquidprompt
+It is inconsistent with the line above. Either intend the last 2 lines or intent nothing.
