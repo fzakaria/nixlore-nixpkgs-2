@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] MSBuild: Move to backup file to change LICENSE to lowercase.
-Date: Sat, 07 Nov 2020 12:11:47 +0000
-Message-ID: <102579.merged.1604751107@nixpkgs.nixlore.dev>
-In-Reply-To: <102579@nixpkgs.nixlore.dev>
-References: <102579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/57] treewide: Qt5.X -> Qt5.15 (when possible)
+Date: Sat, 07 Nov 2020 12:16:22 +0000
+Message-ID: <102840.c723438920@nixpkgs.nixlore.dev>
+In-Reply-To: <102840@nixpkgs.nixlore.dev>
+References: <102840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102579
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102840#issuecomment-723438920
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 434d9676aac1c3516f91fc9b778f9736902f9b56.
+Ok, I stop for this PR, time for week end :smile:
