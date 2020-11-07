@@ -1,15 +1,25 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.numpy-stl: 2.11.2 -> 2.12.0
-Date: Sat, 07 Nov 2020 14:41:24 +0000
-Message-ID: <102878.merged.1604760084@nixpkgs.nixlore.dev>
-In-Reply-To: <102878@nixpkgs.nixlore.dev>
-References: <102878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python27Packages.iniconfig: 1.0.1 -> 1.1.1
+Date: Sat, 07 Nov 2020 14:48:40 +0000
+Message-ID: <102821.c723454994@nixpkgs.nixlore.dev>
+In-Reply-To: <102821@nixpkgs.nixlore.dev>
+References: <102821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102878
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102821#issuecomment-723454994
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7fc648d734fef3be193c3e582f90129ae0b26ac.
+Result of `nixpkgs-review pr 102821` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- python27Packages.iniconfig
+- python37Packages.iniconfig
+- python37Packages.pytest_6
+- python37Packages.pytest_xdist_2
+- python38Packages.iniconfig
+- python38Packages.pytest_6
+- python38Packages.pytest_xdist_2
