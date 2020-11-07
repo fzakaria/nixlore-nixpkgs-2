@@ -1,15 +1,30 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: 0.12.0 -> 1.0.0-alpha
-Date: Sat, 07 Nov 2020 04:00:21 +0000
-Message-ID: <102968.c723387689@nixpkgs.nixlore.dev>
-In-Reply-To: <102968@nixpkgs.nixlore.dev>
-References: <102968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 1.10.0 -> 1.11.1
+Date: Sat, 07 Nov 2020 04:02:12 +0000
+Message-ID: <102698.c723387872@nixpkgs.nixlore.dev>
+In-Reply-To: <102698@nixpkgs.nixlore.dev>
+References: <102698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102968#issuecomment-723387689
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102698#issuecomment-723387872
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just noting here: I've opened [a discussion](https://nest.anu.dev/anu/zstd-seekable/discussions/1) on the appropriate repository on the Anu nest to fix building on aarch64.
+Result of `nixpkgs-review pr 102698` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- syncthing-gtk
+
+  1 package failed to build:
+
+- qsyncthingtray
+
+  4 packages built:
+
+- syncthing
+- syncthing-cli
+- syncthing-discovery
+- syncthing-relay
