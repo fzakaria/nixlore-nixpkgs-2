@@ -1,21 +1,17 @@
-From: "seppeljordan" <seppeljordan@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geant4: 10.6.2 -> 10.6.3
-Date: Sat, 07 Nov 2020 21:21:24 +0000
-Message-ID: <103095.c723496867@nixpkgs.nixlore.dev>
-In-Reply-To: <103095@nixpkgs.nixlore.dev>
-References: <103095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] thunderbird, thunderbird-bin: 78.4.0 -> 78.4.1
+Date: Sat, 07 Nov 2020 21:31:15 +0000
+Message-ID: <103075.r525684292@nixpkgs.nixlore.dev>
+In-Reply-To: <103075@nixpkgs.nixlore.dev>
+References: <103075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103095#issuecomment-723496867
-X-GitHub-Login: seppeljordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103075#pullrequestreview-525684292
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 103095` [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
-
-- g4py (python38Packages.geant4)
-- geant4
-- python37Packages.geant4
+Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
