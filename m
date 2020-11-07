@@ -1,19 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixUnstable: 2.4pre20201102_550e11f -> 2.4pre20201105_387f824
-Date: Sat, 07 Nov 2020 13:36:10 +0000
-Message-ID: <102932.r525653511@nixpkgs.nixlore.dev>
-In-Reply-To: <102932@nixpkgs.nixlore.dev>
-References: <102932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] WIP: Python: wrap and patch using `requiredPythonModules` instead of `propagatedBuildInputs`
+Date: Sat, 07 Nov 2020 14:01:44 +0000
+Message-ID: <102613.c723449967@nixpkgs.nixlore.dev>
+In-Reply-To: <102613@nixpkgs.nixlore.dev>
+References: <102613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102932#pullrequestreview-525653511
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102613#issuecomment-723449967
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While the change itself seems fine, I'd like to mention that Hydra doesn't build stuff anymore in `hydra-queue-runner` which can be reproduced by running `nixos/tests/hydra` on `master` and on this branch.
+Introduced a warning message that also suggests how the code should look.
 
-Unfortunately I don't have the time right now to look at this, but since Hydra requires `nixUnstable` these days, this is something that should be taken care of (cc @edolstra).
+Is there a better name than `requiredPythonModules`? First thing I would ask when I see it is "required for what"?
 
-After a brief check I identified https://github.com/NixOS/nix/commit/c4d903ddb009aa6472530699e154d85a24eac51d and https://github.com/NixOS/nix/commit/b43c13a9161daf1801188e61104debafa5243fe1 to be the cause, however I acknowledge that those are relevant fixes and I don't know enough about that to patch Hydra accordingly.
+Maybe also worth adding a note that it may be tempting to use the file in `$out/nix-support/` to get rid of `requiredPythonModules` altogether, however, at that point you lose the separation between build-time and run-time dependencies, and end up with the current situation.
