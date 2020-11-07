@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] zsh: 5.7.1 -> 5.8
-Date: Sat, 07 Nov 2020 02:09:37 +0000
-Message-ID: <102762.c723374438@nixpkgs.nixlore.dev>
-In-Reply-To: <102762@nixpkgs.nixlore.dev>
-References: <102762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Move some qt5 style packages to qt5-packages.nix
+Date: Sat, 07 Nov 2020 02:28:35 +0000
+Message-ID: <102594.c723376829@nixpkgs.nixlore.dev>
+In-Reply-To: <102594@nixpkgs.nixlore.dev>
+References: <102594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102762#issuecomment-723374438
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102594#issuecomment-723376829
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102762` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- passExtensions.pass-tomb
-
-  5 packages built:
-
-- grml-zsh-config
-- haskellPackages.hapistrano
-- zsh
-- zsh-autosuggestions
-- zsh-syntax-highlighting
+@doronbehar I had to rollback back to `nixos-20.09` because I have issues with Mesa in `nixos-unstable` and this patch doesn’t apply on top of `nixos-20.09`. While trying to run `ffplay` for an audio stream it fails to create a OpenGL window to render audio spectrum timeline:
+```
+libGL error: MESA-LOADER: failed to open iris (search paths /run/opengl-driver/lib/dri)
+libGL error: failed to load driver: iris
+libGL error: MESA-LOADER: failed to open iris (search paths /run/opengl-driver/lib/dri)
+libGL error: failed to load driver: iris
+libGL error: MESA-LOADER: failed to open swrast (search paths /run/opengl-driver/lib/dri)
+libGL error: failed to load driver: swrast
+```
