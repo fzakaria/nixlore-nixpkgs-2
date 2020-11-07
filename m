@@ -1,15 +1,75 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "seppeljordan" <seppeljordan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dasel: 1.1.0 -> 1.2.0
-Date: Sat, 07 Nov 2020 14:08:58 +0000
-Message-ID: <103072.merged.1604758138@nixpkgs.nixlore.dev>
-In-Reply-To: <103072@nixpkgs.nixlore.dev>
-References: <103072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mypy: 0.782 -> 0.790
+Date: Sat, 07 Nov 2020 14:15:37 +0000
+Message-ID: <103086.c723451465@nixpkgs.nixlore.dev>
+In-Reply-To: <103086@nixpkgs.nixlore.dev>
+References: <103086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103072
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103086#issuecomment-723451465
+X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1ae1e5d7c51cdc7853eaa072a535d5b13cdfdc2.
+Result of `nixpkgs-review pr 103086` [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- bareos
+- pepper
+
+  52 packages built:
+
+- ceph
+- ceph-client
+- errbot
+- fava
+- flexget
+- hydra-check (python38Packages.hydra-check)
+- libceph
+- mnemosyne
+- mypy (python38Packages.mypy)
+- nix-pin
+- python37Packages.WSME
+- python37Packages.algebraic-data-types
+- python37Packages.cheroot
+- python37Packages.cherrypy
+- python37Packages.hydra-check
+- python37Packages.ics
+- python37Packages.irc
+- python37Packages.jaraco_logging
+- python37Packages.mypy
+- python37Packages.portend
+- python37Packages.pyalgotrade
+- python37Packages.pyls-mypy
+- python37Packages.pynamodb
+- python37Packages.pytest-mypy
+- python37Packages.tatsu
+- python37Packages.tempora
+- python37Packages.typer
+- python37Packages.ws4py
+- python37Packages.zerobin
+- python38Packages.WSME
+- python38Packages.algebraic-data-types
+- python38Packages.cheroot
+- python38Packages.cherrypy
+- python38Packages.ics
+- python38Packages.irc
+- python38Packages.jaraco_logging
+- python38Packages.portend
+- python38Packages.pyalgotrade
+- python38Packages.pyls-mypy
+- python38Packages.pynamodb
+- python38Packages.pytest-mypy
+- python38Packages.tatsu
+- python38Packages.tempora
+- python38Packages.typer
+- python38Packages.ws4py
+- python38Packages.zerobin
+- sabnzbd
+- samba4Full
+- thonny
+- tribler
+- ulauncher
+- zfs-replicate
