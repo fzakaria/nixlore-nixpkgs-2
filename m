@@ -1,15 +1,32 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: remove unused forceImportAll option
-Date: Sat, 07 Nov 2020 00:20:32 +0000
-Message-ID: <102809.c723357002@nixpkgs.nixlore.dev>
-In-Reply-To: <102809@nixpkgs.nixlore.dev>
-References: <102809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cocoapods: 1.9.3 -> 1.10.0
+Date: Sat, 07 Nov 2020 00:24:38 +0000
+Message-ID: <103048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102809#issuecomment-723357002
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103048
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you add a `mkRemovedOptionModule` with a small message letting the users know why this was removed?
+###### Motivation for this change
+https://github.com/CocoaPods/CocoaPods/releases/tag/1.10.0
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103048
+base-commit: 3b0b249a6c509997c8ca18e129a144ead027583e
