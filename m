@@ -1,27 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: init at 2.07
-Date: Sat, 07 Nov 2020 11:39:45 +0000
-Message-ID: <102939.r525647343@nixpkgs.nixlore.dev>
-In-Reply-To: <102939@nixpkgs.nixlore.dev>
-References: <102939@nixpkgs.nixlore.dev>
+Subject: Re: vdirsyncer: why is there a default plus a stable?
+Date: Sat, 07 Nov 2020 11:47:35 +0000
+Message-ID: <103026.c723436009@nixpkgs.nixlore.dev>
+In-Reply-To: <103026@nixpkgs.nixlore.dev>
+References: <103026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102939#pullrequestreview-525647343
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103026#issuecomment-723436009
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+PR here: https://github.com/NixOS/nixpkgs/pull/103073
 
-LGTM. Thanks for making the changes. I made a small change to the `maintainers` attr (since `lib` was already in scope).
-
-Result of `nixpkgs-review pr 102939` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- seaweedfs
-
-I'll merge after ofborg is also happy.
-
-Reviewed-by: danieldk <danieldk@users.noreply.github.com>
+@DamienCassou When I tried to implement your comment, I noticed I didn't fully understand it: ``vdirsyncerStable`` doesn't point to ``default.nix`` in my PR, but just throws a message instead.  If that is not OK, please tell me what I should do.
