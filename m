@@ -1,24 +1,37 @@
 From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Is there a neat way of using gitIgnoreSource with haskellPackages.developPackage
-Date: Sat, 07 Nov 2020 08:24:57 +0000
-Message-ID: <103062.c723417682@nixpkgs.nixlore.dev>
-In-Reply-To: <103062@nixpkgs.nixlore.dev>
-References: <103062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell: default name to "" when root isn't a path in developPackage
+Date: Sat, 07 Nov 2020 08:31:43 +0000
+Message-ID: <103063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103062#issuecomment-723417682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103063
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Better yet: 
+See https://github.com/NixOS/nixpkgs/issues/103062
 
-```nix
-haskellPackages.developPackage {
-  name = "";
-  root = pkgs.nix-gitignore.gitignoreSource [ ] ./.;
-}
-```
+I don't think the documentation on developPackage really needs updating, at the risk of making it too verbose.
 
-This doesn't generate the exact same derivation, but it's functionally the same:
+###### Motivation for this change
+
+This allows derivation outputs to be used as the `root` attribute in `developPackage`
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103063
+base-commit: 3452368788df9d106847f88c459185f6c0cb03c1
