@@ -1,17 +1,27 @@
-From: "unclechu" <unclechu@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Move some qt5 style packages to qt5-packages.nix
-Date: Sat, 07 Nov 2020 08:10:51 +0000
-Message-ID: <102594.c723416510@nixpkgs.nixlore.dev>
-In-Reply-To: <102594@nixpkgs.nixlore.dev>
-References: <102594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seaweedfs: init at 2.07
+Date: Sat, 07 Nov 2020 08:34:46 +0000
+Message-ID: <102939.rc519153120@nixpkgs.nixlore.dev>
+In-Reply-To: <102939.rc519146677@nixpkgs.nixlore.dev>
+References: <102939@nixpkgs.nixlore.dev> <102939.rc519146677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102594#issuecomment-723416510
-X-GitHub-Login: unclechu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102939#discussion_r519153120
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar I have tried rebooting to fix this, it did not help. And yes, it’s not related to this PR but to `nixos-unstable` branch, something is broken there.
+> diff --git a/pkgs/applications/networking/seaweedfs/default.nix b/pkgs/applications/networking/seaweedfs/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    sha256 = "0yrfpj4ph9f321vqfn1zadv44pqa3ivjq9rx6gsz9hlv50gfaqn1";
+> +  };
+> +
+> +  vendorSha256 = "1ysqagi4y25bi84h5fhkdimnsigy43klf6hrcqn7q75382fb4bzn";
+> +
+> +  subPackages = [ "weed" ];
+> +
+> +  meta = with lib; {
 
-About applying a patch. It was git (`git apply`) that was failing to apply the patch on top of `nixos-20.09`, no reboot would help with this.
+Getting somewhat mixed messages here (https://discourse.nixos.org/t/casual-nixpkgs-contributions/9607/2) - but happy to add myself as maintainer.
