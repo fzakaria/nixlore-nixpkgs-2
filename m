@@ -1,20 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vdirsyncer: deprecate vdirsyncerStable
-Date: Sat, 07 Nov 2020 16:27:23 +0000
-Message-ID: <103073.c723465649@nixpkgs.nixlore.dev>
-In-Reply-To: <103073@nixpkgs.nixlore.dev>
-References: <103073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colobot: init at 0.1.12-alpha
+Date: Sat, 07 Nov 2020 16:33:23 +0000
+Message-ID: <103077.rc519194158@nixpkgs.nixlore.dev>
+In-Reply-To: <103077.rc519189355@nixpkgs.nixlore.dev>
+References: <103077@nixpkgs.nixlore.dev> <103077.rc519189355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103073#issuecomment-723465649
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103077#discussion_r519194158
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Thanks for the feedback, but I am not getting those errors.
-When I run ``nix-env -f $NIXPKGS -iA khal``, I *do* get ``build succeeded, 7 warnings.``, but I don't get those make errors.
+> diff --git a/pkgs/games/colobot/data.nix b/pkgs/games/colobot/data.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  enableParallelBuilding = false;
+> +  # Build procedure requires the data folder
+> +  patchPhase = ''
+> +    cp -r $src localSrc
+> +    find -type d -exec chmod +w {} \;
+> +    for po in localSrc/help/{bots,cbot,object,generic,programs}/po/* localSrc/levels/*{/*/*,}/po/*; do
+> +      rm $po
+> +      touch $po
 
-Both ``vdirsyncer sync`` and ``khal list -o`` work as expected here.
-
-How did you install khal?
+This one is breaking the build, it is not equivalent
