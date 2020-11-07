@@ -1,33 +1,39 @@
-From: "dbirks" <dbirks@users.noreply.github.com>
+From: "David Birks" <david@birks.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ssmsh: init at 1.4.3
-Date: Sat, 07 Nov 2020 04:46:33 +0000
-Message-ID: <103052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add dbirks
+Date: Sat, 07 Nov 2020 04:46:34 +0000
+Message-ID: <103052.patch.7aa50bb38ba2@nixpkgs.nixlore.dev>
+In-Reply-To: <103052@nixpkgs.nixlore.dev>
+References: <103052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103052/commits/7aa50bb38ba24dc6b1116152c85b15638ba5f542
 X-GitHub-Login: dbirks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding a tool that I started using recently. It allows you to browse and edit AWS Parameter Store, kind of in the same way as you would move around in a filesystem (with `cd`, `ls`, `mv`, `rm`). I've found it quite handy.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103052
-base-commit: e45d10d0e65d2f845be40e087f11a64fe1dc41e4
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bacd3dab9aae..15292ae51427 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2011,6 +2011,16 @@
+     githubId = 49904992;
+     name = "Dawid Sowa";
+   };
++  dbirks = {
++    email = "david@birks.dev";
++    github = "dbirks";
++    githubId = 7545665;
++    name = "David Birks";
++    keys = [{
++      longkeyid = "ed25519/0xBB999F83D9A19A36";
++      fingerprint = "B26F 9AD8 DA20 3392 EF87  C61A BB99 9F83 D9A1 9A36";
++    }];
++  };
+   dbohdan = {
+     email = "dbohdan@dbohdan.com";
+     github = "dbohdan";
