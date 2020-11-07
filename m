@@ -1,27 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak_client: 3.5.3 -> 3.5.6
-Date: Sat, 07 Nov 2020 15:59:22 +0000
-Message-ID: <103084.rc519191186@nixpkgs.nixlore.dev>
-In-Reply-To: <103084.rc519189886@nixpkgs.nixlore.dev>
-References: <103084@nixpkgs.nixlore.dev> <103084.rc519189886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-test-python: disallow aliases
+Date: Sat, 07 Nov 2020 16:00:29 +0000
+Message-ID: <103074.c723462793@nixpkgs.nixlore.dev>
+In-Reply-To: <103074@nixpkgs.nixlore.dev>
+References: <103074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103084#discussion_r519191186
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103074#issuecomment-723462793
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
-> @@ -99,15 +99,15 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  meta = {
-> +  meta = with stdenv.lib; {
->      description = "The TeamSpeak voice communication tool";
->      homepage = "https://teamspeak.com/";
->      license = {
->        fullName = "Teamspeak client license";
->        url = "http://sales.teamspeakusa.com/licensing.php";
-
-Yeah; perhaps more annoyingly it doesn't actually list the client license there. I'm trying to find a better source.
+Need to add it to the machine configuration instead.
