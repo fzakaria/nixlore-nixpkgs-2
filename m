@@ -1,36 +1,45 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] firefox: 78.3.1esr -> 78.4.0esr
-Date: Sat, 07 Nov 2020 17:08:18 +0000
-Message-ID: <103093.patch.386af259cee8@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] opensc: patch for CVE-2020-26570, CVE-2020-26572
+Date: Sat, 07 Nov 2020 17:08:19 +0000
+Message-ID: <103093.patch.b94c22f71724@nixpkgs.nixlore.dev>
 In-Reply-To: <103093@nixpkgs.nixlore.dev>
 References: <103093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103093/commits/386af259cee85ca068c15cf3142538d5198b15b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103093/commits/b94c22f717243da29a7ae4f7501e7fcaf884dab0
 X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 910a4bc162a3a2d884999d0ba3e65a454721f10a)
+(cherry picked from commit c4237e2be1f24ee12721f8e1549fced17bbbd567)
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/opensc/default.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 4bd21259ae5d..c191f7f64184 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -35,10 +35,10 @@ rec {
+diff --git a/pkgs/tools/security/opensc/default.nix b/pkgs/tools/security/opensc/default.nix
+index 315cd1c8c285..b5bb4f05d3ba 100644
+--- a/pkgs/tools/security/opensc/default.nix
++++ b/pkgs/tools/security/opensc/default.nix
+@@ -16,6 +16,21 @@ stdenv.mkDerivation rec {
+     sha256 = "0mg8qmhww3li1isfgvn5hang1hq58zra057ilvgci88csfziv5lv";
+   };
  
-   firefox-esr-78 = common rec {
-     pname = "firefox-esr";
--    ffversion = "78.3.1esr";
-+    ffversion = "78.4.0esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "10a7xfp396n81aj17fbl1b1jr8gbn5ild2ig5cfz6r5ff3wfbjs3x0iqrlwqnjfdqq2pw19k2yrv91iwymd8jwjj4p35xsfivgn0a0n";
-+      sha512 = "13640ssp1nq9dsfv8jqfw2paqk3wzwc4r47mvbhb4l9h990gzzb2chhlcjq066b7r3q9s0nq3iyk847vzi7z1yvhrhsnzfgk9g9gpnr";
-     };
- 
-     patches = [
++  patches = [
++    (fetchpatch {
++      # https://nvd.nist.gov/vuln/detail/CVE-2020-26570
++      name = "CVE-2020-26570.patch";
++      url = "https://github.com/OpenSC/OpenSC/commit/6903aebfddc466d966c7b865fae34572bf3ed23e.patch";
++      sha256 = "sha256-aB9iCVcdp9zFhZiSv5A399Ttj7NUHRVgXr0EfmMwKN4=";
++    })
++    (fetchpatch {
++      # https://nvd.nist.gov/vuln/detail/CVE-2020-26572
++      name = "CVE-2020-26572.patch";
++      url = "https://github.com/OpenSC/OpenSC/commit/9d294de90d1cc66956389856e60b6944b27b4817.patch";
++      sha256 = "sha256-gKJaR5K+NaXh4NeTkGpzHzHCdpt6n54Hnt1GAq0tA9o=";
++    })
++  ];
++
+   nativeBuildInputs = [ pkgconfig autoreconfHook ];
+   buildInputs = [
+     zlib readline openssl libassuan
