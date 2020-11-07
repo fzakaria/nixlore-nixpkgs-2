@@ -1,35 +1,39 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_pythonPackages.psautohint:_2.1.1_=E2=86=92_2.1.2?=
-Date: Sat, 07 Nov 2020 14:23:58 +0000
-Message-ID: <103088@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_pythonPackages.psautohint:_2.1.1_=E2=86=92_2.1.2?=
+Date: Sat, 07 Nov 2020 14:23:59 +0000
+Message-ID: <103088.patch.fa5367f2cb3e@nixpkgs.nixlore.dev>
+In-Reply-To: <103088@nixpkgs.nixlore.dev>
+References: <103088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103088/commits/fa5367f2cb3e1205953937aec936736ec8e4cb91
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-<https://github.com/adobe-type-tools/psautohint/blob/master/NEWS.md#v212---november-6-2020>
-
-Version bounds have been pushed to 4.16.1 for `fonttools` as well, probably a good idea to merge #99012 as well.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103088
-base-commit: ac47d6a121e46cceddde49e0b7c17ce8282464f9
+ pkgs/development/python-modules/psautohint/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/psautohint/default.nix b/pkgs/development/python-modules/psautohint/default.nix
+index b439c05f0b87..fb9237c89344 100644
+--- a/pkgs/development/python-modules/psautohint/default.nix
++++ b/pkgs/development/python-modules/psautohint/default.nix
+@@ -6,14 +6,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "psautohint";
+-  version = "2.1.1";
++  version = "2.1.2";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner  = "adobe-type-tools";
+     repo   = pname;
+-    sha256 = "00n9bycjmvx1fb4332bdj53f01q86ajndrvid9idpiyzybmd5vp4";
++    sha256 = "1s2l54gzn11y07zaggprwif7r3ia244qijjhkbvjdx4jsgc5df8n";
+     rev    = "v${version}";
+     fetchSubmodules = true; # data dir for tests
+   };
