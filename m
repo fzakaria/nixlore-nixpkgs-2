@@ -1,15 +1,20 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox fails to build, blocks 20.09 and unstable
-Date: Sat, 07 Nov 2020 15:51:23 +0000
-Message-ID: <103070.c723461804@nixpkgs.nixlore.dev>
-In-Reply-To: <103070@nixpkgs.nixlore.dev>
-References: <103070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colobot: init at 0.1.12-alpha
+Date: Sat, 07 Nov 2020 15:55:20 +0000
+Message-ID: <103077.c723462217@nixpkgs.nixlore.dev>
+In-Reply-To: <103077@nixpkgs.nixlore.dev>
+References: <103077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103070#issuecomment-723461804
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103077#issuecomment-723462217
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Guess I made a mistake somewhere.
+Result of `nixpkgs-review pr 103077` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- colobot
+- colobot-data
