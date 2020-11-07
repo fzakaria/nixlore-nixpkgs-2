@@ -1,27 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] looking-glass-client: B1 -> B2
-Date: Sat, 07 Nov 2020 08:44:59 +0000
-Message-ID: <101820.rc519153982@nixpkgs.nixlore.dev>
-In-Reply-To: <101820.rc518609621@nixpkgs.nixlore.dev>
-References: <101820@nixpkgs.nixlore.dev> <101820.rc518609621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fortune-mod: 2.10.0 -> 3.2.0
+Date: Sat, 07 Nov 2020 10:16:40 +0000
+Message-ID: <102027.rc519161531@nixpkgs.nixlore.dev>
+In-Reply-To: <102027@nixpkgs.nixlore.dev>
+References: <102027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101820#discussion_r519153982
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102027#discussion_r519161531
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/looking-glass-client/default.nix b/pkgs/applications/virtualization/looking-glass-client/default.nix
-> @@ -1,35 +1,33 @@
-> [...]
->  
-> -  installPhase = ''
-> -    mkdir -p $out/bin
-> -    mv looking-glass-client $out/bin
-> +  # Fix some sort of AVX compiler problem.
-> +  preConfigure = ''
-> +    sed -i "s/-ggdb>\"/-ggdb>\"\n  \"-mavx\"/" CMakeLists.txt
->    '';
+> diff --git a/pkgs/tools/misc/fortune/update.sh b/pkgs/tools/misc/fortune/update.sh
+> @@ -0,0 +1,5 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -i bash -p curl common-updater-scripts jq
+> +
+> +version="$(curl "https://api.github.com/repos/shlomif/fortune-mod/releases" | jq '.[0].name' --raw-output)"
 
-Yes, thank you for the much more elegant fix!
+Since the releases are apparently on GitHub, wouldn't it be better to use `fromFromGitHub` for the `src` attribute?
+
+(The update script and `src` are then in sync as well.)
