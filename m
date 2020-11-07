@@ -1,16 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vdirsyncer: why is there a default plus a stable?
-Date: Sat, 07 Nov 2020 10:33:19 +0000
-Message-ID: <103026.c723428754@nixpkgs.nixlore.dev>
-In-Reply-To: <103026@nixpkgs.nixlore.dev>
-References: <103026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.binary-instances: get building again
+Date: Sat, 07 Nov 2020 11:30:29 +0000
+Message-ID: <103054.merged.1604748629@nixpkgs.nixlore.dev>
+In-Reply-To: <103054@nixpkgs.nixlore.dev>
+References: <103054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103026#issuecomment-723428754
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103054
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I'll do a PR then.
-Thanks for clearing it up, @DamienCassou and @untitaker!
+Merged into haskell-updates as 7f39029b3136e4aa97e24e7df9565f531e12c8ab.
