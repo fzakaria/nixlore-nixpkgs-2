@@ -1,29 +1,19 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.vulkan: add 32 bit platforms to unsupported-platforms
-Date: Sat, 07 Nov 2020 01:36:31 +0000
-Message-ID: <103020.c723370248@nixpkgs.nixlore.dev>
-In-Reply-To: <103020@nixpkgs.nixlore.dev>
-References: <103020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Initial implementation of cross-compilation to Knuth's MMIX
+Date: Sat, 07 Nov 2020 01:41:26 +0000
+Message-ID: <102766.c723370909@nixpkgs.nixlore.dev>
+In-Reply-To: <102766@nixpkgs.nixlore.dev>
+References: <102766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103020#issuecomment-723370248
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102766#issuecomment-723370909
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Result of `nixpkgs-review pr 102766` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-On Sat, Nov 7, 2020, 3:28 AM Peter Simons <notifications@github.com> wrote:
+  1 package built:
 
-> Merged #103020 <https://github.com/NixOS/nixpkgs/pull/103020> into
-> haskell-updates.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/103020#event-3968617509>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAGRJXDNG4XY2ZODPGBSJP3SORE5NANCNFSM4TMYRSFA>
-> .
->
+- mmixware
