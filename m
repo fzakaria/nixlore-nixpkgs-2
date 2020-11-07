@@ -1,15 +1,15 @@
-From: "greydot" <greydot@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whalebird: init at 4.3.1
-Date: Fri, 06 Nov 2020 23:09:15 +0000
-Message-ID: <101689.c723339839@nixpkgs.nixlore.dev>
-In-Reply-To: <101689@nixpkgs.nixlore.dev>
-References: <101689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devilutionx: 1.0.1 -> 1.1.0 @ 1432fbc8e
+Date: Sat, 07 Nov 2020 14:14:41 +0000
+Message-ID: <101633.c723451367@nixpkgs.nixlore.dev>
+In-Reply-To: <101633@nixpkgs.nixlore.dev>
+References: <101633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101689#issuecomment-723339839
-X-GitHub-Login: greydot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101633#issuecomment-723451367
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 4.3.0
+Disabled darwin build. Seems that it works fine on linux. Can it be merged?
