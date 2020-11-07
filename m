@@ -1,15 +1,15 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualbox incompatible with plasma desktop on 20.09
-Date: Sat, 07 Nov 2020 12:55:50 +0000
-Message-ID: <101023.c723443012@nixpkgs.nixlore.dev>
-In-Reply-To: <101023@nixpkgs.nixlore.dev>
-References: <101023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doxygen: 1.8.19 -> 1.8.20
+Date: Sat, 07 Nov 2020 20:18:22 +0000
+Message-ID: <100881.c723490261@nixpkgs.nixlore.dev>
+In-Reply-To: <100881@nixpkgs.nixlore.dev>
+References: <100881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101023#issuecomment-723443012
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100881#issuecomment-723490261
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the late testing, just to confirm: it's working.
+Replaced by PR #102196.
