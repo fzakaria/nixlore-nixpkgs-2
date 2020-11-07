@@ -1,18 +1,15 @@
-From: "khuey" <khuey@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Improve support for the rr debugger in nixos containers
-Date: Sat, 07 Nov 2020 20:05:46 +0000
-Message-ID: <99535.c723488768@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2020 22:13:08 +0000
+Message-ID: <99535.c723501771@nixpkgs.nixlore.dev>
 In-Reply-To: <99535@nixpkgs.nixlore.dev>
 References: <99535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99535#issuecomment-723488768
-X-GitHub-Login: khuey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99535#issuecomment-723501771
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note rr has made a new release.
-> https://github.com/mozilla/rr/releases/tag/5.4.0
-
-Beyond including a more useful error message for the case you hit, there shouldn't be relevant changes for you.
+Yeah I made a note because 1) I didn't check if we updated the "stable" package yet, 2) I added an "unstable" attribute to temporarily hold a package with the fixes, so (2) is now unnecessary.
