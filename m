@@ -1,17 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Startx improvements
-Date: Sat, 07 Nov 2020 11:02:50 +0000
-Message-ID: <100774.c723431435@nixpkgs.nixlore.dev>
-In-Reply-To: <100774@nixpkgs.nixlore.dev>
-References: <100774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soil: fix dead url, enable on darwin
+Date: Sat, 07 Nov 2020 12:13:23 +0000
+Message-ID: <101042.merged.1604751203@nixpkgs.nixlore.dev>
+In-Reply-To: <101042@nixpkgs.nixlore.dev>
+References: <101042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100774#issuecomment-723431435
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101042
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
+Merged into master as d464bdce84575611b27c5e2b3c7962b3adfca527.
