@@ -1,17 +1,24 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Fix error message when checkPhase is missing
-Date: Sat, 07 Nov 2020 19:21:25 +0000
-Message-ID: <103068.c723484090@nixpkgs.nixlore.dev>
-In-Reply-To: <103068@nixpkgs.nixlore.dev>
-References: <103068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colobot: init at 0.1.12-alpha
+Date: Sat, 07 Nov 2020 19:22:56 +0000
+Message-ID: <103077.rc519209294@nixpkgs.nixlore.dev>
+In-Reply-To: <103077.patch.80bff15d7b9b@nixpkgs.nixlore.dev>
+References: <103077@nixpkgs.nixlore.dev> <103077.patch.80bff15d7b9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103068#issuecomment-723484090
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103077#discussion_r519209294
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wonder how long this has been this way.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -186,6 +186,10 @@ in
+>  
+>    corgi = callPackage ../development/tools/corgi { };
+>  
+> +  colobot = callPackage ../games/colobot {};
+> +
+> +  colobot-data = callPackage ../games/colobot/data.nix {};
 
-Since 50af975d8595c7fce05bc8bbd9db93e3c4cece25, (`git blame` is a squealer)
+does this need to be exposed as a top-level attr?
