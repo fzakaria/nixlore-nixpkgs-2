@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.apron: split into multiple outputs
-Date: Sat, 07 Nov 2020 04:22:44 +0000
-Message-ID: <102720.rc519097604@nixpkgs.nixlore.dev>
-In-Reply-To: <102720.rc517455501@nixpkgs.nixlore.dev>
-References: <102720@nixpkgs.nixlore.dev> <102720.rc517455501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] haskellPackages.update-nix-fetchgit fixes
+Date: Sat, 07 Nov 2020 04:38:22 +0000
+Message-ID: <102997.rc519098717@nixpkgs.nixlore.dev>
+In-Reply-To: <102997.rc519084582@nixpkgs.nixlore.dev>
+References: <102997@nixpkgs.nixlore.dev> <102997.rc519084582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102720#discussion_r519097604
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102997#discussion_r519098717
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/apron/default.nix b/pkgs/development/ocaml-modules/apron/default.nix
-> @@ -13,8 +13,21 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1445,6 +1450,37 @@ self: super: {
 > [...]
-> +    ./configure -prefix $out
-> +    mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/stublibs
-> +    runHook postConfigure
-> +  '';
-> +
-> +  postInstall = ''
-> +    mkdir -p $dev/lib
-> +    mv $out/lib/ocaml $dev/lib/
+> +      hnix = self.hnix.override { inherit optparse-applicative; };
+> +      tasty = self.tasty.override { inherit optparse-applicative; };
+> +      tasty-golden = self.tasty-golden.override {
+> +        inherit tasty optparse-applicative;
+> +        tasty-hunit = self.tasty-hunit.override { inherit tasty; };
+> +      };
+> +    }) (drv: {
+> +      buildTools = drv.buildTools or [ ] ++ deps ++ [ pkgs.makeWrapper ];
 
-No, it does not. I this required here?
+Ah of course, thanks. I've added this now, along with `addTestToolDepends` to `lib.nix`
