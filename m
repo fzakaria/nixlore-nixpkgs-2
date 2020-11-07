@@ -1,15 +1,15 @@
 From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] Merge pull request #100163 from primeos/chromium-backport
-Date: Sat, 07 Nov 2020 17:07:37 +0000
-Message-ID: <103093.patch.ff6fda61600c@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] Merge pull request #100221 from fadenb/graylog_3.3.7_20.03
+Date: Sat, 07 Nov 2020 17:07:38 +0000
+Message-ID: <103093.patch.9ab537f115e1@nixpkgs.nixlore.dev>
 In-Reply-To: <103093@nixpkgs.nixlore.dev>
 References: <103093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103093/commits/ff6fda61600cc60404bab5cb6b18b8636785b7bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103093/commits/9ab537f115e1705d39b8b9ed320af374fc0a1eac
 X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ff6fda61600cc60404bab5cb6b18b8636785b7bc is a merge and has no patch of its own.]
+[nixlore: commit 9ab537f115e1705d39b8b9ed320af374fc0a1eac is a merge and has no patch of its own.]
