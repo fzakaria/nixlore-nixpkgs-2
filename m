@@ -1,16 +1,18 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux_zen: 5.9.3 -> 5.9.6
-Date: Sat, 07 Nov 2020 15:20:10 +0000
-Message-ID: <103081.c723458527@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2020 15:33:03 +0000
+Message-ID: <103081.r525660799@nixpkgs.nixlore.dev>
 In-Reply-To: <103081@nixpkgs.nixlore.dev>
 References: <103081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103081#issuecomment-723458527
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103081#pullrequestreview-525660799
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
 
 Result of `nixpkgs-review pr 103081` [1](https://github.com/Mic92/nixpkgs-review)
 
@@ -25,11 +27,10 @@ Result of `nixpkgs-review pr 103081` [1](https://github.com/Mic92/nixpkgs-review
 - linuxPackages_zen.sch_cake
 - linuxPackages_zen.tbs
 
-  20 packages failed to build:
+  19 packages failed to build:
 
 - linuxPackages_zen.amdgpu-pro
 - linuxPackages_zen.anbox
-- linuxPackages_zen.ati_drivers_x11
 - linuxPackages_zen.broadcom_sta
 - linuxPackages_zen.chipsec
 - linuxPackages_zen.cryptodev
@@ -66,10 +67,10 @@ Result of `nixpkgs-review pr 103081` [1](https://github.com/Mic92/nixpkgs-review
 - linuxPackages_zen.intel-speed-select
 - linuxPackages_zen.it87
 - linuxPackages_zen.jool
-- linuxPackages_zen.kernel
+- linux_zen (linuxPackages_zen.kernel)
 - linuxPackages_zen.mba6x_bl
 - linuxPackages_zen.netatop
-- linuxPackages_zen.nvidia_x11
+- linuxPackages_zen.nvidia_x11 (linuxPackages_zen.nvidia_x11_beta)
 - linuxPackages_zen.nvidiabl
 - linuxPackages_zen.oci-seccomp-bpf-hook
 - linuxPackages_zen.openrazer
@@ -100,5 +101,9 @@ Result of `nixpkgs-review pr 103081` [1](https://github.com/Mic92/nixpkgs-review
 - linuxPackages_zen.x86_energy_perf_policy
 - linuxPackages_zen.xpadneo
 - linuxPackages_zen.zenpower
-- linuxPackages_zen.zfs
+- linuxPackages_zen.zfs (linuxPackages_zen.zfsStable)
 - linuxPackages_zen.zfsUnstable
+
+Working as expected.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
