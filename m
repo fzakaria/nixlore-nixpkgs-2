@@ -1,17 +1,16 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/jellyfin: add some systemd security options
-Date: Sat, 07 Nov 2020 15:56:41 +0000
-Message-ID: <98176.c723462356@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2020 15:58:13 +0000
+Message-ID: <98176.c723462535@nixpkgs.nixlore.dev>
 In-Reply-To: <98176@nixpkgs.nixlore.dev>
 References: <98176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98176#issuecomment-723462356
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98176#issuecomment-723462535
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running the command as the jellyfin user on the command line succeeds. 
-
-I don't know how to emulate the restricted execution environment of the systemd service when the security options are enabled...
+A simply way would be overriding the ExecStart of the jellyfin service with
+the ffmpeg command. The logs will be captured in the journal.
