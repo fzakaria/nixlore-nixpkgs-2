@@ -1,15 +1,17 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "loewenheim" <loewenheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krusader: added qtbase in mkDerivation
-Date: Sat, 07 Nov 2020 19:27:20 +0000
-Message-ID: <103094.c723484674@nixpkgs.nixlore.dev>
-In-Reply-To: <103094@nixpkgs.nixlore.dev>
-References: <103094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vdirsyncer: deprecate vdirsyncerStable
+Date: Sat, 07 Nov 2020 19:29:43 +0000
+Message-ID: <103073.r525675787@nixpkgs.nixlore.dev>
+In-Reply-To: <103073@nixpkgs.nixlore.dev>
+References: <103073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103094#issuecomment-723484674
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103073#pullrequestreview-525675787
+X-GitHub-Login: loewenheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please rename the commit and PR with the package name as a prefix please
+Approved.
+
+Reviewed-by: loewenheim <loewenheim@users.noreply.github.com>
