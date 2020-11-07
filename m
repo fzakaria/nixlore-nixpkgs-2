@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "yurkobb" <yurkobb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/40] [20.09] Staging next
-Date: Sat, 07 Nov 2020 09:42:54 +0000
-Message-ID: <102662.c723424215@nixpkgs.nixlore.dev>
-In-Reply-To: <102662@nixpkgs.nixlore.dev>
-References: <102662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tor-browser-bundle-bin: fix (noscript) extension startup
+Date: Sat, 07 Nov 2020 09:50:23 +0000
+Message-ID: <102622.c723424873@nixpkgs.nixlore.dev>
+In-Reply-To: <102622@nixpkgs.nixlore.dev>
+References: <102622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102662#issuecomment-723424215
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102622#issuecomment-723424873
+X-GitHub-Login: yurkobb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Blocked on hydra build timeouts, see https://github.com/NixOS/hydra/issues/830
+Thank you for investing time into this... I'm too unfamiliar with the architecture of the profile to understand what is going on. I was thinking though - is there a possibility of an altogether different way of using TBB at all, perhaps by using [buildFHSUserEnv](https://nixos.org/manual/nixpkgs/stable/#sec-fhs-environments) and run the unmodified TBB from torproject.org? This way it would self-manage its installation wherever we install it, per-user. What do you think?
