@@ -1,33 +1,31 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: Add documentationTarball to lib
-Date: Sat, 07 Nov 2020 11:27:54 +0000
-Message-ID: <103066.rc519167564@nixpkgs.nixlore.dev>
-In-Reply-To: <103066.patch.02a5994bc4ad@nixpkgs.nixlore.dev>
-References: <103066@nixpkgs.nixlore.dev> <103066.patch.02a5994bc4ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vdirsyncer: deprecate vdirsyncerStable
+Date: Sat, 07 Nov 2020 11:43:49 +0000
+Message-ID: <103073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103066#discussion_r519167564
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103073
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
-> @@ -232,6 +232,31 @@ rec {
-> [...]
->    });
->  
-> +  /* Create a documentation tarball suitable for uploading to Hackage instead
-> +     of building the package.
-> +   */
-> +  documentationTarball = pkg:
-> +    pkgs.lib.overrideDerivation pkg (drv: {
-> +      name = "${drv.pname}-${drv.version}-docs";
+###### Motivation for this change
 
-This is a pretty small nitpick, but couldn't this be
+###### Things done
 
-```suggestion
-      name = "${drv.name}-docs";
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-And below as well.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103073
+base-commit: fdca20391ce37ee54a618094c8f9dded88c85f9e
