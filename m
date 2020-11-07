@@ -1,24 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.hbmqtt: needs setuptools at runtime
-Date: Sat, 07 Nov 2020 15:40:57 +0000
-Message-ID: <103058.rc519189594@nixpkgs.nixlore.dev>
-In-Reply-To: <103058.rc519121102@nixpkgs.nixlore.dev>
-References: <103058@nixpkgs.nixlore.dev> <103058.rc519121102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Fix error message when checkPhase is missing
+Date: Sat, 07 Nov 2020 15:41:25 +0000
+Message-ID: <103068.c723460723@nixpkgs.nixlore.dev>
+In-Reply-To: <103068@nixpkgs.nixlore.dev>
+References: <103068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103058#discussion_r519189594
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103068#issuecomment-723460723
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hbmqtt/default.nix b/pkgs/development/python-modules/hbmqtt/default.nix
-> @@ -12,7 +12,9 @@ buildPythonPackage rec {
->      sha256 = "1n9c8yj11npiq9qxivwmfhib1qkjpcyw42a7q0w641bdrz3x6r37";
->    };
->  
-> -  propagatedBuildInputs = [ transitions websockets passlib docopt pyyaml ];
-> +  propagatedBuildInputs = [
-> +    transitions websockets passlib docopt pyyaml setuptools
-
-`hbmqtt_pub` is an executable.
+Rebased to `staging`
