@@ -1,24 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.hbmqtt: needs setuptools at runtime
-Date: Sat, 07 Nov 2020 06:05:55 +0000
-Message-ID: <103058.rc519121102@nixpkgs.nixlore.dev>
-In-Reply-To: <103058.patch.c1e83ced24d7@nixpkgs.nixlore.dev>
-References: <103058@nixpkgs.nixlore.dev> <103058.patch.c1e83ced24d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] archiver: 3.4.0 -> 3.5.0
+Date: Sat, 07 Nov 2020 06:06:46 +0000
+Message-ID: <103059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103058#discussion_r519121102
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103059
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hbmqtt/default.nix b/pkgs/development/python-modules/hbmqtt/default.nix
-> @@ -12,7 +12,9 @@ buildPythonPackage rec {
->      sha256 = "1n9c8yj11npiq9qxivwmfhib1qkjpcyw42a7q0w641bdrz3x6r37";
->    };
->  
-> -  propagatedBuildInputs = [ transitions websockets passlib docopt pyyaml ];
-> +  propagatedBuildInputs = [
-> +    transitions websockets passlib docopt pyyaml setuptools
+###### Motivation for this change
 
-check with `hbmqtt_pub`.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103059
+base-commit: 4d65677903d087d5adeb26323b131b6422d358f2
