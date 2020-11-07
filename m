@@ -1,32 +1,33 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?isl:_make_package_bit-by-bit_reproducible:_rodata.=E2=80=8Bcst1?= =?utf-8?q?6_sections?=
-Date: Sat, 07 Nov 2020 13:40:17 +0000
-Message-ID: <103083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teamspeak_client: 3.5.3 -> 3.5.6
+Date: Sat, 07 Nov 2020 13:42:14 +0000
+Message-ID: <103084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103083
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103084
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-Building the same isl derivation on multiple machines currently doesn't always produce bit-by-bit identical output.
+Update Teamspeak client to 3.5.5 (mostly to stop annoying update nag boxes at startup).
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. nix-build -A isl --check
+###### Things done
 
-**Expected behavior**
-
-`nix-build -A isl --check` should succeed everywhere.
-
-Right now this actually succeeds on my machine, but apparently not on the machine that produces https://r13y.com/
-
-**Additional context**
-
-One thing that is interesting in the diffoscope output is that there are `rodata.​cst16` sections on one and not on the other. Apparently these are sections for 16-bits read-only constants. Perhaps there is some optimization flag for the compiler that does not behave reproducibly?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/103083
+GitHub: https://github.com/NixOS/nixpkgs/pull/103084
+base-commit: 360a14dcf098642aba17221b698522af4c62aa0b
