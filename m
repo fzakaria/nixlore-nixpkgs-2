@@ -1,27 +1,25 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Reorganize windowmaker dockapps
-Date: Sat, 07 Nov 2020 15:51:39 +0000
-Message-ID: <103050.rc519190555@nixpkgs.nixlore.dev>
-In-Reply-To: <103050.rc519090040@nixpkgs.nixlore.dev>
-References: <103050@nixpkgs.nixlore.dev> <103050.rc519090040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ssmsh: init at 1.4.3
+Date: Sat, 07 Nov 2020 15:52:11 +0000
+Message-ID: <103052.rc519190593@nixpkgs.nixlore.dev>
+In-Reply-To: <103052.patch.e7ce7e370abc@nixpkgs.nixlore.dev>
+References: <103052@nixpkgs.nixlore.dev> <103052.patch.e7ce7e370abc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103050#discussion_r519190555
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103052#discussion_r519190593
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/windowmaker/dockapps/wmsystemtray.nix b/pkgs/applications/window-managers/windowmaker/dockapps/wmsystemtray.nix
-> @@ -1,20 +1,22 @@
-> [...]
-> +  pname = "wmsystemtray";
-> +  version = "1.4";
+> diff --git a/pkgs/tools/admin/ssmsh/default.nix b/pkgs/tools/admin/ssmsh/default.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenv, buildGoModule, fetchurl }:
 > +
->    src = fetchurl {
-> -     url = "mirror://sourceforge/project/wmsystemtray/wmsystemtray/wmsystemtray-1.4.tar.gz";
-> -     sha256 = "8edef43691e9fff071000e29166c7c1ad420c0956e9068151061e881c8ac97e9";
-> +    url = "mirror://sourceforge/project/${pname}/${pname}/${pname}-${version}.tar.gz";
-> +     sha256 = "sha256-jt70NpHp//BxAA4pFmx8GtQgwJVukGgVEGHogcisl+k=";
+> +buildGoModule rec {
+> +  pname = "ssmsh";
+> +  version = "1.4.3";
+> +
+> +  src = fetchurl {
 
-Well, this is the format spit out by the command when I use it via fakeSha256 trick.
+fetchFromGitHub can be used here right?
