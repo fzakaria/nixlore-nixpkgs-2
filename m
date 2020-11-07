@@ -1,32 +1,31 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-hardened: 5.8.x -> 5.9.x
-Date: Sat, 07 Nov 2020 23:18:48 +0000
-Message-ID: <103103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-hardened: 5.8.x -> 5.9.x
+Date: Sat, 07 Nov 2020 23:18:49 +0000
+Message-ID: <103103.patch.726d307d2c1e@nixpkgs.nixlore.dev>
+In-Reply-To: <103103@nixpkgs.nixlore.dev>
+References: <103103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103103/commits/726d307d2c1ebd43ff616a8f1ff9282202657bcf
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest kernel series
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103103
-base-commit: c0f4be6652415416316fc7220b7c7ed16ee59c90
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bdcf09ef4d21..39b4f5807ea7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18354,7 +18354,7 @@ in
+   # Hardened Linux
+   hardenedLinuxPackagesFor = kernel': overrides:
+     let # Note: We use this hack since the hardened patches can lag behind and we don't want to delay updates:
+-      linux_latest_for_hardened = pkgs.linux_5_8;
++      linux_latest_for_hardened = pkgs.linux_5_9;
+       kernel = (if kernel' == pkgs.linux_latest then linux_latest_for_hardened else kernel').override overrides;
+     in linuxPackagesFor (kernel.override {
+       structuredExtraConfig = import ../os-specific/linux/kernel/hardened/config.nix {
