@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.bitarray: 1.5.3 -> 1.6.0
-Date: Sat, 07 Nov 2020 04:20:34 +0000
-Message-ID: <102772.c723389289@nixpkgs.nixlore.dev>
-In-Reply-To: <102772@nixpkgs.nixlore.dev>
-References: <102772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] haskellPackages.update-nix-fetchgit fixes
+Date: Sat, 07 Nov 2020 04:22:30 +0000
+Message-ID: <102997.rc519097591@nixpkgs.nixlore.dev>
+In-Reply-To: <102997.rc519084582@nixpkgs.nixlore.dev>
+References: <102997@nixpkgs.nixlore.dev> <102997.rc519084582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102772#issuecomment-723389289
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102997#discussion_r519097591
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102772` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1445,6 +1450,37 @@ self: super: {
+> [...]
+> +      hnix = self.hnix.override { inherit optparse-applicative; };
+> +      tasty = self.tasty.override { inherit optparse-applicative; };
+> +      tasty-golden = self.tasty-golden.override {
+> +        inherit tasty optparse-applicative;
+> +        tasty-hunit = self.tasty-hunit.override { inherit tasty; };
+> +      };
+> +    }) (drv: {
+> +      buildTools = drv.buildTools or [ ] ++ deps ++ [ pkgs.makeWrapper ];
 
-  3 packages marked as broken and skipped:
+> They're used for the tests.
 
-- glasgow
-- python37Packages.glasgow
-- python38Packages.glasgow
-
-  3 packages built:
-
-- python27Packages.bitarray
-- python37Packages.bitarray
-- python38Packages.bitarray
+In that case, I imagine they should probably go in `testToolDepends`?
