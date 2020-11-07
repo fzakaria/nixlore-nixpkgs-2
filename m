@@ -1,15 +1,24 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-hardened: 5.8.x -> 5.9.x
-Date: Sat, 07 Nov 2020 23:20:36 +0000
-Message-ID: <103103.c723507587@nixpkgs.nixlore.dev>
-In-Reply-To: <103103@nixpkgs.nixlore.dev>
-References: <103103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colobot: init at 0.1.12-alpha
+Date: Sat, 07 Nov 2020 23:34:27 +0000
+Message-ID: <103077.rc519233392@nixpkgs.nixlore.dev>
+In-Reply-To: <103077.rc519209294@nixpkgs.nixlore.dev>
+References: <103077@nixpkgs.nixlore.dev> <103077.rc519209294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103103#issuecomment-723507587
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103077#discussion_r519233392
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test latestKernel.hardened hardened
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -186,6 +186,10 @@ in
+>  
+>    corgi = callPackage ../development/tools/corgi { };
+>  
+> +  colobot = callPackage ../games/colobot {};
+> +
+> +  colobot-data = callPackage ../games/colobot/data.nix {};
+
+Ok pushed an update
