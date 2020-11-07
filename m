@@ -1,50 +1,46 @@
 From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] kicad: fix update.sh bootstrapping
-Date: Sat, 07 Nov 2020 04:43:18 +0000
-Message-ID: <103051.patch.23d6d4126501@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] kicad: 5.1.7 -> 5.1.8
+Date: Sat, 07 Nov 2020 04:43:19 +0000
+Message-ID: <103051.patch.b22a930c27de@nixpkgs.nixlore.dev>
 In-Reply-To: <103051@nixpkgs.nixlore.dev>
 References: <103051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103051/commits/23d6d4126501e461863a1589bc91ea534a8339c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103051/commits/b22a930c27de606b8f3c02b0ab827293937e33ef
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it will now correctly build a version.nix file from scratch
 ---
- pkgs/applications/science/electronics/kicad/update.sh | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../science/electronics/kicad/versions.nix           | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/science/electronics/kicad/update.sh b/pkgs/applications/science/electronics/kicad/update.sh
-index 8c154c302c84..cfd78323b77a 100755
---- a/pkgs/applications/science/electronics/kicad/update.sh
-+++ b/pkgs/applications/science/electronics/kicad/update.sh
-@@ -110,7 +110,7 @@ for version in "${all_versions[@]}"; do
-     echo "Checking src" >&2
-     src_rev="$(${get_rev} "${gitlab}"/code/kicad.git "${version}" | cut -f1)"
-     has_rev="$(grep -sm 1 "\"${pname}\"" -A 4 "${file}" | grep -sm 1 "${src_rev}" || true)"
--    has_hash="$(grep -sm 1 "\"${pname}\"" -A 5 "${file}" | grep -sm 1 "sha256")"
-+    has_hash="$(grep -sm 1 "\"${pname}\"" -A 5 "${file}" | grep -sm 1 "sha256" || true)"
-     if [[ -n ${has_rev} && -n ${has_hash} && -z ${clean} ]]; then
-       echo "Reusing old ${pname}.src.sha256, already latest .rev" >&2
-       grep -sm 1 "\"${pname}\"" -A 5 "${file}" | grep -sm 1 "rev" -A 1
-@@ -130,7 +130,7 @@ for version in "${all_versions[@]}"; do
-         echo "Checking i18n" >&2
-         i18n_rev="$(${get_rev} "${i18n}" "${version}" | cut -f1)"
-         has_rev="$(grep -sm 1 "\"${pname}\"" -A 11 "${file}" | grep -sm 1 "${i18n_rev}" || true)"
--        has_hash="$(grep -sm 1 "\"${pname}\"" -A 12 "${file}" | grep -sm 1 "i18n.sha256")"
-+        has_hash="$(grep -sm 1 "\"${pname}\"" -A 12 "${file}" | grep -sm 1 "i18n.sha256" || true)"
-         if [[ -n ${has_rev} && -n ${has_hash} && -z ${clean} ]]; then
-           echo "Reusing old kicad-i18n-${today}.src.sha256, already latest .rev" >&2
-           grep -sm 1 "\"${pname}\"" -A 12 "${file}" | grep -sm 1 "i18n" -A 1
-@@ -146,7 +146,7 @@ for version in "${all_versions[@]}"; do
-             url="${gitlab}/libraries/kicad-${lib}.git"
-             lib_rev="$(${get_rev} "${url}" "${version}" | cut -f1 | head -n1)"
-             has_rev="$(grep -sm 1 "\"${pname}\"" -A 19 "${file}" | grep -sm 1 "${lib_rev}" || true)"
--            has_hash="$(grep -sm 1 "\"${pname}\"" -A 20 "${file}" | grep -sm 1 "${lib}.sha256")"
-+            has_hash="$(grep -sm 1 "\"${pname}\"" -A 20 "${file}" | grep -sm 1 "${lib}.sha256" || true)"
-             if [[ -n ${has_rev} && -n ${has_hash} && -z ${clean} ]]; then
-               echo "Reusing old kicad-${lib}-${today}.src.sha256, already latest .rev" >&2
-               grep -sm 1 "\"${pname}\"" -A 20 "${file}" | grep -sm 1 "${lib}" -A 1
+diff --git a/pkgs/applications/science/electronics/kicad/versions.nix b/pkgs/applications/science/electronics/kicad/versions.nix
+index 0252f69aeae2..0ba69e5a502e 100644
+--- a/pkgs/applications/science/electronics/kicad/versions.nix
++++ b/pkgs/applications/science/electronics/kicad/versions.nix
+@@ -3,17 +3,17 @@
+ {
+   "kicad" = {
+     kicadVersion = {
+-      version =			"5.1.7";
++      version =			"5.1.8";
+       src = {
+-        rev =			"a382d34a883a5bf4250e86ec4bc390aa0a385012";
+-        sha256 =		"1gjh0rny4pw52kpljfim51sivs8x1cvy11hx1isgp4dsn2zdwg95";
++        rev =			"db9833491010954bc27fac92c83d2864bd95c23c";
++        sha256 =		"08ni9j2lw2hjc1csk6rkydcxwdal6da17ch60zkjij5vfsif2hix";
+       };
+     };
+     libVersion = {
+-      version =			"5.1.7";
++      version =			"5.1.8";
+       libSources = {
+-        i18n.rev =		"d24af2da8cab4ce1081c401909a4a880514e5549";
+-        i18n.sha256 =		"0r0sv52k84sw4jxf10lrmzwmn58d2fv5h57fdrspnmvnh10q63xf";
++        i18n.rev =		"78adcd19e7ed53f4889d6db65a33dd8ec2d323e9";
++        i18n.sha256 =		"0x0w2m6d3xfm22y4anp5j2j67iwzby149ynj6qjlw2kcsi8kwk1j";
+         symbols.rev =		"bf475af94877e8fd9cf80e667578ff61835e02bb";
+         symbols.sha256 =	"1ii3r813653ng2ycggnknqx4g3ja7dbm4qyxrf9aq48ws0xkvhx3";
+         templates.rev =		"1ccbaf3704e8ff4030d0915f71e051af621ef7d7";
