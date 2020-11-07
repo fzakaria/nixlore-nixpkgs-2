@@ -1,44 +1,33 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.gh: 1.1.0 -> 1.2.0
-Date: Sat, 07 Nov 2020 13:05:32 +0000
-Message-ID: <103079.patch.1181c1a68785@nixpkgs.nixlore.dev>
-In-Reply-To: <103079@nixpkgs.nixlore.dev>
-References: <103079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Kwallet pam fix
+Date: Sat, 07 Nov 2020 13:10:43 +0000
+Message-ID: <103080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103079/commits/1181c1a6878563c5e8f4f375007eef36142ee10f
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103080
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cli/cli/releases/tag/v1.2.0
-(cherry picked from commit f2eb36b889019ed473f6b07f43f5d5e85339741e)
----
- .../version-management/git-and-tools/gh/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+##### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/101904
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-index 13fe6cf4ef8d..4fe805f752ce 100644
---- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "gh";
--  version = "1.0.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "cli";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "10ixjrb56ddqxla7mfxqnf74zissjx66akcyvgl9xfmww0bvg64x";
-+    sha256 = "17hbgi1jh4p07r4p5mr7w7p01i6zzr28mn5i4jaki7p0jwfqbvvi";
-   };
- 
--  vendorSha256 = "079zbm57xfcskwhsfj1x0c0lg6ip6c6dbk8hfwrzkpy8gfs2ysmr";
-+  vendorSha256 = "0ybbwbw4vdsxdq4w75s1i0dqad844sfgs69b3vlscwfm6g3i9h51";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+###### Things done
+Tried the fix provided by the gentoo guys, this seems to cause massive rebuilds, I don't have the processing power to try it. https://github.com/sddm/sddm/issues/1265
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103080
+base-commit: 4494db2d900a696331c1e5bc34b0a8d5540f1f3e
