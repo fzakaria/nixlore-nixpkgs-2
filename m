@@ -1,33 +1,38 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "Michael Reilly" <OmnipotentEntity@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geant4: 10.6.2 -> 10.6.3
-Date: Sat, 07 Nov 2020 18:31:38 +0000
-Message-ID: <103095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geant4: 10.6.2 -> 10.6.3
+Date: Sat, 07 Nov 2020 18:31:39 +0000
+Message-ID: <103095.patch.b4528648c894@nixpkgs.nixlore.dev>
+In-Reply-To: <103095@nixpkgs.nixlore.dev>
+References: <103095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103095/commits/b4528648c8949a377d7e7127402afbfacfef6921
 X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updating to latest patch version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103095
-base-commit: 3dd8f8e0bac2b88aeba3a20f4ce5b532970b3f75
+ pkgs/development/libraries/physics/geant4/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/physics/geant4/default.nix b/pkgs/development/libraries/physics/geant4/default.nix
+index 97822d769dd5..c4e684e89db7 100644
+--- a/pkgs/development/libraries/physics/geant4/default.nix
++++ b/pkgs/development/libraries/physics/geant4/default.nix
+@@ -45,12 +45,12 @@ let
+ in
+ 
+ stdenv.mkDerivation rec {
+-  version = "10.6.2";
++  version = "10.6.3";
+   pname = "geant4";
+ 
+   src = fetchurl{
+-    url = "https://geant4-data.web.cern.ch/geant4-data/releases/geant4.10.06.p02.tar.gz";
+-    sha256 = "0vznm3pjlbihjy1wsxc4gj229k0dzc283wvil2xghyl08vwdpnpc";
++    url = "https://geant4-data.web.cern.ch/geant4-data/releases/geant4.10.06.p03.tar.gz";
++    sha256 = "1wzv5xky1pfm7wdfdkvqcaaqlcnsrz35dc7zcrxh8l3j5rki6pqb";
+   };
+ 
+   boost_python_lib = "python${builtins.replaceStrings ["."] [""] python3.pythonVersion}";
