@@ -1,17 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "seppeljordan" <seppeljordan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] gitAndTools.gh: 1.1.0 -> 1.2.0
-Date: Sat, 07 Nov 2020 20:35:24 +0000
-Message-ID: <103079.c723492384@nixpkgs.nixlore.dev>
-In-Reply-To: <103079@nixpkgs.nixlore.dev>
-References: <103079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-github: 4.0 -> 4.0.1
+Date: Sat, 07 Nov 2020 20:36:25 +0000
+Message-ID: <103099.rc519215939@nixpkgs.nixlore.dev>
+In-Reply-To: <103099.rc519211687@nixpkgs.nixlore.dev>
+References: <103099@nixpkgs.nixlore.dev> <103099.rc519211687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103079#issuecomment-723492384
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103099#discussion_r519215939
+X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hm, yes, that's my bad, there should have been two commits with `-x`
+> diff --git a/pkgs/development/python-modules/nix-prefetch-github/default.nix b/pkgs/development/python-modules/nix-prefetch-github/default.nix
+> @@ -15,11 +15,11 @@
+> [...]
+>    pname = "nix-prefetch-github";
+> -  version = "4.0";
+> +  version = "4.0.1";
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "sha256-STUyMUCWAHfDA6dkpiOqSRBL3/tubedUbWa94Kp/764=";
+> +    sha256 = "sha256-asfRohjOgYxMV/wprKvxUD328GVJQkAYnuAkE09kKgs=";
 
-too many reviews for one day... thought the chages were already applied for some reason, was probably thinking of a different PR
+What is the advantage of this?
