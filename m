@@ -1,38 +1,15 @@
-From: "Maxwell L-T" <maxwell.lt@live.com>
+From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] yed: 3.20 -> 3.20.1
-Date: Sat, 07 Nov 2020 17:08:22 +0000
-Message-ID: <103093.patch.680cf57169ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] Merge pull request #101181 from etu/2003-php72-update
+Date: Sat, 07 Nov 2020 17:08:23 +0000
+Message-ID: <103093.patch.4f036a554865@nixpkgs.nixlore.dev>
 In-Reply-To: <103093@nixpkgs.nixlore.dev>
 References: <103093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103093/commits/680cf57169ce91a133bae49225375e65d25c7d14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103093/commits/4f036a554865766d662da4b416e5390940eaed09
 X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d3a2be1e7ee39f65133fc2cc458ee1dd7b28dadb)
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/applications/graphics/yed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/yed/default.nix b/pkgs/applications/graphics/yed/default.nix
-index 9472f9312469..f92e910eacce 100644
---- a/pkgs/applications/graphics/yed/default.nix
-+++ b/pkgs/applications/graphics/yed/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yEd";
--  version = "3.20";
-+  version = "3.20.1";
- 
-   src = fetchzip {
-     url = "https://www.yworks.com/resources/yed/demo/${pname}-${version}.zip";
--    sha256 = "08j8lpn2nd41gavgrj03rlrxl04wcamq1y02f1x1569ykbhycb3m";
-+    sha256 = "0sd73s700f3gqq5zq1psrqjg6ff2gv49f8vd37v6bv65vdxqxryq";
-   };
- 
-   nativeBuildInputs = [ makeWrapper unzip ];
+[nixlore: commit 4f036a554865766d662da4b416e5390940eaed09 is a merge and has no patch of its own.]
