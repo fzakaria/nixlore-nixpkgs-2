@@ -1,16 +1,27 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Kicad: 5.1.6 -> 5.1.8
-Date: Sat, 07 Nov 2020 05:02:36 +0000
-Message-ID: <103051.c723392554@nixpkgs.nixlore.dev>
-In-Reply-To: <103051@nixpkgs.nixlore.dev>
-References: <103051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.apron: split into multiple outputs
+Date: Sat, 07 Nov 2020 05:03:23 +0000
+Message-ID: <102720.rc519100587@nixpkgs.nixlore.dev>
+In-Reply-To: <102720.rc517455501@nixpkgs.nixlore.dev>
+References: <102720@nixpkgs.nixlore.dev> <102720.rc517455501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103051#issuecomment-723392554
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102720#discussion_r519100587
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@berce is inactive and kiwi is more of a concerned party than a maintainer
-/status needs_reviewer
+> diff --git a/pkgs/development/ocaml-modules/apron/default.nix b/pkgs/development/ocaml-modules/apron/default.nix
+> @@ -13,8 +13,21 @@ stdenv.mkDerivation rec {
+> [...]
+> +    ./configure -prefix $out
+> +    mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/stublibs
+> +    runHook postConfigure
+> +  '';
+> +
+> +  postInstall = ''
+> +    mkdir -p $dev/lib
+> +    mv $out/lib/ocaml $dev/lib/
+
+Yes. It is the very purpose of this PR.
