@@ -1,33 +1,30 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k3s: add version field
-Date: Sat, 07 Nov 2020 19:01:26 +0000
-Message-ID: <103098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k3s: add version field
+Date: Sat, 07 Nov 2020 19:01:27 +0000
+Message-ID: <103098.patch.ab50cb58f017@nixpkgs.nixlore.dev>
+In-Reply-To: <103098@nixpkgs.nixlore.dev>
+References: <103098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103098/commits/ab50cb58f017ea3b50568582e47876a027104de6
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Repology doesn't show k3s because of missing version field
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103098
-base-commit: 0c6e5e15f8c952f0b2844cead019868e93aedb19
+ pkgs/applications/networking/cluster/k3s/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
+index ae98fbbcc2dc..8fa288f04014 100644
+--- a/pkgs/applications/networking/cluster/k3s/default.nix
++++ b/pkgs/applications/networking/cluster/k3s/default.nix
+@@ -222,6 +222,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "k3s";
++  version = k3sVersion;
+ 
+   # Important utilities used by  the kubelet, see
+   # https://github.com/kubernetes/kubernetes/issues/26093#issuecomment-237202494
