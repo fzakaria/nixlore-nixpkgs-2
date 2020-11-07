@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/unbound: add settings option, deprecate extraConfig
-Date: Thu, 05 Nov 2020 20:12:03 +0000
-Message-ID: <89572.rc518336041@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2020 00:07:23 +0000
+Message-ID: <89572.rc519063173@nixpkgs.nixlore.dev>
 In-Reply-To: <89572.rc491344584@nixpkgs.nixlore.dev>
 References: <89572@nixpkgs.nixlore.dev> <89572.rc491344584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#discussion_r518336041
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#discussion_r519063173
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        access-control = mkDefault ([ "127.0.0.0/8 allow" ] ++ (optional config.networking.enableIPv6 "::1/128 allow"));
 > +        auto-trust-anchor-file = mkIf cfg.enableRootTrustAnchor rootTrustAnchorFile;
 
-Uhm, the location is read-only and owned by root, so it should still be deterministic.
-If unbound doesn't support loading multiple bundles, then, yes this should do.
+It looks like unbound indeed does not support loading multiple bundles so I set the default value for this to `/etc/ssl/certs/ca-certificates.crt`.
