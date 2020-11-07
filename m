@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vmpk: 0.5.1 -> 0.7.2
-Date: Sat, 07 Nov 2020 20:36:04 +0000
-Message-ID: <102521.c723492470@nixpkgs.nixlore.dev>
-In-Reply-To: <102521@nixpkgs.nixlore.dev>
-References: <102521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Unbreak paperspace
+Date: Sat, 07 Nov 2020 20:41:00 +0000
+Message-ID: <102424.c723493041@nixpkgs.nixlore.dev>
+In-Reply-To: <102424@nixpkgs.nixlore.dev>
+References: <102424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102521#issuecomment-723492470
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102424#issuecomment-723493041
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @orivej
+@jonringer Sure, it makes sense to merge anyway.
