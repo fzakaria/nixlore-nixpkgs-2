@@ -1,17 +1,21 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tor-browser-bundle-bin: fix (noscript) extension startup
-Date: Sat, 07 Nov 2020 10:02:51 +0000
-Message-ID: <102622.c723426065@nixpkgs.nixlore.dev>
-In-Reply-To: <102622@nixpkgs.nixlore.dev>
-References: <102622@nixpkgs.nixlore.dev>
+Subject: Re: google-chrome-dev (88.0.4300.0): ozone/wayland does not work
+Date: Sat, 07 Nov 2020 10:07:34 +0000
+Message-ID: <103049.c723426493@nixpkgs.nixlore.dev>
+In-Reply-To: <103049@nixpkgs.nixlore.dev>
+References: <103049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102622#issuecomment-723426065
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103049#issuecomment-723426493
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually I had the same thought.
-Especially since the issue here appears to **not just** be installation of the extension as I initially thought (even with enforcing it through policies `NoScript` appears broken after restarts).
-I will look into using `FHSUserEnv` (or the more modern bubblewrap variant) eventually, but if someone wants to beat me to it, feel free to do so ;-)
+I had it working once: https://github.com/NixOS/nixpkgs/pull/97201#issuecomment-709548352 (didn't re-test lately tho)
+
+It might also be a hardware/driver thing (changing `--user-data-dir=` might also help if it's related to any local state).
+Do you get any additional output (I usually get way more output)?
+Or it might be due to one of the many upstream bugs (https://bugs.chromium.org/p/chromium/issues/detail?id=578890).
+
+But if this is indeed related to Nix investigating/fixing it would be very nice.
