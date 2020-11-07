@@ -1,15 +1,15 @@
-From: "jeremyschlatter" <jeremyschlatter@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.nestedtext: init at 1.2
-Date: Sat, 07 Nov 2020 03:52:34 +0000
-Message-ID: <101109.c723387076@nixpkgs.nixlore.dev>
-In-Reply-To: <101109@nixpkgs.nixlore.dev>
-References: <101109@nixpkgs.nixlore.dev>
+Subject: Re: cctools-port 949.0.1 broke various builds on macOS
+Date: Sat, 07 Nov 2020 05:00:25 +0000
+Message-ID: <101330.c723392347@nixpkgs.nixlore.dev>
+In-Reply-To: <101330@nixpkgs.nixlore.dev>
+References: <101330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101109#issuecomment-723387076
-X-GitHub-Login: jeremyschlatter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101330#issuecomment-723392347
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+Opened a PR: https://github.com/NixOS/nixpkgs/pull/103053
