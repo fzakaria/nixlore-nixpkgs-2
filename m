@@ -1,29 +1,35 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] gitAndTools.gh: 1.1.0 -> 1.2.0
-Date: Sat, 07 Nov 2020 15:57:55 +0000
-Message-ID: <103079.c723462491@nixpkgs.nixlore.dev>
-In-Reply-To: <103079@nixpkgs.nixlore.dev>
-References: <103079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vdirsyncer: deprecate vdirsyncerStable
+Date: Sat, 07 Nov 2020 15:59:00 +0000
+Message-ID: <103073.c723462625@nixpkgs.nixlore.dev>
+In-Reply-To: <103073@nixpkgs.nixlore.dev>
+References: <103073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103079#issuecomment-723462491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103073#issuecomment-723462625
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+khal:
 ```
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking sources
-unpacking source archive /nix/store/azyprs63dm8hs4r3hg9qmyidhhs79bg1-source
-source root is source
-@nix { "action": "setPhase", "phase": "patchPhase" }
-patching sources
-@nix { "action": "setPhase", "phase": "configurePhase" }
-configuring
-@nix { "action": "setPhase", "phase": "buildPhase" }
-building
+looking for now-outdated files... none found
+pickling environment... done
+checking consistency... /build/khal-0.10.2/doc/source/man.rst: WARNING: document isn't included in any toctree
+done
+writing... khal.1 { usage configure standards faq license } /build/khal-0.10.2/doc/source/usage.rst:53: WARNING: unknown option: --color
+/build/khal-0.10.2/doc/source/usage.rst:53: WARNING: unknown option: --color
+/build/khal-0.10.2/doc/source/usage.rst:395: WARNING: unknown option: --interactive
+/build/khal-0.10.2/doc/source/usage.rst:395: WARNING: unknown option: -i
+/build/khal-0.10.2/doc/source/configure.rst:17: WARNING: unknown option: -c
+path/to/config
+done
+build succeeded, 7 warnings.
+
+The manual pages are in build/man.
+
 make: /bin/sh: No such file or directory
-make: /bin/sh: No such file or directory
-make: *** [Makefile:30: bin/gh] Error 127
+make: *** [Makefile:133: man] Error 127
+make: Leaving directory '/build/khal-0.10.2/doc'
 ```
