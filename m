@@ -1,52 +1,32 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "seppeljordan" <seppeljordan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] makemkv: add jre_headless PATH through the wrapper
-Date: Sat, 07 Nov 2020 13:59:01 +0000
-Message-ID: <103085.patch.83e9cc41f62d@nixpkgs.nixlore.dev>
-In-Reply-To: <103085@nixpkgs.nixlore.dev>
-References: <103085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mypy: 0.782 -> 0.790
+Date: Sat, 07 Nov 2020 14:07:28 +0000
+Message-ID: <103086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103085/commits/83e9cc41f62dbdce06c62c82276f6c5a0afa0097
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103086
+X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MakeMKV requires a Java runtime environment to extract some Blu-ray
-disks:
+###### Motivation for this change
+A new version of mypy is available upstream.
 
-http://www.makemkv.com/bdjava/
+###### Things done
 
-This change provides jre_headless by default.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/video/makemkv/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/applications/video/makemkv/default.nix b/pkgs/applications/video/makemkv/default.nix
-index 953f5b56c726..6575fa0634dc 100644
---- a/pkgs/applications/video/makemkv/default.nix
-+++ b/pkgs/applications/video/makemkv/default.nix
-@@ -7,6 +7,9 @@
- , openssl
- , qtbase
- , zlib
-+
-+, withJava ? true
-+, jre_headless
- }:
- 
- let
-@@ -38,6 +41,13 @@ in mkDerivation {
- 
-   buildInputs = [ ffmpeg_3 openssl qtbase zlib ];
- 
-+  qtWrapperArgs =
-+    let
-+      binPath = stdenv.lib.makeBinPath [ jre_headless ];
-+    in stdenv.lib.optionals withJava [
-+      ''--prefix PATH : ${binPath}''
-+    ];
-+
-   installPhase = ''
-     runHook preInstall
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/103086
+base-commit: eb3fd61bb6fd92e0e5f6f717fa21128e278d4e56
