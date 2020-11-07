@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Kicad: 5.1.6 -> 5.1.8
-Date: Sat, 07 Nov 2020 15:29:53 +0000
-Message-ID: <103051.merged.1604762993@nixpkgs.nixlore.dev>
-In-Reply-To: <103051@nixpkgs.nixlore.dev>
-References: <103051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dasel: init at 1.1.0
+Date: Sat, 07 Nov 2020 15:32:22 +0000
+Message-ID: <102822.c723459764@nixpkgs.nixlore.dev>
+In-Reply-To: <102822@nixpkgs.nixlore.dev>
+References: <102822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103051
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102822#issuecomment-723459764
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a52e974cff8fb80c427e0d55c01b3b8c770ccec4.
+Result of `nixpkgs-review pr 102822` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dasel
