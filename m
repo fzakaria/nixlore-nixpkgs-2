@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird: set build timeout at eight hours
-Date: Sat, 07 Nov 2020 12:06:11 +0000
-Message-ID: <102138.merged.1604750771@nixpkgs.nixlore.dev>
-In-Reply-To: <102138@nixpkgs.nixlore.dev>
-References: <102138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Textadept 11
+Date: Sat, 07 Nov 2020 12:09:29 +0000
+Message-ID: <102488.merged.1604750969@nixpkgs.nixlore.dev>
+In-Reply-To: <102488@nixpkgs.nixlore.dev>
+References: <102488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102138
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102488
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef543fb416353320ba2876754e3d3240d338865e.
+Merged into master as 1badf89e034afdd565738d869d37e069183828a5.
