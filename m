@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] colobot: init at 0.1.12-alpha
-Date: Sat, 07 Nov 2020 19:24:30 +0000
-Message-ID: <103077.rc519209438@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2020 19:24:43 +0000
+Message-ID: <103077.rc519209497@nixpkgs.nixlore.dev>
 In-Reply-To: <103077.rc519209294@nixpkgs.nixlore.dev>
 References: <103077@nixpkgs.nixlore.dev> <103077.rc519209294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103077#discussion_r519209438
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103077#discussion_r519209497
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,11 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  colobot-data = callPackage ../games/colobot/data.nix {};
 
-could just do something like:
-```
-let
-  colobot-data = callPackage ./data.nix { };
-in
-...
-```
-from default.nix
+You mean the data?
+
+Don't know if there is another pattern
