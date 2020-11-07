@@ -1,21 +1,17 @@
-From: "seppeljordan" <seppeljordan@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-github: 4.0 -> 4.0.1
-Date: Sat, 07 Nov 2020 19:17:51 +0000
-Message-ID: <103099.c723483777@nixpkgs.nixlore.dev>
-In-Reply-To: <103099@nixpkgs.nixlore.dev>
-References: <103099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Fix error message when checkPhase is missing
+Date: Sat, 07 Nov 2020 19:21:25 +0000
+Message-ID: <103068.c723484090@nixpkgs.nixlore.dev>
+In-Reply-To: <103068@nixpkgs.nixlore.dev>
+References: <103068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103099#issuecomment-723483777
-X-GitHub-Login: seppeljordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103068#issuecomment-723484090
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 103099` [1](https://github.com/Mic92/nixpkgs-review)
+> I wonder how long this has been this way.
 
-  3 packages built:
-
-- nix-prefetch-github (python38Packages.nix-prefetch-github)
-- pypi2nix
-- python37Packages.nix-prefetch-github
+Since 50af975d8595c7fce05bc8bbd9db93e3c4cece25, (`git blame` is a squealer)
