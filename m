@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Transmission daemon cannot connect to trackers on unstable channel
-Date: Sat, 07 Nov 2020 15:27:25 +0000
-Message-ID: <98904.closed.1604762845@nixpkgs.nixlore.dev>
-In-Reply-To: <98904@nixpkgs.nixlore.dev>
-References: <98904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.manual: introduce Wayland section
+Date: Sat, 07 Nov 2020 17:02:58 +0000
+Message-ID: <98938.c723469357@nixpkgs.nixlore.dev>
+In-Reply-To: <98938@nixpkgs.nixlore.dev>
+References: <98938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98904
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98938#issuecomment-723469357
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
