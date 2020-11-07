@@ -1,17 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mailman module in NixOS requires postfix even though Mailman supports other MTAs
-Date: Sat, 07 Nov 2020 19:41:03 +0000
-Message-ID: <102641.c723486153@nixpkgs.nixlore.dev>
-In-Reply-To: <102641@nixpkgs.nixlore.dev>
-References: <102641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercury: 20.06 -> 20.06.1
+Date: Sat, 07 Nov 2020 19:43:08 +0000
+Message-ID: <102848.c723486319@nixpkgs.nixlore.dev>
+In-Reply-To: <102848@nixpkgs.nixlore.dev>
+References: <102848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102641#issuecomment-723486153
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102848#issuecomment-723486319
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exim config is complicated enough as is, I'm not sure adding an intermediate layer from nix will help that much.
+Result of `nixpkgs-review pr 102848` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I also don't really see this integrating well with existing or other exim config. I'm honestly kind of surprised this works for postfix.
+  1 package built:
+
+- mercury
