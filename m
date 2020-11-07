@@ -1,30 +1,37 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mutt: 1.14.7 -> 2.0.0
-Date: Sat, 07 Nov 2020 22:51:10 +0000
-Message-ID: <103101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mutt: 1.14.7 -> 2.0.0
+Date: Sat, 07 Nov 2020 22:51:11 +0000
+Message-ID: <103101.patch.e9e003e247b6@nixpkgs.nixlore.dev>
+In-Reply-To: <103101@nixpkgs.nixlore.dev>
+References: <103101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103101/commits/e9e003e247b67e38f9f5625b6ed6f4e646323a16
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103101
-base-commit: c0f4be6652415416316fc7220b7c7ed16ee59c90
+ pkgs/applications/networking/mailreaders/mutt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
+index 0b18a579e3bc..49a4790f8a83 100644
+--- a/pkgs/applications/networking/mailreaders/mutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
+@@ -27,11 +27,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "mutt";
+-  version = "1.14.7";
++  version = "2.0.0";
+ 
+   src = fetchurl {
+     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
+-    sha256 = "0r58xnjgkw0kmnnzhb32mk5gkkani5kbi5krybpbag156fqhgxg4";
++    sha256 = "1bxf8976mrl3vbn3s5i32i1lf908yag5rsf84n76dllmly61794k";
+   };
+ 
+   patches = optional smimeSupport (fetchpatch {
