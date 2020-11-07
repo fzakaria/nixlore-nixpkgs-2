@@ -1,30 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.aioresponses: 0.6.4 -> 0.7.1
-Date: Sat, 07 Nov 2020 01:50:53 +0000
-Message-ID: <102732.r525580714@nixpkgs.nixlore.dev>
-In-Reply-To: <102732@nixpkgs.nixlore.dev>
-References: <102732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] zsh: 5.7.1 -> 5.8
+Date: Sat, 07 Nov 2020 02:09:37 +0000
+Message-ID: <102762.c723374438@nixpkgs.nixlore.dev>
+In-Reply-To: <102762@nixpkgs.nixlore.dev>
+References: <102762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102732#pullrequestreview-525580714
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102762#issuecomment-723374438
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 102762` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package marked as broken and skipped:
 
-Result of nixpkgs-review pr 102732 [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
+- passExtensions.pass-tomb
 
-- lexicon
-- pantalaimon
-- python37Packages.aioresponses
-- python37Packages.sunpy
-- python37Packages.zeep
-- python38Packages.aioresponses
-- python38Packages.sunpy
-- python38Packages.zeep
+  5 packages built:
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- grml-zsh-config
+- haskellPackages.hapistrano
+- zsh
+- zsh-autosuggestions
+- zsh-syntax-highlighting
