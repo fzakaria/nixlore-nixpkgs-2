@@ -1,19 +1,35 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] gitAndTools.gh: 1.1.0 -> 1.2.0
-Date: Sat, 07 Nov 2020 17:02:30 +0000
-Message-ID: <103079.c723469311@nixpkgs.nixlore.dev>
-In-Reply-To: <103079@nixpkgs.nixlore.dev>
-References: <103079@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Use wrapQtApp in puddletag
+Date: Sat, 07 Nov 2020 17:06:44 +0000
+Message-ID: <103093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103079#issuecomment-723469311
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103093
+X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please don't squash the commits when cherry picking.
+###### Motivation for this change
 
-I don't get you, there is just the content of your commit?
+puddletag does not start anymore after system upgrade.
 
-@SuperSandro2000 where do you get this?
+###### Things done
+
+call propper wrapQtApp on puddletag executable
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103093
+base-commit: 9a779cac1e2592c3e5cfb3a7cdf3527f69609af7
