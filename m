@@ -1,19 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.21.0 -> 0.22.0
-Date: Sat, 07 Nov 2020 16:19:41 +0000
-Message-ID: <103091.c723464834@nixpkgs.nixlore.dev>
-In-Reply-To: <103091@nixpkgs.nixlore.dev>
-References: <103091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vdirsyncer: deprecate vdirsyncerStable
+Date: Sat, 07 Nov 2020 16:27:23 +0000
+Message-ID: <103073.c723465649@nixpkgs.nixlore.dev>
+In-Reply-To: <103073@nixpkgs.nixlore.dev>
+References: <103073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103091#issuecomment-723464834
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103073#issuecomment-723465649
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 103091` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@SuperSandro2000 Thanks for the feedback, but I am not getting those errors.
+When I run ``nix-env -f $NIXPKGS -iA khal``, I *do* get ``build succeeded, 7 warnings.``, but I don't get those make errors.
 
-  1 package built:
+Both ``vdirsyncer sync`` and ``khal list -o`` work as expected here.
 
-- nushell
+How did you install khal?
