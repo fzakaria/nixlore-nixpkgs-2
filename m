@@ -1,15 +1,34 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mlterm: darwin support
-Date: Sat, 07 Nov 2020 17:50:57 +0000
-Message-ID: <102226.merged.1604771457@nixpkgs.nixlore.dev>
-In-Reply-To: <102226@nixpkgs.nixlore.dev>
-References: <102226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Unbreak paperspace
+Date: Sat, 07 Nov 2020 19:28:19 +0000
+Message-ID: <102424.r525675669@nixpkgs.nixlore.dev>
+In-Reply-To: <102424@nixpkgs.nixlore.dev>
+References: <102424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102226
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102424#pullrequestreview-525675669
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 799f0cf9a356a1579988aa47de9138c49fbf2db2.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 102424 [1](https://github.com/Mic92/nixpkgs-review)  12 packages built:
+
+- python27Packages.click-help-colors
+- python27Packages.gradient_statsd
+- python37Packages.click-help-colors
+- python37Packages.gradient_sdk
+- python37Packages.gradient_statsd
+- python37Packages.hyperopt
+- python37Packages.paperspace
+- python38Packages.click-help-colors
+- python38Packages.gradient_sdk
+- python38Packages.gradient_statsd
+- python38Packages.hyperopt
+- python38Packages.paperspace
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
