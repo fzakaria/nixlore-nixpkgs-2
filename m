@@ -1,43 +1,104 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushell: 0.21.0 -> 0.22.0
-Date: Sat, 07 Nov 2020 14:46:54 +0000
-Message-ID: <103091.patch.a4afd835dad7@nixpkgs.nixlore.dev>
-In-Reply-To: <103091@nixpkgs.nixlore.dev>
-References: <103091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_zen: 5.9.3 -> 5.9.6
+Date: Sat, 07 Nov 2020 15:20:10 +0000
+Message-ID: <103081.c723458527@nixpkgs.nixlore.dev>
+In-Reply-To: <103081@nixpkgs.nixlore.dev>
+References: <103081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103091/commits/a4afd835dad793e4265e96a1b6c7a329b5a6805c
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103081#issuecomment-723458527
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://www.nushell.sh/blog/2020/11/03/nushell_0_22.html
----
- pkgs/shells/nushell/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 103081` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index d025ed1ddcd8..20624293e85a 100644
---- a/pkgs/shells/nushell/default.nix
-+++ b/pkgs/shells/nushell/default.nix
-@@ -15,16 +15,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "nushell";
--  version = "0.21.0";
-+  version = "0.22.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "19bpxx9pi3cl5y7h5qg4a2pmvwqavm1vciyvsq96kxkc7rq2xwvl";
-+    sha256 = "1nj8cjj5db5r4wnxbcsd5z9n5kqf2p1j54l5z0m650370z41df1f";
-   };
- 
--  cargoSha256 = "1ghbzahz8lbk11sjy2kis12w22rjr92aaw451rmc86pk2lsxn0dx";
-+  cargoSha256 = "0sh6z8dclla3lrjzwfjb7avsbkagaq9d9q3d8ll8y0mahv1a135w";
- 
-   nativeBuildInputs = [ pkg-config ]
-     ++ lib.optionals (withStableFeatures && stdenv.isLinux) [ python3 ];
+  8 packages marked as broken and skipped:
+
+- linuxPackages_zen.ixgbevf
+- linuxPackages_zen.lttng-modules
+- linuxPackages_zen.nvidia_x11_legacy304
+- linuxPackages_zen.openafs
+- linuxPackages_zen.phc-intel
+- linuxPackages_zen.rtl8723bs
+- linuxPackages_zen.sch_cake
+- linuxPackages_zen.tbs
+
+  20 packages failed to build:
+
+- linuxPackages_zen.amdgpu-pro
+- linuxPackages_zen.anbox
+- linuxPackages_zen.ati_drivers_x11
+- linuxPackages_zen.broadcom_sta
+- linuxPackages_zen.chipsec
+- linuxPackages_zen.cryptodev
+- linuxPackages_zen.dpdk
+- linuxPackages_zen.ena
+- linuxPackages_zen.evdi
+- linuxPackages_zen.mwprocapture
+- linuxPackages_zen.mxu11x0
+- linuxPackages_zen.ndiswrapper
+- linuxPackages_zen.nvidia_x11_legacy340
+- linuxPackages_zen.nvidia_x11_legacy390
+- linuxPackages_zen.nvidia_x11_vulkan_beta
+- linuxPackages_zen.openafs_1_8
+- linuxPackages_zen.rtl8814au
+- linuxPackages_zen.rtl8821au
+- linuxPackages_zen.rtl88xxau-aircrack
+- linuxPackages_zen.rtlwifi_new
+
+  52 packages built:
+
+- linuxPackages_zen.acpi_call
+- linuxPackages_zen.asus-wmi-sensors
+- linuxPackages_zen.batman_adv
+- linuxPackages_zen.bbswitch
+- linuxPackages_zen.bcc
+- linuxPackages_zen.bpftrace
+- linuxPackages_zen.can-isotp
+- linuxPackages_zen.cpupower
+- linuxPackages_zen.ddcci-driver
+- linuxPackages_zen.digimend
+- linuxPackages_zen.facetimehd
+- linuxPackages_zen.fwts-efi-runtime
+- linuxPackages_zen.hyperv-daemons
+- linuxPackages_zen.intel-speed-select
+- linuxPackages_zen.it87
+- linuxPackages_zen.jool
+- linuxPackages_zen.kernel
+- linuxPackages_zen.mba6x_bl
+- linuxPackages_zen.netatop
+- linuxPackages_zen.nvidia_x11
+- linuxPackages_zen.nvidiabl
+- linuxPackages_zen.oci-seccomp-bpf-hook
+- linuxPackages_zen.openrazer
+- linuxPackages_zen.perf
+- linuxPackages_zen.ply
+- linuxPackages_zen.r8125
+- linuxPackages_zen.r8168
+- linuxPackages_zen.rtl8192eu
+- linuxPackages_zen.rtl8812au
+- linuxPackages_zen.rtl8821ce
+- linuxPackages_zen.rtl8821cu
+- linuxPackages_zen.rtl88x2bu
+- linuxPackages_zen.sysdig
+- linuxPackages_zen.system76
+- linuxPackages_zen.system76-acpi
+- linuxPackages_zen.system76-io
+- linuxPackages_zen.systemtap
+- linuxPackages_zen.tmon
+- linuxPackages_zen.tp_smapi
+- linuxPackages_zen.turbostat
+- linuxPackages_zen.tuxedo-keyboard
+- linuxPackages_zen.usbip
+- linuxPackages_zen.v4l2loopback
+- linuxPackages_zen.v86d
+- linuxPackages_zen.vhba
+- linuxPackages_zen.virtualbox
+- linuxPackages_zen.virtualboxGuestAdditions
+- linuxPackages_zen.x86_energy_perf_policy
+- linuxPackages_zen.xpadneo
+- linuxPackages_zen.zenpower
+- linuxPackages_zen.zfs
+- linuxPackages_zen.zfsUnstable
