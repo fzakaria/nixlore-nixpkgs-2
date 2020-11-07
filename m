@@ -1,27 +1,20 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/unbound: add settings option, deprecate extraConfig
-Date: Sat, 07 Nov 2020 00:07:23 +0000
-Message-ID: <89572.rc519063173@nixpkgs.nixlore.dev>
-In-Reply-To: <89572.rc491344584@nixpkgs.nixlore.dev>
-References: <89572@nixpkgs.nixlore.dev> <89572.rc491344584@nixpkgs.nixlore.dev>
+Date: Sat, 07 Nov 2020 01:38:24 +0000
+Message-ID: <89572.r525579464@nixpkgs.nixlore.dev>
+In-Reply-To: <89572@nixpkgs.nixlore.dev>
+References: <89572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#discussion_r519063173
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#pullrequestreview-525579464
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
-> @@ -84,31 +71,110 @@ in
-> [...]
-> +      server = {
-> +        directory = mkDefault cfg.stateDir;
-> +        username = cfg.user;
-> +        chroot = cfg.stateDir;
-> +        pidfile = ''""'';
-> +        interface = mkDefault ([ "127.0.0.1" ] ++ (optional config.networking.enableIPv6 "::1"));
-> +        access-control = mkDefault ([ "127.0.0.0/8 allow" ] ++ (optional config.networking.enableIPv6 "::1/128 allow"));
-> +        auto-trust-anchor-file = mkIf cfg.enableRootTrustAnchor rootTrustAnchorFile;
+Approved.
 
-It looks like unbound indeed does not support loading multiple bundles so I set the default value for this to `/etc/ssl/certs/ca-certificates.crt`.
+I haven't tested personally, but I think this PR has received more than enough feedback.
+I think it would be ok to merge now and do more fixups in PRs to come, if necessary.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
