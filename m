@@ -1,24 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cawilliamson" <cawilliamson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colobot: init at 0.1.12-alpha
-Date: Sat, 07 Nov 2020 23:08:38 +0000
-Message-ID: <103077.rc519231042@nixpkgs.nixlore.dev>
-In-Reply-To: <103077.rc519209294@nixpkgs.nixlore.dev>
-References: <103077@nixpkgs.nixlore.dev> <103077.rc519209294@nixpkgs.nixlore.dev>
+Subject: Wine (with mingw support)
+Date: Sat, 07 Nov 2020 23:10:18 +0000
+Message-ID: <103102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103077#discussion_r519231042
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103102
+X-GitHub-Login: cawilliamson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -186,6 +186,10 @@ in
->  
->    corgi = callPackage ../development/tools/corgi { };
->  
-> +  colobot = callPackage ../games/colobot {};
-> +
-> +  colobot-data = callPackage ../games/colobot/data.nix {};
+**Project description**
+There is a great wine package currently in NixOS but it lacks mingw support for the DLLs.
 
-Yea, I meant the data
+This is needed for a few games including World of Warcraft it seems. Basically we need to build WINE with "--with-mingw" compile flag. The problem I have here is - I have no idea how to actually include the mingw compiler as a dependency to WINE.
+
+Any help here would be appreciated.
+
+**Metadata**
+
+* homepage URL: https://www.winehq.org/ | http://www.mingw.org/
+* source URL: n/a
+* license: n/a
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/103102
