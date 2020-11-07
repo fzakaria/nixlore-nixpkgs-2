@@ -1,21 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] rocksdb: 6.10.2 -> 6.12.7
-Date: Fri, 06 Nov 2020 23:12:54 +0000
-Message-ID: <102401.c723340892@nixpkgs.nixlore.dev>
-In-Reply-To: <102401@nixpkgs.nixlore.dev>
-References: <102401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5: 5.15.0 -> 5.15.1
+Date: Sat, 07 Nov 2020 00:36:37 +0000
+Message-ID: <102216.c723360111@nixpkgs.nixlore.dev>
+In-Reply-To: <102216@nixpkgs.nixlore.dev>
+References: <102216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102401#issuecomment-723340892
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102216#issuecomment-723360111
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is
+First I applied a patch made of #102594 on top of `nixos-unstable`, it fixed dark theme for `vlc` and `psi-plus` for me but not `audacious`. Then I applied also this PR:
+```sh
+(set -eo pipefail && curl --fail -Ls https://github.com/NixOS/nixpkgs/pull/102216.patch | git apply)
 ```
-Public API Change
-
-    Reworked BackupableDBOptions::share_files_with_checksum_naming (new in 6.12) with some minor improvements and to better support those who were extracting files sizes from backup file names.
+And this also fixed `audacious` for me.
+![2020-11-07 02-32-48](https://user-images.githubusercontent.com/799353/98426460-906fc680-20a1-11eb-98e7-4284fe2ecb8c.png)
+I rebuilt the system by this command (while being in a directory of `nixpkgs` repository):
+``` sh
+sudo nixos-rebuild switch -I nixpkgs="$PWD"
 ```
-a backwards compatible change?
+I didn’t test this MR without #102594 yet.
