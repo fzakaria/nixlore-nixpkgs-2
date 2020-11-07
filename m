@@ -1,21 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.caldav: 0.7.0 -> 0.7.1
-Date: Sat, 07 Nov 2020 18:48:49 +0000
-Message-ID: <102849.c723480826@nixpkgs.nixlore.dev>
-In-Reply-To: <102849@nixpkgs.nixlore.dev>
-References: <102849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: Added vim-racket and vim-lsp-cxx-highlight
+Date: Sat, 07 Nov 2020 18:54:46 +0000
+Message-ID: <102947.r525673404@nixpkgs.nixlore.dev>
+In-Reply-To: <102947@nixpkgs.nixlore.dev>
+References: <102947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102849#issuecomment-723480826
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102947#pullrequestreview-525673404
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102849` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+LGTM
 
-- python27Packages.caldav
-- python37Packages.caldav
-- python38Packages.caldav
+Result of nixpkgs-review pr 102947 [1](https://github.com/Mic92/nixpkgs-review)  21 packages built:
+
+- vimPlugins.ale
+- vimPlugins.asyncomplete-vim
+- vimPlugins.caw-vim
+- vimPlugins.coc-nvim
+- vimPlugins.deoplete-fish
+- vimPlugins.deoplete-khard
+- vimPlugins.deoplete-nvim
+- vimPlugins.dracula-vim
+- vimPlugins.lightline-vim
+- vimPlugins.lsp_extensions-nvim
+- vimPlugins.nvim-treesitter
+- vimPlugins.syntastic
+- vimPlugins.vim-airline
+- vimPlugins.vim-airline-themes
+- vimPlugins.vim-android
+- vimPlugins.vim-clap
+- vimPlugins.vim-devicons
+- vimPlugins.vim-lsp
+- vimPlugins.vim-lsp-cxx-highlight
+- vimPlugins.vim-polyglot
+- vimPlugins.vim-racket
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
