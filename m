@@ -1,21 +1,15 @@
-From: "cirno-999" <cirno-999@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wine: no sounds in 32 bit games
-Date: Sat, 07 Nov 2020 22:15:10 +0000
-Message-ID: <102828.c723501914@nixpkgs.nixlore.dev>
-In-Reply-To: <102828@nixpkgs.nixlore.dev>
-References: <102828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plater: init at 2020-07-30
+Date: Sat, 07 Nov 2020 22:45:09 +0000
+Message-ID: <102995.merged.1604789109@nixpkgs.nixlore.dev>
+In-Reply-To: <102995@nixpkgs.nixlore.dev>
+References: <102995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102828#issuecomment-723501914
-X-GitHub-Login: cirno-999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102995
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmmm. I wonder if creating a fresh user, logging in as that, and rechecking would change anything (quite likely not, of course)
-
-That actually worked... o.0
-I'm not sure why, I think that had to do something with wineprefixes.
-I deleted ~/.wine on main user, launched the game, got my precious sound.
-
-note: i was using wine-staging for Your Turn To Die (doesn't 'just work' on 5.0), perhaps wineprefixes got mangled or something?
+Merged into master as c0f4be6652415416316fc7220b7c7ed16ee59c90.
