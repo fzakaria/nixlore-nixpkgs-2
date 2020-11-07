@@ -1,27 +1,22 @@
-From: "cosarara" <cosarara@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dosemu2: init at git 2020-11-04
-Date: Sat, 07 Nov 2020 19:03:51 +0000
-Message-ID: <102819.rc519207479@nixpkgs.nixlore.dev>
-In-Reply-To: <102819.rc517583235@nixpkgs.nixlore.dev>
-References: <102819@nixpkgs.nixlore.dev> <102819.rc517583235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.brotli: fix patch
+Date: Sat, 07 Nov 2020 19:09:03 +0000
+Message-ID: <102967.r525674255@nixpkgs.nixlore.dev>
+In-Reply-To: <102967@nixpkgs.nixlore.dev>
+References: <102967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102819#discussion_r519207479
-X-GitHub-Login: cosarara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102967#pullrequestreview-525674255
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/dosemu2/default.nix b/pkgs/misc/emulators/dosemu2/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "DOS emulator for linux";
-> +    homepage = "http://dosemu2.github.io/dosemu2/";
-> +    license = licenses.gpl2Only;
-> +    maintainers = [ "Jaume Delclòs Coll <jaume@delclos.com>" ];
+Approved.
 
-Done.
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-102967]$ nix-build ./nixpkgs/ -A pkgsStatic.brotli
+/nix/store/6d80j40adjzdw0qz250kkai0z5dvxpji-brotli-1.0.9-x86_64-unknown-linux-musl
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
