@@ -1,43 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "cosarara" <cosarara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: Added vim-racket and vim-lsp-cxx-highlight
-Date: Sat, 07 Nov 2020 18:54:46 +0000
-Message-ID: <102947.r525673404@nixpkgs.nixlore.dev>
-In-Reply-To: <102947@nixpkgs.nixlore.dev>
-References: <102947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dosemu2: init at git 2020-11-04
+Date: Sat, 07 Nov 2020 19:03:14 +0000
+Message-ID: <102819.rc519207435@nixpkgs.nixlore.dev>
+In-Reply-To: <102819.rc517582800@nixpkgs.nixlore.dev>
+References: <102819@nixpkgs.nixlore.dev> <102819.rc517582800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102947#pullrequestreview-525673404
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102819#discussion_r519207435
+X-GitHub-Login: cosarara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/misc/emulators/dosemu2/default.nix b/pkgs/misc/emulators/dosemu2/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +
+> +  postUnpack = ''
+> +        sed -i -e "s|DATE=.*|DATE='Mon, 2 Nov 2020 15:49:15 +0300'|" "$sourceRoot/git-rev.sh"
+> +        sed -i -e "s:^}$:  prefix $prefix\n&:g" "$sourceRoot/compiletime-settings"
+> +  '';
+> +
+> +  preConfigure = ''
+> +        ./autogen.sh
 
-LGTM
-
-Result of nixpkgs-review pr 102947 [1](https://github.com/Mic92/nixpkgs-review)  21 packages built:
-
-- vimPlugins.ale
-- vimPlugins.asyncomplete-vim
-- vimPlugins.caw-vim
-- vimPlugins.coc-nvim
-- vimPlugins.deoplete-fish
-- vimPlugins.deoplete-khard
-- vimPlugins.deoplete-nvim
-- vimPlugins.dracula-vim
-- vimPlugins.lightline-vim
-- vimPlugins.lsp_extensions-nvim
-- vimPlugins.nvim-treesitter
-- vimPlugins.syntastic
-- vimPlugins.vim-airline
-- vimPlugins.vim-airline-themes
-- vimPlugins.vim-android
-- vimPlugins.vim-clap
-- vimPlugins.vim-devicons
-- vimPlugins.vim-lsp
-- vimPlugins.vim-lsp-cxx-highlight
-- vimPlugins.vim-polyglot
-- vimPlugins.vim-racket
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Fixed!
