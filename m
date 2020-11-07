@@ -1,48 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.poetry: 1.1.1 -> 1.1.4
-Date: Sat, 07 Nov 2020 00:09:20 +0000
-Message-ID: <102994.c723354499@nixpkgs.nixlore.dev>
-In-Reply-To: <102994@nixpkgs.nixlore.dev>
-References: <102994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: remove unused forceImportAll option
+Date: Sat, 07 Nov 2020 00:20:32 +0000
+Message-ID: <102809.c723357002@nixpkgs.nixlore.dev>
+In-Reply-To: <102809@nixpkgs.nixlore.dev>
+References: <102809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102994#issuecomment-723354499
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102809#issuecomment-723357002
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102994` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  30 packages built:
-
-- ansible-lint (python38Packages.ansible-lint)
-- cmake-language-server
-- lexicon
-- python37Packages.ansible-lint
-- python37Packages.aria2p
-- python37Packages.backoff
-- python37Packages.goobook
-- python37Packages.hypothesis-auto
-- python37Packages.myfitnesspal
-- python37Packages.perfplot
-- python37Packages.poetry
-- python37Packages.pyairvisual
-- python37Packages.pysnow
-- python37Packages.rich
-- python37Packages.tinydb
-- python37Packages.wled
-- python37Packages.xdg
-- python38Packages.aria2p
-- python38Packages.backoff
-- python38Packages.goobook
-- python38Packages.hypothesis-auto
-- python38Packages.myfitnesspal
-- python38Packages.perfplot
-- python38Packages.poetry
-- python38Packages.pyairvisual
-- python38Packages.pysnow
-- python38Packages.rich
-- python38Packages.tinydb
-- python38Packages.wled
-- python38Packages.xdg
+Can you add a `mkRemovedOptionModule` with a small message letting the users know why this was removed?
