@@ -1,15 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: inconsistent information about services.nginx.stateDir in 20.09 release notes
-Date: Sun, 08 Nov 2020 17:01:06 +0000
-Message-ID: <102211.closed.1604854866@nixpkgs.nixlore.dev>
-In-Reply-To: <102211@nixpkgs.nixlore.dev>
-References: <102211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: 1.8.0_265 -> 1.8.0_272
+Date: Sun, 08 Nov 2020 18:26:58 +0000
+Message-ID: <102360.c723647753@nixpkgs.nixlore.dev>
+In-Reply-To: <102360@nixpkgs.nixlore.dev>
+References: <102360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102211
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102360#issuecomment-723647753
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/hash-mismatch-building-jre-on-release-20-09/9898/2
