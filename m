@@ -1,74 +1,66 @@
 From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] nixos/flatpak: introduce guiPackages
-Date: Sun, 08 Nov 2020 21:14:26 +0000
-Message-ID: <103168.patch.aa14e0ad2b52@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] nixos/gnome3: add favoriteAppsOverride option
+Date: Sun, 08 Nov 2020 21:14:27 +0000
+Message-ID: <103168.patch.dca668313aa4@nixpkgs.nixlore.dev>
 In-Reply-To: <103168@nixpkgs.nixlore.dev>
 References: <103168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/aa14e0ad2b523b8664feac893fd4396b1059a073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/dca668313aa4fba9ee277a4c5635d1e5b72da9db
 X-GitHub-Login: jamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds basically an indirection to systemPackages
-to automatically install an interface for flatpak for their respective
-environments. e.g if I enable pantheon and flatpak you'll get appcenter,
-and on gnome you'll see gnome-software.
+Rather messy and only needed for the installation cd, so it's
+an internal option.
 
-https://github.com/NixOS/nixpkgs/issues/99648#issuecomment-706691174
-(cherry picked from commit d89deddd5d806a0226fc110be8c28c062973866e)
+(cherry picked from commit 9cee7772e67c4e081c4d6f40d711dff108d7b9be)
 ---
- nixos/modules/services/desktops/flatpak.nix        | 14 +++++++++++++-
- .../services/x11/desktop-managers/gnome3.nix       |  5 +++++
- 2 files changed, 18 insertions(+), 1 deletion(-)
+ .../services/x11/desktop-managers/gnome3.nix  | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/desktops/flatpak.nix b/nixos/modules/services/desktops/flatpak.nix
-index 7da92cc9f264..d0f6b66328a4 100644
---- a/nixos/modules/services/desktops/flatpak.nix
-+++ b/nixos/modules/services/desktops/flatpak.nix
-@@ -15,6 +15,18 @@ in {
-   options = {
-     services.flatpak = {
-       enable = mkEnableOption "flatpak";
-+
-+      guiPackages = mkOption {
-+        internal = true;
-+        type = types.listOf types.package;
-+        default = [];
-+        example = literalExample "[ pkgs.gnome3.gnome-software ]";
-+        description = ''
-+          Packages that provide an interface for flatpak
-+          (like gnome-software) that will be automatically available
-+          to all users when flatpak is enabled.
-+        '';
-+      };
-     };
-   };
- 
-@@ -28,7 +40,7 @@ in {
-       }
-     ];
- 
--    environment.systemPackages = [ pkgs.flatpak ];
-+    environment.systemPackages = [ pkgs.flatpak ] ++ cfg.guiPackages;
- 
-     services.dbus.packages = [ pkgs.flatpak ];
- 
 diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index e2d9eeb3afcf..c378df567ee3 100644
+index c378df567ee3..c25bc097230d 100644
 --- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
 +++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -215,6 +215,11 @@ in
+@@ -17,6 +17,11 @@ let
+     '';
+   };
  
-        # If gnome3 is installed, build vim for gtk3 too.
-       nixpkgs.config.vim.gui = "gtk3";
++  defaultFavoriteAppsOverride = ''
++    [org.gnome.shell]
++    favorite-apps=[ 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop' ]
++  '';
 +
-+      # Install gnome-software if flatpak is enabled
-+      services.flatpak.guiPackages = [
-+        pkgs.gnome3.gnome-software
-+      ];
-     })
+   nixos-gsettings-desktop-schemas = let
+     defaultPackages = with pkgs; [ gsettings-desktop-schemas gnome3.gnome-shell ];
+   in
+@@ -42,8 +47,7 @@ let
+        [org.gnome.desktop.screensaver]
+        picture-uri='file://${pkgs.nixos-artwork.wallpapers.simple-dark-gray-bottom.gnomeFilePath}'
  
-     (mkIf flashbackEnabled {
+-       [org.gnome.shell]
+-       favorite-apps=[ 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop' ]
++       ${cfg.favoriteAppsOverride}
+ 
+        ${cfg.extraGSettingsOverrides}
+      EOF
+@@ -123,6 +127,17 @@ in
+         apply = list: list ++ [ pkgs.gnome3.gnome-shell pkgs.gnome3.gnome-shell-extensions ];
+       };
+ 
++      favoriteAppsOverride = mkOption {
++        internal = true; # this is messy
++        default = defaultFavoriteAppsOverride;
++        type = types.lines;
++        example = literalExample ''
++          [org.gnome.shell]
++          favorite-apps=[ 'firefox.desktop', 'org.gnome.Calendar.desktop' ]
++        '';
++        description = "List of desktop files to put as favorite apps into gnome-shell. These need to be installed somehow globally.";
++      };
++
+       extraGSettingsOverrides = mkOption {
+         default = "";
+         type = types.lines;
