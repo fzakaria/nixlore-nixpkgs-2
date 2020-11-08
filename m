@@ -1,34 +1,35 @@
-From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
+From: "Max Hausch" <cheriimoya@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] rl-2009: release on a Tuesday
-Date: Sun, 08 Nov 2020 16:25:53 +0000
-Message-ID: <103150.patch.d352ff3024c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] Update matio: 1.5.17 -> 1.5.18
+Date: Sun, 08 Nov 2020 16:25:54 +0000
+Message-ID: <103150.patch.5bae0f41ec9c@nixpkgs.nixlore.dev>
 In-Reply-To: <103150@nixpkgs.nixlore.dev>
 References: <103150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103150/commits/d352ff3024c08000577ac8b423fb5854a5c5e3d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103150/commits/5bae0f41ec9c38ab05796d332b628558de7f1d02
 X-GitHub-Login: t184256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because hydra took it's good old time
-
-(cherry picked from commit 5a08ab936ba779d8ec043f5e01727e30a9b24af5)
+(cherry picked from commit ae61f4f1ccd105e5171c0d41718828251ac578a5)
 ---
- nixos/doc/manual/release-notes/rl-2009.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/matio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index 1659eeb75f4b..3dfc6cd47ae3 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -3,7 +3,7 @@
-          xmlns:xi="http://www.w3.org/2001/XInclude"
-          version="5.0"
-          xml:id="sec-release-20.09">
-- <title>Release 20.09 (“Nightingale”, 2020.10/26)</title>
-+ <title>Release 20.09 (“Nightingale”, 2020.10/27)</title>
+diff --git a/pkgs/development/libraries/matio/default.nix b/pkgs/development/libraries/matio/default.nix
+index e12280a088bd..7bcef2b65531 100644
+--- a/pkgs/development/libraries/matio/default.nix
++++ b/pkgs/development/libraries/matio/default.nix
+@@ -1,9 +1,9 @@
+ { stdenv, fetchurl }:
+ stdenv.mkDerivation rec {
+-  name = "matio-1.5.17";
++  name = "matio-1.5.18";
+   src = fetchurl {
+     url = "mirror://sourceforge/matio/${name}.tar.gz";
+-    sha256 = "00644612zhn53j25vj50q73kmjcrsns2lnmy99y2kavhsckmaiay";
++    sha256 = "09gy507zm1gxxyxf5qapzgars51pm16wis7lqqf84kc57ak73baz";
+   };
  
-   <para>
-    Support is planned until the end of April 2021, handing over to 21.03.
+   meta = with stdenv.lib; {
