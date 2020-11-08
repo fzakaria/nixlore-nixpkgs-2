@@ -1,40 +1,146 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libjxl: init at 2021-06-22-409efe02 (jpeg-xl reference implementation)
-Date: Sun, 08 Nov 2020 19:51:32 +0000
-Message-ID: <103160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libjxl: init at 2021-06-22-409efe02 (jpeg-xl reference implementation)
+Date: Sun, 08 Nov 2020 19:51:33 +0000
+Message-ID: <103160.patch.a7f0f576427f@nixpkgs.nixlore.dev>
+In-Reply-To: <103160@nixpkgs.nixlore.dev>
+References: <103160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103160/commits/a7f0f576427fbba66df6d3be8039b99f777ac848
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Packages the [JPEG XL](https://jpeg.org/jpegxl/)  reference implementation: [`jpeg-xl`](https://jpeg.org/jpegxl/).
-
-I start this as a **draft PR** because:
-
-* [x] need to fix that their git submodule setup is currently broken (https://gitlab.com/wg1/jpeg-xl/-/issues/57), so `src` is from my fork.
-* [ ] I'm not sure I want to be maintainer for it, would be nice if somebody else would step up.
-
-Also I'm PRing it against 20.09 to make it easy to test, of course it'll have to be rebased against `master` for the final PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103160
-base-commit: 6d4f69155ba257facfd4ee9e5ddb6e9e52b15c56
+ pkgs/development/libraries/libjxl/default.nix | 107 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 109 insertions(+)
+ create mode 100644 pkgs/development/libraries/libjxl/default.nix
+
+diff --git a/pkgs/development/libraries/libjxl/default.nix b/pkgs/development/libraries/libjxl/default.nix
+new file mode 100644
+index 000000000000..37bd7e4efc4b
+--- /dev/null
++++ b/pkgs/development/libraries/libjxl/default.nix
+@@ -0,0 +1,107 @@
++{ stdenv, lib, fetchFromGitHub
++, asciidoc
++, brotli
++, cmake
++, graphviz
++, doxygen
++, giflib
++, gperftools
++, gtest
++, libjpeg
++, libpng
++, libwebp
++, openexr
++, pkg-config
++, python3
++, zlib
++}:
++
++stdenv.mkDerivation rec {
++
++  pname = "libjxl";
++  version = "unstable-2021-06-22";
++
++  src = fetchFromGitHub {
++    owner = "libjxl";
++    repo = "libjxl";
++    rev = "409efe027d6a4a4446b84abe8d7b2fa40409257d";
++    sha256 = "1akb6yyp2h4h6mfcqd4bgr3ybcik5v5kdc1rxaqnyjs7fp2f6nvv";
++    # There are various submodules in `third_party/`.
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    asciidoc # for docs
++    cmake
++    graphviz # for docs via doxygen component `dot`
++    doxygen # for docs
++    gtest
++    pkg-config
++    python3 # for docs
++  ];
++
++  # Functionality not currently provided by this package
++  # that the cmake build can apparently use:
++  #     OpenGL/GLUT (for Examples -> comparison with sjpeg)
++  #     viewer (see `cmakeFlags`)
++  #     plugins like for GDK and GIMP (see `cmakeFlags`)
++
++  # Vendored libraries:
++  # `libjxl` currently vendors many libraries as git submodules that they
++  # might patch often (e.g. test/gmock, see
++  # https://github.com/NixOS/nixpkgs/pull/103160#discussion_r519487734).
++  # When it has stabilised in the future, we may want to tell the build
++  # to use use nixpkgs system libraries.
++
++  # As of writing, libjxl does not point out all its dependencies
++  # conclusively in its README or otherwise; they can best be determined
++  # by checking the CMake output for "Could NOT find".
++  buildInputs = [
++    brotli
++    giflib
++    gperftools # provides `libtcmalloc`
++    libjpeg
++    libpng
++    libwebp
++    openexr
++    zlib
++  ];
++
++  cmakeFlags = [
++    # For C dependencies like brotli, which are dynamically linked,
++    # we want to use the system libraries, so that we don't have to care about
++    # installing their .so files generated by this build.
++    # The other C++ dependencies are statically linked in, so there
++    # using the vendorered ones is easier.
++    "-DJPEGXL_FORCE_SYSTEM_BROTLI=ON"
++
++    # TODO: Update this package to enable this (overridably via an option):
++    # Viewer tools for evaluation.
++    # "-DJPEGXL_ENABLE_VIEWERS=ON"
++
++    # TODO: Update this package to enable this (overridably via an option):
++    # Enable plugins, such as:
++    # * the `gdk-pixbuf` one, which allows applications like `eog` to load jpeg-xl files
++    # * the `gimp` one, which allows GIMP to load jpeg-xl files
++    # "-DJPEGXL_ENABLE_PLUGINS=ON"
++  ];
++
++  doCheck = true;
++
++  # The test driver runs a test `LibraryCLinkageTest` which without
++  # LD_LIBRARY_PATH setting errors with:
++  #     /build/source/build/tools/tests/libjxl_test: error while loading shared libraries: libjxl.so.0
++  # The required file is in the build directory (`$PWD`).
++  preCheck = ''
++    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH''${LD_LIBRARY_PATH:+:}$PWD
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/libjxl/libjxl";
++    description = "JPEG XL image format reference implementation.";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ nh2 ];
++    platforms = platforms.all;
++    broken = stdenv.hostPlatform.isAarch64; # `internal compiler error`, see https://github.com/NixOS/nixpkgs/pull/103160#issuecomment-866388610
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8d3cfe3fb0cd..9763b594f714 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16592,6 +16592,8 @@ in
+ 
+   libjwt = callPackage ../development/libraries/libjwt { };
+ 
++  libjxl = callPackage ../development/libraries/libjxl { };
++
+   libkate = callPackage ../development/libraries/libkate { };
+ 
+   libkeyfinder = callPackage ../development/libraries/libkeyfinder { };
