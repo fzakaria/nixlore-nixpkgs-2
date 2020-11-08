@@ -1,24 +1,15 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colobot: init at 0.1.12-alpha
-Date: Sat, 07 Nov 2020 23:34:27 +0000
-Message-ID: <103077.rc519233392@nixpkgs.nixlore.dev>
-In-Reply-To: <103077.rc519209294@nixpkgs.nixlore.dev>
-References: <103077@nixpkgs.nixlore.dev> <103077.rc519209294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] gitAndTools.gh: 1.1.0 -> 1.2.0
+Date: Sun, 08 Nov 2020 00:04:37 +0000
+Message-ID: <103079.c723511494@nixpkgs.nixlore.dev>
+In-Reply-To: <103079@nixpkgs.nixlore.dev>
+References: <103079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103077#discussion_r519233392
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103079#issuecomment-723511494
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -186,6 +186,10 @@ in
->  
->    corgi = callPackage ../development/tools/corgi { };
->  
-> +  colobot = callPackage ../games/colobot {};
-> +
-> +  colobot-data = callPackage ../games/colobot/data.nix {};
-
-Ok pushed an update
+Now it fetches the build from cache and I can't reproduce the build failure.
