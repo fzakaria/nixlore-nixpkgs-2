@@ -1,39 +1,32 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] monero-gui: fixup of 7a498ab
-Date: Sun, 08 Nov 2020 21:15:33 +0000
-Message-ID: <103168.patch.d7562d48b520@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] servant: generate docs using python3
+Date: Sun, 08 Nov 2020 21:15:34 +0000
+Message-ID: <103168.patch.4e72efc4410f@nixpkgs.nixlore.dev>
 In-Reply-To: <103168@nixpkgs.nixlore.dev>
 References: <103168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/d7562d48b520b4ee40989e66834a1f89f01951d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/4e72efc4410fe025d9e458ea63c687774f20b3a9
 X-GitHub-Login: jamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The INSTALL_PATH has been fixed upstream and this was causing
-the binary to be under $out/bin/bin/.
-
-(cherry picked from commit b0a06f1786a6bba1e2b55be8c7570f003c4d82fb)
+(cherry picked from commit 59c53bc62e1e25015bd8deedd7252ee5037314b3)
 ---
- pkgs/applications/blockchains/monero-gui/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/blockchains/monero-gui/default.nix b/pkgs/applications/blockchains/monero-gui/default.nix
-index 431d667d1534..8cd03f34286f 100644
---- a/pkgs/applications/blockchains/monero-gui/default.nix
-+++ b/pkgs/applications/blockchains/monero-gui/default.nix
-@@ -75,11 +75,7 @@ stdenv.mkDerivation rec {
-                 'add_subdirectory(monero EXCLUDE_FROM_ALL)'
-   '';
- 
--  preConfigure = ''
--    # because $out needs to be expanded
--    cmakeFlagsArray+=("-DCMAKE_INSTALL_PREFIX=$out/bin")
--    cmakeFlagsArray+=("-DARCH=${arch}")
--  '';
-+  cmakeFlags = [ "-DARCH=${arch}" ];
- 
-   desktopItem = makeDesktopItem {
-     name = "monero-wallet-gui";
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 0a61c0accb4a..a08e38adebd4 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -675,7 +675,7 @@ self: super: {
+         postPatch = ''
+           substituteInPlace conf.py --replace "'.md': CommonMarkParser," ""
+         '';
+-        nativeBuildInputs = with pkgs.buildPackages.pythonPackages; [ sphinx recommonmark sphinx_rtd_theme ];
++        nativeBuildInputs = with pkgs.buildPackages.python3Packages; [ sphinx recommonmark sphinx_rtd_theme ];
+         makeFlags = [ "html" ];
+         installPhase = ''
+           mv _build/html $out
