@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bear: 2.4.2 -> 3.0.1
-Date: Sun, 08 Nov 2020 23:11:14 +0000
-Message-ID: <103092.merged.1604877074@nixpkgs.nixlore.dev>
-In-Reply-To: <103092@nixpkgs.nixlore.dev>
-References: <103092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 86.0.4240.111-1 -> 86.0.4240.183-1
+Date: Sun, 08 Nov 2020 23:23:12 +0000
+Message-ID: <103173.c723681828@nixpkgs.nixlore.dev>
+In-Reply-To: <103173@nixpkgs.nixlore.dev>
+References: <103173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103092
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103173#issuecomment-723681828
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d79d20643c557f9e65a4a2f0cbdfd4379b9f81c.
+Built and briefly tested working on `x86_64-linux`.
