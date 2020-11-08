@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: 1.8.0_265 -> 1.8.0_272
-Date: Sun, 08 Nov 2020 18:26:58 +0000
-Message-ID: <102360.c723647753@nixpkgs.nixlore.dev>
-In-Reply-To: <102360@nixpkgs.nixlore.dev>
-References: <102360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: mutually exclusive services; application to acme
+Date: Sun, 08 Nov 2020 18:39:36 +0000
+Message-ID: <102387.c723649160@nixpkgs.nixlore.dev>
+In-Reply-To: <102387@nixpkgs.nixlore.dev>
+References: <102387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102360#issuecomment-723647753
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102387#issuecomment-723649160
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/hash-mismatch-building-jre-on-release-20-09/9898/2
+I opened an issue upstream. Let's see what they think.
