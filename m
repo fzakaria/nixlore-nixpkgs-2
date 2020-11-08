@@ -1,27 +1,30 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Pleroma-otp: init at 2.2.2
-Date: Sun, 08 Nov 2020 21:35:53 +0000
-Message-ID: <103138.rc519480140@nixpkgs.nixlore.dev>
-In-Reply-To: <103138.patch.60b730fd944b@nixpkgs.nixlore.dev>
-References: <103138@nixpkgs.nixlore.dev> <103138.patch.60b730fd944b@nixpkgs.nixlore.dev>
+Subject: darwin.adv_cmds: darwin.adv_cmds
+Date: Sun, 08 Nov 2020 21:36:37 +0000
+Message-ID: <103172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103138#discussion_r519480140
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103172
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/pleroma.nix b/nixos/tests/pleroma.nix
-> @@ -0,0 +1,270 @@
-> [...]
-> +      networking.firewall.enable = false;
-> +      environment.systemPackages = with pkgs; [
-> +        postgresql
-> +        (provision-db pkgs)
-> +        (provision-secrets pkgs)
-> +        (provision-user pkgs)
-> +        sudo
-> +        strace
+When building `adv_cmds` (as a dependency of `darwin.cctools`) in the Github CI system, it fails:
+```
+…
+6 warnings generated.
+/private/tmp/nix-build-adv_cmds-osx-10.5.8.drv-0/adv_cmds-119
+/private/tmp/nix-build-adv_cmds-osx-10.5.8.drv-0/adv_cmds-119/mklocale /private/tmp/nix-build-adv_cmds-osx-10.5.8.drv-0/adv_cmds-119
+/private/tmp/nix-build-adv_cmds-osx-10.5.8.drv-0/adv_cmds-119
+bsdmake: setrlimit: Invalid argument
+builder for '/nix/store/x2zn339gffbyklr7zvqh21zpmbqqhyjf-adv_cmds-osx-10.5.8.drv' failed with exit code 2
+```
 
-Why do we need strace?
+This is the log file: https://github.com/entropia/tip-toi-reveng/runs/1371182797 (sorry for not providing a one-line reproducer, but I don’t actually have a OSX machine besides these CI runners…)
+
+Google didn’t point to much, although others had that problem before, judging from this gist: https://gist.github.com/mitchty/6c9ac57a1e44b2ce9fb8061404fd4803
+@mitchy, do you remember that issue, and could you fix it somehow?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/103172
