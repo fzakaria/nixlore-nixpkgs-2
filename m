@@ -1,52 +1,32 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] grafana: 7.2.2 -> 7.3.0
-Date: Sun, 08 Nov 2020 21:15:23 +0000
-Message-ID: <103168.patch.3c587478b5bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] nixos/rl-2009: minor typo fix
+Date: Sun, 08 Nov 2020 21:15:24 +0000
+Message-ID: <103168.patch.58f68355da01@nixpkgs.nixlore.dev>
 In-Reply-To: <103168@nixpkgs.nixlore.dev>
 References: <103168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/3c587478b5bc25b2b2216fcc21a0bad23ed3461a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/58f68355da018fe890c13deade17e13c064ac41b
 X-GitHub-Login: jamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/grafana/grafana/releases/tag/v7.3.0
-(cherry picked from commit c4f6310e753f8feb5e26420b98ac6f9d0f16480e)
+(cherry picked from commit ca45bb574ddd7c4e4a855bc41a7154f0b6edddd9)
 ---
- pkgs/servers/monitoring/grafana/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/doc/manual/release-notes/rl-2009.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index fc84afcf3844..c73bf5039b7f 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "grafana";
--  version = "7.2.2";
-+  version = "7.3.0";
- 
-   excludedPackages = [ "release_publisher" ];
- 
-@@ -10,15 +10,15 @@ buildGoModule rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "14i1h0v6bwb3y1xqs71dabriyd7gdgihb8wkf3gpjr4gnsywvsgm";
-+    sha256 = "0sxl06xaz474ir94ng0iak57qpcbh19hs3yjh1g44vf52k5cs70i";
-   };
- 
-   srcStatic = fetchurl {
-     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "03jf5wnf89a3fawdayl5x5rfyc3dsf9wm5dm1ldz9fqk31biq8ky";
-+    sha256 = "1338x2sj11mzqqpb43dw2lxjpnv9q7zrwksyvj8ghjp4fad4pi9g";
-   };
- 
--  vendorSha256 = "03zvhznzdbi61kd0y0ldhx2n9zh3pwg1ias1shqgqyx46c9ysdzm";
-+  vendorSha256 = "0shaxm2y5i29rb0k5bfpcsxbw3ap913l1rb5qbr9hrx7l142dbx8";
- 
-   postPatch = ''
-     substituteInPlace pkg/cmd/grafana-server/main.go \
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index 03895f241b3a..c57935e7b80e 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -1607,7 +1607,7 @@ services.transmission.settings.rpc-bind-address = "0.0.0.0";
+       nixpkgs. It was a work in progress to package the
+       <link xlink:href="https://www.deepin.org/en/dde/">Deepin Desktop Environment (DDE)</link>,
+       including libraries, tools and applications, and it was still
+-      missing a service to lauch the desktop environment. It has shown
++      missing a service to launch the desktop environment. It has shown
+       to no longer be a feasible goal due to reasons discussed in
+       <link xlink:href="https://github.com/NixOS/nixpkgs/issues/94870">issue #94870</link>.
+       The package <literal>netease-cloud-music</literal> has also been
