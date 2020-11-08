@@ -1,30 +1,39 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] libguestfs: inherit hydraPlatforms from appliance
-Date: Sun, 08 Nov 2020 16:26:36 +0000
-Message-ID: <103150.patch.265f2f576f94@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] linux: 4.14.202 -> 4.14.203
+Date: Sun, 08 Nov 2020 16:26:37 +0000
+Message-ID: <103150.patch.a443aa53ea19@nixpkgs.nixlore.dev>
 In-Reply-To: <103150@nixpkgs.nixlore.dev>
 References: <103150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103150/commits/265f2f576f94d7cbc3149304f2d6d7406b6ee8db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103150/commits/a443aa53ea1946a1eeea5564733fb5b39e61422a
 X-GitHub-Login: t184256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libguestfs/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libguestfs/default.nix b/pkgs/development/libraries/libguestfs/default.nix
-index 234e1164893e..04cf326e520d 100644
---- a/pkgs/development/libraries/libguestfs/default.nix
-+++ b/pkgs/development/libraries/libguestfs/default.nix
-@@ -89,5 +89,7 @@ stdenv.mkDerivation rec {
-     homepage = "http://libguestfs.org/";
-     maintainers = with maintainers; [offline];
-     platforms = platforms.linux;
-+    # this is to avoid "output size exceeded"
-+    hydraPlatforms = if appliance != null then appliance.meta.hydraPlatforms else platforms.linux;
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index cdbedb34f8d8..a28531ee4012 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
+ 
+ buildLinux (args // rec {
+-  version = "4.14.202";
++  version = "4.14.203";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0a739g3s0lc579zp4478xr645qzvhmrm1w19x0rj7p8bbfmigiwm";
++    sha256 = "0c9r1s83mrn9lzgrr4wzvk4d72q70sbgf7lql6z9ivkf12v3p5mc";
    };
- }
+ } // (args.argsOverride or {}))
