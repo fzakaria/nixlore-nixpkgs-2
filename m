@@ -1,39 +1,33 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnome3.gnome-tweaks: use libhandy_0
-Date: Sun, 08 Nov 2020 15:32:49 +0000
-Message-ID: <103142.patch.9aa5a10068b9@nixpkgs.nixlore.dev>
-In-Reply-To: <103142@nixpkgs.nixlore.dev>
-References: <103142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] distrho: unstable-2019-10-09 -> 2020-07-14
+Date: Sun, 08 Nov 2020 15:36:25 +0000
+Message-ID: <103143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103142/commits/9aa5a10068b96ad3a931c3072312183e26a78c1d
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103143
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/misc/gnome-tweaks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+To be clear: ``2020-07-14`` is the name of the release, it's not another unstable.
 
-diff --git a/pkgs/desktops/gnome-3/misc/gnome-tweaks/default.nix b/pkgs/desktops/gnome-3/misc/gnome-tweaks/default.nix
-index 0271992b6407..a51eb854e73f 100644
---- a/pkgs/desktops/gnome-3/misc/gnome-tweaks/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/gnome-tweaks/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, meson, ninja, gettext, fetchurl
- , pkgconfig, gtk3, glib, libsoup, gsettings-desktop-schemas
--, itstool, libxml2, python3Packages, libhandy
-+, itstool, libxml2, python3Packages, libhandy_0
- , gnome3, gdk-pixbuf, libnotify, gobject-introspection, wrapGAppsHook }:
- 
- let
-@@ -23,7 +23,7 @@ in stdenv.mkDerivation rec {
-     libnotify gnome3.gnome-shell python3Packages.pygobject3
-     libsoup gnome3.gnome-settings-daemon gnome3.nautilus
-     gnome3.mutter gnome3.gnome-desktop gobject-introspection
--    gnome3.nautilus libhandy
-+    gnome3.nautilus libhandy_0
-     # Makes it possible to select user themes through the `user-theme` extension
-     gnome3.gnome-shell-extensions
-   ];
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103143
+base-commit: 884d7ac411116de09d0e622ad851880915a2654a
