@@ -1,39 +1,39 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] monero-gui: 0.17.1.0 -> 0.17.1.1
-Date: Sun, 08 Nov 2020 21:15:32 +0000
-Message-ID: <103168.patch.47122ce3f917@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] monero-gui: fixup of 7a498ab
+Date: Sun, 08 Nov 2020 21:15:33 +0000
+Message-ID: <103168.patch.d7562d48b520@nixpkgs.nixlore.dev>
 In-Reply-To: <103168@nixpkgs.nixlore.dev>
 References: <103168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/47122ce3f9176c8476106b79bf3890bcbe571f83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/d7562d48b520b4ee40989e66834a1f89f01951d4
 X-GitHub-Login: jamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 79a81f81aa5d5f34e001bbee62e639ed02b5c2d3)
+The INSTALL_PATH has been fixed upstream and this was causing
+the binary to be under $out/bin/bin/.
+
+(cherry picked from commit b0a06f1786a6bba1e2b55be8c7570f003c4d82fb)
 ---
- pkgs/applications/blockchains/monero-gui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/blockchains/monero-gui/default.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/blockchains/monero-gui/default.nix b/pkgs/applications/blockchains/monero-gui/default.nix
-index c079fa88a703..431d667d1534 100644
+index 431d667d1534..8cd03f34286f 100644
 --- a/pkgs/applications/blockchains/monero-gui/default.nix
 +++ b/pkgs/applications/blockchains/monero-gui/default.nix
-@@ -27,13 +27,13 @@ in
+@@ -75,11 +75,7 @@ stdenv.mkDerivation rec {
+                 'add_subdirectory(monero EXCLUDE_FROM_ALL)'
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "monero-gui";
--  version = "0.17.1.0";
-+  version = "0.17.1.1";
+-  preConfigure = ''
+-    # because $out needs to be expanded
+-    cmakeFlagsArray+=("-DCMAKE_INSTALL_PREFIX=$out/bin")
+-    cmakeFlagsArray+=("-DARCH=${arch}")
+-  '';
++  cmakeFlags = [ "-DARCH=${arch}" ];
  
-   src = fetchFromGitHub {
-     owner  = "monero-project";
-     repo   = "monero-gui";
-     rev    = "v${version}";
--    sha256 = "07r78ipv4g3i6z822kq380vi3qwlb958rccsy6lyybkhj9y0rx84";
-+    sha256 = "0aqhp4rmqsgwjb875kgh6qwz0wyyiag1fksyic9cnhgg5j5y95nx";
-   };
- 
-   nativeBuildInputs = [
+   desktopItem = makeDesktopItem {
+     name = "monero-wallet-gui";
