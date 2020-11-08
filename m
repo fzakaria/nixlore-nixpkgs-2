@@ -1,15 +1,30 @@
-From: "pltanton" <pltanton@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fido2luks: 0.2.3 -> 0.2.15
-Date: Sun, 08 Nov 2020 21:41:24 +0000
-Message-ID: <100418.c723669925@nixpkgs.nixlore.dev>
-In-Reply-To: <100418@nixpkgs.nixlore.dev>
-References: <100418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshd service: Default to INFO logLevel (upstream default)
+Date: Sun, 08 Nov 2020 22:48:55 +0000
+Message-ID: <100255.rc519488449@nixpkgs.nixlore.dev>
+In-Reply-To: <100255.rc502973449@nixpkgs.nixlore.dev>
+References: <100255@nixpkgs.nixlore.dev> <100255.rc502973449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100418#issuecomment-723669925
-X-GitHub-Login: pltanton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100255#discussion_r519488449
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@prusnak is it possible to merge pr without @mmahut approve? Sadly I'm not familiar with nixpkgs PR flow and can't find an instruction to move this pr forward, can you help me with some piece of advice?
+> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
+> @@ -205,6 +210,15 @@ in
+>            defined in <filename>/etc/fail2ban/action.d</filename>,
+>            while filters are defined in
+>            <filename>/etc/fail2ban/filter.d</filename>.
+> +
+> +          NixOS comes with a default <literal>sshd</literal> jail;
+> +          for it to work well, you should set
+
+@aanderse Right in the next sentence it says
+```
+          This module sets it to <literal>"VERBOSE"</literal> if
+          not set otherwise, so enabling fail2ban can make SSH logs
+          more verbose. 
+```
+indicating that you not have to do something unless you have otherwise set `services.openssh.logLevel`.
