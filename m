@@ -1,33 +1,40 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rdma-core: 31.0 -> 31.1
-Date: Sun, 08 Nov 2020 13:05:20 +0000
-Message-ID: <103132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rdma-core: 31.0 -> 31.1
+Date: Sun, 08 Nov 2020 13:05:21 +0000
+Message-ID: <103132.patch.545456ddcae2@nixpkgs.nixlore.dev>
+In-Reply-To: <103132@nixpkgs.nixlore.dev>
+References: <103132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103132/commits/545456ddcae2ed5bdc91ebc5c7fd0b04b1796475
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bugfix release, needs backport to 20.09
-Changelog: https://github.com/linux-rdma/rdma-core/releases/tag/v31.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103132
-base-commit: 06383b52a134ffc8e63d12b257027b58b7be12c6
+ pkgs/os-specific/linux/rdma-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/rdma-core/default.nix b/pkgs/os-specific/linux/rdma-core/default.nix
+index 59a7125aad6d..13f48405cd1d 100644
+--- a/pkgs/os-specific/linux/rdma-core/default.nix
++++ b/pkgs/os-specific/linux/rdma-core/default.nix
+@@ -4,7 +4,7 @@
+ } :
+ 
+ let
+-  version = "31.0";
++  version = "31.1";
+ 
+ in stdenv.mkDerivation {
+   pname = "rdma-core";
+@@ -14,7 +14,7 @@ in stdenv.mkDerivation {
+     owner = "linux-rdma";
+     repo = "rdma-core";
+     rev = "v${version}";
+-    sha256 = "0qr8a25ylmkwfgyj519zvl74q16bhf4895xjich2r98rl2yg0qdl";
++    sha256 = "1xkmdix6mgv6kjjj6wi844bfddhl0ybalrp5g8pf5izasc43brg7";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig pandoc docutils makeWrapper ];
