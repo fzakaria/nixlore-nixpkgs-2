@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.asn1-combinators:_0.2.3_=E2=86=92?= =?utf-8?q?_0.2.4?=
-Date: Sun, 08 Nov 2020 23:14:13 +0000
-Message-ID: <103015.c723680675@nixpkgs.nixlore.dev>
-In-Reply-To: <103015@nixpkgs.nixlore.dev>
-References: <103015@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 96: sympa-6.2.56: 1 advisory [7.8]
+Date: Sun, 08 Nov 2020 23:41:24 +0000
+Message-ID: <102900.c723683998@nixpkgs.nixlore.dev>
+In-Reply-To: <102900@nixpkgs.nixlore.dev>
+References: <102900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103015#issuecomment-723680675
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102900#issuecomment-723683998
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 103015` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- jackline
+Can't 100% say I understand what's going on but the NixOS module for Sympa does not use any setuid wrappers so this can probably be marked false positive? See also #90995.
