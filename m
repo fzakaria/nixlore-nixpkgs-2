@@ -1,27 +1,15 @@
-From: "felix-andreas" <felix-andreas@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vala-language-server: init at 0.48.1
-Date: Sun, 08 Nov 2020 17:06:35 +0000
-Message-ID: <102664.rc519451535@nixpkgs.nixlore.dev>
-In-Reply-To: <102664.rc518847803@nixpkgs.nixlore.dev>
-References: <102664@nixpkgs.nixlore.dev> <102664.rc518847803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tor-browser-bundle-bin: fix (noscript) extension startup
+Date: Sun, 08 Nov 2020 17:15:05 +0000
+Message-ID: <102622.c723639096@nixpkgs.nixlore.dev>
+In-Reply-To: <102622@nixpkgs.nixlore.dev>
+References: <102622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102664#discussion_r519451535
-X-GitHub-Login: felix-andreas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102622#issuecomment-723639096
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/vala-language-server/default.nix b/pkgs/development/tools/vala-language-server/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    meson
-> +    ninja
-> +    pkg-config
-> +    scdoc
-> +    # GNOME Builder Plugin
-> +    dash
-
-I am not sure if I used sand-boxing though
+Thanks! Here we go: https://github.com/NixOS/nixpkgs/pull/103156
