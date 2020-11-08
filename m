@@ -1,32 +1,33 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vdirsyncer: deprecate vdirsyncerStable
-Date: Sun, 08 Nov 2020 09:41:29 +0000
-Message-ID: <103073.r525790794@nixpkgs.nixlore.dev>
-In-Reply-To: <103073@nixpkgs.nixlore.dev>
-References: <103073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3.pkgs.bme680: init at 1.0.5
+Date: Sun, 08 Nov 2020 09:54:06 +0000
+Message-ID: <103119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103073#pullrequestreview-525790794
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103119
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-Thank you for your work. When I read the changes made by the commit in this PR, I see:
+home-assistant + [bme680-mqtt](https://github.com/Mic92/bme680-mqtt)
 
-- `stable.nix` was deleted and `vdirsyncerStable` is deprecated;
-- `default.nix` is changed significantly.
+###### Things done
 
-I think the story your commits should tell is something like:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- what was in `default.nix` is deleted
-- `stable.nix` becomes the new default
-
-To tell this story, I think I would decompose the PR into 2 commits:
-
-1. The first commit deletes `default.nix` and makes `vdirsyncer` points to `stable.nix`
-2. The second commit renames `stable.nix` into `default.nix`
-
-The deprecation of `vdirsyncerStable` can happen in any of these 2 commits or a third one. I would put it in a third commit because I like small and atomic commits but that's up to you.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103119
+base-commit: 06383b52a134ffc8e63d12b257027b58b7be12c6
