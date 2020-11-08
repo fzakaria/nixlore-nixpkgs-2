@@ -1,15 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml-lsp: init at 1.1.0
-Date: Sun, 08 Nov 2020 20:27:10 +0000
-Message-ID: <103133.closed.1604867230@nixpkgs.nixlore.dev>
-In-Reply-To: <103133@nixpkgs.nixlore.dev>
-References: <103133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] macdylibbundler: Should propagate dependency on otool
+Date: Sun, 08 Nov 2020 20:31:18 +0000
+Message-ID: <103163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103133
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103163
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The `macdylibbundler` tool expects the `otool` to be on the PATH, so
+this adds it to `propagatedBuildInputs`.
+
+(Is this the right way? Or should this patch the source to put a full path there? Or a wrapper script? Happy to learn.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103163
+base-commit: 6cea12ccff6e279f0bc1f91aa6a898d642e03320
