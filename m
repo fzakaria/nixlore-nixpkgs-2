@@ -1,31 +1,33 @@
-From: "Utku Demir" <me@utdemir.com>
+From: "snicket2100" <snicket2100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CODEOWNERS: Add utdemir to docker tools
-Date: Sun, 08 Nov 2020 22:25:05 +0000
-Message-ID: <103175.patch.95d509a27827@nixpkgs.nixlore.dev>
-In-Reply-To: <103175@nixpkgs.nixlore.dev>
-References: <103175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firejail: 0.9.62 -> 0.9.64
+Date: Sun, 08 Nov 2020 22:28:38 +0000
+Message-ID: <103176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103175/commits/95d509a27827e5ec5db79c03f58d44670f87df59
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103176
+X-GitHub-Login: snicket2100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CODEOWNERS | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 500d63b8cbfd..3762b2eaf8f5 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -207,7 +207,7 @@
- /nixos/tests/podman.nix                      @NixOS/podman @zowoq
- 
- # Docker tools
--/pkgs/build-support/docker                   @roberth
-+/pkgs/build-support/docker                   @roberth @utdemir
- /nixos/tests/docker-tools-overlay.nix        @roberth
- /nixos/tests/docker-tools.nix                @roberth
- /doc/builders/images/dockertools.xml         @roberth
+package upgrade. getting rid of the security patches as these problems have been fixed in the version I am upgrading to (0.9.64)
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103176
+base-commit: 197ddbced2ae72efbef0f5f8838a7ad3fbd986eb
