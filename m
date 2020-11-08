@@ -1,54 +1,35 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wlroots: 0.11.0 -> 0.12.0
-Date: Sun, 08 Nov 2020 15:45:50 +0000
-Message-ID: <103145.patch.19fda989f3e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sway: Fix the build with wlroots 0.12.0
+Date: Sun, 08 Nov 2020 15:45:51 +0000
+Message-ID: <103145.patch.db6b85391fee@nixpkgs.nixlore.dev>
 In-Reply-To: <103145@nixpkgs.nixlore.dev>
 References: <103145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103145/commits/19fda989f3e973563c78705ad46f49e892326757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103145/commits/db6b85391fee03650b9ea937e64f8b4bfa1b0361
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The libseat session backend [0] will be disabled for now since NixOS
-depends on systemd anyway (so we can use logind).
-But if someone wants/requires libseat [1] and would maintain it in
-Nixpkgs we could enable it.
-
-[0]: https://github.com/swaywm/wlroots/pull/2364
-[1]: https://sr.ht/~kennylevinsen/seatd/
+Sway 1.5 isn't affected by the breaking changes of wlroots 0.12.0 so we
+can simply relax the version requirement.
 ---
- pkgs/development/libraries/wlroots/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/window-managers/sway/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
-index 67faad8cd74f..13132c8cc1c9 100644
---- a/pkgs/development/libraries/wlroots/default.nix
-+++ b/pkgs/development/libraries/wlroots/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wlroots";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "swaywm";
-     repo = "wlroots";
-     rev = version;
--    sha256 = "08d5d52m8wy3imfc6mdxpx8swhh2k4s1gmfaykg02j59z84awc6p";
-+    sha256 = "01j38lmgs2c6fq68v8b75pkilia2wsgzgp46ivfbi9hhx47kgcfn";
-   };
- 
-   # $out for the library and $examples for the example programs (in examples):
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-     libpng ffmpeg
+diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
+index da58d844ee89..0af46db0a1c2 100644
+--- a/pkgs/applications/window-managers/sway/default.nix
++++ b/pkgs/applications/window-managers/sway/default.nix
+@@ -22,7 +22,9 @@ stdenv.mkDerivation rec {
    ];
  
--  mesonFlags = [ "-Dlogind-provider=systemd" ];
-+  mesonFlags = [ "-Dlogind-provider=systemd" "-Dlibseat=disabled" ];
+   postPatch = ''
+-    substituteInPlace meson.build --replace "v1.5" "1.5"
++    substituteInPlace meson.build \
++      --replace "v1.5" "1.5" \
++      --replace "wlroots_version = ['>=0.11.0', '<0.12.0']" "wlroots_version = ['>=0.11.0', '<0.13.0']"
+   '';
  
-   postFixup = ''
-     # Install ALL example programs to $examples:
+   nativeBuildInputs = [
