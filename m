@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envchain: init at 1.0.1
-Date: Sun, 08 Nov 2020 06:10:05 +0000
-Message-ID: <99978.c723535776@nixpkgs.nixlore.dev>
-In-Reply-To: <99978@nixpkgs.nixlore.dev>
-References: <99978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gnuradio: rewrite
+Date: Sun, 08 Nov 2020 12:32:59 +0000
+Message-ID: <99685.c723571288@nixpkgs.nixlore.dev>
+In-Reply-To: <99685@nixpkgs.nixlore.dev>
+References: <99685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99978#issuecomment-723535776
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99685#issuecomment-723571288
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/361
+I checked again. The source plugins are back now but the wx GUI widgets are gone now. It would be good to have them in the standard build since a lot of flow graphs are still make heavy use of them.
