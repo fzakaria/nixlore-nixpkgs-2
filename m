@@ -1,32 +1,37 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] nixos/rl-2009: minor typo fix
-Date: Sun, 08 Nov 2020 21:15:24 +0000
-Message-ID: <103168.patch.58f68355da01@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] zfs-replicate: 1.1.14 -> 1.2.3
+Date: Sun, 08 Nov 2020 21:15:25 +0000
+Message-ID: <103168.patch.67d890826931@nixpkgs.nixlore.dev>
 In-Reply-To: <103168@nixpkgs.nixlore.dev>
 References: <103168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/58f68355da018fe890c13deade17e13c064ac41b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/67d89082693173b21da30c67e60930497e560e7b
 X-GitHub-Login: jamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ca45bb574ddd7c4e4a855bc41a7154f0b6edddd9)
+(cherry picked from commit 62f2bbc941d37c90f7deb4988cff73235dc585c4)
 ---
- nixos/doc/manual/release-notes/rl-2009.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/backup/zfs-replicate/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index 03895f241b3a..c57935e7b80e 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -1607,7 +1607,7 @@ services.transmission.settings.rpc-bind-address = "0.0.0.0";
-       nixpkgs. It was a work in progress to package the
-       <link xlink:href="https://www.deepin.org/en/dde/">Deepin Desktop Environment (DDE)</link>,
-       including libraries, tools and applications, and it was still
--      missing a service to lauch the desktop environment. It has shown
-+      missing a service to launch the desktop environment. It has shown
-       to no longer be a feasible goal due to reasons discussed in
-       <link xlink:href="https://github.com/NixOS/nixpkgs/issues/94870">issue #94870</link>.
-       The package <literal>netease-cloud-music</literal> has also been
+diff --git a/pkgs/tools/backup/zfs-replicate/default.nix b/pkgs/tools/backup/zfs-replicate/default.nix
+index 7b0dbb6f010f..165ebd3564a2 100644
+--- a/pkgs/tools/backup/zfs-replicate/default.nix
++++ b/pkgs/tools/backup/zfs-replicate/default.nix
+@@ -4,11 +4,11 @@
+ 
+ buildPythonApplication rec {
+   pname = "zfs-replicate";
+-  version = "1.1.14";
++  version = "1.2.3";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0iqyk6q112ylcqrhrgvgbgqqvaikhwk0sb5kc7kg2wwqdc9rfwys";
++    sha256 = "b2cb9d4670a6e12d14a446c10d857862e91af6e4526f607e08b41bde89953bb8";
+   };
+ 
+   checkInputs = [
