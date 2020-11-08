@@ -1,29 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dogdns: fix build on darwin
-Date: Sun, 08 Nov 2020 13:53:23 +0000
-Message-ID: <103131.rc519405639@nixpkgs.nixlore.dev>
-In-Reply-To: <103131.patch.f4e11121fe4f@nixpkgs.nixlore.dev>
-References: <103131@nixpkgs.nixlore.dev> <103131.patch.f4e11121fe4f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librdf_raptor2: add patch for CVE-2017-18926
+Date: Sun, 08 Nov 2020 13:55:07 +0000
+Message-ID: <103134.rc519406167@nixpkgs.nixlore.dev>
+In-Reply-To: <103134.patch.6917464ebb7c@nixpkgs.nixlore.dev>
+References: <103134@nixpkgs.nixlore.dev> <103134.patch.6917464ebb7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103131#discussion_r519405639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103134#discussion_r519406167
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/dogdns/default.nix b/pkgs/tools/networking/dogdns/default.nix
-> @@ -16,11 +18,18 @@ rustPlatform.buildRustPackage rec {
+> diff --git a/pkgs/development/libraries/librdf/raptor2.nix b/pkgs/development/libraries/librdf/raptor2.nix
+> @@ -1,13 +1,22 @@
 > [...]
->    };
+>  stdenv.mkDerivation rec {
+> -  name = "raptor2-2.0.15";
+> +  pname = "raptor2";
+> +  version = "2.0.15";
 >  
-> -  nativeBuildInputs = [ pkg-config ];
-> -  buildInputs = [ openssl ];
-> +  nativeBuildInputs = [ installShellFiles ]
-> +    ++ stdenv.lib.optionals stdenv.isLinux [ pkg-config ];
-> +  buildInputs = [ ]
-> +    ++ stdenv.lib.optionals stdenv.isLinux [ openssl ]
+>    src = fetchurl {
+> -    url = "http://download.librdf.org/source/${name}.tar.gz";
+> +    url = "http://download.librdf.org/source/${pname}.tar.gz";
 
 ```suggestion
-  buildInputs = stdenv.lib.optionals stdenv.isLinux [ openssl ]
+    url = "http://download.librdf.org/source/${pname}-${version}.tar.gz";
 ```
