@@ -1,33 +1,34 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] manual: nginx: Remove reference to `stateDir` from release notes. Fixes #102211.
-Date: Sun, 08 Nov 2020 16:09:30 +0000
-Message-ID: <103147.patch.2e7b320931a1@nixpkgs.nixlore.dev>
-In-Reply-To: <103147@nixpkgs.nixlore.dev>
-References: <103147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.jupytext: fix build by adding `toml` dep
+Date: Sun, 08 Nov 2020 16:11:06 +0000
+Message-ID: <103148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103147/commits/2e7b320931a1bf2a8b7f1dd2f2ee4343a8dc0847
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103148
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed wording taken from:
-https://github.com/NixOS/nixpkgs/issues/102211#issuecomment-719976230
----
- nixos/doc/manual/release-notes/rl-2009.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Note that we can't upgrade to `1.6.0` yet, since we must first package `markdown-it-py`:
+https://github.com/mwouts/jupytext/blob/638895041e5a4c401636905a5dacb602a6b381fa/CHANGELOG.md#160-2020-09-01
 
-diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
-index 5845cc48c545..75c8adbf45ed 100644
---- a/nixos/doc/manual/release-notes/rl-2009.xml
-+++ b/nixos/doc/manual/release-notes/rl-2009.xml
-@@ -879,7 +879,7 @@ php.override {
-    <listitem>
-      <para>
-        Nginx web server now starting with additional sandbox/hardening options. By default, write access
--       to <literal>services.nginx.stateDir</literal> is allowed. To allow writing to other folders,
-+       to <literal>/var/log/nginx</literal> and <literal>/var/cache/nginx</literal> is allowed. To allow writing to other folders,
-        use <literal>systemd.services.nginx.serviceConfig.ReadWritePaths</literal>
-        <programlisting>
- systemd.services.nginx.serviceConfig.ReadWritePaths = [ "/var/www" ];
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103148
+base-commit: b1bd4c09ad8558fa508e4204e8a881d07e62787b
