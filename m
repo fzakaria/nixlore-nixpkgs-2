@@ -1,33 +1,37 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonModules.pyscard: 1.9.9 -> 2.0.0
-Date: Sun, 08 Nov 2020 10:42:11 +0000
-Message-ID: <103122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonModules.pyscard: 1.9.9 -> 2.0.0
+Date: Sun, 08 Nov 2020 10:42:12 +0000
+Message-ID: <103122.patch.2c330cba4a08@nixpkgs.nixlore.dev>
+In-Reply-To: <103122@nixpkgs.nixlore.dev>
+References: <103122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103122/commits/2c330cba4a082e357351f57de28334479e437967
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update pyscard to 2.0.0, needed by emv.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103122
-base-commit: df88279649357b201e27137638461b379a3cf2f5
+ pkgs/development/python-modules/pyscard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyscard/default.nix b/pkgs/development/python-modules/pyscard/default.nix
+index d563a62a46b3..fefeaf7ebb55 100644
+--- a/pkgs/development/python-modules/pyscard/default.nix
++++ b/pkgs/development/python-modules/pyscard/default.nix
+@@ -9,12 +9,12 @@ let
+ in
+ 
+ buildPythonPackage rec {
+-  version = "1.9.9";
++  version = "2.0.0";
+   pname = "pyscard";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "082cjkbxadaz2jb4rbhr0mkrirzlqyqhcf3r823qb0q1k50ybgg6";
++    sha256 = "0yap0p8mp6dx58n3nina6ryhc2cysaj75sq98wf3qybf33cxjr5k";
+   };
+ 
+   postPatch = if withApplePCSC then ''
