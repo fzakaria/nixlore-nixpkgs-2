@@ -1,21 +1,27 @@
-From: "seppeljordan" <seppeljordan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-github: 4.0 -> 4.0.1
-Date: Sun, 08 Nov 2020 18:02:01 +0000
-Message-ID: <103099.c723644845@nixpkgs.nixlore.dev>
-In-Reply-To: <103099@nixpkgs.nixlore.dev>
-References: <103099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asymptote: 2.66 -> 2.67; fix build with fresh ghostscript
+Date: Sun, 08 Nov 2020 18:09:31 +0000
+Message-ID: <103141.rc519458436@nixpkgs.nixlore.dev>
+In-Reply-To: <103141.patch.9621822607fc@nixpkgs.nixlore.dev>
+References: <103141@nixpkgs.nixlore.dev> <103141.patch.9621822607fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103099#issuecomment-723644845
-X-GitHub-Login: seppeljordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103141#discussion_r519458436
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 103099` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/graphics/asymptote/default.nix b/pkgs/tools/graphics/asymptote/default.nix
+> @@ -1,24 +1,32 @@
+> [...]
+>  
+> +  patches =
+> +    (stdenv.lib.optional (stdenv.lib.versionOlder version "2.68")
+> +      (fetchpatch {
+> +        url = "https://github.com/vectorgraphics/asymptote/commit/3361214340d58235f4dbb8f24017d0cd5d94da72.patch";
+> +        sha256 = "sha256:1z2b41x8v7683myd45lq6niixpdjy0b185x0xl61130vrijhq5nm";
+> +      }))
+> +  ;
 
-  3 packages built:
-
-- nix-prefetch-github (python38Packages.nix-prefetch-github)
-- pypi2nix
-- python37Packages.nix-prefetch-github
+formatting wrong.
