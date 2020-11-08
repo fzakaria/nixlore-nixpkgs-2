@@ -1,20 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/unbound: add settings option, deprecate extraConfig
-Date: Sat, 07 Nov 2020 01:38:24 +0000
-Message-ID: <89572.r525579464@nixpkgs.nixlore.dev>
-In-Reply-To: <89572@nixpkgs.nixlore.dev>
-References: <89572@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2020 20:04:04 +0000
+Message-ID: <89572.rc519470459@nixpkgs.nixlore.dev>
+In-Reply-To: <89572.patch.52f673320339@nixpkgs.nixlore.dev>
+References: <89572@nixpkgs.nixlore.dev> <89572.patch.52f673320339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#pullrequestreview-525579464
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#discussion_r519470459
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
+> @@ -84,31 +71,111 @@ in
+> [...]
+> +              '';
+> +            };
+> +
+> +          options = {
+> +            remote-control.control-enable = mkOption {
+> +              type = bool;
+> +              default = false;
+> +              description = "";
 
-I haven't tested personally, but I think this PR has received more than enough feedback.
-I think it would be ok to merge now and do more fixups in PRs to come, if necessary.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+This is missing a description
