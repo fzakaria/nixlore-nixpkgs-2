@@ -1,41 +1,50 @@
-From: "Jon Banafato" <jon@jonafato.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] keepassxc: 2.6.1 -> 2.6.2
-Date: Sun, 08 Nov 2020 21:14:21 +0000
-Message-ID: <103168.patch.48167759c527@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] xournalpp: 1.0.18 -> 1.0.19
+Date: Sun, 08 Nov 2020 21:14:22 +0000
+Message-ID: <103168.patch.9cba601c9582@nixpkgs.nixlore.dev>
 In-Reply-To: <103168@nixpkgs.nixlore.dev>
 References: <103168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/48167759c527bf1d5aae387f84058ebe08223649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/9cba601c9582185abc815285d7e786045440829a
 X-GitHub-Login: jamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-KeePassXC has a new release. [Changelog](https://github.com/keepassxreboot/keepassxc/releases/tag/2.6.2)
-
-(cherry picked from commit bc5cf003aa9fd9f44f208a60c225864a8684440c)
+(cherry picked from commit d2a28d3b38ece08992a892c8d4b1dcb45bc2588a)
 ---
- pkgs/applications/misc/keepassx/community.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/xournalpp/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
-index f0131712b237..f718ab4d8047 100644
---- a/pkgs/applications/misc/keepassx/community.nix
-+++ b/pkgs/applications/misc/keepassx/community.nix
-@@ -40,13 +40,13 @@ with stdenv.lib;
+diff --git a/pkgs/applications/graphics/xournalpp/default.nix b/pkgs/applications/graphics/xournalpp/default.nix
+index ba396bfd92c5..da453b426786 100644
+--- a/pkgs/applications/graphics/xournalpp/default.nix
++++ b/pkgs/applications/graphics/xournalpp/default.nix
+@@ -22,13 +22,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "keepassxc";
--  version = "2.6.1";
-+  version = "2.6.2";
+   pname = "xournalpp";
+-  version = "1.0.18";
++  version = "1.0.19";
  
    src = fetchFromGitHub {
-     owner = "keepassxreboot";
-     repo = "keepassxc";
+     owner = "xournalpp";
+     repo = pname;
      rev = version;
--    sha256 = "0wgn0glmcxaa670bpxh7n7abjlxcx4h1rl1169cmah0ddxnxnxpq";
-+    sha256 = "032dzywvwpclhsl3n1pq2m9gyxqpg0gkci6axbvbs7bn82wznc4h";
+-    sha256 = "0a9ygbmd4dwgck3k8wsrm2grynqa0adb12wwspzmzvpisbadffjy";
++    sha256 = "05nx4cmrka6hwdn7r91yy4h46qpa9k7iy9dkgaq3hrkh9z3fxlkq";
    };
  
-   NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.cc.isClang [
+   nativeBuildInputs = [ cmake gettext pkgconfig wrapGAppsHook ];
+@@ -54,8 +54,8 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     description = "Xournal++ is a handwriting Notetaking software with PDF annotation support";
+-    homepage    = "https://github.com/xournalpp/xournalpp";
+-    license     = licenses.gpl2;
++    homepage    = "https://xournalpp.github.io/";
++    license     = licenses.gpl2Plus;
+     maintainers = with maintainers; [ andrew-d sikmir ];
+     platforms   = platforms.linux;
+   };
