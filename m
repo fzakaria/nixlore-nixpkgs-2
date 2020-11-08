@@ -1,54 +1,35 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bambootracker: 0.4.4 -> 0.4.5
-Date: Sun, 08 Nov 2020 15:07:18 +0000
-Message-ID: <103140.patch.e940b82ab795@nixpkgs.nixlore.dev>
-In-Reply-To: <103140@nixpkgs.nixlore.dev>
-References: <103140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asymptote: 2.66 -> 2.67; fix build with fresh ghostscript
+Date: Sun, 08 Nov 2020 15:13:00 +0000
+Message-ID: <103141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103140/commits/e940b82ab7959b4d254264f6cc266a654a520119
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103141
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/bambootracker/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/bambootracker/default.nix b/pkgs/applications/audio/bambootracker/default.nix
-index a26431a82edf..f1f97de256e6 100644
---- a/pkgs/applications/audio/bambootracker/default.nix
-+++ b/pkgs/applications/audio/bambootracker/default.nix
-@@ -3,7 +3,6 @@
- , fetchFromGitHub
- , qmake
- , qtbase
--, qtmultimedia
- , qttools
- , alsaSupport ? stdenv.hostPlatform.isLinux
- , alsaLib
-@@ -19,20 +18,20 @@ let
- in
- mkDerivation rec {
-   pname = "bambootracker";
--  version = "0.4.4";
-+  version = "0.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "rerrahkr";
-     repo = "BambooTracker";
-     rev = "v${version}";
--    sha256 = "0d0f4jqzknsiq725pvfndarfjg183f92rb0lim3wzshnsixr5vdc";
-+    sha256 = "0ibi0sykxf6cp5la2c4pgxf5gvy56yv259fbmdwdrdyv6vlddf42";
-   };
- 
-   sourceRoot = "source/BambooTracker";
- 
-   nativeBuildInputs = [ qmake qttools ];
- 
--  buildInputs = [ qtbase qtmultimedia ]
-+  buildInputs = [ qtbase ]
-     ++ optional alsaSupport alsaLib
-     ++ optional pulseSupport libpulseaudio
-     ++ optional jackSupport libjack2;
+https://github.com/vectorgraphics/asymptote/issues/176
+
+Will self-merge
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103141
+base-commit: 884d7ac411116de09d0e622ad851880915a2654a
