@@ -1,52 +1,41 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] manual: nginx: Mention ProtectHome in release notes. See #85567
-Date: Sun, 08 Nov 2020 16:09:28 +0000
-Message-ID: <103147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] manual: nginx: Mention ProtectHome in release notes. See #85567.
+Date: Sun, 08 Nov 2020 16:09:29 +0000
+Message-ID: <103147.patch.2f845dccbf52@nixpkgs.nixlore.dev>
+In-Reply-To: <103147@nixpkgs.nixlore.dev>
+References: <103147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103147/commits/2f845dccbf525cbf79ac64629e9eb932f56dc86f
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/85567#pullrequestreview-525820684.
-
-With the upgrade to 20.09, trying to set
-
-```nix
-{
-  services.nginx = {
-    enable = true;
-    virtualHosts."example.com".root = "/home/niklas/web"; # Requires `chmod o+x /home/niklas`.
-  };
-}
-```
-
-I got permission errors in nginx logs:
-
-```
-[error] ...: *2 "/home/niklas/web/index.html" is forbidden (13: Permission denied), ...
-```
-
-and in strace:
-
-```
-stat("/home/niklas/web/index.html", 0x7ffc40253550) = -1 EACCES (Permission denied)
-```
-
-despite my file system permissions being set up correctly.
-
-`sudo -u nginx stat /home/niklas/web/index.html` completed successfully.
-
-Eventually I found that this is because of the new `ProtectHome = mkDefault true;` systemd sandboxing option introduced in https://github.com/NixOS/nixpkgs/blob/29cb4d04d0dd6d8fb5d0c896fd325bf06729092e/nixos/modules/services/web-servers/nginx/default.nix#L725
-
-(PR #85567).
-
+See https://github.com/NixOS/nixpkgs/pull/85567#pullrequestreview-525820684
 ---
+ nixos/doc/manual/release-notes/rl-2009.xml | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-This changelog update makes the user aware of this. It needs to be backported to 20.09.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/103147
-base-commit: b1bd4c09ad8558fa508e4204e8a881d07e62787b
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index 01f113198eb9..5845cc48c545 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -885,6 +885,17 @@ php.override {
+ systemd.services.nginx.serviceConfig.ReadWritePaths = [ "/var/www" ];
+        </programlisting>
+      </para>
++     <para>
++       Nginx is also started with the systemd option <literal>ProtectHome = mkDefault true;</literal>
++       which forbids it to read anything from <literal>/home</literal>, <literal>/root</literal>
++       and <literal>/run/user</literal> (see
++       <link xlink:href="https://www.freedesktop.org/software/systemd/man/systemd.exec.html#ProtectHome=">ProtectHome docs</link>
++       for details).
++       If you require serving files from home directories, you may choose to set e.g.
++<programlisting>
++systemd.services.nginx.serviceConfig.ProtectHome = "read-only";
++</programlisting>
++     </para>
+    </listitem>
+    <listitem>
+     <para>
