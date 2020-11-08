@@ -1,36 +1,27 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roundcube service: Restart on config changes.
-Date: Sun, 08 Nov 2020 21:28:15 +0000
-Message-ID: <103170.patch.91b20fb1aa6b@nixpkgs.nixlore.dev>
-In-Reply-To: <103170@nixpkgs.nixlore.dev>
-References: <103170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pleroma-otp: init at 2.2.2
+Date: Sun, 08 Nov 2020 21:29:34 +0000
+Message-ID: <103138.rc519479459@nixpkgs.nixlore.dev>
+In-Reply-To: <103138.patch.60b730fd944b@nixpkgs.nixlore.dev>
+References: <103138@nixpkgs.nixlore.dev> <103138.patch.60b730fd944b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103170/commits/91b20fb1aa6b44fbd9c9d26d62f3e956cfacda63
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103138#discussion_r519479459
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Until now, e.g. `extraConfig` changes did not reflect in
-the system on `nixos-rebuild switch`.
----
- nixos/modules/services/mail/roundcube.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/nixos/tests/pleroma.nix b/nixos/tests/pleroma.nix
+> @@ -0,0 +1,270 @@
+> [...]
+> +    ${nodes.client.config.networking.primaryIPAddress} client.nixos.test
+> +  '';
+> +in import ./make-test-python.nix {
+> +  name = "pleroma";
+> +  nodes = {
+> +    client = { nodes, pkgs, config, ... }: {
+> +      security.pki.certificateFiles = [ "${tls-cert pkgs}/cert.pem" ];
+> +      console.keyMap = "fr-bepo";
 
-diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
-index a0bbab64985b..ee7aa7e22fb9 100644
---- a/nixos/modules/services/mail/roundcube.nix
-+++ b/nixos/modules/services/mail/roundcube.nix
-@@ -204,6 +204,11 @@ in
-     };
-     systemd.services.phpfpm-roundcube.after = [ "roundcube-setup.service" ];
- 
-+    # Restart on config changes.
-+    systemd.services.phpfpm-roundcube.restartTriggers = [
-+      config.environment.etc."roundcube/config.inc.php".source
-+    ];
-+
-     systemd.services.roundcube-setup = mkMerge [
-       (mkIf (cfg.database.host == "localhost") {
-         requires = [ "postgresql.service" ];
+Huh, that is uncommon and unexpected :)
