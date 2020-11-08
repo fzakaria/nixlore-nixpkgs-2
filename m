@@ -1,32 +1,42 @@
 From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] nixos/gnome3: don't put epiphany in favorite apps
-Date: Sun, 08 Nov 2020 21:14:24 +0000
-Message-ID: <103168.patch.6e4e94d96929@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] nixos/gnome3: don't ship gnome-software
+Date: Sun, 08 Nov 2020 21:14:25 +0000
+Message-ID: <103168.patch.161ca697f732@nixpkgs.nixlore.dev>
 In-Reply-To: <103168@nixpkgs.nixlore.dev>
 References: <103168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/6e4e94d969290d3a8dfb279aad544846b58bc447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/161ca697f732b9192c9a7e23243135ce107e78a5
 X-GitHub-Login: jamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 70dc25abd9a63ca3839c08bba8cba9e7bc974b04)
+This serves no purpose without flatpak https://github.com/NixOS/nixpkgs/issues/99648#issuecomment-706691174
+
+(cherry picked from commit b1587f9e1931340869a8b258e75d243aa7d0829c)
 ---
- nixos/modules/services/x11/desktop-managers/gnome3.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/x11/desktop-managers/gnome3.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index 97eb74991abf..9291500c62fc 100644
+index 9291500c62fc..e2d9eeb3afcf 100644
 --- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
 +++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
 @@ -43,7 +43,7 @@ let
         picture-uri='file://${pkgs.nixos-artwork.wallpapers.simple-dark-gray-bottom.gnomeFilePath}'
  
         [org.gnome.shell]
--       favorite-apps=[ 'org.gnome.Epiphany.desktop', 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Software.desktop' ]
-+       favorite-apps=[ 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Software.desktop' ]
+-       favorite-apps=[ 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Software.desktop' ]
++       favorite-apps=[ 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop' ]
  
         ${cfg.extraGSettingsOverrides}
       EOF
+@@ -397,7 +397,6 @@ in
+         gnome-music
+         gnome-photos
+         gnome-screenshot
+-        gnome-software
+         gnome-system-monitor
+         gnome-weather
+         nautilus
