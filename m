@@ -1,12 +1,12 @@
 From: "seppeljordan" <seppeljordan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-prefetch-github: 4.0 -> 4.0.1
-Date: Sun, 08 Nov 2020 01:00:30 +0000
-Message-ID: <103099.rc519240789@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2020 01:01:52 +0000
+Message-ID: <103099.rc519240863@nixpkgs.nixlore.dev>
 In-Reply-To: <103099.rc519211687@nixpkgs.nixlore.dev>
 References: <103099@nixpkgs.nixlore.dev> <103099.rc519211687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103099#discussion_r519240789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103099#discussion_r519240863
 X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "sha256-STUyMUCWAHfDA6dkpiOqSRBL3/tubedUbWa94Kp/764=";
 > +    sha256 = "sha256-asfRohjOgYxMV/wprKvxUD328GVJQkAYnuAkE09kKgs=";
 
-Why should sha256 not be there twice?
+I feel like you are trolling me. Don't appreciate that.
