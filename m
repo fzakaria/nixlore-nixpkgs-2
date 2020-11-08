@@ -1,15 +1,39 @@
-From: "t184256" <t184256@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_077/100]_Merge_remote-tracking_branch_'windows/libarchiv?= =?utf-8?q?e-windows'_into_libarc=E2=80=A6?=
-Date: Sun, 08 Nov 2020 16:26:28 +0000
-Message-ID: <103150.patch.52d0a80dc584@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] monero: 0.17.1.0 -> 0.17.1.1
+Date: Sun, 08 Nov 2020 16:26:29 +0000
+Message-ID: <103150.patch.b3bf6a410a91@nixpkgs.nixlore.dev>
 In-Reply-To: <103150@nixpkgs.nixlore.dev>
 References: <103150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103150/commits/52d0a80dc584f1283d6f1a535d1f3c901b697e52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103150/commits/b3bf6a410a91d3205fd95e4b78b45af57a2e7852
 X-GitHub-Login: t184256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 52d0a80dc584f1283d6f1a535d1f3c901b697e52 is a merge and has no patch of its own.]
+(cherry picked from commit 7a498aba3e892b5d3239667efd165e6ca004a9d6)
+---
+ pkgs/applications/blockchains/monero/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/monero/default.nix b/pkgs/applications/blockchains/monero/default.nix
+index 7d55a5f6f34c..29acbd0f37b3 100644
+--- a/pkgs/applications/blockchains/monero/default.nix
++++ b/pkgs/applications/blockchains/monero/default.nix
+@@ -17,13 +17,13 @@ assert trezorSupport -> all (x: x!=null) [ libusb1 protobuf python3 ];
+ 
+ stdenv.mkDerivation rec {
+   pname = "monero";
+-  version = "0.17.1.0";
++  version = "0.17.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "monero-project";
+     repo = "monero";
+     rev = "v${version}";
+-    sha256 = "1cngniv7sndy8r0fcfgk737640k53q3kwd36g891p5igcb985qdw";
++    sha256 = "18x27dm24k04vx0yz57zi02rk0wrmbn4wr8alqf48dq6z9wr0fhp";
+     fetchSubmodules = true;
+   };
+ 
