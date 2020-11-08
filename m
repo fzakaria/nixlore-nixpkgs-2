@@ -1,31 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.urwidtrees: 1.0.2 -> 1.0.3
-Date: Sun, 08 Nov 2020 21:06:06 +0000
-Message-ID: <103149.rc519477093@nixpkgs.nixlore.dev>
-In-Reply-To: <103149.patch.bb745900d730@nixpkgs.nixlore.dev>
-References: <103149@nixpkgs.nixlore.dev> <103149.patch.bb745900d730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deepmerge: 0.1.0 -> 0.1.1
+Date: Sun, 08 Nov 2020 21:08:02 +0000
+Message-ID: <103159.r525845191@nixpkgs.nixlore.dev>
+In-Reply-To: <103159@nixpkgs.nixlore.dev>
+References: <103159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103149#discussion_r519477093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103159#pullrequestreview-525845191
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/urwidtrees/default.nix b/pkgs/development/python-modules/urwidtrees/default.nix
-> @@ -3,20 +3,21 @@
-> [...]
-> -    sha256 = "1n1kpidvkdnsqyb82vlvk78gmly96kh8351lqxn2pzgwwns6fml2";
-> +    sha256 = "sha256-yGSjwagCd5TiwEFtF6ZhDuVqj4PTa5pVXhs8ebr2O/g=";
->    };
->  
-> -  propagatedBuildInputs = [ urwid ];
-> +  propagatedBuildInputs = [ urwid mock ];
->  
->    checkInputs = [ glibcLocales ];
+Approved.
 
-```suggestion
-  propagatedBuildInputs = [ urwid ];
+LGTM
 
-  checkInputs = [ glibcLocales mock ];
-```
+Result of nixpkgs-review pr 103159 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+
+- python37Packages.deepmerge
+- python37Packages.pyipp
+- python38Packages.deepmerge
+- python38Packages.pyipp
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
