@@ -1,33 +1,43 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Kirill Elagin" <kirelagin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] docker-edge: Fix test
-Date: Sun, 08 Nov 2020 21:14:44 +0000
-Message-ID: <103168.patch.efe4ba95b4e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] pantheon.wingpanel-indicator-bluetooth: 2.1.5 -> 2020-10-01
+Date: Sun, 08 Nov 2020 21:14:45 +0000
+Message-ID: <103168.patch.f8ac00411d17@nixpkgs.nixlore.dev>
 In-Reply-To: <103168@nixpkgs.nixlore.dev>
 References: <103168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/efe4ba95b4e36f3016e3831f0e7586a689cacad7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/f8ac00411d177ebdf9b34fdec081be05e1fbdb59
 X-GitHub-Login: jamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c851af868fe48ed9305d115093ca8bea56dffeac)
----
- nixos/tests/docker-edge.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* Fix device duplicates:
+  https://github.com/elementary/wingpanel-indicator-bluetooth/pull/116
 
-diff --git a/nixos/tests/docker-edge.nix b/nixos/tests/docker-edge.nix
-index 96de885a554a..703179eef195 100644
---- a/nixos/tests/docker-edge.nix
-+++ b/nixos/tests/docker-edge.nix
-@@ -43,7 +43,7 @@ import ./make-test-python.nix ({ pkgs, ...} : {
-     docker.fail("sudo -u noprivs docker ps")
-     docker.succeed("docker stop sleeping")
+(cherry picked from commit a05f7f73a55fe51ebe7f6b5484fe2d24c78bf8df)
+---
+ .../desktop/wingpanel-indicators/bluetooth/default.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/bluetooth/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/bluetooth/default.nix
+index 51c87d5f34b2..995577b80d06 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/bluetooth/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/bluetooth/default.nix
+@@ -18,13 +18,13 @@
  
--    # Must match version twice to ensure client and server versions are correct
--    docker.succeed('[ $(docker version | grep ${pkgs.docker-edge.version} | wc -l) = "2" ]')
-+    # Must match version 4 times to ensure client and server git commits and versions are correct
-+    docker.succeed('[ $(docker version | grep ${pkgs.docker-edge.version} | wc -l) = "4" ]')
-   '';
- })
+ stdenv.mkDerivation rec {
+   pname = "wingpanel-indicator-bluetooth";
+-  version = "2.1.5";
++  version = "unstable-2020-10-01";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = pname;
+-    rev = version;
+-    sha256 = "sha256-txEjChutJCse/WjgQEfo+MSeeGWdpHUABGCsAqK6i3o=";
++    rev = "2b59d646ea0d66ae45dafc851374f24dcd98c064";
++    sha256 = "sha256-selp70P+7RhbdHF6iiNmcNbMf/c+B9zZ6nlxwRSZGn4=";
+   };
+ 
+   passthru = {
