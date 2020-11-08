@@ -1,84 +1,46 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] element-desktop: 1.7.10 -> 1.7.12
-Date: Sun, 08 Nov 2020 21:15:27 +0000
-Message-ID: <103168.patch.edb26126d98b@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] matrix-synapse: 1.21.2 -> 1.22.0
+Date: Sun, 08 Nov 2020 21:15:28 +0000
+Message-ID: <103168.patch.bf8631151e80@nixpkgs.nixlore.dev>
 In-Reply-To: <103168@nixpkgs.nixlore.dev>
 References: <103168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/edb26126d98bc696f4f3e206583faa65d3d6e818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/bf8631151e80717aa323d2b6e0ae36da175d8d25
 X-GitHub-Login: jamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vector-im/element-desktop/releases/tag/v1.7.11
-https://github.com/vector-im/element-desktop/releases/tag/v1.7.12
-(cherry picked from commit 9d5c765e33972ebbdee97b656aaf480be2edb195)
+https://github.com/matrix-org/synapse/releases/tag/v1.22.0
+(cherry picked from commit 2e2eea4338ddf0cdb1bd588420c738f32942267e)
 ---
- .../element/element-desktop-package.json                  | 4 ++--
- .../element/element-desktop-yarndeps.nix                  | 8 ++++----
- .../instant-messengers/element/element-desktop.nix        | 4 ++--
- 3 files changed, 8 insertions(+), 8 deletions(-)
+ pkgs/servers/matrix-synapse/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-index 05f7af332436..364f5a25d0af 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
-@@ -2,7 +2,7 @@
-   "name": "element-desktop",
-   "productName": "Element",
-   "main": "src/electron-main.js",
--  "version": "1.7.10",
-+  "version": "1.7.12",
-   "description": "A feature-rich client for Matrix.org",
-   "author": "Element",
-   "repository": {
-@@ -62,7 +62,7 @@
-   },
-   "build": {
-     "appId": "im.riot.app",
--    "electronVersion": "10.1.1",
-+    "electronVersion": "10.1.3",
-     "files": [
-       "package.json",
-       {
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-yarndeps.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop-yarndeps.nix
-index 2a611aa630a2..21374014c886 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop-yarndeps.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop-yarndeps.nix
-@@ -4394,11 +4394,11 @@
-       };
-     }
-     {
--      name = "npm_user_validate___npm_user_validate_1.0.0.tgz";
-+      name = "npm_user_validate___npm_user_validate_1.0.1.tgz";
-       path = fetchurl {
--        name = "npm_user_validate___npm_user_validate_1.0.0.tgz";
--        url  = "https://registry.yarnpkg.com/npm-user-validate/-/npm-user-validate-1.0.0.tgz";
--        sha1 = "8ceca0f5cea04d4e93519ef72d0557a75122e951";
-+        name = "npm_user_validate___npm_user_validate_1.0.1.tgz";
-+        url  = "https://registry.yarnpkg.com/npm-user-validate/-/npm-user-validate-1.0.1.tgz";
-+        sha1 = "31428fc5475fe8416023f178c0ab47935ad8c561";
-       };
-     }
-     {
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-index cb5e598c1211..b31841c5e79a 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index f18c6f83ffc9..4aff60587065 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -9,11 +9,11 @@ let
+ in
+ buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.21.2";
++  version = "1.22.0";
  
- let
-   executableName = "element-desktop";
--  version = "1.7.10";
-+  version = "1.7.12";
-   src = fetchFromGitHub {
-     owner = "vector-im";
-     repo = "riot-desktop";
-     rev = "v${version}";
--    sha256 = "06ygqfhbsld4s274kakb6a5nx75jki44r8lwk3n0pi5mnkn626gl";
-+    sha256 = "08d9llrglap5bbicdkbdl9l71wba2kkyhdyd0a4iqdz3l2jvv698";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "061b2mpdzqxyks1kj3p7xmw8i4akqfd2s9vb7v8w27k2qpcw7528";
++    sha256 = "0dl4a5zirrjabbfibl9vj4zb16md11kqkz2v9l299gxbwwvzqc39";
    };
-   electron = electron_9;
  
+   patches = [
+@@ -53,6 +53,7 @@ buildPythonApplication rec {
+     typing-extensions
+     authlib
+     pyjwt
++    hiredis
+   ] ++ lib.optional enableSystemd systemd;
+ 
+   checkInputs = [ mock parameterized openssl ];
