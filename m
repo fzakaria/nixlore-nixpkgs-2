@@ -1,46 +1,32 @@
-From: "Justin Humm" <justin.humm@posteo.de>
+From: "WORLDofPEACE" <worldofpeace@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] tor-browser-bundle-bin: 9.5.4 -> 10.0.2
-Date: Sun, 08 Nov 2020 21:14:23 +0000
-Message-ID: <103168.patch.7da4553df66f@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] nixos/gnome3: don't put epiphany in favorite apps
+Date: Sun, 08 Nov 2020 21:14:24 +0000
+Message-ID: <103168.patch.6e4e94d96929@nixpkgs.nixlore.dev>
 In-Reply-To: <103168@nixpkgs.nixlore.dev>
 References: <103168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/7da4553df66f90dcd5531ea67f625b37270ddd8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/6e4e94d969290d3a8dfb279aad544846b58bc447
 X-GitHub-Login: jamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 03d85e8aacaeff6789f995e9691a763205c32173)
+(cherry picked from commit 70dc25abd9a63ca3839c08bba8cba9e7bc974b04)
 ---
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/x11/desktop-managers/gnome3.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index ab528a2c1cb8..70b11a642c94 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -91,19 +91,19 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+index 97eb74991abf..9291500c62fc 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+@@ -43,7 +43,7 @@ let
+        picture-uri='file://${pkgs.nixos-artwork.wallpapers.simple-dark-gray-bottom.gnomeFilePath}'
  
-   # Upstream source
--  version = "9.5.4";
-+  version = "10.0.2";
+        [org.gnome.shell]
+-       favorite-apps=[ 'org.gnome.Epiphany.desktop', 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Software.desktop' ]
++       favorite-apps=[ 'org.gnome.Geary.desktop', 'org.gnome.Music.desktop', 'org.gnome.Photos.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Software.desktop' ]
  
-   lang = "en-US";
- 
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
--      sha256 = "sha256-XW2B2wTgqMU2w9XhPJNcUjGLrHykQIngMcG/fFTWb04=";
-+      sha256 = "sha256-JBJDMC44VSh1ekXPxsVvFk5nOB8Ro4UGtD32pG1weP8=";
-     };
- 
-     i686-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
--      sha256 = "sha256-EyDyAxB5Og1Cn04tuBF9ob8BxqULy2Ur07BuDxZlmqQ=";
-+      sha256 = "sha256-EanW2Q8TtCPY5FSp8zfgBXMte9+RfKE24fu8ROtArK0=";
-     };
-   };
- in
+        ${cfg.extraGSettingsOverrides}
+      EOF
