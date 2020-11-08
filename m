@@ -1,40 +1,15 @@
-From: =?utf-8?q?Llu=C3=ADs_Batlle_i_Rossell?= <viric@viric.name>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix SDL_image loading jpeg and others
-Date: Sun, 08 Nov 2020 16:54:39 +0000
-Message-ID: <103153.patch.e3c6d0b75454@nixpkgs.nixlore.dev>
-In-Reply-To: <103153@nixpkgs.nixlore.dev>
-References: <103153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manual: nginx: Mention ProtectHome in release notes. See #85567
+Date: Sun, 08 Nov 2020 17:01:04 +0000
+Message-ID: <103147.merged.1604854864@nixpkgs.nixlore.dev>
+In-Reply-To: <103147@nixpkgs.nixlore.dev>
+References: <103147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103153/commits/e3c6d0b75454ad07c13b3534267400bcc4917fd4
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103147
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was using dlopen and its shared object didn't have the proper rpath
-to do so.
-
-This fixes tuxpaint loading of jpeg pictures.
----
- pkgs/development/libraries/SDL_image/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/SDL_image/default.nix b/pkgs/development/libraries/SDL_image/default.nix
-index 8e3078563e2b..968fc3d38af8 100644
---- a/pkgs/development/libraries/SDL_image/default.nix
-+++ b/pkgs/development/libraries/SDL_image/default.nix
-@@ -17,7 +17,12 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  configureFlags = stdenv.lib.optional stdenv.isDarwin "--disable-sdltest";
-+  configureFlags = [
-+    # Disable its dynamic loading or dlopen will fail because of no proper rpath
-+    "--disable-jpg-shared"
-+    "--disable-png-shared"
-+    "--disable-tif-shared"
-+  ] ++ stdenv.lib.optional stdenv.isDarwin "--disable-sdltest";
- 
-   buildInputs = [ SDL libpng libjpeg libtiff libungif libXpm ];
- 
+Merged into master as 1c460c0a5c72942ef1914c028d8758e48f2b21b4.
