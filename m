@@ -1,15 +1,25 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: Add documentationTarball to lib
-Date: Sun, 08 Nov 2020 01:29:27 +0000
-Message-ID: <103066.merged.1604798967@nixpkgs.nixlore.dev>
-In-Reply-To: <103066@nixpkgs.nixlore.dev>
-References: <103066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lollypop: 1.3.2 -> 1.4.5
+Date: Sun, 08 Nov 2020 01:29:52 +0000
+Message-ID: <103105.c723517744@nixpkgs.nixlore.dev>
+In-Reply-To: <103105@nixpkgs.nixlore.dev>
+References: <103105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103066
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103105#issuecomment-723517744
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 7a1ec91537f03213dacf744c5e2176d56fb1d9ae.
+on linux x86_64
+```
+Project name: lollypop
+Project version: 1.4.5
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+
+meson.build:5:0: ERROR: Could not execute command "/build/lollypop/bin/revision.sh".
+
+A full log can be found at /build/lollypop/build/meson-logs/meson-log.txt
+```
