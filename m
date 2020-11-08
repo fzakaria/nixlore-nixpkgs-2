@@ -1,27 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libjxl: init at 2021-06-22-409efe02 (jpeg-xl reference implementation)
-Date: Sun, 08 Nov 2020 22:44:59 +0000
-Message-ID: <103160.rc519488038@nixpkgs.nixlore.dev>
-In-Reply-To: <103160.rc519484688@nixpkgs.nixlore.dev>
-References: <103160@nixpkgs.nixlore.dev> <103160.rc519484688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bear: 2.4.2 -> 3.0.1
+Date: Sun, 08 Nov 2020 22:55:57 +0000
+Message-ID: <103092.r525854454@nixpkgs.nixlore.dev>
+In-Reply-To: <103092@nixpkgs.nixlore.dev>
+References: <103092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103160#discussion_r519488038
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103092#pullrequestreview-525854454
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jpeg-xl/default.nix b/pkgs/development/libraries/jpeg-xl/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  cmakeFlags = [
-> +  ];
-> +
-> +  doInstallCheck = true;
-> +  installCheckTarget = "test";
-> +
-> +  meta = with lib; {
-> +    homepage = http://libjpeg-turbo.virtualgl.org/;
+Approved.
 
-Done.
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
