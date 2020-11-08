@@ -1,12 +1,12 @@
 From: "felix-andreas" <felix-andreas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vala-language-server: init at 0.48.1
-Date: Sun, 08 Nov 2020 17:03:49 +0000
-Message-ID: <102664.rc519451148@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2020 17:06:35 +0000
+Message-ID: <102664.rc519451535@nixpkgs.nixlore.dev>
 In-Reply-To: <102664.rc518847803@nixpkgs.nixlore.dev>
 References: <102664@nixpkgs.nixlore.dev> <102664.rc518847803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102664#discussion_r519451148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102664#discussion_r519451535
 X-GitHub-Login: felix-andreas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # GNOME Builder Plugin
 > +    dash
 
-Seems to work without it: `Program sh found: YES`
+I am not sure if I used sand-boxing though
