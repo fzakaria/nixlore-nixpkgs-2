@@ -1,37 +1,57 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.datasets: 1.0.1 -> 1.1.2
-Date: Sun, 08 Nov 2020 07:24:29 +0000
-Message-ID: <103116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.datasets: 1.0.1 -> 1.1.2
+Date: Sun, 08 Nov 2020 07:24:30 +0000
+Message-ID: <103116.patch.84276fd18cb1@nixpkgs.nixlore.dev>
+In-Reply-To: <103116@nixpkgs.nixlore.dev>
+References: <103116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103116/commits/84276fd18cb1be74dd03c6b543a73e42ae9cddb6
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Changelog:
 
 https://github.com/huggingface/datasets/releases/tag/1.1.2
 https://github.com/huggingface/datasets/releases/tag/1.1.0
 https://github.com/huggingface/datasets/releases/tag/1.0.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103116
-base-commit: 4e9cb0aeffd022e0b48a8fd06d03df895b22a00c
+ pkgs/development/python-modules/datasets/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/datasets/default.nix b/pkgs/development/python-modules/datasets/default.nix
+index b953ed1dd1af..4214304a9c93 100644
+--- a/pkgs/development/python-modules/datasets/default.nix
++++ b/pkgs/development/python-modules/datasets/default.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , dill
+ , filelock
++, multiprocess
+ , numpy
+ , pandas
+ , pyarrow
+@@ -13,18 +14,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "datasets";
+-  version = "1.0.1";
++  version = "1.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = pname;
+     rev = version;
+-    sha256 = "14f7847b8md5kf631zl8x2f53wy8zbzxypq4wdgzvwsjz4k7v4jn";
++    hash = "sha256-upXZ2rOfmjnJbDo6RMGeHv/fe10RQAf/zwDWWKdt6SA=";
+   };
+ 
+   propagatedBuildInputs = [
+     dill
+     filelock
++    multiprocess
+     numpy
+     pandas
+     pyarrow
