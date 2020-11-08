@@ -1,42 +1,33 @@
-From: "Danielle Lancashire" <dani@builds.terrible.systems>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] p4: 2020.1.1991450 -> 2020.1.2007551
-Date: Sun, 08 Nov 2020 21:15:46 +0000
-Message-ID: <103168.patch.c964865fc4d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] csvkit: unbreak agate-sql
+Date: Sun, 08 Nov 2020 21:15:47 +0000
+Message-ID: <103168.patch.4d504b3a1c20@nixpkgs.nixlore.dev>
 In-Reply-To: <103168@nixpkgs.nixlore.dev>
 References: <103168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/c964865fc4d735f6aa136f1fd39c353a6ef197df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/4d504b3a1c20288a133b01dd1ae861f872b488e2
 X-GitHub-Login: jamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The download URL hasn't changed, but the sha256 and user facing download
-version has. See [perforce downloads][p4-download].
-
-[p4-download]: https://www.perforce.com/downloads/helix-command-line-client-p4
-
-(cherry picked from commit b197c7fb487b12bb8ff6c1e014b5f10ba9ed6edf)
 ---
- pkgs/applications/version-management/p4/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/text/csvkit/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/p4/default.nix b/pkgs/applications/version-management/p4/default.nix
-index 3a397b5bf87c..fd369601c6c4 100644
---- a/pkgs/applications/version-management/p4/default.nix
-+++ b/pkgs/applications/version-management/p4/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/tools/text/csvkit/default.nix b/pkgs/tools/text/csvkit/default.nix
+index 95ef4f22b776..a68f767e4c11 100644
+--- a/pkgs/tools/text/csvkit/default.nix
++++ b/pkgs/tools/text/csvkit/default.nix
+@@ -27,7 +27,9 @@ python3.pkgs.buildPythonApplication rec {
+         inherit (old) pname;
+         inherit version;
+         sha256 = "1d6rbahmdix7xi7ma2v86fpk5yi32q5dba5vama35w5mmn2pnyw7";
+-      };}))
++      };
++      meta = old.meta // { broken = false; };
++    }))
+     six
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "p4";
--  version = "2020.1.1991450";
-+  version = "2020.1.2007551";
- 
-   src = fetchurl {
-     url = "https://cdist2.perforce.com/perforce/r20.1/bin.linux26x86_64/helix-core-server.tgz";
--    sha256 = "0nhcxhwx3scx6vf7i2bc8j0b1l57lmq9bfy1cfbfbqasd3an721k";
-+    sha256 = "0ly9b838zrpp6841fzapizdd3xmria55bwfrh2j29qwxiwzqj80y";
-   };
- 
-   sourceRoot = ".";
