@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libexif: apply patches for CVE-2020-0196, CVE-2020-0452
-Date: Sun, 08 Nov 2020 17:43:53 +0000
-Message-ID: <103144.rc519455750@nixpkgs.nixlore.dev>
-In-Reply-To: <103144.rc519454348@nixpkgs.nixlore.dev>
-References: <103144@nixpkgs.nixlore.dev> <103144.rc519454348@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2020 17:44:00 +0000
+Message-ID: <103144.rc519455757@nixpkgs.nixlore.dev>
+In-Reply-To: <103144.rc519453387@nixpkgs.nixlore.dev>
+References: <103144@nixpkgs.nixlore.dev> <103144.rc519453387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103144#discussion_r519455750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103144#discussion_r519455757
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,5 +18,6 @@ Content-Transfer-Encoding: 8bit
 >    };
 >  
 > +  patches = [
+> +    ./CVE-2020-0196.patch
 
-Thanks for the pointer to `excludes`, I did not know about this.
+Yep, fixed.
