@@ -1,53 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.urwidtrees: 1.0.2 -> 1.0.3
-Date: Sun, 08 Nov 2020 21:18:23 +0000
-Message-ID: <103149.rc519478352@nixpkgs.nixlore.dev>
-In-Reply-To: <103149.rc519477093@nixpkgs.nixlore.dev>
-References: <103149@nixpkgs.nixlore.dev> <103149.rc519477093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vdirsyncer: deprecate vdirsyncerStable
+Date: Sun, 08 Nov 2020 21:21:11 +0000
+Message-ID: <103073.rc519478676@nixpkgs.nixlore.dev>
+In-Reply-To: <103073.patch.879bd1a17479@nixpkgs.nixlore.dev>
+References: <103073@nixpkgs.nixlore.dev> <103073.patch.879bd1a17479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103149#discussion_r519478352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103073#discussion_r519478676
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/urwidtrees/default.nix b/pkgs/development/python-modules/urwidtrees/default.nix
-> @@ -3,20 +3,21 @@
-> [...]
-> -    sha256 = "1n1kpidvkdnsqyb82vlvk78gmly96kh8351lqxn2pzgwwns6fml2";
-> +    sha256 = "sha256-yGSjwagCd5TiwEFtF6ZhDuVqj4PTa5pVXhs8ebr2O/g=";
->    };
->  
-> -  propagatedBuildInputs = [ urwid ];
-> +  propagatedBuildInputs = [ urwid mock ];
->  
->    checkInputs = [ glibcLocales ];
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -643,6 +643,7 @@ mapAliases ({
+>    v8_3_16_14 = throw "v8_3_16_14 was removed in 2019-11-01: no longer referenced by other packages";
+>    valadoc = throw "valadoc was deprecated on 2019-10-10: valadoc was merged into vala 0.38";
+>    vamp = { vampSDK = vamp-plugin-sdk; }; # added 2020-03-26
+> +  vdirsyncerStable  = vdirsyncer; # added 2020-11-08, see https://github.com/NixOS/nixpkgs/issues/103026#issuecomment-723428168
 
-it will still be present during the build, and it does in fact build
-
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-103149-1]$ nix-build ./nixpkgs/ -A python3Packages.urwidtrees
-/nix/store/dmgiwb6jkd7y7hr7k034xa0l7ciccr63-python3.8-urwidtrees-1.0.3
-
-[nix-shell:~/.cache/nixpkgs-review/pr-103149-1]$ cd nixpkgs/
-COPYING  default.nix  doc  flake.nix  lib  maintainers  nixos  pkgs  README.md
-
-[nix-shell:~/.cache/nixpkgs-review/pr-103149-1/nixpkgs]$ git diff
-diff --git a/pkgs/development/python-modules/urwidtrees/default.nix b/pkgs/development/python-modules/urwidtrees/default.nix
-index 442b4ce3ad8..737f63a6801 100644
---- a/pkgs/development/python-modules/urwidtrees/default.nix
-+++ b/pkgs/development/python-modules/urwidtrees/default.nix
-@@ -17,9 +17,9 @@ buildPythonPackage rec {
-     sha256 = "sha256-yGSjwagCd5TiwEFtF6ZhDuVqj4PTa5pVXhs8ebr2O/g=";
-   };
-
--  propagatedBuildInputs = [ urwid mock ];
-+  propagatedBuildInputs = [ urwid ];
-
--  checkInputs = [ glibcLocales ];
-+  checkInputs = [ glibcLocales mock ];
-   LC_ALL="en_US.UTF-8";
-
-   meta = with stdenv.lib; {
+to have a true deprecation
+```suggestion
+  vdirsyncerStable  = lib.warn "vdirsyncerStable has been deprecated, please use vdirsyncer" vdirsyncer; # added 2020-11-08, see https://github.com/NixOS/nixpkgs/issues/103026#issuecomment-723428168
 ```
