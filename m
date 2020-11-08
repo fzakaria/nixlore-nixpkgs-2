@@ -1,40 +1,29 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rdma-core: 31.0 -> 31.1
-Date: Sun, 08 Nov 2020 13:05:21 +0000
-Message-ID: <103132.patch.545456ddcae2@nixpkgs.nixlore.dev>
-In-Reply-To: <103132@nixpkgs.nixlore.dev>
-References: <103132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vdirsyncer: deprecate vdirsyncerStable
+Date: Sun, 08 Nov 2020 13:15:35 +0000
+Message-ID: <103073.c723575947@nixpkgs.nixlore.dev>
+In-Reply-To: <103073@nixpkgs.nixlore.dev>
+References: <103073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103132/commits/545456ddcae2ed5bdc91ebc5c7fd0b04b1796475
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103073#issuecomment-723575947
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rdma-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+>>I would only add a sentence to the first commit explaining why the file is deleted.
+>How would you word it?
 
-diff --git a/pkgs/os-specific/linux/rdma-core/default.nix b/pkgs/os-specific/linux/rdma-core/default.nix
-index 59a7125aad6d..13f48405cd1d 100644
---- a/pkgs/os-specific/linux/rdma-core/default.nix
-+++ b/pkgs/os-specific/linux/rdma-core/default.nix
-@@ -4,7 +4,7 @@
- } :
- 
- let
--  version = "31.0";
-+  version = "31.1";
- 
- in stdenv.mkDerivation {
-   pname = "rdma-core";
-@@ -14,7 +14,7 @@ in stdenv.mkDerivation {
-     owner = "linux-rdma";
-     repo = "rdma-core";
-     rev = "v${version}";
--    sha256 = "0qr8a25ylmkwfgyj519zvl74q16bhf4895xjich2r98rl2yg0qdl";
-+    sha256 = "1xkmdix6mgv6kjjj6wi844bfddhl0ybalrp5g8pf5izasc43brg7";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig pandoc docutils makeWrapper ];
+```
+vdirsyncer: delete default.nix, point vdirsyncer to stable.nix
+
+TLDR: default.nix was pointing to an unmaintained code base whereas stable.nix is up-to-date and maintained.
+
+History
+1. At first their was one Python version of vdirsyncer that had been working fine for years. Then, maintenance decreased and the package was marked as broken in nixpkgs.
+2. The original author (@untitaker on github.com) of vdirsyncer decided to re-implement (part of) vdirsyncer in Rust. Nixpkgs made `vdirsyncer` point to the Rust version and renamed the Python historical version to `vdirsyncerStable`.
+3. Eventually, @untitaker gave up on the Rust version.
+4. Someone else (@WhyNotHugo on github.com) decided to take over maintenance of the Python version.
+5.  Mario Rodas (@marsam on github) and Damien Cassou updated the `vdirsyncerStable` to point to the work of @WhyNotHugo and mark the package as working again.
+```
