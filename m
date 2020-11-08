@@ -1,70 +1,31 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rustPlatform.buildRustPackage-based packages: cargoBuildFlags is not overridable
-Date: Sun, 08 Nov 2020 13:03:06 +0000
-Message-ID: <103130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dogdns: fix build on darwin
+Date: Sun, 08 Nov 2020 13:04:32 +0000
+Message-ID: <103131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103130
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103131
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I tried to build i3status-rust with a custom feature and failed. Presumably this is tied to `rustPlatform.buildRustPackage` being weird.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix build --impure --expr 'let nixpkgs = import (builtins.getFlake "nixpkgs") {}; in nixpkgs.i3status-rust.overrideAttrs (old: { cargoBuildFlags = ["--features=notmuch"]; buildInputs = old.buildInputs ++ [nixpkgs.notmuch]; })'`
-2. Launch i3status-rust with following added to the [default config](https://raw.githubusercontent.com/greshake/i3status-rust/master/example_config.toml):
-   ```
-   [[block]]
-   block = "notmuch"
-   query = "tag:inbox AND tag:unread"
-   threshold_warning = 1
-   threshold_critical = 10
-   maildir = "~/Maildir"
-   interval = 30
-   ```
-3. Receive error: `Error in block 'notmuch': Unknown block!` signifying that the package was in fact built without the feature.
-4. Alternatively, observe `nix log` output for the package - around build phase, the cargo command is printed. The build flags injected are absent.
+###### Things done
 
-**Expected behavior**
-The build flags from overrideAttrs call are passed to Cargo.
-
-**Screenshots**
-n/a
-
-**Additional context**
-I assume this is present on every package using the function mentioned in the title.
-
-**Notify maintainers**
-
-cc @globin @backuitist @Ma27 as maintainers of i3status-rust
-
-cc @Mic92 as the one who added `cargoBuildFlags` to the function and is showing up in `git blame`
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.9.2, NixOS, 21.03.20201108.90576ad (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201102_550e11f`
- - channels(root): `""`
- - channels(vika): `""`
- - nixpkgs: `/nix/store/82mrz2yf5a8zs0b8hhgc8f1b1w4sfkgi-source`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: 
- - i3status-rust
- - rustPlatform.buildRustPackage
- - rustPlatform
-
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/103130
+GitHub: https://github.com/NixOS/nixpkgs/pull/103131
+base-commit: 7d3fb8234df988c807c8ecc974f15da92d5e8046
