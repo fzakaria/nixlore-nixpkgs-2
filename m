@@ -1,17 +1,29 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: warning: unknown setting 'extra-sandbox-paths'
-Date: Sun, 08 Nov 2020 09:26:09 +0000
-Message-ID: <102632.c723551249@nixpkgs.nixlore.dev>
-In-Reply-To: <102632@nixpkgs.nixlore.dev>
-References: <102632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] WIP: Python: wrap and patch using `requiredPythonModules` instead of `propagatedBuildInputs`
+Date: Sun, 08 Nov 2020 10:00:08 +0000
+Message-ID: <102613.c723554827@nixpkgs.nixlore.dev>
+In-Reply-To: <102613@nixpkgs.nixlore.dev>
+References: <102613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102632#issuecomment-723551249
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102613#issuecomment-723554827
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh no! It seems like this breaks `boot.binfmt.emulatedSystems` support for building Nix packages! I have pushed a preliminary fix for it on [my own fork](https://github.com/kisik21/nixpkgs/blob/nix-fix-sandbox-paths/nixos/modules/services/misc/nix-daemon.nix), but it needs to be gated behind a version check, and I'm not sure how to do that.
+No more `propagatedBuildInputs` at all now! The part of propagation that is needed, is now done explicitly by Python's setup hook for build-time `PYTHONPATH`, and by `wrapPython` for run-time.
 
-There is also a branch that tracks nixos-unstable with the fix cherry-picked called [`unstable-fix-sandbox-paths`](https://github.com/kisik21/nixpkgs/tree/unstable-fix-sandbox-paths).
+> I think required is implicit in it being defined at all. pythonModules would suffice, if they weren't required, then they wouldn't be listed.
+
+> Also, I would prefer calling it pythonPackages, as some packages such as setuptools can export many top-level modules; and our level of abstraction is a package, not individual modules.
+
+In the Python world the following names exist:
+
+|Project| setuptools | flit | poetry | pep 621 draft | 
+|---------|----------------|----|----------|--------------------|
+|name | install_requires | requires | dependencies | dependencies | 
+
+https://www.python.org/dev/peps/pep-0621/#dependencies-optional-dependencies
+
+We need to explicitly add Python to it. I find the names in the table bad because, except for setuptools, they don't define what type of dependencies they are. Thus, I am in favor of something like `pythonInstallDeps` or `pythonRuntimeDeps` to distinguish between build-time dependencies and (Python-specific) ~test~run-time dependencies.
