@@ -1,37 +1,58 @@
-From: "Martin Weinelt" <mweinelt@users.noreply.github.com>
+From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] batman-adv: 2019.5 -> 2020.3 (#98247)
-Date: Sun, 08 Nov 2020 21:15:35 +0000
-Message-ID: <103168.patch.cae374ba05aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] nixos/murmur: add murmur group, don't run as nogroup
+Date: Sun, 08 Nov 2020 21:15:36 +0000
+Message-ID: <103168.patch.da973f9971ef@nixpkgs.nixlore.dev>
 In-Reply-To: <103168@nixpkgs.nixlore.dev>
 References: <103168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/cae374ba05aa4a5eaa11104b6f8085e518efceff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/da973f9971ef1a01645214ffa02a6c8d8a453be8
 X-GitHub-Login: jamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 72b0046db8f9f55f89306967f9a400c3ac311c1c)
----
- pkgs/os-specific/linux/batman-adv/version.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+fixes #101980
 
-diff --git a/pkgs/os-specific/linux/batman-adv/version.nix b/pkgs/os-specific/linux/batman-adv/version.nix
-index f9f3013e1f96..e617881a570c 100644
---- a/pkgs/os-specific/linux/batman-adv/version.nix
-+++ b/pkgs/os-specific/linux/batman-adv/version.nix
-@@ -1,9 +1,9 @@
- {
--  version = "2019.5";
-+  version = "2020.3";
+(cherry picked from commit fc856b89e5b4c8a90d643f71029a125c72a244a2)
+---
+ nixos/modules/misc/ids.nix                   | 2 +-
+ nixos/modules/services/networking/murmur.nix | 5 +++++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index bfad235023be..92bd8f30a100 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -468,7 +468,7 @@ in
+       #minecraft = 114; # unused
+       vault = 115;
+       #ripped = 116; # unused
+-      #murmur = 117; # unused
++      murmur = 117;
+       foundationdb = 118;
+       newrelic = 119;
+       starbound = 120;
+diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
+index 3054ae1b201f..abef13dc0b48 100644
+--- a/nixos/modules/services/networking/murmur.nix
++++ b/nixos/modules/services/networking/murmur.nix
+@@ -250,6 +250,10 @@ in
+       home            = "/var/lib/murmur";
+       createHome      = true;
+       uid             = config.ids.uids.murmur;
++      group           = "murmur";
++    };
++    users.groups.murmur = {
++      gid             = config.ids.gids.murmur;
+     };
  
-   sha256 = {
--    batman-adv = "1v18zvvg12jgywncbhxshgjc93r72ajpxgw22zp0zx22g2q13z99";
--    alfred = "09npizg89ks1wm19l5xz0pq1ljpsbwy030xnprqnd0p53976wywa";
--    batctl = "1b9w4636dq8m38nzr8j0v0j3b0vdsw84c58c2isc33h66dx8brgz";
-+    batman-adv = "0wrzh0k44zzjx2s5zj65hjkh4jm9y38qpis1s5cbx9cyj756slb5";
-+    alfred = "13bvccz90pkjl09jyw68gj23pbrw9b05w1vhds9sjggwf3jkj5w2";
-+    batctl = "0r2w2v4sy6wgr7mp9lc7yj9k4ldsbsm3425rjil7p0b17zmzf4rm";
-   };
- }
+     systemd.services.murmur = {
+@@ -263,6 +267,7 @@ in
+         PIDFile   = mkIf forking "/run/murmur/murmurd.pid";
+         RuntimeDirectory = mkIf forking "murmur";
+         User      = "murmur";
++        Group     = "murmur";
+         ExecStart = "${pkgs.murmur}/bin/murmurd -ini ${configFile}";
+       };
+     };
