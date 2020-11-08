@@ -1,15 +1,37 @@
-From: "t184256" <t184256@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] Merge pull request #101850 from AmineChikhaoui/backport-amis-nixos-20.09
-Date: Sun, 08 Nov 2020 16:26:02 +0000
-Message-ID: <103150.patch.9034f83740d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] doc: 20.09 release notes: remove duplicate service list entry
+Date: Sun, 08 Nov 2020 16:26:03 +0000
+Message-ID: <103150.patch.3295c978743a@nixpkgs.nixlore.dev>
 In-Reply-To: <103150@nixpkgs.nixlore.dev>
 References: <103150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103150/commits/9034f83740d25ac7a824633ee8d7f35669284be8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103150/commits/3295c978743a511530fddbb79122411230db7a62
 X-GitHub-Login: t184256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9034f83740d25ac7a824633ee8d7f35669284be8 is a merge and has no patch of its own.]
+opt-services.foldingathome.enable was listed twice
+
+(cherry picked from commit b620257bb778cdaaec82869916dae3264d761ba5)
+---
+ nixos/doc/manual/release-notes/rl-2009.xml | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2009.xml b/nixos/doc/manual/release-notes/rl-2009.xml
+index 3dfc6cd47ae3..517e7226a147 100644
+--- a/nixos/doc/manual/release-notes/rl-2009.xml
++++ b/nixos/doc/manual/release-notes/rl-2009.xml
+@@ -401,11 +401,6 @@
+        <xref linkend="opt-services.foldingathome.enable" /> Folding@home client.
+       </para>
+      </listitem>
+-     <listitem>
+-      <para>
+-       <xref linkend="opt-services.foldingathome.enable" /> Folding@home client.
+-      </para>
+-     </listitem>
+      <listitem>
+       <para>
+        <xref linkend="opt-services.gerrit.enable" /> Web-based team code collaboration tool.
