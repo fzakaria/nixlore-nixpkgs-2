@@ -1,15 +1,35 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "jamal" <jamal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] libexif: apply patches for CVE-2020-0198, CVE-2020-0452
-Date: Sun, 08 Nov 2020 21:12:15 +0000
-Message-ID: <103166.merged.1604869935@nixpkgs.nixlore.dev>
-In-Reply-To: <103166@nixpkgs.nixlore.dev>
-References: <103166@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] gp-saml-gui
+Date: Sun, 08 Nov 2020 21:14:18 +0000
+Message-ID: <103168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103166
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168
+X-GitHub-Login: jamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.03 as 18f8c1fe060bee2dcc6cf8e1b27f2acab689f457.
+###### Motivation for this change
+
+gp-saml-gui is a wrapper to help authenticate to GlobalProtect VPN which uses SAML for authentication, and thus, requires a web browser. This is used in conjuction with OpenConnect VPN by extracting the authentication ticket and passing it to openconnect.
+
+Resolves #103167
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103168
+base-commit: de572aea82fcfc83cb469dcb283a0622f7620971
