@@ -1,35 +1,33 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sway: Fix the build with wlroots 0.12.0
-Date: Sun, 08 Nov 2020 15:45:51 +0000
-Message-ID: <103145.patch.db6b85391fee@nixpkgs.nixlore.dev>
-In-Reply-To: <103145@nixpkgs.nixlore.dev>
-References: <103145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keepassxc: Enable networking by default
+Date: Sun, 08 Nov 2020 15:50:47 +0000
+Message-ID: <103146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103145/commits/db6b85391fee03650b9ea937e64f8b4bfa1b0361
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103146
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sway 1.5 isn't affected by the breaking changes of wlroots 0.12.0 so we
-can simply relax the version requirement.
----
- pkgs/applications/window-managers/sway/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-index da58d844ee89..0af46db0a1c2 100644
---- a/pkgs/applications/window-managers/sway/default.nix
-+++ b/pkgs/applications/window-managers/sway/default.nix
-@@ -22,7 +22,9 @@ stdenv.mkDerivation rec {
-   ];
- 
-   postPatch = ''
--    substituteInPlace meson.build --replace "v1.5" "1.5"
-+    substituteInPlace meson.build \
-+      --replace "v1.5" "1.5" \
-+      --replace "wlroots_version = ['>=0.11.0', '<0.12.0']" "wlroots_version = ['>=0.11.0', '<0.13.0']"
-   '';
- 
-   nativeBuildInputs = [
+###### Motivation for this change
+Upstream builds with it enabled, as do other distros. This enables favicon fetching and possibly other network dependent features.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103146
+base-commit: 884d7ac411116de09d0e622ad851880915a2654a
