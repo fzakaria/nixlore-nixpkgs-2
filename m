@@ -1,25 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lollypop: 1.3.2 -> 1.4.5
-Date: Sun, 08 Nov 2020 01:29:52 +0000
-Message-ID: <103105.c723517744@nixpkgs.nixlore.dev>
-In-Reply-To: <103105@nixpkgs.nixlore.dev>
-References: <103105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libreoffice-fresh: 7.0.0.3 -> 7.0.3.1
+Date: Sun, 08 Nov 2020 01:33:34 +0000
+Message-ID: <103107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103105#issuecomment-723517744
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103107
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-on linux x86_64
-```
-Project name: lollypop
-Project version: 1.4.5
-Host machine cpu family: x86_64
-Host machine cpu: x86_64
+###### Motivation for this change
+Also, replace HTTP with HTTPS.
 
-meson.build:5:0: ERROR: Could not execute command "/build/lollypop/bin/revision.sh".
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-A full log can be found at /build/lollypop/build/meson-logs/meson-log.txt
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103107
+base-commit: a5ec423734fbf4ef1fe15026116f6f0911fb9196
