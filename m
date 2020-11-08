@@ -1,39 +1,34 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] cinnamon.cinnamon-settings-daemon: fix csd-backlight-helper build, fixes #101128
-Date: Sun, 08 Nov 2020 21:14:33 +0000
-Message-ID: <103168.patch.e3ce7e1002de@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] cinnamon.cinnamon-common: add patch for new cjs
+Date: Sun, 08 Nov 2020 21:14:34 +0000
+Message-ID: <103168.patch.d5d5a70cac6d@nixpkgs.nixlore.dev>
 In-Reply-To: <103168@nixpkgs.nixlore.dev>
 References: <103168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/e3ce7e1002de96da39e1d59dda97360f456a56ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103168/commits/d5d5a70cac6d8d4e0360af39c2eb40c22bbaa14b
 X-GitHub-Login: jamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6e0f7d5bcf54e0bd63533a60df11236c836c30f1)
+(cherry picked from commit 1e80ede78db728b1f5caa2089532bb20138639ec)
 ---
- pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/desktops/cinnamon/cinnamon-common/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix b/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix
-index 418107673a35..4788af897312 100644
---- a/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-settings-daemon/default.nix
-@@ -28,6 +28,7 @@
- , fontconfig
- , tzdata
- , nss
-+, libgudev
- }:
- 
- stdenv.mkDerivation rec {
-@@ -83,6 +84,7 @@ stdenv.mkDerivation rec {
-     xorg.libXfixes
-     fontconfig
-     nss
-+    libgudev
+diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+index 35ca865bc1b9..496f0bb3d3f6 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+@@ -64,6 +64,10 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/linuxmint/cinnamon/commit/ce99760fa15c3de2e095b9a5372eeaca646fbed1.patch";
+       sha256 = "0p2sbdi5w7sgblqbgisb6f8lcj1syzq5vlk0ilvwaqayxjylg8gz";
+     })
++    (fetchpatch {
++      url = "https://leigh123linux.fedorapeople.org/pub/patches/new_cjs.patch";
++      sha256 = "07biv3vkbn3jzijbdrxcw73p8xz2djbsax014mlkvmryrmys0rg4";
++    })
    ];
  
-   nativeBuildInputs = [
+   buildInputs = [
