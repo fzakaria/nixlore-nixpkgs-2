@@ -1,39 +1,29 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] atlassian-crowd: 4.0.2 -> 4.2.0
-Date: Sun, 08 Nov 2020 16:26:19 +0000
-Message-ID: <103150.patch.4744b1842983@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] libtensorflow-bin: unmark as broken
+Date: Sun, 08 Nov 2020 16:26:20 +0000
+Message-ID: <103150.patch.229fade3ec20@nixpkgs.nixlore.dev>
 In-Reply-To: <103150@nixpkgs.nixlore.dev>
 References: <103150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103150/commits/4744b18429839fcf7838d79c226fe133c5e6c82d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103150/commits/229fade3ec20e5758b77278ea088fe6ef6f84e5c
 X-GitHub-Login: t184256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://confluence.atlassian.com/crowd/crowd-4-1-release-notes-1004960631.html
-https://confluence.atlassian.com/crowd/crowd-4-2-release-notes-1019381976.html
-(cherry picked from commit ce982c26be1df960e9b1312b3a2549ed61db49ff)
 ---
- pkgs/servers/atlassian/crowd.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/science/math/tensorflow/bin.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/servers/atlassian/crowd.nix b/pkgs/servers/atlassian/crowd.nix
-index 893f20cf59a3..44d9aba582ef 100644
---- a/pkgs/servers/atlassian/crowd.nix
-+++ b/pkgs/servers/atlassian/crowd.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "atlassian-crowd";
--  version = "4.0.2";
-+  version = "4.2.0";
- 
-   src = fetchurl {
-     url = "https://www.atlassian.com/software/crowd/downloads/binary/${pname}-${version}.tar.gz";
--    sha256 = "1ndg9qb406rd239q7xycc2vdh2jd4fh9wryx1fm9493rxlncx28b";
-+    sha256 = "1gg4jcwvk4za6j4260dx1vz2dprrnqv8paqf6z86s7ka3y1nx1aj";
+diff --git a/pkgs/development/libraries/science/math/tensorflow/bin.nix b/pkgs/development/libraries/science/math/tensorflow/bin.nix
+index 9050a0df266a..0609e4bd27a9 100644
+--- a/pkgs/development/libraries/science/math/tensorflow/bin.nix
++++ b/pkgs/development/libraries/science/math/tensorflow/bin.nix
+@@ -73,6 +73,5 @@ in stdenv.mkDerivation rec {
+     license = licenses.asl20;
+     platforms = [ "x86_64-linux" "x86_64-darwin" ];
+     maintainers = with maintainers; [ basvandijk ];
+-    broken = true;
    };
- 
-   phases = [ "unpackPhase" "buildPhase" "installPhase" "fixupPhase" ];
+ }
