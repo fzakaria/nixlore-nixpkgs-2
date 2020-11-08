@@ -1,27 +1,15 @@
-From: "MajesticMullet" <MajesticMullet@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.swagger-ui-py: init at 0.3.0
-Date: Sun, 08 Nov 2020 22:24:15 +0000
-Message-ID: <102996.rc519485612@nixpkgs.nixlore.dev>
-In-Reply-To: <102996.rc518776088@nixpkgs.nixlore.dev>
-References: <102996@nixpkgs.nixlore.dev> <102996.rc518776088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CODEOWNERS: maintainers for `dockerTools`
+Date: Sun, 08 Nov 2020 22:26:40 +0000
+Message-ID: <102749.c723675020@nixpkgs.nixlore.dev>
+In-Reply-To: <102749@nixpkgs.nixlore.dev>
+References: <102749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102996#discussion_r519485612
-X-GitHub-Login: MajesticMullet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102749#issuecomment-723675020
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/swagger-ui-py/default.nix b/pkgs/development/python-modules/swagger-ui-py/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    pyyaml
-> +  ];
-> +
-> +  meta = with lib; {
-> +      description = "Swagger UI for Python web framework, such as Tornado, Flask, Quart, aiohttp, Sanic and Falcon.";
-> +      hompage = "https://github.com/PWZER/swagger-ui-py";
-> +      license = with licenses; [mit];
-> +      maintainers = with maintainers; [PWZER];
-
-Updated
+Hey, sorry I did not see this. Yes, I probably should be a code owner for `streamLayeredImage` stuff. I created a PR adding myself: https://github.com/NixOS/nixpkgs/pull/103175
