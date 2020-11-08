@@ -1,15 +1,15 @@
-From: "cirno-999" <cirno-999@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wine: no sounds in 32 bit games
-Date: Sun, 08 Nov 2020 14:57:49 +0000
-Message-ID: <102828.closed.1604847469@nixpkgs.nixlore.dev>
-In-Reply-To: <102828@nixpkgs.nixlore.dev>
-References: <102828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qtcurve, kde2-decoration: fix for Qt 5.15
+Date: Sun, 08 Nov 2020 15:05:31 +0000
+Message-ID: <102727.c723589669@nixpkgs.nixlore.dev>
+In-Reply-To: <102727@nixpkgs.nixlore.dev>
+References: <102727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102828
-X-GitHub-Login: cirno-999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102727#issuecomment-723589669
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Should be superseeded by https://github.com/NixOS/nixpkgs/pull/102840
