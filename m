@@ -1,29 +1,33 @@
-From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: k3s: Service starts up before network; and doesn't shutdown properly
-Date: Sun, 08 Nov 2020 18:53:12 +0000
-Message-ID: <103158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.deepmerge: 0.1.0 -> 0.1.1
+Date: Sun, 08 Nov 2020 18:59:45 +0000
+Message-ID: <103159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103158
-X-GitHub-Login: ThinkChaos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103159
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-1. `systemd.services.k3s` doesn't depend on `network-online.target`, which introduces a race and causes spurious `k3s.service` errors.
+New upstream release, no changelog, no git tag.
 
-2. Stopping the service doesn't actually stop the containers, so when shutting the system down we get `systemd-shutdown[1]: Waiting for: containerd-shim`. This causes the shutdown time to go through the roof.
+###### Things done
 
-**Additional context**
-Kind of related to #98090 because `k3s-killall.sh` could be useful for 2.
-
-**Notify maintainers**
-@euank
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-Nonetheless, thanks for maintaining this!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/103158
+GitHub: https://github.com/NixOS/nixpkgs/pull/103159
+base-commit: d43f378b4ab94dcd894e43be5b949f4e079f63e9
