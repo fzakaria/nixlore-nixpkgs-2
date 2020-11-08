@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdesktopenv: fix build w/glibc-2.32
-Date: Sun, 08 Nov 2020 09:04:01 +0000
-Message-ID: <102495.c723548992@nixpkgs.nixlore.dev>
-In-Reply-To: <102495@nixpkgs.nixlore.dev>
-References: <102495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gromacs: 2020.3 -> 2020.4
+Date: Sun, 08 Nov 2020 10:31:55 +0000
+Message-ID: <102296.merged.1604831515@nixpkgs.nixlore.dev>
+In-Reply-To: <102296@nixpkgs.nixlore.dev>
+References: <102296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102495#issuecomment-723548992
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102296
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @Ma27
+Merged into master as 428bea042e90193f681538dd9731d39b7d6ce80a.
