@@ -1,15 +1,15 @@
-From: "spacekookie" <spacekookie@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: acme service fails at step NAMESPACE spawning
-Date: Sun, 08 Nov 2020 10:34:54 +0000
-Message-ID: <103121.c723558405@nixpkgs.nixlore.dev>
-In-Reply-To: <103121@nixpkgs.nixlore.dev>
-References: <103121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vdirsyncer: deprecate vdirsyncerStable
+Date: Sun, 08 Nov 2020 10:38:12 +0000
+Message-ID: <103073.c723558716@nixpkgs.nixlore.dev>
+In-Reply-To: <103073@nixpkgs.nixlore.dev>
+References: <103073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103121#issuecomment-723558405
-X-GitHub-Login: spacekookie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103073#issuecomment-723558716
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @NixOS/systemd  (edit: actually @NixOS/acme might be more appropriate maybe)
+@DamienCassou Like this?
