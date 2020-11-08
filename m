@@ -1,26 +1,36 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "viric" <viric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mutt: 1.14.7 -> 2.0.0
-Date: Sun, 08 Nov 2020 16:45:05 +0000
-Message-ID: <103101.r525825239@nixpkgs.nixlore.dev>
-In-Reply-To: <103101@nixpkgs.nixlore.dev>
-References: <103101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix SDL_image loading jpeg and others
+Date: Sun, 08 Nov 2020 16:54:38 +0000
+Message-ID: <103153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103101#pullrequestreview-525825239
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103153
+X-GitHub-Login: viric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It was using dlopen and its shared object didn't have the proper rpath
+to do so.
 
-Result of `nixpkgs-review pr 103101` [1](https://github.com/Mic92/nixpkgs-review)
+This fixes tuxpaint loading of jpeg pictures.
 
-  2 packages built:
+###### Motivation for this change
 
-- grepm
-- mutt (mutt-with-sidebar)
+###### Things done
 
-Looks good to go then! Will merge when ofborg is also happy.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: danieldk <danieldk@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103153
+base-commit: bf4f302804ed357f6426753c295915c2d1608276
