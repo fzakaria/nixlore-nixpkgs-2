@@ -1,46 +1,51 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] matrix-synapse: 1.21.2 -> 1.22.0
-Date: Sun, 08 Nov 2020 16:26:26 +0000
-Message-ID: <103150.patch.bf8631151e80@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] matrix-synapse: make dependency for `hiredis` optional
+Date: Sun, 08 Nov 2020 16:26:27 +0000
+Message-ID: <103150.patch.86777b5e659a@nixpkgs.nixlore.dev>
 In-Reply-To: <103150@nixpkgs.nixlore.dev>
 References: <103150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103150/commits/bf8631151e80717aa323d2b6e0ae36da175d8d25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103150/commits/86777b5e659a13193312582e180093a9952eff0c
 X-GitHub-Login: t184256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/synapse/releases/tag/v1.22.0
-(cherry picked from commit 2e2eea4338ddf0cdb1bd588420c738f32942267e)
+This is only needed for replication which isn't even supported by the
+current NixOS module.
+
+(cherry picked from commit ff9487703e1a7ceacfbddbfe17d67a74c9d5d524)
 ---
- pkgs/servers/matrix-synapse/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/servers/matrix-synapse/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index f18c6f83ffc9..4aff60587065 100644
+index 4aff60587065..04700a9e209e 100644
 --- a/pkgs/servers/matrix-synapse/default.nix
 +++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -9,11 +9,11 @@ let
- in
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.21.2";
-+  version = "1.22.0";
+@@ -1,5 +1,6 @@
+ { lib, stdenv, python3, openssl
+ , enableSystemd ? stdenv.isLinux, nixosTests
++, enableRedis ? false
+ }:
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "061b2mpdzqxyks1kj3p7xmw8i4akqfd2s9vb7v8w27k2qpcw7528";
-+    sha256 = "0dl4a5zirrjabbfibl9vj4zb16md11kqkz2v9l299gxbwwvzqc39";
-   };
- 
-   patches = [
-@@ -53,6 +53,7 @@ buildPythonApplication rec {
+ with python3.pkgs;
+@@ -53,14 +54,15 @@ buildPythonApplication rec {
      typing-extensions
      authlib
      pyjwt
-+    hiredis
-   ] ++ lib.optional enableSystemd systemd;
+-    hiredis
+-  ] ++ lib.optional enableSystemd systemd;
++  ] ++ lib.optional enableSystemd systemd
++    ++ lib.optional enableRedis hiredis;
  
    checkInputs = [ mock parameterized openssl ];
+ 
+   doCheck = !stdenv.isDarwin;
+ 
+   checkPhase = ''
++    ${lib.optionalString (!enableRedis) "rm -r tests/replication # these tests need the optional dependency 'hiredis'"}
+     PYTHONPATH=".:$PYTHONPATH" ${python3.interpreter} -m twisted.trial tests
+   '';
+ 
