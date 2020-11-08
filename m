@@ -1,27 +1,35 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.urwidtrees: 1.0.2 -> 1.0.3
-Date: Sun, 08 Nov 2020 21:16:05 +0000
-Message-ID: <103149.rc519478142@nixpkgs.nixlore.dev>
-In-Reply-To: <103149.rc519477093@nixpkgs.nixlore.dev>
-References: <103149@nixpkgs.nixlore.dev> <103149.rc519477093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pugixml: move check steps to preCheck hook
+Date: Sun, 08 Nov 2020 21:17:14 +0000
+Message-ID: <103169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103149#discussion_r519478142
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103169
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/urwidtrees/default.nix b/pkgs/development/python-modules/urwidtrees/default.nix
-> @@ -3,20 +3,21 @@
-> [...]
-> -    sha256 = "1n1kpidvkdnsqyb82vlvk78gmly96kh8351lqxn2pzgwwns6fml2";
-> +    sha256 = "sha256-yGSjwagCd5TiwEFtF6ZhDuVqj4PTa5pVXhs8ebr2O/g=";
->    };
->  
-> -  propagatedBuildInputs = [ urwid ];
-> +  propagatedBuildInputs = [ urwid mock ];
->  
->    checkInputs = [ glibcLocales ];
+###### Motivation for this change
 
-actually it is required https://github.com/pazz/urwidtrees/blob/1.0.3/setup.py#L17 . It is optional on master though.
+A few modifications were not merged in #102926
+
+cc @jonringer @SuperSandro2000
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103169
+base-commit: de572aea82fcfc83cb469dcb283a0622f7620971
