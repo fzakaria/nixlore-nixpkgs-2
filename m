@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mons: 20200107 -> 20200320
-Date: Sat, 07 Nov 2020 23:02:43 +0000
-Message-ID: <100511.c723505966@nixpkgs.nixlore.dev>
-In-Reply-To: <100511@nixpkgs.nixlore.dev>
-References: <100511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis service: Listen on localhost by default
+Date: Sun, 08 Nov 2020 00:17:13 +0000
+Message-ID: <100195.c723512630@nixpkgs.nixlore.dev>
+In-Reply-To: <100195@nixpkgs.nixlore.dev>
+References: <100195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100511#issuecomment-723505966
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100195#issuecomment-723512630
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/status needs_reviewer
+No counter arguments and this looks like a very good idea. Merging.
