@@ -1,53 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libexif: apply patches for CVE-2020-0196, CVE-2020-0452
-Date: Sun, 08 Nov 2020 15:42:16 +0000
-Message-ID: <103144.patch.52cf908e5f19@nixpkgs.nixlore.dev>
-In-Reply-To: <103144@nixpkgs.nixlore.dev>
-References: <103144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wlroots: 0.11.0 -> 0.12.0
+Date: Sun, 08 Nov 2020 15:45:49 +0000
+Message-ID: <103145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103144/commits/52cf908e5f19071986b73c4e014d2be04bbcc989
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103145
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* CVE-2020-0198: unsigned integer overflow in exif_data_load_data_content
-* CVE-2020-0452: compiler optimization could remove an a bufferoverflow check, making a buffer overflow possible with some EXIF tags
+###### Motivation for this change
 
-Fixes: CVE-2020-0196, CVE-2020-0452
+WIP, need to wait for updates of the reverse dependencies first or patch them:
+- [x] sway-unwrapped/sway (-> sway-contrib.grimshot and waybar)
+
+nixpkgs-review:
+```
+10 packages built:
+cage cagebreak fuzzel hikari qt-video-wlr sway sway-contrib.grimshot sway-unwrapped waybar wlroots
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/libexif/default.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/libexif/default.nix b/pkgs/development/libraries/libexif/default.nix
-index fd2ed39e34a4..a0f831e927ef 100644
---- a/pkgs/development/libraries/libexif/default.nix
-+++ b/pkgs/development/libraries/libexif/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, gettext }:
-+{ stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, gettext }:
- 
- stdenv.mkDerivation rec {
-   pname = "libexif";
-@@ -11,6 +11,20 @@ stdenv.mkDerivation rec {
-     sha256 = "0mzndakdi816zcs13z7yzp7hj031p2dcyfq2p391r63d9z21jmy1";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2020-0198.patch";
-+      url = "https://github.com/libexif/libexif/commit/ce03ad7ef4e8aeefce79192bf5b6f69fae396f0c.patch";
-+      sha256 = "1040278g5dbq3vvlyk8cmzb7flpi9bfsp99268hw69i6ilwbdf2k";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2020-0452.patch";
-+      url = "https://github.com/libexif/libexif/commit/9266d14b5ca4e29b970fa03272318e5f99386e06.patch";
-+      excludes = [ "NEWS" ];
-+      sha256 = "0k4z1gbbkli6wwyy9qm2qvn0h00qda6wqym61nmmbys7yc2zryj6";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ autoreconfHook gettext ];
- 
-   meta = with stdenv.lib; {
+GitHub: https://github.com/NixOS/nixpkgs/pull/103145
+base-commit: 884d7ac411116de09d0e622ad851880915a2654a
