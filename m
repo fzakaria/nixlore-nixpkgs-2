@@ -1,16 +1,17 @@
-From: "licensed" <licensed@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.09] electrum: qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-Date: Sat, 07 Nov 2020 16:17:36 +0000
-Message-ID: <99982.c723464643@nixpkgs.nixlore.dev>
-In-Reply-To: <99982@nixpkgs.nixlore.dev>
-References: <99982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envchain: init at 1.0.1
+Date: Sun, 08 Nov 2020 06:10:05 +0000
+Message-ID: <99978.c723535776@nixpkgs.nixlore.dev>
+In-Reply-To: <99978@nixpkgs.nixlore.dev>
+References: <99978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99982#issuecomment-723464643
-X-GitHub-Login: licensed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99978#issuecomment-723535776
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I solved this way:
-export QT_PLUGIN_PATH=/usr/lib/qt/plugins
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/361
