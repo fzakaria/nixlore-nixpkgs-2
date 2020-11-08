@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "mannp" <mannp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hpx: 1.5.0 -> 1.5.1
-Date: Sun, 08 Nov 2020 10:34:07 +0000
-Message-ID: <100967.merged.1604831647@nixpkgs.nixlore.dev>
-In-Reply-To: <100967@nixpkgs.nixlore.dev>
-References: <100967@nixpkgs.nixlore.dev>
+Subject: Re: broadcom-wl-dkms: Doesn't compile with kernel >= 5.9
+Date: Sun, 08 Nov 2020 16:45:58 +0000
+Message-ID: <101040.c723629817@nixpkgs.nixlore.dev>
+In-Reply-To: <101040@nixpkgs.nixlore.dev>
+References: <101040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100967
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101040#issuecomment-723629817
+X-GitHub-Login: mannp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06145fec65d0e1243495167537671c1ac60068b8.
+The same issue for me, did you find a fix as it is very quiet in here otherwise.
