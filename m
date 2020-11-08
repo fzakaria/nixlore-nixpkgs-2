@@ -1,17 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bear: 2.4.2 -> 3.0.1
-Date: Sun, 08 Nov 2020 09:12:33 +0000
-Message-ID: <103092.c723549859@nixpkgs.nixlore.dev>
-In-Reply-To: <103092@nixpkgs.nixlore.dev>
-References: <103092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.03] thunderbird, thunderbird-bin: 78.4.0 -> 78.4.1
+Date: Sun, 08 Nov 2020 09:29:07 +0000
+Message-ID: <103076.c723551575@nixpkgs.nixlore.dev>
+In-Reply-To: <103076@nixpkgs.nixlore.dev>
+References: <103076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103092#issuecomment-723549859
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103076#issuecomment-723551575
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- > Nix on Debian. /bin/sh is a symlink to /bin/dash which could cause those failures. I also don't have sandbox enabled anymore.
+> This branch may not be built
 
-Your nixpkgs-review outputs across various PRs are very useful :+1: , but they should definitely be done with sandboxing enabled. Otherwise you can get strange errors like this. Also without sandboxing, builds can succeed even if the derivation is incorrect. E.g. the derivation could miss dependencies, but build fine without sandboxing, because system libraries and programs are picked up.
+It does build.
