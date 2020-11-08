@@ -1,85 +1,76 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3.pkgs.smbus-cffi: init at 0.5.1
-Date: Sun, 08 Nov 2020 09:54:07 +0000
-Message-ID: <103119.patch.d1dc6f61f9ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3.pkgs.bme680: init at 1.0.5
+Date: Sun, 08 Nov 2020 09:54:08 +0000
+Message-ID: <103119.patch.105dd1dfaef4@nixpkgs.nixlore.dev>
 In-Reply-To: <103119@nixpkgs.nixlore.dev>
 References: <103119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103119/commits/d1dc6f61f9eae66428ceeb9c7ce76c30c2be30d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103119/commits/105dd1dfaef4c684e5c4cc84b759bcd6df1d75ea
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/smbus-cffi/default.nix     | 46 +++++++++++++++++++
+ .../python-modules/bme680/default.nix         | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/smbus-cffi/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bme680/default.nix
 
-diff --git a/pkgs/development/python-modules/smbus-cffi/default.nix b/pkgs/development/python-modules/smbus-cffi/default.nix
+diff --git a/pkgs/development/python-modules/bme680/default.nix b/pkgs/development/python-modules/bme680/default.nix
 new file mode 100644
-index 000000000000..b762730914b5
+index 000000000000..0fd28701816e
 --- /dev/null
-+++ b/pkgs/development/python-modules/smbus-cffi/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/bme680/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, cffi
++, fetchFromGitHub
++, smbus-cffi
 +, pytestCheckHook
-+, pyserial
-+, fetchpatch
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "smbus-cffi";
-+  version = "0.5.1";
++  pname = "bme680";
++  version = "1.0.5";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "fb4195aaabfc01586863f60d3190b5cb1bf8f12622fd597e23e48768dad6bde8";
++  src = fetchFromGitHub {
++    owner = "pimoroni";
++    repo = "bme680-python";
++    rev = "v${version}";
++    sha256 = "sha256-oIXh1JnGTI/Cj4MQFpWq+sWR2X+ioCsK0Q+T7wPITCQ=";
 +  };
 +
-+  patches = [
-+    # https://github.com/bivab/smbus-cffi/pull/24
-+    (fetchpatch {
-+      url = "https://github.com/bivab/smbus-cffi/commit/ba79ae174a9d84e767d95f165c43ee212b1bbb92.patch";
-+      sha256 = "sha256-WtRuK5y6fWDEhm0Xy5XqS5yCkn7vXXYtjlOjS90gla4=";
-+    })
-+  ];
++  propagatedBuildInputs = [ smbus-cffi ];
 +
-+  propagatedBuildInputs = [ cffi ];
-+
-+  installCheckPhase = ''
-+    # we want to import the installed module that also contains the compiled library
-+    rm -rf smbus
-+    runHook pytestCheckPhase
++  preBuild = ''
++    cd library
 +  '';
++  checkInputs = [ pytestCheckHook ];
 +
-+  # requires hardware access
-+  pytestFlagsArray = [ "--ignore=test/test_smbus_integration.py" ];
++  # next release will have tests, but not the current one
++  doCheck = false;
 +
-+  checkInputs = [ pytestCheckHook pyserial ];
++  pythonImportsCheck = [ "bme680" ];
 +
 +  meta = with lib; {
-+    description = "Python module for SMBus access through Linux I2C /dev interface";
-+    homepage = "https://github.com/bivab/smbus-cffi";
-+    license = licenses.gpl2;
++    description = "Python library for driving the Pimoroni BME680 Breakout";
++    homepage = "https://github.com/pimoroni/bme680-python";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ mic92 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2ef9459b13f9..80f157dbd4e4 100644
+index 80f157dbd4e4..947e631a1c82 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6664,6 +6664,8 @@ in {
+@@ -913,6 +913,8 @@ in {
  
-   smartypants = callPackage ../development/python-modules/smartypants { };
+   bluepy = callPackage ../development/python-modules/bluepy { };
  
-+  smbus-cffi = callPackage ../development/python-modules/smbus-cffi { };
++  bme680 = callPackage ../development/python-modules/bme680 { };
 +
-   smmap2 = throw "smmap2 has been deprecated, use smmap instead."; # added 2020-03-14
+   bokeh = callPackage ../development/python-modules/bokeh { };
  
-   smmap = callPackage ../development/python-modules/smmap { };
+   boltons = callPackage ../development/python-modules/boltons { };
