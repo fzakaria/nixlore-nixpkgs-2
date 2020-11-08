@@ -1,17 +1,20 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firmwareLinuxNonfree: 2020-09-18 -> 2020-10-22
-Date: Sun, 08 Nov 2020 21:45:14 +0000
-Message-ID: <103028.c723670365@nixpkgs.nixlore.dev>
-In-Reply-To: <103028@nixpkgs.nixlore.dev>
-References: <103028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] pythia: 8.244 -> 8.245
+Date: Sun, 08 Nov 2020 21:52:34 +0000
+Message-ID: <102953.c723671182@nixpkgs.nixlore.dev>
+In-Reply-To: <102953@nixpkgs.nixlore.dev>
+References: <102953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103028#issuecomment-723670365
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102953#issuecomment-723671182
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package just provides firmware that is loaded when specific hardware is available; I would write a test, but am unsure how it would work without access to all of that hardware.
+Result of `nixpkgs-review pr 102953` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-This package is updated monthly upstream and since it is required to be updated for new hardware to work and can include security mitigations I would like to ask if it is okay for me to @NeQuissimus message you each month after I prepare the pull request to get it merged in a timely manner unless there is someone else that would be better to contact.
+  2 packages built:
+
+- pythia
+- sacrifice
