@@ -1,115 +1,27 @@
-From: "cstich" <cstich@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] julia: init at 1.5
-Date: Sun, 08 Nov 2020 12:59:55 +0000
-Message-ID: <101933.c723574270@nixpkgs.nixlore.dev>
-In-Reply-To: <101933@nixpkgs.nixlore.dev>
-References: <101933@nixpkgs.nixlore.dev>
+Date: Sun, 08 Nov 2020 16:27:15 +0000
+Message-ID: <101933.rc519446856@nixpkgs.nixlore.dev>
+In-Reply-To: <101933.patch.c16ba375f9ca@nixpkgs.nixlore.dev>
+References: <101933@nixpkgs.nixlore.dev> <101933.patch.c16ba375f9ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101933#issuecomment-723574270
-X-GitHub-Login: cstich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101933#discussion_r519446856
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@energizah
-> @doronbehar
-> 
-> > @energizah did you try using GLMakie.jl with the julia build of this PR?
-> 
-> Yeah but it didn't work.
+> diff --git a/pkgs/development/compilers/julia/1.5.nix b/pkgs/development/compilers/julia/1.5.nix
+> @@ -0,0 +1,158 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ curl gfortran m4 makeWrapper patchelf perl python2 which ];
+> +
+> +  makeFlags =
+> +    let
+> +      arch = head (splitString "-" stdenv.system);
+> +      march = { x86_64 = stdenv.hostPlatform.platform.gcc.arch or "x86-64"; i686 = "pentium4"; }.${arch}
+> +              or (throw "unsupported architecture: ${arch}");
 
-I just tried and GLMakie.jl compiles for me but I am also using this expression to create an environment for julia.
-````
-{pkgs, stdenv, ...}:
-
-with pkgs;
-let
-  julia = julia_15;
-  d = version: "v${lib.concatStringsSep "." (lib.take 2 (lib.splitString "." version))}";
-  extraLibs = [
-    # IJulia.jl
-    mbedtls
-    zeromq4
-    # ImageMagick.jl
-    imagemagickBig
-    # HDF5.jl
-    hdf5
-    # Cairo.jl
-    cairo
-    gettext
-    pango.out
-    glib.out
-    # Gtk.jl
-    gtk3
-    gtk2
-    #gdk_pixbuf
-    gdk-pixbuf
-    graphite2
-    wayland
-
-    # GZip.jl # Required by DataFrames.jl
-    gzip
-    zlib
-
-    # PyPlot.jl
-    qt4
-    gcc
-    glibc
-    stdenv.cc.cc.lib
-
-    # GR.jl # Runs even without Xrender and Xext, but cannot save files, so those are required
-    xorg.libXt
-    xorg.libX11
-    xorg.libXrender
-    xorg.libXext
-    xorg.libXcomposite
-    glfw
-    freetype
-
-
-    # Flux.jl
-    cudatoolkit
-    linuxPackages.nvidia_x11
-    git gitRepo gnupg autoconf curl
-    procps gnumake utillinux m4 gperf unzip
-    libGLU
-
-    xorg.libXi xorg.libXmu freeglut
-    xorg.libXext xorg.libX11 xorg.libXv xorg.libXrandr zlib
-    
-    ncurses5 stdenv.cc binutils
-    # Arpack.jl
-    arpack
-    gfortran.cc
-    (pkgs.runCommand "openblas64_" {} ''
-      mkdir -p "$out"/lib/
-      ln -s ${openblasCompat}/lib/libopenblas.so "$out"/lib/libopenblas64_.so.0
-    '')
-  ];
-in
-stdenv.mkDerivation rec {
-  name = "julia-env";
-  version = julia.version;
-  nativeBuildInputs = [ makeWrapper cacert git pkgconfig which ];
-  buildInputs = [
-    julia
-    /* jupyterEnv  # my custom jupyter */
-  ] ++ extraLibs;
-  phases = [ "installPhase" ];
-  installPhase = ''
-    export CUDA_PATH="${cudatoolkit}"
-    export LD_LIBRARY_PATH=${lib.makeLibraryPath extraLibs}
-    export LD_LIBRARY_PATH=${gdk-pixbuf.dev}/bin/:LD_LIBRARY_PATH
-    
-    echo $LD_LIBRARY_PATH
-    # pushd $JULIA_PKGDIR/${d version}
-    makeWrapper ${julia}/bin/julia $out/bin/julia \
-        --prefix LD_LIBRARY_PATH : "$LD_LIBRARY_PATH" \
-        --prefix LD_LIBRARY_PATH ":" "${linuxPackages.nvidia_x11}/lib" \
-        --set CUDA_PATH "${cudatoolkit}" \
-        --set JULIA_PKGDIR $JULIA_PKGDIR
-        # --set JULIA_LOAD_PATH $JULIA_PKGDIR/${d version}
-  '';
-}
-````
+Hmm, I am pretty sure Julia works on aarch64 too…
