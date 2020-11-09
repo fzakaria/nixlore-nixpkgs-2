@@ -1,15 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tzdata: revert to fat format
-Date: Mon, 09 Nov 2020 13:52:11 +0000
-Message-ID: <102946.c724026422@nixpkgs.nixlore.dev>
-In-Reply-To: <102946@nixpkgs.nixlore.dev>
-References: <102946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tree-sitter: 0.17.1 -> 0.17.3; run make install
+Date: Mon, 09 Nov 2020 14:04:55 +0000
+Message-ID: <102763.rc519837485@nixpkgs.nixlore.dev>
+In-Reply-To: <102763.rc519759952@nixpkgs.nixlore.dev>
+References: <102763@nixpkgs.nixlore.dev> <102763.rc519759952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102946#issuecomment-724026422
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102763#discussion_r519837485
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly https://gitlab.gnome.org/GNOME/glib/-/issues/2215
+> diff --git a/pkgs/top-level/static.nix b/pkgs/top-level/static.nix
+> @@ -286,6 +286,8 @@ in {
+>  
+>    libexecinfo = super.libexecinfo.override { enableShared = false; };
+>  
+> +  tree-sitter = super.tree-sitter.override { static = true; };
+
+Nice catch, fixed
