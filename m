@@ -1,89 +1,39 @@
-From: "Kevin Griffin" <me@kevin.jp>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] pythonPackages.pyscard: Fix build on Darwin
-Date: Mon, 09 Nov 2020 20:19:26 +0000
-Message-ID: <103231.patch.13d38bfb2667@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] element-web: 1.7.5 -> 1.7.7
+Date: Mon, 09 Nov 2020 20:19:27 +0000
+Message-ID: <103231.patch.d2409578c570@nixpkgs.nixlore.dev>
 In-Reply-To: <103231@nixpkgs.nixlore.dev>
 References: <103231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103231/commits/13d38bfb2667fef377ace320313db07aac267165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103231/commits/d2409578c570172769081205bd8751081a4d4acc
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previously provided patch is still necessary,
-as nix python reports an old version of macOS
-that has the bug, when in fact modern macOS
-does not have the misspelling.
-
-The patch has been upstreamed, so we take it
-to fix 1.9.9 in anticipation of the next release.
-
-(cherry picked from commit 44fd570d7344fb31d7dd92a42d6e1ef872b5f76b)
+https://github.com/vector-im/element-web/releases/tag/v1.7.6
+https://github.com/vector-im/element-web/releases/tag/v1.7.7
+(cherry picked from commit 33d02b3396aec8ef3e2029eab421f6c9fcd2a150)
 ---
- .../python-modules/pyscard/default.nix        | 17 +++++++++++++-
- .../pyscard/ignore-macos-bug.patch            | 22 -------------------
- 2 files changed, 16 insertions(+), 23 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pyscard/ignore-macos-bug.patch
+ .../networking/instant-messengers/element/element-web.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyscard/default.nix b/pkgs/development/python-modules/pyscard/default.nix
-index ddd8b0ce2954..01598b7a2cfb 100644
---- a/pkgs/development/python-modules/pyscard/default.nix
-+++ b/pkgs/development/python-modules/pyscard/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchPypi, buildPythonPackage, swig, pcsclite, PCSC }:
-+{ stdenv, fetchPypi, fetchpatch, buildPythonPackage, swig, pcsclite, PCSC }:
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
+index 006a50312c7b..701f64e9d487 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-web.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-web.nix
+@@ -36,11 +36,11 @@ let
  
- let
-   # Package does not support configuring the pcsc library.
-@@ -30,6 +30,21 @@ buildPythonPackage rec {
-   NIX_CFLAGS_COMPILE = optionalString (! withApplePCSC)
-     "-I ${getDev pcsclite}/include/PCSC";
+ in stdenv.mkDerivation rec {
+   pname = "element-web";
+-  version = "1.7.5";
++  version = "1.7.7";
  
-+  # The error message differs depending on the macOS host version.
-+  # Since Nix reports a constant host version, but proxies to the
-+  # underlying library, it's not possible to determine the correct
-+  # expected error message.  This patch allows both errors to be
-+  # accepted.
-+  # See: https://github.com/LudovicRousseau/pyscard/issues/77
-+  # Building with python from nix on macOS version 10.13 or
-+  # greater still causes this issue to occur.
-+  patches = optionals withApplePCSC [
-+    (fetchpatch {
-+      url = "https://github.com/LudovicRousseau/pyscard/commit/945e9c4cd4036155691f6ce9706a84283206f2ef.patch";
-+      sha256 = "19n8w1wzn85zywr6xf04d8nfg7sgzjyvxp1ccp3rgfr4mcc36plc";
-+    })
-+  ];
-+
-   propagatedBuildInputs = if withApplePCSC then [ PCSC ] else [ pcsclite ];
-   nativeBuildInputs = [ swig ];
+   src = fetchurl {
+     url = "https://github.com/vector-im/riot-web/releases/download/v${version}/riot-v${version}.tar.gz";
+-    sha256 = "07qc4hymdp1r2zn9gsgkpwxf6knk6xr88dc3iihlhipmlk46m58b";
++    sha256 = "1hly102725qh4xjggxv85w1hyq26mhkgj3y6s76yar7i3smj6kpw";
+   };
  
-diff --git a/pkgs/development/python-modules/pyscard/ignore-macos-bug.patch b/pkgs/development/python-modules/pyscard/ignore-macos-bug.patch
-deleted file mode 100644
-index 62b20477c9f8..000000000000
---- a/pkgs/development/python-modules/pyscard/ignore-macos-bug.patch
-+++ /dev/null
-@@ -1,22 +0,0 @@
--diff --git a/test/test_SCardGetErrorMessage.py b/test/test_SCardGetErrorMessage.py
--old mode 100644
--new mode 100755
--index c6fe755..c1217f5
----- a/test/test_SCardGetErrorMessage.py
--+++ b/test/test_SCardGetErrorMessage.py
--@@ -29,12 +29,10 @@ class TestError(unittest.TestCase):
--         self.assertEqual(res, expected)
-- 
--         res = SCardGetErrorMessage(1)
--+        expected = "Unknown error: 0x00000001"
--         # macOS bug not yet fixed
---        if get_platform().startswith('macosx-') and get_platform() < 'macosx-10.13':
---            expected = "Unkown error: 0x00000001"
---        else:
---            expected = "Unknown error: 0x00000001"
---        self.assertEqual(res, expected)
--+        macos_bug_expected = "Unkown error: 0x00000001"
--+        self.assertIn(res, [expected, macos_bug_expected])
-- 
-- 
-- if __name__ == '__main__':
+   installPhase = ''
