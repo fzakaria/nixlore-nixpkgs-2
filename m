@@ -1,64 +1,32 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "djanatyn" <djanatyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Thinkfan crashes after waking from sleep
-Date: Mon, 09 Nov 2020 00:54:32 +0000
-Message-ID: <103178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fend: init at 0.1.9
+Date: Mon, 09 Nov 2020 01:07:29 +0000
+Message-ID: <103179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103178
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103179
+X-GitHub-Login: djanatyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Not 100% of the time, but often when waking my computer from sleep, thinkfan crashes as seen in `sudo systemctl status thinkfan`, and must be restarted manually with `sudo systemctl restart thinkfan`.
+###### Motivation for this change
+fend is an arbitrary-precision calculator that supports a wide array of units.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. configure thinkfan as a system service in configuration.nix
-2. close computer lid
-3. open computer lid
-4. run `sudo systemctl status thinkfan` to check
-4. repeat 2-4 until crash occurs
+###### Things done
 
-**Expected behavior**
-thinkfan will work on wake from sleep
-
-**Notify maintainers**
-@domenkozar 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.66, NixOS, 21.03pre244416.daaa0e33505 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-21.03pre244416.daaa0e33505, nixos-hardware"`
- - channels(qolen): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: services.thinkfan
-# a list of nixos modules affected by the problem
-module:
-```
-
-**Workaround**
-
-I found a solution to the problem here: https://unix.stackexchange.com/questions/556406/restart-service-after-suspend-after-a-certain-amount-of-time
-
-And indeed when I add the following lines to my configuration.nix, thinkfan does restart and work a few seconds after system wake:
-```
-systemd.services.thinkfan.after = [ "basic.target" "suspend.target" ];
-systemd.services.thinkfan.serviceConfig.Restart = "always";
-systemd.services.thinkfan.serviceConfig.RestartSec = "5";
-```
-
-without the `RestartSec = "5";` thinkfan fails with "start request repeated too quickly"
-
-I'm not sure if there is a better solution to this problem though, this seems like kind of a hack.
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/103178
+GitHub: https://github.com/NixOS/nixpkgs/pull/103179
+base-commit: 88de0d7354f174379119cc1663e9ccc4203a4e20
