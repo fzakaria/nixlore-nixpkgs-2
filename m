@@ -1,15 +1,33 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidStudioPackages.{canary,dev}: 4.2.0.15 -> 4.2.0.16
-Date: Mon, 09 Nov 2020 14:29:41 +0000
-Message-ID: <103136.merged.1604932181@nixpkgs.nixlore.dev>
-In-Reply-To: <103136@nixpkgs.nixlore.dev>
-References: <103136@nixpkgs.nixlore.dev>
+Subject: Allow passing a template config file to gitlab-runner register
+Date: Mon, 09 Nov 2020 14:30:47 +0000
+Message-ID: <103210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103136
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103210
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da8c1a8192122c4da156656bf94b61f196390f1f.
+**Describe the bug**
+Some options cannot be passed to gitlab-runner service, for example, the autoscaling periods, replacing off-peak-time configuration for the machine executor.
+
+**Notify maintainers**
+- @petabyteboy 
+- @misuzu 
+- @zowoq 
+- @bgamari 
+
+**Metadata**
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+  - services.gitlab-runner.services
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/103210
