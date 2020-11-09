@@ -1,15 +1,21 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "mickours" <mickours@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix GHC bootstrap in pkgsMusl and include patch for binutils/16177
-Date: Mon, 09 Nov 2020 11:12:13 +0000
-Message-ID: <103183.c723945955@nixpkgs.nixlore.dev>
-In-Reply-To: <103183@nixpkgs.nixlore.dev>
-References: <103183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker: Fix broken pipe on docker layer creation
+Date: Mon, 09 Nov 2020 11:14:02 +0000
+Message-ID: <103200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103183#issuecomment-723945955
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103200
+X-GitHub-Login: mickours
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@expipiplus1 Don't worry about it, that's just what happens :shrug:
+Add `-p` to the `tee` command to avoid exiting on breaking pipe due to tarsum finishing before tar while creating docker layers.
+
+(cherry picked from commit 24c5059468026eb8df4c77e98192567378656bc3)
+
+Backport of https://github.com/NixOS/nixpkgs/pull/101403 into 20.09
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103200
+base-commit: d12178b1c4a6ef1232c8c677573ba9db204e66ff
