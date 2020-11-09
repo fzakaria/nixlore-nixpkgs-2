@@ -1,33 +1,35 @@
-From: "zyansheep" <zyansheep@users.noreply.github.com>
+From: "Zyansheep" <zyansheep@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lunar-client: init at version 2.4.0
-Date: Mon, 09 Nov 2020 19:33:19 +0000
-Message-ID: <103229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add zyansheep
+Date: Mon, 09 Nov 2020 19:33:20 +0000
+Message-ID: <103229.patch.4e9c5d190294@nixpkgs.nixlore.dev>
+In-Reply-To: <103229@nixpkgs.nixlore.dev>
+References: <103229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103229/commits/4e9c5d190294e62b061c9fd218f1911947857888
 X-GitHub-Login: zyansheep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Lunar Client is a pretty popular minecraft client / launcher
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-^^^ This is on by default on NixOS right?
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103229
-base-commit: b6112b39b1f3f02dca1ad229f4ec5f1e9bae8cd7
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 48f847b3d197..806060d851b8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9748,6 +9748,12 @@
+     githubId = 10643;
+     name = "Jason A. Donenfeld";
+   };
++  zyansheep = {
++    email = "zyansheep@protonmail.com";
++    github = "zyansheep";
++    githubId = 20029431;
++    name = "Zyansheep";
++  };
+   zzamboni = {
+     email = "diego@zzamboni.org";
+     github = "zzamboni";
