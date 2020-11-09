@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brotli: add myself as maintainer
-Date: Mon, 09 Nov 2020 03:11:30 +0000
-Message-ID: <103129.merged.1604891490@nixpkgs.nixlore.dev>
-In-Reply-To: <103129@nixpkgs.nixlore.dev>
-References: <103129@nixpkgs.nixlore.dev>
+Subject: Re: Wine (with mingw support)
+Date: Mon, 09 Nov 2020 03:13:50 +0000
+Message-ID: <103102.c723729192@nixpkgs.nixlore.dev>
+In-Reply-To: <103102@nixpkgs.nixlore.dev>
+References: <103102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103129
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103102#issuecomment-723729192
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d3fb8234df988c807c8ecc974f15da92d5e8046.
+@avnik @bendlas @7c6f434c Maybe it would make sense to add a `mingwSupport` parameter to handle this?
