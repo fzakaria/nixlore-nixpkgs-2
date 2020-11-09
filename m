@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jamal" <jamal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.zfec: 1.5.3 -> 1.5.4
-Date: Mon, 09 Nov 2020 23:33:29 +0000
-Message-ID: <103243.patch.9559549ff491@nixpkgs.nixlore.dev>
-In-Reply-To: <103243@nixpkgs.nixlore.dev>
-References: <103243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gp-saml-gui: init at c557c32
+Date: Mon, 09 Nov 2020 23:37:54 +0000
+Message-ID: <103244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103243/commits/9559549ff49182114dfe5d6e9d92679a32f4674f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103244
+X-GitHub-Login: jamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zfec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/zfec/default.nix b/pkgs/development/python-modules/zfec/default.nix
-index e848511d9ca8..dbcd8303ef2f 100644
---- a/pkgs/development/python-modules/zfec/default.nix
-+++ b/pkgs/development/python-modules/zfec/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "zfec";
--  version = "1.5.3";
-+  version = "1.5.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b41bd4b0af9c6b3a78bd6734e1e4511475944164375e6241b53df518a366922b";
-+    sha256 = "222a2d84898db792b28f993cb663e940668bfbd844992a82351fd40dc1680883";
-   };
- 
-   buildInputs = [ setuptoolsDarcs ];
+#103167 gp-saml-gui is a wrapper to authenticate with GlobalProtect when using SAML authorization, which requires a web browser. This is usually used in addition to openconnect.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103244
+base-commit: 264f235e62252e84bdd50e8c2bc710a02d833617
