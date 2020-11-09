@@ -1,15 +1,25 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cfdyndns: add apikeyFile option
-Date: Sun, 08 Nov 2020 22:49:41 +0000
-Message-ID: <102376.c723677566@nixpkgs.nixlore.dev>
-In-Reply-To: <102376@nixpkgs.nixlore.dev>
-References: <102376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbus: Add AppArmor support
+Date: Mon, 09 Nov 2020 02:00:04 +0000
+Message-ID: <102537.rc519515886@nixpkgs.nixlore.dev>
+In-Reply-To: <102537.patch.e5e9887e38da@nixpkgs.nixlore.dev>
+References: <102537@nixpkgs.nixlore.dev> <102537.patch.e5e9887e38da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102376#issuecomment-723677566
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102537#discussion_r519515886
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the delay @felschr. Squash these commits and you have yourself a merge. Thank you for contributing this PR! :tada:
+> diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
+> @@ -51,6 +54,12 @@ in
+>          '';
+>        };
+>  
+> +      apparmor = mkOption {
+> +        type = types.enum [ true false "required" ];
+> +        description = "AppArmor mode for dbus";
+> +        default = true;
+
+given that apparmor isn't on default why should this be?
