@@ -1,39 +1,33 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] linux: 5.4.66 -> 5.4.67
-Date: Mon, 09 Nov 2020 20:20:09 +0000
-Message-ID: <103231.patch.0bc6da3ab075@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] doc: rename guide to 'Nixpkgs Manual'
+Date: Mon, 09 Nov 2020 20:20:10 +0000
+Message-ID: <103231.patch.754d7bbfd789@nixpkgs.nixlore.dev>
 In-Reply-To: <103231@nixpkgs.nixlore.dev>
 References: <103231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103231/commits/0bc6da3ab075f3ca35b83b6a2069a389bd769c1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103231/commits/754d7bbfd789d06c58c7eec44765ea5fadd5b6f5
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+For consistency with 'NixOS Manual' and 'Nix Manual', to better match what it's
+often called in practice, and to match its URL and HTML title.
 ---
- pkgs/os-specific/linux/kernel/linux-5.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ doc/manual.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.4.nix b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-index 90f191c3681b..046007c58e64 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.4.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
- 
- buildLinux (args // rec {
--  version = "5.4.66";
-+  version = "5.4.67";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "1cnsrz21kcf0h7krpv9p1a7n59mybr5ii0jdi3yc3x3lcwvk06gz";
-+    sha256 = "196avi0950qrd0lxdpdsl6lxa51f20sz476mcl1i5islbnfbsxf1";
-   };
- } // (args.argsOverride or {}))
+diff --git a/doc/manual.xml b/doc/manual.xml
+index 1f69872d2a72..4ca497e234ea 100644
+--- a/doc/manual.xml
++++ b/doc/manual.xml
+@@ -1,7 +1,7 @@
+ <book xmlns="http://docbook.org/ns/docbook"
+       xmlns:xi="http://www.w3.org/2001/XInclude">
+  <info>
+-  <title>Nixpkgs Users and Contributors Guide</title>
++  <title>Nixpkgs Manual</title>
+   <subtitle>Version <xi:include href=".version" parse="text" />
+   </subtitle>
+  </info>
