@@ -1,16 +1,27 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkcut: 2.1.1 -> 2.1.2
-Date: Mon, 09 Nov 2020 16:05:21 +0000
-Message-ID: <102754.c724108200@nixpkgs.nixlore.dev>
-In-Reply-To: <102754@nixpkgs.nixlore.dev>
-References: <102754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] verilog: unstable-2020-08-24 -> 11.0
+Date: Mon, 09 Nov 2020 16:18:03 +0000
+Message-ID: <102943.r526420464@nixpkgs.nixlore.dev>
+In-Reply-To: <102943@nixpkgs.nixlore.dev>
+References: <102943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102754#issuecomment-724108200
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102943#pullrequestreview-526420464
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+* [x] Diffs LGTM
+* [x] Commits LGTM
+* [x] Builds via ``nix-review``:
+
+```
+https://github.com/NixOS/nixpkgs/pull/102943
+17 packages built:
+bluespec glasgow mcy python27Packages.cocotb python37Packages.cocotb python37Packages.glasgow python37Packages.nmigen python37Packages.nmigen-boards python37Packages.nmigen-soc python38Packages.cocotb python38Packages.nmigen python38Packages.nmigen-boards python38Packages.nmigen-soc symbiyosys verilog vhd2vl yosys
+```
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
