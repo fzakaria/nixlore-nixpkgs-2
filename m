@@ -1,42 +1,22 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] deno: move to new installShellCompletion style
-Date: Mon, 09 Nov 2020 21:38:49 +0000
-Message-ID: <103237.patch.24ff3949b01c@nixpkgs.nixlore.dev>
-In-Reply-To: <103237@nixpkgs.nixlore.dev>
-References: <103237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vdirsyncer: deprecate vdirsyncerStable
+Date: Mon, 09 Nov 2020 21:39:03 +0000
+Message-ID: <103073.rc520136977@nixpkgs.nixlore.dev>
+In-Reply-To: <103073.rc519478676@nixpkgs.nixlore.dev>
+References: <103073@nixpkgs.nixlore.dev> <103073.rc519478676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103237/commits/24ff3949b01c0e2e7655ff7132964106930fc35a
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103073#discussion_r520136977
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/deno/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -643,6 +643,7 @@ mapAliases ({
+>    v8_3_16_14 = throw "v8_3_16_14 was removed in 2019-11-01: no longer referenced by other packages";
+>    valadoc = throw "valadoc was deprecated on 2019-10-10: valadoc was merged into vala 0.38";
+>    vamp = { vampSDK = vamp-plugin-sdk; }; # added 2020-03-26
+> +  vdirsyncerStable  = vdirsyncer; # added 2020-11-08, see https://github.com/NixOS/nixpkgs/issues/103026#issuecomment-723428168
 
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index 00c9a1a29b82..5fe6eb0575d9 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -52,15 +52,14 @@ rustPlatform.buildRustPackage rec {
-   # Skipping until resolved
-   doCheck = false;
- 
--  # TODO: Move to enhanced installShellCompletion when merged: PR #83630
-   postInstall = ''
-     # remove test plugin and test server
-     rm -rf $out/lib $out/bin/test_server
- 
--    $out/bin/deno completions bash > deno.bash
--    $out/bin/deno completions fish > deno.fish
--    $out/bin/deno completions zsh  > _deno
--    installShellCompletion deno.{bash,fish} --zsh _deno
-+    installShellCompletion --cmd deno \
-+      --bash <($out/bin/deno completions bash) \
-+      --fish <($out/bin/deno completions fish) \
-+      --zsh <($out/bin/deno completions zsh)
-   '';
- 
-   passthru.updateScript = ./update/update.ts;
+Yea
