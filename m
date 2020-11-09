@@ -1,32 +1,61 @@
-From: "djanatyn" <djanatyn@users.noreply.github.com>
+From: "Jonathan Strickland" <djanatyn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fend: init at 0.1.9
-Date: Mon, 09 Nov 2020 01:07:29 +0000
-Message-ID: <103179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fend: init at 0.1.9
+Date: Mon, 09 Nov 2020 01:07:30 +0000
+Message-ID: <103179.patch.a5c97364b3d8@nixpkgs.nixlore.dev>
+In-Reply-To: <103179@nixpkgs.nixlore.dev>
+References: <103179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103179/commits/a5c97364b3d88df3b76729a9fd181cc6189d24f2
 X-GitHub-Login: djanatyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fend is an arbitrary-precision calculator that supports a wide array of units.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103179
-base-commit: 88de0d7354f174379119cc1663e9ccc4203a4e20
+ pkgs/tools/misc/fend/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/tools/misc/fend/default.nix
+
+diff --git a/pkgs/tools/misc/fend/default.nix b/pkgs/tools/misc/fend/default.nix
+new file mode 100644
+index 000000000000..ee91c66cc82a
+--- /dev/null
++++ b/pkgs/tools/misc/fend/default.nix
+@@ -0,0 +1,22 @@
++{ lib, fetchFromGitHub, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "fend";
++  version = "0.1.9";
++
++  src = fetchFromGitHub {
++    owner = "printfn";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "11cvpg7j2rvqri16cr3gb6dpm7dzgs3vywhdc91aa531f87qj16c";
++  };
++
++  cargoSha256 = "0q9gkvbay6rnb0nd14z71h3506yzn9610zc6g8wbpgmw6cpwvbg9";
++
++  meta = with lib; {
++    description = "Arbitrary-precision unit-aware calculator";
++    homepage = "https://github.com/printfn/fend";
++    license = licenses.mit;
++    maintainers = with maintainers; [ djanatyn ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fde911a0a7c2..6e6dd8c5fbf1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3790,6 +3790,8 @@ in
+ 
+   feedreader = callPackage ../applications/networking/feedreaders/feedreader {};
+ 
++  fend = callPackage ../tools/misc/fend { };
++
+   ferm = callPackage ../tools/networking/ferm { };
+ 
+   ffsend = callPackage ../tools/misc/ffsend { };
