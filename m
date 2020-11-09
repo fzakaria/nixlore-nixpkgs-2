@@ -1,15 +1,22 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/57] treewide: Qt5.X -> Qt5.15 (when possible)
-Date: Mon, 09 Nov 2020 19:21:26 +0000
-Message-ID: <102840.c724224542@nixpkgs.nixlore.dev>
-In-Reply-To: <102840@nixpkgs.nixlore.dev>
-References: <102840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tree-sitter: 0.17.1 -> 0.17.3; run make install
+Date: Mon, 09 Nov 2020 19:28:50 +0000
+Message-ID: <102763.rc520066472@nixpkgs.nixlore.dev>
+In-Reply-To: <102763.rc519837925@nixpkgs.nixlore.dev>
+References: <102763@nixpkgs.nixlore.dev> <102763.rc519837925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102840#issuecomment-724224542
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102763#discussion_r520066472
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you think the state is ok to be merged, then go, I can work on another PR, I just fixed a few things from various reviewers (and thank all of the btw)
+> diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+> @@ -49,6 +51,8 @@ in rustPlatform.buildRustPackage {
+>    pname = "tree-sitter";
+>    inherit src version cargoSha256;
+>  
+> +  buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
+
+@NickHu 4d8adccab694baf4d413e8feef308c9b1da2d507 builds on macOS 👍
