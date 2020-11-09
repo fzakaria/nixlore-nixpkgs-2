@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "lvm2-activation-generator: lvmconfig failed" displayed during boot etc.
-Date: Mon, 09 Nov 2020 13:30:45 +0000
-Message-ID: <103188.c724014333@nixpkgs.nixlore.dev>
-In-Reply-To: <103188@nixpkgs.nixlore.dev>
-References: <103188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.{canary,dev}: 4.2.0.15 -> 4.2.0.16
+Date: Mon, 09 Nov 2020 13:32:25 +0000
+Message-ID: <103136.c724015246@nixpkgs.nixlore.dev>
+In-Reply-To: <103136@nixpkgs.nixlore.dev>
+References: <103136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103188#issuecomment-724014333
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103136#issuecomment-724015246
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll try to find some time to look into this, as I might be responsible for this.
+@primeos
