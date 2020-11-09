@@ -1,22 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vdirsyncer: deprecate vdirsyncerStable
-Date: Mon, 09 Nov 2020 01:43:57 +0000
-Message-ID: <103073.rc519512698@nixpkgs.nixlore.dev>
-In-Reply-To: <103073.rc519478676@nixpkgs.nixlore.dev>
-References: <103073@nixpkgs.nixlore.dev> <103073.rc519478676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] convertall: init at 0.8.0
+Date: Mon, 09 Nov 2020 01:45:11 +0000
+Message-ID: <103108.merged.1604886311@nixpkgs.nixlore.dev>
+In-Reply-To: <103108@nixpkgs.nixlore.dev>
+References: <103108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103073#discussion_r519512698
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103108
+X-GitHub-Login: orivej-nixos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -643,6 +643,7 @@ mapAliases ({
->    v8_3_16_14 = throw "v8_3_16_14 was removed in 2019-11-01: no longer referenced by other packages";
->    valadoc = throw "valadoc was deprecated on 2019-10-10: valadoc was merged into vala 0.38";
->    vamp = { vampSDK = vamp-plugin-sdk; }; # added 2020-03-26
-> +  vdirsyncerStable  = vdirsyncer; # added 2020-11-08, see https://github.com/NixOS/nixpkgs/issues/103026#issuecomment-723428168
-
-:+1:
+Merged into master as 0c75dfb732d471ff9641ea24a89defa780d849be.
