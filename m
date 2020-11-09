@@ -1,31 +1,67 @@
-From: "herrwiese" <herrwiese@users.noreply.github.com>
+From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chrysalis: init at 0.7.9
-Date: Mon, 09 Nov 2020 13:36:30 +0000
-Message-ID: <103207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chrysalis: init at 0.7.9
+Date: Mon, 09 Nov 2020 13:36:31 +0000
+Message-ID: <103207.patch.0262af9cce20@nixpkgs.nixlore.dev>
+In-Reply-To: <103207@nixpkgs.nixlore.dev>
+References: <103207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103207/commits/0262af9cce20f30a163b2b17ba7962883b8c7302
 X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103207
-base-commit: c4229ffc0db747257f0d3fae103cfa9f1af23df3
+ pkgs/applications/misc/chrysalis/default.nix | 28 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/misc/chrysalis/default.nix
+
+diff --git a/pkgs/applications/misc/chrysalis/default.nix b/pkgs/applications/misc/chrysalis/default.nix
+new file mode 100644
+index 000000000000..e79d989e22d8
+--- /dev/null
++++ b/pkgs/applications/misc/chrysalis/default.nix
+@@ -0,0 +1,28 @@
++{ lib, appimageTools, fetchurl }:
++
++let
++  pname = "chrysalis";
++  version = "0.7.9";
++in appimageTools.wrapType2 rec {
++  name = "${pname}-${version}-binary";
++
++  src = fetchurl {
++    url = "https://github.com/keyboardio/${pname}/releases/download/${pname}-${version}/${pname}-${version}.AppImage";
++    sha256 = "12w4vv7dwfpvxpc8kpfas90y7yy8mb8dj2096z3vw1bli5lrn3zi";
++  };
++
++  multiPkgs = null;
++  extraPkgs = p: (appimageTools.defaultFhsEnvArgs.multiPkgs p) ++ [
++    p.glib
++  ];
++
++  extraInstallCommands = "mv $out/bin/${name} $out/bin/${pname}";
++
++  meta = with lib; {
++    description = "A graphical configurator for Kaleidoscope-powered keyboards";
++    homepage = "https://github.com/keyboardio/Chrysalis";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ aw ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9b5b1c9ddcc5..fb3340d22bf6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -176,6 +176,8 @@ in
+ 
+   cereal = callPackage ../development/libraries/cereal { };
+ 
++  chrysalis = callPackage ../applications/misc/chrysalis { };
++
+   clj-kondo = callPackage ../development/tools/clj-kondo { };
+ 
+   cmark = callPackage ../development/libraries/cmark { };
