@@ -1,38 +1,35 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] youtube-dl: 2020.09.06 -> 2020.09.14
-Date: Mon, 09 Nov 2020 20:19:16 +0000
-Message-ID: <103231.patch.10ecc023a9a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] top-level: fix nix-shell eval w/nixUnstable
+Date: Mon, 09 Nov 2020 20:19:17 +0000
+Message-ID: <103231.patch.732684b720f8@nixpkgs.nixlore.dev>
 In-Reply-To: <103231@nixpkgs.nixlore.dev>
 References: <103231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103231/commits/10ecc023a9a9368b7406c1e0b9bfd289dd637ff0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103231/commits/732684b720f829056dcb62380c2c17e4d3ebd947
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ytdl-org/youtube-dl/releases/tag/2020.09.14
-(cherry picked from commit 4a11f046a6e132974acb2ce6c21dd893386ac0ff)
----
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+For a full description of the underlying issue please read
+https://github.com/NixOS/nix/issues/4003
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index b43f855cee94..a97cb7d25f84 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -18,11 +18,11 @@ buildPythonPackage rec {
-   # The websites youtube-dl deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2020.09.06";
-+  version = "2020.09.14";
+(cherry picked from commit fa6064ad86a020f52a75219bff044714f2a9ebbd)
+---
+ pkgs/top-level/impure.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/impure.nix b/pkgs/top-level/impure.nix
+index 3ba6c08a140b..88440f711d36 100644
+--- a/pkgs/top-level/impure.nix
++++ b/pkgs/top-level/impure.nix
+@@ -81,7 +81,7 @@ in
+ # not be passed.
+ assert args ? localSystem -> !(args ? system || args ? platform);
  
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
--    sha256 = "1827hcp9bvwq7p2f5r0wgkg6yb5fgvr4miyi3d99hkah2afw12za";
-+    sha256 = "18wfhprbaszpxgqkac3hb050ngvdsaibbcifg88rkv5vc6bc2mq6";
-   };
- 
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
+-import ./. (builtins.removeAttrs args [ "system" "platform" ] // {
++import ./. (builtins.removeAttrs args [ "system" "platform" "inNixShell" ] // {
+   inherit config overlays crossSystem crossOverlays;
+   # Fallback: Assume we are building packages on the current (build, in GNU
+   # Autotools parlance) system.
