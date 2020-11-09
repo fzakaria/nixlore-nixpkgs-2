@@ -1,33 +1,35 @@
-From: "Mazurel" <Mazurel@users.noreply.github.com>
+From: "Mazurel" <mateusz.mazur@yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] devour: init at 12
-Date: Mon, 09 Nov 2020 18:58:42 +0000
-Message-ID: <103227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mazurel
+Date: Mon, 09 Nov 2020 18:58:43 +0000
+Message-ID: <103227.patch.cea118396f35@nixpkgs.nixlore.dev>
+In-Reply-To: <103227@nixpkgs.nixlore.dev>
+References: <103227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103227/commits/cea118396f35518683822014d1a916dc90b546ba
 X-GitHub-Login: Mazurel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Added devour, simple x11 tool that hides your current window before launching an external program.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103227
-base-commit: 654e49be539310987af8b84d34d45b8b653d2ebf
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 48f847b3d197..6b8c8bd7580d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5468,6 +5468,12 @@
+     githubId = 1191859;
+     name = "Maxim Krivchikov";
+   };
++  mazurel = {
++    email = "mateusz.mazur@yahoo.com";
++    github = "Mazurel";
++    githubId = 22836301;
++    name = "Mateusz Mazur";
++  };
+   mbakke = {
+     email = "mbakke@fastmail.com";
+     github = "mbakke";
