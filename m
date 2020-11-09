@@ -1,22 +1,32 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "leotaku" <leotaku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tree-sitter: 0.17.1 -> 0.17.3; run make install
-Date: Mon, 09 Nov 2020 14:05:32 +0000
-Message-ID: <102763.rc519837925@nixpkgs.nixlore.dev>
-In-Reply-To: <102763.patch.a63c72212cb6@nixpkgs.nixlore.dev>
-References: <102763@nixpkgs.nixlore.dev> <102763.patch.a63c72212cb6@nixpkgs.nixlore.dev>
+Subject: Re: warning: unknown setting 'extra-sandbox-paths'
+Date: Mon, 09 Nov 2020 14:15:22 +0000
+Message-ID: <102632.c724039582@nixpkgs.nixlore.dev>
+In-Reply-To: <102632@nixpkgs.nixlore.dev>
+References: <102632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102763#discussion_r519837925
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102632#issuecomment-724039582
+X-GitHub-Login: leotaku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-> @@ -49,6 +51,8 @@ in rustPlatform.buildRustPackage {
->    pname = "tree-sitter";
->    inherit src version cargoSha256;
->  
-> +  buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
+@kisik21 Do you mean a check for the Nix version? If so, the file in question already seems to have those in a few places. ([here](https://github.com/kisik21/nixpkgs/blob/nix-fix-sandbox-paths/nixos/modules/services/misc/nix-daemon.nix#L11))
 
-Not sure if this should be `darwin.apple_sdk.frameworks.Security` or `darwin.Security`; I have no way to test.
+Maybe something like this could work? (simplified)
+
+```nix
+let
+  sandboxSetting = if versionAtLeast nixVersion "???" then
+    "sandbox-paths"
+  else
+    "extra-sandbox-paths";
+in pkgs.writeFile "nix.conf" ''
+  ...
+  ${sandboxSetting} = ${toString cfg.sandboxPaths}
+  ...
+''
+```
+
+EDIT: It seems like having `sandbox-paths` in your `nix.conf` also overrides some important default settings, so this won't work reliably. However, `extra-sandbox-paths` no longer working seems to have been caused by a bug which has already been fixed on Nix master. (Confirmed [here](https://github.com/NixOS/nixpkgs/pull/103137#issuecomment-724037282) by Eelco Dolstra himself.)
