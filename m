@@ -1,27 +1,27 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] verilog: unstable-2020-08-24 -> 11.0
-Date: Mon, 09 Nov 2020 16:18:03 +0000
-Message-ID: <102943.r526420464@nixpkgs.nixlore.dev>
-In-Reply-To: <102943@nixpkgs.nixlore.dev>
-References: <102943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 1.2.3-1 -> 1.5.0
+Date: Mon, 09 Nov 2020 17:01:24 +0000
+Message-ID: <103037.rc519971446@nixpkgs.nixlore.dev>
+In-Reply-To: <103037.patch.472b6f4f3308@nixpkgs.nixlore.dev>
+References: <103037@nixpkgs.nixlore.dev> <103037.patch.472b6f4f3308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102943#pullrequestreview-526420464
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103037#discussion_r519971446
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/protonmail-bridge/default.nix b/pkgs/applications/networking/protonmail-bridge/default.nix
+> @@ -1,73 +1,42 @@
+> [...]
+> +  buildInputs = [ libsecret ];
+>  
+> -    cp -r usr/lib/protonmail/bridge/protonmail-bridge $out/lib
+> -    cp -r usr/share $out
+> -
+> -    ln -s $out/lib/protonmail-bridge $out/bin/protonmail-bridge
+> +  buildPhase = ''
+> +    make BRIDGE_APP_VERSION='${version}-git' build-nogui
 
-* [x] Diffs LGTM
-* [x] Commits LGTM
-* [x] Builds via ``nix-review``:
-
-```
-https://github.com/NixOS/nixpkgs/pull/102943
-17 packages built:
-bluespec glasgow mcy python27Packages.cocotb python37Packages.cocotb python37Packages.glasgow python37Packages.nmigen python37Packages.nmigen-boards python37Packages.nmigen-soc python38Packages.cocotb python38Packages.nmigen python38Packages.nmigen-boards python38Packages.nmigen-soc symbiyosys verilog vhd2vl yosys
-```
-
-Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
+Do we need the `-git` suffix for the version here?
