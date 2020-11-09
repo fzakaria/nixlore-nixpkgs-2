@@ -1,18 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-20.09] shadow: 4.8 -> 4.8.1
-Date: Mon, 09 Nov 2020 08:49:14 +0000
-Message-ID: <102992.c723864750@nixpkgs.nixlore.dev>
-In-Reply-To: <102992@nixpkgs.nixlore.dev>
-References: <102992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vala-language-server: init at 0.48.1
+Date: Mon, 09 Nov 2020 09:18:08 +0000
+Message-ID: <102664.merged.1604913488@nixpkgs.nixlore.dev>
+In-Reply-To: <102664@nixpkgs.nixlore.dev>
+References: <102664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102992#issuecomment-723864750
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102664
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer Hydra is not picking up on the new build timeout for GHC, blocking staging-20.09. A mass rebuild may be exactly what we need, so we get a new hash, therefore a new "Build" and possibly an increased timeout.
-
-See also https://github.com/NixOS/hydra/issues/830
-and https://hydra.nixos.org/build/129420286
+Merged into master as 00ecee00bb2fffe675678d3e887310ab07d55c61.
