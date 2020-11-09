@@ -1,19 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] julia: init at 1.5
-Date: Mon, 09 Nov 2020 10:57:41 +0000
-Message-ID: <101933.c723937933@nixpkgs.nixlore.dev>
-In-Reply-To: <101933@nixpkgs.nixlore.dev>
-References: <101933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eyewitness: init at v20201021.1
+Date: Mon, 09 Nov 2020 11:03:58 +0000
+Message-ID: <101893.rc519724533@nixpkgs.nixlore.dev>
+In-Reply-To: <101893.patch.f95be690d278@nixpkgs.nixlore.dev>
+References: <101893@nixpkgs.nixlore.dev> <101893.patch.f95be690d278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101933#issuecomment-723937933
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101893#discussion_r519724533
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Unsandboxed systems are not officially supported for as far as I know. Hence I think it shouldn't block this PR. I've many times encountered such weird issues in user's reports which seem like fundamental issues in building any package.
+> diff --git a/pkgs/tools/security/eyewitness/default.nix b/pkgs/tools/security/eyewitness/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    python37Packages.netaddr
+> +    python37Packages.selenium
+> +    python37Packages.fuzzywuzzy
+> +    python37Packages.virtual-display
+> +  ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/
 
-I would say, a PR that improves purity in a way only visible on an unsandboxed system, and does not break anything on other systems, that should be merged. So not reject-fixes unsupported, but also not a blocker, especially not when even sandboxed builds are already tricky enough.
-
-If you need it, you can always just build Julia on a Nix installation either with root or with user namespaces (preferably the former) and nix-store --export/--import it to the over-restricted machine… hopefully «just grab from binary cache» will also come back as an option!
+You already have the `postInstall` hook here, why not add the `preInstall` one as well? ;-)
