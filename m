@@ -1,44 +1,33 @@
-From: "Michael" <mickours@libr.fr>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker: Fix broken pipe on docker layer creation
-Date: Mon, 09 Nov 2020 11:14:03 +0000
-Message-ID: <103200.patch.6c52efba103b@nixpkgs.nixlore.dev>
-In-Reply-To: <103200@nixpkgs.nixlore.dev>
-References: <103200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asterisk: Bump all packages
+Date: Mon, 09 Nov 2020 11:38:08 +0000
+Message-ID: <103201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103200/commits/6c52efba103ba0317beea692175de0c02e78373e
-X-GitHub-Login: mickours
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103201
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `-p` to the `tee` command to avoid exiting on breaking pipe due to
-tarsum finishing before tar which creating docker layers.
+###### Motivation for this change
 
-(cherry picked from commit 24c5059468026eb8df4c77e98192567378656bc3)
+Packages were out of date
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/docker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index bf815af6f7c0..6e689ef4b26c 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -340,7 +340,7 @@ rec {
-       # Tar up the layer and throw it into 'layer.tar'.
-       echo "Packing layer..."
-       mkdir $out
--      tarhash=$(tar -C layer --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=${toString uid} --group=${toString gid} -cf - . | tee $out/layer.tar | tarsum)
-+      tarhash=$(tar -C layer --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" --owner=${toString uid} --group=${toString gid} -cf - . | tee -p $out/layer.tar | tarsum)
- 
-       # Add a 'checksum' field to the JSON, with the value set to the
-       # checksum of the tarball.
-@@ -425,7 +425,7 @@ rec {
-         echo "Packing layer..."
-         mkdir -p $out
-         tarhash=$(tar -C layer --hard-dereference --sort=name --mtime="@$SOURCE_DATE_EPOCH" -cf - . |
--                    tee $out/layer.tar |
-+                    tee -p $out/layer.tar |
-                     ${tarsum}/bin/tarsum)
- 
-         cat ${baseJson} | jshon -s "$tarhash" -i checksum > $out/json
+GitHub: https://github.com/NixOS/nixpkgs/pull/103201
+base-commit: 00ecee00bb2fffe675678d3e887310ab07d55c61
