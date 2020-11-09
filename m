@@ -1,26 +1,15 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tree-sitter: 0.17.1 -> 0.17.3; run make install
-Date: Mon, 09 Nov 2020 18:44:33 +0000
-Message-ID: <102763.rc520035897@nixpkgs.nixlore.dev>
-In-Reply-To: <102763.rc519878217@nixpkgs.nixlore.dev>
-References: <102763@nixpkgs.nixlore.dev> <102763.rc519878217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/57] treewide: Qt5.X -> Qt5.15 (when possible)
+Date: Mon, 09 Nov 2020 19:00:30 +0000
+Message-ID: <102840.c724211602@nixpkgs.nixlore.dev>
+In-Reply-To: <102840@nixpkgs.nixlore.dev>
+References: <102840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102763#discussion_r520035897
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102840#issuecomment-724211602
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-> @@ -1,8 +1,10 @@
-> -{ lib, stdenv
-> +{ lib, stdenv, darwin
->  , fetchgit, fetchFromGitHub, fetchurl
->  , writeShellScript, runCommand, which
->  , rustPlatform, jq, nix-prefetch-git, xe, curl, emscripten
->  , callPackage
-> +, enableShared ? true
-> +, enableStatic ? false
-
-I had forgotten to set `enableShared = false` in `static.nix`; fixed now
+is this still being actively developed?
