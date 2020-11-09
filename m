@@ -1,36 +1,15 @@
-From: "Tethys Svensson" <freaken@freaken.dk>
+From: "shdpl" <shdpl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] discord-canary: 0.0.111 -> 0.0.112
-Date: Mon, 09 Nov 2020 20:19:06 +0000
-Message-ID: <103231.patch.c291195eedf0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_003/100]_Merge_pull_request_#97557_from_risicle/ris-terr?= =?utf-8?q?aform-0.12-go-1.14-moj=E2=80=A6?=
+Date: Mon, 09 Nov 2020 20:19:07 +0000
+Message-ID: <103231.patch.0da54872f9da@nixpkgs.nixlore.dev>
 In-Reply-To: <103231@nixpkgs.nixlore.dev>
 References: <103231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103231/commits/c291195eedf00aeede00c6e94e95275ca4f9ad9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103231/commits/0da54872f9da4649099118b8f59e85a4256cc45c
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1937fd3f1906e2c0909e889ddd31f2e77cbd8bfc)
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 6343bcd08452..77eb82d62d5c 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -27,10 +27,10 @@ in {
-     pname = "discord-canary";
-     binaryName = "DiscordCanary";
-     desktopName = "Discord Canary";
--    version = "0.0.106";
-+    version = "0.0.112";
-     src = fetchurl {
-       url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--      sha256 = "1bqlf7iixdy6c7lhbva4lizvhd6w0xqn69izxcy26wk35xcqgfh8";
-+      sha256 = "1ibw3lsk1060g6b79v78292q45ayqj3izrs3ilvg4gfwmfxmm1a0";
-     };
-   };
- }.${branch}
+[nixlore: commit 0da54872f9da4649099118b8f59e85a4256cc45c is a merge and has no patch of its own.]
