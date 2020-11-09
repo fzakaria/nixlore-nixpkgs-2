@@ -1,15 +1,39 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dogdns: fix build on darwin
-Date: Mon, 09 Nov 2020 14:03:59 +0000
-Message-ID: <103131.merged.1604930639@nixpkgs.nixlore.dev>
-In-Reply-To: <103131@nixpkgs.nixlore.dev>
-References: <103131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailutils: update guile to current version
+Date: Mon, 09 Nov 2020 14:05:13 +0000
+Message-ID: <103209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103131
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103209
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fff64bc01dfbdf77cd6d995ccdd2a550087b7f4.
+###### Motivation for this change
+
+Apparently a previous version of mailutils didn't compile
+with guile 2.2, but this does no longer appear to be the case.
+
+This is particularly relevant because mailutils is part of
+the iso_minimal test set we are currently focusing on for
+getting more of NixOS reproducible, and guile_2_0 is not
+reproducible (https://r13y.com/)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103209
+base-commit: 8aaf2e60e54409dfa06011077991d20600365386
