@@ -1,28 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moodle: 3.9.2 -> 3.10.0
-Date: Mon, 09 Nov 2020 15:22:23 +0000
-Message-ID: <103190.rc519894268@nixpkgs.nixlore.dev>
-In-Reply-To: <103190.patch.f3ba4b1bcd91@nixpkgs.nixlore.dev>
-References: <103190@nixpkgs.nixlore.dev> <103190.patch.f3ba4b1bcd91@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.03] nats-server: 2.1.0 -> 2.1.9
+Date: Mon, 09 Nov 2020 15:24:49 +0000
+Message-ID: <103217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103190#discussion_r519894268
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103217
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/moodle/default.nix b/pkgs/servers/web-apps/moodle/default.nix
-> @@ -1,8 +1,9 @@
->  { lib, stdenv, fetchurl, writeText, plugins ? [ ] }:
->  
->  let
-> -  version = "3.9.2";
-> -  stableVersion = builtins.substring 0 2 (builtins.replaceStrings ["."] [""] version);
-> +  version = "3.10";
-> +  stableVersion = #builtins.substring 0 2 (builtins.replaceStrings ["."] [""] version);
-> +    lib.concatStrings (lib.take 2 (lib.splitVersion version));
+###### Motivation for this change
 
-```suggestion
-  stableVersion = lib.concatStrings (lib.take 2 (lib.splitVersion version));
-```
+Backport #102623 and #90413
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103217
+base-commit: ad42cb84064d00cba0afa30723bcb1709d41c8ca
