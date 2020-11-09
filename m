@@ -1,85 +1,85 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] hsphfpd: init at 2020-10-25
-Date: Mon, 09 Nov 2020 18:38:55 +0000
-Message-ID: <103225.patch.0f83b301aa78@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/*: hsphfpd support
+Date: Mon, 09 Nov 2020 18:38:56 +0000
+Message-ID: <103225.patch.4d0ad2783d17@nixpkgs.nixlore.dev>
 In-Reply-To: <103225@nixpkgs.nixlore.dev>
 References: <103225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103225/commits/0f83b301aa78ced03010d11d84baf6a8805c495d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103225/commits/4d0ad2783d17c78910096784e5a8913a8888e503
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/pulseaudio/hsphfpd.nix | 46 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/servers/pulseaudio/hsphfpd.nix
+ nixos/modules/services/hardware/bluetooth.nix | 32 ++++++++++++++++---
+ 1 file changed, 28 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/pulseaudio/hsphfpd.nix b/pkgs/servers/pulseaudio/hsphfpd.nix
-new file mode 100644
-index 000000000000..8c1bea86aca1
---- /dev/null
-+++ b/pkgs/servers/pulseaudio/hsphfpd.nix
-@@ -0,0 +1,46 @@
-+{ stdenv, fetchFromGitHub, makeWrapper, perlPackages }:
-+
-+let
-+  perlLibs = with perlPackages; [ NetDBus XMLTwig XMLParser ];
-+in
-+stdenv.mkDerivation {
-+  pname = "hsphfpd";
-+  version = "2020-10-25";
-+
-+  src = fetchFromGitHub {
-+    owner = "pali";
-+    repo = "hsphfpd-prototype";
-+    rev = "601bf8f7bf2da97257aa6f786ec4cbb69b0ecbc8";
-+    sha256 = "06hh0xmp143334x8dg5nmp5727g38q2m5kqsvlrfia6vw2hcq0v0";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ perlPackages.perl ];
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/dbus-1/system.d
-+    cp org.hsphfpd.conf $out/share/dbus-1/system.d
-+
-+    mkdir -p $out/bin
-+    cp *.pl $out/bin
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    for f in $out/bin/*.pl; do
-+      wrapProgram "$f" --set PERL5LIB "${perlPackages.makePerlPath perlLibs}"
-+    done
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Bluetooth HSP/HFP daemon";
-+    homepage = "https://github.com/pali/hsphfpd-prototype";
-+    license = licenses.artistic1;
-+    maintainers = with maintainers; [ gebner ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 679f69ea3e01..db9992d4b753 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16995,6 +16995,8 @@ in
+diff --git a/nixos/modules/services/hardware/bluetooth.nix b/nixos/modules/services/hardware/bluetooth.nix
+index 230492c6b091..6f5a6d3bf288 100644
+--- a/nixos/modules/services/hardware/bluetooth.nix
++++ b/nixos/modules/services/hardware/bluetooth.nix
+@@ -15,6 +15,8 @@ in {
+     hardware.bluetooth = {
+       enable = mkEnableOption "support for Bluetooth";
  
-   # PulseAudio daemons
- 
-+  hsphfpd = callPackage ../servers/pulseaudio/hsphfpd.nix { };
++      hsphfpd.enable = mkEnableOption "support for hsphfpd[-prototype] implementation";
 +
-   pulseaudio-hsphfpd = callPackage ../servers/pulseaudio/pali.nix {
-     inherit (darwin.apple_sdk.frameworks) CoreServices AudioUnit Cocoa;
+       powerOnBoot = mkOption {
+         type    = types.bool;
+         default = true;
+@@ -72,7 +74,8 @@ in {
+       };
+     };
+ 
+-    environment.systemPackages = [ bluez-bluetooth ];
++    environment.systemPackages = [ bluez-bluetooth ]
++      ++ optionals cfg.hsphfpd.enable [ pkgs.hsphfpd ];
+ 
+     environment.etc."bluetooth/main.conf"= {
+       source = pkgs.writeText "main.conf"
+@@ -80,7 +83,8 @@ in {
+     };
+ 
+     services.udev.packages = [ bluez-bluetooth ];
+-    services.dbus.packages = [ bluez-bluetooth ];
++    services.dbus.packages = [ bluez-bluetooth ]
++      ++ optionals cfg.hsphfpd.enable [ pkgs.hsphfpd ];
+     systemd.packages       = [ bluez-bluetooth ];
+ 
+     systemd.services = {
+@@ -90,11 +94,31 @@ in {
+         # restarting can leave people without a mouse/keyboard
+         unitConfig.X-RestartIfChanged = false;
+       };
+-    };
++    }
++      // (optionalAttrs cfg.hsphfpd.enable {
++        hsphfpd = {
++          after = [ "bluetooth.service" ];
++          requires = [ "bluetooth.service" ];
++          wantedBy = [ "multi-user.target" ];
++
++          description = "A prototype implementation used for connecting HSP/HFP Bluetooth devices";
++          serviceConfig.ExecStart = "${pkgs.hsphfpd}/bin/hsphfpd.pl";
++        };
++      })
++      ;
+ 
+     systemd.user.services = {
+       obex.aliases = [ "dbus-org.bluez.obex.service" ];
+-    };
++    }
++      // (optionalAttrs cfg.hsphfpd.enable {
++        telephony_client = {
++          wantedBy = [ "default.target"];
++
++          description = "telephony_client for hsphfpd";
++          serviceConfig.ExecStart = "${pkgs.hsphfpd}/bin/telephony_client.pl";
++        };
++      })
++      ;
+ 
    };
+ 
