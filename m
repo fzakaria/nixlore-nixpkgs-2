@@ -1,51 +1,38 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "moinessim" <moinessim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trezord: 2.0.29 -> 2.0.30
-Date: Mon, 09 Nov 2020 18:27:11 +0000
-Message-ID: <103222.patch.35294d8c5095@nixpkgs.nixlore.dev>
-In-Reply-To: <103222@nixpkgs.nixlore.dev>
-References: <103222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Fsharp41: get file name without extension type inference patch
+Date: Mon, 09 Nov 2020 18:28:09 +0000
+Message-ID: <103223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103222/commits/35294d8c5095e0df4dd88c6bb14f3b2c1ef5d5b1
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103223
+X-GitHub-Login: moinessim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/trezord/default.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+###### Motivation for this change
+I got this error when building fsharp41:
+`/private/var/folders/.../nix-build-fsharp-4.1.34.drv-0/fsharp-4.1.34/src/scripts/fssrgen.fsx(334,28)
+: error FS0041: A unique overload for method 'GetFileNameWithoutExtension' could not be determined based on type information prior to
+this program point. A type annotation may be needed. Candidates: System.IO.Path.GetFileNameWithoutExtension(path: System.ReadOnlySpan<
+char>) : System.ReadOnlySpan<char>, System.IO.Path.GetFileNameWithoutExtension(path: string) : string
+(...)
+`
 
-diff --git a/pkgs/servers/trezord/default.nix b/pkgs/servers/trezord/default.nix
-index a59f74873dc5..a6841f7fabed 100644
---- a/pkgs/servers/trezord/default.nix
-+++ b/pkgs/servers/trezord/default.nix
-@@ -1,18 +1,22 @@
--{ stdenv, buildGoPackage, fetchFromGitHub, trezor-udev-rules }:
-+{ stdenv
-+, buildGoModule
-+, fetchFromGitHub
-+, trezor-udev-rules
-+}:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "trezord-go";
--  version = "2.0.29";
--
--  goPackagePath = "github.com/trezor/trezord-go";
-+  version = "2.0.30";
- 
-   src = fetchFromGitHub {
-     owner  = "trezor";
-     repo   = "trezord-go";
-     rev    = "v${version}";
--    sha256 = "1ks1fa0027s3xp0z6qp0dxmayvrb4dwwscfhbx7da0khp153f2cp";
-+    sha256 = "1hzvk0wfgg7b4wpqjk3738yqxlv3pj5i7zxwm0jady2h97hmrqrr";
-   };
- 
-+  vendorSha256 = "0wb959xzyvr5zzjvkfqc422frmf97q5nr460f02wwx0pj6ch0y61";
-+
-   propagatedBuildInputs = [ trezor-udev-rules ];
- 
-   meta = with stdenv.lib; {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103223
+base-commit: 9ed8e03a09a127e4dfdbd00524ede239b94cac78
