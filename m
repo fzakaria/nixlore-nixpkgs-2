@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/57] treewide: Qt5.X -> Qt5.15 (when possible)
-Date: Mon, 09 Nov 2020 11:13:51 +0000
-Message-ID: <102840.rc519730195@nixpkgs.nixlore.dev>
-In-Reply-To: <102840.patch.38b041bdf8ee@nixpkgs.nixlore.dev>
-References: <102840@nixpkgs.nixlore.dev> <102840.patch.38b041bdf8ee@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2020 11:39:28 +0000
+Message-ID: <102840.rc519744500@nixpkgs.nixlore.dev>
+In-Reply-To: <102840.rc519730195@nixpkgs.nixlore.dev>
+References: <102840@nixpkgs.nixlore.dev> <102840.rc519730195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102840#discussion_r519730195
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102840#discussion_r519744500
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "0sm1fza68mwl9cvid4h2lsyxq5svia86l5v9wqk268lmx16mbzsw";
 > +    rev = "e534cd04e6acc90c105b492f3fcf99cc6155ba15";
 
-As an alternative to using unstable version you could add the following patch to release https://github.com/KDE/qtcurve/commit/44e2a35ebb164dcab0bad1a9158b1219a3ff6504
+Well it was the idea, I just have a few other patches that don't look very dangerous.
+Do you think it is still important to add just one commit ?
