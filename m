@@ -1,33 +1,35 @@
-From: "guillaumecherel" <guillaumecherel@users.noreply.github.com>
+From: =?utf-8?q?Guillaume_Ch=C3=A9rel?= <guillaume.cherel@iscpif.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.kaggle: 1.5.6 -> 1.5.9
-Date: Mon, 09 Nov 2020 12:06:12 +0000
-Message-ID: <103204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add guillaumecherel.
+Date: Mon, 09 Nov 2020 12:06:13 +0000
+Message-ID: <103204.patch.6830e12d0aa8@nixpkgs.nixlore.dev>
+In-Reply-To: <103204@nixpkgs.nixlore.dev>
+References: <103204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103204/commits/6830e12d0aa8eccd6ca3b15380243f7aac633bf2
 X-GitHub-Login: guillaumecherel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade the kaggle command line API to its latest version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103204
-base-commit: d04287f130365228569b95c49df068e3ad1aea3a
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 94588050cc4a..3ccf182de38c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3341,6 +3341,12 @@
+     githubId = 1882000;
+     name = "Guillaume Desforges";
+   };
++  guillaumecherel = {
++    email = "guillaume.cherel@cosimus.com";
++    github = "guillaumecherel";
++    githubId = 6168820;
++    name = "Guillaume Chérel";
++  };
+   guillaumekoenig = {
+     email = "guillaume.edward.koenig@gmail.com";
+     github = "guillaumekoenig";
