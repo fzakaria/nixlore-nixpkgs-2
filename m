@@ -1,19 +1,15 @@
-From: "yurkobb" <yurkobb@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: rewrite using fhs-user-env approach
-Date: Mon, 09 Nov 2020 08:00:05 +0000
-Message-ID: <103156.c723837724@nixpkgs.nixlore.dev>
-In-Reply-To: <103156@nixpkgs.nixlore.dev>
-References: <103156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: Use --without-system-libnumbertext instead of --disable-libnumbertext
+Date: Mon, 09 Nov 2020 08:03:51 +0000
+Message-ID: <103185.c723839607@nixpkgs.nixlore.dev>
+In-Reply-To: <103185@nixpkgs.nixlore.dev>
+References: <103185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103156#issuecomment-723837724
-X-GitHub-Login: yurkobb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103185#issuecomment-723839607
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi and thanks for working on this!
-
-I think maybe it would be safer to just issue an error and exit if there is a previous TBB in a users' $HOME rather than nuking it.
-
-Although Tor Browser is very much about resetting to a clean state frequently, there are valid use cases for storing some long-term data in the profile, like bookmarks. Users with stored bookmarks might want to export them first.
+If you prefixed your commit with the package names, as advised, ofborg would actually build these packages automatically.
