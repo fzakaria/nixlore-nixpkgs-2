@@ -1,24 +1,28 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vala-language-server: init at 0.48.1
-Date: Mon, 09 Nov 2020 01:56:40 +0000
-Message-ID: <102664.r525879939@nixpkgs.nixlore.dev>
-In-Reply-To: <102664@nixpkgs.nixlore.dev>
-References: <102664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Kicad: 5.1.6 -> 5.1.8
+Date: Mon, 09 Nov 2020 02:33:40 +0000
+Message-ID: <103051.rc519522687@nixpkgs.nixlore.dev>
+In-Reply-To: <103051.rc519190719@nixpkgs.nixlore.dev>
+References: <103051@nixpkgs.nixlore.dev> <103051.rc519190719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102664#pullrequestreview-525879939
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103051#discussion_r519522687
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/electronics/kicad/versions.nix b/pkgs/applications/science/electronics/kicad/versions.nix
+> @@ -3,41 +3,41 @@
+> [...]
+>      libVersion = {
+> -      version =			"2020-10-09";
+> +      version =			"2020-11-07";
+>        libSources = {
+> -        i18n.rev =		"d24af2da8cab4ce1081c401909a4a880514e5549";
+> -        i18n.sha256 =		"0r0sv52k84sw4jxf10lrmzwmn58d2fv5h57fdrspnmvnh10q63xf";
+> +        i18n.rev =		"e89d9a89bec59199c1ade56ee2556591412ab7b0";
+> +        i18n.sha256 =		"04zaqyhj3qr4ymyd3k5vjpcna64j8klpsygcgjcv29s3rdi8glfl";
 
-This LGTM. I checked the ofborg build logs and it said it could find sh with sandboxing.
-Could you please fixup and rebase your history so that we have two commits?
-```
-maintainers: add andreasfelix
-vala-language-server: init at 0.48.1
-```
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+i used tabs because it's easier and I think mangled tabs won't look particularly worse than no padding (or easily "fixed" with `nixpkgs-fmt`).
+If you want to polish `update.sh` to use spaces and keep consistent alignment in the values, I'd suggest your time is better spend elsewhere. (though I'd happily review a PR for this)
