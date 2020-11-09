@@ -1,41 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] coturn: 4.5.1.2 -> 4.5.1.3
-Date: Mon, 09 Nov 2020 20:19:48 +0000
-Message-ID: <103231.patch.683736a0f2ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python3Packages.Django: 2.2.14 -> 2.2.15
+Date: Mon, 09 Nov 2020 20:19:49 +0000
+Message-ID: <103231.patch.68efe6dbf928@nixpkgs.nixlore.dev>
 In-Reply-To: <103231@nixpkgs.nixlore.dev>
 References: <103231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103231/commits/683736a0f2ba5432b2e7f5ede37fe1afa0952cbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103231/commits/68efe6dbf9285245e17f151cf79648a9db988302
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5c67b5ef94dca705d566a945ad841458e52a94d6)
-
-Fixes CVE-2020-4067.
+(cherry picked from commit 6eaaf2e5a0e13e01aac71c4adc85aa0b75014848)
 ---
- pkgs/servers/coturn/default.nix | 4 ++--
+ pkgs/development/python-modules/django/2_2.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/coturn/default.nix b/pkgs/servers/coturn/default.nix
-index b924ca09bf12..dfc93b5890ec 100644
---- a/pkgs/servers/coturn/default.nix
-+++ b/pkgs/servers/coturn/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/django/2_2.nix b/pkgs/development/python-modules/django/2_2.nix
+index 70e0334df13a..20aa1ca41770 100644
+--- a/pkgs/development/python-modules/django/2_2.nix
++++ b/pkgs/development/python-modules/django/2_2.nix
+@@ -6,13 +6,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "coturn";
--  version = "4.5.1.2";
-+  version = "4.5.1.3";
+ buildPythonPackage rec {
+   pname = "Django";
+-  version = "2.2.14";
++  version = "2.2.15";
  
-   src = fetchFromGitHub {
-     owner = "coturn";
-     repo = "coturn";
-     rev = version;
--    sha256 = "01y65az8qyv2kjnb4fj7rgl4zq5pc2b286gfn727x3hfhksx9zp2";
-+    sha256 = "1801931k4qdvc7jvaqxvjyhbh1xsvjz0pjajf6xc222n4ggar1q5";
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "14b1w00hrf4n7hla6d6nf2p5r4k6jh3fcmv7bd1v04vpcpvfrw7d";
++    sha256 = "3e2f5d172215862abf2bac3138d8a04229d34dbd2d0dab42c6bf33876cc22323";
    };
  
-   buildInputs = [ openssl libevent ];
+   patches = stdenv.lib.optional withGdal
