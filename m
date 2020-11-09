@@ -1,15 +1,17 @@
-From: "roosemberth" <roosemberth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pcm: 202008 -> 202009
-Date: Mon, 09 Nov 2020 10:46:14 +0000
-Message-ID: <102680.c723931922@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2020 10:47:03 +0000
+Message-ID: <102680.c723932417@nixpkgs.nixlore.dev>
 In-Reply-To: <102680@nixpkgs.nixlore.dev>
 References: <102680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102680#issuecomment-723931922
-X-GitHub-Login: roosemberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102680#issuecomment-723932417
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested `pcm.x` on _Intel(R) Core(TM) i7-8565U_ working fine.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/282
