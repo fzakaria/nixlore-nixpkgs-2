@@ -1,44 +1,32 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Tethys Svensson" <freaken@freaken.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] chromiumBeta: 85.0.4183.83 -> 86.0.4240.22
-Date: Mon, 09 Nov 2020 20:19:58 +0000
-Message-ID: <103231.patch.bc8cb021fbf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] chromium: Unblock nixos-unstable by using the correct argument to fetchurl
+Date: Mon, 09 Nov 2020 20:19:59 +0000
+Message-ID: <103231.patch.79b88efc582a@nixpkgs.nixlore.dev>
 In-Reply-To: <103231@nixpkgs.nixlore.dev>
 References: <103231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103231/commits/bc8cb021fbf4c073d17c3232a20b2aecfa76be4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103231/commits/79b88efc582a784dd2189744925c45d0321cb0c4
 X-GitHub-Login: shdpl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6c92847e815cea8854f9d556d6b4a88026e918ef)
+(cherry picked from commit 2927a19be31e6c4311b77991d6641328dc560256)
 ---
- .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/networking/browsers/chromium/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index c0966f53bcaf..6365a4eafd62 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,4 +1,9 @@
- {
-+  "beta": {
-+    "version": "86.0.4240.22",
-+    "sha256": "1qxacdwknrjwfp44mnqmq24n8sw4yaf0d1qnz39km2m4apc39svp",
-+    "sha256bin64": "05qdzkq9daqjliqj7zxsa03903rv3kwaj627192ls6m33bacz9gp"
-+  },
-   "dev": {
-     "version": "86.0.4240.8",
-     "sha256": "1x0kbc7xp6599jyn461mbmchbixivnxm0jsyfq0snhxz8x81z55q",
-@@ -8,10 +13,5 @@
-     "version": "85.0.4183.83",
-     "sha256": "0fz781bxx1rnjwfix2dgzq5w1lg3x6a9vd9k49gh4z5q092slr10",
-     "sha256bin64": "0fa3la2nvqr0w40j2qkbwnh36924fsp2ajsla6aky6hz08mq2q1g"
--  },
--  "beta": {
--    "version": "85.0.4183.83",
--    "sha256": "0fz781bxx1rnjwfix2dgzq5w1lg3x6a9vd9k49gh4z5q092slr10",
--    "sha256bin64": "12nm7h70pbzwc5rc7kcwfwgjs0h8cdnys5wlfjkbq6irwb6m1lm6"
-   }
- }
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index dd570986a45c..daf45c7e0b07 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -65,7 +65,7 @@ let
+   pkgSuffix = if channel == "dev" then "unstable" else channel;
+   pkgName = "google-chrome-${pkgSuffix}";
+   chromeSrc = fetchurl {
+-    url = map (repo: "${repo}/${pkgName}/${pkgName}_${version}-1_amd64.deb") [
++    urls = map (repo: "${repo}/${pkgName}/${pkgName}_${version}-1_amd64.deb") [
+       "https://dl.google.com/linux/chrome/deb/pool/main/g"
+       "http://95.31.35.30/chrome/pool/main/g"
+       "http://mirror.pcbeta.com/google/chrome/deb/pool/main/g"
