@@ -1,35 +1,33 @@
-From: "Lengyel Balazs" <ikervagyok@gmail.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] wine-mono: 4.9.4 -> 5.1.1
-Date: Mon, 09 Nov 2020 21:06:34 +0000
-Message-ID: <103233.patch.dfa9a639b9ca@nixpkgs.nixlore.dev>
-In-Reply-To: <103233@nixpkgs.nixlore.dev>
-References: <103233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] promscale: 0.1.1 -> 0.1.2
+Date: Mon, 09 Nov 2020 21:08:55 +0000
+Message-ID: <103234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103233/commits/dfa9a639b9caa3435818bce2ce3419bb411946d9
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103234
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/wine/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
-index 8ea3ff183b0b..b722e697ee1e 100644
---- a/pkgs/misc/emulators/wine/sources.nix
-+++ b/pkgs/misc/emulators/wine/sources.nix
-@@ -31,9 +31,9 @@ in rec {
- 
-     ## see http://wiki.winehq.org/Mono
-     mono = fetchurl rec {
--      version = "4.9.4";
--      url = "https://dl.winehq.org/wine/wine-mono/${version}/wine-mono-${version}.msi";
--      sha256 = "1p8g45xphxnns7dkg9rbaknarbjy5cjhrngaf0fsgk9z68wgz9ji";
-+      version = "5.1.1";
-+      url = "https://dl.winehq.org/wine/wine-mono/${version}/wine-mono-${version}-x86.msi";
-+      sha256 = "09wjrfxbw0072iv6d2vqnkc3y7dzj15vp8mv4ay44n1qp5ji4m3l";
-     };
-   };
- 
+Upgrade to [0.1.2](https://github.com/timescale/promscale/releases/tag/0.1.2)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103234
+base-commit: 5e9d9f07d12d78418422b471b54d5b41f58e61ca
