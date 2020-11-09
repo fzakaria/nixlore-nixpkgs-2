@@ -1,33 +1,51 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dogdns: install shell completions and man page
-Date: Mon, 09 Nov 2020 09:23:14 +0000
-Message-ID: <103192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dogdns: install shell completions and man page
+Date: Mon, 09 Nov 2020 09:23:15 +0000
+Message-ID: <103192.patch.be1f5d268320@nixpkgs.nixlore.dev>
+In-Reply-To: <103192@nixpkgs.nixlore.dev>
+References: <103192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103192/commits/be1f5d2683206dcb8c5a8e799aaf546cc79d93cc
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Install the upstream shell completions and manual page.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103192
-base-commit: 00ecee00bb2fffe675678d3e887310ab07d55c61
+ pkgs/tools/networking/dogdns/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/dogdns/default.nix b/pkgs/tools/networking/dogdns/default.nix
+index 2875f2025151..59516524c2d7 100644
+--- a/pkgs/tools/networking/dogdns/default.nix
++++ b/pkgs/tools/networking/dogdns/default.nix
+@@ -1,6 +1,8 @@
+ { stdenv
+ , fetchFromGitHub
+ , rustPlatform
++, installShellFiles
++, pandoc
+ , pkg-config
+ , openssl
+ }:
+@@ -16,11 +18,18 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "088ib0sncv0vrvnqfvxf5zc79v7pnxd2cmgp4378r6pmgax9z9zy";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [ installShellFiles pandoc pkg-config ];
+   buildInputs = [ openssl ];
+ 
+   cargoSha256 = "08scc6vh703245rg3xkffhalrk5pisd0wg54fd49d7gdbyjivgi6";
+ 
++  postInstall = ''
++    installShellCompletion completions/dog.{bash,fish,zsh}
++
++    pandoc --standalone -f markdown -t man -o man/dog.1 man/dog.1.md
++    installManPage man/dog.1
++  '';
++
+   meta = with stdenv.lib; {
+     description = "Command-line DNS client";
+     homepage = "https://dns.lookup.dog";
