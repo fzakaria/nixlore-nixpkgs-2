@@ -1,37 +1,26 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "wedens" <wedens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailutils: update guile to current version
-Date: Mon, 09 Nov 2020 14:05:14 +0000
-Message-ID: <103209.patch.cd06ffa618d3@nixpkgs.nixlore.dev>
-In-Reply-To: <103209@nixpkgs.nixlore.dev>
-References: <103209@nixpkgs.nixlore.dev>
+Subject: Re: Wine (with mingw support)
+Date: Mon, 09 Nov 2020 14:06:11 +0000
+Message-ID: <103102.c724034318@nixpkgs.nixlore.dev>
+In-Reply-To: <103102@nixpkgs.nixlore.dev>
+References: <103102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103209/commits/cd06ffa618d391aa83a893236ab973bc74c1eab0
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103102#issuecomment-724034318
+X-GitHub-Login: wedens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently a previous version of mailutils didn't compile
-with guile 2.2, but this does no longer appear to be the case.
+> What I will say, however, is that this is OFF by default in most distros 
 
-This is particularly relevant because mailutils is part of
-the iso_minimal test set we are currently focusing on for
-getting more of NixOS reproducible, and guile_2_0 is not
-reproducible (https://r13y.com/)
----
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+I think Arch builds wine with mingw: https://github.com/archlinux/svntogit-community/blob/packages/wine-staging/trunk/PKGBUILD#L52 (`mingw-w64-gcc`)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a0c9b4641b44..c80873ee126a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5500,7 +5500,6 @@ in
-   mailpile = callPackage ../applications/networking/mailreaders/mailpile { };
- 
-   mailutils = callPackage ../tools/networking/mailutils {
--    guile = guile_2_0;  # compilation fails with guile 2.2
-     sasl = gsasl;
-   };
- 
+In official wine repos for fedora (https://dl.winehq.org/wine-builds/fedora/33/x86_64/) there are lines:
+```
+BuildRequires:  mingw32-gcc
+BuildRequires:  mingw64-gcc
+```
+and for Ubuntu (https://dl.winehq.org/wine-builds/ubuntu/dists/bionic/main/source/wine-staging_5.21~bionic.dsc), there is mingw-w64 in `Build-Depends`.
+
+So, if it doesn't increase closure size by too much, I'd say it's a good idea to enable it by default.
