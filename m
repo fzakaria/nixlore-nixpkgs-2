@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gnuradio: rewrite
-Date: Sun, 08 Nov 2020 12:32:59 +0000
-Message-ID: <99685.c723571288@nixpkgs.nixlore.dev>
-In-Reply-To: <99685@nixpkgs.nixlore.dev>
-References: <99685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3status-rust: parameterise optional features (pulseaudio, notmuch)
+Date: Mon, 09 Nov 2020 03:48:06 +0000
+Message-ID: <99973.c723737521@nixpkgs.nixlore.dev>
+In-Reply-To: <99973@nixpkgs.nixlore.dev>
+References: <99973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99685#issuecomment-723571288
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99973#issuecomment-723737521
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I checked again. The source plugins are back now but the wx GUI widgets are gone now. It would be good to have them in the standard build since a lot of flow graphs are still make heavy use of them.
+Obsoleted by c3474829215a83bdae8659c44d234cfd8ff36c5b in #102679.
