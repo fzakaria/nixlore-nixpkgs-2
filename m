@@ -1,27 +1,27 @@
-From: "herrwiese" <herrwiese@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chrysalis: init at 0.7.9
-Date: Mon, 09 Nov 2020 19:37:31 +0000
-Message-ID: <103207.rc520071430@nixpkgs.nixlore.dev>
-In-Reply-To: <103207.rc519891546@nixpkgs.nixlore.dev>
-References: <103207@nixpkgs.nixlore.dev> <103207.rc519891546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pulseaudio: add hsphfpd support
+Date: Mon, 09 Nov 2020 19:38:04 +0000
+Message-ID: <103225.rc520071706@nixpkgs.nixlore.dev>
+In-Reply-To: <103225.patch.0f83b301aa78@nixpkgs.nixlore.dev>
+References: <103225@nixpkgs.nixlore.dev> <103225.patch.0f83b301aa78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103207#discussion_r520071430
-X-GitHub-Login: herrwiese
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103225#discussion_r520071706
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/chrysalis/default.nix b/pkgs/applications/misc/chrysalis/default.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/servers/pulseaudio/hsphfpd.nix b/pkgs/servers/pulseaudio/hsphfpd.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +  };
+> +      wrapProgram "$f" --set PERL5LIB "${perlPackages.makePerlPath perlLibs}"
+> +    done
+> +  '';
 > +
-> +  multiPkgs = null;
-> +  extraPkgs = p: (appimageTools.defaultFhsEnvArgs.multiPkgs p) ++ [
-> +    p.glib
-> +  ];
-> +
-> +  extraInstallCommands = "mv $out/bin/${name} $out/bin/${pname}";
+> +  meta = with stdenv.lib; {
+> +    description = "Bluetooth HSP/HFP daemon";
+> +    homepage = "https://github.com/pali/hsphfpd-prototype";
+> +    license = licenses.lgpl2Plus;
 
-This actually doesn't work, as `appimageTools.wrapType2` isn't a (direct) wrapper around `stdenv.mkDerivation` but `buildFHSUserEnv` which then bails out with unknown arguments (`version`).
+IIRC this is under Perl artistic license.
