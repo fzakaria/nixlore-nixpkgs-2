@@ -1,17 +1,47 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] julia: init at 1.5
-Date: Sun, 08 Nov 2020 23:15:41 +0000
-Message-ID: <101933.c723680874@nixpkgs.nixlore.dev>
-In-Reply-To: <101933@nixpkgs.nixlore.dev>
-References: <101933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rust-analyzer: 2020-10-19 -> 2020-11-09 and fix build
+Date: Mon, 09 Nov 2020 02:48:14 +0000
+Message-ID: <101773.c723723391@nixpkgs.nixlore.dev>
+In-Reply-To: <101773@nixpkgs.nixlore.dev>
+References: <101773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101933#issuecomment-723680874
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101773#issuecomment-723723391
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @doronbehar Yeah that `LD_LIBRARY_PATH` works for me.
+Result of `nixpkgs-review pr 101773` [1](https://github.com/Mic92/nixpkgs-review)
 
-OK! So I think we'll finally be able to solve our julia issue :tada:. @cstich if you could please use `dontUseCmakeConfigure`, and perhaps pull in that openGLRunPathHook?
+  1 package failed to build:
+
+- lumo
+
+  25 packages built:
+
+- antora
+- castnow
+- epgstation
+- fast-cli
+- gtop
+- iosevka
+- joplin
+- mastodon-bot
+- mirakurun
+- netlify-cli
+- pm2
+- pulp
+- redoc-cli
+- rust-analyzer
+- rust-analyzer-unwrapped
+- thelounge
+- vimPlugins.coc-jest
+- vimPlugins.coc-prettier
+- vimPlugins.coc-snippets
+- vimPlugins.coc-stylelint
+- vimPlugins.coc-tslint
+- vimPlugins.coc-vetur
+- vscode-extensions.matklad.rust-analyzer
+- vscode-extensions.vadimcn.vscode-lldb
+- wasm-text-gen
