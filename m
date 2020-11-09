@@ -1,19 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: Fix broken pipe on docker layer creation
-Date: Mon, 09 Nov 2020 13:21:32 +0000
-Message-ID: <103200.r526250467@nixpkgs.nixlore.dev>
-In-Reply-To: <103200@nixpkgs.nixlore.dev>
-References: <103200@nixpkgs.nixlore.dev>
+Subject: Re: moodle: phpfpm times out
+Date: Mon, 09 Nov 2020 13:26:19 +0000
+Message-ID: <103187.c724011922@nixpkgs.nixlore.dev>
+In-Reply-To: <103187@nixpkgs.nixlore.dev>
+References: <103187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103200#pullrequestreview-526250467
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103187#issuecomment-724011922
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+could not test that commit.
 
-lgtm, waiting for ofborg
-
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Shortly after a rollback to an older generation I got the same timeouts, but only if I have a valid ipv6 address on a nic. So I think it's more an ipv6 problem.
