@@ -1,13 +1,13 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Pleroma-otp: init at 2.2.2
-Date: Mon, 09 Nov 2020 16:35:55 +0000
-Message-ID: <103138.rc519949545@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2020 16:50:13 +0000
+Message-ID: <103138.rc519961981@nixpkgs.nixlore.dev>
 In-Reply-To: <103138.rc519452112@nixpkgs.nixlore.dev>
 References: <103138@nixpkgs.nixlore.dev> <103138.rc519452112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103138#discussion_r519949545
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103138#discussion_r519961981
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        description = "Pleroma user";
 > +        home = "/var/lib/pleroma";
 
-> While I hate it not being configurable it also ensures that there is a defined set of directories that are being mutated by a daemon (and I do not have to guess or read more docs).
-
-Except in practice, it's not like that at all because you basically cannot know where data is stored if you can neither configure it nor want to look at source and docs. So in the end, you'll have to read the source code of at least the module to find out if it actually does what you expect it to do, or roll the dice on whether your backups, storage / disk monitoring is actually doing something or if you're just lucky enough never to notice.
+No, all services go to `/var/lib/<somewhere>` that is pretty easy to predict. Anything else is just wrong and not predictable. For backups you should be more explicit and there I partially agree with having the path in the module system. You should collect them from the services you care about or just backup all of `/var/lib`. It makes reasoning about a system a lot easier if things are following one rule - be it your or my favorite or not. I am sick of services that want to write to `/opt/somewhere` and others requiring a home dir in `/home` etc..
