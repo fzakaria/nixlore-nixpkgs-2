@@ -1,61 +1,15 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] monero-gui: 0.17.1.1 -> 0.17.1.4
-Date: Mon, 09 Nov 2020 13:42:47 +0000
-Message-ID: <103208.patch.52ee36a71069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monero: 0.17.1.1 -> 0.17.1.3
+Date: Mon, 09 Nov 2020 13:44:07 +0000
+Message-ID: <103208.c724021938@nixpkgs.nixlore.dev>
 In-Reply-To: <103208@nixpkgs.nixlore.dev>
 References: <103208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103208/commits/52ee36a710695c299598ac9901b018a2d6bce147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103208#issuecomment-724021938
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../blockchains/monero-gui/default.nix             | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/blockchains/monero-gui/default.nix b/pkgs/applications/blockchains/monero-gui/default.nix
-index 8cd03f34286f..6275a26118f6 100644
---- a/pkgs/applications/blockchains/monero-gui/default.nix
-+++ b/pkgs/applications/blockchains/monero-gui/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, wrapQtAppsHook, makeDesktopItem
- , fetchFromGitHub
-+, fetchpatch
- , cmake, qttools, pkgconfig
- , qtbase, qtdeclarative, qtgraphicaleffects
- , qtmultimedia, qtxmlpatterns
-@@ -27,13 +28,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "monero-gui";
--  version = "0.17.1.1";
-+  version = "0.17.1.4";
- 
-   src = fetchFromGitHub {
-     owner  = "monero-project";
-     repo   = "monero-gui";
-     rev    = "v${version}";
--    sha256 = "0aqhp4rmqsgwjb875kgh6qwz0wyyiag1fksyic9cnhgg5j5y95nx";
-+    sha256 = "1ixjfdlvwr2an2s9jaql240bk7jpq5hhm5c4hww0bicyy3fp12ng";
-   };
- 
-   nativeBuildInputs = [
-@@ -58,7 +59,14 @@ stdenv.mkDerivation rec {
-     chmod -R +w source/monero
-   '';
- 
--  patches = [ ./move-log-file.patch ];
-+  patches = [
-+    ./move-log-file.patch
-+    # fix build failure due to invalid use of CMAKE_PREFIX_PATH
-+    (fetchpatch {
-+      url = "https://github.com/monero-project/monero-gui/commit/ef2be82c21b0934522ad8e110805b66f5948da1f.patch";
-+      sha256 = "1rhazk2xwa5dv1cmkrkq8yr08qxslg4k929cvlliabrx20kbr5z5";
-+    })
-+  ];
- 
-   postPatch = ''
-     # set monero-gui version
+@rnhmjoj Can you please have a look? When I build `monero-gui` it fails with `File name too long` because a very-very long path is passed to cc1plus. `monero` builds fine
