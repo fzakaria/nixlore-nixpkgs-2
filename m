@@ -1,17 +1,17 @@
-From: "lightdiscord" <lightdiscord@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-bridge: 1.2.3-1 -> 1.5.0
-Date: Mon, 09 Nov 2020 11:10:20 +0000
-Message-ID: <103037.c723944938@nixpkgs.nixlore.dev>
-In-Reply-To: <103037@nixpkgs.nixlore.dev>
-References: <103037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tzdata: revert to fat format
+Date: Mon, 09 Nov 2020 11:13:20 +0000
+Message-ID: <102946.c723946545@nixpkgs.nixlore.dev>
+In-Reply-To: <102946@nixpkgs.nixlore.dev>
+References: <102946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103037#issuecomment-723944938
-X-GitHub-Login: lightdiscord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102946#issuecomment-723946545
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, have you tested this binary on Darwin?
+Is it possible there are other regressions for the latest tzdata update?
 
-[No](https://github.com/NixOS/nixpkgs/pull/103037#discussion_r519042911), I wasn't able to test it on something else than `x86_64-linux`.
+![Screenshot from 2020-11-09 11-12-56](https://user-images.githubusercontent.com/10998835/98534547-8c4bd080-227c-11eb-92af-7f3e19015be8.png)
