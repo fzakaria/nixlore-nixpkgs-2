@@ -1,37 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.pytools: 2020.4 -> 2020.4.3
-Date: Mon, 09 Nov 2020 23:05:23 +0000
-Message-ID: <103240.patch.0b823a5a693c@nixpkgs.nixlore.dev>
-In-Reply-To: <103240@nixpkgs.nixlore.dev>
-References: <103240@nixpkgs.nixlore.dev>
+Subject: Re: Wine (with mingw support)
+Date: Mon, 09 Nov 2020 23:13:01 +0000
+Message-ID: <103102.c724336966@nixpkgs.nixlore.dev>
+In-Reply-To: <103102@nixpkgs.nixlore.dev>
+References: <103102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103240/commits/0b823a5a693c6b5fb595df39f03c111bf6fe272c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103102#issuecomment-724336966
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> @MetaDark Your changes got me a lot further in to the build but I believe I am missing one critical change - the build runs correctly and starts building DLLs via mingw but then fails out with:
+> 
+> `/build/wine-5.20/dlls/msvcp60/tests/ios.c:1470:9: error: format not a string literal and no format arguments [-Werror=format-security]`
+> 
+> Actual overlay pkg (including the fix for exactly this error from your code linked above.) I wonder if mingw is ignoring the hardeningDisable flag or is using defaults somewhere? We're so close to fixing this I can feel it! :+1:
 
-diff --git a/pkgs/development/python-modules/pytools/default.nix b/pkgs/development/python-modules/pytools/default.nix
-index f8f9ef27ff9c..4add5ac5e857 100644
---- a/pkgs/development/python-modules/pytools/default.nix
-+++ b/pkgs/development/python-modules/pytools/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "pytools";
--  version = "2020.4";
-+  version = "2020.4.3";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "37db39ff11a1b5fc8aec875ae4ddb3d6c21aa0e95bddc9c841aa98e1631ae460";
-+    sha256 = "21aa1fd942bc3bc54c8ae3b5e60c1f771e6db0817b7402fd802aa5964f20e629";
-   };
- 
-   checkInputs = [ pytest ];
+@cawilliamson Hmm, it worked for me when specifying `hardeningDisable`. Maybe there is a problem with using `overrideDerivation`? The Nixpkgs manual strongly recommends using `overrideAttrs` instead of `overrideDerivation`. I think it's very likely that's the cause: https://nixos.org/manual/nixpkgs/stable/#sec-pkg-overrideDerivation
+
+@7c6f434c I'll gather information about the closure sizes for each configuration (wine32, wine64, wineWow) and I'll also look into creating a PR that adds a new support flag.
