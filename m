@@ -1,42 +1,34 @@
 From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] wine{Unstable,Staging}: 5.20 -> 5.21
-Date: Mon, 09 Nov 2020 21:06:31 +0000
-Message-ID: <103233.patch.6d1d9b8185af@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] wineStable: 5.0.2 -> 5.0.3
+Date: Mon, 09 Nov 2020 21:06:32 +0000
+Message-ID: <103233.patch.0c2828262195@nixpkgs.nixlore.dev>
 In-Reply-To: <103233@nixpkgs.nixlore.dev>
 References: <103233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103233/commits/6d1d9b8185afb3336f6cb8cfffa304fee7132a4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103233/commits/0c2828262195e7e62830eafbfdcbeaad615e8164
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/wine/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/misc/emulators/wine/sources.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
-index c26b84ffa0aa..f36afbe4baa6 100644
+index f36afbe4baa6..8ea3ff183b0b 100644
 --- a/pkgs/misc/emulators/wine/sources.nix
 +++ b/pkgs/misc/emulators/wine/sources.nix
-@@ -39,16 +39,16 @@ in rec {
+@@ -13,9 +13,9 @@ let fetchurl = args@{url, sha256, ...}:
+ in rec {
  
-   unstable = fetchurl rec {
-     # NOTE: Don't forget to change the SHA256 for staging as well.
--    version = "5.20";
-+    version = "5.21";
-     url = "https://dl.winehq.org/wine/source/5.x/wine-${version}.tar.xz";
--    sha256 = "sha256-j1Ui+M6+vbqhL1jhumcaEfZjcuCu33T7kyz1qJOQhhw=";
-+    sha256 = "sha256-WhpcJUnRG84NZkAiDtb9MQQq/LyzZvR14My0eB0tKEA=";
-     inherit (stable) mono gecko32 gecko64;
-   };
+   stable = fetchurl rec {
+-    version = "5.0.2";
++    version = "5.0.3";
+     url = "https://dl.winehq.org/wine/source/5.0/wine-${version}.tar.xz";
+-    sha256 = "1g7c5djbi262h6zivmxbk26rsflwq8mrghr7hci3ajw7f3s89hn2";
++    sha256 = "sha256-nBo1Ni/VE9/1yEW/dtpj6hBaeUrHFEqlA/cTYa820i8=";
  
-   staging = fetchFromGitHub rec {
-     # https://github.com/wine-staging/wine-staging/releases
-     inherit (unstable) version;
--    sha256 = "sha256-1oWoLb5w9g3wDghpvHpNsJCws7QoZ/E2dqxLuaIgi6o=";
-+    sha256 = "sha256-8IIjdGyRZf2v0dVvinqA2gvjR5eCXxN3+tWj1eCjjWA=";
-     owner = "wine-staging";
-     repo = "wine-staging";
-     rev = "v${version}";
+     ## see http://wiki.winehq.org/Gecko
+     gecko32 = fetchurl rec {
