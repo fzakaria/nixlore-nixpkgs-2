@@ -1,15 +1,15 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wxGTK31: 3.1.3 -> 3.1.4 + python3Packages.wxpython_4_1: init at 4.1.0
-Date: Sun, 08 Nov 2020 22:44:18 +0000
-Message-ID: <98951.c723676972@nixpkgs.nixlore.dev>
-In-Reply-To: <98951@nixpkgs.nixlore.dev>
-References: <98951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] linux-libre.scripts: 17537 -> 17624
+Date: Mon, 09 Nov 2020 11:40:49 +0000
+Message-ID: <98768.c723960439@nixpkgs.nixlore.dev>
+In-Reply-To: <98768@nixpkgs.nixlore.dev>
+References: <98768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98951#issuecomment-723676972
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98768#issuecomment-723960439
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @jonringer. @c0bw3b @pjones not responded yet. Do you think it's better to wait yet?
+@GrahamcOfBorg build linuxPackages-libre
