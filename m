@@ -1,17 +1,22 @@
-From: "leotaku" <leotaku@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: warning: unknown setting 'extra-sandbox-paths'
-Date: Mon, 09 Nov 2020 15:54:23 +0000
-Message-ID: <102632.c724101206@nixpkgs.nixlore.dev>
-In-Reply-To: <102632@nixpkgs.nixlore.dev>
-References: <102632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] [20.09] Staging next
+Date: Mon, 09 Nov 2020 16:01:10 +0000
+Message-ID: <102662.rc519924437@nixpkgs.nixlore.dev>
+In-Reply-To: <102662.rc519671234@nixpkgs.nixlore.dev>
+References: <102662@nixpkgs.nixlore.dev> <102662.rc519671234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102632#issuecomment-724101206
-X-GitHub-Login: leotaku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102662#discussion_r519924437
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kisik21 From what I understand, the changes from Nix master trickle down into the `nixUnstable` [package](https://github.com/NixOS/nixpkgs/commits/nixos-unstable/pkgs/tools/package-management/nix/default.nix) like any other upstream package would. As such, it seems hard to give any useful estimate.
+> diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+> @@ -332,5 +332,6 @@ stdenv.mkDerivation rec {
+>      ];
+>      platforms = platforms.linux;
+>      license = licenses.mpl20;
+> +    timeout = 28800; # eight hours
 
-Currently, a [PR](https://github.com/NixOS/nixpkgs/pull/102932) for upgrading `nixUnstable` seems to be blocked by incompatibilities with Hydra, so it might take a while.
+I don't think thunderbird can cause a mass rebuild in any case.  I'll try asking on the source of all this: https://github.com/NixOS/nixpkgs/pull/96767#issuecomment-724104413
