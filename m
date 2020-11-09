@@ -1,15 +1,24 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maxima: 5.42.2 -> 5.44.0
-Date: Mon, 09 Nov 2020 00:29:54 +0000
-Message-ID: <102861.merged.1604881794@nixpkgs.nixlore.dev>
-In-Reply-To: <102861@nixpkgs.nixlore.dev>
-References: <102861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.thinc: 7.4.1 -> 7.4.2
+Date: Mon, 09 Nov 2020 01:31:20 +0000
+Message-ID: <102998.c723704765@nixpkgs.nixlore.dev>
+In-Reply-To: <102998@nixpkgs.nixlore.dev>
+References: <102998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102861
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102998#issuecomment-723704765
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88de0d7354f174379119cc1663e9ccc4203a4e20.
+Result of `nixpkgs-review pr 102998` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- python37Packages.spacy
+- python37Packages.textacy
+- python37Packages.thinc
+- python38Packages.spacy
+- python38Packages.textacy
+- python38Packages.thinc
