@@ -1,17 +1,22 @@
-From: "cawilliamson" <cawilliamson@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wine (with mingw support)
-Date: Mon, 09 Nov 2020 08:34:41 +0000
-Message-ID: <103102.c723855736@nixpkgs.nixlore.dev>
-In-Reply-To: <103102@nixpkgs.nixlore.dev>
-References: <103102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vdirsyncer: deprecate vdirsyncerStable
+Date: Mon, 09 Nov 2020 08:36:35 +0000
+Message-ID: <103073.rc519632786@nixpkgs.nixlore.dev>
+In-Reply-To: <103073.rc519478676@nixpkgs.nixlore.dev>
+References: <103073@nixpkgs.nixlore.dev> <103073.rc519478676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103102#issuecomment-723855736
-X-GitHub-Login: cawilliamson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103073#discussion_r519632786
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MetaDark Thanks a lot for that - I also faced another problem which your linked code sorted - the "compiler cannot create executables" error - strictDeps looks to have solved it though. :+1: 
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -643,6 +643,7 @@ mapAliases ({
+>    v8_3_16_14 = throw "v8_3_16_14 was removed in 2019-11-01: no longer referenced by other packages";
+>    valadoc = throw "valadoc was deprecated on 2019-10-10: valadoc was merged into vala 0.38";
+>    vamp = { vampSDK = vamp-plugin-sdk; }; # added 2020-03-26
+> +  vdirsyncerStable  = vdirsyncer; # added 2020-11-08, see https://github.com/NixOS/nixpkgs/issues/103026#issuecomment-723428168
 
-@7c6f434c I can tell you - it uses the mingw compiler to compile "PE DLLs" (I believe this is in reference to Windows PE DLLs but could be wrong.) It then uses these in place of the normal fake builtin DLLs it uses. This enables a much more convincing Windows environment which some apps / games appear to need.
+How's this?
