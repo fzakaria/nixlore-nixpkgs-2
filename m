@@ -1,23 +1,17 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swaylock-effects: v1.6-1 -> v1.6-2
-Date: Mon, 09 Nov 2020 15:56:38 +0000
-Message-ID: <103112.rc519920983@nixpkgs.nixlore.dev>
-In-Reply-To: <103112.rc519749442@nixpkgs.nixlore.dev>
-References: <103112@nixpkgs.nixlore.dev> <103112.rc519749442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pleroma-otp: init at 2.2.2
+Date: Mon, 09 Nov 2020 15:57:59 +0000
+Message-ID: <103138.c724103521@nixpkgs.nixlore.dev>
+In-Reply-To: <103138@nixpkgs.nixlore.dev>
+References: <103138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103112#discussion_r519920983
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103138#issuecomment-724103521
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/lock-effects.nix b/pkgs/applications/window-managers/sway/lock-effects.nix
-> @@ -6,13 +6,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "swaylock-effects";
-> -  version = "v1.6-1";
-> +  version = "v1.6-2";
+Thanks for the feedback.
 
-Oh yeah, I should have seen this. Thanks
+Addressed and forced push.
