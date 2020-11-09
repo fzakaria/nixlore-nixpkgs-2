@@ -1,81 +1,85 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] treewide: generate pulseaudio pulseDir
-Date: Mon, 09 Nov 2020 18:38:54 +0000
-Message-ID: <103225.patch.0e4d0d95d03d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] hsphfpd: init at 2020-10-25
+Date: Mon, 09 Nov 2020 18:38:55 +0000
+Message-ID: <103225.patch.0f83b301aa78@nixpkgs.nixlore.dev>
 In-Reply-To: <103225@nixpkgs.nixlore.dev>
 References: <103225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103225/commits/0e4d0d95d03d581d4d94ec6a04f58293baaaa167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103225/commits/0f83b301aa78ced03010d11d84baf6a8805c495d
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/pulseaudio.nix                           | 2 +-
- pkgs/applications/audio/pulseaudio-modules-bt/default.nix     | 4 ++--
- .../audio/pulseaudio-modules-bt/fix-install-path.patch        | 2 +-
- pkgs/servers/pulseaudio/default.nix                           | 4 ++++
- 4 files changed, 8 insertions(+), 4 deletions(-)
+ pkgs/servers/pulseaudio/hsphfpd.nix | 46 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/servers/pulseaudio/hsphfpd.nix
 
-diff --git a/nixos/modules/config/pulseaudio.nix b/nixos/modules/config/pulseaudio.nix
-index 408d0a9c33f2..3939d6aa2d8a 100644
---- a/nixos/modules/config/pulseaudio.nix
-+++ b/nixos/modules/config/pulseaudio.nix
-@@ -259,7 +259,7 @@ in {
-           (drv: drv.override { pulseaudio = overriddenPackage; })
-           cfg.extraModules;
-         modulePaths = builtins.map
--          (drv: "${drv}/lib/pulse-${overriddenPackage.version}/modules")
-+          (drv: "${drv}/${overriddenPackage.pulseDir}/modules")
-           # User-provided extra modules take precedence
-           (overriddenModules ++ [ overriddenPackage ]);
-       in lib.concatStringsSep ":" modulePaths;
-diff --git a/pkgs/applications/audio/pulseaudio-modules-bt/default.nix b/pkgs/applications/audio/pulseaudio-modules-bt/default.nix
-index 556dd5f10619..7a1768d858c0 100644
---- a/pkgs/applications/audio/pulseaudio-modules-bt/default.nix
-+++ b/pkgs/applications/audio/pulseaudio-modules-bt/default.nix
-@@ -61,7 +61,7 @@ in stdenv.mkDerivation rec {
- 
-     # Pulseaudio version is detected with a -rebootstrapped suffix which build system assumptions
-     substituteInPlace config.h.in --replace PulseAudio_VERSION ${pulseaudio.version}
--    substituteInPlace CMakeLists.txt --replace '${"\${PulseAudio_VERSION}"}' ${pulseaudio.version}
-+    substituteInPlace CMakeLists.txt --replace '${"\${PULSE_DIR}"}' ${pulseaudio.pulseDir}
- 
-     # Fraunhofer recommends to enable afterburner but upstream has it set to false by default
-     substituteInPlace src/modules/bluetooth/a2dp/a2dp_aac.c \
-@@ -72,7 +72,7 @@ in stdenv.mkDerivation rec {
-     for so in $out/lib/pulse-${pulseaudio.version}/modules/*.so; do
-       orig_rpath=$(patchelf --print-rpath "$so")
-       patchelf \
--        --set-rpath "${ldacbt}/lib:${lib.getLib ffmpeg}/lib:$out/lib/pulse-${pulseaudio.version}/modules:$orig_rpath" \
-+        --set-rpath "${ldacbt}/lib:${lib.getLib ffmpeg}/lib:$out/${pulseaudio.pulseDir}/modules:$orig_rpath" \
-         "$so"
-     done
-   '';
-diff --git a/pkgs/applications/audio/pulseaudio-modules-bt/fix-install-path.patch b/pkgs/applications/audio/pulseaudio-modules-bt/fix-install-path.patch
-index 3c498fe8af1b..7cdb7de4dd13 100644
---- a/pkgs/applications/audio/pulseaudio-modules-bt/fix-install-path.patch
-+++ b/pkgs/applications/audio/pulseaudio-modules-bt/fix-install-path.patch
-@@ -8,4 +8,4 @@ index 8d20dbf..63fe7ba 100644
-          module-bluetooth-policy
- -        LIBRARY DESTINATION ${PulseAudio_modlibexecdir})
- -
--+        LIBRARY DESTINATION ${CMAKE_INSTALL_PREFIX}/lib/pulse-${PulseAudio_VERSION}/modules/)
-++        LIBRARY DESTINATION ${CMAKE_INSTALL_PREFIX}/${PULSE_DIR}/modules/)
-diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-index 513249cb7ad5..c9e2c3aa6e5e 100644
---- a/pkgs/servers/pulseaudio/default.nix
-+++ b/pkgs/servers/pulseaudio/default.nix
-@@ -124,6 +124,10 @@ stdenv.mkDerivation rec {
-      --prefix GIO_EXTRA_MODULES : "${lib.getLib dconf}/lib/gio/modules"
-   '';
- 
-+  passthru = {
-+    pulseDir = "lib/pulse-" + lib.versions.majorMinor version;
+diff --git a/pkgs/servers/pulseaudio/hsphfpd.nix b/pkgs/servers/pulseaudio/hsphfpd.nix
+new file mode 100644
+index 000000000000..8c1bea86aca1
+--- /dev/null
++++ b/pkgs/servers/pulseaudio/hsphfpd.nix
+@@ -0,0 +1,46 @@
++{ stdenv, fetchFromGitHub, makeWrapper, perlPackages }:
++
++let
++  perlLibs = with perlPackages; [ NetDBus XMLTwig XMLParser ];
++in
++stdenv.mkDerivation {
++  pname = "hsphfpd";
++  version = "2020-10-25";
++
++  src = fetchFromGitHub {
++    owner = "pali";
++    repo = "hsphfpd-prototype";
++    rev = "601bf8f7bf2da97257aa6f786ec4cbb69b0ecbc8";
++    sha256 = "06hh0xmp143334x8dg5nmp5727g38q2m5kqsvlrfia6vw2hcq0v0";
 +  };
 +
-   meta = {
-     description = "Sound server for POSIX and Win32 systems";
-     homepage    = "http://www.pulseaudio.org/";
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = [ perlPackages.perl ];
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/dbus-1/system.d
++    cp org.hsphfpd.conf $out/share/dbus-1/system.d
++
++    mkdir -p $out/bin
++    cp *.pl $out/bin
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    for f in $out/bin/*.pl; do
++      wrapProgram "$f" --set PERL5LIB "${perlPackages.makePerlPath perlLibs}"
++    done
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Bluetooth HSP/HFP daemon";
++    homepage = "https://github.com/pali/hsphfpd-prototype";
++    license = licenses.artistic1;
++    maintainers = with maintainers; [ gebner ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 679f69ea3e01..db9992d4b753 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16995,6 +16995,8 @@ in
+ 
+   # PulseAudio daemons
+ 
++  hsphfpd = callPackage ../servers/pulseaudio/hsphfpd.nix { };
++
+   pulseaudio-hsphfpd = callPackage ../servers/pulseaudio/pali.nix {
+     inherit (darwin.apple_sdk.frameworks) CoreServices AudioUnit Cocoa;
+   };
