@@ -1,8 +1,8 @@
 From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] darwin (Big Sur): tbd based stdenv
-Date: Mon, 09 Nov 2020 11:13:27 +0000
-Message-ID: <98541.closed.1604920407@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2020 11:13:33 +0000
+Message-ID: <98541.reopened.1604920413@nixpkgs.nixlore.dev>
 In-Reply-To: <98541@nixpkgs.nixlore.dev>
 References: <98541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
