@@ -1,17 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "evax" <evax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: download from mercurial repository to GitHub
-Date: Mon, 09 Nov 2020 05:48:11 +0000
-Message-ID: <102418.c723772572@nixpkgs.nixlore.dev>
-In-Reply-To: <102418@nixpkgs.nixlore.dev>
-References: <102418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vuescan: 9.7.35 -> 9.7.37
+Date: Mon, 09 Nov 2020 06:53:01 +0000
+Message-ID: <102343.c723802121@nixpkgs.nixlore.dev>
+In-Reply-To: <102343@nixpkgs.nixlore.dev>
+References: <102343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102418#issuecomment-723772572
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102343#issuecomment-723802121
+X-GitHub-Login: evax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
+9.7.37 is already out and this wasn't merged. I'll update this PR shortly. I'd appreciate some feedback on the caching point I'm making above.
