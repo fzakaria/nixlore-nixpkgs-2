@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] darwin (Big Sur): tbd based stdenv
-Date: Mon, 09 Nov 2020 11:44:08 +0000
-Message-ID: <98541.rc519747038@nixpkgs.nixlore.dev>
-In-Reply-To: <98541.patch.8946ff8d7131@nixpkgs.nixlore.dev>
-References: <98541@nixpkgs.nixlore.dev> <98541.patch.8946ff8d7131@nixpkgs.nixlore.dev>
+Date: Mon, 09 Nov 2020 11:45:56 +0000
+Message-ID: <98541.rc519748065@nixpkgs.nixlore.dev>
+In-Reply-To: <98541.rc519747038@nixpkgs.nixlore.dev>
+References: <98541@nixpkgs.nixlore.dev> <98541.rc519747038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98541#discussion_r519747038
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98541#discussion_r519748065
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    owner = "thefloweringash";
 > +    repo = "darwin-stubs";
 
-if this is directly to support nixpkgs it would probably be a good idea to transfer the repo here? And also have darwin maintainers access to it
+I would definitely like to do this. I included it in the "Prerequisites" section, which isn't quite panning out as I expected.
