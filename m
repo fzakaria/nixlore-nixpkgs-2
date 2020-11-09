@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcm: 202008 -> 202009
-Date: Mon, 09 Nov 2020 10:47:03 +0000
-Message-ID: <102680.c723932417@nixpkgs.nixlore.dev>
-In-Reply-To: <102680@nixpkgs.nixlore.dev>
-References: <102680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balsa: 2.5.9 -> 2.5.11 [20.03]
+Date: Mon, 09 Nov 2020 10:50:45 +0000
+Message-ID: <102866.r526133058@nixpkgs.nixlore.dev>
+In-Reply-To: <102866@nixpkgs.nixlore.dev>
+References: <102866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102680#issuecomment-723932417
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102866#pullrequestreview-526133058
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/282
+Changes look fine. I'd like to see the commit message reflect the motivation posted in the PR.
