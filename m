@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wine (with mingw support)
-Date: Mon, 09 Nov 2020 07:08:51 +0000
-Message-ID: <103102.c723809409@nixpkgs.nixlore.dev>
-In-Reply-To: <103102@nixpkgs.nixlore.dev>
-References: <103102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix GHC bootstrap in pkgsMusl and include patch for binutils/16177
+Date: Mon, 09 Nov 2020 07:09:00 +0000
+Message-ID: <103183.c723809484@nixpkgs.nixlore.dev>
+In-Reply-To: <103183@nixpkgs.nixlore.dev>
+References: <103183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103102#issuecomment-723809409
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103183#issuecomment-723809484
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure what it actually does, but maybe
+@ofborg build pkgsMusl.haskellPackages.hello
