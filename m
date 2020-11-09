@@ -1,40 +1,31 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "herrwiese" <herrwiese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allow passing a template config file to gitlab-runner register
-Date: Mon, 09 Nov 2020 22:22:23 +0000
-Message-ID: <103210.c724313699@nixpkgs.nixlore.dev>
-In-Reply-To: <103210@nixpkgs.nixlore.dev>
-References: <103210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [20.09] bpytop: 1.0.21 -> 1.0.47
+Date: Mon, 09 Nov 2020 22:22:27 +0000
+Message-ID: <103238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103210#issuecomment-724313699
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103238
+X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Some options cannot be passed to gitlab-runner service, for example, the autoscaling periods, replacing off-peak-time configuration for the machine executor.
+###### Motivation for this change
 
-Everything that you can do using `gitlab-runner register` can be configured via `registrationConfigFile` or `registrationFlags`.
+###### Things done
 
-> What do you think about adding an option to pass a template toml configuration file?
->
-> https://docs.gitlab.com/runner/register/#runners-configuration-template-file
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Using `registrationConfigFile` option:
-```
-services.gitlab-runner.services.<name>.registrationConfigFile = pkgs.writeText "gitlab-runner-registration" ''
-    TEMPLATE_CONFIG_FILE=${pkgs.writeText "template.toml" ''
-      <template here>
-    ''}
-  '';
-};
-```
-Using `registrationFlags` option:
-```
-services.gitlab-runner.services.<name>.registrationFlags = [
-  "--template-config" (pkgs.writeText "template.toml" ''
-    <template here>
-  '')
-];
-```
-Consult `gitlab-runner register --help` for more options.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103238
+base-commit: 96052f35023070072cd5ac0f17a97a2a2269d5b9
