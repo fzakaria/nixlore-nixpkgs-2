@@ -1,42 +1,29 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: moodle: phpfpm times out
-Date: Mon, 09 Nov 2020 07:58:03 +0000
-Message-ID: <103187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] macdylibbundler: Should propagate dependency on otool
+Date: Mon, 09 Nov 2020 07:58:37 +0000
+Message-ID: <103163.rc519613571@nixpkgs.nixlore.dev>
+In-Reply-To: <103163.rc519484116@nixpkgs.nixlore.dev>
+References: <103163@nixpkgs.nixlore.dev> <103163.rc519484116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103187
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103163#discussion_r519613571
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-moodle times out when using via httpd
+> diff --git a/pkgs/development/tools/misc/macdylibbundler/default.nix b/pkgs/development/tools/misc/macdylibbundler/default.nix
+> @@ -11,6 +11,9 @@ stdenv.mkDerivation {
+>      sha256 = "149p3dcnap4hs3nhq5rfvr3m70rrb5hbr5xkj1h0gsfp0d7gvxnj";
+>    };
+>  
+> +  # at run-time, macdylibbundler wants otool to be on the PATH
+> +  propagatedBuildInputs = [ cctools ];
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. enable and configure moodle (`services.moodle.enable`)
-2. use master from 2020-11-09
-3. try to access moodle via http
-4. php times out
+I guess, yes.
 
-**Expected behavior**
-moodle loads
-
-**Notify maintainers**
-@aanderse 
-
-**Metadata**
-already switch to older generation
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-  - services.moodle
+A more complex test is making sure you don’t have `otools` on your path yourself, and then running it some binary ((could it be itself, I guess), i.e.
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/103187
+dylibbundler -b -x $(which dylibbundler) -d /tmp/foo
+```
+and see if it complains about missing `otool` or if it successfully copied stuff to `/tmp/foo`.
