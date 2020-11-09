@@ -1,27 +1,17 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] darwin (Big Sur): tbd based stdenv
-Date: Mon, 09 Nov 2020 11:45:56 +0000
-Message-ID: <98541.rc519748065@nixpkgs.nixlore.dev>
-In-Reply-To: <98541.rc519747038@nixpkgs.nixlore.dev>
-References: <98541@nixpkgs.nixlore.dev> <98541.rc519747038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] junixsocket: 1.3 -> 2.3.4
+Date: Mon, 09 Nov 2020 16:05:28 +0000
+Message-ID: <98130.c724108268@nixpkgs.nixlore.dev>
+In-Reply-To: <98130@nixpkgs.nixlore.dev>
+References: <98130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98541#discussion_r519748065
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98130#issuecomment-724108268
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/darwin-stubs/default.nix b/pkgs/os-specific/darwin/darwin-stubs/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +
-> +stdenv.mkDerivation {
-> +  pname = "darwin-stubs";
-> +  version = "10.12";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "thefloweringash";
-> +    repo = "darwin-stubs";
+**Reminder: Please review!**
 
-I would definitely like to do this. I included it in the "Prerequisites" section, which isn't quite panning out as I expected.
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
