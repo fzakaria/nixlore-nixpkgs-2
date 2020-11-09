@@ -1,19 +1,33 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "guillaumecherel" <guillaumecherel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: Use --without-system-libnumbertext instead of --disable-libnumbertext
-Date: Mon, 09 Nov 2020 11:58:52 +0000
-Message-ID: <103185.c723969006@nixpkgs.nixlore.dev>
-In-Reply-To: <103185@nixpkgs.nixlore.dev>
-References: <103185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.kaggle: 1.5.6 -> 1.5.9
+Date: Mon, 09 Nov 2020 12:06:12 +0000
+Message-ID: <103204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103185#issuecomment-723969006
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103204
+X-GitHub-Login: guillaumecherel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->> It is generated indiscriminately from the hopefully-full list of downloads the build system knows about.
->
->libnumbertext was disabled, so now it would be downloaded as external. I was wondering, if I need to add it immediately, but maybe you will add it upon the next version increment.
+###### Motivation for this change
 
-It should be alredy there — unused downloads are still generated (and downloaded)
+Upgrade the kaggle command line API to its latest version.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103204
+base-commit: d04287f130365228569b95c49df068e3ad1aea3a
