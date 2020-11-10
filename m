@@ -1,33 +1,69 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] openshot-qt: enable on darwin
-Date: Tue, 10 Nov 2020 20:13:13 +0000
-Message-ID: <103339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libsForQt5.libopenshot-audio: enable on darwin
+Date: Tue, 10 Nov 2020 20:13:14 +0000
+Message-ID: <103339.patch.621f649bfb21@nixpkgs.nixlore.dev>
+In-Reply-To: <103339@nixpkgs.nixlore.dev>
+References: <103339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103339/commits/621f649bfb210146e3db5141f4040d93afa877d5
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Provide OpenShot on darwin
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103339
-base-commit: 14f2dc1daf1a1c79a8eac26114924081f980b18f
+ .../video/openshot-qt/libopenshot-audio.nix        | 14 +++++++++++---
+ pkgs/top-level/all-packages.nix                    |  4 +++-
+ 2 files changed, 14 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/video/openshot-qt/libopenshot-audio.nix b/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
+index d1a368b43ba2..b6bb87e66512 100644
+--- a/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
++++ b/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
+@@ -1,4 +1,7 @@
+-{ stdenv, fetchFromGitHub, pkgconfig, cmake, doxygen, alsaLib , libX11, libXft, libXrandr, libXinerama, libXext, libXcursor }:
++{ stdenv, fetchFromGitHub, pkgconfig, cmake, doxygen
++, alsaLib, libX11, libXft, libXrandr, libXinerama, libXext, libXcursor
++, zlib, AGL, Cocoa, Foundation
++}:
+ 
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+@@ -16,7 +19,12 @@ stdenv.mkDerivation rec {
+   [ pkgconfig cmake doxygen ];
+ 
+   buildInputs =
+-  [ alsaLib libX11 libXft libXrandr libXinerama libXext libXcursor ];
++    optionals stdenv.isLinux [ alsaLib ]
++    ++ (if stdenv.isDarwin then
++          [ zlib AGL Cocoa Foundation ]
++        else
++          [ libX11 libXft libXrandr libXinerama libXext libXcursor ])
++  ;
+ 
+   doCheck = false;
+ 
+@@ -30,6 +38,6 @@ stdenv.mkDerivation rec {
+     '';
+     license = with licenses; gpl3Plus;
+     maintainers = with maintainers; [ AndersonTorres ];
+-    platforms = with platforms; linux;
++    platforms = with platforms; unix;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a66fefcf4495..ea41ea9810af 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15355,7 +15355,9 @@ in
+ 
+     packagekit-qt = callPackage ../tools/package-management/packagekit/qt.nix { };
+ 
+-    libopenshot-audio = callPackage ../applications/video/openshot-qt/libopenshot-audio.nix { };
++    libopenshot-audio = callPackage ../applications/video/openshot-qt/libopenshot-audio.nix {
++      inherit (darwin.apple_sdk.frameworks) AGL Cocoa Foundation;
++    };
+ 
+     libqglviewer = callPackage ../development/libraries/libqglviewer {
+       inherit (darwin.apple_sdk.frameworks) AGL;
