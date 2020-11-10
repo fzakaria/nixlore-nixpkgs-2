@@ -1,19 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python: fix packages that use poetry as build backend to use poetry-core
-Date: Tue, 10 Nov 2020 16:50:39 +0000
-Message-ID: <103325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.09] bpytop: 1.0.21 -> 1.0.47
+Date: Tue, 10 Nov 2020 16:55:09 +0000
+Message-ID: <103238.c724830646@nixpkgs.nixlore.dev>
+In-Reply-To: <103238@nixpkgs.nixlore.dev>
+References: <103238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103325
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103238#issuecomment-724830646
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The build backend for Poetry was split out into a separate package, `poetry-core`. Unfortunately, most packages requiring it, still refer to `poetry.masonry.api` instead of the preferred `poetry.core.masonry.api`.
-
-Note these are upstream bugs
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/103325
+Thanks!
