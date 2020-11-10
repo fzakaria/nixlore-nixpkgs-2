@@ -1,38 +1,27 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thunderbird: 78.4.1 -> 78.4.2
-Date: Tue, 10 Nov 2020 11:32:34 +0000
-Message-ID: <103295.patch.bd03a75f6f59@nixpkgs.nixlore.dev>
-In-Reply-To: <103295@nixpkgs.nixlore.dev>
-References: <103295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glimpse: init at 0.2.0
+Date: Tue, 10 Nov 2020 11:33:03 +0000
+Message-ID: <103288.rc520494059@nixpkgs.nixlore.dev>
+In-Reply-To: <103288.rc520444566@nixpkgs.nixlore.dev>
+References: <103288@nixpkgs.nixlore.dev> <103288.rc520444566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103295/commits/bd03a75f6f59f76f0e72d71135eb95bde3ffb683
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103288#discussion_r520494059
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/graphics/glimpse/plugins/default.nix b/pkgs/applications/graphics/glimpse/plugins/default.nix
+> @@ -0,0 +1,260 @@
+> [...]
+> +      meta = with stdenv.lib; {
+> +        description = "GIMP plug-in to do the fourier transform";
+> +        homepage = "https://people.via.ecp.fr/~remi/soft/gimp/gimp_plugin_en.php3#fourier";
+> +        license = with licenses; [ gpl3Plus ];
+> +      };
+> +    };
+> +
+> +    focusblur = pluginDerivation rec {
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index dd339ef1c1a8..e92e89c7126c 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -70,13 +70,13 @@ assert waylandSupport -> gtk3Support == true;
- 
- stdenv.mkDerivation rec {
-   pname = "thunderbird";
--  version = "78.4.1";
-+  version = "78.4.2";
- 
-   src = fetchurl {
-     url =
-       "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
-     sha512 =
--      "2mbb139xdi69bnvvg7zabwbw181xnz7y154viynmkwyh4iww0hcsvr88q246gnif8a7jns3pi4qgqxgzflyl6mzpsvfdrbjs5hylanx";
-+      "1bd8z6fm2nky4p3qxc5jh9dca7v7g77i6kdn6p5dzzm4gyadqvk00bfa4nzglzi9nwwyld14r3ydjd6ms012yk07q4aqdsrf51b9k4y";
-   };
- 
-   nativeBuildInputs = [
+Makes sense. I removed `focusBlur`, `texturize` and `exposureBlend`.
