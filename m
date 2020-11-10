@@ -1,27 +1,31 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] siril: init at 0.99.6
-Date: Tue, 10 Nov 2020 22:06:41 +0000
-Message-ID: <103338.rc520904162@nixpkgs.nixlore.dev>
-In-Reply-To: <103338.patch.69741a7a483e@nixpkgs.nixlore.dev>
-References: <103338@nixpkgs.nixlore.dev> <103338.patch.69741a7a483e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codebraid: 0.5.0-unstable-2020-07-01 -> 0.5.0-unstable-2020-08-14
+Date: Tue, 10 Nov 2020 22:15:23 +0000
+Message-ID: <103353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103338#discussion_r520904162
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103353
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/astronomy/siril/default.nix b/pkgs/applications/science/astronomy/siril/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +    sha256 = "0prfj6lkzn959gz649hl1kbzpkn509zk3c2x6lrp6kpdssgb3nzy";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  nativeBuildInputs = [ meson ninja git pkg-config cmake ];
-> +  buildInputs = [
-> +    gtk3
-> +    wrapGAppsHook
+###### Motivation for this change
 
-this is a nativeBuildInput
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103353
+base-commit: cdbc633771ff46d4d985272aaeb5334342becaf2
