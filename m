@@ -1,34 +1,27 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Initial support for OpenRISC 1000
-Date: Tue, 10 Nov 2020 03:00:15 +0000
-Message-ID: <93368.c724418134@nixpkgs.nixlore.dev>
-In-Reply-To: <93368@nixpkgs.nixlore.dev>
-References: <93368@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2020 13:35:34 +0000
+Message-ID: <93368.rc520565329@nixpkgs.nixlore.dev>
+In-Reply-To: <93368.patch.ebd89f6de189@nixpkgs.nixlore.dev>
+References: <93368@nixpkgs.nixlore.dev> <93368.patch.ebd89f6de189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93368#issuecomment-724418134
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93368#discussion_r520565329
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh hi!
+> diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+> @@ -33,59 +37,80 @@ let
+> [...]
+> -    ./0001-x86-Properly-merge-GNU_PROPERTY_X86_ISA_1_USED.patch
+> -    ./0001-x86-Properly-add-X86_ISA_1_NEEDED-property.patch
+> -  ] ++ lib.optional stdenv.targetPlatform.isiOS ./support-ios.patch;
+> +    ./patches/2.31/0001-x86-Add-a-GNU_PROPERTY_X86_ISA_1_USED-note-if-needed.patch
+> +    ./patches/2.31/0001-x86-Properly-merge-GNU_PROPERTY_X86_ISA_1_USED.patch
+> +    ./patches/2.31/0001-x86-Properly-add-X86_ISA_1_NEEDED-property.patch
+> +  ]
+> +  ++ lib.optional stdenv.targetPlatform.isiOS ./support-ios.patch
 
-This update is using parts of #89793, namely the changes needed to build binutils 2.34.
-
-The changes *I think* end up not being a no-op. I'm not positive as to why yet.
-
-Though before delving into that, if it even matters, I'd like people's opinion on the current implementation.
-
-* * *
-
-Here it is successfully building GNU Hello:
-
-```
- ~/tmp/nixpkgs/nixos-unstable $ nix-build -A pkgsCross.or1k.hello
-...
- ~/tmp/nixpkgs/nixos-unstable $ file result/bin/hello 
-result/bin/hello: ELF 32-bit MSB executable, OpenRISC, version 1 (SYSV), statically linked, not stripped
-```
-
-I guess that could mean, @noneucat, that we can move forward into making a crust derivation. As time permits :).
+was this one not moved?
