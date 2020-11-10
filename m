@@ -1,15 +1,17 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fontconfig 2.13 without recent patches makes parts of Emacs unusable
-Date: Mon, 09 Nov 2020 23:05:28 +0000
-Message-ID: <101813.c724333195@nixpkgs.nixlore.dev>
-In-Reply-To: <101813@nixpkgs.nixlore.dev>
-References: <101813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: add sinks, sources and transforms as nixpkgs default features
+Date: Tue, 10 Nov 2020 05:52:09 +0000
+Message-ID: <101778.r526872032@nixpkgs.nixlore.dev>
+In-Reply-To: <101778@nixpkgs.nixlore.dev>
+References: <101778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101813#issuecomment-724333195
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101778#pullrequestreview-526872032
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any movement on this?
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
