@@ -1,27 +1,38 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] copilot-cli: init at 0.6.0
-Date: Tue, 10 Nov 2020 17:54:57 +0000
-Message-ID: <103255.rc520758517@nixpkgs.nixlore.dev>
-In-Reply-To: <103255.patch.e585c96ee548@nixpkgs.nixlore.dev>
-References: <103255@nixpkgs.nixlore.dev> <103255.patch.e585c96ee548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.tokenizers: 0.9.2 -> 0.9.4
+Date: Tue, 10 Nov 2020 18:02:16 +0000
+Message-ID: <103328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103255#discussion_r520758517
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103328
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/copilot-cli/default.nix b/pkgs/tools/admin/copilot-cli/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  vendorSha256 = "1px4z747bnv1igxq6y4hvnfnn9y3r6hnb0q2sfk21mg8w0aj249c";
-> +
-> +  doCheck = true;
-> +
-> +  subPackages = [ "cmd/copilot" ];
-> +
-> +  buildFlagsArray = [
-> +    "-ldflags=-s -w -X github.com/aws/copilot-cli/internal/pkg/version.Version=${src.rev} -X github.com/aws/copilot-cli/internal/pkg/cli.binaryS3BucketPath=https://ecs-cli-v2-release.s3.amazonaws.com"
+###### Motivation for this change
 
-I'm worried about this binaryS3BucketPath, if it's changed upstream we may not notice that in a regular update. Can you try to make this work using make instead? See https://github.com/NixOS/nixpkgs/pull/103037 for inspiration on how to do that.
+python3Packages.tokenizers: 0.9.2 -> 0.9.4
+
+Changelog:
+
+https://github.com/huggingface/tokenizers/releases/tag/python-v0.9.3
+https://github.com/huggingface/tokenizers/releases/tag/python-v0.9.4
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103328
+base-commit: 30e4ed063bd87389b5d8e7376a6f7dca723b5640
