@@ -1,15 +1,22 @@
-From: "zyansheep" <zyansheep@users.noreply.github.com>
+From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.django-q: 1.3.3 -> 1.3.4
-Date: Tue, 10 Nov 2020 18:12:58 +0000
-Message-ID: <103326.r527476192@nixpkgs.nixlore.dev>
-In-Reply-To: <103326@nixpkgs.nixlore.dev>
-References: <103326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] LAStools: init at 201003
+Date: Tue, 10 Nov 2020 18:14:41 +0000
+Message-ID: <103253.c724876849@nixpkgs.nixlore.dev>
+In-Reply-To: <103253@nixpkgs.nixlore.dev>
+References: <103253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103326#pullrequestreview-527476192
-X-GitHub-Login: zyansheep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103253#issuecomment-724876849
+X-GitHub-Login: StephenWithPH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-review pr 103326` builds, django-q is found by python3 but I have no idea how to test it.
+@sikmir ...
+
+> Is it different tools than provided by [libLAS](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/libLAS/default.nix)?
+
+Yes... for several reasons that I can tell.
+
+* libLAS [points](https://liblas.org/faq.html#what-is-liblas-s-development-status) towards LAStools
+* LAStools [seems to be](https://github.com/LASzip/LASzip/issues/46) the place to get command-line tools like LASzip.
