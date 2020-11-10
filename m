@@ -1,22 +1,40 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vdirsyncer: deprecate vdirsyncerStable
-Date: Tue, 10 Nov 2020 00:29:43 +0000
-Message-ID: <103073.rc520208077@nixpkgs.nixlore.dev>
-In-Reply-To: <103073.rc519478676@nixpkgs.nixlore.dev>
-References: <103073@nixpkgs.nixlore.dev> <103073.rc519478676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libunwind: Add devman output
+Date: Tue, 10 Nov 2020 00:41:20 +0000
+Message-ID: <103250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103073#discussion_r520208077
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103250
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -643,6 +643,7 @@ mapAliases ({
->    v8_3_16_14 = throw "v8_3_16_14 was removed in 2019-11-01: no longer referenced by other packages";
->    valadoc = throw "valadoc was deprecated on 2019-10-10: valadoc was merged into vala 0.38";
->    vamp = { vampSDK = vamp-plugin-sdk; }; # added 2020-03-26
-> +  vdirsyncerStable  = vdirsyncer; # added 2020-11-08, see https://github.com/NixOS/nixpkgs/issues/103026#issuecomment-723428168
+Installing the man pages is a bit more tricky. The configure script
+completely disables the documentation unless latex2man is found.
+However, just installing the man pages can be done without latex2man,
+because the man pages are pre-built in the source tarball. Therefore
+we pass ${coreutils}/bin/true as latex2man, which allows to install
+the pre-build man pages without depending on full texlive.
 
-OK, done.
+###### Motivation for this change
+
+It's useful to have the documentation matching the installed package.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after) => No change
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103250
+base-commit: 0b2ca377b16bde31fac432ef4ce457b01498464b
