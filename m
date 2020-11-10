@@ -1,17 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "lvm2-activation-generator: lvmconfig failed" displayed during boot etc.
-Date: Tue, 10 Nov 2020 10:04:28 +0000
-Message-ID: <103188.c724599782@nixpkgs.nixlore.dev>
-In-Reply-To: <103188@nixpkgs.nixlore.dev>
-References: <103188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krusader: added qtbase in mkDerivation
+Date: Tue, 10 Nov 2020 10:12:57 +0000
+Message-ID: <103094.c724604601@nixpkgs.nixlore.dev>
+In-Reply-To: <103094@nixpkgs.nixlore.dev>
+References: <103094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103188#issuecomment-724599782
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103094#issuecomment-724604601
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I got this error when running `reboot` in the console. It just froze, didn't reboot. Hitting enter put me back into the shell. Doing shutdown -h now worked. Very strange ..
+> Could you please rename the commit and PR with the package name as a prefix please
 
-I strongly suspect that your freeze was not caused by this warning message.
+@flozy the request is to do this for most importantly the commit message as well.
