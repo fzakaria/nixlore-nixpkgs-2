@@ -1,16 +1,17 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Document conventions around adding new maintainers
-Date: Mon, 09 Nov 2020 16:28:03 +0000
-Message-ID: <96666.c724122387@nixpkgs.nixlore.dev>
-In-Reply-To: <96666@nixpkgs.nixlore.dev>
-References: <96666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: init at 1.1.0
+Date: Tue, 10 Nov 2020 03:18:05 +0000
+Message-ID: <96685.c724423116@nixpkgs.nixlore.dev>
+In-Reply-To: <96685@nixpkgs.nixlore.dev>
+References: <96685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96666#issuecomment-724122387
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96685#issuecomment-724423116
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I've got a working derivation. Next I'll clean it up for submission to Nixpkgs
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+https://gist.github.com/aaronjanse/1783a6197d28e0aeda0d9f402175daf6
