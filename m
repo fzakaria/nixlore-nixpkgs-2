@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Tue, 10 Nov 2020 09:15:50 +0000
-Message-ID: <102739.merged.1604999750@nixpkgs.nixlore.dev>
-In-Reply-To: <102739@nixpkgs.nixlore.dev>
-References: <102739@nixpkgs.nixlore.dev>
+Subject: Re: KDE applications icon missing and theme broken
+Date: Tue, 10 Nov 2020 10:17:06 +0000
+Message-ID: <103016.c724606806@nixpkgs.nixlore.dev>
+In-Reply-To: <103016@nixpkgs.nixlore.dev>
+References: <103016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102739
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103016#issuecomment-724606806
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e7fae8eae52f9260d2e251d3346f4d36c0b3116.
+I think you are missing the icons packages (such as `breeze-icons`) that you enable via qt5ct. There are many such icons packages, e.g:
+
+```
+nix search icons
+```
