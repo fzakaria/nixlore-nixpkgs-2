@@ -1,21 +1,35 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell: Add hoogle option to developPackage
-Date: Tue, 10 Nov 2020 14:53:40 +0000
-Message-ID: <103061.r527274011@nixpkgs.nixlore.dev>
-In-Reply-To: <103061@nixpkgs.nixlore.dev>
-References: <103061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] bisoncpp: init
+Date: Tue, 10 Nov 2020 14:55:55 +0000
+Message-ID: <103316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103061#pullrequestreview-527274011
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103316
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-I left a few comments.
+bisonc++ needed
 
-Also, it would be nice if you wrote some documentation for end users who want to use Hoogle.  Could you add a sentence or two for what an end user would be able to do by enabling the `withHoogle` option?  I'm guessing the idea is that they now get a `hoogle` in their path with a database of all dependencies?
+(will self-merge if all the tests pass)
 
-It'd also be nice to have a test for `developPackage` (similar to the test for `shellFor`), but that's more of a wish-list type thing.  Not having a test shouldn't block this from being merged in.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103316
+base-commit: f9121be82e0a0cc6a6cf9140e86f889da7c6c9a4
