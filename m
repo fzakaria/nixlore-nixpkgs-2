@@ -1,31 +1,64 @@
-From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
+From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] LAStools: init at 201003
-Date: Tue, 10 Nov 2020 18:29:30 +0000
-Message-ID: <103253.rc520779040@nixpkgs.nixlore.dev>
-In-Reply-To: <103253.rc520416031@nixpkgs.nixlore.dev>
-References: <103253@nixpkgs.nixlore.dev> <103253.rc520416031@nixpkgs.nixlore.dev>
+Subject: unixtools.logger fails on MacOS
+Date: Tue, 10 Nov 2020 18:38:37 +0000
+Message-ID: <103330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103253#discussion_r520779040
-X-GitHub-Login: StephenWithPH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103330
+X-GitHub-Login: jeff-hykin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/LAStools/default.nix b/pkgs/development/libraries/LAStools/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  version = "201003";
-> +  name = "LAStools-${version}";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "LAStools";
-> +    repo = "LAStools";
-> +    rev = "635b76b42cc4912762da31b92f875df5310e1714";
+**Describe the bug**
+![Screen Shot 2020-11-10 at 12 16 01 PM](https://user-images.githubusercontent.com/17692058/98714477-8de5c900-234e-11eb-995f-c0969443e0e8.png)
+Fails without `--pure` as well
 
-No.
+**To Reproduce**
+See above
 
-![Screenshot from 2020-11-10 10-24-36](https://user-images.githubusercontent.com/2990492/98715530-25432000-233f-11eb-9556-f795c9e84120.png)
+**Expected behavior**
+No build error (or build error saying not available on MacOS)
 
-But the project seems to communicate releases by date: https://lastools.github.io/download/CHANGES.txt
+**Screenshots**
+See above
+
+**Additional context**
+There is a system logger on the path, but nix-shell obviously looses access with `--pure`
+```
+➜ which logger   
+/usr/bin/logger
+```
+ `unixtools.wall` and `unixtools.logger`  are the only two packages in `unixtools` without a darwin version (they probably both fail in the same way)
+
+"Cannot find command logger" (<- making this issue easier for others to find)
+
+**Notify maintainers**
+
+No maintainers ( @vcunat ), Patrick Hilhorst <git@hilhorst.be> was last git-blame but I'm not sure what his github username is or if he has one.
+
+**Metadata**
+```
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 16.7.0, macOS 10.12.6`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(jeffhykin): `""`
+ - channels(root): `"nixpkgs-21.03pre246624.cfed29bfcb2"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+Maintainer information:
+```yaml
+attribute:
+- nixpkg.logger
+- nixpkg.unixtools.logger
+# probably also
+- nixpkg.unixtools.wall
+
+module:
+# none
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/103330
