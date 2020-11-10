@@ -1,17 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox stutters when not set as default browser
-Date: Tue, 10 Nov 2020 00:52:03 +0000
-Message-ID: <94502.c724376965@nixpkgs.nixlore.dev>
-In-Reply-To: <94502@nixpkgs.nixlore.dev>
-References: <94502@nixpkgs.nixlore.dev>
+Subject: Re: Applications linked against fontconfig 2.12 do not see fonts on nixos-unstable
+Date: Tue, 10 Nov 2020 09:55:28 +0000
+Message-ID: <94073.c724594335@nixpkgs.nixlore.dev>
+In-Reply-To: <94073@nixpkgs.nixlore.dev>
+References: <94073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94502#issuecomment-724376965
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94073#issuecomment-724594335
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, good that you specified the wayland session. I wonder what session @vorot93 was using.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Anyways, I will try to reproduce this with those versions.
+https://discourse.nixos.org/t/thunderbird-crash-after-upgrade-to-20-09/9915/4
