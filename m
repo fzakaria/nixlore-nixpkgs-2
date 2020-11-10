@@ -1,17 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: extend zpool scripts with :$PATH, remove sudo
-Date: Tue, 10 Nov 2020 14:57:18 +0000
-Message-ID: <103307.r527287712@nixpkgs.nixlore.dev>
-In-Reply-To: <103307@nixpkgs.nixlore.dev>
-References: <103307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] zfs: extend zpool scripts with :$PATH, remove sudo
+Date: Tue, 10 Nov 2020 15:08:01 +0000
+Message-ID: <103313.r527298847@nixpkgs.nixlore.dev>
+In-Reply-To: <103313@nixpkgs.nixlore.dev>
+References: <103313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103307#pullrequestreview-527287712
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103313#pullrequestreview-527298847
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Harmless bugfix
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
