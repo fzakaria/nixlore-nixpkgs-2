@@ -1,123 +1,69 @@
 From: "James Earl Douglas" <james@earldouglas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] Rename Archi dir to archi
-Date: Tue, 10 Nov 2020 22:28:59 +0000
-Message-ID: <103355.patch.71866d5393e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] Patch dependencies
+Date: Tue, 10 Nov 2020 22:29:00 +0000
+Message-ID: <103355.patch.6525d5ba7583@nixpkgs.nixlore.dev>
 In-Reply-To: <103355@nixpkgs.nixlore.dev>
 References: <103355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103355/commits/71866d5393e2207d475fc91d1615e0cf9ad73670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103355/commits/6525d5ba758383bb93f14bc836ef818fe1350699
 X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/Archi/default.nix | 45 -------------------------------
- pkgs/tools/misc/archi/default.nix | 45 +++++++++++++++++++++++++++++++
- 2 files changed, 45 insertions(+), 45 deletions(-)
- delete mode 100644 pkgs/tools/misc/Archi/default.nix
- create mode 100644 pkgs/tools/misc/archi/default.nix
+This gets us a little closer, but we're not correctly including/patching
+dependencies:
 
-diff --git a/pkgs/tools/misc/Archi/default.nix b/pkgs/tools/misc/Archi/default.nix
-deleted file mode 100644
-index 051661f96fef..000000000000
---- a/pkgs/tools/misc/Archi/default.nix
-+++ /dev/null
-@@ -1,45 +0,0 @@
--{ stdenv, fetchurl, fetchzip }:
--
--stdenv.mkDerivation rec {
--
--  pname = "Archi";
--  version = "4.7.1";
--
--  src =
--    if stdenv.hostPlatform.system == "x86_64-linux" then
--      fetchurl {
--        url = "https://www.archimatetool.com/downloads/archi/Archi-Linux64-${version}.tgz";
--        sha256 = "0sd57cfnh5q2p17sd86c8wgmqyipg29rz6iaa5brq8mwn8ps2fdw";
--      }
--    else if stdenv.hostPlatform.system == "x86_64-darwin" then
--      fetchzip {
--        url = "https://www.archimatetool.com/downloads/archi/Archi-Mac-${version}.zip";
--        sha256 = "1h05lal5jnjwm30dbqvd6gisgrmf1an8xf34f01gs9pwqvqfvmxc";
--      }
--    else
--      throw "Unsupported system";
--
--  installPhase =
--    if stdenv.hostPlatform.system == "x86_64-linux" then
--      ''
--        install -Dm755 Archi $out/bin/Archi
--        rm Archi
--      ''
--    else
--      ''
--        mkdir -p "$out/Applications"
--        mv Archi.app "$out/Applications/"
--      '';
--
--  meta = with stdenv.lib; {
--    description = "ArchiMate modelling toolkit";
--    longDescription = ''
--      Archi is an open source modelling toolkit to create ArchiMate
--      models and sketches.
--    '';
--    homepage = "https://www.archimatetool.com/";
--    license = licenses.mit;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ earldouglas SuperSandro2000 ];
--  };
--}
+```
+java.lang.UnsatisfiedLinkError: Could not load SWT library. Reasons:
+        no swt-pi4-gtk-4932r18 in java.library.path
+        no swt-pi4-gtk in java.library.path
+        Can't load library: /home/james/.swt/lib/linux/x86_64/libswt-pi4-gtk-4932r18.so
+        Can't load library: /home/james/.swt/lib/linux/x86_64/libswt-pi4-gtk.so
+```
+---
+ pkgs/tools/misc/archi/default.nix | 23 +++++++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
+
 diff --git a/pkgs/tools/misc/archi/default.nix b/pkgs/tools/misc/archi/default.nix
-new file mode 100644
-index 000000000000..051661f96fef
---- /dev/null
+index 051661f96fef..fbfb48174c1a 100644
+--- a/pkgs/tools/misc/archi/default.nix
 +++ b/pkgs/tools/misc/archi/default.nix
-@@ -0,0 +1,45 @@
-+{ stdenv, fetchurl, fetchzip }:
+@@ -1,4 +1,9 @@
+-{ stdenv, fetchurl, fetchzip }:
++{ stdenv
++, fetchurl
++, fetchzip
++, autoPatchelfHook
++, libsecret
++}:
+ 
+ stdenv.mkDerivation rec {
+ 
+@@ -19,10 +24,24 @@ stdenv.mkDerivation rec {
+     else
+       throw "Unsupported system";
+ 
++  buildInputs = [
++    libsecret
++  ];
 +
-+stdenv.mkDerivation rec {
++  nativeBuildInputs = [
++    autoPatchelfHook
++  ];
 +
-+  pname = "Archi";
-+  version = "4.7.1";
+   installPhase =
+     if stdenv.hostPlatform.system == "x86_64-linux" then
+       ''
+-        install -Dm755 Archi $out/bin/Archi
++        for i in configuration features p2 plugins Archi.ini Archi
++        do
++          mkdir -p $out/bin
++          cp -rf $i $out/bin/
++        done
 +
-+  src =
-+    if stdenv.hostPlatform.system == "x86_64-linux" then
-+      fetchurl {
-+        url = "https://www.archimatetool.com/downloads/archi/Archi-Linux64-${version}.tgz";
-+        sha256 = "0sd57cfnh5q2p17sd86c8wgmqyipg29rz6iaa5brq8mwn8ps2fdw";
-+      }
-+    else if stdenv.hostPlatform.system == "x86_64-darwin" then
-+      fetchzip {
-+        url = "https://www.archimatetool.com/downloads/archi/Archi-Mac-${version}.zip";
-+        sha256 = "1h05lal5jnjwm30dbqvd6gisgrmf1an8xf34f01gs9pwqvqfvmxc";
-+      }
-+    else
-+      throw "Unsupported system";
-+
-+  installPhase =
-+    if stdenv.hostPlatform.system == "x86_64-linux" then
-+      ''
-+        install -Dm755 Archi $out/bin/Archi
-+        rm Archi
-+      ''
-+    else
-+      ''
-+        mkdir -p "$out/Applications"
-+        mv Archi.app "$out/Applications/"
-+      '';
-+
-+  meta = with stdenv.lib; {
-+    description = "ArchiMate modelling toolkit";
-+    longDescription = ''
-+      Archi is an open source modelling toolkit to create ArchiMate
-+      models and sketches.
-+    '';
-+    homepage = "https://www.archimatetool.com/";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ earldouglas SuperSandro2000 ];
-+  };
-+}
++        install -D -m755 Archi $out/bin/Archi
+         rm Archi
+       ''
+     else
