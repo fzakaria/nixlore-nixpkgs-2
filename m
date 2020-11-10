@@ -1,27 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glimpse: init at 0.2.0
-Date: Tue, 10 Nov 2020 22:38:00 +0000
-Message-ID: <103288.rc520918927@nixpkgs.nixlore.dev>
-In-Reply-To: <103288.rc520887865@nixpkgs.nixlore.dev>
-References: <103288@nixpkgs.nixlore.dev> <103288.rc520887865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 78.4.1 -> 78.4.2 [Critical security fix]
+Date: Tue, 10 Nov 2020 22:39:34 +0000
+Message-ID: <103295.r527665638@nixpkgs.nixlore.dev>
+In-Reply-To: <103295@nixpkgs.nixlore.dev>
+References: <103295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103288#discussion_r520918927
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103295#pullrequestreview-527665638
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/glimpse/default.nix b/pkgs/applications/graphics/glimpse/default.nix
-> @@ -0,0 +1,197 @@
-> [...]
-> +    python
-> +    libexif
-> +    xorg.libXpm
-> +    glib-networking
-> +    libmypaint
-> +    mypaint-brushes1
-> +    libxslt
-> +    libtool
+Approved.
 
-Done
+Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
