@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.cairosvg: 2.4.2 -> 2.5.0
-Date: Tue, 10 Nov 2020 22:52:08 +0000
-Message-ID: <103306.r527672384@nixpkgs.nixlore.dev>
-In-Reply-To: <103306@nixpkgs.nixlore.dev>
-References: <103306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.dropbox: 10.7.0 -> 10.8.0
+Date: Tue, 10 Nov 2020 22:52:40 +0000
+Message-ID: <103302.r527672681@nixpkgs.nixlore.dev>
+In-Reply-To: <103302@nixpkgs.nixlore.dev>
+References: <103302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103306#pullrequestreview-527672384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103302#pullrequestreview-527672681
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,20 +16,14 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 103306 [1](https://github.com/Mic92/nixpkgs-review)  2 packages marked as broken and skipped:
+Result of nixpkgs-review pr 103302 [1](https://github.com/Mic92/nixpkgs-review)  7 packages built:
 
-- python37Packages.qasm2image
-- python38Packages.qasm2image    10 packages built:
-
-- mirage-im
-- python37Packages.cairosvg
-- python37Packages.pygal
-- python37Packages.weasyprint
-- python37Packages.xml2rfc
-- python38Packages.cairosvg
-- python38Packages.pygal
-- python38Packages.weasyprint
-- xml2rfc (python38Packages.xml2rfc)
-- sourcehut.metasrht
+- gitAndTools.git-annex-remote-dbx
+- maestral (python38Packages.maestral)
+- maestral-gui
+- python27Packages.dropbox
+- python37Packages.dropbox
+- python37Packages.maestral
+- python38Packages.dropbox
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
