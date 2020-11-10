@@ -1,45 +1,57 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-review" <nixpkgs-review@example.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maestral-gui: 1.2.1 -> 1.2.2
-Date: Tue, 10 Nov 2020 17:35:23 +0000
-Message-ID: <103327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.maestral: 1.2.1 -> 1.2.2
+Date: Tue, 10 Nov 2020 17:35:24 +0000
+Message-ID: <103327.patch.2ec4b7a0f67f@nixpkgs.nixlore.dev>
+In-Reply-To: <103327@nixpkgs.nixlore.dev>
+References: <103327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103327/commits/2ec4b7a0f67f6d76183e6cc6c8cf9ba740bd894f
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream update.
-
-###### Things done
-
-```
-$ nix-shell -p nixpkgs-review --run "nixpkgs-review wip"
-[...]
-4 package updated:
-maestral (1.2.1 → 1.2.2) maestral-qt (1.2.1 → 1.2.2) python3.7-maestral (1.2.1 → 1.2.2) python3.8-maestral (1.2.1 → 1.2.2)
-[...]
-3 package built:
-maestral maestral-gui python37Packages.maestral
-```
-
-I'm not sure why it doesn't do the python38Python variant?
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103327
-base-commit: 595cdb413fad302d39cbd26a407a9a96c12ebe63
+ pkgs/development/python-modules/maestral/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/maestral/default.nix b/pkgs/development/python-modules/maestral/default.nix
+index 125270ef1230..874bd3ba5bce 100644
+--- a/pkgs/development/python-modules/maestral/default.nix
++++ b/pkgs/development/python-modules/maestral/default.nix
+@@ -4,19 +4,21 @@
+ , pythonOlder
+ , python
+ , alembic, bugsnag, click, dropbox, fasteners, keyring, keyrings-alt, packaging, pathspec, Pyro5, requests, setuptools, sdnotify, sqlalchemy, watchdog
++, importlib-metadata
++, importlib-resources
+ , dbus-next
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "maestral";
+-  version = "1.2.1";
++  version = "1.2.2";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "SamSchott";
+     repo = "maestral";
+     rev = "v${version}";
+-    sha256 = "sha256-kh3FYBSVOU4ywrYl6ONEIbLbkSuZmexNJC9dB+JtUjM=";
++    sha256 = "sha256-dwSMWjmLcBoBMdpv7OS3Cry2VmCU6Iw+Q7HfBnDT5Vo=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -35,6 +37,10 @@ buildPythonPackage rec {
+     sdnotify
+     sqlalchemy
+     watchdog
++  ] ++ stdenv.lib.optionals (pythonOlder "3.8") [
++    importlib-metadata
++  ] ++ stdenv.lib.optionals (pythonOlder "3.9") [
++    importlib-resources
+   ] ++ stdenv.lib.optionals stdenv.isLinux [
+     dbus-next
+   ];
