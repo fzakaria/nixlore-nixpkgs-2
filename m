@@ -1,27 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jamal" <jamal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: 6.6.0 -> 6.8.0
-Date: Tue, 10 Nov 2020 16:15:33 +0000
-Message-ID: <103309.rc520688316@nixpkgs.nixlore.dev>
-In-Reply-To: <103309.patch.87a292adbd1c@nixpkgs.nixlore.dev>
-References: <103309@nixpkgs.nixlore.dev> <103309.patch.87a292adbd1c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gp-saml-gui: init at c557c32
+Date: Tue, 10 Nov 2020 16:15:43 +0000
+Message-ID: <103244.rc520688431@nixpkgs.nixlore.dev>
+In-Reply-To: <103244.rc520417729@nixpkgs.nixlore.dev>
+References: <103244@nixpkgs.nixlore.dev> <103244.rc520417729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103309#discussion_r520688316
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103244#discussion_r520688431
+X-GitHub-Login: jamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
-> @@ -66,45 +66,46 @@ in stdenv.mkDerivation rec {
-> [...]
-> -    "--with-polkit"
-> +  mesonFlags = let
-> +    opt = option: enable: "-D${option}=${if enable then "enabled" else "disabled"}";
-> +  in [
-> +    "-Dauto_features=disabled"
-> +    "-Drunstatedir=/run"
-> +    "-Dlocalstatedir=/var"
-> +    "-Dsysconfdir=/var/lib"
+> diff --git a/pkgs/tools/networking/gp-saml-gui/default.nix b/pkgs/tools/networking/gp-saml-gui/default.nix
+> @@ -0,0 +1,27 @@
+> +{ lib, python3Packages, fetchFromGitHub, gtk3, gobject-introspection, webkitgtk,
+> +  wrapGAppsHook, glib-networking }:
+> +
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "gp-saml-gui";
+> +  version = "c557c32ce9429fec2d7054f63195b30b97cba47d";
 
-This is weird, `--sysconfdir` should typically be `/etc`. Also note that you might need a patch like [this one](https://github.com/NixOS/nixpkgs/blob/fd950b9fc7bc97f38b5583bd08e3840834ea6712/pkgs/os-specific/linux/firmware/fwupd/add-option-for-installation-sysconfdir.patch) since ninja does not allow configuring variables at installation time.
+Ah, thanks! I wasn't sure how to version this since the author doesn't do versioned releases. Updated.
