@@ -1,27 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coconut: init at 1.4.3
-Date: Tue, 10 Nov 2020 07:16:23 +0000
-Message-ID: <102675.r526913920@nixpkgs.nixlore.dev>
-In-Reply-To: <102675@nixpkgs.nixlore.dev>
-References: <102675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tzdata: revert to fat format
+Date: Tue, 10 Nov 2020 07:33:13 +0000
+Message-ID: <102946.c724520111@nixpkgs.nixlore.dev>
+In-Reply-To: <102946@nixpkgs.nixlore.dev>
+References: <102946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102675#pullrequestreview-526913920
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102946#issuecomment-724520111
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> `configuration.nix` workaround for those who don’t want to wait for their entire system to rebuild:
+> 
+> ```nix
+> {
+>   environment.etc.zoneinfo.source = lib.mkForce "${
+>       pkgs.tzdata.overrideAttrs (old: {
+>         makeFlags = old.makeFlags
+>           ++ [ ''CFLAGS+=-DZIC_BLOAT_DEFAULT=\"fat\"'' ];
+>       })
+>     }/share/zoneinfo";
+> }
+> ```
 
-LGTM
-
-Result of nixpkgs-review pr 102675 [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
-
-- coconut (python38Packages.coconut)
-- python27Packages.cpyparsing
-- python37Packages.coconut
-- python37Packages.cpyparsing
-- python38Packages.cpyparsing
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+That fixed it for me, Thanks!
