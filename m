@@ -1,26 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.azure-mgmt-sql: 0.23.0 -> 0.24.0
-Date: Tue, 10 Nov 2020 22:59:20 +0000
-Message-ID: <103332.r527676129@nixpkgs.nixlore.dev>
-In-Reply-To: <103332@nixpkgs.nixlore.dev>
-References: <103332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.onnx: 1.7.0 -> 1.8.0
+Date: Tue, 10 Nov 2020 23:00:33 +0000
+Message-ID: <103286.rc520928770@nixpkgs.nixlore.dev>
+In-Reply-To: <103286.rc520825189@nixpkgs.nixlore.dev>
+References: <103286@nixpkgs.nixlore.dev> <103286.rc520825189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103332#pullrequestreview-527676129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103286#discussion_r520928770
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
+> @@ -18,7 +18,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "onnx";
+> -  version = "1.7.0";
+> +  version = "1.8.0";
+>  
+>    # Due to Protobuf packaging issues this build of Onnx with Python 2 gives
+>    # errors on import.
 
-LGTM
-
-Result of nixpkgs-review pr 103332 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- azure-cli
-- python27Packages.azure-mgmt-sql
-- python37Packages.azure-mgmt-sql
-- python38Packages.azure-mgmt-sql
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+actually, it's already applied:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-103286]$ nix-build ./nixpkgs/ -A pythonPackages.onnx
+error: onnx-1.8.0 not supported for interpreter python2.7
+```
