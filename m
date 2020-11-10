@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pyvmomi: 7.0 -> 7.0.1
-Date: Tue, 10 Nov 2020 07:09:37 +0000
-Message-ID: <103272.r526910540@nixpkgs.nixlore.dev>
-In-Reply-To: <103272@nixpkgs.nixlore.dev>
-References: <103272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-lint: 4.3.6 -> 4.3.7
+Date: Tue, 10 Nov 2020 07:10:15 +0000
+Message-ID: <103273.r526910861@nixpkgs.nixlore.dev>
+In-Reply-To: <103273@nixpkgs.nixlore.dev>
+References: <103273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103272#pullrequestreview-526910540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103273#pullrequestreview-526910861
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,9 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 103272 [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+Result of nixpkgs-review pr 103273 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
-- cot (python38Packages.cot)
-- python27Packages.pyvmomi
-- python37Packages.cot
-- python37Packages.pyvmomi
-- python38Packages.pyvmomi
+- ansible-lint (python38Packages.ansible-lint)
+- python37Packages.ansible-lint
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
