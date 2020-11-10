@@ -1,15 +1,16 @@
-From: "mmahut" <mmahut@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-process-exporter: 0.5.0 -> 0.7.1
-Date: Tue, 10 Nov 2020 11:31:28 +0000
-Message-ID: <102746.merged.1605007888@nixpkgs.nixlore.dev>
-In-Reply-To: <102746@nixpkgs.nixlore.dev>
-References: <102746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixUnstable: 2.4pre20201102_550e11f -> 2.4pre20201105_387f824
+Date: Tue, 10 Nov 2020 12:37:15 +0000
+Message-ID: <102932.c724675280@nixpkgs.nixlore.dev>
+In-Reply-To: <102932@nixpkgs.nixlore.dev>
+References: <102932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102746
-X-GitHub-Login: mmahut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102932#issuecomment-724675280
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b724532d59f68ff086c0a75c5a107b964dc77808.
+NixOS/nix#4235 is currently the only remaining issue. I've added a patch for it to make this branch useful for testing.
+I don't think we should be patching Nix here, but for now it's useful for those who want to give this PR a spin.
