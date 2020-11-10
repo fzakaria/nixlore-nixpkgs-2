@@ -1,33 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [staging] python39Packages: recurseintoAttrs for package set
-Date: Tue, 10 Nov 2020 23:13:43 +0000
-Message-ID: <103360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python39Packages: recurseintoAttrs for package set
+Date: Tue, 10 Nov 2020 23:13:44 +0000
+Message-ID: <103360.patch.976062ebd672@nixpkgs.nixlore.dev>
+In-Reply-To: <103360@nixpkgs.nixlore.dev>
+References: <103360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103360/commits/976062ebd6728d63509e007245de97325dd5b19c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Allow for hydra to build the package set, should be done before 21.03
-
-closes: #100382
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103360
-base-commit: 3ffd4b446fbdec4f5f96d8dbf85b8db3b12fe64a
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f7a035589206..78b48577d154 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10450,7 +10450,7 @@ in
+   python36Packages = python36.pkgs;
+   python37Packages = recurseIntoAttrs python37.pkgs;
+   python38Packages = recurseIntoAttrs python38.pkgs;
+-  python39Packages = python39.pkgs;
++  python39Packages = recurseIntoAttrs python39.pkgs;
+   python310Packages = python310.pkgs;
+   pypyPackages = pypy.pkgs;
+   pypy2Packages = pypy2.pkgs;
