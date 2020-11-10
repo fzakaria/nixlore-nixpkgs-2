@@ -1,31 +1,39 @@
-From: "Raphael Megzari" <raphael@megzari.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] postgresql: remove local name change
-Date: Tue, 10 Nov 2020 09:40:04 +0000
-Message-ID: <103287.patch.b433c7950584@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] postgresql: use separateDebugInfo correctly
+Date: Tue, 10 Nov 2020 09:40:05 +0000
+Message-ID: <103287.patch.ef08d4cf0bf9@nixpkgs.nixlore.dev>
 In-Reply-To: <103287@nixpkgs.nixlore.dev>
 References: <103287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103287/commits/b433c7950584ebac09b28368d622c329abce6de8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103287/commits/ef08d4cf0bf9770389d7d2431f8b8761ecdeef92
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/sql/postgresql/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 13d6f9dceb4a..b9254fadb87c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17215,7 +17215,7 @@ in
-     postgresql_9_5
-     postgresql_9_6
-     postgresql_10
--    postgresql_11_local
-+    postgresql_11
-     postgresql_12
-     postgresql_13
-   ;
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 6108818de28a..9bfc4e7dca57 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -41,6 +41,8 @@ let
+ 
+     enableParallelBuilding = !stdenv.isDarwin;
+ 
++    separateDebugInfo = true;
++
+     buildFlags = [ "world" ];
+ 
+     NIX_CFLAGS_COMPILE = "-I${libxml2.dev}/include/libxml2";
+@@ -163,7 +165,6 @@ let
+     ];
+     buildInputs = [ makeWrapper ];
+ 
+-    separateDebugInfo = true;
+ 
+     # We include /bin to ensure the $out/bin directory is created, which is
+     # needed because we'll be removing the files from that directory in postBuild
