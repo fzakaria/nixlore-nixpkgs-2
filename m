@@ -1,15 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbs: 1.16.0 -> 1.17.0
-Date: Tue, 10 Nov 2020 05:42:38 +0000
-Message-ID: <103260.merged.1604986958@nixpkgs.nixlore.dev>
-In-Reply-To: <103260@nixpkgs.nixlore.dev>
-References: <103260@nixpkgs.nixlore.dev>
+Subject: Re: pkgsStatic.xorg.libX11 doesn't compile
+Date: Tue, 10 Nov 2020 05:44:09 +0000
+Message-ID: <103195.c724468725@nixpkgs.nixlore.dev>
+In-Reply-To: <103195@nixpkgs.nixlore.dev>
+References: <103195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103260
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103195#issuecomment-724468725
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea4169b5c3ecbf7731e2dad22431ca71d0b365c2.
+It fails because `makekeys` segfaults.
+
+If I drop into the build and run `gcc foo.c` (hello-world.c) then `a.out` segfaults. `a.out` is dynamically linked which is a little odd, no?
