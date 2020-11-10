@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.xstatic-bootbox: 4.4.0.1 -> 5.5.1.1
-Date: Tue, 10 Nov 2020 22:51:29 +0000
-Message-ID: <103322.r527672048@nixpkgs.nixlore.dev>
-In-Reply-To: <103322@nixpkgs.nixlore.dev>
-References: <103322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tokenizers: 0.9.2 -> 0.9.4
+Date: Tue, 10 Nov 2020 22:51:59 +0000
+Message-ID: <103328.r527672288@nixpkgs.nixlore.dev>
+In-Reply-To: <103328@nixpkgs.nixlore.dev>
+References: <103328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103322#pullrequestreview-527672048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103328#pullrequestreview-527672288
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 103322 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+Result of nixpkgs-review pr 103328 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
 
-- bepasty
-- python27Packages.xstatic-bootbox
-- python37Packages.xstatic-bootbox
-- python38Packages.xstatic-bootbox
+- python37Packages.tokenizers
+- python37Packages.transformers
+- python38Packages.tokenizers
+- python38Packages.transformers
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
