@@ -1,17 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krusader: added qtbase in mkDerivation
-Date: Tue, 10 Nov 2020 10:12:57 +0000
-Message-ID: <103094.c724604601@nixpkgs.nixlore.dev>
-In-Reply-To: <103094@nixpkgs.nixlore.dev>
-References: <103094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glimpse: init at 0.2.0
+Date: Tue, 10 Nov 2020 10:14:14 +0000
+Message-ID: <103288.rc520444566@nixpkgs.nixlore.dev>
+In-Reply-To: <103288.patch.ae6023bfda58@nixpkgs.nixlore.dev>
+References: <103288@nixpkgs.nixlore.dev> <103288.patch.ae6023bfda58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103094#issuecomment-724604601
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103288#discussion_r520444566
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you please rename the commit and PR with the package name as a prefix please
+> diff --git a/pkgs/applications/graphics/glimpse/plugins/default.nix b/pkgs/applications/graphics/glimpse/plugins/default.nix
+> @@ -0,0 +1,260 @@
+> [...]
+> +      meta = with stdenv.lib; {
+> +        description = "GIMP plug-in to do the fourier transform";
+> +        homepage = "https://people.via.ecp.fr/~remi/soft/gimp/gimp_plugin_en.php3#fourier";
+> +        license = with licenses; [ gpl3Plus ];
+> +      };
+> +    };
+> +
+> +    focusblur = pluginDerivation rec {
 
-@flozy the request is to do this for most importantly the commit message as well.
+We should probably remove the broken plug-ins at least.
