@@ -1,20 +1,35 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package "vistafonts" fails sha1 check
-Date: Tue, 10 Nov 2020 10:30:58 +0000
-Message-ID: <102450.c724614295@nixpkgs.nixlore.dev>
-In-Reply-To: <102450@nixpkgs.nixlore.dev>
-References: <102450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Unbreak paperspace
+Date: Tue, 10 Nov 2020 11:17:33 +0000
+Message-ID: <102424.c724637777@nixpkgs.nixlore.dev>
+In-Reply-To: <102424@nixpkgs.nixlore.dev>
+References: <102424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102450#issuecomment-724614295
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102424#issuecomment-724637777
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting the same/similar issue with ``nixos-rebuild``.
+Result of `nixpkgs-review pr 102424` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-hash mismatch in fixed-output derivation '/nix/store/qq1ihlpzkdq2k5fbm1xv8g3xj97v0qd4-vista-fonts-1':
-  wanted: sha256:1l27zg5jraa16zm11d3qz1w7m6f1ih3xy5avww454ylm50fw6z11
-  got:    sha256:0cnvy7w18ga6m8sln7rzd9rbxzfx2b0ghl9m4pjzrmah5xfm5cn7
+  5 packages failed to build:
+
+- python27Packages.gradient_statsd
+- python37Packages.gradient_statsd
+- python37Packages.paperspace
+- python38Packages.gradient_statsd
+- python38Packages.paperspace
+
+  7 packages built:
+
+- python27Packages.click-help-colors
+- python37Packages.click-help-colors
+- python37Packages.gradient_sdk
+- python37Packages.hyperopt
+- python38Packages.click-help-colors
+- python38Packages.gradient_sdk
+- python38Packages.hyperopt
+
+Edit: false positive, they build...
