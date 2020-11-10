@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackage.openrouteservice: init at 2.3.0
-Date: Mon, 09 Nov 2020 14:21:43 +0000
-Message-ID: <100028.merged.1604931703@nixpkgs.nixlore.dev>
-In-Reply-To: <100028@nixpkgs.nixlore.dev>
-References: <100028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gnuradio: rewrite
+Date: Tue, 10 Nov 2020 21:14:37 +0000
+Message-ID: <99685.c724970402@nixpkgs.nixlore.dev>
+In-Reply-To: <99685@nixpkgs.nixlore.dev>
+References: <99685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100028
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99685#issuecomment-724970402
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77c0568da557dc46900f0f866e75fdf0fe13f947.
+Let's give it a try if it works. Unfortunately a lot of legacy flow graphs and flow graph examples still make use of the wx widgets.To make things worse: the QT GUI blocks are not 100% identical replacements of the wx GUI blocks.
