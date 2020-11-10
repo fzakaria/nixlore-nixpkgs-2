@@ -1,31 +1,62 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell: Add hoogle option to developPackage
-Date: Tue, 10 Nov 2020 14:50:48 +0000
-Message-ID: <103061.rc520621510@nixpkgs.nixlore.dev>
-In-Reply-To: <103061.patch.6586a9cdbe2d@nixpkgs.nixlore.dev>
-References: <103061@nixpkgs.nixlore.dev> <103061.patch.6586a9cdbe2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] tree-wide: unify Bash completions outputs
+Date: Tue, 10 Nov 2020 14:52:21 +0000
+Message-ID: <103315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103061#discussion_r520621510
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103315
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-> @@ -221,26 +221,34 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-> [...]
-> -        .callCabal2nix name root {};
-> +      , returnShellEnv ? pkgs.lib.inNixShell
-> +      , withHoogle ? returnShellEnv }:
-> +      let
-> +        hoogleOverrides = self: super:
-> +          pkgs.lib.optionalAttrs withHoogle {
-> +            ghc = super.ghc // { withPackages = super.ghc.withHoogle; };
-> +            ghcWithPackages = self.ghc.withPackages;
+Use `$out/share/bash-completion/completions` to store Bash completions
 
-Why is this `ghcWithPackages = self.ghc.withPackages;` line needed?
+###### Motivation for this change
 
-Also, I don't quite understand the `ghc = super.ghc // { withPackages = super.ghc.withHoogle; };` line.
+Unify the outputs. Some derivations were outputting the completions in `$out/etc/bash_completion.d` for example.
 
-What is the effect of doing these overrides?  Could this cause any problems in any way?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+--- Packages building ---
+
+* [x] gammu
+* [x] prevo-tools
+* [x] todo-txt-cli
+* [x] gitAndTools.git-bug
+* [x] gitAndTools.git-stree
+* [x] gitAndTools.git
+* [x] gitAndTools.top-git
+* [x] purescript
+* [x] backblaze-b2
+* [ ] ceph-client - was already broken
+* [x] trace-cmd
+* [x] awscli
+* [x] awscli2
+* [x] google-cloud-sdk
+* [x] tarsnap
+* [x] btrfs-progs
+* [x] yandex-disk
+* [x] gibo
+* [x] powerline-rs
+* [x] pass.extensions.pass-import
+* [x] pass.extensions.pass-update
+* [x] awsebcli
+* [x] nixos-container
+* [x] perlPackages.AppClusterSSH
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103315
+base-commit: 41006ede404b1fda66ac22a3b094cebad76fb937
