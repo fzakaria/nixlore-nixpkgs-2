@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dbirks" <dbirks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.quazip: 0.9.1 -> 1.1
-Date: Tue, 10 Nov 2020 01:20:32 +0000
-Message-ID: <103254.patch.ded97a6900b6@nixpkgs.nixlore.dev>
-In-Reply-To: <103254@nixpkgs.nixlore.dev>
-References: <103254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] copilot-cli: init at 0.6.0
+Date: Tue, 10 Nov 2020 01:32:48 +0000
+Message-ID: <103255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103254/commits/ded97a6900b6a8ea1bae5677f19c056c7ebc146f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103255
+X-GitHub-Login: dbirks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/quazip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/quazip/default.nix b/pkgs/development/libraries/quazip/default.nix
-index c399298b8f86..0c6555e65366 100644
---- a/pkgs/development/libraries/quazip/default.nix
-+++ b/pkgs/development/libraries/quazip/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "quazip";
--  version = "0.9.1";
-+  version = "1.1";
- 
-   src = fetchFromGitHub {
-     owner = "stachenov";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "11icgwv2xyxhd1hm1add51xv54zwkcqkg85d1xqlgiigvbm196iq";
-+    sha256 = "06srglrj6jvy5ngmidlgx03i0d5w91yhi7sf846wql00v8rvhc5h";
-   };
- 
-   buildInputs = [ zlib qtbase ];
+Wanted to add Amazon's new copilot-cli. Set the version to the most recent that was released today.
+
+The `ldflags` are long, but I believe `binaryS3BucketPath` is needed based on the [Makefile](https://github.com/aws/copilot-cli/blob/master/Makefile#L17-L20). Looks like it's used in the buildspec [template file](https://github.com/aws/copilot-cli/blob/mainline/templates/cicd/buildspec.yml#L12), to be used when setting up a pipeline.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103255
+base-commit: 4b2bce6bb915a99209fa2b6cf72c07f890b933d3
