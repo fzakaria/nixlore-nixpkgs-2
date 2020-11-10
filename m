@@ -1,73 +1,46 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] gimpPlugins: clean up using gimp.targetLibDir
-Date: Tue, 10 Nov 2020 23:19:05 +0000
-Message-ID: <103361.patch.a84a2de0aece@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/4]_gimpPlugins.lqrPlugin:_0.7.1_=E2=86=92_0.7.2?=
+Date: Tue, 10 Nov 2020 23:19:06 +0000
+Message-ID: <103361.patch.f4c513125dbd@nixpkgs.nixlore.dev>
 In-Reply-To: <103361@nixpkgs.nixlore.dev>
 References: <103361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103361/commits/a84a2de0aece7e1a4ee6a95567100426745048dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103361/commits/f4c513125dbd0c235697771621bc560f5e90bb64
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/carlobaldassi/gimp-lqr-plugin/compare/v0.7.1...v0.7.2
+
+Also switch to GitHub upstream and use installPhase from generic builder (thanks to the pkg-config variables).
 ---
- .../graphics/gimp/plugins/default.nix         | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ pkgs/applications/graphics/gimp/plugins/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
-index b78350ae4d30..dae498d99a04 100644
+index dae498d99a04..6a492580f7d3 100644
 --- a/pkgs/applications/graphics/gimp/plugins/default.nix
 +++ b/pkgs/applications/graphics/gimp/plugins/default.nix
-@@ -8,8 +8,8 @@ let
-   inherit (pkgs) stdenv fetchurl pkgconfig intltool glib fetchFromGitHub;
-   inherit (gimp) targetPluginDir targetScriptDir;
- 
--  pluginDerivation = a: let
--    name = a.name or "${a.pname}-${a.version}";
-+  pluginDerivation = attrs: let
-+    name = attrs.name or "${attrs.pname}-${attrs.version}";
-   in stdenv.mkDerivation ({
-     prePhases = "extraLib";
-     extraLib = ''
-@@ -22,12 +22,16 @@ let
-         for p in "$@"; do cp "$p" -r $out/${targetPluginDir}/${name}; done
-       }
-     '';
-+
-+    # Override installation paths.
-+    PKG_CONFIG_GIMP_2_0_GIMPLIBDIR = "${placeholder "out"}/${gimp.targetLibDir}";
-+    PKG_CONFIG_GIMP_2_0_GIMPDATADIR = "${placeholder "out"}/${gimp.targetDataDir}";
-   }
--  // a
-+  // attrs
-   // {
-       name = "gimp-plugin-${name}";
--      buildInputs = [ gimp gimp.gtk glib ] ++ (a.buildInputs or []);
--      nativeBuildInputs = [ pkgconfig intltool ] ++ (a.nativeBuildInputs or []);
-+      buildInputs = [ gimp gimp.gtk glib ] ++ (attrs.buildInputs or []);
-+      nativeBuildInputs = [ pkgconfig intltool ] ++ (attrs.nativeBuildInputs or []);
-     }
-   );
- 
-@@ -49,10 +53,6 @@ stdenv.lib.makeScope pkgs.newScope (self: with self; {
-       sha256 = "1jic7ixcmsn4kx2cn32nc5087rk6g8xsrz022xy11yfmgvhzb0ql";
+@@ -138,14 +138,14 @@ stdenv.lib.makeScope pkgs.newScope (self: with self; {
+        Layer/Liquid Rescale
+     */
+     pname = "lqr-plugin";
+-    version = "0.7.1";
++    version = "0.7.2";
+     buildInputs = with pkgs; [ liblqr1 ];
+-    src = fetchurl {
+-      url = "https://github.com/pixlsus/registry.gimp.org_static/raw/master/registry.gimp.org/files/gimp-lqr-plugin-${version}.tar.bz2";
+-      sha256 = "sha256-YpgYPjHZkueJWS51QGmugXavGS+1x4o20St31qoRng4=";
++    src = fetchFromGitHub {
++      owner = "carlobaldassi";
++      repo = "gimp-lqr-plugin";
++      rev = "v${version}";
++      sha256 = "81ajdZ2zQi/THxnBlSeT36tVTEzrS1YqLGpHMhFTKAo=";
      };
-     NIX_LDFLAGS = "-lm";
--    patchPhase = ''
--      sed -e 's,^\(GIMP_PLUGIN_DIR=\).*,\1'"$out/${gimp.name}-plugins", \
--       -e 's,^\(GIMP_DATA_DIR=\).*,\1'"$out/share/${gimp.name}", -i configure
--    '';
-     hardeningDisable = [ "format" ];
-     meta = with stdenv.lib; {
-       description = "The GIMP Animation Package";
-@@ -99,7 +99,7 @@ stdenv.lib.makeScope pkgs.newScope (self: with self; {
-     version = "2.0.3";
-     buildInputs = with pkgs; [ fftw ];
-     nativeBuildInputs = with pkgs; [ autoreconfHook ];
--    makeFlags = [ "GIMP_LIBDIR=${placeholder "out"}/lib/gimp/2.0" ];
-+    makeFlags = [ "GIMP_LIBDIR=${placeholder "out"}/${gimp.targetLibDir}" ];
-     src = fetchFromGitHub {
-       owner = "bootchk";
-       repo = "resynthesizer";
+-    #postInstall = ''mkdir -p $out/nix-support; echo "${liblqr1}" > "$out/nix-support/propagated-user-env-packages"'';
+-    installPhase = "installPlugins src/gimp-lqr-plugin";
+   };
+ 
+   gmic = pkgs.gmic-qt.override {
