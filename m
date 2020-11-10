@@ -1,26 +1,21 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tzdata: revert to fat format
-Date: Tue, 10 Nov 2020 03:31:35 +0000
-Message-ID: <102946.c724427267@nixpkgs.nixlore.dev>
-In-Reply-To: <102946@nixpkgs.nixlore.dev>
-References: <102946@nixpkgs.nixlore.dev>
+Subject: Re: warning: unknown setting 'extra-sandbox-paths'
+Date: Tue, 10 Nov 2020 04:54:21 +0000
+Message-ID: <102632.c724450142@nixpkgs.nixlore.dev>
+In-Reply-To: <102632@nixpkgs.nixlore.dev>
+References: <102632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102946#issuecomment-724427267
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102632#issuecomment-724450142
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`configuration.nix` workaround for those who don’t want to wait for their entire system to rebuild:
-
 ```nix
-{
-  environment.etc.zoneinfo.source = lib.mkForce "${
-      pkgs.tzdata.overrideAttrs (old: {
-        makeFlags = old.makeFlags
-          ++ [ ''CFLAGS+=-DZIC_BLOAT_DEFAULT=\"fat\"'' ];
-      })
-    }/share/zoneinfo";
+{ pkgs, ... }: {
+  nix.sandboxPaths = ["/bin/sh=${pkgs.busybox-sandbox-shell}/bin/busybox"];
 }
 ```
+
+This could help you if you use my fork branch and accidentally override your nix.conf's default sandbox path and break your system building process.
