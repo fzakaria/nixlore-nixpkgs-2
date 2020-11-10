@@ -1,34 +1,45 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nextcloud: add extraConfig
-Date: Tue, 10 Nov 2020 16:22:17 +0000
-Message-ID: <103323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nextcloud: add extraConfig
+Date: Tue, 10 Nov 2020 16:22:18 +0000
+Message-ID: <103323.patch.6cc7c3823883@nixpkgs.nixlore.dev>
+In-Reply-To: <103323@nixpkgs.nixlore.dev>
+References: <103323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103323/commits/6cc7c3823883e68fcba8a1a4fbe581e0674608c9
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes #103320 cc @nivadis
-
-I had this laying around, but never got around to upstreaming it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103323
-base-commit: ed697cde581ba63e6e9e2f5603b2564a576aff65
+ nixos/modules/services/web-apps/nextcloud.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 53c2ab76fdfa..e696403cc264 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -263,6 +263,14 @@ in {
+           may be served via HTTPS.
+         '';
+       };
++
++      extraConfig = mkOption {
++        type = types.nullOr types.lines;
++        default = null;
++        description = ''
++          Extra text to append to nextcloud override config options.
++        '';
++      };
+     };
+ 
+     caching = {
+@@ -420,6 +428,7 @@ in {
+               'dbtype' => '${c.dbtype}',
+               'trusted_domains' => ${writePhpArrary ([ cfg.hostName ] ++ c.extraTrustedDomains)},
+               'trusted_proxies' => ${writePhpArrary (c.trustedProxies)},
++              ${optionalString (c.extraConfig != null) c.extraConfig}
+             ];
+           '';
+           occInstallCmd = let
