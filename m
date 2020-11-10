@@ -1,31 +1,45 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audiofile: fix static build
-Date: Tue, 10 Nov 2020 05:33:06 +0000
-Message-ID: <103270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audiofile: fix static build
+Date: Tue, 10 Nov 2020 05:33:07 +0000
+Message-ID: <103270.patch.c3b1e7e7a907@nixpkgs.nixlore.dev>
+In-Reply-To: <103270@nixpkgs.nixlore.dev>
+References: <103270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103270/commits/c3b1e7e7a9077e2bc431fff7eef26bfbd4eefb50
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes https://github.com/NixOS/nixpkgs/issues/103215
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103270
-base-commit: 859a395209f811abd3864f68e88ca827c877932c
+ pkgs/development/libraries/audiofile/default.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/development/libraries/audiofile/default.nix b/pkgs/development/libraries/audiofile/default.nix
+index 46c29e2fa125..9f945b15dec2 100644
+--- a/pkgs/development/libraries/audiofile/default.nix
++++ b/pkgs/development/libraries/audiofile/default.nix
+@@ -28,6 +28,21 @@ stdenv.mkDerivation rec {
+   # fix build with gcc9
+   NIX_CFLAGS_LINK = lib.optional (stdenv.system == "i686-linux") "-lgcc";
+ 
++  # Even when statically linking, libstdc++.la is put in dependency_libs here,
++  # and hence libstdc++.so passed to the linker, just pass -lstdc++ and let the
++  # compiler do what it does best.  (libaudiofile.la is a generated file, so we
++  # have to run `make` that far first).
++  #
++  # Without this, the executables in this package (sfcommands and examples)
++  # fail to build: https://github.com/NixOS/nixpkgs/issues/103215
++  #
++  # There might be a more sensible way to do this with autotools, but I am not
++  # smart enough to discover it.
++  preBuild = lib.optionalString stdenv.targetPlatform.isStatic ''
++    make -C libaudiofile $makeFlags
++    sed -i "s/dependency_libs=.*/dependency_libs=' -lstdc++'/" libaudiofile/libaudiofile.la
++  '';
++
+   patches = [
+     ./gcc-6.patch
+     ./CVE-2015-7747.patch
