@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python37Packages.itemadapter: 0.1.1 -> 0.2.0
-Date: Tue, 10 Nov 2020 22:55:57 +0000
-Message-ID: <103324.r527674384@nixpkgs.nixlore.dev>
+Date: Tue, 10 Nov 2020 22:56:01 +0000
+Message-ID: <103324.r527674415@nixpkgs.nixlore.dev>
 In-Reply-To: <103324@nixpkgs.nixlore.dev>
 References: <103324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103324#pullrequestreview-527674384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103324#pullrequestreview-527674415
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
