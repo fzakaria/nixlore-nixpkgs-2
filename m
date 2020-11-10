@@ -1,69 +1,58 @@
 From: "James Earl Douglas" <james@earldouglas.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] Patch dependencies
-Date: Tue, 10 Nov 2020 22:29:00 +0000
-Message-ID: <103355.patch.6525d5ba7583@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] Apply suggestions from code review
+Date: Tue, 10 Nov 2020 22:29:01 +0000
+Message-ID: <103355.patch.e50353238c46@nixpkgs.nixlore.dev>
 In-Reply-To: <103355@nixpkgs.nixlore.dev>
 References: <103355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103355/commits/6525d5ba758383bb93f14bc836ef818fe1350699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103355/commits/e50353238c4646df26a7fdc79c7120c66848e11e
 X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This gets us a little closer, but we're not correctly including/patching
-dependencies:
-
-```
-java.lang.UnsatisfiedLinkError: Could not load SWT library. Reasons:
-        no swt-pi4-gtk-4932r18 in java.library.path
-        no swt-pi4-gtk in java.library.path
-        Can't load library: /home/james/.swt/lib/linux/x86_64/libswt-pi4-gtk-4932r18.so
-        Can't load library: /home/james/.swt/lib/linux/x86_64/libswt-pi4-gtk.so
-```
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/tools/misc/archi/default.nix | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/archi/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/tools/misc/archi/default.nix b/pkgs/tools/misc/archi/default.nix
-index 051661f96fef..fbfb48174c1a 100644
+index fbfb48174c1a..41562ccbf711 100644
 --- a/pkgs/tools/misc/archi/default.nix
 +++ b/pkgs/tools/misc/archi/default.nix
-@@ -1,4 +1,9 @@
--{ stdenv, fetchurl, fetchzip }:
-+{ stdenv
-+, fetchurl
-+, fetchzip
-+, autoPatchelfHook
-+, libsecret
-+}:
+@@ -6,7 +6,6 @@
+ }:
  
  stdenv.mkDerivation rec {
+-
+   pname = "Archi";
+   version = "4.7.1";
  
-@@ -19,10 +24,24 @@ stdenv.mkDerivation rec {
-     else
-       throw "Unsupported system";
- 
-+  buildInputs = [
-+    libsecret
-+  ];
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+  ];
-+
+@@ -35,14 +34,12 @@ stdenv.mkDerivation rec {
    installPhase =
      if stdenv.hostPlatform.system == "x86_64-linux" then
        ''
--        install -Dm755 Archi $out/bin/Archi
-+        for i in configuration features p2 plugins Archi.ini Archi
-+        do
-+          mkdir -p $out/bin
-+          cp -rf $i $out/bin/
-+        done
-+
-+        install -D -m755 Archi $out/bin/Archi
-         rm Archi
+-        for i in configuration features p2 plugins Archi.ini Archi
+-        do
+-          mkdir -p $out/bin
+-          cp -rf $i $out/bin/
++      mkdir -p $out/bin
++        for f in configuration features p2 plugins Archi.ini Archi; do
++          cp $f $out/bin/
+         done
+ 
+         install -D -m755 Archi $out/bin/Archi
+-        rm Archi
        ''
      else
+       ''
+@@ -58,7 +55,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://www.archimatetool.com/";
+     license = licenses.mit;
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ earldouglas SuperSandro2000 ];
+   };
+ }
