@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.django-q: 1.3.3 -> 1.3.4
-Date: Tue, 10 Nov 2020 23:02:33 +0000
-Message-ID: <103326.r527677793@nixpkgs.nixlore.dev>
-In-Reply-To: <103326@nixpkgs.nixlore.dev>
-References: <103326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.keep: 2.9 -> 2.10
+Date: Tue, 10 Nov 2020 23:03:42 +0000
+Message-ID: <103336.r527678335@nixpkgs.nixlore.dev>
+In-Reply-To: <103336@nixpkgs.nixlore.dev>
+References: <103336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103326#pullrequestreview-527677793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103336#pullrequestreview-527678335
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,11 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 103326 [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
+Result of nixpkgs-review pr 103336 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
 
-- mailman-web (python38Packages.mailman-web)
-- python37Packages.django-q
-- python37Packages.hyperkitty
-- python37Packages.mailman-web
-- python38Packages.django-q
-- python38Packages.hyperkitty
+- python37Packages.howdoi
+- python37Packages.keep
+- python38Packages.howdoi
+- python38Packages.keep
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
