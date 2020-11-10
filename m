@@ -1,23 +1,33 @@
-From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] LAStools: init at 201003
-Date: Tue, 10 Nov 2020 18:19:55 +0000
-Message-ID: <103253.rc520773613@nixpkgs.nixlore.dev>
-In-Reply-To: <103253.rc520415930@nixpkgs.nixlore.dev>
-References: <103253@nixpkgs.nixlore.dev> <103253.rc520415930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] topgrade: 5.8.1 -> 5.9.1
+Date: Tue, 10 Nov 2020 18:21:56 +0000
+Message-ID: <103329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103253#discussion_r520773613
-X-GitHub-Login: StephenWithPH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103329
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/LAStools/default.nix b/pkgs/development/libraries/LAStools/default.nix
-> @@ -0,0 +1,33 @@
-> +{ stdenv, fetchFromGitHub, cmake }:
-> +stdenv.mkDerivation rec {
-> +
-> +  version = "201003";
-> +  name = "LAStools-${version}";
+###### Motivation for this change
 
-fixed in f93039565861622378b2de599df471bfb6db8d62
+https://github.com/r-darwish/topgrade/releases/tag/v5.9.1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103329
+base-commit: 88545323ba814c96db6cb32bb5e682362d433b0f
