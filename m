@@ -1,31 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/{loki,promtail}: better defaults
-Date: Tue, 10 Nov 2020 09:50:16 +0000
-Message-ID: <103289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/loki: add logcli to system path
+Date: Tue, 10 Nov 2020 09:50:17 +0000
+Message-ID: <103289.patch.689eb49d4261@nixpkgs.nixlore.dev>
+In-Reply-To: <103289@nixpkgs.nixlore.dev>
+References: <103289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103289/commits/689eb49d4261296acefcc175d93e77f6599b4ed9
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Admins quite likely want to query loki for debugging purpose.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103289
-base-commit: beafea6499338bf41d9b15e5c8770c74f6e037dc
+ nixos/modules/services/monitoring/loki.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/monitoring/loki.nix b/nixos/modules/services/monitoring/loki.nix
+index f4eec7e0d284..d5e7beeb0438 100644
+--- a/nixos/modules/services/monitoring/loki.nix
++++ b/nixos/modules/services/monitoring/loki.nix
+@@ -78,6 +78,8 @@ in {
+       '';
+     }];
+ 
++    environment.systemPackages = [ pkgs.grafana-loki ]; # logcli
++
+     users.groups.${cfg.group} = { };
+     users.users.${cfg.user} = {
+       description = "Loki Service User";
