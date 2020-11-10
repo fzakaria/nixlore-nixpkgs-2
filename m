@@ -1,27 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcap: fix static build
-Date: Tue, 10 Nov 2020 10:54:13 +0000
-Message-ID: <103284.rc520470417@nixpkgs.nixlore.dev>
-In-Reply-To: <103284.patch.03c548261f4a@nixpkgs.nixlore.dev>
-References: <103284@nixpkgs.nixlore.dev> <103284.patch.03c548261f4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atlassian-confluence: 7.8.1 -> 7.9.0
+Date: Tue, 10 Nov 2020 10:54:20 +0000
+Message-ID: <103291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103284#discussion_r520470417
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103291
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/libcap/default.nix b/pkgs/os-specific/linux/libcap/default.nix
-> @@ -41,10 +43,12 @@ stdenv.mkDerivation rec {
->        --replace 'man_prefix=$(prefix)' "man_prefix=$doc"
->    '';
->  
-> -  installFlags = [ "RAISE_SETFCAP=no" ];
-> +  patches = lib.optional static ./no-shared-lib.patch;
-> +
-> +  installFlags = [ "RAISE_SETFCAP=no" ] ++ makeFlags;
+###### Motivation for this change
 
-`installPhase` already passes `makeFlags` to `make`:
+I use it
 
-https://github.com/NixOS/nixpkgs/blob/4b5c6c8a58a164faaa9347957081fae36c8dc474/pkgs/stdenv/generic/setup.sh#L1086-L1090
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103291
+base-commit: 4b5c6c8a58a164faaa9347957081fae36c8dc474
