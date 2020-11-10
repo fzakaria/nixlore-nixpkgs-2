@@ -1,54 +1,33 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.vim-openscad: init at 2020-07-08
-Date: Tue, 10 Nov 2020 03:05:08 +0000
-Message-ID: <103263.patch.3dfe83d1c580@nixpkgs.nixlore.dev>
-In-Reply-To: <103263@nixpkgs.nixlore.dev>
-References: <103263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.FutureAsyncAwait: 0.45 -> 0.46
+Date: Tue, 10 Nov 2020 03:06:48 +0000
+Message-ID: <103264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103263/commits/3dfe83d1c5807d9e9682108b32c605fb1c97d6f1
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103264
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index cf474ba8e2fa..e977b9e3529c 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -5773,6 +5773,18 @@ let
-     meta.homepage = "https://github.com/rakr/vim-one/";
-   };
- 
-+  vim-openscad = buildVimPluginFrom2Nix {
-+    pname = "vim-openscad";
-+    version = "2020-07-08";
-+    src = fetchFromGitHub {
-+      owner = "sirtaj";
-+      repo = "vim-openscad";
-+      rev = "81db508b1888fdbea994d43ccef1acd86c8af3f7";
-+      sha256 = "1wcdfayjpb9h0lzwdi5nda4c0ch263fdr0379l9k1gf47bgq9cx2";
-+    };
-+    meta.homepage = "https://github.com/sirtaj/vim-openscad/";
-+  };
-+
-   vim-operator-replace = buildVimPluginFrom2Nix {
-     pname = "vim-operator-replace";
-     version = "2015-02-24";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 2cc00b630f5b..249253756673 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -470,6 +470,7 @@ Shougo/vimshell.vim
- shumphrey/fugitive-gitlab.vim
- sickill/vim-pasta
- simnalamburt/vim-mundo
-+sirtaj/vim-openscad
- SirVer/ultisnips
- sjl/gundo.vim
- sjl/splice.vim
+https://metacpan.org/release/PEVANS/Future-AsyncAwait-0.46
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103264
+base-commit: 3aca0e1e6c2d473525efc2fe083cffe47f44d46f
