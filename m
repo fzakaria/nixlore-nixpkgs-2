@@ -1,27 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: add extraConfig
-Date: Tue, 10 Nov 2020 17:16:31 +0000
-Message-ID: <103323.rc520732740@nixpkgs.nixlore.dev>
-In-Reply-To: <103323.patch.6cc7c3823883@nixpkgs.nixlore.dev>
-References: <103323@nixpkgs.nixlore.dev> <103323.patch.6cc7c3823883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: 6.6.0 -> 6.8.0
+Date: Tue, 10 Nov 2020 17:19:35 +0000
+Message-ID: <103309.rc520734944@nixpkgs.nixlore.dev>
+In-Reply-To: <103309.rc520686334@nixpkgs.nixlore.dev>
+References: <103309@nixpkgs.nixlore.dev> <103309.rc520686334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103323#discussion_r520732740
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103309#discussion_r520734944
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -263,6 +263,14 @@ in {
+> diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+> @@ -66,45 +66,46 @@ in stdenv.mkDerivation rec {
 > [...]
-> +
-> +      extraConfig = mkOption {
-> +        type = types.nullOr types.lines;
-> +        default = null;
-> +        description = ''
-> +          Extra text to append to nextcloud override config options.
-> +        '';
-> +      };
+> +    # "CFLAGS=-I${libtirpc.dev}/include/tirpc"
+> +    "-Dattr=enabled"
+> +    "-Dapparmor=enabled"
+> +    "-Dsecdriver_apparmor=enabled"
+> +    "-Dnumad=enabled"
+> +    "-Dmacvtap=enabled"
+> +    "-Dvirtualport=enabled"
+> +    "-Dstorage_disk=enabled"
 
-I'm wondering if a `settings` option as described in NixOS/rfcs#42 would make sense here: otherwise people would accidentally override things, with such an approach, override and merging could be implemented in a better way.
+but then I had the feeling that some "auto" were enabled despite missing libraries. Might have been a misunderstanding from my part or a poor meson config (thjat's their first iteration). They have lots of option so maybe it's sensible to disable by default and enable only what we need ?
