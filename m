@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.libX11: fix static build
-Date: Tue, 10 Nov 2020 08:33:26 +0000
-Message-ID: <103278.c724548551@nixpkgs.nixlore.dev>
-In-Reply-To: <103278@nixpkgs.nixlore.dev>
-References: <103278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] moodle: 3.9.1 -> 3.9.3
+Date: Tue, 10 Nov 2020 09:09:49 +0000
+Message-ID: <103191.c724568333@nixpkgs.nixlore.dev>
+In-Reply-To: <103191@nixpkgs.nixlore.dev>
+References: <103191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103278#issuecomment-724548551
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103191#issuecomment-724568333
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Although this allows libX11 to build, I don't think it's built correctly. Things fail to link against libX11, missing some xcb symbols, for example in this test to detect X11: https://gist.github.com/expipiplus1/87201bd0f57325541a365ebf378415cc#file-gistfile1-txt-L5-L36
+I opened two different PRs but this one is not really a backport of the other as I stick to 3.9 branch, whereas on master, I move to 3.10
