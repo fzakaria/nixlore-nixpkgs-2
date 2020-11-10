@@ -1,10 +1,12 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] zfs: extend zpool scripts with :$PATH, remove sudo
-Date: Tue, 10 Nov 2020 14:22:39 +0000
-Message-ID: <103313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zfs: extend zpool scripts with :$PATH, remove sudo
+Date: Tue, 10 Nov 2020 14:22:40 +0000
+Message-ID: <103313.patch.2260adbbd0cd@nixpkgs.nixlore.dev>
+In-Reply-To: <103313@nixpkgs.nixlore.dev>
+References: <103313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103313/commits/2260adbbd0cddc00ef25dbdb788fbca6ba8e390b
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,25 +18,26 @@ of `path` in to Nix, so the sed expression can use single quotes,
 which prevents $PATH being interpolated at build-time.
 
 (cherry picked from commit b3d4f5dada2264dc55e55717ce33589536908c00)
-
-Backport of https://github.com/NixOS/nixpkgs/pull/103307
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103313
-base-commit: 8ac04f784214a56b1ce7ccf2312a7535b3482620
+ pkgs/os-specific/linux/zfs/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 22186146f4db..8620c590fb21 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -165,10 +165,11 @@ let
+         (cd $out/share/bash-completion/completions; ln -s zfs zpool)
+       '';
+ 
+-      postFixup = ''
+-        path="PATH=${makeBinPath [ coreutils gawk gnused gnugrep utillinux smartmontools sysstat sudo ]}"
++      postFixup = let
++        path = "PATH=${makeBinPath [ coreutils gawk gnused gnugrep utillinux smartmontools sysstat ]}:$PATH";
++      in ''
+         for i in $out/libexec/zfs/zpool.d/*; do
+-          sed -i "2i$path" $i
++          sed -i '2i${path}' $i
+         done
+       '';
+ 
