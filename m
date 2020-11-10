@@ -1,47 +1,31 @@
-From: "Michal Sojka" <michal.sojka@cvut.cz>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libunwind: Add devman output
-Date: Tue, 10 Nov 2020 00:41:21 +0000
-Message-ID: <103250.patch.8d26d6fcc077@nixpkgs.nixlore.dev>
-In-Reply-To: <103250@nixpkgs.nixlore.dev>
-References: <103250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] insomnia: 7.1.1 -> core@2020.4.2
+Date: Tue, 10 Nov 2020 00:45:20 +0000
+Message-ID: <103251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103250/commits/8d26d6fcc07718fee27292ea32ea87cbc835752b
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103251
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Installing the man pages is a bit more tricky. The configure script
-completely disables the documentation unless latex2man is found.
-However, just installing the man pages can be done without latex2man,
-because the man pages are pre-built in the source tarball. Therefore
-we pass ${coreutils}/bin/true as latex2man, which allows to install
-the pre-build man pages without depending on full texlive.
----
- pkgs/development/libraries/libunwind/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
-index 0f0143b9c1f4..3816788f9299 100644
---- a/pkgs/development/libraries/libunwind/default.nix
-+++ b/pkgs/development/libraries/libunwind/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, autoreconfHook, xz }:
-+{ stdenv, lib, fetchurl, autoreconfHook, xz, coreutils }:
- 
- stdenv.mkDerivation rec {
-   pname = "libunwind";
-@@ -17,7 +17,11 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ autoreconfHook ];
- 
--  outputs = [ "out" "dev" ];
-+  outputs = [ "out" "dev" "devman" ];
-+
-+  # Without latex2man, no man pages are installed despite being
-+  # prebuilt in the source tarball.
-+  configureFlags = "LATEX2MAN=${coreutils}/bin/true";
- 
-   propagatedBuildInputs = [ xz ];
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103251
+base-commit: 43ca7fb8ec1b92cd5cb20d7532f9d6b289d7e7e0
