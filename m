@@ -1,15 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_latest: llvmPackages_10 -> llvmPackages_11
-Date: Tue, 10 Nov 2020 13:02:55 +0000
-Message-ID: <103221.c724687824@nixpkgs.nixlore.dev>
-In-Reply-To: <103221@nixpkgs.nixlore.dev>
-References: <103221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glimpse: init at 0.2.0
+Date: Tue, 10 Nov 2020 13:03:24 +0000
+Message-ID: <103288.rc520545031@nixpkgs.nixlore.dev>
+In-Reply-To: <103288.rc520495614@nixpkgs.nixlore.dev>
+References: <103288@nixpkgs.nixlore.dev> <103288.rc520495614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103221#issuecomment-724687824
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103288#discussion_r520545031
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marking this a broken is fine. The derivation has always been a mess (due to how upstream handles packaging) and I only ever needed that for the now stalled GCS support for Nix…
+> diff --git a/pkgs/applications/graphics/glimpse/plugins/default.nix b/pkgs/applications/graphics/glimpse/plugins/default.nix
+> @@ -0,0 +1,215 @@
+> [...]
+> +      name = "lightning-gate";
+> +      src = fetchurl {
+> +        url = http://registry.gimp.org/files/LightningGate.scm;
+> +        sha256 = "181w1zi9a99kn2mfxjp43wkwcgw5vbb6iqjas7a9mhm8p04csys2";
+> +      };
+> +    };
+> +
+> +  } // stdenv.lib.optionalAttrs (config.allowAliases or true) {
+
+Good to know. Would be nice to have it discoverable like `nixpkgs.config.allowUnfree`.
