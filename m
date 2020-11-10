@@ -1,15 +1,15 @@
-From: "zopieux" <zopieux@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_Snapcast:_v0.20.0_=E2=86=92_v0.23.0,_including_?= =?utf-8?q?various_fixes_to_nixos/snapserver?=
-Date: Mon, 09 Nov 2020 21:44:24 +0000
-Message-ID: <98962.c724296485@nixpkgs.nixlore.dev>
-In-Reply-To: <98962@nixpkgs.nixlore.dev>
-References: <98962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxGTK31: 3.1.3 -> 3.1.4 + python3Packages.wxpython_4_1: init at 4.1.0
+Date: Tue, 10 Nov 2020 07:24:53 +0000
+Message-ID: <98951.c724516333@nixpkgs.nixlore.dev>
+In-Reply-To: <98951@nixpkgs.nixlore.dev>
+References: <98951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98962#issuecomment-724296485
-X-GitHub-Login: zopieux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98951#issuecomment-724516333
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz gentle ping :-)
+I think a month is plenty of time
