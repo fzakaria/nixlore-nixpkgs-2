@@ -1,38 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.b2sdk: 1.1.4 -> 1.2.0
-Date: Tue, 10 Nov 2020 14:21:54 +0000
-Message-ID: <103312.patch.f644b9fc793b@nixpkgs.nixlore.dev>
-In-Reply-To: <103312@nixpkgs.nixlore.dev>
-References: <103312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] zfs: extend zpool scripts with :$PATH, remove sudo
+Date: Tue, 10 Nov 2020 14:22:39 +0000
+Message-ID: <103313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103312/commits/f644b9fc793bc4bb9b42c6e5a4b1bfcdac561c30
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103313
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/b2sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+sudo the package is not suid, so remove it from the PATH. Extend
+PATH with $PATH to fetch sudo from the outer PATH. Move the generation
+of `path` in to Nix, so the sed expression can use single quotes,
+which prevents $PATH being interpolated at build-time.
 
-diff --git a/pkgs/development/python-modules/b2sdk/default.nix b/pkgs/development/python-modules/b2sdk/default.nix
-index 7dfce0d75c52..f807c0353990 100644
---- a/pkgs/development/python-modules/b2sdk/default.nix
-+++ b/pkgs/development/python-modules/b2sdk/default.nix
-@@ -3,13 +3,13 @@
- 
- buildPythonPackage rec {
-   pname = "b2sdk";
--  version = "1.1.4";
-+  version = "1.2.0";
- 
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0g527qdda105r5g9yjh4lxzlmz34m2bdz8dydqqy09igdsmiyi9j";
-+    sha256 = "8e46ff9d47a9b90d8b9beab1969fcf4920300b02e20e6bf0745be04e09e8a6ff";
-   };
- 
-   pythonImportsCheck = [ "b2sdk" ];
+(cherry picked from commit b3d4f5dada2264dc55e55717ce33589536908c00)
+
+Backport of https://github.com/NixOS/nixpkgs/pull/103307
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103313
+base-commit: 8ac04f784214a56b1ce7ccf2312a7535b3482620
