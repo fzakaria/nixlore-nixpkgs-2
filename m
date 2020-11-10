@@ -1,33 +1,17 @@
-From: "Shestakov, Aleksandr" <a.shestakov@itransition.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby-modules gem-config: add exif
-Date: Tue, 10 Nov 2020 19:47:19 +0000
-Message-ID: <103337.patch.3f3d582dd0b6@nixpkgs.nixlore.dev>
-In-Reply-To: <103337@nixpkgs.nixlore.dev>
-References: <103337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers: vultr 1.4.1 -> 1.5.0
+Date: Tue, 10 Nov 2020 19:48:29 +0000
+Message-ID: <103305.r527552813@nixpkgs.nixlore.dev>
+In-Reply-To: <103305@nixpkgs.nixlore.dev>
+References: <103305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103337/commits/3f3d582dd0b6018bde81140e2b8792d8f6391314
-X-GitHub-Login: maksar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103305#pullrequestreview-527552813
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ruby-modules/gem-config/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index 9ccc369429df..38150a1b4145 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -179,6 +179,10 @@ in
-     buildInputs = [ openssl ];
-   };
- 
-+  exif = attrs: {
-+    buildFlags = [ "--with-exif-dir=${libexif}" ];
-+  };
-+
-   ffi = attrs: {
-     nativeBuildInputs = [ pkgconfig ];
-     buildInputs = [ libffi ];
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
