@@ -1,27 +1,17 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pulseaudio: add hsphfpd support
-Date: Tue, 10 Nov 2020 19:55:04 +0000
-Message-ID: <103225.rc520835818@nixpkgs.nixlore.dev>
-In-Reply-To: <103225.rc520071706@nixpkgs.nixlore.dev>
-References: <103225@nixpkgs.nixlore.dev> <103225.rc520071706@nixpkgs.nixlore.dev>
+Subject: Re: Maintainer team wanted for looking after pkgsStatic
+Date: Tue, 10 Nov 2020 20:07:53 +0000
+Message-ID: <103290.c724937715@nixpkgs.nixlore.dev>
+In-Reply-To: <103290@nixpkgs.nixlore.dev>
+References: <103290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103225#discussion_r520835818
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103290#issuecomment-724937715
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/pulseaudio/hsphfpd.nix b/pkgs/servers/pulseaudio/hsphfpd.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +      wrapProgram "$f" --set PERL5LIB "${perlPackages.makePerlPath perlLibs}"
-> +    done
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Bluetooth HSP/HFP daemon";
-> +    homepage = "https://github.com/pali/hsphfpd-prototype";
-> +    license = licenses.lgpl2Plus;
+I'm up for participating in such team, mainly for a `pkgsSharedStatic` as suggested in #61575.
 
-You were right, I've fixed the license.
+I think build automation is important, and I could chip in another 30 EUR/month Hetzner build server from the extra funds that my [`static-haskell-nix` OpenCollective](https://opencollective.com/static-haskell-nix#section-budget) provides (which is targeted at static Haskell builds, but to do them I need a healthy `pkgsSharedStatic` equivalent).
