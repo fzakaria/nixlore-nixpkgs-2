@@ -1,33 +1,59 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qt5.qtwebengine: don't override `patches` in qtModule
-Date: Tue, 10 Nov 2020 02:15:23 +0000
-Message-ID: <103258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qt5.qtwebengine: remove dead conditions for pre 5.12 support
+Date: Tue, 10 Nov 2020 02:15:24 +0000
+Message-ID: <103258.patch.aa08b8eb73e5@nixpkgs.nixlore.dev>
+In-Reply-To: <103258@nixpkgs.nixlore.dev>
+References: <103258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103258/commits/aa08b8eb73e5904e66974d44ba4fbc2dbca5fe59
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes: #103230
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This doesn't change the derivation.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103258
-base-commit: 3aca0e1e6c2d473525efc2fe083cffe47f44d46f
+ .../libraries/qt-5/modules/qtwebengine.nix       | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+index 049b0349a4f8..ff2b444ac275 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+@@ -1,5 +1,5 @@
+-{ qtModule, qtCompatVersion,
+-  qtdeclarative, qtquickcontrols, qtlocation, qtwebchannel
++{ qtModule
++, qtdeclarative, qtquickcontrols, qtlocation, qtwebchannel
+ 
+ , bison, coreutils, flex, git, gperf, ninja, pkgconfig, python2, which
+ 
+@@ -54,14 +54,6 @@ qtModule {
+     ''
+       ( cd src/3rdparty/chromium; patchShebangs . )
+     ''
+-    # Patch Chromium build files
+-    + optionalString (lib.versionOlder qtCompatVersion "5.12") ''
+-      substituteInPlace ./src/3rdparty/chromium/build/common.gypi --replace /bin/echo ${coreutils}/bin/echo
+-      substituteInPlace ./src/3rdparty/chromium/v8/gypfiles/toolchain.gypi \
+-        --replace /bin/echo ${coreutils}/bin/echo
+-      substituteInPlace ./src/3rdparty/chromium/v8/gypfiles/standalone.gypi \
+-        --replace /bin/echo ${coreutils}/bin/echo
+-    ''
+     # Prevent Chromium build script from making the path to `clang` relative to
+     # the build directory.  `clang_base_path` is the value of `QMAKE_CLANG_DIR`
+     # from `src/core/config/mac_osx.pri`.
+@@ -91,10 +83,10 @@ qtModule {
+     ''
+      # Following is required to prevent a build error:
+      # ninja: error: '/nix/store/z8z04p0ph48w22rqzx7ql67gy8cyvidi-SDKs/MacOSX10.12.sdk/usr/include/mach/exc.defs', needed by 'gen/third_party/crashpad/crashpad/util/mach/excUser.c', missing and no known rule to make it
+-    + (optionalString (lib.versionAtLeast qtCompatVersion "5.11") ''
++    + ''
+       substituteInPlace src/3rdparty/chromium/third_party/crashpad/crashpad/util/BUILD.gn \
+         --replace '$sysroot/usr' "${darwin.xnu}"
+-    '')
++    ''
+     + ''
+     # Apple has some secret stuff they don't share with OpenBSM
+     substituteInPlace src/3rdparty/chromium/base/mac/mach_port_broker.mm \
