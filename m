@@ -1,28 +1,31 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "lvm2-activation-generator: lvmconfig failed" displayed during boot etc.
-Date: Tue, 10 Nov 2020 16:16:49 +0000
-Message-ID: <103188.c724806909@nixpkgs.nixlore.dev>
-In-Reply-To: <103188@nixpkgs.nixlore.dev>
-References: <103188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: 6.6.0 -> 6.8.0
+Date: Tue, 10 Nov 2020 16:18:02 +0000
+Message-ID: <103309.rc520690086@nixpkgs.nixlore.dev>
+In-Reply-To: <103309.patch.87a292adbd1c@nixpkgs.nixlore.dev>
+References: <103309@nixpkgs.nixlore.dev> <103309.patch.87a292adbd1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103188#issuecomment-724806909
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103309#discussion_r520690086
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, so this was most likely caused by 1a1e7237de905ecbc990d17af8ff87a667aa312c, which combined with the rest of #93024 leads to systemd being aware of lvm2 things. lvm2 was already in `services.udev.packages` and `environment.systemPackages` for anything that's not a container, before this, but now it's also in `systemd.packages`.
+> diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+> @@ -66,45 +66,46 @@ in stdenv.mkDerivation rec {
+> [...]
+> +    "-Ddriver_qemu=enabled"
+> +    "-Ddriver_vmware=enabled"
+> +    "-Ddriver_vbox=enabled"
+> +    "-Ddriver_test=enabled"
+> +    "-Ddriver_esx=enabled"
+> +    "-Ddriver_remote=enabled"
+> +    "-Dpolkit=enabled"
+> +    "-Dbus=enabled"
 
-As for why this happens, it looks like it's [this line of code](https://github.com/lvmteam/lvm2/blob/8fbaa6d9a5dd738a566906a23f5bbe901d80a9d2/scripts/generator-internals.c#L216), which fails when `lvmconfig --type full` does not return what it expects. Since we do not install the default lvm config, it fails like so:
-```
-  Cannot clone NULL config node.
-  Failed to clone current config tree.
-```
+Hmm, your issue might something to do with
 
-The easiest solution to this is probably to install the default config file to `/etc`. There is a problem with that though.
-If we use `environment.etc."lvm/lvm.conf".source`, we cannot use `.text` anymore to append any settings. We also cannot "copy" the defaults into `.text` e.g. with `readFile`, because that would be import from derivation.
+> Dependency dbus-1 skipped: feature dbus disabled
 
-So the remaining option is to simply set some default settings, which also kind of sucks, because then we need to track upstream on those, but it's probably our best option.
-
-If you have any other/better ideas, I'd gladly go for those, but if nobody does, I'll go with specifying some defaults, in a few days.
+Likely this typo is causing it.
