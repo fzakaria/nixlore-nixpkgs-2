@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluent-bit: mark linux only
-Date: Mon, 09 Nov 2020 12:16:20 +0000
-Message-ID: <102556.merged.1604924180@nixpkgs.nixlore.dev>
-In-Reply-To: <102556@nixpkgs.nixlore.dev>
-References: <102556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgcrypt: 1.8.6 -> 1.8.7
+Date: Tue, 10 Nov 2020 14:00:45 +0000
+Message-ID: <102568.merged.1605016845@nixpkgs.nixlore.dev>
+In-Reply-To: <102568@nixpkgs.nixlore.dev>
+References: <102568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102556
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102568
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1de45ad619be065294fdd9692a268ea1863b083.
+Merged into staging as 081584d41cdb84e7374fd4c6bc60697d8931345c.
