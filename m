@@ -1,23 +1,33 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pulseaudio: add hsphfpd support
-Date: Tue, 10 Nov 2020 19:23:54 +0000
-Message-ID: <103225.c724914573@nixpkgs.nixlore.dev>
-In-Reply-To: <103225@nixpkgs.nixlore.dev>
-References: <103225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libe57format: Fix dependents not finding its cmake config
+Date: Tue, 10 Nov 2020 19:29:22 +0000
+Message-ID: <103334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103225#issuecomment-724914573
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103334
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since audio_client was removed you might want to add an assert for the package to be pulseaudio-hsphfpd. I don't think it affects anything if you use the normal pulseaudio package with hsphfpd activated but HFP probably won't work (I believe? I don't remember exactly).
+###### Motivation for this change
 
-As far as I understand, the `audio_client.pl` script is more of a demo application and not intended for production usage, that's why I removed it.  It is easy enough to use the patched pulseaudio server instead.  Furthermore, the `== pkgs.pulseaudio-hsphfpd` check is very brittle (e.g. it fails if you override the `pulseaudio-hsphfpd` attribute).
+Packages that depended on `libe57format` cannot find it via cmake without this.
 
-AFAICT all combinations of pulseaudio-hsphfpd and hsphfpd should work (and most of them even make sense):
- - Both enabled: then you get full HFP support.
- - None enabled: this is the status quo.
- - Only hsphfpd enabled, but not the patched pulseaudio: this is what you want for pipewire.
- - Patched pulseaudio, but without hsphfpd: this doesn't make too much sense, but it's explicitly supported in the code (see `legacy-hsp.c`)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103334
+base-commit: 7c1e712c394fa3f1dff7536f188917dff76b783f
