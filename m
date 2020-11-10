@@ -1,27 +1,40 @@
-From: "Mazurel" <Mazurel@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] devour: init at 12
-Date: Tue, 10 Nov 2020 09:43:30 +0000
-Message-ID: <103227.rc520423482@nixpkgs.nixlore.dev>
-In-Reply-To: <103227.rc520114206@nixpkgs.nixlore.dev>
-References: <103227@nixpkgs.nixlore.dev> <103227.rc520114206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glimpse: init at 0.2.0
+Date: Tue, 10 Nov 2020 09:50:12 +0000
+Message-ID: <103288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103227#discussion_r520423482
-X-GitHub-Login: Mazurel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103288
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/devour/default.nix b/pkgs/tools/X11/devour/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    repo = "devour";
-> +    rev = version;
-> +    sha256 = "1qq5l6d0fn8azg7sj7a4m2jsmhlpswl5793clcxs1p34vy4wb2lp";
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/local/usr/bin
-> +    mv devour $out/local/usr/bin
 
-I will change output to `$out/bin` and permissions to`555`, but I don't think that install command behaves like that. By default it copies compiled sources into destination, which is directory created by the command above (tested). Although I will change it anyway, as most of the other nix packages use `install` with `-t`.
+###### Motivation for this change
+
+Closes #77157
+
+Succeeds #81563
+
+Pinging @grahamc @jtojnar as they already started reviewing #81563.
+
+Thanks to @ashkitten @lourkeur for previous work.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103288
+base-commit: 4bd7e2503446886fa7af12514ebf77ca5817a727
