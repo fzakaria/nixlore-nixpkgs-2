@@ -1,19 +1,15 @@
-From: "zyansheep" <zyansheep@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpdf: 10.0.1 -> 10.0.3
-Date: Tue, 10 Nov 2020 18:04:45 +0000
-Message-ID: <103257.r527469967@nixpkgs.nixlore.dev>
-In-Reply-To: <103257@nixpkgs.nixlore.dev>
-References: <103257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-generators: 1.1.0 -> 1.2.0
+Date: Tue, 10 Nov 2020 18:10:35 +0000
+Message-ID: <103277.merged.1605031835@nixpkgs.nixlore.dev>
+In-Reply-To: <103277@nixpkgs.nixlore.dev>
+References: <103277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103257#pullrequestreview-527469967
-X-GitHub-Login: zyansheep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103277
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I ran `nix-review pr 103257` and it built qpdf correctly but failed for ocrmypdf. qpdf seems to be working correctly though.
-
-Reviewed-by: zyansheep <zyansheep@users.noreply.github.com>
+Merged into master as 712eaac31657cfd30548b6f7f208b1776e31a192.
