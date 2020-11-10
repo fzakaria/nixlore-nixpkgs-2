@@ -1,15 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] .github/workflows/editorconfig.yml: check indent_style
-Date: Tue, 10 Nov 2020 10:47:12 +0000
-Message-ID: <101530.merged.1605005232@nixpkgs.nixlore.dev>
-In-Reply-To: <101530@nixpkgs.nixlore.dev>
-References: <101530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] unbound refactor the unit & add systemd support
+Date: Tue, 10 Nov 2020 12:59:50 +0000
+Message-ID: <101218.c724686193@nixpkgs.nixlore.dev>
+In-Reply-To: <101218@nixpkgs.nixlore.dev>
+References: <101218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101530
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101218#issuecomment-724686193
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b5c6c8a58a164faaa9347957081fae36c8dc474.
+On 12:02 09.11.20, Henri Menke wrote:
+> Backport to 20.09?
+
+While I would like that I think we should not. The API did not really
+change but the implementation did change. Anyone upgrading their 20.09
+system would not expect such a "breaking" change that required lengthy
+description in the changelog (for 21.03).
