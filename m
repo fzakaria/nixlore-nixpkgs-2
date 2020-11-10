@@ -1,17 +1,15 @@
-From: "equirosa" <equirosa@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: Get rid of Python 2 dependency
-Date: Tue, 10 Nov 2020 20:01:01 +0000
-Message-ID: <102472.r527561971@nixpkgs.nixlore.dev>
-In-Reply-To: <102472@nixpkgs.nixlore.dev>
-References: <102472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cfdyndns: add apikeyFile option
+Date: Tue, 10 Nov 2020 23:08:26 +0000
+Message-ID: <102376.merged.1605049706@nixpkgs.nixlore.dev>
+In-Reply-To: <102376@nixpkgs.nixlore.dev>
+References: <102376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102472#pullrequestreview-527561971
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102376
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: equirosa <equirosa@users.noreply.github.com>
+Merged into master as e419de361d70b37434d459bc6a7195103c1903e6.
