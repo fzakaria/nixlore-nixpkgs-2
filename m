@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iptables: 1.8.5 -> 1.8.6
-Date: Tue, 10 Nov 2020 14:06:40 +0000
-Message-ID: <102452.merged.1605017200@nixpkgs.nixlore.dev>
-In-Reply-To: <102452@nixpkgs.nixlore.dev>
-References: <102452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Initial implementation of remarkable1 cross-compile
+Date: Tue, 10 Nov 2020 16:14:18 +0000
+Message-ID: <102503.c724805239@nixpkgs.nixlore.dev>
+In-Reply-To: <102503@nixpkgs.nixlore.dev>
+References: <102503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102452
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102503#issuecomment-724805239
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3ffd4b446fbdec4f5f96d8dbf85b8db3b12fe64a.
+I've been recently testing the from-source toolchain and it produces dynamic executables that don't run on the tablet. [the toolchain from the company](https://github.com/siraben/nix-remarkable/) also produces dynamic executables but links and runs properly. @Ericson2314 What do you suggest?
