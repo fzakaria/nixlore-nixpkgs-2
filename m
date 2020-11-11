@@ -1,42 +1,16 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.78.0 -> 0.78.1
-Date: Wed, 11 Nov 2020 09:43:55 +0000
-Message-ID: <103424.patch.6fe3b7c9df47@nixpkgs.nixlore.dev>
-In-Reply-To: <103424@nixpkgs.nixlore.dev>
-References: <103424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] nixos-generators: 1.1.0 -> 1.2.0
+Date: Wed, 11 Nov 2020 09:44:26 +0000
+Message-ID: <103419.c725319523@nixpkgs.nixlore.dev>
+In-Reply-To: <103419@nixpkgs.nixlore.dev>
+References: <103419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103424/commits/6fe3b7c9df47005eeecc4cecc3a10dc50a7f76c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103419#issuecomment-725319523
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hugo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index 58f0bc8978fa..0882b0974497 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "hugo";
--  version = "0.78.0";
-+  version = "0.78.1";
- 
-   src = fetchFromGitHub {
-     owner = "gohugoio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0la1c6yj9dq9rqxk6m8n8l4cabgzlk0r3was8mvgd80g3x3zn55v";
-+    sha256 = "1rzv6az7fb1xvjxxq31rs42waqpwvks4h03lzjxv0kj8i43z116k";
-   };
- 
--  vendorSha256 = "09fvvs85rvvh0z4px2bj5908xf1mrcslkzsz09p0gy5i3zaqfnp9";
-+  vendorSha256 = "06cw3qj57nhrxrbbxcyrqn53j6g11rd2q7bxw89fdn901mc26s03";
- 
-   doCheck = false;
- 
+Thanks! Should've actually asked in the previous PR if this needs a backport, sorry :) 
+I'd recommend to add a `needs: port to stable` label the next time, then it's clear to me that this is needed :)
