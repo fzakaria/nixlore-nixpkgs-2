@@ -1,23 +1,27 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/zfs: Fix boot.zfs.forceImportAll
-Date: Wed, 11 Nov 2020 03:23:30 +0000
-Message-ID: <95751.r527830149@nixpkgs.nixlore.dev>
-In-Reply-To: <95751@nixpkgs.nixlore.dev>
-References: <95751@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2020 11:49:38 +0000
+Message-ID: <95751.rc521303917@nixpkgs.nixlore.dev>
+In-Reply-To: <95751.rc521067912@nixpkgs.nixlore.dev>
+References: <95751@nixpkgs.nixlore.dev> <95751.rc521067912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95751#pullrequestreview-527830149
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95751#discussion_r521303917
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
+> @@ -59,7 +59,13 @@
+> [...]
+>     <listitem>
+> -    <para />
+> +    <para>
+> +      <link linkend="opt-boot.zfs.forceImportAll">boot.zfs.forceImportAll</link>
+> +      previously did nothing, but has been fixed. However its default has been
+> +      changed to <literal>false</literal> to preserve the existing default
+> +      behaviour. If you have this explicitly set to <literal>true</literal>,
+> +      please note that your non-root pools will now be force imported.
 
-LGTM.
-
-Also off-topic, but: can I just say that I love to read our new Python-based tests? :smile_cat: 
-
-/status needs_merger
-
-Reviewed-by: vikanezrimaya <vikanezrimaya@users.noreply.github.com>
+I agree with this. I'll merge once this is updated.
