@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python3Packages.psutil: 5.7.2 -> 5.7.3
-Date: Wed, 11 Nov 2020 15:02:33 +0000
-Message-ID: <103462.patch.0087a318864f@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python3Packages.psycopg2: 2.8.5 -> 2.8.6
+Date: Wed, 11 Nov 2020 15:02:34 +0000
+Message-ID: <103462.patch.7080585f3715@nixpkgs.nixlore.dev>
 In-Reply-To: <103462@nixpkgs.nixlore.dev>
 References: <103462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/0087a318864f5a1a057db9fa93e970a6a414fa05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/7080585f371543c13a97a42b2296754a198869ff
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/psutil/default.nix | 4 ++--
+ pkgs/development/python-modules/psycopg2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-index ab3a3c1665e4..2d9f0a9440d5 100644
---- a/pkgs/development/python-modules/psutil/default.nix
-+++ b/pkgs/development/python-modules/psutil/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/psycopg2/default.nix b/pkgs/development/python-modules/psycopg2/default.nix
+index 5e1f578d901b..604431612a09 100644
+--- a/pkgs/development/python-modules/psycopg2/default.nix
++++ b/pkgs/development/python-modules/psycopg2/default.nix
+@@ -2,13 +2,13 @@
  
  buildPythonPackage rec {
-   pname = "psutil";
--  version = "5.7.2";
-+  version = "5.7.3";
+   pname = "psycopg2";
+-  version = "2.8.5";
++  version = "2.8.6";
+ 
+   disabled = isPyPy;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "90990af1c3c67195c44c9a889184f84f5b2320dce3ee3acbd054e3ba0b4a7beb";
-+    sha256 = "af73f7bcebdc538eda9cc81d19db1db7bf26f103f91081d780bbacfcb620dee2";
+-    sha256 = "f7d46240f7a1ae1dd95aab38bd74f7428d46531f69219954266d669da60c0818";
++    sha256 = "fb23f6c71107c37fd667cb4ea363ddeb936b348bbd6449278eb92c189699f543";
    };
  
-   # arch doesn't report frequency is the same way
+   buildInputs = lib.optional stdenv.isDarwin openssl;
