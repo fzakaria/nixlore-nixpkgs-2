@@ -1,38 +1,16 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moolticute: 0.44.0 -> 0.44.17
-Date: Wed, 11 Nov 2020 16:30:21 +0000
-Message-ID: <103467.patch.b9919de72e70@nixpkgs.nixlore.dev>
-In-Reply-To: <103467@nixpkgs.nixlore.dev>
-References: <103467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wine{Unstable,Staging}: 5.20 -> 5.21 / wineStable: 5.0.2 -> 5.0.3 / airwave: mark as broken
+Date: Wed, 11 Nov 2020 16:30:31 +0000
+Message-ID: <103233.c725523493@nixpkgs.nixlore.dev>
+In-Reply-To: <103233@nixpkgs.nixlore.dev>
+References: <103233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103467/commits/b9919de72e70efcaa61a970fa65f052a7a77f64c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103233#issuecomment-725523493
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/moolticute/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/moolticute/default.nix b/pkgs/applications/misc/moolticute/default.nix
-index c815a74e0197..bc825b94facb 100644
---- a/pkgs/applications/misc/moolticute/default.nix
-+++ b/pkgs/applications/misc/moolticute/default.nix
-@@ -9,13 +9,13 @@
- 
- mkDerivation rec {
-   pname = "moolticute";
--  version = "0.44.0";
-+  version = "0.44.17";
- 
-   src = fetchFromGitHub {
-     owner = "mooltipass";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1xlbhx6f1ysx8gka8g67271whzhkzsnkavpq3x58hdxr8v88khby";
-+    sha256 = "1bqp99n8cqr7kjiffbs39v0dd280f50hid5py3c4zgc7aqj9k0bx";
-   };
- 
-   outputs = [ "out" "udev" ];
+Already tried that to no avail.
+I had a closer look at airwave and it seems like it's looking for the files [aeffect.h aeffectx.h](https://github.com/psycha0s/airwave/blob/e44976c37dde1fa3d3293772c74ea91851ba6dd7/CMakeLists.txt#L61) and can't find them because they aren't in the archive any more. Since that project seems to be on life support anyway, I propose to not upgrade vst-sdk and mark airwave as broken since it can't be built any more if you don't happen to have the right files.
