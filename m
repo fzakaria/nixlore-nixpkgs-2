@@ -1,38 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.0.145 -> 0.0.146
-Date: Wed, 11 Nov 2020 06:19:40 +0000
-Message-ID: <103405.patch.9d408eb83414@nixpkgs.nixlore.dev>
-In-Reply-To: <103405@nixpkgs.nixlore.dev>
-References: <103405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.rope: 0.17.0 -> 0.18.0
+Date: Wed, 11 Nov 2020 06:21:50 +0000
+Message-ID: <103249.r527890537@nixpkgs.nixlore.dev>
+In-Reply-To: <103249@nixpkgs.nixlore.dev>
+References: <103249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103405/commits/9d408eb8341468b874f10ab49ebf34fffd8bd8c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103249#pullrequestreview-527890537
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/flyctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index dbc6bfb9a037..73450d086777 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.0.145";
-+  version = "0.0.146";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    sha256 = "00by00jslj9nkq89iwvc5f0jcn4lv8i6xs9y9l2x044rq525q08q";
-+    sha256 = "0qqrzzgr7r2j5cwhbfwfl1z6k9qgqpsdf8f0n545hg48i52q0p2q";
-   };
- 
-   preBuild = ''
+LGTM
+
+Result of nixpkgs-review pr 103249 [1](https://github.com/Mic92/nixpkgs-review)  18 packages built:
+
+- cq-editor
+- nixpkgs-pytools (python38Packages.nixpkgs-pytools)
+- python27Packages.rope
+- python37Packages.nixpkgs-pytools
+- python37Packages.pyls-black
+- python37Packages.pyls-isort
+- python37Packages.pyls-mypy
+- python37Packages.python-language-server
+- python37Packages.rope
+- python37Packages.spyder
+- python37Packages.spyder_3
+- python38Packages.pyls-black
+- python38Packages.pyls-isort
+- python38Packages.pyls-mypy
+- python38Packages.python-language-server
+- python38Packages.rope
+- spyder (python38Packages.spyder)
+- python38Packages.spyder_3
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
