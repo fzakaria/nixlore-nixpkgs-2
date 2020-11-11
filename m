@@ -1,17 +1,17 @@
-From: "arri-cc" <arri-cc@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] firebase-tools: init at 8.4.3
-Date: Tue, 10 Nov 2020 00:18:52 +0000
-Message-ID: <91208.c724365068@nixpkgs.nixlore.dev>
-In-Reply-To: <91208@nixpkgs.nixlore.dev>
-References: <91208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Restructure acme module
+Date: Wed, 11 Nov 2020 10:44:01 +0000
+Message-ID: <91121.c725349277@nixpkgs.nixlore.dev>
+In-Reply-To: <91121@nixpkgs.nixlore.dev>
+References: <91121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91208#issuecomment-724365068
-X-GitHub-Login: arri-cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91121#issuecomment-725349277
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @arri-cc Can you rebase this?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I'll take a look tonight or tomorrow
+https://discourse.nixos.org/t/lets-encrypt-on-20-09/9950/2
