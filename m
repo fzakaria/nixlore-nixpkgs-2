@@ -1,30 +1,25 @@
-From: "cresh" <cresh@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc fails to build on macOS
-Date: Wed, 11 Nov 2020 10:27:27 +0000
-Message-ID: <103356.c725340836@nixpkgs.nixlore.dev>
-In-Reply-To: <103356@nixpkgs.nixlore.dev>
-References: <103356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPythonPackage: add api version for automation tools
+Date: Wed, 11 Nov 2020 10:27:59 +0000
+Message-ID: <103401.c725341100@nixpkgs.nixlore.dev>
+In-Reply-To: <103401@nixpkgs.nixlore.dev>
+References: <103401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103356#issuecomment-725340836
-X-GitHub-Login: cresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103401#issuecomment-725341100
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> First of all, I think that you meant @edolstra and not `@eelco`, please check in `maintainers/maintainer-list.nix` first which GitHub handle is _actually_ associated with a maintainer.
+I think it should always be assumed that a user uses all possible arguments.
+If a change in the API requires users to update their code to prevent breakage, then the version should be increased.
 
-Sorry, I didn't know about that indirection, I'll keep it in mind for the future.
+A renaming of an argument falls in that category.
 
-> Also, do you have something like `NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1` set in your environment? Because `glibc` is actually supported for Linux platforms _only_ and shouldn't even evaluate on darwin.
+Adding an argument ... only if its a mandatory one.
+Removing an argument is also fine, as long as it stays backwards compatible.
 
-Yes, I do have that environment variable set; and I actually do not want to install `glibc` on my system directly, it is a failed transitive dependency for `clj-kondo`, which I actually meant to install. For this bug report I just narrowed it down to the `glibc` problem:
+I think, in case of uncertainty, it's better to increase it than not to increase it.
 
-```
-builder for '/nix/store/wnq9m218wjbk418m2b8gsng1s8kamacn-glibc-2.32.drv' failed with exit code 1
-cannot build derivation '/nix/store/zgbfm456d29mam2xg1kbdh5sip20rb00-graalvm11-ce-20.2.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/4l8kxsrv7pzwgdfv3nnz7jgfqli31cql-clj-kondo-2020.11.07.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/4l8kxsrv7pzwgdfv3nnz7jgfqli31cql-clj-kondo-2020.11.07.drv' failed
-```
-
-Thanks for looking into it!
+An alternative might be to not use a version number, but make the function arguments discoverable, or automatically compute some kind of signature on the function argument names.
