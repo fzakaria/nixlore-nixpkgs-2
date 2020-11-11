@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.78.0 -> 0.78.1
-Date: Wed, 11 Nov 2020 10:19:14 +0000
-Message-ID: <103424.merged.1605089954@nixpkgs.nixlore.dev>
-In-Reply-To: <103424@nixpkgs.nixlore.dev>
-References: <103424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hcloud: 1.19.1 -> 1.20.0
+Date: Wed, 11 Nov 2020 10:19:38 +0000
+Message-ID: <103420.merged.1605089978@nixpkgs.nixlore.dev>
+In-Reply-To: <103420@nixpkgs.nixlore.dev>
+References: <103420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103420
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f4f364ac74e2a4d6bd35c1a443abd7106071135.
+Merged into master as 8b11be8794bd37acc5398154ee064dda8961f3c1.
