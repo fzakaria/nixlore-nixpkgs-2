@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipenv: 2020.8.13 -> 2020.11.4
-Date: Wed, 11 Nov 2020 22:36:25 +0000
-Message-ID: <103269.r528585550@nixpkgs.nixlore.dev>
-In-Reply-To: <103269@nixpkgs.nixlore.dev>
-References: <103269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpdf: 10.0.1 -> 10.0.3
+Date: Wed, 11 Nov 2020 22:37:52 +0000
+Message-ID: <103257.r528586251@nixpkgs.nixlore.dev>
+In-Reply-To: <103257@nixpkgs.nixlore.dev>
+References: <103257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103269#pullrequestreview-528585550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103257#pullrequestreview-528586251
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,10 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+failures are broken on master:
+```
+https://github.com/NixOS/nixpkgs/pull/103257
+1 package failed to build:
+ocrmypdf
 
-Result of nixpkgs-review pr 103269 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- pipenv
+9 packages built:
+cups-filters img2pdf pdfarranger python37Packages.img2pdf python37Packages.pikepdf python38Packages.pikepdf qpdf splix system-config-printer
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
