@@ -1,19 +1,33 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "jshholland" <jshholland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] postgresql: add debug versions
-Date: Wed, 11 Nov 2020 17:34:24 +0000
-Message-ID: <103287.c725558817@nixpkgs.nixlore.dev>
-In-Reply-To: <103287@nixpkgs.nixlore.dev>
-References: <103287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aerc: 0.4.0 -> 0.5.2
+Date: Wed, 11 Nov 2020 17:38:19 +0000
+Message-ID: <103472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103287#issuecomment-725558817
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103472
+X-GitHub-Login: jshholland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can build the debug info with your pr:
-```
-$  nix-build . -A postgresql.debug
-/nix/store/wxvhkdfl501cy380kfwzdwfid4rrd0vi-postgresql-11.9-debug
-```
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I had to remake the `runtime-sharedir` patch as it no longer applied cleanly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103472
+base-commit: 93b430bc6ba3c084d66f96546dd7b95a2835eceb
