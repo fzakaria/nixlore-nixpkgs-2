@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faudio: 20.10 -> 20.11
-Date: Wed, 11 Nov 2020 22:55:06 +0000
-Message-ID: <103402.r528594466@nixpkgs.nixlore.dev>
-In-Reply-To: <103402@nixpkgs.nixlore.dev>
-References: <103402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgcenter: 0.6.5 -> 0.6.6
+Date: Wed, 11 Nov 2020 22:56:36 +0000
+Message-ID: <103492.r528595120@nixpkgs.nixlore.dev>
+In-Reply-To: <103492@nixpkgs.nixlore.dev>
+References: <103492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103402#pullrequestreview-528594466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103492#pullrequestreview-528595120
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 103402 [1](https://github.com/Mic92/nixpkgs-review)  7 packages built:
+Result of nixpkgs-review pr 103492 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- faudio
-- pipelight
-- playonlinux
-- wine (winePackages.full)
-- wine-staging
-- wineWowPackages.full
-- winetricks
+- pgcenter
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
