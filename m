@@ -1,28 +1,33 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wine{Unstable,Staging}: 5.20 -> 5.21 / wineStable: 5.0.2 -> 5.0.3 / airwave: mark as broken
-Date: Wed, 11 Nov 2020 21:03:45 +0000
-Message-ID: <103233.r528532645@nixpkgs.nixlore.dev>
-In-Reply-To: <103233@nixpkgs.nixlore.dev>
-References: <103233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netatalk: remove glibc input
+Date: Wed, 11 Nov 2020 21:06:14 +0000
+Message-ID: <103498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103233#pullrequestreview-528532645
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103498
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+netatalk failes to build
 
-Did a nixpkgs-review on the latest again and got 
-```
-1 package marked as broken and skipped:
-airwave
+###### Things done
 
-19 package built:
-lutris lutris-free lutris-unwrapped pipelight playonlinux protontricks wine wineStaging wineMinimal wineStable winePackages.fonts winePackages.staging wineUnstable wineWowPackages.base wineWowPackages.full wineWowPackages.minimal wineWowPackages.staging wineWowPackages.unstable winetricks
-```
 
-so LGTM.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103498
+base-commit: 413237b4edcabede6dab53664c4d051d4c1d109f
