@@ -1,19 +1,15 @@
-From: "q3k" <q3k@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightburn: 0.9.16 -> 0.9.18
-Date: Wed, 11 Nov 2020 17:59:31 +0000
-Message-ID: <103456.r528410448@nixpkgs.nixlore.dev>
-In-Reply-To: <103456@nixpkgs.nixlore.dev>
-References: <103456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hsetroot: 1.0.2 -> 1.0.5
+Date: Wed, 11 Nov 2020 18:01:33 +0000
+Message-ID: <103465.c725573777@nixpkgs.nixlore.dev>
+In-Reply-To: <103465@nixpkgs.nixlore.dev>
+References: <103465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103456#pullrequestreview-528410448
-X-GitHub-Login: q3k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103465#issuecomment-725573777
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Good bot.
-
-Reviewed-by: q3k <q3k@users.noreply.github.com>
+Builds and runs for me. Some notes on the source change: Plenty of repos already use this version according to repology, including FreeBSD ports, Arch, etc. LGTM.
