@@ -1,13 +1,13 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.py-multihash: 0.2.3 -> 1.0.0
-Date: Wed, 11 Nov 2020 16:31:24 +0000
-Message-ID: <101801.rc521481984@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2020 16:32:28 +0000
+Message-ID: <101801.rc521483167@nixpkgs.nixlore.dev>
 In-Reply-To: <101801.rc513807156@nixpkgs.nixlore.dev>
 References: <101801@nixpkgs.nixlore.dev> <101801.rc513807156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101801#discussion_r521481984
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101801#discussion_r521483167
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    sed -i "s/base58>=.*/base58',/" setup.py
 
-Where did you find that? I can only seem to find [version 0.2.3](https://pypi.org/project/py-multihash/) on pypi, with [no github releases](https://github.com/multiformats/multihash/releases) being available.
-
-Edit: Oh, looks like the pypi source is different than `meta.homepage`, the version is currently from 2015. I'll switch to the Github sources, as that seems a fair bit newer.
+There are tags though. https://github.com/multiformats/py-multihash/releases
