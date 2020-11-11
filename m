@@ -1,40 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codeql: 2.3.2 -> 2.3.3
-Date: Wed, 11 Nov 2020 01:01:55 +0000
-Message-ID: <103375.patch.7d2ae456bcac@nixpkgs.nixlore.dev>
-In-Reply-To: <103375@nixpkgs.nixlore.dev>
-References: <103375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devour: init at 12
+Date: Wed, 11 Nov 2020 01:02:19 +0000
+Message-ID: <103227.rc520976251@nixpkgs.nixlore.dev>
+In-Reply-To: <103227.patch.8e995109f28c@nixpkgs.nixlore.dev>
+References: <103227@nixpkgs.nixlore.dev> <103227.patch.8e995109f28c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103375/commits/7d2ae456bcac7f7a98c6279e0d542397b404d5b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103227#discussion_r520976251
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/codeql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/X11/devour/default.nix b/pkgs/tools/X11/devour/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  installPhase = ''
+> +    install -Dm555 -t $out/bin devour
+> +  '';
+> +
+> +  buildInputs = [ libX11 ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Devour hides your current window before launching an external program and unhides it after quitting.";
 
-diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
-index ba50f643ab40..5e1e93951c37 100644
---- a/pkgs/development/tools/analysis/codeql/default.nix
-+++ b/pkgs/development/tools/analysis/codeql/default.nix
-@@ -12,7 +12,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "codeql";
--  version = "2.3.2";
-+  version = "2.3.3";
- 
-   dontConfigure = true;
-   dontBuild = true;
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
--    sha256 = "1fzybh21jw02gdmqkh54gin4chqxj5r5alkrqk1wcryhf73brsbb";
-+    sha256 = "17a574g92jfff2059mhaw2x31npglp9rfcwwk73adbajpiyf4g8q";
-   };
- 
-   nativeBuildInputs = [
+`meta.description` should not end with a period, and this seems a bit long.
+```suggestion
+    
+    description = "Devour hides your current window when launching an external program";
+    longDescription = "Devour hides your current window before launching an external program and unhides it after quitting";
