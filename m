@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python3Packages.testfixtures: 6.14.1 -> 6.14.2
-Date: Wed, 11 Nov 2020 15:03:16 +0000
-Message-ID: <103462.patch.14f316cf0d4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python3Packages.textacy: 0.10.0 -> 0.10.1
+Date: Wed, 11 Nov 2020 15:03:17 +0000
+Message-ID: <103462.patch.e3fc292a5d85@nixpkgs.nixlore.dev>
 In-Reply-To: <103462@nixpkgs.nixlore.dev>
 References: <103462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/14f316cf0d4a281df5af9b4cd4b4db3ea8dbcc56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/e3fc292a5d85610c2503e24d627a1f8e173b38ff
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/testfixtures/default.nix | 4 ++--
+ pkgs/development/python-modules/textacy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/testfixtures/default.nix b/pkgs/development/python-modules/testfixtures/default.nix
-index 7c875ec05918..7a52c4c41926 100644
---- a/pkgs/development/python-modules/testfixtures/default.nix
-+++ b/pkgs/development/python-modules/testfixtures/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/textacy/default.nix b/pkgs/development/python-modules/textacy/default.nix
+index 2079dc1b9434..616db71a94f4 100644
+--- a/pkgs/development/python-modules/textacy/default.nix
++++ b/pkgs/development/python-modules/textacy/default.nix
+@@ -17,12 +17,12 @@
  
  buildPythonPackage rec {
-   pname = "testfixtures";
--  version = "6.14.1";
-+  version = "6.14.2";
+   pname = "textacy";
+-  version = "0.10.0";
++  version = "0.10.1";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0rh38zj8wywgqlsi5j75c7drpqhkrg50qknj1kdmvg4kdlab7ljq";
-+    sha256 = "14d9907390f5f9c7189b3d511b64f34f1072d07cc13b604a57e1bb79029376e3";
+-    sha256 = "0a824333f53d19d24ca864c92da52f3fecd412f4ef3e1448864c45f06189fd6d";
++    sha256 = "ff72adc6dbb85db6981324e226fff77830da57d7fe7e4adb2cafd9dc2a8bfa7d";
    };
  
-   checkInputs = [ pytest mock sybil zope_component twisted ];
+   propagatedBuildInputs = [
