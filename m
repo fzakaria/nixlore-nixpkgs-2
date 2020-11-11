@@ -1,38 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libamqpcpp: 4.2.1 -> 4.3.8
-Date: Wed, 11 Nov 2020 12:52:30 +0000
-Message-ID: <103445.patch.51c69db0aa75@nixpkgs.nixlore.dev>
-In-Reply-To: <103445@nixpkgs.nixlore.dev>
-References: <103445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus-static: Add static dependencies to LDFLAGS
+Date: Wed, 11 Nov 2020 12:54:16 +0000
+Message-ID: <103443.rc521337999@nixpkgs.nixlore.dev>
+In-Reply-To: <103443.patch.b5c265e19529@nixpkgs.nixlore.dev>
+References: <103443@nixpkgs.nixlore.dev> <103443.patch.b5c265e19529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103445/commits/51c69db0aa751225cd9a334092351427f1f2b498
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103443#discussion_r521337999
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libamqpcpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+> @@ -13,6 +13,11 @@
+>  , docbook_xml_dtd_44
+>  , docbook-xsl-nons
+>  , xmlto
+> +
+> +, withStatic ? false
 
-diff --git a/pkgs/development/libraries/libamqpcpp/default.nix b/pkgs/development/libraries/libamqpcpp/default.nix
-index 02aa7be623ca..b074cba5c81d 100644
---- a/pkgs/development/libraries/libamqpcpp/default.nix
-+++ b/pkgs/development/libraries/libamqpcpp/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libamqpcpp";
--  version = "4.2.1";
-+  version = "4.3.8";
- 
-   src = fetchFromGitHub {
-     owner = "CopernicaMarketingSoftware";
-     repo = "AMQP-CPP";
-     rev = "v${version}";
--    sha256 = "0993vlvpa3vwg7qb5vl3jcnqwb8dqqfrxg4gg8mz7icnhx57kj34";
-+    sha256 = "1cgpk1v8wgsdyl2gx1bk1nrqflc17ciy0wdg3rgzgy0avl4yghww";
-   };
- 
-   buildInputs = [ openssl ];
+Maybe default to `stdenv.hostPlatform.isStatic` instead?
