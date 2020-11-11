@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lego: 4.0.1 -> 4.1.0
-Date: Wed, 11 Nov 2020 12:24:14 +0000
-Message-ID: <103442.patch.a8690697b5d1@nixpkgs.nixlore.dev>
-In-Reply-To: <103442@nixpkgs.nixlore.dev>
-References: <103442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbus-static: Add static dependencies to LDFLAGS
+Date: Wed, 11 Nov 2020 12:28:08 +0000
+Message-ID: <103443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103442/commits/a8690697b5d106e80d5c3570d124946f3de822fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103443
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/lego/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/103279
 
-diff --git a/pkgs/tools/admin/lego/default.nix b/pkgs/tools/admin/lego/default.nix
-index 18ec4ba4636e..95cad7d4059c 100644
---- a/pkgs/tools/admin/lego/default.nix
-+++ b/pkgs/tools/admin/lego/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "lego";
--  version = "4.0.1";
-+  version = "4.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "go-acme";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1s3sh4n12g7ylkpmxqjcpdw3gqhdjbh9r09h2rsrm30xr4qaqpng";
-+    sha256 = "1whyywwc7pmnpqpvhy4i6xdvvjsd242x1bif02jancn1drgqzxc9";
-   };
- 
-   vendorSha256 = "0p2pibid2d761whfk7zgq230lyqi2f0wmfvxqkjzrd1sba40r9bp";
+###### Things done
+Removed X11 static overlay (which seems to be most of the issue) and added necessary static dependencies
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103443
+base-commit: 4418f362e68c69226807a5837fcbfc94f0b92adb
