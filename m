@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python3Packages.psycopg2: 2.8.5 -> 2.8.6
-Date: Wed, 11 Nov 2020 15:02:34 +0000
-Message-ID: <103462.patch.7080585f3715@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python3Packages.py4j: 0.10.9 -> 0.10.9.1
+Date: Wed, 11 Nov 2020 15:02:35 +0000
+Message-ID: <103462.patch.43a91282d662@nixpkgs.nixlore.dev>
 In-Reply-To: <103462@nixpkgs.nixlore.dev>
 References: <103462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/7080585f371543c13a97a42b2296754a198869ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/43a91282d66223c5cb978d53fbe1033f56dd7f2b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/psycopg2/default.nix | 4 ++--
+ pkgs/development/python-modules/py4j/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/psycopg2/default.nix b/pkgs/development/python-modules/psycopg2/default.nix
-index 5e1f578d901b..604431612a09 100644
---- a/pkgs/development/python-modules/psycopg2/default.nix
-+++ b/pkgs/development/python-modules/psycopg2/default.nix
-@@ -2,13 +2,13 @@
- 
+diff --git a/pkgs/development/python-modules/py4j/default.nix b/pkgs/development/python-modules/py4j/default.nix
+index db117e04d128..e8faee8d817d 100644
+--- a/pkgs/development/python-modules/py4j/default.nix
++++ b/pkgs/development/python-modules/py4j/default.nix
+@@ -3,11 +3,11 @@
  buildPythonPackage rec {
-   pname = "psycopg2";
--  version = "2.8.5";
-+  version = "2.8.6";
+   pname = "py4j";
  
-   disabled = isPyPy;
+-  version = "0.10.9";
++  version = "0.10.9.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f7d46240f7a1ae1dd95aab38bd74f7428d46531f69219954266d669da60c0818";
-+    sha256 = "fb23f6c71107c37fd667cb4ea363ddeb936b348bbd6449278eb92c189699f543";
+-    sha256 = "36ec57f43ff8ced260a18aa9a4e46c3500a730cac8860e259cbaa546c2b9db2f";
++    sha256 = "7605e512bf9b002245f5a9121a8c2df9bfd1a6004fe6dd3ff29d46f901719d53";
    };
  
-   buildInputs = lib.optional stdenv.isDarwin openssl;
+   # No tests in archive
