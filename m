@@ -1,40 +1,32 @@
-From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metals: 0.9.4 -> 0.9.5
-Date: Wed, 11 Nov 2020 10:02:41 +0000
-Message-ID: <103427.patch.cb1de9425f09@nixpkgs.nixlore.dev>
-In-Reply-To: <103427@nixpkgs.nixlore.dev>
-References: <103427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mopidy-iris: 3.50.0 -> 3.54.0
+Date: Wed, 11 Nov 2020 10:09:46 +0000
+Message-ID: <103428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103427/commits/cb1de9425f09da163e914b0c7c8a8bf59a0b952b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103428
 X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/metals/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update mopidy to 3.54.0
 
-diff --git a/pkgs/development/tools/metals/default.nix b/pkgs/development/tools/metals/default.nix
-index 55125fbeff45..19e666ced11a 100644
---- a/pkgs/development/tools/metals/default.nix
-+++ b/pkgs/development/tools/metals/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "metals";
--  version = "0.9.4";
-+  version = "0.9.5";
- 
-   deps = stdenv.mkDerivation {
-     name = "${pname}-deps-${version}";
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     '';
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash     = "1k07gg13z3kambvvrxsc27781cd5npb2a50ahdbj7x6j6h67k0pg";
-+    outputHash     = "1hcfnxxahh3yfkpz6ybfr9xsf5mx008rhn7q6p8pmfxrgkdh4c1l";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103428
+base-commit: 13b5c8a4db3ac70eaf424a10427e7d09229cd87e
