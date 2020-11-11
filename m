@@ -1,69 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.gtts-token: 1.1.3 -> 1.1.4
-Date: Wed, 11 Nov 2020 19:11:16 +0000
-Message-ID: <103482.patch.393c1a622235@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] homeassistant: 0.117.5 -> 0.117.6
+Date: Wed, 11 Nov 2020 19:11:17 +0000
+Message-ID: <103482.patch.ae13ecd6d138@nixpkgs.nixlore.dev>
 In-Reply-To: <103482@nixpkgs.nixlore.dev>
 References: <103482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103482/commits/393c1a622235091e023c626c890d6955b825adf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103482/commits/ae13ecd6d138727f299878e96a589981df9e3b9e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable checkPhase for the offline calculation test, disable the online
-test.
 ---
- .../python-modules/gtts-token/default.nix     | 22 +++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 4 ++--
+ pkgs/servers/home-assistant/default.nix            | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gtts-token/default.nix b/pkgs/development/python-modules/gtts-token/default.nix
-index d3443ef0c97e..f3325aab8e6e 100644
---- a/pkgs/development/python-modules/gtts-token/default.nix
-+++ b/pkgs/development/python-modules/gtts-token/default.nix
-@@ -1,31 +1,35 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , requests
-+, pytestCheckHook
- }:
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index add9dcebde39..fa54c2b5f265 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "gtts-token";
--  version = "1.1.3";
-+  version = "1.1.4";
+ {
+-  version = "0.117.5";
++  version = "0.117.6";
+   components = {
+     "abode" = ps: with ps; [ abodepy ];
+     "accuweather" = ps: with ps; [ accuweather ];
+@@ -312,7 +312,7 @@
+     "google_maps" = ps: with ps; [ ]; # missing inputs: locationsharinglib
+     "google_pubsub" = ps: with ps; [ google_cloud_pubsub ];
+     "google_translate" = ps: with ps; [ gtts-token ];
+-    "google_travel_time" = ps: with ps; [ ]; # missing inputs: googlemaps
++    "google_travel_time" = ps: with ps; [ googlemaps ];
+     "google_wifi" = ps: with ps; [ ];
+     "gpmdp" = ps: with ps; [ websocket_client ];
+     "gpsd" = ps: with ps; [ ]; # missing inputs: gps3
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index d0d88f73bc10..fb2909c32538 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -67,7 +67,7 @@ let
+   extraBuildInputs = extraPackages py.pkgs;
  
--  src = fetchPypi {
--    pname = "gTTS-token";
--    inherit version;
--    sha256 = "9d6819a85b813f235397ef931ad4b680f03d843c9b2a9e74dd95175a4bc012c5";
-+  src = fetchFromGitHub {
-+    owner = "boudewijn26";
-+    repo = "gTTS-token";
-+    rev = "v${version}";
-+    sha256 = "0vr52zc0jqyfvsccl67j1baims3cdx2is1y2lpx2kav9gadkn8hp";
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "0.117.5";
++  hassVersion = "0.117.6";
+ 
+ in with py.pkgs; buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -83,7 +83,7 @@ in with py.pkgs; buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = version;
+-    sha256 = "1al2pwj2xrhqyaz2pal4a1bdh4sm63ijfaw8pajghz5z23gf62r0";
++    sha256 = "1f9w7migwmdvnbiv4bi0b31zdfrsg87zgiz2l3gymn6w89f3h8y1";
    };
  
-   propagatedBuildInputs = [
-     requests
-   ];
- 
--  # Tests only in github repo, require working internet connection
--  doCheck = false;
-+  checkInputs = [ pytestCheckHook ];
-+
-+  # requires internet access
-+  disabledTests = [ "test_real" ];
- 
-   meta = with lib; {
-     description = "Calculates a token to run the Google Translate text to speech";
-     homepage = "https://github.com/boudewijn26/gTTS-token";
-     license = licenses.mit;
--    maintainers = [ maintainers.makefu ];
-+    maintainers = with maintainers; [ makefu ];
-   };
- }
- 
+   # leave this in, so users don't have to constantly update their downstream patch handling
