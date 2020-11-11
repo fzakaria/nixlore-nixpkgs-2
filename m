@@ -1,17 +1,17 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: download from mercurial repository to GitHub
-Date: Wed, 11 Nov 2020 01:59:49 +0000
-Message-ID: <102418.r527789918@nixpkgs.nixlore.dev>
-In-Reply-To: <102418@nixpkgs.nixlore.dev>
-References: <102418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flood: init at 3.1.0
+Date: Wed, 11 Nov 2020 03:23:35 +0000
+Message-ID: <102552.c725113942@nixpkgs.nixlore.dev>
+In-Reply-To: <102552@nixpkgs.nixlore.dev>
+References: <102552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102418#pullrequestreview-527789918
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102552#issuecomment-725113942
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Reminder: Please review!**
 
-Reviewed-by: bhipple <bhipple@users.noreply.github.com>
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
