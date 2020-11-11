@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ACME fails with JWS verification error
-Date: Wed, 11 Nov 2020 14:19:11 +0000
-Message-ID: <101445.c725449071@nixpkgs.nixlore.dev>
-In-Reply-To: <101445@nixpkgs.nixlore.dev>
-References: <101445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.18.2 -> 3.18.4
+Date: Wed, 11 Nov 2020 14:58:38 +0000
+Message-ID: <101349.merged.1605106718@nixpkgs.nixlore.dev>
+In-Reply-To: <101349@nixpkgs.nixlore.dev>
+References: <101349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101445#issuecomment-725449071
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101349
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/lets-encrypt-on-20-09/9950/3
+Merged into staging as fad425cfbb125faa45c0508c19aff21f6faee5f3.
