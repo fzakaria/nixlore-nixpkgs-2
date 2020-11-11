@@ -1,41 +1,208 @@
-From: "bennyandresen" <bennyandresen@users.noreply.github.com>
+From: "Benjamin Andresen" <b@lambda.icu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [20.09] cherrypick working graalvm-ce, clj-kondo + babashka from master
-Date: Wed, 11 Nov 2020 22:05:51 +0000
-Message-ID: <103505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] graalvm{8,11}-ce: init at 20.2.0
+Date: Wed, 11 Nov 2020 22:05:52 +0000
+Message-ID: <103505.patch.569c825242a9@nixpkgs.nixlore.dev>
+In-Reply-To: <103505@nixpkgs.nixlore.dev>
+References: <103505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103505/commits/569c825242a96a7dc713ce8b8ed000b5f3e6b432
 X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-clj-kondo and babashka is currently broken on 20.09 and this fixed it
-
-cherry-picked from, PR and message
-76807acbcbeb57f457ad71f957638c5db05f3db2 #103096 clj-kondo: 2020.04.05 -> 2020.11.07
-43ae9045f85c2f4210b5b7df32ea17d821d7988a  #102867 babashka: 0.0.97 -> 0.2.3
-bb885bc8832f57786cb059ea6947bc5e6ac30811 #102693 babashka,clj-kondo: Depend on graalvm-ce
-569c825242a96a7dc713ce8b8ed000b5f3e6b432 #99631 graalvm{8,11}-ce: init at 20.2.0
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-/marvin opt-in
-/status needs_merger
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103505
-base-commit: 3a6ee98b9ea1761e4c85bc3bb14cf1a6fb61ff3c
+ .../compilers/graalvm/community-edition.nix   | 167 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   4 +
+ 2 files changed, 171 insertions(+)
+ create mode 100644 pkgs/development/compilers/graalvm/community-edition.nix
+
+diff --git a/pkgs/development/compilers/graalvm/community-edition.nix b/pkgs/development/compilers/graalvm/community-edition.nix
+new file mode 100644
+index 000000000000..71f3b1560c67
+--- /dev/null
++++ b/pkgs/development/compilers/graalvm/community-edition.nix
+@@ -0,0 +1,167 @@
++{ stdenv, fetchurl, perl, unzip, glibc, zlib, setJavaClassPath }:
++
++let
++  common = javaVersion:
++    let
++      graalvmXXX-ce = stdenv.mkDerivation rec {
++        pname = "graalvm${javaVersion}-ce";
++        version = "20.2.0";
++        srcs = [
++          (fetchurl {
++             sha256 = {  "8" = "1s64zkkrns1ykh6dwpjrqy0hs9m1bb08cf7ss7msx33h9ivir5b0";
++                        "11" = "0aaf0sjsnlckhgsh3j4lph0shahw6slf4yndqcm2swc8i1dlpdsx";
++                      }.${javaVersion};
++             url    = "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-${version}/graalvm-ce-java${javaVersion}-linux-amd64-${version}.tar.gz";
++          })
++          (fetchurl {
++             sha256 = {  "8" = "1cisyyzab4pdvzavnivhy9w6dwn36ybaxw40w767m142fbi06m3b";
++                        "11" = "0p4j6mxajmb0xl41c79154pk4vb8bffgg1nmwislahqjky9jkd4j";
++                      }.${javaVersion};
++             url    = "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-${version}/native-image-installable-svm-java${javaVersion}-linux-amd64-${version}.jar";
++          })
++          (fetchurl {
++             sha256 = {  "8" = "0rwwvk1mkfnl0b50xg7kh6015kjmsw2ra0ckrzmabl88z4bnzh2y";
++                        "11" = "0lc9as2a00j74lp7jby4p10vn5bbkiydzvzk28zfcbsp28p4wvwn";
++                      }.${javaVersion};
++             url    = "https://github.com/oracle/truffleruby/releases/download/vm-${version}/ruby-installable-svm-java${javaVersion}-linux-amd64-${version}.jar";
++          })
++          (fetchurl {
++             sha256 = {  "8" = "0mj8p72qgvvrwpsbk0bsqldynlz1wq07icf951wq5xdbr0whj1gz";
++                        "11" = "1lkszqn4islsza011iabayv6riym0dwnkv83pkmk06b230qjfhzb";
++                      }.${javaVersion};
++             url    = "https://github.com/graalvm/graalpython/releases/download/vm-${version}/python-installable-svm-java${javaVersion}-linux-amd64-${version}.jar";
++          })
++          (fetchurl {
++             sha256 = {  "8" = "1br7camk7y8ych43ws57096100f9kzjvqznh2flmws78ipcrrb66";
++                        "11" = "10swxspjvzh0j82lbpy38dckk69lw1pawqkhnj1hxd05ls36fwq5";
++                      }.${javaVersion};
++             url    = "https://github.com/graalvm/graalvm-ce-builds/releases/download/vm-${version}/wasm-installable-svm-java${javaVersion}-linux-amd64-${version}.jar";
++          })
++        ];
++        nativeBuildInputs = [ unzip perl ];
++        unpackPhase = ''
++           unpack_jar() {
++             jar=$1
++             unzip -o $jar -d $out
++             perl -ne 'use File::Path qw(make_path);
++                       use File::Basename qw(dirname);
++                       if (/^(.+) = (.+)$/) {
++                         make_path dirname("$ENV{out}/$1");
++                         system "ln -s $2 $ENV{out}/$1";
++                       }' $out/META-INF/symlinks
++             perl -ne 'if (/^(.+) = ([r-])([w-])([x-])([r-])([w-])([x-])([r-])([w-])([x-])$/) {
++                         my $mode = ($2 eq 'r' ? 0400 : 0) + ($3 eq 'w' ? 0200 : 0) + ($4  eq 'x' ? 0100 : 0) +
++                                    ($5 eq 'r' ? 0040 : 0) + ($6 eq 'w' ? 0020 : 0) + ($7  eq 'x' ? 0010 : 0) +
++                                    ($8 eq 'r' ? 0004 : 0) + ($9 eq 'w' ? 0002 : 0) + ($10 eq 'x' ? 0001 : 0);
++                         chmod $mode, "$ENV{out}/$1";
++                       }' $out/META-INF/permissions
++             rm -rf $out/META-INF
++           }
++
++           mkdir -p $out
++           arr=($srcs)
++           tar xf ''${arr[0]} -C $out --strip-components=1
++           unpack_jar ''${arr[1]}
++           unpack_jar ''${arr[2]}
++           unpack_jar ''${arr[3]}
++           unpack_jar ''${arr[4]}
++        '';
++
++        installPhase = {
++          "8" = ''
++            # BUG workaround http://mail.openjdk.java.net/pipermail/graal-dev/2017-December/005141.html
++            substituteInPlace $out/jre/lib/security/java.security \
++              --replace file:/dev/random    file:/dev/./urandom \
++              --replace NativePRNGBlocking  SHA1PRNG
++
++            # provide libraries needed for static compilation
++            for f in ${glibc}/lib/* ${glibc.static}/lib/* ${zlib.static}/lib/*; do
++              ln -s $f $out/jre/lib/svm/clibraries/linux-amd64/$(basename $f)
++            done
++
++            # allow using external truffle-api.jar and languages not included in the distrubution
++            rm $out/jre/lib/jvmci/parentClassLoader.classpath
++          '';
++          "11" = ''
++            # BUG workaround http://mail.openjdk.java.net/pipermail/graal-dev/2017-December/005141.html
++            substituteInPlace $out/conf/security/java.security \
++              --replace file:/dev/random    file:/dev/./urandom \
++              --replace NativePRNGBlocking  SHA1PRNG
++
++            # provide libraries needed for static compilation
++            for f in ${glibc}/lib/* ${glibc.static}/lib/* ${zlib.static}/lib/*; do
++              ln -s $f $out/lib/svm/clibraries/linux-amd64/$(basename $f)
++            done
++           '';
++        }.${javaVersion};
++
++        dontStrip = true;
++
++        # copy-paste openjdk's preFixup
++        preFixup = ''
++          # Set JAVA_HOME automatically.
++          mkdir -p $out/nix-support
++          cat <<EOF > $out/nix-support/setup-hook
++            if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
++          EOF
++        '';
++
++        postFixup = ''
++          rpath="${ {  "8" = "$out/jre/lib/amd64/jli:$out/jre/lib/amd64/server:$out/jre/lib/amd64";
++                      "11" = "$out/lib/jli:$out/lib/server:$out/lib";
++                    }.${javaVersion}
++                 }:${
++            stdenv.lib.makeLibraryPath [
++              stdenv.cc.cc.lib # libstdc++.so.6
++              zlib             # libz.so.1
++            ]}"
++
++          for f in $(find $out -type f -perm -0100); do
++            patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$f" || true
++            patchelf --set-rpath   "$rpath"                                    "$f" || true
++
++            if ldd "$f" | fgrep 'not found'; then echo "in file $f"; fi
++          done
++        '';
++
++        propagatedBuildInputs = [ setJavaClassPath zlib ]; # $out/bin/native-image needs zlib to build native executables
++
++        doInstallCheck = true;
++        installCheckPhase = ''
++          echo ${stdenv.lib.escapeShellArg ''
++                   public class HelloWorld {
++                     public static void main(String[] args) {
++                       System.out.println("Hello World");
++                     }
++                   }
++                 ''} > HelloWorld.java
++          $out/bin/javac HelloWorld.java
++
++          # run on JVM with Graal Compiler
++          $out/bin/java -XX:+UnlockExperimentalVMOptions -XX:+EnableJVMCI -XX:+UseJVMCICompiler HelloWorld | fgrep 'Hello World'
++
++          # Ahead-Of-Time compilation
++          $out/bin/native-image --no-server HelloWorld
++          ./helloworld | fgrep 'Hello World'
++
++          # Ahead-Of-Time compilation with --static
++          $out/bin/native-image --no-server --static HelloWorld
++          ./helloworld | fgrep 'Hello World'
++        '';
++
++        passthru.home = graalvmXXX-ce;
++
++        meta = with stdenv.lib; {
++          homepage = "https://www.graalvm.org/";
++          description = "High-Performance Polyglot VM";
++          license = with licenses; [ upl gpl2Classpath bsd3 ];
++          maintainers = with maintainers; [ bandresen volth hlolli glittershark ];
++          platforms = [ "x86_64-linux" ];
++        };
++      };
++    in
++      graalvmXXX-ce;
++in {
++  graalvm8-ce  = common  "8";
++  graalvm11-ce = common "11";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9379300218c1..857f4f2179bd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9203,6 +9203,10 @@ in
+     inherit (darwin) libiconv libobjc libresolv;
+   }) mx jvmci8 graalvm8;
+ 
++  inherit (callPackages ../development/compilers/graalvm/community-edition.nix { })
++    graalvm8-ce
++    graalvm11-ce;
++
+   inherit (callPackages ../development/compilers/graalvm/enterprise-edition.nix { })
+     graalvm8-ee
+     graalvm11-ee;
