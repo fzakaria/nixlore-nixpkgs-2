@@ -1,15 +1,25 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gifski: 1.2.2 -> 1.2.4
-Date: Wed, 11 Nov 2020 08:44:47 +0000
-Message-ID: <103410.merged.1605084287@nixpkgs.nixlore.dev>
-In-Reply-To: <103410@nixpkgs.nixlore.dev>
-References: <103410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openshot-qt: enable on darwin
+Date: Wed, 11 Nov 2020 08:45:33 +0000
+Message-ID: <103339.rc521202102@nixpkgs.nixlore.dev>
+In-Reply-To: <103339.patch.972bcb496d13@nixpkgs.nixlore.dev>
+References: <103339@nixpkgs.nixlore.dev> <103339.patch.972bcb496d13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103410
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103339#discussion_r521202102
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db8d278432374eb3e6f26fc4f30e3553a7fc67a5.
+> diff --git a/pkgs/applications/video/openshot-qt/default.nix b/pkgs/applications/video/openshot-qt/default.nix
+> @@ -47,6 +54,6 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
+>      '';
+>      license = with licenses; gpl3Plus;
+>      maintainers = with maintainers; [ AndersonTorres ];
+> -    platforms = with platforms; linux;
+> +    platforms = with platforms; darwin ++ linux;
+
+```suggestion
+    platforms = platforms.unix;
+```
