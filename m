@@ -1,59 +1,37 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gitea cannot use Postfix sendmail
-Date: Wed, 11 Nov 2020 17:10:57 +0000
-Message-ID: <103446.c725545963@nixpkgs.nixlore.dev>
-In-Reply-To: <103446@nixpkgs.nixlore.dev>
-References: <103446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] pythonPackages.py-multihash: 0.2.3 -> 1.0.0
+Date: Wed, 11 Nov 2020 17:13:49 +0000
+Message-ID: <103468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103446#issuecomment-725545963
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103468
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hmenke service gitea with `MAILER_TYPE = "sendmail";` not correct work on sandboxing mode.
+(cherry picked from commit dd7b6a5160fa8ad3eee3445e979cbbc2ba75f059)
+original PR: #101801
 
-Custom working patch:
-```
-diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index af80e99746b..bd546f6d538 100644
---- a/nixos/modules/services/misc/gitea.nix
-+++ b/nixos/modules/services/misc/gitea.nix
-@@ -516,33 +516,16 @@ in
-         RuntimeDirectory = "gitea";
-         RuntimeDirectoryMode = "0755";
-         # Access write directories
--        ReadWritePaths = [ cfg.dump.backupDir cfg.repositoryRoot cfg.stateDir cfg.lfs.contentDir ];
-+        ReadWritePaths = [ cfg.dump.backupDir cfg.repositoryRoot cfg.stateDir cfg.lfs.contentDir "/var/lib/postfix/queue/maildrop" ];
-         UMask = "0027";
-         # Capabilities
-         CapabilityBoundingSet = "";
--        # Security
--        NoNewPrivileges = true;
-         # Sandboxing
-         ProtectSystem = "strict";
-         ProtectHome = true;
-         PrivateTmp = true;
--        PrivateDevices = true;
--        PrivateUsers = true;
--        ProtectHostname = true;
--        ProtectClock = true;
--        ProtectKernelTunables = true;
--        ProtectKernelModules = true;
--        ProtectKernelLogs = true;
-         ProtectControlGroups = true;
--        RestrictAddressFamilies = [ "AF_UNIX AF_INET AF_INET6" ];
--        LockPersonality = true;
--        MemoryDenyWriteExecute = true;
--        RestrictRealtime = true;
--        RestrictSUIDSGID = true;
-         PrivateMounts = true;
--        # System Call Filtering
--        SystemCallArchitectures = "native";
--        SystemCallFilter = "~@clock @cpu-emulation @debug @keyring @memlock @module @mount @obsolete @raw-io @reboot @resources @setuid @swap";
-       };
+###### Motivation for this change
+Package fails to build without this.
 
-       environment = {
+cc @mweinelt
 
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103468
+base-commit: e6421306f6d8e81c6c484c060e6600de5713abb1
