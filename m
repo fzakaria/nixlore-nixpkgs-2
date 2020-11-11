@@ -1,35 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.packet-python: 1.43.0 -> 1.43.1
-Date: Wed, 11 Nov 2020 15:02:23 +0000
-Message-ID: <103462.patch.686fd3aa3823@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.pandas: 1.1.1 -> 1.1.3
+Date: Wed, 11 Nov 2020 15:02:24 +0000
+Message-ID: <103462.patch.caa139243ddb@nixpkgs.nixlore.dev>
 In-Reply-To: <103462@nixpkgs.nixlore.dev>
 References: <103462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/686fd3aa3823065b3e8db2d98569410efcbb978a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/caa139243ddb5750158e38d005beabec079c11ba
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/packet-python/default.nix | 4 ++--
+ pkgs/development/python-modules/pandas/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/packet-python/default.nix b/pkgs/development/python-modules/packet-python/default.nix
-index 02255f4bfd70..1552148ae37b 100644
---- a/pkgs/development/python-modules/packet-python/default.nix
-+++ b/pkgs/development/python-modules/packet-python/default.nix
-@@ -12,10 +12,10 @@
+diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+index d4c9706fe654..55b2ddf55d62 100644
+--- a/pkgs/development/python-modules/pandas/default.nix
++++ b/pkgs/development/python-modules/pandas/default.nix
+@@ -31,11 +31,11 @@ let
  
- buildPythonPackage rec {
-   pname = "packet-python";
--  version = "1.43.0";
-+  version = "1.43.1";
+ in buildPythonPackage rec {
+   pname = "pandas";
+-  version = "1.1.1";
++  version = "1.1.3";
+ 
    src = fetchPypi {
      inherit pname version;
--    sha256 = "48fcc5ca6e7f3d84ef91016585d1894bb9deb3dae6591ffab90fdf05006c3e48";
-+    sha256 = "e333fb5ce45a3f283ddeb6261d061b39328b82eb440a89233fa08ce3fec2fcf0";
+-    sha256 = "53328284a7bb046e2e885fd1b8c078bd896d7fc4575b915d4936f54984a2ba67";
++    sha256 = "babbeda2f83b0686c9ad38d93b10516e68cdcd5771007eb80a763e98aaf44613";
    };
-   nativeBuildInputs = [ pytestrunner ];
-   propagatedBuildInputs = [ requests ];
+ 
+   checkInputs = [ pytest glibcLocales moto hypothesis ];
