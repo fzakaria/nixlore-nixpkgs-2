@@ -1,134 +1,157 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/vector: add module
-Date: Wed, 11 Nov 2020 03:51:19 +0000
-Message-ID: <103393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/vector: add module
+Date: Wed, 11 Nov 2020 03:51:20 +0000
+Message-ID: <103393.patch.627dfecaddb7@nixpkgs.nixlore.dev>
+In-Reply-To: <103393@nixpkgs.nixlore.dev>
+References: <103393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103393/commits/627dfecaddb7461956bce70059edc885efcd292b
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-add the vector service on nixos
-
-###### Things done
-
-I took inspiration from https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/monitoring/loki.nix
-Not sure exactly what all the options should be.
-
-I'm testing with the following in my configuration
-```
-    vector = {
-      enable = true;
-      configuration = {
-        sources.input.type = "journald";
-
-        transforms.level = {
-          type = "lua";
-          inputs = ["input"];
-          version = "2";
-
-          hooks = {
-            process = ''
-            function (event, emit)
-              message = event.log.message
-              level = string.match(message, "le?ve?l=(%w+)")
-              msg = string.match(message, "me?ss?a?ge?=(.+)")
-              if level then
-                event.log.level = level
-                event.log.message = msg
-              end
-              -- Very important! Emit the processed event.
-              emit(event)
-            end
-            '';
-          };
-        };
-
-
-        sinks = {
-
-          file = {
-            type = "file";
-            inputs = ["level"];
-            path = "./logs/day-%d.log";
-            encoding = {
-              codec = "ndjson";
-            };
-          };
-
-
-          loki = {
-            endpoint = "http://localhost:3100";
-            inputs = ["level"]; 
-            type = "loki";
-
-            # Labels
-            labels = {
-              level = "{{ level }}";
-            };
-          };
-        };
-      };
-```
-
-The corresponding generated vector.toml file looks correct
-```
-[sinks]
-[sinks.file]
-inputs = ["level"]
-path = "./logs/day-%d.log"
-type = "file"
-
-[sinks.file.encoding]
-codec = "ndjson"
-
-[sinks.loki]
-endpoint = "http://localhost:3100"
-inputs = ["level"]
-type = "loki"
-
-[sinks.loki.labels]
-level = "{{ level }}"
-
-[sources]
-[sources.input]
-type = "journald"
-
-[transforms]
-[transforms.level]
-inputs = ["input"]
-type = "lua"
-version = "2"
-
-[transforms.level.hooks]
-process = "function (event, emit)\n  message = event.log.message\n  level = string.match(message, \"le?ve?l=(%w+)\")\n  msg = string.match(message, \"me?ss?a?ge?=(.+)\")\n  if level then\n    event.log.level = level\n    event.log.message = msg\n  end\n  -- Very important! Emit the processed event.\n  emit(event)\nend\n"
-```
-
-However I get an error starting up vector
-```
-Nov 11 03:35:55.482 ERROR vector: Configuration error: "/nix/store/pqjw0696125zylh3912f289rpwblsnm8-vector.toml": unknown variant `file`, there are no variants for key `sinks.file`
-```
-
-I can't figure out why. I'm currently using a similar vector.toml file with a docker setup and I don't have this error.
-
-@thoughtpolice if you have any thoughts on this, I'm happy to try them.
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103393
-base-commit: 389ac5f00e4895a9b3a86967808c8d23c69f7110
+ nixos/modules/module-list.nix             |  1 +
+ nixos/modules/services/logging/vector.nix | 61 +++++++++++++++++++++++
+ nixos/tests/all-tests.nix                 |  1 +
+ nixos/tests/vector.nix                    | 37 ++++++++++++++
+ 4 files changed, 100 insertions(+)
+ create mode 100644 nixos/modules/services/logging/vector.nix
+ create mode 100644 nixos/tests/vector.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 6ac12e4e1387..0c281da84167 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -396,6 +396,7 @@
+   ./services/logging/rsyslogd.nix
+   ./services/logging/syslog-ng.nix
+   ./services/logging/syslogd.nix
++  ./services/logging/vector.nix
+   ./services/mail/clamsmtp.nix
+   ./services/mail/davmail.nix
+   ./services/mail/dkimproxy-out.nix
+diff --git a/nixos/modules/services/logging/vector.nix b/nixos/modules/services/logging/vector.nix
+new file mode 100644
+index 000000000000..a7c54ad75fde
+--- /dev/null
++++ b/nixos/modules/services/logging/vector.nix
+@@ -0,0 +1,61 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++let cfg = config.services.vector;
++
++in {
++  options.services.vector = {
++    enable = mkEnableOption "Vector";
++
++    journaldAccess = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Enable Vector to access journald.
++      '';
++    };
++
++    settings = mkOption {
++      type = (pkgs.formats.json { }).type;
++      default = { };
++      description = ''
++        Specify the configuration for Vector in Nix.
++      '';
++    };
++  };
++
++  config = mkIf cfg.enable {
++
++    users.groups.vector = { };
++    users.users.vector = {
++      description = "Vector service user";
++      group = "vector";
++      isSystemUser = true;
++    };
++    systemd.services.vector = {
++      description = "Vector event and log aggregator";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network-online.target" ];
++      requires = [ "network-online.target" ];
++      serviceConfig = let
++        format = pkgs.formats.toml { };
++        conf = format.generate "vector.toml" cfg.settings;
++        validateConfig = file:
++          pkgs.runCommand "validate-vector-conf" { } ''
++            ${pkgs.vector}/bin/vector validate --no-topology --no-environment "${file}"
++            ln -s "${file}" "$out"
++          '';
++      in {
++        ExecStart = "${pkgs.vector}/bin/vector --config ${validateConfig conf}";
++        User = "vector";
++        Group = "vector";
++        Restart = "no";
++        StateDirectory = "vector";
++        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
++        AmbientCapabilities = "CAP_NET_BIND_SERVICE";
++        # This group is required for accessing journald.
++        SupplementaryGroups = mkIf cfg.journaldAccess "systemd-journal";
++      };
++    };
++  };
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index d4aff486225d..38354a765286 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -376,6 +376,7 @@ in
+   uwsgi = handleTest ./uwsgi.nix {};
+   v2ray = handleTest ./v2ray.nix {};
+   vault = handleTest ./vault.nix {};
++  vector = handleTest ./vector.nix {};
+   victoriametrics = handleTest ./victoriametrics.nix {};
+   virtualbox = handleTestOn ["x86_64-linux"] ./virtualbox.nix {};
+   wasabibackend = handleTest ./wasabibackend.nix {};
+diff --git a/nixos/tests/vector.nix b/nixos/tests/vector.nix
+new file mode 100644
+index 000000000000..3da7d0f30edd
+--- /dev/null
++++ b/nixos/tests/vector.nix
+@@ -0,0 +1,37 @@
++{ system ? builtins.currentSystem, config ? { }
++, pkgs ? import ../.. { inherit system config; } }:
++
++with import ../lib/testing-python.nix { inherit system pkgs; };
++with pkgs.lib;
++
++{
++  test1 = makeTest {
++    name = "vector-test1";
++    meta.maintainers = [ pkgs.stdenv.lib.maintainers.thoughtpolice ];
++
++    machine = { config, pkgs, ... }: {
++      services.vector = {
++        enable = true;
++        journaldAccess = true;
++        settings = {
++          sources.journald.type = "journald";
++
++          sinks = {
++            file = {
++              type = "file";
++              inputs = [ "journald" ];
++              path = "/var/lib/vector/logs.log";
++              encoding = { codec = "ndjson"; };
++            };
++          };
++        };
++      };
++    };
++
++    # ensure vector is forwarding the messages appropriately
++    testScript = ''
++      machine.wait_for_unit("vector.service")
++      machine.succeed("test -f /var/lib/vector/logs.log")
++    '';
++  };
++}
