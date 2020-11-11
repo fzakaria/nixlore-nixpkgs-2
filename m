@@ -1,39 +1,60 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libjxl: init at 2021-06-22-409efe02 (jpeg-xl reference implementation)
-Date: Wed, 11 Nov 2020 09:03:06 +0000
-Message-ID: <103160.c725297929@nixpkgs.nixlore.dev>
-In-Reply-To: <103160@nixpkgs.nixlore.dev>
-References: <103160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tree-wide: unify Bash completions outputs
+Date: Wed, 11 Nov 2020 09:04:03 +0000
+Message-ID: <103421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103160#issuecomment-725297929
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103421
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 103160` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build:
+Unify the output location where bash completions are being stored. Both
+`$out/share/bash-completion/completions` and `$out/etc/bash_completion.d` were
+being used. This PR starts the unification under the former location.
 
-- jpeg-xl
-```
-/tmp/nix-build-jpeg-xl-2020-10-29-8f2e0857.drv-0/jpeg-xl-8f2e085/lib/extras/codec_apng.cc:222:13: error: use of undeclared identifier 'fmemopen'; did you mean 'freopen'?
-  if (!(f = fmemopen((void*)bytes.data(), bytes.size(), "rb"))) {
-            ^~~~~~~~
-            freopen
-/nix/store/h144jawqa92rqjhaahrsikq5j2dwkh5n-Libsystem-osx-10.12.6/include/stdio.h:248:7: note: 'freopen' declared here
-FILE    *freopen(const char * __restrict, const char * __restrict,
-         ^
-/tmp/nix-build-jpeg-xl-2020-10-29-8f2e0857.drv-0/jpeg-xl-8f2e085/lib/extras/codec_apng.cc:222:22: error: cannot initialize a parameter of type 'const char *' with an rvalue of type 'void *'
-  if (!(f = fmemopen((void*)bytes.data(), bytes.size(), "rb"))) {
-                     ^~~~~~~~~~~~~~~~~~~
-/nix/store/h144jawqa92rqjhaahrsikq5j2dwkh5n-Libsystem-osx-10.12.6/include/stdio.h:248:38: note: passing argument to parameter here
-FILE    *freopen(const char * __restrict, const char * __restrict,
-                                        ^
-2 errors generated.
-make[2]: *** [lib/CMakeFiles/jxl_extras-static.dir/build.make:160: lib/CMakeFiles/jxl_extras-static.dir/extras/codec_apng.cc.o] Error 1
-make[2]: *** Waiting for unfinished jobs....
-make[1]: *** [CMakeFiles/Makefile2:1180: lib/CMakeFiles/jxl_extras-static.dir/all] Error 2
-make: *** [Makefile:160: all] Error 2
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+* [x] gammu
+* [x] prevo-tools
+* [x] todo-txt-cli
+* [x] gitAndTools.git-bug
+* [x] gitAndTools.git-stree
+* [x] gitAndTools.git
+* [x] gitAndTools.top-git
+* [x] purescript
+* [x] backblaze-b2
+* [ ] ceph-client - was already broken
+* [x] trace-cmd
+* [x] awscli
+* [x] awscli2
+* [x] google-cloud-sdk
+* [x] tarsnap
+* [x] btrfs-progs
+* [x] yandex-disk
+* [x] gibo
+* [x] powerline-rs
+* [x] pass.extensions.pass-import
+* [x] pass.extensions.pass-update
+* [x] awsebcli
+* [x] nixos-container
+* [x] perlPackages.AppClusterSSH
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103421
+base-commit: f820f6eddf3b8196ddd4091f643e24731e2499dd
