@@ -1,33 +1,39 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "Finn Behrens" <me@kloenk.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netatalk: remove glibc input
-Date: Wed, 11 Nov 2020 21:06:14 +0000
-Message-ID: <103498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netatalk: remove glibc input
+Date: Wed, 11 Nov 2020 21:06:15 +0000
+Message-ID: <103498.patch.4d2f06ea5094@nixpkgs.nixlore.dev>
+In-Reply-To: <103498@nixpkgs.nixlore.dev>
+References: <103498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103498/commits/4d2f06ea5094302e06c1bd124f66d322af527f3b
 X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-netatalk failes to build
-
-###### Things done
-
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103498
-base-commit: 413237b4edcabede6dab53664c4d051d4c1d109f
+ pkgs/tools/filesystems/netatalk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/netatalk/default.nix b/pkgs/tools/filesystems/netatalk/default.nix
+index f7732cd76fd7..6abad445517b 100644
+--- a/pkgs/tools/filesystems/netatalk/default.nix
++++ b/pkgs/tools/filesystems/netatalk/default.nix
+@@ -1,6 +1,6 @@
+ { fetchurl, stdenv, autoreconfHook, pkgconfig, perl, python
+ , db, libgcrypt, avahi, libiconv, pam, openssl, acl
+-, ed, glibc, libevent
++, ed, libtirpc, libevent
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+     /^afpd_LDADD
+     /am__append_2
+     a
+-      ${glibc.static}/lib/librpcsvc.a \\
++      ${libtirpc}/lib/libtirpc.so \\
+     .
+     w
+     EOF
