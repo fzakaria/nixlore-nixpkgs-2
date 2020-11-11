@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.py-multihash: 0.2.3 -> 1.0.0
-Date: Wed, 11 Nov 2020 16:32:28 +0000
-Message-ID: <101801.rc521483167@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2020 16:33:24 +0000
+Message-ID: <101801.rc521484102@nixpkgs.nixlore.dev>
 In-Reply-To: <101801.rc513807156@nixpkgs.nixlore.dev>
 References: <101801@nixpkgs.nixlore.dev> <101801.rc513807156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101801#discussion_r521483167
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101801#discussion_r521484102
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    sed -i "s/base58>=.*/base58',/" setup.py
 
-There are tags though. https://github.com/multiformats/py-multihash/releases
+pypi is on 0.2.3 and the version at https://github.com/multiformats/py-multihash is 1.0.0.
