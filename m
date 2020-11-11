@@ -1,21 +1,17 @@
-From: "mannp" <mannp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: broadcom-wl-dkms: Doesn't compile with kernel >= 5.9
-Date: Wed, 11 Nov 2020 14:18:31 +0000
-Message-ID: <101040.c725448722@nixpkgs.nixlore.dev>
-In-Reply-To: <101040@nixpkgs.nixlore.dev>
-References: <101040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrum: 4.0.3 -> 4.0.4
+Date: Wed, 11 Nov 2020 22:39:04 +0000
+Message-ID: <100635.c725700682@nixpkgs.nixlore.dev>
+In-Reply-To: <100635@nixpkgs.nixlore.dev>
+References: <100635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101040#issuecomment-725448722
-X-GitHub-Login: mannp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100635#issuecomment-725700682
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @bagnaram thanks for the reply and the solution :+1: 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I am not sure if 5.9 is a cutting edge kernel on nix, as am not really looking to patch things to get a working distro.
-
-As I cannot currently get 5.8 to build either I may try your patch to at least get a working installation.
-
-Cheers.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/365
