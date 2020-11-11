@@ -1,33 +1,40 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zoom-us: support alsa
-Date: Wed, 11 Nov 2020 19:23:45 +0000
-Message-ID: <103485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zoom-us: support alsa
+Date: Wed, 11 Nov 2020 19:23:46 +0000
+Message-ID: <103485.patch.d3521527b4ad@nixpkgs.nixlore.dev>
+In-Reply-To: <103485@nixpkgs.nixlore.dev>
+References: <103485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103485/commits/d3521527b4ad2358ce2b4fe523c616e4857a3db3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-So zoom-us supports pure alsa setups
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103485
-base-commit: d3a30145c34cb86ecb9f55066414a4401bbacdee
+ .../networking/instant-messengers/zoom-us/default.nix         | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+index 6c072118bc88..feac6ff8fa43 100644
+--- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+@@ -8,6 +8,7 @@
+ # Runtime
+ , coreutils, faac, pciutils, procps, utillinux
+ , pulseaudioSupport ? true, libpulseaudio ? null
++, alsaSupport ? stdenv.isLinux, alsaLib ? null
+ }:
+ 
+ assert pulseaudioSupport -> libpulseaudio != null;
+@@ -45,7 +46,8 @@ in mkDerivation {
+     qtscript qtwebchannel qtwebengine qtimageformats qtsvg qttools qtwayland
+   ];
+ 
+-  runtimeDependencies = optional pulseaudioSupport libpulseaudio;
++  runtimeDependencies = optional pulseaudioSupport libpulseaudio
++    ++ optional alsaSupport alsaLib;
+ 
+   installPhase =
+     let
