@@ -1,40 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mcncm" <mcncm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] globalarrays: 5.7.2 -> 5.8
-Date: Wed, 11 Nov 2020 07:31:29 +0000
-Message-ID: <103411.patch.8e9b77130da4@nixpkgs.nixlore.dev>
-In-Reply-To: <103411@nixpkgs.nixlore.dev>
-References: <103411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.qutip: init at 4.5.2
+Date: Wed, 11 Nov 2020 07:39:22 +0000
+Message-ID: <103412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103411/commits/8e9b77130da43189be22c8ac07545f04a7d1dc6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103412
+X-GitHub-Login: mcncm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/globalarrays/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* Does not use OpenMP by default
+* May be overly conservative in disabling python versions older than 3.5
+* Note that build time is a bit long, in part due to tests. It might be
+  preferable to disable these in the future.
 
-diff --git a/pkgs/development/libraries/globalarrays/default.nix b/pkgs/development/libraries/globalarrays/default.nix
-index 423272fcd455..5f700f73515a 100644
---- a/pkgs/development/libraries/globalarrays/default.nix
-+++ b/pkgs/development/libraries/globalarrays/default.nix
-@@ -3,7 +3,7 @@
- } :
- 
- let
--  version = "5.7.2";
-+  version = "5.8";
- 
- in stdenv.mkDerivation {
-   pname = "globalarrays";
-@@ -13,7 +13,7 @@ in stdenv.mkDerivation {
-     owner = "GlobalArrays";
-     repo = "ga";
-     rev = "v${version}";
--    sha256 = "0c1y9a5jpdw9nafzfmvjcln1xc2gklskaly0r1alm18ng9zng33i";
-+    sha256 = "0bky91ncz6vy0011ps9prsnq9f4a5s5xwr23kkmi39xzg0417mnd";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+###### Motivation for this change
+
+This is a fairly popular quantum simulation package that it would be nice to have easy access to.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- ~~[ ] Tested execution of all binary files (usually in `./result/bin/`)~~ (N/A)
+- [x] Built the package with `nix-shell -p 'python$X.withPackages (ps: [ ps.qutip ])'`, for `X`={`36`,`37`,`38`}, and imported the module in a repl of the respective Python version.
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103412
+base-commit: c945b47a25d4fa0c0ac342291b2142eb9807a746
