@@ -1,54 +1,37 @@
 From: "lzhang10" <lzhang10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Non-root ZFS data pool is not imported with -f
-Date: Wed, 11 Nov 2020 00:56:30 +0000
-Message-ID: <103373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfs: Force import non-root ZFS data pool
+Date: Wed, 11 Nov 2020 00:58:56 +0000
+Message-ID: <103374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103374
 X-GitHub-Login: lzhang10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Data pool will be import with zpool -f when either
+boot.zfs.forceImportAll is set, or zfs_force=1 kernel parameter is
+given.
 
-When boot.zfs.forceImportAll is set (default is true), or zfs_force=1 kernel parameter is given, non-root ZFS data pool should be imported with zpool -f option.
+Close: https://github.com/NixOS/nixpkgs/issues/103373
 
-This is not implemented in the current master 23b939c. If a data pool was not exported from another host, NixOS boot will hang trying to import the pool without -f option. This happens regardless of the value of boot.zfs.forceImportAll or the zfs_force=1 option.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
+###### Things done
 
-  boot.zfs.forceImportAll = true;
-  boot.zfs.extraPools = ["tank"];
-
-will cause boot to hang when data pool tank was last used by another host and was not exported.
-
-**Expected behavior**
-tank was import with zpool -f
-
-**Additional context**
-PR incoming.
-
-**Notify maintainers**
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.62, NixOS, 21.03.git.450ff80f2M (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.8`
- - nixpkgs: `/home/user/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/103373
+GitHub: https://github.com/NixOS/nixpkgs/pull/103374
+base-commit: 23b939cfc336612fc7c5ba6213aea7966c872153
