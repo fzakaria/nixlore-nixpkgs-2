@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python3Packages.scour: 0.38 -> 0.38.1.post1
-Date: Wed, 11 Nov 2020 15:03:05 +0000
-Message-ID: <103462.patch.590c5949e251@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python3Packages.screeninfo: 0.6.5 -> 0.6.6
+Date: Wed, 11 Nov 2020 15:03:06 +0000
+Message-ID: <103462.patch.eb913190d3f3@nixpkgs.nixlore.dev>
 In-Reply-To: <103462@nixpkgs.nixlore.dev>
 References: <103462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/590c5949e251351db574c3521ac21bbd2fbc6115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/eb913190d3f35ccb50acd9e31c267f6d754b1a99
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/scour/default.nix | 4 ++--
+ pkgs/development/python-modules/screeninfo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scour/default.nix b/pkgs/development/python-modules/scour/default.nix
-index 4f1f39293869..3d2e07226612 100644
---- a/pkgs/development/python-modules/scour/default.nix
-+++ b/pkgs/development/python-modules/scour/default.nix
+diff --git a/pkgs/development/python-modules/screeninfo/default.nix b/pkgs/development/python-modules/screeninfo/default.nix
+index 9ee04cb50a82..142730781d65 100644
+--- a/pkgs/development/python-modules/screeninfo/default.nix
++++ b/pkgs/development/python-modules/screeninfo/default.nix
 @@ -2,11 +2,11 @@
  
- buildPythonPackage rec {
-   pname = "scour";
--  version = "0.38";
-+  version = "0.38.1.post1";
+ buildPythonApplication rec {
+   pname = "screeninfo";
+-  version = "0.6.5";
++  version = "0.6.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "cf50a13dcdf8cfe1861f0ce334f413604e376a7681c5b181e15322f43c3befcd";
-+    sha256 = "81b93dcfc57338f1260db4fb62697b653770a8a8bd756dcba3640c9b558a7145";
+-    sha256 = "0vcw54crdgmbzwlrfg80kd1a8p9i10yks8k0szzi0k5q80zhp8xz";
++    sha256 = "c93fcc3c9421cc2046e57468241c4c08c0c6cffd0e05a85cb0b18de8fe8b026f";
    };
  
-   propagatedBuildInputs = [ six ];
+   # dataclasses is a compatibility shim for python 3.6 ONLY
