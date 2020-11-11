@@ -1,36 +1,36 @@
-From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy-iris: 3.50.0 -> 3.54.0
-Date: Wed, 11 Nov 2020 10:09:47 +0000
-Message-ID: <103428.patch.84dc7b87cdda@nixpkgs.nixlore.dev>
-In-Reply-To: <103428@nixpkgs.nixlore.dev>
-References: <103428@nixpkgs.nixlore.dev>
+Subject: Re: glibc fails to build on macOS
+Date: Wed, 11 Nov 2020 10:15:19 +0000
+Message-ID: <103356.c725334753@nixpkgs.nixlore.dev>
+In-Reply-To: <103356@nixpkgs.nixlore.dev>
+References: <103356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103428/commits/84dc7b87cddaeb69b6239a70c03525f4256aa5d9
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103356#issuecomment-725334753
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mopidy/iris.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+First of all, I think that you meant @edolstra and not `@eelco`, please check in `maintainers/maintainer-list.nix` first which GitHub handle is *actually* associated with a maintainer.
 
-diff --git a/pkgs/applications/audio/mopidy/iris.nix b/pkgs/applications/audio/mopidy/iris.nix
-index 48f955fd7137..a8530a30458f 100644
---- a/pkgs/applications/audio/mopidy/iris.nix
-+++ b/pkgs/applications/audio/mopidy/iris.nix
-@@ -2,11 +2,11 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "Mopidy-Iris";
--  version = "3.50.0";
-+  version = "3.54.0";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "04miwf0dqb8jir9g7xkfnn3l62bdn74ap03kqzz2v3byg64f1p0g";
-+    sha256 = "0qnshn77dv7fl6smwnpnbq67mbc1vic9gf85skiqnqy8v8w5829f";
-   };
- 
-   propagatedBuildInputs = [
+Also, do you have something like `NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1` set in your environment? Because `glibc` is actually supported for Linux platforms *only* and shouldn't even evaluate on darwin.
+
+FWIW I updated the patches (basically, all references to the `sunrpc/`-subtree had to be removed as this deprecated feature was dropped entirely in 2.32), so my local diff currently looks like this: https://gist.github.com/Ma27/2e2fc652d027d6aebe2cb200eb6bf7da
+
+However, when trying to build `glibc` on a macOS machine, you'll get the following errors while running `./configure`:
+
+```
+sparc x86_64 checking whether clang compiles in -mx32 mode by default... no
+
+configure: error:
+*** The GNU C library is currently unavailable for this platform.
+*** If you are interested in seeing glibc on this platform visit
+*** the "How to submit a new port" in the wiki:
+***   https://sourceware.org/glibc/wiki/#Development
+*** and join the community!
+builder for '/nix/store/mqvnddf484qxlf3q8d1d73pqjm0c8abh-glibc-2.32.drv' failed with exit code 1
+error: build of '/nix/store/mqvnddf484qxlf3q8d1d73pqjm0c8abh-glibc-2.32.drv' failed
+```
+
+cc @vcunat @SuperSandro2000
