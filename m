@@ -1,38 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluent-bit: 1.6.2 -> 1.6.3
-Date: Wed, 11 Nov 2020 06:12:58 +0000
-Message-ID: <103404.patch.88894b56921a@nixpkgs.nixlore.dev>
-In-Reply-To: <103404@nixpkgs.nixlore.dev>
-References: <103404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.google_cloud_automl: 2.0.0 -> 2.1.0
+Date: Wed, 11 Nov 2020 06:17:55 +0000
+Message-ID: <103300.r527889081@nixpkgs.nixlore.dev>
+In-Reply-To: <103300@nixpkgs.nixlore.dev>
+References: <103300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103404/commits/88894b56921ab388ac17e21943ba1952ab53b2ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103300#pullrequestreview-527889081
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fluent-bit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/fluent-bit/default.nix b/pkgs/tools/misc/fluent-bit/default.nix
-index 0f67ab84d443..7616e6a5b304 100644
---- a/pkgs/tools/misc/fluent-bit/default.nix
-+++ b/pkgs/tools/misc/fluent-bit/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fluent-bit";
--  version = "1.6.2";
-+  version = "1.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "fluent";
-     repo = "fluent-bit";
-     rev = "v${version}";
--    sha256 = "0v2n43mn6n4nn6r2d4ksp98793xkx334xp078vhvgi01nsmd60x7";
-+    sha256 = "0c8b5xg1shdncw24jsnzwk96ln4qmw1h2qlxv6467lf083kz0azw";
-   };
- 
-   nativeBuildInputs = [ cmake flex bison ];
+LGTM
+
+Result of nixpkgs-review pr 103300 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python37Packages.google_cloud_automl
+- python38Packages.google_cloud_automl
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
