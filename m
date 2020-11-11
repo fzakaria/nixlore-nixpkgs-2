@@ -1,47 +1,32 @@
-From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bloop: 1.4.4 -> 1.4.5
-Date: Wed, 11 Nov 2020 09:58:10 +0000
-Message-ID: <103426.patch.b79207675836@nixpkgs.nixlore.dev>
-In-Reply-To: <103426@nixpkgs.nixlore.dev>
-References: <103426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metals: 0.9.4 -> 0.9.5
+Date: Wed, 11 Nov 2020 10:02:40 +0000
+Message-ID: <103427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103426/commits/b79207675836d5911aadb2c802de8e735446c80e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103427
 X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/bloop/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Update metals to 0.9.5
 
-diff --git a/pkgs/development/tools/build-managers/bloop/default.nix b/pkgs/development/tools/build-managers/bloop/default.nix
-index 61a6b4bed4c0..4c6d47ecb189 100644
---- a/pkgs/development/tools/build-managers/bloop/default.nix
-+++ b/pkgs/development/tools/build-managers/bloop/default.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bloop";
--  version = "1.4.4";
-+  version = "1.4.5";
- 
-   bloop-coursier-channel = fetchurl {
-     url = "https://github.com/scalacenter/bloop/releases/download/v${version}/bloop-coursier.json";
--    sha256 = "1pyf559bpnsmvca4kw36nb9lwkwa9q0ghrpa117s96dhvrp3i2bv";
-+    sha256 = "0a3ayvq62nbfrcs2xgrfqg27h0wf9x28pxabmwd8y0ncafsnifjy";
-   };
- 
-   bloop-bash = fetchurl {
-@@ -54,8 +54,8 @@ stdenv.mkDerivation rec {
- 
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash     = if stdenv.isLinux && stdenv.isx86_64 then "0hf0priy93zqba78a9nvbgl3mzwlc4jz43gz7cv2cdkj6x0lp0y1"
--                     else if stdenv.isDarwin && stdenv.isx86_64 then "0g2rnmlfnqymji4f4rn0kaz7hipgv3bakdpn08600gg1f3s8gabw"
-+    outputHash     = if stdenv.isLinux && stdenv.isx86_64 then "0wh02djny3a9882423lh4kf67z981d1ky85gfphsw52fbdhbzmn9"
-+                     else if stdenv.isDarwin && stdenv.isx86_64 then "0db30zbqpa9q285hspaba124dfnnr1gmlrxwwvn9szxz1d55n417"
-                      else throw "unsupported platform";
-   };
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103427
+base-commit: 13b5c8a4db3ac70eaf424a10427e7d09229cd87e
