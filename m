@@ -1,36 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ergo: 3.3.5 -> 3.3.6
-Date: Wed, 11 Nov 2020 04:26:00 +0000
-Message-ID: <103398.patch.ee702dac70ac@nixpkgs.nixlore.dev>
-In-Reply-To: <103398@nixpkgs.nixlore.dev>
-References: <103398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell: Add hoogle option to developPackage
+Date: Wed, 11 Nov 2020 04:44:34 +0000
+Message-ID: <103061.c725194411@nixpkgs.nixlore.dev>
+In-Reply-To: <103061@nixpkgs.nixlore.dev>
+References: <103061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103398/commits/ee702dac70ac1d667ccc58017de71b4059727497
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103061#issuecomment-725194411
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/ergo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > Such a test would involve import-from-derivation, is that permissible in nixpkgs?
+> 
+> Ah, good call.
+> 
+> I guess you could always just mark it `__noChroot` and we could use it as a test that we run manually, but it would be unfortunate that we couldn't have it run by Hydra.
 
-diff --git a/pkgs/applications/blockchains/ergo/default.nix b/pkgs/applications/blockchains/ergo/default.nix
-index 706acebba553..6b686d0b2d6c 100644
---- a/pkgs/applications/blockchains/ergo/default.nix
-+++ b/pkgs/applications/blockchains/ergo/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ergo";
--  version = "3.3.5";
-+  version = "3.3.6";
- 
-   src = fetchurl {
-     url = "https://github.com/ergoplatform/ergo/releases/download/v${version}/ergo-${version}.jar";
--    sha256 = "0bxzpwwb42bppqli3zggx3lah7g6kwmy6k6k6dinypj6x0bafqcg";
-+    sha256 = "1zi559ixjxxsrpvvjbxa1d0g96px3h9amjvy149sfhp7b8w5hhk3";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Right, perhaps best for another PR
