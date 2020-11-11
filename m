@@ -1,39 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python3Packages.matplotlib: 3.3.1 -> 3.3.2
-Date: Wed, 11 Nov 2020 15:02:10 +0000
-Message-ID: <103462.patch.1fb6a2936275@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python3Packages.maxminddb: 2.0.2 -> 2.0.3
+Date: Wed, 11 Nov 2020 15:02:11 +0000
+Message-ID: <103462.patch.e0040a8a2316@nixpkgs.nixlore.dev>
 In-Reply-To: <103462@nixpkgs.nixlore.dev>
 References: <103462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/1fb6a293627588a7a7a2b476825bb895ea0794f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/e0040a8a231682500ee4ab0614b74ab59ced12aa
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/matplotlib/default.nix | 4 ++--
+ pkgs/development/python-modules/maxminddb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index 732a6c89f439..f8adc0d0986b 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -20,14 +20,14 @@ assert enableTk -> (tcl != null)
- assert enableQt -> pyqt5 != null;
+diff --git a/pkgs/development/python-modules/maxminddb/default.nix b/pkgs/development/python-modules/maxminddb/default.nix
+index 0afdeef2228a..d101cdfd0c2e 100644
+--- a/pkgs/development/python-modules/maxminddb/default.nix
++++ b/pkgs/development/python-modules/maxminddb/default.nix
+@@ -7,13 +7,13 @@
+ }:
  
  buildPythonPackage rec {
--  version = "3.3.1";
-+  version = "3.3.2";
-   pname = "matplotlib";
- 
-   disabled = !isPy3k;
+-  version = "2.0.2";
++  version = "2.0.3";
+   pname = "maxminddb";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "87f53bcce90772f942c2db56736788b39332d552461a5cb13f05ff45c1680f0e";
-+    sha256 = "3d2edbf59367f03cd9daf42939ca06383a7d7803e3993eb5ff1bee8e8a3fbb6b";
+-    sha256 = "b95d8ed21799e6604683669c7ed3c6a184fcd92434d5762dccdb139b4f29e597";
++    sha256 = "47e86a084dd814fac88c99ea34ba3278a74bc9de5a25f4b815b608798747c7dc";
    };
  
-   XDG_RUNTIME_DIR = "/tmp";
+   buildInputs = [ libmaxminddb ];
