@@ -1,15 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 86.0.4240.183 -> 86.0.4240.193
-Date: Wed, 11 Nov 2020 15:08:48 +0000
-Message-ID: <103294.merged.1605107328@nixpkgs.nixlore.dev>
-In-Reply-To: <103294@nixpkgs.nixlore.dev>
-References: <103294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openshot-qt: enable on darwin
+Date: Wed, 11 Nov 2020 15:13:09 +0000
+Message-ID: <103339.rc521426786@nixpkgs.nixlore.dev>
+In-Reply-To: <103339.rc521202318@nixpkgs.nixlore.dev>
+References: <103339@nixpkgs.nixlore.dev> <103339.rc521202318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103294
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103339#discussion_r521426786
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae3fdeb52c020d673cb06c2de34d57351cf98257.
+> diff --git a/pkgs/applications/video/openshot-qt/libopenshot-audio.nix b/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
+> @@ -15,8 +19,12 @@ stdenv.mkDerivation rec {
+> [...]
+>    [ pkgconfig cmake doxygen ];
+>  
+> -  buildInputs =
+> -  [ alsaLib libX11 libXft libXrandr libXinerama libXext libXcursor ];
+> +  buildInputs = optionals stdenv.isLinux [ alsaLib ]
+> +    ++ (if stdenv.isDarwin then
+> +      [ zlib AGL Cocoa Foundation ]
+> +    else
+
+Sure.
