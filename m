@@ -1,40 +1,24 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightburn: 0.9.16 -> 0.9.18
-Date: Wed, 11 Nov 2020 14:09:58 +0000
-Message-ID: <103456.patch.cfbe7995dea4@nixpkgs.nixlore.dev>
-In-Reply-To: <103456@nixpkgs.nixlore.dev>
-References: <103456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Make maintainer documentation more direct
+Date: Wed, 11 Nov 2020 14:16:56 +0000
+Message-ID: <103455.rc521387773@nixpkgs.nixlore.dev>
+In-Reply-To: <103455.patch.4b1ae37cae0f@nixpkgs.nixlore.dev>
+References: <103455@nixpkgs.nixlore.dev> <103455.patch.4b1ae37cae0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103456/commits/cfbe7995dea49e744bcf6b4aa431d158db1464e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103455#discussion_r521387773
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/lightburn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/stdenv/meta.xml b/doc/stdenv/meta.xml
+> @@ -189,8 +189,7 @@ hello-2.3  A program that produces a familiar, friendly greeting
+>      </term>
+>      <listitem>
+>       <para>
+> -      A list of names and e-mail addresses of the maintainers of this Nix expression. If you would like to be a maintainer of a package, you may want to add yourself to <link
+> -    xlink:href="https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix"><filename>nixpkgs/maintainers/maintainer-list.nix</filename></link>. There is no restriction to becoming a maintainer, just add each new maintainer to that list in a separate commit titled 'maintainers: add alice', and reference maintainers with <literal>maintainers = with lib.maintainers; [ alice bob ]</literal>.
+> +      A list of the maintainers of this Nix expression. Maintainers are defined in <link xlink:href="https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix"><filename>nixpkgs/maintainers/maintainer-list.nix</filename></link>. There is no restriction to becoming a maintainer, just add each new maintainer to that list in a separate commit titled 'maintainers: add alice', and reference maintainers with <literal>maintainers = with lib.maintainers; [ alice bob ]</literal>.
 
-diff --git a/pkgs/applications/graphics/lightburn/default.nix b/pkgs/applications/graphics/lightburn/default.nix
-index da5caeff3a00..6d5e9d9b9476 100644
---- a/pkgs/applications/graphics/lightburn/default.nix
-+++ b/pkgs/applications/graphics/lightburn/default.nix
-@@ -6,7 +6,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lightburn";
--  version = "0.9.16";
-+  version = "0.9.18";
- 
-   nativeBuildInputs = [
-     p7zip
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://github.com/LightBurnSoftware/deployment/releases/download/${version}/LightBurn-Linux64-v${version}.7z";
--    sha256 = "0xmpglfzff3jpxbr304czsa24fbp497b69yd8kjkjdp2cd0l70qc";
-+    sha256 = "0inl6zmc1726gmj85jbvq3ra4zphd2ikhrnqphgy2b0c72yh4pf7";
-   };
- 
-   buildInputs = [
+Maybe change `add each new maintainer` to `add yourself`?
