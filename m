@@ -1,44 +1,27 @@
-From: "Le Zhang" <you@example.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Force import non-root ZFS data pool
-Date: Wed, 11 Nov 2020 00:58:57 +0000
-Message-ID: <103374.patch.d9075e4627e1@nixpkgs.nixlore.dev>
-In-Reply-To: <103374@nixpkgs.nixlore.dev>
-References: <103374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devour: init at 12
+Date: Wed, 11 Nov 2020 00:59:27 +0000
+Message-ID: <103227.rc520974308@nixpkgs.nixlore.dev>
+In-Reply-To: <103227.patch.8e995109f28c@nixpkgs.nixlore.dev>
+References: <103227@nixpkgs.nixlore.dev> <103227.patch.8e995109f28c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103374/commits/d9075e4627e1870856fc33fbd3f7838718463d12
-X-GitHub-Login: lzhang10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103227#discussion_r520974308
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Data pool will be import with zpool -f when either
-boot.zfs.forceImportAll is set, or zfs_force=1 kernel parameter is
-given.
----
- nixos/modules/tasks/filesystems/zfs.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/X11/devour/default.nix b/pkgs/tools/X11/devour/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    install -Dm555 -t $out/bin devour
+> +  '';
+> +
+> +  buildInputs = [ libX11 ];
+> +
+> +  meta = with stdenv.lib; {
 
-diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index 9ca7c6fb3431..b465538fe35f 100644
---- a/nixos/modules/tasks/filesystems/zfs.nix
-+++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -507,7 +507,17 @@ in
-               Type = "oneshot";
-               RemainAfterExit = true;
-             };
--            script = (importLib {
-+            script = concatStringsSep "\n" ([''
-+            ZFS_FORCE="${optionalString cfgZfs.forceImportAll "-f"}"
-+
-+            for o in $(cat /proc/cmdline); do
-+              case $o in
-+                zfs_force|zfs_force=1)
-+                  ZFS_FORCE="-f"
-+                  ;;
-+              esac
-+            done
-+            '']) + (importLib {
-               # See comments at importLib definition.
-               zpoolCmd="${packages.zfsUser}/sbin/zpool";
-               awkCmd="${pkgs.gawk}/bin/awk";
+You should add the `meta.license` attribute.
