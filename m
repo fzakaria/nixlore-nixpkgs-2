@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby-modules gem-config: add exif
-Date: Wed, 11 Nov 2020 08:43:56 +0000
-Message-ID: <103337.c725288479@nixpkgs.nixlore.dev>
-In-Reply-To: <103337@nixpkgs.nixlore.dev>
-References: <103337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] siril: init at 0.99.6
+Date: Wed, 11 Nov 2020 08:44:31 +0000
+Message-ID: <103338.rc521201471@nixpkgs.nixlore.dev>
+In-Reply-To: <103338.patch.69741a7a483e@nixpkgs.nixlore.dev>
+References: <103338@nixpkgs.nixlore.dev> <103338.patch.69741a7a483e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103337#issuecomment-725288479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103338#discussion_r521201471
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can force push PRs and don't need to create new ones.
+> diff --git a/pkgs/applications/science/astronomy/siril/default.nix b/pkgs/applications/science/astronomy/siril/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +}:
+> +
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "siril";
+> +  version = "0.99.6";
+> +
+> +  src = fetchgit {
+
+Can you please use fetchFromGitLab?
