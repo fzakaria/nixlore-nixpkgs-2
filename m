@@ -1,38 +1,18 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lens: init at 3.6.7
-Date: Wed, 11 Nov 2020 10:46:29 +0000
-Message-ID: <101325.c725350491@nixpkgs.nixlore.dev>
-In-Reply-To: <101325@nixpkgs.nixlore.dev>
-References: <101325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] sage: 8.9 -> 9.2
+Date: Wed, 11 Nov 2020 11:34:04 +0000
+Message-ID: <101447.c725372682@nixpkgs.nixlore.dev>
+In-Reply-To: <101447@nixpkgs.nixlore.dev>
+References: <101447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101325#issuecomment-725350491
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101447#issuecomment-725372682
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also on GNOME 3. My normal user doesn't get any logs but I've tried it on a clean user with firefox in its profile (`nix-env -i`) and got this when clicking links:
+@yurrriq Sorry, no significant output from me this week. I hope I will take some time next week...
 
-stderr
-```
-/nix/store/2jysm3dfsgby5sw5jgj43qjrb5v79ms9-bash-4.4-p23/bin/bash: symbol lookup error: /usr/lib/libc.so.6: undefined symbol: _dl_fatal_printf, version GLIBC_PRIVATE
-/usr/bin/xdg-open: line 883: x-www-browser: command not found
-/nix/store/2jysm3dfsgby5sw5jgj43qjrb5v79ms9-bash-4.4-p23/bin/bash: symbol lookup error: /usr/lib/libc.so.6: undefined symbol: _dl_fatal_printf, version GLIBC_PRIVATE
-/usr/bin/xdg-open: line 883: iceweasel: command not found
-/usr/bin/xdg-open: line 883: seamonkey: command not found
-/usr/bin/xdg-open: line 883: mozilla: command not found
-/usr/bin/xdg-open: line 883: epiphany: command not found
-/usr/bin/xdg-open: line 883: konqueror: command not found
-/usr/bin/xdg-open: line 883: chromium: command not found
-/usr/bin/xdg-open: line 883: chromium-browser: command not found
-/usr/bin/xdg-open: line 883: google-chrome: command not found
-/usr/bin/xdg-open: line 883: www-browser: command not found
-/usr/bin/xdg-open: line 883: links2: command not found
-/usr/bin/xdg-open: line 883: elinks: command not found
-/usr/bin/xdg-open: line 883: links: command not found
-/usr/bin/xdg-open: line 883: lynx: command not found
-/usr/bin/xdg-open: line 883: w3m: command not found
-xdg-open: no method available for opening 'https://k8slens.dev/licenses/eula.md'
-```
-I'm running NixOS 20.09.
+Anyway, if your machine is capable of some build tasks, could you review recent PRs (Python or math libraries especially)? It would be really helpful, as it will reduce the possibility of failures in dependencies which sometimes queued on this branch.
+Even doing non-SageMath-related-ones matters, as it will decrease core members' duties. Ones with a "1 - 10" or "10 - 100" label should be relatively safe for your spare (CPU-)time.
