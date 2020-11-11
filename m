@@ -1,28 +1,32 @@
-From: "mcncm" <mcncm@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.qutip: init at 4.5.2
-Date: Wed, 11 Nov 2020 16:06:32 +0000
-Message-ID: <103412.rc521464497@nixpkgs.nixlore.dev>
-In-Reply-To: <103412.rc521206626@nixpkgs.nixlore.dev>
-References: <103412@nixpkgs.nixlore.dev> <103412.rc521206626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] androidStudioPackages.stable: 4.1.0.19 -> 4.1.1.0
+Date: Wed, 11 Nov 2020 16:22:49 +0000
+Message-ID: <103464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103412#discussion_r521464497
-X-GitHub-Login: mcncm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103464
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qutip/default.nix b/pkgs/development/python-modules/qutip/default.nix
-> @@ -0,0 +1,65 @@
-> +{ stdenv
-> +, lib
+###### Motivation for this change
 
-Hi Sandro,
 
-First-time contributor here. I take that to mean that `lib` is unused? Thanks for pointing that out! I admit to roughly pattern-matching against other pythonPackages, and easily could have done a thing or two without knowing why.
+###### Things done
 
-While you're taking a look at this PR, I have two other questions if that's all right:
-1. The bot `grahamcofborg-eval` failed with the message, "This PR does not cleanly list package outputs after merging." What does that mean? What can I do to fix it?
-2. It appears that this bot also doesn't like the maintainer name (`mcncm`, _i.e._ me) isn't in scope. Should it be an attribute of `maintainers`? Why is this building successfully for me if there's an undefined variable?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Thank you!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103464
+base-commit: dd4ebbc91fde679d13f06d5e3f7e35758cfa4997
