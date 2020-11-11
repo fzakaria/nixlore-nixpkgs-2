@@ -1,47 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-tarpaulin: 0.15.0 -> 0.16.0
-Date: Tue, 10 Nov 2020 23:53:27 +0000
-Message-ID: <103366.patch.b898e8c8bdfd@nixpkgs.nixlore.dev>
-In-Reply-To: <103366@nixpkgs.nixlore.dev>
-References: <103366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs-15_x: 15.1.0 -> 15.2.0
+Date: Wed, 11 Nov 2020 00:05:05 +0000
+Message-ID: <103367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103366/commits/b898e8c8bdfd2e1dd9e993b0a63ee914a5c8b36f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103367
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/cargo-tarpaulin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-index d2ad97141ca7..9f68241964ce 100644
---- a/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-+++ b/pkgs/development/tools/analysis/cargo-tarpaulin/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-tarpaulin";
--  version = "0.15.0";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "xd009642";
-     repo = "tarpaulin";
-     rev = version;
--    sha256 = "0ga2zfq4365hxvr3wd3isc146ibivy3bfcy24rb6cq3av3b90a8k";
-+    sha256 = "030gyydcqf12g6b20phvm7ngvfy7q83n5saac0bwsaf0qrcrp2wa";
-   };
- 
-   nativeBuildInputs = [
-@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
-   ];
-   buildInputs = [ openssl ];
- 
--  cargoSha256 = "1ij1bic95315kba7k7igix33kmwr2va0c2hbysjs0bl5kcnai4f7";
-+  cargoSha256 = "1p3sn0si9mr8zyf5r2y7a3nsr3cbqscs8nrprgh4k05swglvvq8i";
-   #checkFlags = [ "--test-threads" "1" ];
-   doCheck = false;
- 
+###### Motivation for this change
+https://github.com/nodejs/node/releases/tag/v15.2.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103367
+base-commit: 23b939cfc336612fc7c5ba6213aea7966c872153
