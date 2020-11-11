@@ -1,20 +1,27 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtf: 0.33.0 -> 0.34.0
-Date: Wed, 11 Nov 2020 12:02:41 +0000
-Message-ID: <103199.c725384843@nixpkgs.nixlore.dev>
-In-Reply-To: <103199@nixpkgs.nixlore.dev>
-References: <103199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devour: init at 12
+Date: Wed, 11 Nov 2020 12:03:03 +0000
+Message-ID: <103227.rc521310695@nixpkgs.nixlore.dev>
+In-Reply-To: <103227.rc520114554@nixpkgs.nixlore.dev>
+References: <103227@nixpkgs.nixlore.dev> <103227.rc520114554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103199#issuecomment-725384843
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103227#discussion_r521310695
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 103199` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-> 1 package marked as broken and skipped:
-> 
->     * wtf
+> diff --git a/pkgs/tools/X11/devour/default.nix b/pkgs/tools/X11/devour/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  '';
+> +
+> +  buildInputs = [ libX11 ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Devour hides your current window before launching an external program and unhides it after quitting.";
+> +    homepage = "https://github.com/salman-abedin/devour";
+> +    maintainers = [ maintainers.mazurel ];
 
-@SuperSandro2000 the package is marked broken currently on macos. Nobody understood really why that happened. If you want, you could remove the `broken = ` setting and retry building it...
+Why is this a problem? The full maintainer list doesn't need to be in scope when there's just one entry, no? Looks a lot cleaner the way it was before IMO
