@@ -1,42 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] packet-cli: 0.0.8 -> 0.1.1
-Date: Wed, 11 Nov 2020 19:44:33 +0000
-Message-ID: <103488.patch.5c8be438ead5@nixpkgs.nixlore.dev>
-In-Reply-To: <103488@nixpkgs.nixlore.dev>
-References: <103488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginxModules.brotli: fix build
+Date: Wed, 11 Nov 2020 19:49:17 +0000
+Message-ID: <103489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103488/commits/5c8be438ead5c0bda138f95d569d356567349bc0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103489
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/packet-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+For some reason, substituteInPlace needs more than the write
+permission to the target file (which it already sets itself) to work.
+Just add write permission to anything in the target directory to do
+the substitution.
 
-diff --git a/pkgs/development/tools/packet-cli/default.nix b/pkgs/development/tools/packet-cli/default.nix
-index f7bcc8bf8f49..6b603ef00602 100644
---- a/pkgs/development/tools/packet-cli/default.nix
-+++ b/pkgs/development/tools/packet-cli/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "packet-cli";
--  version = "0.0.8";
-+  version = "0.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "packethost";
-     repo = pname;
-     rev = version;
--    sha256 = "0ys6zyhyi65g0sj15pb6rslgbjgkh73y32gc0yvhfd6xmgzaxpxf";
-+    sha256 = "089fcn7yslijjivyvwl85j32gfwif8aazqdhm6hi676lz80ssppp";
-   };
- 
--  vendorSha256 = "1h9p3hrr61hwkhkh4qbw0ld3hd5xi75qm8rwfrpz5z06jba1ll25";
-+  vendorSha256 = "1p3v4pzw9hc1iviv1zghw9imbd23nlp24dpa8hf0w8a03jvpy96x";
- 
-   postInstall = ''
-     ln -s $out/bin/packet-cli $out/bin/packet
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103489
+base-commit: 7741f925f16e26ab9c601291337e3efb46d00dec
