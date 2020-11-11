@@ -1,36 +1,31 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wrangler: fix Darwin build
-Date: Wed, 11 Nov 2020 08:21:27 +0000
-Message-ID: <103418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wrangler: fix Darwin build
+Date: Wed, 11 Nov 2020 08:21:28 +0000
+Message-ID: <103418.patch.4c875b9c025e@nixpkgs.nixlore.dev>
+In-Reply-To: <103418@nixpkgs.nixlore.dev>
+References: <103418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103418/commits/4c875b9c025e7cd7b9ee0ae5ccd7314bc4d6717d
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-MacOS build is broken
-
-###### Things done
-
-@Br1ght0ne when you have a moment
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103418
-base-commit: 7fb6d5e960259bdef2d7f00bb67ee8494bd9ddfd
+ pkgs/development/tools/wrangler/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/wrangler/default.nix b/pkgs/development/tools/wrangler/default.nix
+index 8844ed255886..d62e2e377d00 100644
+--- a/pkgs/development/tools/wrangler/default.nix
++++ b/pkgs/development/tools/wrangler/default.nix
+@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "0d9wvdjjakznz8dnqx4gqxh0xkxrh4229460hg6dr9qn492p7nfx";
+ 
+-  nativeBuildInputs = stdenv.lib.optionals stdenv.isLinux [ pkg-config perl ];
++  nativeBuildInputs = [ perl ] ++ stdenv.lib.optionals stdenv.isLinux [ pkg-config ];
+ 
+   buildInputs = stdenv.lib.optionals stdenv.isLinux [ openssl ]
+     ++ stdenv.lib.optionals stdenv.isDarwin [
