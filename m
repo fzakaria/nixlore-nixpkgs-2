@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: 0.12.0 -> 1.0.0-alpha
-Date: Wed, 11 Nov 2020 16:06:04 +0000
-Message-ID: <102968.merged.1605110764@nixpkgs.nixlore.dev>
-In-Reply-To: <102968@nixpkgs.nixlore.dev>
-References: <102968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-20.09] shadow: 4.8 -> 4.8.1
+Date: Wed, 11 Nov 2020 16:35:28 +0000
+Message-ID: <102992.merged.1605112528@nixpkgs.nixlore.dev>
+In-Reply-To: <102992@nixpkgs.nixlore.dev>
+References: <102992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102968
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102992
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd4ebbc91fde679d13f06d5e3f7e35758cfa4997.
+Merged into staging-20.09 as 8d08d5152acf27fde0f1b4dfd1accaaef111a434.
