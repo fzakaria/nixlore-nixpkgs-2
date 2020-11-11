@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python3Packages.pytest-testmon: 1.0.2 -> 1.0.3
-Date: Wed, 11 Nov 2020 15:02:54 +0000
-Message-ID: <103462.patch.0fc5e60fd251@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python3Packages.python-hosts: 1.0.0 -> 1.0.1
+Date: Wed, 11 Nov 2020 15:02:55 +0000
+Message-ID: <103462.patch.955c527a9f16@nixpkgs.nixlore.dev>
 In-Reply-To: <103462@nixpkgs.nixlore.dev>
 References: <103462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/0fc5e60fd2510bea25434eadf7e986208632c29c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/955c527a9f1654292d31a60f246f9d13b8b21849
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-testmon/default.nix | 4 ++--
+ pkgs/development/python-modules/python-hosts/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-testmon/default.nix b/pkgs/development/python-modules/pytest-testmon/default.nix
-index 9d9add167829..b86947f5f758 100644
---- a/pkgs/development/python-modules/pytest-testmon/default.nix
-+++ b/pkgs/development/python-modules/pytest-testmon/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/python-hosts/default.nix b/pkgs/development/python-modules/python-hosts/default.nix
+index cf1314e0d4c2..e76dbc3e3b24 100644
+--- a/pkgs/development/python-modules/python-hosts/default.nix
++++ b/pkgs/development/python-modules/python-hosts/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pytest-testmon";
--  version = "1.0.2";
-+  version = "1.0.3";
-   disabled = pythonOlder "3.6";
+   pname = "python-hosts";
+-  version = "1.0.0";
++  version = "1.0.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "fdb016d953036051d1ef0e36569b7168cefa4914014789a65a4ffefc87f85ac5";
-+    sha256 = "927a73dd510b90a2e4a48ea4d37e82c4490b56caa745663262024ea0cd278169";
+-    sha256 = "850998704ba9025ce4c8ffd45dc4fbea2b5e30247bf3b574872ac5df90426b4d";
++    sha256 = "5b9749ce807170fb340d044d3f971e1da4dac0ae6af8ce8db00b6758a920a2bc";
    };
  
-   propagatedBuildInputs = [ coverage ];
+   # win_inet_pton is required for windows support
