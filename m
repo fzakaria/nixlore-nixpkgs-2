@@ -1,25 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiofile: fix static build
-Date: Wed, 11 Nov 2020 20:59:03 +0000
-Message-ID: <103270.rc521634856@nixpkgs.nixlore.dev>
-In-Reply-To: <103270.patch.c3b1e7e7a907@nixpkgs.nixlore.dev>
-References: <103270@nixpkgs.nixlore.dev> <103270.patch.c3b1e7e7a907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.haskell-language-server: Fix build
+Date: Wed, 11 Nov 2020 21:01:30 +0000
+Message-ID: <103359.c725659170@nixpkgs.nixlore.dev>
+In-Reply-To: <103359@nixpkgs.nixlore.dev>
+References: <103359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103270#discussion_r521634856
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103359#issuecomment-725659170
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/audiofile/default.nix b/pkgs/development/libraries/audiofile/default.nix
-> @@ -28,6 +29,21 @@ stdenv.mkDerivation rec {
->    # fix build with gcc9
->    NIX_CFLAGS_LINK = lib.optional (stdenv.system == "i686-linux") "-lgcc";
-
-```suggestion
-  NIX_CFLAGS_LINK =
-    lib.optional (stdenv.system == "i686-linux") "-lgcc"
-    ++ lib.optional static "-lstdc++"
-  ;
-```
+Everything builds fine. We now have hls 0.6.0 which was released a few hours ago. Can‘t wait to have it in unstable.
