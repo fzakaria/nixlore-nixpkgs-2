@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python3Packages.munkres: 1.1.2 -> 1.1.4
-Date: Wed, 11 Nov 2020 15:02:15 +0000
-Message-ID: <103462.patch.e6715c9bbf10@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python3Packages.nbformat: 5.0.7 -> 5.0.8
+Date: Wed, 11 Nov 2020 15:02:16 +0000
+Message-ID: <103462.patch.06ef5238ac1d@nixpkgs.nixlore.dev>
 In-Reply-To: <103462@nixpkgs.nixlore.dev>
 References: <103462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/e6715c9bbf108c35d746e1514f35157dd56bdf5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/06ef5238ac1d0641caa4c4fd9bbe7ab24aef7c4d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/munkres/default.nix | 4 ++--
+ pkgs/development/python-modules/nbformat/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/munkres/default.nix b/pkgs/development/python-modules/munkres/default.nix
-index 93e0c27fcca1..a4c16ee066c8 100644
---- a/pkgs/development/python-modules/munkres/default.nix
-+++ b/pkgs/development/python-modules/munkres/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/nbformat/default.nix b/pkgs/development/python-modules/nbformat/default.nix
+index 0c75fc4ac5ac..3bd119179a45 100644
+--- a/pkgs/development/python-modules/nbformat/default.nix
++++ b/pkgs/development/python-modules/nbformat/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
-   pname = "munkres";
--  version = "1.1.2";
-+  version = "1.1.4";
- 
-   disabled = !isPy3k;
+   pname = "nbformat";
+-  version = "5.0.7";
++  version = "5.0.8";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "81e9ced40c3d0ffc48be4b6da5cfdfaa49041faaaba8075b159974ec47926aea";
-+    sha256 = "fc44bf3c3979dada4b6b633ddeeb8ffbe8388ee9409e4d4e8310c2da1792db03";
+-    sha256 = "54d4d6354835a936bad7e8182dcd003ca3dc0cedfee5a306090e04854343b340";
++    sha256 = "f545b22138865bfbcc6b1ffe89ed5a2b8e2dc5d4fe876f2ca60d8e6f702a30f8";
    };
  
-   checkInputs = [ nose ];
+   LC_ALL="en_US.utf8";
