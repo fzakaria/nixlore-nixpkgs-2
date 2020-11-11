@@ -1,32 +1,36 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mopidy-iris: 3.50.0 -> 3.54.0
-Date: Wed, 11 Nov 2020 10:09:46 +0000
-Message-ID: <103428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mopidy-iris: 3.50.0 -> 3.54.0
+Date: Wed, 11 Nov 2020 10:09:47 +0000
+Message-ID: <103428.patch.84dc7b87cdda@nixpkgs.nixlore.dev>
+In-Reply-To: <103428@nixpkgs.nixlore.dev>
+References: <103428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103428/commits/84dc7b87cddaeb69b6239a70c03525f4256aa5d9
 X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update mopidy to 3.54.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103428
-base-commit: 13b5c8a4db3ac70eaf424a10427e7d09229cd87e
+ pkgs/applications/audio/mopidy/iris.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/mopidy/iris.nix b/pkgs/applications/audio/mopidy/iris.nix
+index 48f955fd7137..a8530a30458f 100644
+--- a/pkgs/applications/audio/mopidy/iris.nix
++++ b/pkgs/applications/audio/mopidy/iris.nix
+@@ -2,11 +2,11 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "Mopidy-Iris";
+-  version = "3.50.0";
++  version = "3.54.0";
+ 
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "04miwf0dqb8jir9g7xkfnn3l62bdn74ap03kqzz2v3byg64f1p0g";
++    sha256 = "0qnshn77dv7fl6smwnpnbq67mbc1vic9gf85skiqnqy8v8w5829f";
+   };
+ 
+   propagatedBuildInputs = [
