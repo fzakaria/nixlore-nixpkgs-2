@@ -1,17 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrangler: fix Darwin build
-Date: Wed, 11 Nov 2020 08:23:18 +0000
-Message-ID: <103418.r527955184@nixpkgs.nixlore.dev>
-In-Reply-To: <103418@nixpkgs.nixlore.dev>
-References: <103418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-utilities: 5.7.0 -> 5.8.0
+Date: Wed, 11 Nov 2020 08:30:00 +0000
+Message-ID: <103377.merged.1605083400@nixpkgs.nixlore.dev>
+In-Reply-To: <103377@nixpkgs.nixlore.dev>
+References: <103377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103418#pullrequestreview-527955184
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103377
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+Merged into master as d5b962e78cc66e042e86c49ea5e7439d15e86edd.
