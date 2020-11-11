@@ -1,21 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Use wrapQtApp in puddletag
-Date: Wed, 11 Nov 2020 16:44:38 +0000
-Message-ID: <103093.c725531416@nixpkgs.nixlore.dev>
-In-Reply-To: <103093@nixpkgs.nixlore.dev>
-References: <103093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wine{Unstable,Staging}: 5.20 -> 5.21 / wineStable: 5.0.2 -> 5.0.3 / airwave: mark as broken
+Date: Wed, 11 Nov 2020 16:58:36 +0000
+Message-ID: <103233.c725538848@nixpkgs.nixlore.dev>
+In-Reply-To: <103233@nixpkgs.nixlore.dev>
+References: <103233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103093#issuecomment-725531416
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103233#issuecomment-725538848
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase on master and use a commit message like `puddletag: fix binary execution with wrapQtApp` as hinted in CONTRIBUTING.md.
+I agree with not updating the sdk / marking airwave as broken.
 
-I'd generally recommend to avoid formatting lines of code that doesn't need to be touched, to avoid conflicts in merges, reverts, cherry-picks etc.
-
-> Is staging-20.09 the correct target branch?
-
-It doesn't cause a rebuild, so a backport of the change in `master` can target `release-20.09` directly.
+But weirdly, the previous version used in nixpkgs seems to available still at https://www.steinberg.net/sdk_downloads/vstsdk366_27_06_2016_build_61.zip . So we could also *revert* back to that and put a comment. But it seems like a losing battle.
