@@ -1,32 +1,27 @@
-From: "Luis Aranguren" <mercurytoxic@gmail.com>
+From: "Mazurel" <Mazurel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pivx: Correct homepage
-Date: Wed, 11 Nov 2020 01:04:53 +0000
-Message-ID: <103376.patch.77127d2f6096@nixpkgs.nixlore.dev>
-In-Reply-To: <103376@nixpkgs.nixlore.dev>
-References: <103376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devour: init at 12
+Date: Wed, 11 Nov 2020 01:10:59 +0000
+Message-ID: <103227.rc520982246@nixpkgs.nixlore.dev>
+In-Reply-To: <103227.rc520974308@nixpkgs.nixlore.dev>
+References: <103227@nixpkgs.nixlore.dev> <103227.rc520974308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103376/commits/77127d2f609646cf136626c5c1a93e8589e178aa
-X-GitHub-Login: mercurytoxic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103227#discussion_r520982246
+X-GitHub-Login: Mazurel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change incorrect homepage from https://www.dash.org to https://pivx.org
----
- pkgs/applications/blockchains/pivx.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/X11/devour/default.nix b/pkgs/tools/X11/devour/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    install -Dm555 -t $out/bin devour
+> +  '';
+> +
+> +  buildInputs = [ libX11 ];
+> +
+> +  meta = with stdenv.lib; {
 
-diff --git a/pkgs/applications/blockchains/pivx.nix b/pkgs/applications/blockchains/pivx.nix
-index 16ea2dc43e74..5a59bb4b7de2 100644
---- a/pkgs/applications/blockchains/pivx.nix
-+++ b/pkgs/applications/blockchains/pivx.nix
-@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
-       Zero Knowledge cryptography proofs for industry-leading transaction anonymity.
-     '';
-     license = licenses.mit;
--    homepage = "https://www.dash.org";
-+    homepage = "https://pivx.org";
-     maintainers = with maintainers; [ wucke13 ];
-     platforms = platforms.unix;
-   };
+There is no license for this repository, I have opened an issue but have got no response yet.
