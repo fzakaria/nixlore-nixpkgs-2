@@ -1,16 +1,19 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "timstott" <timstott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wine{Unstable,Staging}: 5.20 -> 5.21 / wineStable: 5.0.2 -> 5.0.3 / airwave: mark as broken
-Date: Wed, 11 Nov 2020 16:30:31 +0000
-Message-ID: <103233.c725523493@nixpkgs.nixlore.dev>
-In-Reply-To: <103233@nixpkgs.nixlore.dev>
-References: <103233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lokalise2-cli: 2.6.0 -> 2.6.1
+Date: Wed, 11 Nov 2020 16:38:25 +0000
+Message-ID: <103460.c725527935@nixpkgs.nixlore.dev>
+In-Reply-To: <103460@nixpkgs.nixlore.dev>
+References: <103460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103233#issuecomment-725523493
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103460#issuecomment-725527935
+X-GitHub-Login: timstott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already tried that to no avail.
-I had a closer look at airwave and it seems like it's looking for the files [aeffect.h aeffectx.h](https://github.com/psycha0s/airwave/blob/e44976c37dde1fa3d3293772c74ea91851ba6dd7/CMakeLists.txt#L61) and can't find them because they aren't in the archive any more. Since that project seems to be on life support anyway, I propose to not upgrade vst-sdk and mark airwave as broken since it can't be built any more if you don't happen to have the right files.
+Result of `nixpkgs-review pr 103460` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- lokalise2-cli
