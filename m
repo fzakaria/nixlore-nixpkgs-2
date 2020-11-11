@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.sqlmap: 1.4.9 -> 1.4.10
-Date: Wed, 11 Nov 2020 15:03:12 +0000
-Message-ID: <103462.patch.ce19184b92c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.srptools: 1.0.0 -> 1.0.1
+Date: Wed, 11 Nov 2020 15:03:13 +0000
+Message-ID: <103462.patch.1c39da0d81e7@nixpkgs.nixlore.dev>
 In-Reply-To: <103462@nixpkgs.nixlore.dev>
 References: <103462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/ce19184b92c7fa3ccae0275982511af931a375ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/1c39da0d81e7593aadf76783b711fabafdd2abc6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sqlmap/default.nix | 4 ++--
+ pkgs/development/python-modules/srptools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlmap/default.nix b/pkgs/development/python-modules/sqlmap/default.nix
-index ddcaa061c6b9..e7bfff7b41a9 100644
---- a/pkgs/development/python-modules/sqlmap/default.nix
-+++ b/pkgs/development/python-modules/sqlmap/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/srptools/default.nix b/pkgs/development/python-modules/srptools/default.nix
+index 3b1844fb138e..9fca318db0b9 100644
+--- a/pkgs/development/python-modules/srptools/default.nix
++++ b/pkgs/development/python-modules/srptools/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "sqlmap";
--  version = "1.4.9";
-+  version = "1.4.10";
+   pname = "srptools";
+-  version = "1.0.0";
++  version = "1.0.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8f1f84799184a2d3b0433ece09fa0e2ff90a8286c562957667fe0f40dad28287";
-+    sha256 = "0cef7d8ae2e2cd829d49535aa2047c58b25e429e80f148e29063fbe2b2acf97f";
+-    sha256 = "5754f639ed1888f47c1185d74e8907ff9af4c0ccc1c8be2ef19339d0a1327f4d";
++    sha256 = "7fa4337256a1542e8f5bb4bed19e1d9aea98fe5ff9baf76693342a1dd6ac7c96";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [ six ];
