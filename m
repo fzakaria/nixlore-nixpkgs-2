@@ -1,15 +1,18 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] tree-wide: unify Bash completions outputs
-Date: Wed, 11 Nov 2020 11:54:09 +0000
-Message-ID: <103315.c725381083@nixpkgs.nixlore.dev>
-In-Reply-To: <103315@nixpkgs.nixlore.dev>
-References: <103315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde2-decoration: 1.0 -> 1.1
+Date: Wed, 11 Nov 2020 11:55:07 +0000
+Message-ID: <103432.r528105869@nixpkgs.nixlore.dev>
+In-Reply-To: <103432@nixpkgs.nixlore.dev>
+References: <103432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103315#issuecomment-725381083
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103432#pullrequestreview-528105869
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand https://github.com/NixOS/nixpkgs/pull/103315#event-3982817319 - did this mean it was merged to master or not?
+Changes requested.
+
+Package needs to be moved to libsForQt5 (similar to breeze-qt5 or oxygen which provide decorations)
+Also this PR should be superseeded by #102727 or #102840
