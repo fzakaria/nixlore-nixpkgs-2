@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python3Packages.SQLAlchemy: 1.3.19 -> 1.3.20
-Date: Wed, 11 Nov 2020 15:03:11 +0000
-Message-ID: <103462.patch.733781fee2d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3Packages.sqlmap: 1.4.9 -> 1.4.10
+Date: Wed, 11 Nov 2020 15:03:12 +0000
+Message-ID: <103462.patch.ce19184b92c7@nixpkgs.nixlore.dev>
 In-Reply-To: <103462@nixpkgs.nixlore.dev>
 References: <103462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/733781fee2d360f6d6326668361152f1da6a9036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/ce19184b92c7fa3ccae0275982511af931a375ed
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
+ pkgs/development/python-modules/sqlmap/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index a4cb3bd6d734..83fd3e7b10b3 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/sqlmap/default.nix b/pkgs/development/python-modules/sqlmap/default.nix
+index ddcaa061c6b9..e7bfff7b41a9 100644
+--- a/pkgs/development/python-modules/sqlmap/default.nix
++++ b/pkgs/development/python-modules/sqlmap/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "SQLAlchemy";
--  version = "1.3.19";
-+  version = "1.3.20";
+   pname = "sqlmap";
+-  version = "1.4.9";
++  version = "1.4.10";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "3bba2e9fbedb0511769780fe1d63007081008c5c2d7d715e91858c94dbaa260e";
-+    sha256 = "d2f25c7f410338d31666d7ddedfa67570900e248b940d186b48461bd4e5569a1";
+-    sha256 = "8f1f84799184a2d3b0433ece09fa0e2ff90a8286c562957667fe0f40dad28287";
++    sha256 = "0cef7d8ae2e2cd829d49535aa2047c58b25e429e80f148e29063fbe2b2acf97f";
    };
  
-   checkInputs = [
+   postPatch = ''
