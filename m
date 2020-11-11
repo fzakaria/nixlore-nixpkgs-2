@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.ipyvue: 1.4.0 -> 1.4.1
-Date: Wed, 11 Nov 2020 15:02:04 +0000
-Message-ID: <103462.patch.9969e9a68e13@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python3Packages.iso8601: 0.1.12 -> 0.1.13
+Date: Wed, 11 Nov 2020 15:02:05 +0000
+Message-ID: <103462.patch.e847f89c74f3@nixpkgs.nixlore.dev>
 In-Reply-To: <103462@nixpkgs.nixlore.dev>
 References: <103462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/9969e9a68e13ece19ae22f432b5cc8e3336174d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/e847f89c74f319bec03b46028cbb5f5dced09dff
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipyvue/default.nix | 4 ++--
+ pkgs/development/python-modules/iso8601/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipyvue/default.nix b/pkgs/development/python-modules/ipyvue/default.nix
-index c9426473ba6d..3941f08348a5 100644
---- a/pkgs/development/python-modules/ipyvue/default.nix
-+++ b/pkgs/development/python-modules/ipyvue/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/iso8601/default.nix b/pkgs/development/python-modules/iso8601/default.nix
+index 28f8db12895a..b83374fff3e1 100644
+--- a/pkgs/development/python-modules/iso8601/default.nix
++++ b/pkgs/development/python-modules/iso8601/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "ipyvue";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   disabled = isPy27;
+   pname = "iso8601";
+-  version = "0.1.12";
++  version = "0.1.13";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "3253727e8e12e3c157550e3e8d6986edf61ad0d68299992fbf3fa6acec41a12e";
-+    sha256 = "5b59cf92a1eb7fbef4f2d02be49ac562a721a6cf34f991ac963222cf4c8885a1";
+-    sha256 = "49c4b20e1f38aa5cf109ddcd39647ac419f928512c869dc01d5c7098eddede82";
++    sha256 = "f7dec22af52025d4526be94cc1303c7d8f5379b746a3f54a8c8446384392eeb1";
    };
  
-   propagatedBuildInputs = [ ipywidgets ];
+   checkInputs = [ pytest ];
