@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python3Packages.pybotvac: 0.0.17 -> 0.0.18
-Date: Wed, 11 Nov 2020 15:02:38 +0000
-Message-ID: <103462.patch.aa5d0ffef1b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python3Packages.PyChromecast: 7.5.0 -> 7.5.1
+Date: Wed, 11 Nov 2020 15:02:39 +0000
+Message-ID: <103462.patch.3301cc06a2fd@nixpkgs.nixlore.dev>
 In-Reply-To: <103462@nixpkgs.nixlore.dev>
 References: <103462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/aa5d0ffef1b7321a0066710d130300418a539419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/3301cc06a2fd33e5b070baf78d5061406dca5554
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pybotvac/default.nix | 4 ++--
+ pkgs/development/python-modules/pychromecast/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pybotvac/default.nix b/pkgs/development/python-modules/pybotvac/default.nix
-index f915c4983508..c5e239ab8973 100644
---- a/pkgs/development/python-modules/pybotvac/default.nix
-+++ b/pkgs/development/python-modules/pybotvac/default.nix
+diff --git a/pkgs/development/python-modules/pychromecast/default.nix b/pkgs/development/python-modules/pychromecast/default.nix
+index e9f70df58901..ce72850fffd7 100644
+--- a/pkgs/development/python-modules/pychromecast/default.nix
++++ b/pkgs/development/python-modules/pychromecast/default.nix
 @@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pybotvac";
--  version = "0.0.17";
-+  version = "0.0.18";
+   pname = "PyChromecast";
+-  version = "7.5.0";
++  version = "7.5.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f212f0df8a946c0fa25f0c20c3c9decd9ddc4dbd9b48592a3283e7481112923e";
-+    sha256 = "e983c9ffc0734c2e5a7c2adf5d0d0dfe399d94157c590ef70fad765f882c341f";
+-    sha256 = "2f346a88ddc27a19cc68bc2d3e8929d89276298cb1c11871b82a87fbdafb95a8";
++    sha256 = "cf2e9fa795ea1e9d0d180adfbdccefd6b4f532eae56f41f15d1a75b323096f51";
    };
  
-   propagatedBuildInputs = [ requests ];
+   disabled = !isPy3k;
