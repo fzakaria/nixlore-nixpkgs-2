@@ -1,39 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libde265: 1.0.7 -> 1.0.8
-Date: Wed, 11 Nov 2020 13:07:35 +0000
-Message-ID: <103447.patch.49f3ff28b51d@nixpkgs.nixlore.dev>
-In-Reply-To: <103447@nixpkgs.nixlore.dev>
-References: <103447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glimpse: init at 0.2.0
+Date: Wed, 11 Nov 2020 13:08:32 +0000
+Message-ID: <103288.c725413648@nixpkgs.nixlore.dev>
+In-Reply-To: <103288@nixpkgs.nixlore.dev>
+References: <103288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103447/commits/49f3ff28b51dc62abdc822ce68781991b71266fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103288#issuecomment-725413648
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libde265/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@jtojnar The more I think about it the lesser I am convinced that maintaining a separate `glimpsePlugins` set is reasonable atm. The duplication of efforts is already observable. Also I'm not convinced that we'll see glimpse-exclusive or gimp-exclusive plugins anytime in the near future.
 
-diff --git a/pkgs/development/libraries/libde265/default.nix b/pkgs/development/libraries/libde265/default.nix
-index 9d88a61ad10f..6c2f3b8e1071 100644
---- a/pkgs/development/libraries/libde265/default.nix
-+++ b/pkgs/development/libraries/libde265/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, autoreconfHook, pkgconfig }:
- 
- stdenv.mkDerivation rec {
--  version = "1.0.7";
-+  version = "1.0.8";
-   pname = "libde265";
- 
-   src = fetchFromGitHub {
-     owner = "strukturag";
-     repo = "libde265";
-     rev = "v${version}";
--    sha256 = "0x7g9771457z49qvzpk4iswfhq018i0mzsflv9gg8if5hjqhfdp0";
-+    sha256 = "1dzflqbk248lz5ws0ni5acmf32b3rmnq5gsfaz7691qqjxkl1zml";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+Maybe `gimpPlugins` could globally expose an overridable function similar to `pluginDerivation` with an optional argument to the gimp/glimpse package? So in `glimpsePlugins` we could say something like
+
+```nix
+{
+  # simple case for just swapping gimp with glimpse
+  gap = gimpPlugins.gap.override { gimpPackage = glimpse; };
+
+  # complex case where overriding makes no sense and an entirely new plugin is constructed.
+  fourier = gimpPlugins.buildGimpPlugin {
+    pname = "fourier";
+    version = "0.4.3";
+    gimpPackage = glimpse;
+    postPatch = ...;
+  };
+}
+```
+
+Another way could be to keep `gimpPlugins` as it is and use `overrideAttrs` for every `gimpPlugin`, but I guess that could turn out messy.
+
+What do you think? I have not much insight into this topic, so I guessed I'd ask you first before trying to implement it.
