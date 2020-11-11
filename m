@@ -1,34 +1,15 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JVM default library path includes system folders
-Date: Wed, 11 Nov 2020 20:36:09 +0000
-Message-ID: <103493.c725648038@nixpkgs.nixlore.dev>
-In-Reply-To: <103493@nixpkgs.nixlore.dev>
-References: <103493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightburn: 0.9.16 -> 0.9.18
+Date: Wed, 11 Nov 2020 20:42:20 +0000
+Message-ID: <103456.merged.1605127340@nixpkgs.nixlore.dev>
+In-Reply-To: <103456@nixpkgs.nixlore.dev>
+References: <103456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103493#issuecomment-725648038
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103456
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you are curious for the JNR call that loads the C library: https://github.com/jnr/jnr-netdb/blob/master/src/main/java/jnr/netdb/NativeServicesDB.java#L78
-```java
-            LibServices lib;
-            if (os.equals(WINDOWS)) {
-                Map<LibraryOption, Object> options = new HashMap<LibraryOption, Object>();
-                options.put(LibraryOption.CallingConvention, CallingConvention.STDCALL);
-                lib = Library.loadLibrary(LibServices.class, options, "Ws2_32");
-
-            } else {
-                String[] libnames = os.equals(SOLARIS)
-                    ? new String[] { "socket", "nsl", "c" }
-                    : new String[] { "c" };
-
-                if (os.equals(LINUX)) {
-                    lib = Library.loadLibrary(LinuxLibServices.class, libnames);
-                } else {
-                    lib = Library.loadLibrary(LibServices.class, libnames);
-                }
-            }
-```
+Merged into master as f8068860fbaef506c1fa8401756f34bd07852f31.
