@@ -1,12 +1,12 @@
 From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] LAStools: init at 201003
-Date: Wed, 11 Nov 2020 00:49:17 +0000
-Message-ID: <103253.rc520968230@nixpkgs.nixlore.dev>
+Date: Wed, 11 Nov 2020 00:52:02 +0000
+Message-ID: <103253.rc520969484@nixpkgs.nixlore.dev>
 In-Reply-To: <103253.patch.7ab97fdc443c@nixpkgs.nixlore.dev>
 References: <103253@nixpkgs.nixlore.dev> <103253.patch.7ab97fdc443c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103253#discussion_r520968230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103253#discussion_r520969484
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,9 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/LAStools/default.nix b/pkgs/development/libraries/LAStools/default.nix
 > @@ -0,0 +1,33 @@
 > +{ stdenv, fetchFromGitHub, cmake }:
-> +stdenv.mkDerivation rec {
-> +
-> +  pname = "LAStools-${version}";
-> +  version = "201003";
 
-Might want to add a comment explaining the versioning
+Spacing seems a bit weird, here's a suggestion:
+```nix
+{ stdenv, fetchFromGitHub, cmake }:
+
+stdenv.mkDerivation rec {
+  pname = "LAStools";
+  version = "201003";
+```
+(Looks fine after that).
