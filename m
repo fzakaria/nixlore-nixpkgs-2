@@ -1,33 +1,34 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael Nasreddine" <wael@keeptruckin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform: withPlugins should inherit meta from wrapped derivation
-Date: Wed, 11 Nov 2020 04:13:50 +0000
-Message-ID: <103396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform: withPlugins should inherit meta from wrapped derivation
+Date: Wed, 11 Nov 2020 04:13:51 +0000
+Message-ID: <103396.patch.4551642fb43a@nixpkgs.nixlore.dev>
+In-Reply-To: <103396@nixpkgs.nixlore.dev>
+References: <103396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103396/commits/4551642fb43a8249d045a32da58eb8ab35e61b9f
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-When using `terraform.withPlugins (ps: [])` the returned derivation does not expose the meta of the underlying package. This change inherits meta from the terraform derivation in the wrapper derivation to expose it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+When using `terraform.withPlugins (ps: [])` the returned derivation does
+not expose the meta of the underlying package. This change inherits meta
+from the terraform derivation in the wrapper derivation to expose it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103396
-base-commit: af9b245c6e9edd3acb34f1d8447b8224b638ce89
+ pkgs/applications/networking/cluster/terraform/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index b73f24ed47d9..b478071ead16 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -114,7 +114,7 @@ let
+           (orig: { passthru = orig.passthru // passthru; })
+         else
+           lib.appendToName "with-plugins" (stdenv.mkDerivation {
+-            inherit (terraform) name;
++            inherit (terraform) name meta;
+             buildInputs = [ makeWrapper ];
+ 
+             buildCommand = pluginDir + ''
