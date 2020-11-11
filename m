@@ -1,15 +1,19 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Non-root ZFS data pool is not imported with -f
-Date: Wed, 11 Nov 2020 11:14:01 +0000
-Message-ID: <103373.c725363215@nixpkgs.nixlore.dev>
-In-Reply-To: <103373@nixpkgs.nixlore.dev>
-References: <103373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 78.4.1 -> 78.4.2 [Critical security fix]
+Date: Wed, 11 Nov 2020 11:15:15 +0000
+Message-ID: <103295.r528080115@nixpkgs.nixlore.dev>
+In-Reply-To: <103295@nixpkgs.nixlore.dev>
+References: <103295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103373#issuecomment-725363215
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103295#pullrequestreview-528080115
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is already a PR #95751 implementing similar changes. Please confirm if merging it will fix your issue.
+Approved.
+
+Both work for me.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
