@@ -1,19 +1,15 @@
-From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] LAStools: init at 201003
-Date: Wed, 11 Nov 2020 01:51:31 +0000
-Message-ID: <103253.rc521010700@nixpkgs.nixlore.dev>
-In-Reply-To: <103253.rc520969484@nixpkgs.nixlore.dev>
-References: <103253@nixpkgs.nixlore.dev> <103253.rc520969484@nixpkgs.nixlore.dev>
+Subject: Re: qt5.qtwebengine does not build on darwin
+Date: Wed, 11 Nov 2020 01:52:59 +0000
+Message-ID: <103230.c725076940@nixpkgs.nixlore.dev>
+In-Reply-To: <103230@nixpkgs.nixlore.dev>
+References: <103230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103253#discussion_r521010700
-X-GitHub-Login: StephenWithPH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103230#issuecomment-725076940
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/LAStools/default.nix b/pkgs/development/libraries/LAStools/default.nix
-> @@ -0,0 +1,33 @@
-> +{ stdenv, fetchFromGitHub, cmake }:
-
-fixed in a2058a114fcedce1f48c6f8bf5b7967e42dec81b
+Pull request #103258 works on my machine. Thx.
