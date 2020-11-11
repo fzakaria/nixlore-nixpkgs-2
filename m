@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python3Packages.ruamel.ordereddict: 0.4.14 -> 0.4.15
-Date: Wed, 11 Nov 2020 15:03:02 +0000
-Message-ID: <103462.patch.ed1b68f21467@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.ruamel.yaml: 0.16.10 -> 0.16.12
+Date: Wed, 11 Nov 2020 15:03:03 +0000
+Message-ID: <103462.patch.4698f5614ded@nixpkgs.nixlore.dev>
 In-Reply-To: <103462@nixpkgs.nixlore.dev>
 References: <103462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/ed1b68f21467f2045d6db286eee4534cab068efd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/4698f5614ded402f134b2638814c190b0e7e60ef
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/ruamel_ordereddict/default.nix | 4 ++--
+ pkgs/development/python-modules/ruamel_yaml/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ruamel_ordereddict/default.nix b/pkgs/development/python-modules/ruamel_ordereddict/default.nix
-index da4e891b2b38..7f05229a4f54 100644
---- a/pkgs/development/python-modules/ruamel_ordereddict/default.nix
-+++ b/pkgs/development/python-modules/ruamel_ordereddict/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/development/python-modules/ruamel_yaml/default.nix b/pkgs/development/python-modules/ruamel_yaml/default.nix
+index 9e32f9212cfc..6bda50d24ad5 100644
+--- a/pkgs/development/python-modules/ruamel_yaml/default.nix
++++ b/pkgs/development/python-modules/ruamel_yaml/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "ruamel.ordereddict";
--  version = "0.4.14";
-+  version = "0.4.15";
-   disabled = isPy3k || isPyPy;
+   pname = "ruamel.yaml";
+-  version = "0.16.10";
++  version = "0.16.12";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "281051d26eb2b18ef3d920e1e260716a52bd058a6b1a2f324102fc6a15cb8d4a";
-+    sha256 = "d7d9cf8b11e7662deb460260cf062980cd84b87a1d0457132060ab9d44e0a5f4";
+-    sha256 = "099c644a778bf72ffa00524f78dd0b6476bca94a1da344130f4bf3381ce5b954";
++    sha256 = "076cc0bc34f1966d920a49f18b52b6ad559fbe656a0748e3535cf7b3f29ebf9e";
    };
  
-   meta = with stdenv.lib; {
+   # Tests use relative paths
