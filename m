@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python3Packages.nbformat: 5.0.7 -> 5.0.8
-Date: Wed, 11 Nov 2020 15:02:16 +0000
-Message-ID: <103462.patch.06ef5238ac1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python3Packages.nest_asyncio: 1.4.0 -> 1.4.1
+Date: Wed, 11 Nov 2020 15:02:17 +0000
+Message-ID: <103462.patch.bf935d15e3fe@nixpkgs.nixlore.dev>
 In-Reply-To: <103462@nixpkgs.nixlore.dev>
 References: <103462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/06ef5238ac1d0641caa4c4fd9bbe7ab24aef7c4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/bf935d15e3fe8f6f1612d35d6f50e91e396af71f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nbformat/default.nix | 4 ++--
+ pkgs/development/python-modules/nest-asyncio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nbformat/default.nix b/pkgs/development/python-modules/nbformat/default.nix
-index 0c75fc4ac5ac..3bd119179a45 100644
---- a/pkgs/development/python-modules/nbformat/default.nix
-+++ b/pkgs/development/python-modules/nbformat/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/nest-asyncio/default.nix b/pkgs/development/python-modules/nest-asyncio/default.nix
+index 993e5e413e4c..c2291322d438 100644
+--- a/pkgs/development/python-modules/nest-asyncio/default.nix
++++ b/pkgs/development/python-modules/nest-asyncio/default.nix
+@@ -5,13 +5,13 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "nbformat";
--  version = "5.0.7";
-+  version = "5.0.8";
+-  version = "1.4.0";
++  version = "1.4.1";
+   pname = "nest_asyncio";
+   disabled = !(pythonAtLeast "3.5");
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "54d4d6354835a936bad7e8182dcd003ca3dc0cedfee5a306090e04854343b340";
-+    sha256 = "f545b22138865bfbcc6b1ffe89ed5a2b8e2dc5d4fe876f2ca60d8e6f702a30f8";
+-    sha256 = "1j2rbb31wdq9k15cmj2y0kypzvfc3v05py1n0809nmqlpi5hawsp";
++    sha256 = "b86c3193abda5b2eeccf8c79894bc71c680369a178f4b068514ac00720b14e01";
    };
  
-   LC_ALL="en_US.utf8";
+   # tests not packaged with source dist as of 1.3.2/1.3.2, and
