@@ -1,21 +1,35 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JVM default library path includes system folders
-Date: Wed, 11 Nov 2020 21:20:45 +0000
-Message-ID: <103493.c725667716@nixpkgs.nixlore.dev>
-In-Reply-To: <103493@nixpkgs.nixlore.dev>
-References: <103493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: 20.09 release notes: nixos-YY.MM branches no longer in nixos-channels repo
+Date: Wed, 11 Nov 2020 21:21:03 +0000
+Message-ID: <103500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103493#issuecomment-725667716
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103500
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I suggest the OVERRIDE_LIBPATH is either set to empty string maybe or even the contents of the ELF RUNPATH header itself.
+Since https://github.com/NixOS/nixos-channel-scripts/commit/7c442a2f67c77344a71e5aae7e4cd2a1554420a9
+for https://github.com/NixOS/nixpkgs/issues/99257
 
-OVERRIDE_LIBPATH is not sufficient, because it still [hardcodes](https://github.com/openjdk/jdk/blob/50357d136a775872999055bef61057b884d80693/src/hotspot/os/linux/os_linux.cpp#L486) SYS_EXT_DIR/lib, which is somewhere in `/usr`.
-We'll need a patch. This also means we might as well write C code to get the right rpath value, even when [re-set](https://github.com/raboof/nixpkgs/blob/d4efa08b536d7dc500c2df45d7efa8087ca19557/pkgs/development/compilers/openjdk/jre.nix#L17).
-Although less useful, I'd be ok with a patch that just makes it `""`. At least that will give a somewhat useful error message instead of a crash.
+###### Motivation for this change
+Tell folks that were waiting for the `nixos-20.09` branch to appear in the `nixpkgs-channels` repo as the signal that 20.09 is ready that this signal will never come and they need to quit looking there.
 
-~It seems like OVERRIDE_LIBPATH was designed for cases like ours. Setting it to a static rpath value is tricky because that way we're duplicating it in a way that can't be [re-set](https://github.com/raboof/nixpkgs/blob/d4efa08b536d7dc500c2df45d7efa8087ca19557/pkgs/development/compilers/openjdk/jre.nix#L17) later. It [must be](https://github.com/openjdk/jdk/blob/50357d136a775872999055bef61057b884d80693/src/hotspot/os/linux/os_linux.cpp#L484) a statically known value. So I'd go with the empty value.~
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103500
+base-commit: 9b440931ca945dfcc6544362f8e87dfee63b289b
