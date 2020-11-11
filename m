@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python3Packages.pycurl: 7.43.0.5 -> 7.43.0.6
-Date: Wed, 11 Nov 2020 15:02:41 +0000
-Message-ID: <103462.patch.b947fef4911e@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python3Packages.pyexcel-xls: 0.6.0 -> 0.6.1
+Date: Wed, 11 Nov 2020 15:02:42 +0000
+Message-ID: <103462.patch.cda7e319400b@nixpkgs.nixlore.dev>
 In-Reply-To: <103462@nixpkgs.nixlore.dev>
 References: <103462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/b947fef4911e723d2243332fe63f20071eb4be26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462/commits/cda7e319400b188afa619324d7c3ee20730c6f15
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycurl/default.nix | 4 ++--
+ pkgs/development/python-modules/pyexcel-xls/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycurl/default.nix b/pkgs/development/python-modules/pycurl/default.nix
-index 7531bb8f7bbc..9c39961b05df 100644
---- a/pkgs/development/python-modules/pycurl/default.nix
-+++ b/pkgs/development/python-modules/pycurl/default.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/development/python-modules/pyexcel-xls/default.nix b/pkgs/development/python-modules/pyexcel-xls/default.nix
+index 418dfbf42f84..34d11830e570 100644
+--- a/pkgs/development/python-modules/pyexcel-xls/default.nix
++++ b/pkgs/development/python-modules/pyexcel-xls/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "pycurl";
--  version = "7.43.0.5";
-+  version = "7.43.0.6";
-   disabled = isPyPy; # https://github.com/pycurl/pycurl/issues/208
+   pname = "pyexcel-xls";
+-  version = "0.6.0";
++  version = "0.6.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ec7dd291545842295b7b56c12c90ffad2976cc7070c98d7b1517b7b6cd5994b3";
-+    sha256 = "8301518689daefa53726b59ded6b48f33751c383cf987b0ccfbbc4ed40281325";
+-    sha256 = "64bac180274c52efe970c664d3e8bb12402c9d10e0734d9fe87655646a876c45";
++    sha256 = "c4cc1fb4ac5d1682a44d9a368a43ec2e089ad6fc46884648ccfad46863e3da0a";
    };
  
-   buildInputs = [
+   propagatedBuildInputs = [
