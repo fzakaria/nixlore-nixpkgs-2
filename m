@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mikesperber" <mikesperber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frp: 0.34.1 -> 0.34.2
-Date: Wed, 11 Nov 2020 09:04:44 +0000
-Message-ID: <103407.merged.1605085484@nixpkgs.nixlore.dev>
-In-Reply-To: <103407@nixpkgs.nixlore.dev>
-References: <103407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtensorflow_2: add TensorFlow 2 as a library
+Date: Wed, 11 Nov 2020 09:04:51 +0000
+Message-ID: <103292.c725298792@nixpkgs.nixlore.dev>
+In-Reply-To: <103292@nixpkgs.nixlore.dev>
+References: <103292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103407
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103292#issuecomment-725298792
+X-GitHub-Login: mikesperber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1e2fb03a1aafb925fe7a89ebb48efae94a29fc8.
+It's the same way in `bin.nix`. I'd be happy to fix it, but I suggest doing that in a separate commit, and then for both `bin.nix` and `bin_2.nix` in the same way.
+
+@SuperSandro2000 Thanks for looking at this!
