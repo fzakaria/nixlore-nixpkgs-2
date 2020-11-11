@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asciigraph: init at 0.5.1
-Date: Wed, 11 Nov 2020 13:48:06 +0000
-Message-ID: <103184.merged.1605102486@nixpkgs.nixlore.dev>
-In-Reply-To: <103184@nixpkgs.nixlore.dev>
-References: <103184@nixpkgs.nixlore.dev>
+Subject: Re: Gitea cannot use Postfix sendmail
+Date: Wed, 11 Nov 2020 13:49:48 +0000
+Message-ID: <103446.c725433763@nixpkgs.nixlore.dev>
+In-Reply-To: <103446@nixpkgs.nixlore.dev>
+References: <103446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103184
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103446#issuecomment-725433763
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e39bc29e1ec8e5ec450037b4884edd469e164b9c.
+The sandbox was updated in https://github.com/NixOS/nixpkgs/commit/dfd32f11f3ff1da571e499ed993dff99037e73bd which is only part of 20.09.  Also pinging the “offender”: @Izorkin
