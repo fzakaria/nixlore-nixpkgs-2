@@ -1,39 +1,34 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] setup.sh: Only load XDG_DATA_DIRS for executable inputs
-Date: Wed, 11 Nov 2020 21:37:00 +0000
-Message-ID: <103501.patch.9289ece9371a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] setup.sh: export XDG_DATA_DIRS for consistency
+Date: Wed, 11 Nov 2020 21:37:01 +0000
+Message-ID: <103501.patch.be7609972244@nixpkgs.nixlore.dev>
 In-Reply-To: <103501@nixpkgs.nixlore.dev>
 References: <103501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103501/commits/9289ece9371abe3f97702375c235d9ea31bb5133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103501/commits/be7609972244fd5cbb91b05596ddc3fbaefe7a29
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This avoids the scenario where strictDeps is off and cross-compiled
-XDG_DATA_DIRS content is brought into the environment.
-
-While probably harmless for data like manpages and completion scripts,
-this would cause issues when XDG_DATA_DIRS is used to find executables
-or plugins. The Qt framework is known to behave like this and might
-have run into incompatibilities.
+By exporting it, we always make the new directories available
+to subprocesses, regardless of whether the environment
+variable existed before `nix-shell` was invoked.
 ---
- pkgs/stdenv/generic/setup.sh | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/stdenv/generic/setup.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 34405b048ecb..6affe2ed2bbe 100644
+index 6affe2ed2bbe..4ff0a6caf760 100644
 --- a/pkgs/stdenv/generic/setup.sh
 +++ b/pkgs/stdenv/generic/setup.sh
-@@ -485,6 +485,9 @@ activatePackage() {
-     # TODO(@Ericson2314): Don't special-case native compilation
-     if [[ -z "${strictDeps-}" || "$hostOffset" -le -1 ]]; then
-         addToSearchPath _PATH "$pkg/bin"
-+    fi
-+
-+    if [[ "$hostOffset" -le -1 ]]; then
-         addToSearchPath _XDG_DATA_DIRS "$pkg/share"
-     fi
+@@ -606,7 +606,7 @@ fi
  
+ PATH="${_PATH-}${_PATH:+${PATH:+:}}$PATH"
+ HOST_PATH="${_HOST_PATH-}${_HOST_PATH:+${HOST_PATH:+:}}$HOST_PATH"
+-XDG_DATA_DIRS="${_XDG_DATA_DIRS-}${_XDG_DATA_DIRS:+${XDG_DATA_DIRS:+:}}${XDG_DATA_DIRS-}"
++export XDG_DATA_DIRS="${_XDG_DATA_DIRS-}${_XDG_DATA_DIRS:+${XDG_DATA_DIRS:+:}}${XDG_DATA_DIRS-}"
+ if (( "${NIX_DEBUG:-0}" >= 1 )); then
+     echo "final path: $PATH"
+     echo "final host path: $HOST_PATH"
