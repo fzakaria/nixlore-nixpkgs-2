@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "MalloZup" <MalloZup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wxGTK31: 3.1.3 -> 3.1.4 + python3Packages.wxpython_4_1: init at 4.1.0
-Date: Tue, 10 Nov 2020 23:07:48 +0000
-Message-ID: <98951.c725021804@nixpkgs.nixlore.dev>
-In-Reply-To: <98951@nixpkgs.nixlore.dev>
-References: <98951@nixpkgs.nixlore.dev>
+Subject: Re: Terraform 0.13 providers update strategy
+Date: Wed, 11 Nov 2020 17:03:01 +0000
+Message-ID: <98652.c725541518@nixpkgs.nixlore.dev>
+In-Reply-To: <98652@nixpkgs.nixlore.dev>
+References: <98652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98951#issuecomment-725021804
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98652#issuecomment-725541518
+X-GitHub-Login: MalloZup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-everything builds, and looks fine.
-
-sorry for the *VERY* long PR
+@arnarg  is something we plan to put the provider libvirt to the registry for 0.7.0 version  :star:
