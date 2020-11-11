@@ -1,33 +1,31 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: Fix doc-building instructions
-Date: Wed, 11 Nov 2020 21:13:03 +0000
-Message-ID: <103499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: Fix doc-building instructions
+Date: Wed, 11 Nov 2020 21:13:04 +0000
+Message-ID: <103499.patch.88b7340a7975@nixpkgs.nixlore.dev>
+In-Reply-To: <103499@nixpkgs.nixlore.dev>
+References: <103499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103499/commits/88b7340a79751b648d0f8c4339587464b5918595
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Instructions should work.
-Make it easier for new contributors to contribute to the documentation.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103499
-base-commit: 413237b4edcabede6dab53664c4d051d4c1d109f
+ nixos/doc/manual/contributing-to-this-manual.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/contributing-to-this-manual.xml b/nixos/doc/manual/contributing-to-this-manual.xml
+index 9820e75fc337..935dd66bc141 100644
+--- a/nixos/doc/manual/contributing-to-this-manual.xml
++++ b/nixos/doc/manual/contributing-to-this-manual.xml
+@@ -12,7 +12,7 @@ xlink:href="https://github.com/NixOS/nixpkgs">Nixpkgs</link> repository.
+   You can quickly check your edits with the following:
+  </para>
+ <screen>
+-<prompt>$ </prompt>cd /path/to/nixpkgs/nixos/doc/manual
++<prompt>$ </prompt>cd /path/to/nixpkgs
+ <prompt>$ </prompt>nix-build nixos/release.nix -A manual.x86_64-linux
+ </screen>
+  <para>
