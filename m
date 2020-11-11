@@ -1,15 +1,19 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libde265: 1.0.7 -> 1.0.8
-Date: Wed, 11 Nov 2020 13:37:16 +0000
-Message-ID: <103447.merged.1605101836@nixpkgs.nixlore.dev>
-In-Reply-To: <103447@nixpkgs.nixlore.dev>
-References: <103447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] thunderbird, thunderbird-bin: 78.4.1 -> 78.4.2 [Critical security fix]
+Date: Wed, 11 Nov 2020 13:41:32 +0000
+Message-ID: <103437.r528180393@nixpkgs.nixlore.dev>
+In-Reply-To: <103437@nixpkgs.nixlore.dev>
+References: <103437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103447
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103437#pullrequestreview-528180393
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ab7bfe71df727d3dcffff267fa535be4c65c4a46.
+Approved.
+
+Both work fine for me, on 20.09 as well.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
