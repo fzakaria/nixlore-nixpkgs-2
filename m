@@ -1,17 +1,17 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sshd.socket fails after some disconnections.
-Date: Thu, 12 Nov 2020 14:04:14 +0000
-Message-ID: <99127.c726097712@nixpkgs.nixlore.dev>
-In-Reply-To: <99127@nixpkgs.nixlore.dev>
-References: <99127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Giara init
+Date: Thu, 12 Nov 2020 14:30:52 +0000
+Message-ID: <99188.r529142006@nixpkgs.nixlore.dev>
+In-Reply-To: <99188@nixpkgs.nixlore.dev>
+References: <99188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99127#issuecomment-726097712
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99188#pullrequestreview-529142006
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea what the policy for backporting systemd is. Is it preferable to backport the whole version or just a relevant patch?
+Changes requested.
 
-Either way I haven't seen this in a while so I think it is closed for me. Is it best to track any backports in this issue or open a new one?
+The repeated notifications are a bug (https://github.com/timokau/marvin-mk2/issues/99). Seems like this is blocked by the libhandy thing if I understand it correctly.
