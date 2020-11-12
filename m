@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nar-serve: init at 0.3.0
-Date: Fri, 06 Nov 2020 17:59:52 +0000
-Message-ID: <95420.merged.1604685592@nixpkgs.nixlore.dev>
-In-Reply-To: <95420@nixpkgs.nixlore.dev>
-References: <95420@nixpkgs.nixlore.dev>
+Subject: Re: Tracking GNOME 3.38 update in September
+Date: Thu, 12 Nov 2020 14:40:35 +0000
+Message-ID: <95248.c726119098@nixpkgs.nixlore.dev>
+In-Reply-To: <95248@nixpkgs.nixlore.dev>
+References: <95248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95420
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95248#issuecomment-726119098
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 038497d3b3fee1121c155c2787830e55c8559847.
+GNOME 3.38 has been merged to master so now is the time to update extensions.
