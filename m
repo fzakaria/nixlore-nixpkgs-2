@@ -1,23 +1,33 @@
 From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.wireguard: 1.0.20200908 -> 1.0.20201112
-Date: Thu, 12 Nov 2020 12:47:11 +0000
-Message-ID: <103600.r529052151@nixpkgs.nixlore.dev>
-In-Reply-To: <103600@nixpkgs.nixlore.dev>
-References: <103600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] turbo-geth: 2020.11.01 -> 2020.1.02
+Date: Thu, 12 Nov 2020 12:50:32 +0000
+Message-ID: <103605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103600#pullrequestreview-529052151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103605
 X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-- `nixpkgs-review pr 103600` passes :ok:
-- `nix build -f . pkgs.nixosTests.wiregard` passes :ok:
-- confirmed I get a matching `sha256` for `src` on my machine :ok: 
+New release: https://github.com/ledgerwatch/turbo-geth/releases/tag/v2020.11.02
 
-lgtm :sparkles:
+###### Things done
 
-Reviewed-by: d-xo <d-xo@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103605
+base-commit: 9e8f4ff79ac066fa0158dca37459be094bd9048a
