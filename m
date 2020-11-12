@@ -1,29 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mirage: 0.5.2 -> 0.6.4
-Date: Thu, 12 Nov 2020 19:13:43 +0000
-Message-ID: <99121.c726282591@nixpkgs.nixlore.dev>
-In-Reply-To: <99121@nixpkgs.nixlore.dev>
-References: <99121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastecdsa: init at 2.1.5
+Date: Thu, 12 Nov 2020 19:20:14 +0000
+Message-ID: <99194.rc522356357@nixpkgs.nixlore.dev>
+In-Reply-To: <99194.rc497988529@nixpkgs.nixlore.dev>
+References: <99194@nixpkgs.nixlore.dev> <99194.rc497988529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99121#issuecomment-726282591
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99194#discussion_r522356357
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks !
-This diff solves the segfault:
-```diff
-diff --git a/pkgs/applications/networking/instant-messengers/mirage/default.nix b/pkgs/applications/networking/instant-messengers/mirage/default.nix
-index de84f3a0405..c204ca720e3 100644
---- a/pkgs/applications/networking/instant-messengers/mirage/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/mirage/default.nix
-@@ -45,6 +45,7 @@ mkDerivation rec {
-     buildPythonPath "$out $pythonPath"
-     wrapProgram $out/bin/mirage \
-       --prefix PYTHONPATH : "$PYTHONPATH" \
-+      --run 'export QML_DISK_CACHE_PATH=''${XDG_CACHE_HOME:-$HOME/.cache}/mirage/qmlcache/${placeholder "out"}' \
-       "''${qtWrapperArgs[@]}"
-     '';
- ```
+> diff --git a/pkgs/development/python-modules/fastecdsa/default.nix b/pkgs/development/python-modules/fastecdsa/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "d0772f7fe243e8a82d33e95c542ea6cc0ef7f3cfcced7440d6defa71a35addfa";
+> +  };
+> +
+> +  buildInputs = [ gmp ];
+> +
+> +  # skip tests, most of them require being online to download test vectors
+> +  doCheck = false;
+
+What is included? If the tests still don't work but the resulting package works, add a comment why you disabled them.
