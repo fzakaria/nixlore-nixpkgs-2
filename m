@@ -1,27 +1,37 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxHeaders: 5.5 -> 5.9.8
-Date: Thu, 12 Nov 2020 08:59:29 +0000
-Message-ID: <103575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxHeaders: 5.5 -> 5.9.8
+Date: Thu, 12 Nov 2020 08:59:30 +0000
+Message-ID: <103575.patch.bfaa9af41643@nixpkgs.nixlore.dev>
+In-Reply-To: <103575@nixpkgs.nixlore.dev>
+References: <103575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103575/commits/bfaa9af4164336b1fbc11f4ca49332ddd19d3405
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://sourceware.org/glibc/wiki/FAQ#What_version_of_the_Linux_kernel_headers_should_be_used.3F
->The headers from the most recent Linux kernel should be used. The headers used while compiling the GNU C library and the kernel binary used when using the library do not need to match. The GNU C library runs without problems on kernels that are older than the kernel headers used. The other way round (compiling the GNU C library with old kernel headers and running on a recent kernel) does not necessarily work as expected. For example you can't use new kernel features if you used old kernel headers to compile the GNU C library.
-
-To prevent excessive mass rebuilds linux_latest.meta.branch is used instead of linux_latest.version.
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103575
-base-commit: 2e7d97a50d385799aed46c4b6115de3bfb60f393
+ pkgs/os-specific/linux/kernel-headers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
+index 59656f54db28..284ef472d049 100644
+--- a/pkgs/os-specific/linux/kernel-headers/default.nix
++++ b/pkgs/os-specific/linux/kernel-headers/default.nix
+@@ -69,12 +69,12 @@ let
+ in {
+   inherit makeLinuxHeaders;
+ 
+-  linuxHeaders = let version = "5.5"; in
++  linuxHeaders = let version = "5.9.8"; in
+     makeLinuxHeaders {
+       inherit version;
+       src = fetchurl {
+         url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-        sha256 = "0c131fi6s7vgvka1c0597vnvcmwn1pp968rci5kq64iwj3pd9yx6";
++        sha256 = "19l67gzk97higd2cbggipcb0wi21pv0ag0mc4qh6cqk564xp6mkn";
+       };
+       patches = [
+          ./no-relocs.patch # for building x86 kernel headers on non-ELF platforms
