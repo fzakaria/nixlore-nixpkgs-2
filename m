@@ -1,19 +1,29 @@
-From: "binarin" <binarin@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fontconfig 2.13 without recent patches makes parts of Emacs unusable
-Date: Thu, 12 Nov 2020 16:22:57 +0000
-Message-ID: <101813.c726183422@nixpkgs.nixlore.dev>
-In-Reply-To: <101813@nixpkgs.nixlore.dev>
-References: <101813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chromium: build with upstream llvm & PGO
+Date: Thu, 12 Nov 2020 18:52:20 +0000
+Message-ID: <101786.c726270697@nixpkgs.nixlore.dev>
+In-Reply-To: <101786@nixpkgs.nixlore.dev>
+References: <101786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101813#issuecomment-726183422
-X-GitHub-Login: binarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101786#issuecomment-726270697
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've narrowed it down even more, there is this very funny font `Adobe Blank` which `maps 1,111,998 Unicode code points to 2,048 non-spacing and non-marking glyphs`. After I filter it from `google-fonts` derivation, everything becomes snappy again. (`(setf face-ignored-fonts '("Adobe Blank"))` also works). Maybe it'd be a good idea to filter it out from `google-fonts`, at least by default - from https://blog.typekit.com/2013/03/28/introducing-adobe-blank/ is seems that web is primary use case, and I see little reason to have this font installed system-wide.
+Sorry for my delayed reply (I'm a bit behind and only briefly glanced over the diff so far).
 
-I've discovered this by running emacs with `FC_DEBUG=1` env variable, the insanely long list of covered characters starts to be immediately noticeable - even printing debug information takes a lot of time.
+> Or better yet, package the LLVM revisions that Chromium distributes that way we don't rely on unverified binaries.
 
-And BTW, performance improvements from using `fontconfig` from master are noticeable, but only for synthetic cases like `describe-font`. `view-hello-file` and files I'm working on (xml with translations to a lot of different languages) works perfectly fine even with stock nixpkgs version.
+Yes, we should avoid unverified binaries and build as much from source as possible (personally I'm completely against pre-built binaries).
+
+> 1. Should I create a completely new directory in llvmPackages for chromium builds?
+
+Good question :o IIRC Chromium uses LLVM master, I'm not sure how often they update it though.
+https://chromium.googlesource.com/chromium/src/+/master/docs/clang.md states:
+> It's just upstream clang built at a known-good revision that we bump every two weeks or so.
+
+First, I'd hope they don't update LLVM during patch releases for the stable channel (though IIRC it doesn't take that long to compile, especially vs. Chromium of course). But at least for Chromium dev the LLVM is probably bumped every two weeks and might be enough ahead of the one for the stable channel that it causes problems (i.e. doesn't build). So we could introduce `pkgs/development/compilers/llvm/latest` but `pkgs/development/compilers/llvm/chromium` might be more appropriate.
+
+In any case we should also involve the LLVM maintainers regarding this (IIRC they also considered switching to the monorepo build). Another problem is that the LLVM will probably break after some new updates for the beta/dev channel and we should have a dedicated maintainer to take care of this (I'm already busy enough with Chromium :o).
