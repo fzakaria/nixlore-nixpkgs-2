@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsndfile: 1.0.28 -> 1.0.30
-Date: Thu, 12 Nov 2020 07:32:40 +0000
-Message-ID: <103540.c725896102@nixpkgs.nixlore.dev>
-In-Reply-To: <103540@nixpkgs.nixlore.dev>
-References: <103540@nixpkgs.nixlore.dev>
+Subject: Re: "lvm2-activation-generator: lvmconfig failed" displayed during boot etc.
+Date: Thu, 12 Nov 2020 07:43:58 +0000
+Message-ID: <103188.c725901252@nixpkgs.nixlore.dev>
+In-Reply-To: <103188@nixpkgs.nixlore.dev>
+References: <103188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103540#issuecomment-725896102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103188#issuecomment-725901252
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also in 20.09-staging: 5225ba82644edadd7bb6967001624e80980197a9
+I also would just create a `lvm.conf` default configuration if it is not possible to disable lvm2-activation-generator somehow if lvm is not used.
