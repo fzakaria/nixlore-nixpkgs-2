@@ -1,17 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Giara init
-Date: Thu, 12 Nov 2020 14:30:52 +0000
-Message-ID: <99188.r529142006@nixpkgs.nixlore.dev>
-In-Reply-To: <99188@nixpkgs.nixlore.dev>
-References: <99188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] obs-studio: Add builtin support for browser source
+Date: Thu, 12 Nov 2020 14:57:54 +0000
+Message-ID: <99284.c726129692@nixpkgs.nixlore.dev>
+In-Reply-To: <99284@nixpkgs.nixlore.dev>
+References: <99284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99188#pullrequestreview-529142006
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99284#issuecomment-726129692
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The repeated notifications are a bug (https://github.com/timokau/marvin-mk2/issues/99). Seems like this is blocked by the libhandy thing if I understand it correctly.
+@MP2E, @jb55, @puffnfresh: You guys were automatically assigned as reviewers on this PR, what can I do to push it forward? Is there someone else I should be nudging instead?
