@@ -1,38 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samblaster: 0.1.24 -> 0.1.26
-Date: Thu, 12 Nov 2020 01:48:14 +0000
-Message-ID: <103525.patch.d1baaef83d60@nixpkgs.nixlore.dev>
-In-Reply-To: <103525@nixpkgs.nixlore.dev>
-References: <103525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiofile: fix static build
+Date: Thu, 12 Nov 2020 01:48:52 +0000
+Message-ID: <103270.rc521766364@nixpkgs.nixlore.dev>
+In-Reply-To: <103270.rc521634856@nixpkgs.nixlore.dev>
+References: <103270@nixpkgs.nixlore.dev> <103270.rc521634856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103525/commits/d1baaef83d60ef36b321a02295ac53b65645d9e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103270#discussion_r521766364
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/samblaster/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/audiofile/default.nix b/pkgs/development/libraries/audiofile/default.nix
+> @@ -28,6 +29,21 @@ stdenv.mkDerivation rec {
+>    # fix build with gcc9
+>    NIX_CFLAGS_LINK = lib.optional (stdenv.system == "i686-linux") "-lgcc";
 
-diff --git a/pkgs/applications/science/biology/samblaster/default.nix b/pkgs/applications/science/biology/samblaster/default.nix
-index 7795ba237367..6846e3c84fae 100644
---- a/pkgs/applications/science/biology/samblaster/default.nix
-+++ b/pkgs/applications/science/biology/samblaster/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "samblaster";
--  version = "0.1.24";
-+  version = "0.1.26";
- 
-   src = fetchFromGitHub {
-     owner = "GregoryFaust";
-     repo = "samblaster";
-     rev = "v.${version}";
--    sha256 = "0iv2ddfw8363vb2x8gr3p8g88whb6mb9m0pf71i2cqsbv6jghap7";
-+    sha256 = "0g24fq5hplnfgqkh3xqpg3lgx3wmxwnh9c7m6yw7pbi40lmgl1jv";
-   };
- 
-   installPhase = ''
+Thanks! done
