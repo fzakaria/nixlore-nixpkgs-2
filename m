@@ -1,15 +1,15 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 92: postgresql-9.6.17: 1 advisory [7.3]
-Date: Thu, 12 Nov 2020 06:59:47 +0000
-Message-ID: <96817.closed.1605164387@nixpkgs.nixlore.dev>
-In-Reply-To: <96817@nixpkgs.nixlore.dev>
-References: <96817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Document conventions around adding new maintainers
+Date: Thu, 12 Nov 2020 14:08:16 +0000
+Message-ID: <96666.c726100033@nixpkgs.nixlore.dev>
+In-Reply-To: <96666@nixpkgs.nixlore.dev>
+References: <96666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96817
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96666#issuecomment-726100033
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I just made a comment. The initiative and work was thanks to @raboof!
