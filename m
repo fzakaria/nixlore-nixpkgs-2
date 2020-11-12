@@ -1,15 +1,24 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] python3Packages.qiskit: 0.20.0 -> 0.23.1, update dependencies & subpackages
-Date: Wed, 11 Nov 2020 17:11:46 +0000
-Message-ID: <100007.c725546418@nixpkgs.nixlore.dev>
-In-Reply-To: <100007@nixpkgs.nixlore.dev>
-References: <100007@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: keycloak-10.0.2: 1 advisory [7.5]
+Date: Thu, 12 Nov 2020 03:59:10 +0000
+Message-ID: <99794.c725814673@nixpkgs.nixlore.dev>
+In-Reply-To: <99794@nixpkgs.nixlore.dev>
+References: <99794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100007#issuecomment-725546418
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99794#issuecomment-725814673
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer it's still marked as draft for that reason. Those failures are b/c I updated the version of ``qiskit-aqua`` in advance of them releasing a new version of the metapackage. The metapackage checks that the subpackages have the correct version (which is now greater than expected), hence the failure. I'm waiting for the new metapackage release probably this week.
+Requires upgrade to the 11.0.x series.
+
+Dear @ngerstle 
+
+Could you take a look at this issue and help make a determination as to whether we can safely upgrade to the 11.0.x series without any breaking changes to stable.
+
+Thanks,
+
+
+Red
