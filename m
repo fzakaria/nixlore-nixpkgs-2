@@ -1,38 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rss-bridge: 2020-02-26 -> 2020-11-10
-Date: Thu, 12 Nov 2020 01:00:31 +0000
-Message-ID: <103522.patch.a431ca04631b@nixpkgs.nixlore.dev>
-In-Reply-To: <103522@nixpkgs.nixlore.dev>
-References: <103522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.libX11: fix static build
+Date: Thu, 12 Nov 2020 01:01:30 +0000
+Message-ID: <103278.c725753199@nixpkgs.nixlore.dev>
+In-Reply-To: <103278@nixpkgs.nixlore.dev>
+References: <103278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103522/commits/a431ca04631b5af2090a392c8482e72a7fc23c2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103278#issuecomment-725753199
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/rss-bridge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The output of this derivation is correct, I think it would be quite weird to link libxcb in with libX11, likewise it would be pretty hacky to trick consumers of libX11 to link with libxcb using NIX_LDFLAGS or whatever. sadly I think that this is just a bug in dbus which should be fixed. 
 
-diff --git a/pkgs/servers/web-apps/rss-bridge/default.nix b/pkgs/servers/web-apps/rss-bridge/default.nix
-index 73c2fcce3476..13ad9d69ad6b 100644
---- a/pkgs/servers/web-apps/rss-bridge/default.nix
-+++ b/pkgs/servers/web-apps/rss-bridge/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rss-bridge";
--  version = "2020-02-26";
-+  version = "2020-11-10";
- 
-   src = fetchFromGitHub {
-     owner = "RSS-Bridge";
-     repo = "rss-bridge";
-     rev = version;
--    sha256 = "075k4bylx9308d083ry5a9q4629ccnrnndqqdqp1g42rzlqrw79q";
-+    sha256 = "00cp61lqvhi7b7j0rglsqg3l7cg8s9b8vq098bgvg5dygyi44hyv";
-   };
- 
-   patchPhase = ''
+Knowing what other distros do would be good, I'll have a quick look.
