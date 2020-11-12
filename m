@@ -1,70 +1,61 @@
 From: "Benjamin Andresen" <b@lambda.icu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] babashka: 0.0.97 -> 0.2.3
-Date: Thu, 12 Nov 2020 11:51:00 +0000
-Message-ID: <103598.patch.8cb332e0f631@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] clj-kondo: 2020.04.05 -> 2020.11.07
+Date: Thu, 12 Nov 2020 11:51:01 +0000
+Message-ID: <103598.patch.4f744c7ace93@nixpkgs.nixlore.dev>
 In-Reply-To: <103598@nixpkgs.nixlore.dev>
 References: <103598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103598/commits/8cb332e0f6314bcfef3d57c5f0107ff4320e97a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103598/commits/4f744c7ace93e1a4a4d333862d9c397b1dd34884
 X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-with #99631 and #102693 merged, it's possible to bump the babashka
-version again.
-
-However recent versions of babashka depend on java11 features and I
-spoke in Slack with the project lead and this java11 dependency will
-exist going forward.
-
-(cherry picked from commit 172cbb8eb7663de4fb2cced894d7b90d2275250e)
+(cherry picked from commit 045c2abdfafaab8b7e080439cbd6c50c9c74bd49)
 ---
- pkgs/development/interpreters/clojure/babashka.nix | 12 ++++++------
+ pkgs/development/tools/clj-kondo/default.nix | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/interpreters/clojure/babashka.nix b/pkgs/development/interpreters/clojure/babashka.nix
-index d4c3015ceaa2..05962d42699d 100644
---- a/pkgs/development/interpreters/clojure/babashka.nix
-+++ b/pkgs/development/interpreters/clojure/babashka.nix
-@@ -1,25 +1,25 @@
--{ stdenv, fetchurl, graalvm8-ce, glibcLocales }:
-+{ stdenv, fetchurl, graalvm11-ce, glibcLocales }:
+diff --git a/pkgs/development/tools/clj-kondo/default.nix b/pkgs/development/tools/clj-kondo/default.nix
+index c24214f597d7..3cac4bf6f80a 100644
+--- a/pkgs/development/tools/clj-kondo/default.nix
++++ b/pkgs/development/tools/clj-kondo/default.nix
+@@ -1,23 +1,23 @@
+-{ stdenv, lib, graalvm8-ce, fetchurl }:
++{ stdenv, lib, graalvm11-ce, fetchurl }:
  
- with stdenv.lib;
  stdenv.mkDerivation rec {
-   pname = "babashka";
--  version = "0.0.97";
-+  version = "0.2.3";
+   pname = "clj-kondo";
+-  version = "2020.04.05";
++  version = "2020.11.07";
  
    reflectionJson = fetchurl {
      name = "reflection.json";
-     url = "https://github.com/borkdude/${pname}/releases/download/v${version}/${pname}-${version}-reflection.json";
--    sha256 = "1gd9ih9l02n1j9qkbxb36d3cb5sddwvxiw8kkicgc4xig77lsa7z";
-+    sha256 = "0lbdh3v3g3j00bn99bjhjj3gk1q9ks2alpvl9bxc00xpyw86f7z8";
+     url = "https://raw.githubusercontent.com/borkdude/${pname}/v${version}/reflection.json";
+-    sha256 = "1m6kja38p6aypawbynkyq8bdh8wpdjmyqrhslinqid9r8cl25rcq";
++    sha256 = "0mwclqjh38alkddr5r7bfqn5lplx06h9gladi89kp06qdxc1hp7a";
    };
  
    src = fetchurl {
      url = "https://github.com/borkdude/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
--    sha256 = "08py6bawfrhg90fbcnv2mq4c91g5wa1q2q6zdjy2i1b9q4x1654r";
-+    sha256 = "0vh6k3dkzyk346jjzg6n4mdi65iybrmhb3js9lm73yc3ay2c5dyi";
+-    sha256 = "0k9samcqkpkdgzbzr2bpixf75987lsabh97101v1fg12qvjhf187";
++    sha256 = "1xqryfcn82bp8wasqnllfgvhl5w9zm63yw8c2kgxz18dayhq4i31";
    };
  
    dontUnpack = true;
  
-   LC_ALL = "en_US.UTF-8";
--  nativeBuildInputs = [ graalvm8-ce glibcLocales ];
-+  nativeBuildInputs = [ graalvm11-ce glibcLocales ];
+-  buildInputs = [ graalvm8-ce ];
++  buildInputs = [ graalvm11-ce ];
  
    buildPhase = ''
-     native-image \
-@@ -79,7 +79,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = "https://github.com/borkdude/babashka";
+     native-image  \
+@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+     description = "A linter for Clojure code that sparks joy.";
+     homepage = "https://github.com/borkdude/clj-kondo";
      license = licenses.epl10;
 -    platforms = graalvm8-ce.meta.platforms;
 +    platforms = graalvm11-ce.meta.platforms;
-     maintainers = with maintainers; [ bandresen bhougland DerGuteMoritz jlesquembre ];
+     maintainers = with maintainers; [ jlesquembre bandresen ];
    };
  }
