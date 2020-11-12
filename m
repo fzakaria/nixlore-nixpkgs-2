@@ -1,45 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sensu-go-backend: 5.21.2 -> 6.1.2
-Date: Thu, 12 Nov 2020 02:43:09 +0000
-Message-ID: <103534.patch.b00d5d9c3e44@nixpkgs.nixlore.dev>
-In-Reply-To: <103534@nixpkgs.nixlore.dev>
-References: <103534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] doc/*, nixos/doc/*: fix indentation
+Date: Thu, 12 Nov 2020 02:47:21 +0000
+Message-ID: <103535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103534/commits/b00d5d9c3e44c3ab610b9ede17579ee0b961cc8e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103535
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/sensu-go/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/monitoring/sensu-go/default.nix b/pkgs/servers/monitoring/sensu-go/default.nix
-index 7af9970b507d..6755aeb9968c 100644
---- a/pkgs/servers/monitoring/sensu-go/default.nix
-+++ b/pkgs/servers/monitoring/sensu-go/default.nix
-@@ -4,19 +4,19 @@ let
-   generic = { subPackages, pname, postInstall ? "" }:
-     buildGoModule rec {
-       inherit pname;
--      version = "5.21.2";
-+      version = "6.1.2";
-       shortRev = "3a1ac58"; # for internal version info
- 
-       src = fetchFromGitHub {
-         owner = "sensu";
-         repo = "sensu-go";
-         rev = "v${version}";
--        sha256 = "1hsvdqz0ckk8d1yxinqwylw97jd3gnf7c63zkjly87vasg98qk9x";
-+        sha256 = "1g4vh4ay5m3sl00j8rn4db87kfdyxcmnaf0rxnv4ah2fbj5nrh2n";
-       };
- 
-       inherit subPackages postInstall;
- 
--  vendorSha256 = "06yfaj9k5n3jw8a142sscaqrvdw2lq51v884lp65wjdwy5c3jbba";
-+  vendorSha256 = "12qi94k8fjx0kaq2x977yhan8ynd6j6cbqx1l60gqs2xgkm71k9r";
- 
-   doCheck = false;
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Built `nixpkgs` and `nixos` manuals locally.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103535
+base-commit: 2f75dece241ea15bb20b4a2d055dfd4bbf0163d1
