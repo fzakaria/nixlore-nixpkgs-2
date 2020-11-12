@@ -1,31 +1,49 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <me@pbb.lc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dino: 0.1.0 -> 0.2.0
-Date: Thu, 12 Nov 2020 17:16:35 +0000
-Message-ID: <103626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dino: 0.1.0 -> 0.2.0
+Date: Thu, 12 Nov 2020 17:16:36 +0000
+Message-ID: <103626.patch.e19567abb907@nixpkgs.nixlore.dev>
+In-Reply-To: <103626@nixpkgs.nixlore.dev>
+References: <103626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103626/commits/e19567abb9075df8a4c9e30b75f7dad2ce0c4f59
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103626
-base-commit: f94859f1999f44530b9ea3220e1556702cf9c789
+ .../networking/instant-messengers/dino/default.nix  | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
+index 795f71a3cd01..03508c2ffb53 100644
+--- a/pkgs/applications/networking/instant-messengers/dino/default.nix
++++ b/pkgs/applications/networking/instant-messengers/dino/default.nix
+@@ -18,24 +18,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dino";
+-  version = "0.1.0";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dino";
+     repo = "dino";
+     rev = "v${version}";
+-    sha256 = "1k5cgj5n8s40i71wqdh6m1q0njl45ichfdbbywx9rga5hljz1c54";
++    sha256 = "0wy1hb3kz3k4gqqwx308n37cqag2d017jwfz0b5s30nkx2pbwspw";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # Allow newer versions of libsignal-protocol-c
+-      url = "https://github.com/dino/dino/commit/fbd70ceaac5ebbddfa21a580c61165bf5b861303.patch";
+-      sha256 = "0ydpwsmwrzfsry89fsffkfalhki4n1dw99ixjvpiingdrhjmwyl2";
+-      excludes = [ "plugins/signal-protocol/libsignal-protocol-c" ];
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     vala
+     cmake
