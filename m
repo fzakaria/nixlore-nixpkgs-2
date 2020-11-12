@@ -1,15 +1,17 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jellyfin: add some systemd security options
-Date: Thu, 12 Nov 2020 13:05:25 +0000
-Message-ID: <98176.c726065391@nixpkgs.nixlore.dev>
-In-Reply-To: <98176@nixpkgs.nixlore.dev>
-References: <98176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] junixsocket: 1.3 -> 2.3.4
+Date: Thu, 12 Nov 2020 17:51:16 +0000
+Message-ID: <98130.c726236697@nixpkgs.nixlore.dev>
+In-Reply-To: <98130@nixpkgs.nixlore.dev>
+References: <98130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98176#issuecomment-726065391
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98130#issuecomment-726236697
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pure speculation here, but looking at the `Device creation failed: -5.` we might need the `rwm` permissions? If it is not that, we might need to do some more digging to see what kind of device ffmpeg tries to create
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
