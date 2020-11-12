@@ -1,15 +1,27 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make maintainer documentation more direct
-Date: Thu, 12 Nov 2020 00:55:27 +0000
-Message-ID: <103455.merged.1605142527@nixpkgs.nixlore.dev>
-In-Reply-To: <103455@nixpkgs.nixlore.dev>
-References: <103455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/manual/stdenv: improve cmake documentation
+Date: Thu, 12 Nov 2020 00:56:42 +0000
+Message-ID: <103506.rc521747935@nixpkgs.nixlore.dev>
+In-Reply-To: <103506.rc521700030@nixpkgs.nixlore.dev>
+References: <103506@nixpkgs.nixlore.dev> <103506.rc521700030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103455
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103506#discussion_r521747935
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3a30145c34cb86ecb9f55066414a4401bbacdee.
+> diff --git a/doc/stdenv/stdenv.xml b/doc/stdenv/stdenv.xml
+> @@ -2111,16 +2111,106 @@ postInstall = ''
+> [...]
+>       <listitem>
+>        <para>
+> -       Overrides the default configure phase to run the CMake command. By default, we use the Make generator of CMake. In addition, dependencies are added automatically to CMAKE_PREFIX_PATH so that packages are correctly detected by CMake. Some additional flags are passed in to give similar behavior to configure-based packages. You can disable this hook’s behavior by setting configurePhase to a custom value, or by setting dontUseCmakeConfigure. cmakeFlags controls flags passed only to CMake. By default, parallel building is enabled as CMake supports parallel building almost everywhere. When Ninja is also in use, CMake will detect that and use the ninja generator.
+> +       Overrides the default configure phase to run the CMake command. By default, we use the Make generator of CMake, however, if ninja is present, then the ninja generator will be used instead. In addition, dependencies are added automatically to CMAKE_PREFIX_PATH so that packages are correctly detected by CMake. By default, the cmake configurePhase can be thought of as:
+> +       <programlisting>
+> +mkdir build
+> +cd build
+> +cmake ..</programlisting>
+
+that's fair
