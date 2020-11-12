@@ -1,32 +1,31 @@
 From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] cyrus-sasl: Tarballs now hosted at github
-Date: Thu, 12 Nov 2020 03:20:12 +0000
-Message-ID: <103542.patch.6d000a85a3f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] libdevil: Fix patch URL
+Date: Thu, 12 Nov 2020 03:20:13 +0000
+Message-ID: <103542.patch.f4b180767570@nixpkgs.nixlore.dev>
 In-Reply-To: <103542@nixpkgs.nixlore.dev>
 References: <103542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103542/commits/6d000a85a3f26638a8811eb377ed4d78c3f4fd11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103542/commits/f4b1807675704ae66b5545bbb20488d52b7b07ef
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/cyrus-sasl/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libdevil/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/cyrus-sasl/default.nix b/pkgs/development/libraries/cyrus-sasl/default.nix
-index 1ffb53599924..6facf30cb35c 100644
---- a/pkgs/development/libraries/cyrus-sasl/default.nix
-+++ b/pkgs/development/libraries/cyrus-sasl/default.nix
-@@ -9,7 +9,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/libdevil/default.nix b/pkgs/development/libraries/libdevil/default.nix
+index 132e1d1dbf55..5d00d6b01ff3 100644
+--- a/pkgs/development/libraries/libdevil/default.nix
++++ b/pkgs/development/libraries/libdevil/default.nix
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
-     urls =
--      [ "http://www.cyrusimap.org/releases/${pname}-${version}.tar.gz"
-+      [ "https://github.com/cyrusimap/${pname}/releases/download/${pname}-${version}/${pname}-${version}.tar.gz"
-+        "http://www.cyrusimap.org/releases/${pname}-${version}.tar.gz"
-         "http://www.cyrusimap.org/releases/old/${pname}-${version}.tar.gz"
-       ];
-     sha256 = "1m85zcpgfdhm43cavpdkhb1s2zq1b31472hq1w1gs3xh94anp1i6";
+   patches =
+     [ ( fetchurl {
+-        url = "http://patch-tracker.debian.org/patch/series/dl/devil/1.7.8-6.1/03_CVE-2009-3994.diff";
++        url = "https://sources.debian.org/data/main/d/devil/1.7.8-10/debian/patches/03_CVE-2009-3994.diff";
+         sha256 = "0qkx2qfv02igbrmsn6z5a3lbrbwjfh3rb0c2sj54wy0j1f775hbc";
+       } )
+       ./ftbfs-libpng15.patch
