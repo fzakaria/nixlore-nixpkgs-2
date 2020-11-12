@@ -1,51 +1,47 @@
-From: "wbadart" <wbadart@users.noreply.github.com>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins: resolve github repository redirects
-Date: Thu, 12 Nov 2020 21:50:26 +0000
-Message-ID: <103645.patch.6e9408f7e081@nixpkgs.nixlore.dev>
-In-Reply-To: <103645@nixpkgs.nixlore.dev>
-References: <103645@nixpkgs.nixlore.dev>
+Subject: Re: kitty tests fail on Darwin
+Date: Thu, 12 Nov 2020 22:01:38 +0000
+Message-ID: <103638.c726366487@nixpkgs.nixlore.dev>
+In-Reply-To: <103638@nixpkgs.nixlore.dev>
+References: <103638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103645/commits/6e9408f7e08140cbe71c3ad8da833cfe3972ba22
-X-GitHub-Login: wbadart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103638#issuecomment-726366487
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 4 ++--
- pkgs/misc/vim-plugins/vim-plugin-names | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+* It fails every time.
+* These commands don't echo visible characters.
+* The output with `--debug-font-fallback` is:
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 82e23f3fc01c..b5cab43d31bd 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -3411,12 +3411,12 @@ let
-     pname = "telescope-nvim";
-     version = "2020-11-13";
-     src = fetchFromGitHub {
--      owner = "nvim-lua";
-+      owner = "nvim-telescope";
-       repo = "telescope.nvim";
-       rev = "3e58e1ab7d4c80fec7d9b02e3f27503bd72f21ff";
-       sha256 = "0ilxdffipa7mcaam1x21h0k578q2mq76a4ajnmmmis7066jk39z4";
-     };
--    meta.homepage = "https://github.com/nvim-lua/telescope.nvim/";
-+    meta.homepage = "https://github.com/nvim-telescope/telescope.nvim/";
-   };
- 
-   tender-vim = buildVimPluginFrom2Nix {
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 2cc00b630f5b..3ddd3f5c132d 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -373,7 +373,7 @@ nvie/vim-flake8
- nvim-lua/completion-nvim
- nvim-lua/diagnostic-nvim
- nvim-lua/lsp_extensions.nvim
--nvim-lua/telescope.nvim
-+nvim-telescope/telescope.nvim
- nvim-treesitter/completion-treesitter
- nvim-treesitter/nvim-treesitter
- ocaml/vim-ocaml
+```
+[317 16:58:40.902534] Preloaded font faces:
+[317 16:58:40.902566] normal face: /Library/Fonts/InputMonoNarrow-Light.ttf
+[317 16:58:40.902576] bold face: /Library/Fonts/InputMonoNarrow-Medium.ttf
+[317 16:58:40.902584] italic face: /Library/Fonts/InputMonoNarrow-LightItalic.ttf
+[317 16:58:40.902592] bi face: /Library/Fonts/InputMonoNarrow-MediumItalic.ttf
+```
+
+* The output with `--config NONE --debug-font-fallback` is:
+
+```
+    [317 16:40:36.648270] Preloaded font faces:
+    [317 16:40:36.648303] normal face: /System/Library/Fonts/Menlo.ttc
+    [317 16:40:36.648312] bold face: /System/Library/Fonts/Menlo.ttc
+    [317 16:40:36.648321] italic face: /System/Library/Fonts/Menlo.ttc
+    [317 16:40:36.648328] bi face: /System/Library/Fonts/Menlo.ttc
+```
+
+None of the fonts have this character, at least in Font Book, if I paste "x\U0010FFFFx", the fonts render like so:
+
+![Screen Shot 2020-11-12 at 4 51 46 PM](https://user-images.githubusercontent.com/147284/99000487-5cfcc400-2507-11eb-9546-11ad2b73da82.png)
+
+However, in the kitty that I just built (disabling the tests), it looks like this:
+
+![Screen Shot 2020-11-12 at 4 52 48 PM](https://user-images.githubusercontent.com/147284/99000585-8289cd80-2507-11eb-97f2-79ddbff6bb9f.png)
+
+Just checked by running a few old builds of kitty from the store, and none of them print a character.
+
+Trying the patch next.
