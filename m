@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] toxic: 0.8.3 -> 0.8.4
-Date: Thu, 12 Nov 2020 08:55:41 +0000
-Message-ID: <103574.patch.5b1105bd4660@nixpkgs.nixlore.dev>
-In-Reply-To: <103574@nixpkgs.nixlore.dev>
-References: <103574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxHeaders: 5.5 -> 5.9.8
+Date: Thu, 12 Nov 2020 08:59:29 +0000
+Message-ID: <103575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103574/commits/5b1105bd46601ce7d3a6f3a9949c42943744f3fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103575
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/toxic/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://sourceware.org/glibc/wiki/FAQ#What_version_of_the_Linux_kernel_headers_should_be_used.3F
+>The headers from the most recent Linux kernel should be used. The headers used while compiling the GNU C library and the kernel binary used when using the library do not need to match. The GNU C library runs without problems on kernels that are older than the kernel headers used. The other way round (compiling the GNU C library with old kernel headers and running on a recent kernel) does not necessarily work as expected. For example you can't use new kernel features if you used old kernel headers to compile the GNU C library.
 
-diff --git a/pkgs/applications/networking/instant-messengers/toxic/default.nix b/pkgs/applications/networking/instant-messengers/toxic/default.nix
-index 540aa3fcea4d..8560a8b94473 100644
---- a/pkgs/applications/networking/instant-messengers/toxic/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/toxic/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "toxic";
--  version = "0.8.3";
-+  version = "0.8.4";
- 
-   src = fetchFromGitHub {
-     owner  = "Tox";
-     repo   = "toxic";
-     rev    = "v${version}";
--    sha256 = "09l2j3lwvrq7bf3051vjsnml9w63790ly3iylgf26gkrmld6k31w";
-+    sha256 = "0p1cmj1kyp506y5xm04mhlznhf5wcylvgsn6b307ms91vjqs3fg2";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)"];
+To prevent excessive mass rebuilds linux_latest.meta.branch is used instead of linux_latest.version.
+
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103575
+base-commit: 2e7d97a50d385799aed46c4b6115de3bfb60f393
