@@ -1,37 +1,15 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: terraform/terragrunt packaging: terragrunt would still download all the plugins/providers
-Date: Thu, 12 Nov 2020 18:04:50 +0000
-Message-ID: <103631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencascade-occt: 7.4.0p1 -> 7.5.0
+Date: Thu, 12 Nov 2020 18:07:40 +0000
+Message-ID: <103625.merged.1605204460@nixpkgs.nixlore.dev>
+In-Reply-To: <103625@nixpkgs.nixlore.dev>
+References: <103625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103631
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103625
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-so i want to install say terraform_0_13.withPlugins and i would also want to add terragrunt to that. i suspect that terragrunt would pickup on my version of terraform: terraform_0_13, not "terraform".
-
-though, actually terragrunt triggers downloading all the providers out there, which is more than frustrating.
-
-### Steps to reproduce
-```nix
-{ pkgs, ... }:
-
-{
-  environment.systemPackages = with pkgs; [
-    terragrunt
-
-    (terraform_0_13.withPlugins (p: [
-      p.aws
-    ]))
-  ];
-}
-```
-
-any to omit downloading all the plugins/providers?
-any way to pin say terraform version by the means of overriding or something, not to use overlays or own packaging?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/103631
+Merged into master as 28136b4495e547eb5142ab812e381729edad6e2f.
