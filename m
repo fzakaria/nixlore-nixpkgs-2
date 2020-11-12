@@ -1,35 +1,32 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ruby: check disallowed references with jitSupport disabled
-Date: Thu, 12 Nov 2020 10:38:34 +0000
-Message-ID: <103584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ruby: check disallowed references with jitSupport disabled
+Date: Thu, 12 Nov 2020 10:38:35 +0000
+Message-ID: <103584.patch.b23555283717@nixpkgs.nixlore.dev>
+In-Reply-To: <103584@nixpkgs.nixlore.dev>
+References: <103584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103584/commits/b235552837175841fcb5a1d273157047b644fc2f
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This makes it easier to detect regressions.
-
-cc @doronbehar
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103584
-base-commit: ca6e7454a46ae484505c697e09b5a814320ec640
+ pkgs/development/interpreters/ruby/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index cfd5c7e5180e..7d58dcdafbc1 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -210,6 +210,8 @@ let
+           sed -i "s|'--with-baseruby=${baseruby}/bin/ruby'||" $rbConfig
+         '';
+ 
++        disallowedRequisites = op (!jitSupport) stdenv.cc.cc;
++
+         meta = with stdenv.lib; {
+           description = "The Ruby language";
+           homepage    = "http://www.ruby-lang.org/en/";
