@@ -1,21 +1,15 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazarr: 0.9.0.5 -> 0.9.0.6
-Date: Thu, 12 Nov 2020 15:03:36 +0000
-Message-ID: <103612.r529176640@nixpkgs.nixlore.dev>
-In-Reply-To: <103612@nixpkgs.nixlore.dev>
-References: <103612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.wireguard: 1.0.20200908 -> 1.0.20201112
+Date: Thu, 12 Nov 2020 15:09:14 +0000
+Message-ID: <103600.c726136817@nixpkgs.nixlore.dev>
+In-Reply-To: <103600@nixpkgs.nixlore.dev>
+References: <103600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103612#pullrequestreview-529176640
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103600#issuecomment-726136817
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-built locally and ran, seems to be working :heavy_check_mark: 
-
-lgtm :sparkles:
-
-Reviewed-by: d-xo <d-xo@users.noreply.github.com>
+It contains a relevant fix for us and doesn't seem to have breaking changes. In the past, I backported those WireGuard releases.
