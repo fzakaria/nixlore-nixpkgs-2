@@ -1,15 +1,17 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: STAR WARS Battlefront II don't start from Steam
-Date: Thu, 12 Nov 2020 19:43:32 +0000
-Message-ID: <103547.c726300114@nixpkgs.nixlore.dev>
-In-Reply-To: <103547@nixpkgs.nixlore.dev>
-References: <103547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluespec: remove, as it's unmaintained in nixpkgs
+Date: Thu, 12 Nov 2020 19:55:03 +0000
+Message-ID: <103487.c726305911@nixpkgs.nixlore.dev>
+In-Reply-To: <103487@nixpkgs.nixlore.dev>
+References: <103487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103547#issuecomment-726300114
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103487#issuecomment-726305911
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jansol the game don't work with 5.0-10.
+Yeah, sorry about that Florian. Work has been taking all my attention so I haven't even had time for much Nixpkgs work at all, though I'd like to return to bluespec one day. I still never got some of my upstream patches merged...
+
+@jcumming if you need any help please let me know and I may be able to.
