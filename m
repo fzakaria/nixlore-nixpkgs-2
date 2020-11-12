@@ -1,15 +1,15 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.FutureAsyncAwait: 0.45 -> 0.46
-Date: Thu, 12 Nov 2020 12:25:40 +0000
-Message-ID: <103264.c726046612@nixpkgs.nixlore.dev>
-In-Reply-To: <103264@nixpkgs.nixlore.dev>
-References: <103264@nixpkgs.nixlore.dev>
+Subject: Re: "lvm2-activation-generator: lvmconfig failed" displayed during boot etc.
+Date: Thu, 12 Nov 2020 12:27:31 +0000
+Message-ID: <103188.c726047495@nixpkgs.nixlore.dev>
+In-Reply-To: <103188@nixpkgs.nixlore.dev>
+References: <103188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103264#issuecomment-726046612
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103188#issuecomment-726047495
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! :tada:
+Detecting if lvm is used sadly isn't trivial. For filesystems (in `fileSystems.`) we can just look at the `fsType` and enable the respective kernel modules and tools, but how would that be done for lvm?
