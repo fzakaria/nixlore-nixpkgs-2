@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snippetpixie: 1.4.1 -> 1.5.0
-Date: Thu, 12 Nov 2020 04:08:24 +0000
-Message-ID: <103550.patch.15e82d19572a@nixpkgs.nixlore.dev>
-In-Reply-To: <103550@nixpkgs.nixlore.dev>
-References: <103550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiofile: fix static build
+Date: Thu, 12 Nov 2020 04:10:24 +0000
+Message-ID: <103270.c725817705@nixpkgs.nixlore.dev>
+In-Reply-To: <103270@nixpkgs.nixlore.dev>
+References: <103270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103550/commits/15e82d19572a580ce6bc69fe2ff9a65e111f104c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103270#issuecomment-725817705
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/snippetpixie/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> This works for me:
+> 
+> ```diff
+> diff --git a/pkgs/development/libraries/audiofile/default.nix b/pkgs/development/libraries/audiofile/default.nix
+> index 46c29e2fa12..4362aec7da6 100644
+> --- a/pkgs/development/libraries/audiofile/default.nix
+> +++ b/pkgs/development/libraries/audiofile/default.nix
+> @@ -28,6 +28,8 @@ stdenv.mkDerivation rec {
+>    # fix build with gcc9
+>    NIX_CFLAGS_LINK = lib.optional (stdenv.system == "i686-linux") "-lgcc";
+>  
+> +  LIBTOOL_FLAGS = lib.optionalString stdenv.targetPlatform.isStatic "-static";
+> +
+>    patches = [
+>      ./gcc-6.patch
+>      ./CVE-2015-7747.patch
+> ```
 
-diff --git a/pkgs/tools/text/snippetpixie/default.nix b/pkgs/tools/text/snippetpixie/default.nix
-index 5c6025b245e0..ed35a9109a07 100644
---- a/pkgs/tools/text/snippetpixie/default.nix
-+++ b/pkgs/tools/text/snippetpixie/default.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "snippetpixie";
--  version = "1.4.1";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "bytepixie";
-     repo = pname;
-     rev = version;
--    sha256 = "1db3fbawh4qwdqby5ji4g26pksi4q253r5zvd3kv1m2ljmwrrwj0";
-+    sha256 = "1cb76kzw34yr1r135lyd75ddm9v99m7i3lyirm353cdch8qspfmv";
-   };
- 
-   nativeBuildInputs = [
+Weird, doesn't work for me, I still have to keep both my hacks in
