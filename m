@@ -1,40 +1,38 @@
-From: "Johan Thomsen" <jth@dbc.dk>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes: 1.19.3 -> 1.19.4
-Date: Thu, 12 Nov 2020 16:31:20 +0000
-Message-ID: <103621.patch.d531f0626a58@nixpkgs.nixlore.dev>
-In-Reply-To: <103621@nixpkgs.nixlore.dev>
-References: <103621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fedora-backgrounds.f33: init at 33.0.7
+Date: Thu, 12 Nov 2020 16:45:15 +0000
+Message-ID: <103622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103621/commits/d531f0626a58aaf43f6bc2c0bc6c7538626a75db
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103622
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 39eadbb3c4e1ca48709d0c3d5edfd156450375b7)
-Backport of #103604
----
- pkgs/applications/networking/cluster/kubernetes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
-index a56db4331945..9a8bbe09a508 100644
---- a/pkgs/applications/networking/cluster/kubernetes/default.nix
-+++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
-@@ -15,13 +15,13 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "kubernetes";
--  version = "1.19.3";
-+  version = "1.19.4";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = "kubernetes";
-     rev = "v${version}";
--    sha256 = "0fpkgrykkjmkrh327g6zf3r6s39bnv5w1wlqsvvzyp2zsswgw81v";
-+    sha256 = "05gisihrklkzsdsrrmvmqlfwfdx73jbwd5668n5wa5hp432qyvwi";
-   };
- 
-   nativeBuildInputs = [ removeReferencesTo makeWrapper which go rsync go-bindata ];
+I am envious of Fedora's backgrounds (especially the animated backgrounds),
+so let's package them.
+
+Throw in Fedora 32 backgrounds for good measure.
+
+Tested with GNOME. I am not using any of the other environments.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103622
+base-commit: 09506f501896f6d73d3c1b69895c66efb7111f28
