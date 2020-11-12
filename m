@@ -1,17 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310: init at 3.10a1
-Date: Thu, 12 Nov 2020 23:37:48 +0000
-Message-ID: <100384.c726408031@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2020 23:52:23 +0000
+Message-ID: <100384.c726413679@nixpkgs.nixlore.dev>
 In-Reply-To: <100384@nixpkgs.nixlore.dev>
 References: <100384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100384#issuecomment-726408031
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100384#issuecomment-726413679
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't work on macOS: https://hydra.nixos.org/job/nixpkgs/trunk/python310.x86_64-darwin/all
+python3 should still point to python38 .... https://github.com/NixOS/nixpkgs/blob/2deeb58f49480f468adca6b08291322de4dbce6b/pkgs/top-level/all-packages.nix#L10402
 
-Unfortunately if you try to install `python3` on macOS it tries to install this now, rather than `python3-3.9.0` which works.
+unless you have an overlay. But that's not nixpkgs, that's your local machine at that point.
