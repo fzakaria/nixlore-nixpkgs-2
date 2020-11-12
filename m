@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS Calamares installer
-Date: Thu, 12 Nov 2020 09:07:11 +0000
-Message-ID: <100475.c725945084@nixpkgs.nixlore.dev>
-In-Reply-To: <100475@nixpkgs.nixlore.dev>
-References: <100475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310: init at 3.10a1
+Date: Thu, 12 Nov 2020 23:37:48 +0000
+Message-ID: <100384.c726408031@nixpkgs.nixlore.dev>
+In-Reply-To: <100384@nixpkgs.nixlore.dev>
+References: <100384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100475#issuecomment-725945084
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100384#issuecomment-726408031
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This doesn't work on macOS: https://hydra.nixos.org/job/nixpkgs/trunk/python310.x86_64-darwin/all
 
-https://discourse.nixos.org/t/new-users-using-nixos-wrong/9973/3
+Unfortunately if you try to install `python3` on macOS it tries to install this now, rather than `python3-3.9.0` which works.
