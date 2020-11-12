@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Package.mautrix: 0.5.8 -> 0.8.1
-Date: Thu, 12 Nov 2020 15:03:19 +0000
-Message-ID: <103319.c726133091@nixpkgs.nixlore.dev>
-In-Reply-To: <103319@nixpkgs.nixlore.dev>
-References: <103319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.flatbuffers: init at 1.12.0
+Date: Thu, 12 Nov 2020 15:19:17 +0000
+Message-ID: <103554.c726143500@nixpkgs.nixlore.dev>
+In-Reply-To: <103554@nixpkgs.nixlore.dev>
+References: <103554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103319#issuecomment-726133091
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103554#issuecomment-726143500
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but I figured we should keep packages up to date
-
-That's understandable, but IMHO it's even more important to keep our package-*set* stable than having every single package up-to-date. And in this case, the change would break *existing* stuff.
+I think the naming convention is still `python3Packages.flatbuffers: init at 1.12.0` even if the source is derived like this. Otherwise LGTM.
