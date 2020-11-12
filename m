@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.datasets: 1.0.1 -> 1.1.2
-Date: Thu, 12 Nov 2020 10:50:42 +0000
-Message-ID: <103116.c726001220@nixpkgs.nixlore.dev>
-In-Reply-To: <103116@nixpkgs.nixlore.dev>
-References: <103116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pleroma-otp: init at 2.2.2
+Date: Thu, 12 Nov 2020 10:54:00 +0000
+Message-ID: <103138.c726002816@nixpkgs.nixlore.dev>
+In-Reply-To: <103138@nixpkgs.nixlore.dev>
+References: <103138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103116#issuecomment-726001220
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103138#issuecomment-726002816
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/366
+Hey there, I'm running a source-built version of Pleroma since a few months. A binary version is already a big improvement, but also feel free to use my source-built version if you can make it fit:
+https://git.petabyte.dev/petabyteboy/nixfiles/src/branch/master/pkgs/pleroma
