@@ -1,34 +1,36 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cataclysmDDA: add utility function `attachPkgs`
-Date: Thu, 12 Nov 2020 03:45:24 +0000
-Message-ID: <103546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cataclysmDDA: filter out things that do not have for{Tiles,Curses} attrs
+Date: Thu, 12 Nov 2020 03:45:25 +0000
+Message-ID: <103546.patch.109adedd62e7@nixpkgs.nixlore.dev>
+In-Reply-To: <103546@nixpkgs.nixlore.dev>
+References: <103546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103546/commits/109adedd62e705cb1187712cdba3b086bb5b17ad
 X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Add a helper function `attachPkgs` to override packages correctly
-- Fix some minor bugs
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103546
-base-commit: 31fd319d1ae0a9c28bbf470cc0c688e3f3fe8348
+ pkgs/games/cataclysm-dda/pkgs/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/cataclysm-dda/pkgs/default.nix b/pkgs/games/cataclysm-dda/pkgs/default.nix
+index 6f3df09a7861..2c8fe3f14d0a 100644
+--- a/pkgs/games/cataclysm-dda/pkgs/default.nix
++++ b/pkgs/games/cataclysm-dda/pkgs/default.nix
+@@ -19,9 +19,11 @@ let
+   if isNull build then
+     true
+   else if build.isTiles then
+-    mod.forTiles
++    mod.forTiles or false
++  else if build.isCurses then
++    mod.forCurses or false
+   else
+-    mod.forCurses;
++    false;
+ in
+ 
+ lib.makeExtensible (_: pkgs')
