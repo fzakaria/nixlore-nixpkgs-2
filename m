@@ -1,47 +1,23 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lombok: add bin output with lombok wrapper script
-Date: Thu, 12 Nov 2020 22:09:12 +0000
-Message-ID: <103646.patch.fd9b4ec1f70a@nixpkgs.nixlore.dev>
-In-Reply-To: <103646@nixpkgs.nixlore.dev>
-References: <103646@nixpkgs.nixlore.dev>
+Subject: Re: kitty tests fail on Darwin
+Date: Thu, 12 Nov 2020 22:15:42 +0000
+Message-ID: <103638.c726372678@nixpkgs.nixlore.dev>
+In-Reply-To: <103638@nixpkgs.nixlore.dev>
+References: <103638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103646/commits/fd9b4ec1f70a015754e9666f9e5c54d878246254
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103638#issuecomment-726372678
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wrapper can be used, e.g., to run the delombok command.
----
- pkgs/development/libraries/java/lombok/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+This is the fallback font:
 
-diff --git a/pkgs/development/libraries/java/lombok/default.nix b/pkgs/development/libraries/java/lombok/default.nix
-index 5a1210036056..6d09bead53e4 100644
---- a/pkgs/development/libraries/java/lombok/default.nix
-+++ b/pkgs/development/libraries/java/lombok/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, makeWrapper, jdk }:
- 
- stdenv.mkDerivation rec {
-   name = "lombok-1.18.16";
-@@ -8,9 +8,17 @@ stdenv.mkDerivation rec {
-     sha256 = "1msys7xkaj0d7fi112fmb2z50mk46db58agzrrdyimggsszwn1kj";
-   };
- 
-+  buildInputs = [ makeWrapper ];
-+
-+  outputs = [ "out" "bin" ];
-+
-   buildCommand = ''
-     mkdir -p $out/share/java
-     cp $src $out/share/java/lombok.jar
-+
-+    makeWrapper ${jdk}/bin/java $bin/bin/lombok \
-+      --add-flags "-cp ${jdk}/lib/openjdk/lib/tools.jar:$out/share/java/lombok.jar" \
-+      --add-flags lombok.launch.Main
-   '';
- 
-   meta = {
+```
+Face(family=JuliaMono, full_name=JuliaMono Light, postscript_name=JuliaMono-Light, path=/Library/Fonts/JuliaMono-Light.ttf, units_per_em=2048, ascent=12.2, descent=3.7, leading=0.1, point_sz=0.0, scaled_point_sz=14.7, underline_position=-1.0 underline_thickness=0.1)
+```
+
+Funny thing is that I had it installed earlier, but I removed it, Font Book says it is not installed and the files cannot be located by `mdfind`... 
+
+Time to reboot, *sigh*
