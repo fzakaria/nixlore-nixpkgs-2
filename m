@@ -1,33 +1,36 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.ecdsa: 0.15 -> 0.16.0
-Date: Thu, 12 Nov 2020 15:36:05 +0000
-Message-ID: <103616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.ecdsa: 0.15 -> 0.16.0
+Date: Thu, 12 Nov 2020 15:36:06 +0000
+Message-ID: <103616.patch.bc3c4f708b2a@nixpkgs.nixlore.dev>
+In-Reply-To: <103616@nixpkgs.nixlore.dev>
+References: <103616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103616/commits/bc3c4f708b2aa978d046479ecc44af165b39d240
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Required for esptool update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103616
-base-commit: 47f576caf80d991ab374eb95a6801f3521ebcc75
+ pkgs/development/python-modules/ecdsa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ecdsa/default.nix b/pkgs/development/python-modules/ecdsa/default.nix
+index 0f224bd8ab0b..9f0da16b1d85 100644
+--- a/pkgs/development/python-modules/ecdsa/default.nix
++++ b/pkgs/development/python-modules/ecdsa/default.nix
+@@ -7,11 +7,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "ecdsa";
+-  version = "0.15";
++  version = "0.16.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "8f12ac317f8a1318efa75757ef0a651abe12e51fc1af8838fb91079445227277";
++    sha256 = "14nqmlkb4yxdqnwx54xr55k0midg8wfv8q6i6fzfklly7s2nlk29";
+   };
+ 
+   propagatedBuildInputs = [ six ];
