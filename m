@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zoom-us: support alsa
-Date: Thu, 12 Nov 2020 07:02:24 +0000
-Message-ID: <103485.rc521878092@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2020 07:06:35 +0000
+Message-ID: <103485.rc521879601@nixpkgs.nixlore.dev>
 In-Reply-To: <103485.rc521877042@nixpkgs.nixlore.dev>
 References: <103485@nixpkgs.nixlore.dev> <103485.rc521877042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103485#discussion_r521878092
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103485#discussion_r521879601
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  , pulseaudioSupport ? true, libpulseaudio ? null
 > +, alsaSupport ? stdenv.isLinux, alsaLib ? null
 
-@doronbehar That's not true. We have no `hardware.pulseaudio.enable = true;` by default. Also a lot of packages support bare ALSA setups by default, so zoom-us should too. Also makes no harm, since zoom sees both. Will use pulseaudio by default but fallback to alsa if pulseaudio is not running
+Oh right.. It won't increase the closure size as well I suppose.
