@@ -1,15 +1,15 @@
-From: "Gaelan" <Gaelan@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc fails to build on macOS
-Date: Thu, 12 Nov 2020 16:31:41 +0000
-Message-ID: <103356.c726188520@nixpkgs.nixlore.dev>
-In-Reply-To: <103356@nixpkgs.nixlore.dev>
-References: <103356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] glibc: 2.31 -> 2.31-somethingIKnowNotWhatYet [20.09]
+Date: Thu, 12 Nov 2020 16:32:53 +0000
+Message-ID: <103539.c726189245@nixpkgs.nixlore.dev>
+In-Reply-To: <103539@nixpkgs.nixlore.dev>
+References: <103539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103356#issuecomment-726188520
-X-GitHub-Login: Gaelan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103539#issuecomment-726189245
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#103517 fixes this.
+I'm fairly confident that we don't want to upgrade glibc on a stable release.  I think the best alternative is to use recent 2.31 branch from upstream.  They surely are better at backporting than any of us.
