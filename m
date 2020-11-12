@@ -1,17 +1,19 @@
-From: "buffet" <buffet@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurp: 1.3.0 -> 1.3.1
-Date: Thu, 12 Nov 2020 18:34:05 +0000
-Message-ID: <103548.r529376593@nixpkgs.nixlore.dev>
-In-Reply-To: <103548@nixpkgs.nixlore.dev>
-References: <103548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pleroma-otp: init at 2.2.2
+Date: Thu, 12 Nov 2020 18:57:24 +0000
+Message-ID: <103138.c726273476@nixpkgs.nixlore.dev>
+In-Reply-To: <103138@nixpkgs.nixlore.dev>
+References: <103138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103548#pullrequestreview-529376593
-X-GitHub-Login: buffet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103138#issuecomment-726273476
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Waaat, that's great news!
 
-Reviewed-by: buffet <buffet@users.noreply.github.com>
+Can I cherry pick your source build and default to it instead of this pleroma bindist half measure? 
+
+I see v2.2.0 has just been released I'll bump that this weekend.
