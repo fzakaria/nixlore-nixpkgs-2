@@ -1,15 +1,17 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine-mono: 4.9.4 -> 5.1.1
-Date: Thu, 12 Nov 2020 08:58:39 +0000
-Message-ID: <102142.closed.1605171519@nixpkgs.nixlore.dev>
-In-Reply-To: <102142@nixpkgs.nixlore.dev>
-References: <102142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc9: apply gcc PR 96796 to avoid cycling on certain subreg reloads
+Date: Thu, 12 Nov 2020 10:50:41 +0000
+Message-ID: <102518.c726001210@nixpkgs.nixlore.dev>
+In-Reply-To: <102518@nixpkgs.nixlore.dev>
+References: <102518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102142
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102518#issuecomment-726001210
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/366
