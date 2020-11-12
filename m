@@ -1,33 +1,37 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.bitstring: 3.1.5 -> 3.1.7
-Date: Thu, 12 Nov 2020 15:37:36 +0000
-Message-ID: <103617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.bitstring: 3.1.5 -> 3.1.7
+Date: Thu, 12 Nov 2020 15:37:37 +0000
+Message-ID: <103617.patch.4dbb26b4860b@nixpkgs.nixlore.dev>
+In-Reply-To: <103617@nixpkgs.nixlore.dev>
+References: <103617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103617/commits/4dbb26b4860bf7697a76a3a0c329fe3390d03670
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Required for esptool update
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103617
-base-commit: 47f576caf80d991ab374eb95a6801f3521ebcc75
+ pkgs/development/python-modules/bitstring/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bitstring/default.nix b/pkgs/development/python-modules/bitstring/default.nix
+index 23f4257a3574..a2ba5b10268c 100644
+--- a/pkgs/development/python-modules/bitstring/default.nix
++++ b/pkgs/development/python-modules/bitstring/default.nix
+@@ -2,12 +2,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "bitstring";
+-  version = "3.1.5";
++  version = "3.1.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1algq30j6rz12b1902bpw7iijx5lhrfqhl80d4ac6xzkrrpshqy1";
+-    extension = "zip";
++    sha256 = "0jl6192dwrlm5ybkbh7ywmyaymrc3cmz9y07nm7qdli9n9rfpwzx";
+   };
+ 
+   meta = with stdenv.lib; {
