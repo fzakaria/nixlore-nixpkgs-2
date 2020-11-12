@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obs studio with obs-browser
-Date: Thu, 12 Nov 2020 18:12:55 +0000
-Message-ID: <98035.closed.1605204775@nixpkgs.nixlore.dev>
-In-Reply-To: <98035@nixpkgs.nixlore.dev>
-References: <98035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmenu: version bump 4.3.1 -> 4.4.1
+Date: Thu, 12 Nov 2020 21:25:24 +0000
+Message-ID: <97947.merged.1605216324@nixpkgs.nixlore.dev>
+In-Reply-To: <97947@nixpkgs.nixlore.dev>
+References: <97947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98035
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97947
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as bd97a6ac7d80e789f7937736a51a2d77afa0604c.
