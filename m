@@ -1,31 +1,33 @@
-From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.block-io: allow ecdsa >= 0.15
-Date: Thu, 12 Nov 2020 15:36:07 +0000
-Message-ID: <103616.patch.0714b5f35977@nixpkgs.nixlore.dev>
-In-Reply-To: <103616@nixpkgs.nixlore.dev>
-References: <103616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.bitstring: 3.1.5 -> 3.1.7
+Date: Thu, 12 Nov 2020 15:37:36 +0000
+Message-ID: <103617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103616/commits/0714b5f3597739651185af3b5f935ebd75b5ac58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103617
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/block-io/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/block-io/default.nix b/pkgs/development/python-modules/block-io/default.nix
-index 07d6cffe56c4..24ddd429cd93 100644
---- a/pkgs/development/python-modules/block-io/default.nix
-+++ b/pkgs/development/python-modules/block-io/default.nix
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
- 
-   preConfigure = ''
-     substituteInPlace setup.py \
--      --replace "ecdsa==0.13" "ecdsa>=0.13" \
-+      --replace "ecdsa==0.15" "ecdsa>=0.15" \
-       --replace "base58==1.0.3" "base58>=1.0.3"
-   '';
- 
+Required for esptool update
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103617
+base-commit: 47f576caf80d991ab374eb95a6801f3521ebcc75
