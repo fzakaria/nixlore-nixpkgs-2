@@ -1,22 +1,17 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "binarin" <binarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium: build with upstream llvm & PGO
-Date: Thu, 12 Nov 2020 14:52:19 +0000
-Message-ID: <101786.c726126276@nixpkgs.nixlore.dev>
-In-Reply-To: <101786@nixpkgs.nixlore.dev>
-References: <101786@nixpkgs.nixlore.dev>
+Subject: Re: Fontconfig 2.13 without recent patches makes parts of Emacs unusable
+Date: Thu, 12 Nov 2020 14:59:39 +0000
+Message-ID: <101813.c726130776@nixpkgs.nixlore.dev>
+In-Reply-To: <101813@nixpkgs.nixlore.dev>
+References: <101813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101786#issuecomment-726126276
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101813#issuecomment-726130776
+X-GitHub-Login: binarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I've applied the changes mentioned in the review and also implemented upstream llvm builds, nixpkgs-review builds everything without issues (excluding dev, as it's marked as broken).
+Even with unpatched fontconfig things started to work normally after I've removed `google-fonts` from my NixOS configuration. There are 22 more font packages installed, and only this one was driving emacs  mad. 
 
-Benchmark results look better now, [Speedometer](https://browserbench.org/Speedometer2.0/) improved by ~5%, [MS Chalkboard](https://testdrive-archive.azurewebsites.net/Performance/Chalkboard/Default.html) by ~6%, [Octane 2](https://chromium.github.io/octane/) and [Kraken](https://krakenbenchmark.mozilla.org/) by ~0.6%.
-
-I am just not sure how to best handle the upstream llvm builds, I have a few questions (ping @primeos﻿):
-1. Should I create a completely new directory in llvmPackages for chromium builds?
-With that solution we could remove multiple `if`/`else` statements and simplify the expression, but it'd cause lots of code duplication and the `buildOverride` argument might also be useful for other tools like `rocm`.
-2. Should I move the llvm expressions to `llvm/12` instead, or should we wait for it's release first?
+Maybe the number of fonts is the problem, as `google-fonts` contains ~2800 fonts, while other packages in my list only contribute ~1000.
