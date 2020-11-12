@@ -1,15 +1,17 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.material-shell: 9 -> 10
-Date: Thu, 12 Nov 2020 23:13:47 +0000
-Message-ID: <103628.merged.1605222827@nixpkgs.nixlore.dev>
-In-Reply-To: <103628@nixpkgs.nixlore.dev>
-References: <103628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.neuron-vim: 2020-10-29 -> 2020-11-11
+Date: Thu, 12 Nov 2020 23:20:38 +0000
+Message-ID: <103645.c726401243@nixpkgs.nixlore.dev>
+In-Reply-To: <103645@nixpkgs.nixlore.dev>
+References: <103645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103628
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103645#issuecomment-726401243
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1680e3f7193e486782c03d1ced53d8daef047ef.
+for vim plugins, please follow https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/vim.section.md#updating-plugins-in-nixpkgs
+
+Namely, there should be a single `vimPlugins: update` commit which will update all of the vim plugins to their latest
