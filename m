@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zynaddsubfx: use zyn-fusion as default gui module
-Date: Mon, 09 Nov 2020 10:41:07 +0000
-Message-ID: <91674.c723929198@nixpkgs.nixlore.dev>
-In-Reply-To: <91674@nixpkgs.nixlore.dev>
-References: <91674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libconfuse: 3.2.2 -> 3.3
+Date: Thu, 12 Nov 2020 11:22:48 +0000
+Message-ID: <91619.c726017331@nixpkgs.nixlore.dev>
+In-Reply-To: <91619@nixpkgs.nixlore.dev>
+References: <91619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91674#issuecomment-723929198
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91619#issuecomment-726017331
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and works wonderfully, both the standalone and the lv2.
+https://nvd.nist.gov/vuln/detail/CVE-2018-19760
