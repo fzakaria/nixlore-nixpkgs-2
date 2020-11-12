@@ -1,44 +1,34 @@
-From: "djanatyn" <djanatyn@users.noreply.github.com>
+From: "Jonathan Strickland" <djanatyn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xmountains: init at 2.1
-Date: Thu, 12 Nov 2020 00:32:55 +0000
-Message-ID: <103518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] licenses: add HPND-sell-variant
+Date: Thu, 12 Nov 2020 00:32:56 +0000
+Message-ID: <103518.patch.7a4e4c9e81c9@nixpkgs.nixlore.dev>
+In-Reply-To: <103518@nixpkgs.nixlore.dev>
+References: <103518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103518/commits/7a4e4c9e81c974ec038a2d43c6f1834eeda833d8
 X-GitHub-Login: djanatyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is a fractal image generator for X11. The algorithms it uses are well documented.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I added a new license, `hpndSellVariant`, after identifying `copyright.h`.
-
-There are no tags in the repository. The version (`2.10`) is taken from the latest commit:
-```
-$ git show --no-patch aa3bcbfed228adf3fff0fe4295589f13fc194f0b
-commit aa3bcbfed228adf3fff0fe4295589f13fc194f0b (HEAD -> master, origin/master, origin/HEAD)
-Author: Stephen Booth <s.booth@epcc.ed.ac.uk>
-Date:   Fri Jul 24 11:12:21 2020 +0100
-
-    Version 2.10
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103518
-base-commit: a94cc8dc921112051cd477e4ded922acfd254fbe
+ lib/licenses.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index a704a6884c7d..850de29e7d13 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -392,6 +392,11 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
+     fullName = "Historic Permission Notice and Disclaimer";
+   };
+ 
++  hpndSellVariant = spdx {
++    fullName = "Historical Permission Notice and Disclaimer - sell variant";
++    spdxId = "HPND-sell-variant";
++  };
++
+   # Intel's license, seems free
+   iasl = {
+     fullName = "iASL";
