@@ -1,31 +1,35 @@
 From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] libdevil: Fix patch URL
-Date: Thu, 12 Nov 2020 03:20:13 +0000
-Message-ID: <103542.patch.f4b180767570@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] xmlto: Fix fetch URL
+Date: Thu, 12 Nov 2020 03:20:14 +0000
+Message-ID: <103542.patch.6f170dcedc63@nixpkgs.nixlore.dev>
 In-Reply-To: <103542@nixpkgs.nixlore.dev>
 References: <103542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103542/commits/f4b1807675704ae66b5545bbb20488d52b7b07ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103542/commits/6f170dcedc63da2b8025742e72c8dd496ed688a5
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libdevil/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/typesetting/xmlto/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdevil/default.nix b/pkgs/development/libraries/libdevil/default.nix
-index 132e1d1dbf55..5d00d6b01ff3 100644
---- a/pkgs/development/libraries/libdevil/default.nix
-+++ b/pkgs/development/libraries/libdevil/default.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/typesetting/xmlto/default.nix b/pkgs/tools/typesetting/xmlto/default.nix
+index f37bfb7c133b..31b260d846c7 100644
+--- a/pkgs/tools/typesetting/xmlto/default.nix
++++ b/pkgs/tools/typesetting/xmlto/default.nix
+@@ -3,9 +3,10 @@
+ , bash, getopt, makeWrapper }:
  
-   patches =
-     [ ( fetchurl {
--        url = "http://patch-tracker.debian.org/patch/series/dl/devil/1.7.8-6.1/03_CVE-2009-3994.diff";
-+        url = "https://sources.debian.org/data/main/d/devil/1.7.8-10/debian/patches/03_CVE-2009-3994.diff";
-         sha256 = "0qkx2qfv02igbrmsn6z5a3lbrbwjfh3rb0c2sj54wy0j1f775hbc";
-       } )
-       ./ftbfs-libpng15.patch
+ stdenv.mkDerivation rec {
+-  name = "xmlto-0.0.28";
++  pname = "xmlto";
++  version = "0.0.28";
+   src = fetchurl {
+-    url = "http://fedorahosted.org/releases/x/m/xmlto/${name}.tar.bz2";
++    url = "https://releases.pagure.org/${pname}/${pname}-${version}.tar.bz2";
+     sha256 = "0xhj8b2pwp4vhl9y16v3dpxpsakkflfamr191mprzsspg4xdyc0i";
+   };
+ 
