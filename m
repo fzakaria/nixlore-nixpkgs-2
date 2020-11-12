@@ -1,42 +1,33 @@
-From: "David Terry" <me@xwvvvvwx.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turbo-geth: 2020.11.01 -> 2020.11.02
-Date: Thu, 12 Nov 2020 12:50:33 +0000
-Message-ID: <103605.patch.08ca1ee82715@nixpkgs.nixlore.dev>
-In-Reply-To: <103605@nixpkgs.nixlore.dev>
-References: <103605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wlsunset: init at 0.1.0
+Date: Thu, 12 Nov 2020 12:59:31 +0000
+Message-ID: <103606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103605/commits/08ca1ee82715eeb2006d112fee7aea76974a506e
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103606
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/turbo-geth.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/blockchains/turbo-geth.nix b/pkgs/applications/blockchains/turbo-geth.nix
-index 163d87ee8881..eae1b812a3d9 100644
---- a/pkgs/applications/blockchains/turbo-geth.nix
-+++ b/pkgs/applications/blockchains/turbo-geth.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "turbo-geth";
--  version = "2020.11.01";
-+  version = "2020.11.02";
- 
-   src = fetchFromGitHub {
-     owner = "ledgerwatch";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0hm8kqd0w231mlclsmsghf15r8pbrs5g064mkpx59qpqzk37lgss";
-+    sha256 = "1bfywbg6mm3q4wd0mslcv5sj779277izzlqawqvqy3yxnpb6cwj5";
-   };
- 
--  vendorSha256 = "0b7ldrnwkz3r1d4fw95hvvpi3bz56d9v8p2mjzdvlpk5zhl2a37p";
-+  vendorSha256 = "16vawkky612zf45d8dhipjmhrprmi28z9wdcnjy07x3bxdyfbhfr";
-   runVend = true;
- 
-   subPackages = [
+Add a much simpler (codewise) alternative to `gammastep` (`redshift-wlr`), etc.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103606
+base-commit: d7c97ebde4b0a8fc13c29b3dd21a03e552c6e76d
