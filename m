@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] electrum: 4.0.3 -> 4.0.4
-Date: Wed, 11 Nov 2020 22:39:04 +0000
-Message-ID: <100635.c725700682@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2020 07:31:36 +0000
+Message-ID: <100635.merged.1605166296@nixpkgs.nixlore.dev>
 In-Reply-To: <100635@nixpkgs.nixlore.dev>
 References: <100635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100635#issuecomment-725700682
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100635
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/365
+Merged into master as a0ea78c7068d4f9e72e59a499879da2b7bbe8a02.
