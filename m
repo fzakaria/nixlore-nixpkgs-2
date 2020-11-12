@@ -1,39 +1,36 @@
-From: "Ivan Kovnatsky" <sevenfourk@protonmail.ch>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.gitlab: 2.9.0 -> 3.1.0
-Date: Thu, 12 Nov 2020 18:32:15 +0000
-Message-ID: <103632.patch.c73b85d2c367@nixpkgs.nixlore.dev>
-In-Reply-To: <103632@nixpkgs.nixlore.dev>
-References: <103632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] kresd service: switch .listenDoH to new implementation
+Date: Thu, 12 Nov 2020 18:35:07 +0000
+Message-ID: <103633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103632/commits/c73b85d2c3673a68fd9c860d243d05a4cf25466d
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103633
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cluster/terraform-providers/providers.json           | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Switch the option to a better implementation.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 3136529baed4..30a339e7ee0c 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -333,11 +333,12 @@
-     "version": "3.1.0"
-   },
-   "gitlab": {
--    "owner": "terraform-providers",
-+    "owner": "gitlabhq",
-+    "provider-source-address": "registry.terraform.io/gitlabhq/gitlab",
-     "repo": "terraform-provider-gitlab",
--    "rev": "v2.9.0",
--    "sha256": "0l0b69nxxskpsylcgli2sm9qq7p4hw96dsri24w38shhnxmpysbb",
--    "version": "2.9.0"
-+    "rev": "v3.1.0",
-+    "sha256": "1an34ckz7lz1k25lkjpbmls55zp9pacr46vjnjjpqx6bx5s95f5g",
-+    "version": "3.1.0"
-   },
-   "google": {
-     "owner": "terraform-providers",
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- N/A Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- N/A Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- N/A Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- - -
+I don't use DoH normally, but I briefly tested that it looks OK.
+
+There's this `extraFeatures` caveat (though very minor IMO), so I wanted to wait a while for feedback before merging.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103633
+base-commit: 1491bab2b1113e745f107a36c7b81f89aed8cf1c
