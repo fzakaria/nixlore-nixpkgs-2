@@ -1,15 +1,15 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv/darwin: assemble full clang toolchain
-Date: Wed, 11 Nov 2020 15:30:09 +0000
-Message-ID: <94427.closed.1605108609@nixpkgs.nixlore.dev>
-In-Reply-To: <94427@nixpkgs.nixlore.dev>
-References: <94427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/postfix: migrate test to use tlsTrustedAuthorities
+Date: Thu, 12 Nov 2020 19:02:36 +0000
+Message-ID: <94484.c726276267@nixpkgs.nixlore.dev>
+In-Reply-To: <94484@nixpkgs.nixlore.dev>
+References: <94484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94427
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94484#issuecomment-726276267
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@nlewo Fixed!
