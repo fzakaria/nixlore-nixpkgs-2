@@ -1,19 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: 2.07 -> 2.09
-Date: Thu, 12 Nov 2020 08:59:40 +0000
-Message-ID: <103533.r528874351@nixpkgs.nixlore.dev>
-In-Reply-To: <103533@nixpkgs.nixlore.dev>
-References: <103533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: rewrite using fhs-user-env approach
+Date: Thu, 12 Nov 2020 09:42:30 +0000
+Message-ID: <103156.c725964949@nixpkgs.nixlore.dev>
+In-Reply-To: <103156@nixpkgs.nixlore.dev>
+References: <103156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103533#pullrequestreview-528874351
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103156#issuecomment-725964949
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`weed` executable seems to work
-
-Reviewed-by: raboof <raboof@users.noreply.github.com>
+Well this could also be extended to **not** use the built in auto-update mechanism and instead do updates in the start script if applicable. But if https://github.com/NixOS/nixpkgs/pull/103570 fixes the issue I will close this anyway. Might still be useful to pick up in the future tough, when mozilla decides to further "lock down" the browser, and remove the remaining methods of sideloading extensions.
