@@ -1,44 +1,21 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microcodeIntel: 20201110 -> 20201112
-Date: Thu, 12 Nov 2020 19:11:53 +0000
-Message-ID: <103637.patch.eaf889aea041@nixpkgs.nixlore.dev>
-In-Reply-To: <103637@nixpkgs.nixlore.dev>
-References: <103637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dino: 0.1.0 -> 0.2.0
+Date: Thu, 12 Nov 2020 19:13:28 +0000
+Message-ID: <103626.c726282463@nixpkgs.nixlore.dev>
+In-Reply-To: <103626@nixpkgs.nixlore.dev>
+References: <103626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103637/commits/eaf889aea041d1dbaf1e7da8180b1401f7457a28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103626#issuecomment-726282463
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to Pentium Silver N/J5xxx, Celeron N/J4xxx
+Looks good here as well.
 
-https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00381.html
-https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00389.html
+Result of `nixpkgs-review pr 103626` [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixes: CVE-2020-8694, CVE-2020-8695, CVE-2020-8696, CVE-2020-8698
----
- pkgs/os-specific/linux/microcode/intel.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  1 package built:
 
-diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
-index 8a975b4fb3d2..19487fb70587 100644
---- a/pkgs/os-specific/linux/microcode/intel.nix
-+++ b/pkgs/os-specific/linux/microcode/intel.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "microcode-intel";
--  version = "20201110";
-+  version = "20201112";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "Intel-Linux-Processor-Microcode-Data-Files";
-     rev = "microcode-${version}";
--    sha256 = "03a89mh5f8zwwg750pahr25qagkjh2rw27bm28vp0586hrd36ll6";
-+    sha256 = "104l3py5z6405wpa2fscqpc5r9dgrf1ckaf27hrswivi32gvp7f2";
-   };
- 
-   nativeBuildInputs = [ iucode-tool libarchive ];
+- dino
