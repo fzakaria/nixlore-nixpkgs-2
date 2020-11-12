@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rnnoise-plugin: 0.9 -> 0.91
-Date: Thu, 12 Nov 2020 00:29:31 +0000
-Message-ID: <103516.patch.2c09e7b07209@nixpkgs.nixlore.dev>
-In-Reply-To: <103516@nixpkgs.nixlore.dev>
-References: <103516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/manual/stdenv: improve cmake documentation
+Date: Thu, 12 Nov 2020 00:29:54 +0000
+Message-ID: <103506.rc521732404@nixpkgs.nixlore.dev>
+In-Reply-To: <103506.rc521700030@nixpkgs.nixlore.dev>
+References: <103506@nixpkgs.nixlore.dev> <103506.rc521700030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103516/commits/2c09e7b07209ba6932711954bb85838972d1875e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103506#discussion_r521732404
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/rnnoise-plugin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/stdenv/stdenv.xml b/doc/stdenv/stdenv.xml
+> @@ -2111,16 +2111,106 @@ postInstall = ''
+> [...]
+>       <listitem>
+>        <para>
+> -       Overrides the default configure phase to run the CMake command. By default, we use the Make generator of CMake. In addition, dependencies are added automatically to CMAKE_PREFIX_PATH so that packages are correctly detected by CMake. Some additional flags are passed in to give similar behavior to configure-based packages. You can disable this hook’s behavior by setting configurePhase to a custom value, or by setting dontUseCmakeConfigure. cmakeFlags controls flags passed only to CMake. By default, parallel building is enabled as CMake supports parallel building almost everywhere. When Ninja is also in use, CMake will detect that and use the ninja generator.
+> +       Overrides the default configure phase to run the CMake command. By default, we use the Make generator of CMake, however, if ninja is present, then the ninja generator will be used instead. In addition, dependencies are added automatically to CMAKE_PREFIX_PATH so that packages are correctly detected by CMake. By default, the cmake configurePhase can be thought of as:
+> +       <programlisting>
+> +mkdir build
+> +cd build
+> +cmake ..</programlisting>
 
-diff --git a/pkgs/development/libraries/rnnoise-plugin/default.nix b/pkgs/development/libraries/rnnoise-plugin/default.nix
-index efc8857e235e..6e2542e1db21 100644
---- a/pkgs/development/libraries/rnnoise-plugin/default.nix
-+++ b/pkgs/development/libraries/rnnoise-plugin/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rnnoise-plugin";
--  version = "0.9";
-+  version = "0.91";
- 
-   src = fetchFromGitHub {
-     owner = "werman";
-     repo = "noise-suppression-for-voice";
-     rev = "v${version}";
--    sha256 = "18bq5b50xw3d4r1ildinafpg3isb9y216430h4mm9wr3ir7h76a7";
-+    sha256 = "11pwisbcks7g0mdgcrrv49v3ci1l6m26bbb7f67xz4pr1hai5dwc";
-   };
- 
-   buildInputs = [ cmake ];
+Maybe just use `cmake .. $cmakeFlags` and commenting that `cmakeFlags` are various flags passed by the setup hook.
