@@ -1,19 +1,15 @@
-From: "yurkobb" <yurkobb@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: rewrite using fhs-user-env approach
-Date: Thu, 12 Nov 2020 07:44:27 +0000
-Message-ID: <103156.c725901476@nixpkgs.nixlore.dev>
-In-Reply-To: <103156@nixpkgs.nixlore.dev>
-References: <103156@nixpkgs.nixlore.dev>
+Subject: Re: Maintainer team wanted for looking after pkgsStatic
+Date: Thu, 12 Nov 2020 07:53:43 +0000
+Message-ID: <103290.c725905604@nixpkgs.nixlore.dev>
+In-Reply-To: <103290@nixpkgs.nixlore.dev>
+References: <103290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103156#issuecomment-725901476
-X-GitHub-Login: yurkobb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103290#issuecomment-725905604
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I support naming the this package differently, but I recommend keeping `tor-browser-bundle-bin` marked broken, since although its binary is reproducible, its behavior and state is not at all (mission-critical addons randomly disabled / crashing).
-
-In general few distributions package Tor Browser itself; some package [torbrowser-launcher](https://packages.debian.org/search?suite=default&section=all&arch=any&searchon=names&keywords=torbrowser) instead, which does a similar job as this package - initially downloading tbb.
-
-I would name this package `tor-browser-installer`.
+I will pass on this one. I am not using `pkgsStatic` actively to recognize breakages.
