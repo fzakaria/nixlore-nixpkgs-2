@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spectre-meltdown-checker: 0.43 -> 0.44
-Date: Thu, 12 Nov 2020 04:35:17 +0000
-Message-ID: <103553.patch.b44a26bd24e8@nixpkgs.nixlore.dev>
-In-Reply-To: <103553@nixpkgs.nixlore.dev>
-References: <103553@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.flatbuffers: init at 1.12.0
+Date: Thu, 12 Nov 2020 04:48:31 +0000
+Message-ID: <103554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103553/commits/b44a26bd24e89c4491cb866bc85e233ba72ef0ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103554
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/spectre-meltdown-checker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/security/spectre-meltdown-checker/default.nix b/pkgs/tools/security/spectre-meltdown-checker/default.nix
-index 4d58095c43b1..b8f4eeea338f 100644
---- a/pkgs/tools/security/spectre-meltdown-checker/default.nix
-+++ b/pkgs/tools/security/spectre-meltdown-checker/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "spectre-meltdown-checker";
--  version = "0.43";
-+  version = "0.44";
- 
-   src = fetchFromGitHub {
-     owner = "speed47";
-     repo = "spectre-meltdown-checker";
-     rev = "v${version}";
--    sha256 = "1ys5m1yvm26qjlsjpqqd33lwpb880p0ay289hmifxjjawkqddjgg";
-+    sha256 = "1b47wlc52jnp2d5c7kbqnxmlm4g3cfbv25q30llv5mlmzs6d7bam";
-   };
- 
-   prePatch = ''
+Expose [flatbuffers for python](https://pypi.org/project/flatbuffers/). It appears future TensorFlow builds will need this.
+@teh
+@acowley
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103554
+base-commit: 87aa3671e803f32617e899980c72dd7bc308cd1e
