@@ -1,33 +1,71 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.reedsolo: init at 1.5.4
-Date: Thu, 12 Nov 2020 15:27:55 +0000
-Message-ID: <103615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.reedsolo: init at 1.5.4
+Date: Thu, 12 Nov 2020 15:27:56 +0000
+Message-ID: <103615.patch.b1dc63d8156a@nixpkgs.nixlore.dev>
+In-Reply-To: <103615@nixpkgs.nixlore.dev>
+References: <103615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103615/commits/b1dc63d8156a8fda3b5617387be63e5140f5bde4
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+reedsolo: maintain, add tests, fix cython
 
-Required for esptool update
+reedsolo: Apply suggestions from code review
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Jonathan Ringer <jonringer@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103615
-base-commit: bbd083c7f206670a9a2134aa3435d63f59b82336
+ .../python-modules/reedsolo/default.nix       | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/reedsolo/default.nix
+
+diff --git a/pkgs/development/python-modules/reedsolo/default.nix b/pkgs/development/python-modules/reedsolo/default.nix
+new file mode 100644
+index 000000000000..2a22907ebe6c
+--- /dev/null
++++ b/pkgs/development/python-modules/reedsolo/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, buildPythonPackage, fetchFromGitHub, cython, nose }:
++
++buildPythonPackage rec {
++  pname = "reedsolo";
++  version = "1.5.4";
++
++  # Pypi does not have the tests
++  src = fetchFromGitHub {
++    owner = "tomerfiliba";
++    repo = "reedsolomon";
++    # https://github.com/tomerfiliba/reedsolomon/issues/28
++    rev = "73926cdf81b39009bd6e46c8d49f3bbc0eaad4e4";
++    sha256 = "03wrr0c32dsl7h9k794b8fwnyzklvmxgriy49mjvvd3val829cc1";
++  };
++
++  nativeBuildInputs = [ cython ];
++
++  checkInputs = [ nose ];
++  checkPhase = "nosetests";
++
++  meta = with stdenv.lib; {
++    description = "Pure-python universal errors-and-erasures Reed-Solomon Codec";
++    homepage = "https://github.com/tomerfiliba/reedsolomon";
++    license = licenses.publicDomain;
++    maintainers = with maintainers; [ yorickvp ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 044f30e76174..8cb9eca481cd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6170,6 +6170,8 @@ in {
+ 
+   rednose = callPackage ../development/python-modules/rednose { };
+ 
++  reedsolo = callPackage ../development/python-modules/reedsolo { };
++
+   regex = callPackage ../development/python-modules/regex { };
+ 
+   regional = callPackage ../development/python-modules/regional { };
