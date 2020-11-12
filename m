@@ -1,38 +1,62 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mcncm" <mcncm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stella: 6.3 -> 6.4
-Date: Thu, 12 Nov 2020 05:35:24 +0000
-Message-ID: <103556.patch.bcbc529b91aa@nixpkgs.nixlore.dev>
-In-Reply-To: <103556@nixpkgs.nixlore.dev>
-References: <103556@nixpkgs.nixlore.dev>
+Subject: Idris2: repl fails to start
+Date: Thu, 12 Nov 2020 06:07:16 +0000
+Message-ID: <103557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103556/commits/bcbc529b91aa1ea5171de0834b51556d1935216e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103557
+X-GitHub-Login: mcncm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/stella/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+The Idris2 repl fails to start, instead emitting a cryptic error and immediately exiting.
 
-diff --git a/pkgs/misc/emulators/stella/default.nix b/pkgs/misc/emulators/stella/default.nix
-index 33cd1879ce6a..ece734ef4bca 100644
---- a/pkgs/misc/emulators/stella/default.nix
-+++ b/pkgs/misc/emulators/stella/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "stella";
--  version = "6.3";
-+  version = "6.4";
- 
-   src = fetchFromGitHub {
-     owner = "stella-emu";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-5rH2a/Uvi0HuyU/86y87g5FN/dunlP65+K3j0Bo+yCg=";
-+    sha256 = "0gva6pw5c1pplcf2g48zmm24h1134v0vr705rbzj4v6ifp3adrsl";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install the `idris2` package, either by editing your `configuration.nix` or running `$ nix-shell -p idris2`
+2. Run `$ idris2`
+3. Observe the output
+```
+     ____    __     _         ___
+    /  _/___/ /____(_)____   |__ \
+    / // __  / ___/ / ___/   __/ /     Version 0.2.1
+  _/ // /_/ / /  / (__  )   / __/      https://www.idris-lang.org
+ /___/\__,_/_/  /_/____/   /____/      Type :? for help
+
+Welcome to Idris 2.  Enjoy yourself!
+Exception in foreign-procedure: no entry for "idris2_readBufferData"
+```
+before the program exits.
+
+**Expected behavior**
+I would expect to drop into a repl.
+
+**Additional context**
+I wish I knew more, and could provide more helpful context!
+
+**Notify maintainers**
+
+@wchresta
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.72, NixOS, 20.09.1500.edb26126d98 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(mcncm): `"home-manager-20.09"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: idris2
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/103557
