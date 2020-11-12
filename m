@@ -1,23 +1,19 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gitea cannot use Postfix sendmail
-Date: Thu, 12 Nov 2020 13:00:51 +0000
-Message-ID: <103446.c726063121@nixpkgs.nixlore.dev>
-In-Reply-To: <103446@nixpkgs.nixlore.dev>
-References: <103446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: 3.8.8 -> 3.8.9
+Date: Thu, 12 Nov 2020 13:15:06 +0000
+Message-ID: <103511.r529073705@nixpkgs.nixlore.dev>
+In-Reply-To: <103511@nixpkgs.nixlore.dev>
+References: <103511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103446#issuecomment-726063121
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103511#pullrequestreview-529073705
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do think this is bound to happen as long as we keep on setting these
-hardening directives locally in NixOS.
+Approved.
 
-I think this kind of matter should directly PRd and discussed upstream:
-https://github.com/go-gitea/gitea/blob/master/contrib/systemd/gitea.service
+Still builds and test still passes.
 
-It's easy to overlook a niche use case, especially when you're not
-familiar with the software codebase. The devs are in a better position
-to dictate what kind of hardening can be performed than we are.
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
