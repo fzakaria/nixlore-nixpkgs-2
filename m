@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiofile: fix static build
-Date: Thu, 12 Nov 2020 07:25:44 +0000
-Message-ID: <103270.merged.1605165944@nixpkgs.nixlore.dev>
-In-Reply-To: <103270@nixpkgs.nixlore.dev>
-References: <103270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Package.mautrix: 0.5.8 -> 0.8.1
+Date: Thu, 12 Nov 2020 07:25:46 +0000
+Message-ID: <103319.c725893102@nixpkgs.nixlore.dev>
+In-Reply-To: <103319@nixpkgs.nixlore.dev>
+References: <103319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103270
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103319#issuecomment-725893102
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 58388e6e119bf751739a514cc175bc2861a5b569.
+> May I ask what prevents you from using an overlay for now?
+
+Im using an overlay but I figured we should keep packages up to date
