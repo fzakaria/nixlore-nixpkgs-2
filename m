@@ -1,27 +1,49 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "siers" <siers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-gitignore: filter-out .git
-Date: Wed, 11 Nov 2020 20:06:19 +0000
-Message-ID: <94960.rc521608315@nixpkgs.nixlore.dev>
-In-Reply-To: <94960.rc519671740@nixpkgs.nixlore.dev>
-References: <94960@nixpkgs.nixlore.dev> <94960.rc519671740@nixpkgs.nixlore.dev>
+Date: Thu, 12 Nov 2020 09:07:59 +0000
+Message-ID: <94960.c725945510@nixpkgs.nixlore.dev>
+In-Reply-To: <94960@nixpkgs.nixlore.dev>
+References: <94960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94960#discussion_r521608315
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94960#issuecomment-725945510
+X-GitHub-Login: siers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/nix-gitignore/default.nix b/pkgs/build-support/nix-gitignore/default.nix
-> @@ -148,10 +148,10 @@ in rec {
+How did you test it?
+
+On Wed, Nov 11, 2020 at 10:06 PM symphorien <notifications@github.com>
+wrote:
+
+> *@symphorien* commented on this pull request.
+> ------------------------------
+>
+> In pkgs/build-support/nix-gitignore/default.nix
+> <https://github.com/NixOS/nixpkgs/pull/94960#discussion_r521608315>:
+>
+> > @@ -148,10 +148,10 @@ in rec {
 >        '');
->  
+>
 >    withGitignoreFile = patterns: root:
 > -    lib.toList patterns ++ [(root + "/.gitignore")];
 > +    lib.toList patterns ++ [ ".git" ] ++ [(root + "/.gitignore")];
+>
+> I undid this after testing:
+>
+> error: reading from file: Is a directory
+>
+> because ".git" is a gitignore patter, not a path to a file to be read.
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/94960#discussion_r521608315>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AABZNC3RRJFUEGPFNN4QJATSPLVEVANCNFSM4PYZRTEA>
+> .
+>
 
-I undid this after testing:
-```
-error: reading from file: Is a directory
-```
-because ".git" is a gitignore patter, not a path to a file to be read.
+--
+Raitis Veinbahs, +371 2236 4708
