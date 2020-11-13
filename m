@@ -1,27 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Pleroma-otp: init at 2.2.2
-Date: Fri, 13 Nov 2020 19:28:12 +0000
-Message-ID: <103138.rc523177123@nixpkgs.nixlore.dev>
-In-Reply-To: <103138.rc521633631@nixpkgs.nixlore.dev>
-References: <103138@nixpkgs.nixlore.dev> <103138.rc521633631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dasel: 1.2.0 -> 1.5.0
+Date: Fri, 13 Nov 2020 19:46:53 +0000
+Message-ID: <103219.r530357991@nixpkgs.nixlore.dev>
+In-Reply-To: <103219@nixpkgs.nixlore.dev>
+References: <103219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103138#discussion_r523177123
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103219#pullrequestreview-530357991
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/pleroma.nix b/nixos/tests/pleroma.nix
-> @@ -0,0 +1,265 @@
-> [...]
-> +import ./make-test-python.nix ({ pkgs, ... }:
-> +  let
-> +  send-toot = pkgs.writeScriptBin "send-toot" ''
-> +    set -eux
-> +    # toot is using the requests library internally. This library
-> +    # sadly embed its own certificate store instead of relying on the
-> +    # system one. Overriding this pretty bad default behaviour.
-> +    export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+Approved.
 
-Good point.
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
