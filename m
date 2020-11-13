@@ -1,35 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] igv: 2.8.11 -> 2.8.12
-Date: Fri, 13 Nov 2020 18:27:59 +0000
-Message-ID: <103731.patch.82d111301379@nixpkgs.nixlore.dev>
-In-Reply-To: <103731@nixpkgs.nixlore.dev>
-References: <103731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdbm: Fix multiple definitions error when building with clang
+Date: Fri, 13 Nov 2020 18:32:43 +0000
+Message-ID: <103732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103731/commits/82d11130137924a9207aacdf859d0277d366fae7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103732
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/igv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/biology/igv/default.nix b/pkgs/applications/science/biology/igv/default.nix
-index 0b990dc541b5..86a16c4f0474 100644
---- a/pkgs/applications/science/biology/igv/default.nix
-+++ b/pkgs/applications/science/biology/igv/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "igv";
--  version = "2.8.11";
-+  version = "2.8.12";
-   src = fetchzip {
-     url = "https://data.broadinstitute.org/igv/projects/downloads/2.8/IGV_${version}.zip";
--    sha256 = "1hiwnrrh42qzc7kdc7bypgcgn488pz8g462xzchbhgx7jjdbbwhm";
-+    sha256 = "0zxmk417j9s5nms0np1fsip7r0jhwkj1d1x424ljr9krcb2zwcyq";
-   };
- 
-   installPhase = ''
+Building gdbm with clang fails with
+```
+/nix/store/0zjjw5q49symj3s4g4axqgrq7jil1hk0-binutils-2.31.1/bin/ld: ./libgdbmapp.a(parseopt.o):/build/gdbm-1.18.1/src/parseopt.c:259: multiple definition of `parseopt_program_args'; gdbmtool.o
+:/build/gdbm-1.18.1/src/gdbmtool.c:1539: first defined here                                     
+/nix/store/0zjjw5q49symj3s4g4axqgrq7jil1hk0-binutils-2.31.1/bin/ld: ./libgdbmapp.a(parseopt.o):/build/gdbm-1.18.1/src/parseopt.c:258: multiple definition of `parseopt_program_doc'; gdbmtool.o:
+/build/gdbm-1.18.1/src/gdbmtool.c:1538: first defined here    
+```
+This patch fixes that by removing the unnecessary definitions.
+The patch has also been send upstream.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103732
+base-commit: 2e7d97a50d385799aed46c4b6115de3bfb60f393
