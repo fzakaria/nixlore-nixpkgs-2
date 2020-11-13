@@ -1,37 +1,63 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] go_1_14: 1.14.11 -> 1.14.12
-Date: Fri, 13 Nov 2020 16:49:14 +0000
-Message-ID: <103722.patch.229b4fb9744d@nixpkgs.nixlore.dev>
-In-Reply-To: <103722@nixpkgs.nixlore.dev>
-References: <103722@nixpkgs.nixlore.dev>
+Subject: zathura cannot load libpdf-mupdf.so
+Date: Fri, 13 Nov 2020 16:54:22 +0000
+Message-ID: <103723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103722/commits/229b4fb9744d5d56a69074374517f7bf6bc83676
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103723
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1692a8a584c6fd1f3755eeaff897d0c4916cbcd7)
----
- pkgs/development/compilers/go/1.14.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/development/compilers/go/1.14.nix b/pkgs/development/compilers/go/1.14.nix
-index 38f8f30dd2ff..191d1e4ea335 100644
---- a/pkgs/development/compilers/go/1.14.nix
-+++ b/pkgs/development/compilers/go/1.14.nix
-@@ -31,11 +31,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.14.11";
-+  version = "1.14.12";
- 
-   src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "05hgnyda5bpm29gnx1956syq54jmpk4k9cf976vypw8ckg9g6w8q";
-+    sha256 = "0wdr85l3rr6w50dmlbsib895gs9cc19z5piblp0v9slrsxx4nkxk";
-   };
- 
-   # perl is used for testing go vet
+Zathura fails to open PDFs with the following error:
+
+```
+$ zathura resources-for-statistical-methods-supporting-googles-ad-business.pdf
+error: Could not load plugin '/nix/store/59pdfd8z2k672n9dviclq600k13gadjq-zathura-with-plugins-0.4.5/lib/zathura/libpdf-mupdf.so' (/nix/store/59pdfd8z2k672n9dviclq600k13gadjq-zathura-with-plugins-0.4.5/lib/zathura/libpdf-mupdf.so: undefined symbol: jpeg_resync_to_restart).
+```
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Try to open a PDF
+
+**Expected behavior**
+It should load the PDF.
+
+**Screenshots**
+N/A
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+@grwlf @globin @TethysSvensson
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+% nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.9.8, NixOS, 21.03pre251971.a371c107116 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.8`
+ - channels(root): `"nixos-21.03pre251971.a371c107116"`
+ - channels(sumner): `"nixos-21.03pre251971.a371c107116, nixpkgs-21.03pre251971.a371c107116"`
+ - nixpkgs: `/home/sumner/.nix-defexpr/channels/nixpkgs`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+Please let me know if you need additional information!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/103723
