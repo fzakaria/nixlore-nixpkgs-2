@@ -1,24 +1,22 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "cizra" <cizra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [20.09] go_1_14: 1.14.9 -> 1.14.12, go_1_15: 1.15.2 -> 1.15.5
-Date: Fri, 13 Nov 2020 20:59:29 +0000
-Message-ID: <103719.r530411739@nixpkgs.nixlore.dev>
-In-Reply-To: <103719@nixpkgs.nixlore.dev>
-References: <103719@nixpkgs.nixlore.dev>
+Subject: Fingerprint support for Lenovo P50 was reverted
+Date: Fri, 13 Nov 2020 21:05:23 +0000
+Message-ID: <103739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103719#pullrequestreview-530411739
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103739
+X-GitHub-Login: cizra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+**Project description**
+Lenovo P50 fingerprint reader used to be supported.
+This patch
+https://github.com/NixOS/nixpkgs/commit/131a28e9f2e5f51e37a60af25379cc236f6b71c7#diff-1c6ffc68dd2dd265ff949ee028fa15deecc82b2604794c7d59cf13b5fa32d4f5
+... removed the support.
+The standard fprintd package doesn't recognize the fingerprint reader.
+What's the rationale for the removal, and is there any hope to get it back?
 
-Please cherrypick each version bump.
-
-e.g. 
-1.14.9 -> 1.14.10
-1.14.10 -> 1.14.11
-1.14.11 -> 1.14.12
-
-See https://github.com/NixOS/nixpkgs/pull/97566 an an example.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/103739
