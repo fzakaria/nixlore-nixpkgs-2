@@ -1,17 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Startx improvements
-Date: Fri, 13 Nov 2020 16:33:03 +0000
-Message-ID: <100774.c726863179@nixpkgs.nixlore.dev>
-In-Reply-To: <100774@nixpkgs.nixlore.dev>
-References: <100774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update unstable version naming conventions
+Date: Fri, 13 Nov 2020 17:02:08 +0000
+Message-ID: <100833.c726878626@nixpkgs.nixlore.dev>
+In-Reply-To: <100833@nixpkgs.nixlore.dev>
+References: <100833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100774#issuecomment-726863179
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100833#issuecomment-726878626
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
+@edolstra bump
