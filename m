@@ -1,59 +1,45 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] azure-cli: migrate to Python38
-Date: Fri, 13 Nov 2020 21:14:20 +0000
-Message-ID: <103742.patch.92d46c8d9a3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] precice: migrate to Python38
+Date: Fri, 13 Nov 2020 21:14:21 +0000
+Message-ID: <103742.patch.931e2bab7def@nixpkgs.nixlore.dev>
 In-Reply-To: <103742@nixpkgs.nixlore.dev>
 References: <103742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103742/commits/92d46c8d9a3c71eb90eb834e1c1c6f2a01bf42e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103742/commits/931e2bab7defb219cdbb9e0c1a820a85102b0394
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/azure-cli/default.nix | 8 +++++---
- pkgs/top-level/all-packages.nix        | 2 +-
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/precice/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix                | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/azure-cli/default.nix b/pkgs/tools/admin/azure-cli/default.nix
-index 820fef1a74aa..dbd8de5fe55a 100644
---- a/pkgs/tools/admin/azure-cli/default.nix
-+++ b/pkgs/tools/admin/azure-cli/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, python, fetchFromGitHub, installShellFiles }:
-+{ stdenv, lib, python3, fetchFromGitHub, installShellFiles }:
+diff --git a/pkgs/development/libraries/precice/default.nix b/pkgs/development/libraries/precice/default.nix
+index f0064dbd3623..e8ae15ed31f4 100644
+--- a/pkgs/development/libraries/precice/default.nix
++++ b/pkgs/development/libraries/precice/default.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+     "-DPRECICE_PETScMapping=OFF"
+     "-DBUILD_SHARED_LIBS=ON"
+     "-DPYTHON_LIBRARIES=${python3.libPrefix}"
+-    "-DPYTHON_INCLUDE_DIR=${python3}/include/${python3.libPrefix}m"
++    "-DPYTHON_INCLUDE_DIR=${python3}/include/${python3.libPrefix}"
+   ];
  
- let
-   version = "2.14.2";
-@@ -10,12 +10,14 @@ let
-   };
- 
-   # put packages that needs to be overriden in the py package scope
--  py = import ./python-packages.nix { inherit stdenv python lib src version; };
-+  py = import ./python-packages.nix {
-+    inherit stdenv lib src version;
-+    python = python3;
-+  };
- in
- py.pkgs.toPythonApplication (py.pkgs.buildAzureCliPackage {
-   pname = "azure-cli";
-   inherit version src;
--  disabled = python.isPy27; # namespacing assumes PEP420, which isn't compat with py2
- 
-   sourceRoot = "source/src/azure-cli";
- 
+   NIX_CFLAGS_COMPILE = lib.optional stdenv.isDarwin [ "-D_GNU_SOURCE" ];
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 247654c66198..fd9fefb9bc97 100644
+index fd9fefb9bc97..978d4c2876e3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -944,7 +944,7 @@ in
+@@ -2501,7 +2501,7 @@ in
  
-   iamy = callPackage ../tools/admin/iamy { };
+   psstop = callPackage ../tools/system/psstop { };
  
--  azure-cli = callPackage ../tools/admin/azure-cli { python = python37; };
-+  azure-cli = callPackage ../tools/admin/azure-cli { };
+-  precice = callPackage ../development/libraries/precice { python3 = python37; };
++  precice = callPackage ../development/libraries/precice { };
  
-   azure-storage-azcopy = callPackage ../development/tools/azcopy { };
+   pueue = callPackage ../applications/misc/pueue { };
  
