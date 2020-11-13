@@ -1,13 +1,13 @@
-From: "KyleOndy" <KyleOndy@users.noreply.github.com>
+From: "timstott" <timstott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-fzf: init at unstable-2020-11-12
-Date: Fri, 13 Nov 2020 12:57:25 +0000
-Message-ID: <95275.rc522933545@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2020 14:52:29 +0000
+Message-ID: <95275.rc522999674@nixpkgs.nixlore.dev>
 In-Reply-To: <95275.rc522817362@nixpkgs.nixlore.dev>
 References: <95275@nixpkgs.nixlore.dev> <95275.rc522817362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95275#discussion_r522933545
-X-GitHub-Login: KyleOndy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95275#discussion_r522999674
+X-GitHub-Login: timstott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  tmux-fzf = mkDerivation {
 > +    pluginName = "tmux-fzf";
 
-Should I also patch [`sed`](https://github.com/sainnhe/tmux-fzf/search?q=sed)?
+@KyleOndy excellent suggestion, we should indeed :smiley:
