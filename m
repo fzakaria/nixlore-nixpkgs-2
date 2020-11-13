@@ -1,52 +1,36 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fontconfig: missing manpages
-Date: Fri, 13 Nov 2020 13:20:15 +0000
-Message-ID: <103695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] abcl: update source archive hash
+Date: Fri, 13 Nov 2020 13:30:32 +0000
+Message-ID: <103696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103695
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103696
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Seems like the source archive for abcl 1.8.0 was replaced on 2020-10-30
+on both common-lisp.net and abcl.org. Now using the new hash for src.
 
-The fontconfig package is missing its manpages.
+cc @7c6f434c
 
-**To Reproduce**
+###### Motivation for this change
 
-```
-$ nix shell github:NixOS/Nixpkgs/nixos-unstable#fontconfig
+###### Things done
 
-$ man 1 fc-cache
-No manual entry for fc-cache in section 1
-```
-
-**Expected behavior**
-
-The fontconfig package should have manpages.
-
-**Additional context**
-
-I already opened an upstream ticket a while ago: https://gitlab.freedesktop.org/fontconfig/fontconfig/-/issues/256
-
-Also my failed attempts to add manpages can be found here: https://github.com/erictapen/nixpkgs/tree/fontconfig-manpages
-
-**Notify maintainers**
-
-@vcunat , also pinging @jtojnar @worldofpeace as they recently edited the file.
-
-**Metadata**
-I guess this can be skipped since I tested on `nixos-unstable`.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: fontconfig
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/103695
+GitHub: https://github.com/NixOS/nixpkgs/pull/103696
+base-commit: 04f0884fa5d957894e006dc8666cc30cec15cda7
