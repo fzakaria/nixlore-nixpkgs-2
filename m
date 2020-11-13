@@ -1,19 +1,32 @@
-From: "caugner" <caugner@users.noreply.github.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client 3.0.3 crashes
-Date: Fri, 13 Nov 2020 23:28:01 +0000
-Message-ID: <103680.c727083270@nixpkgs.nixlore.dev>
-In-Reply-To: <103680@nixpkgs.nixlore.dev>
-References: <103680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghidra: 9.1.2 -> 9.2
+Date: Fri, 13 Nov 2020 23:30:23 +0000
+Message-ID: <103750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103680#issuecomment-727083270
-X-GitHub-Login: caugner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103750
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anybody finds out how the package can be built with `enableDebugging` (or `keepDebugInfos`), it would be possible to have a look at the `coredump` (identified via `coredumpctl` and displayed via `coredumpctl gdb <PID>`), which hopefully has a stacktrace to narrow down the culprit.
+###### Motivation for this change
 
-PS: Other things I tried that didn't work:
-* Adding `"-DCMAKE_BUILD_TYPE=Debug"` to the `cmakeFlags`.
-* Running `nix-build -I nixpkgs=. -E 'import <nixpkgs> {overlays = [(self: super: { stdenv = super.keepDebugInfo super.stdenv; } )];}' -A nextcloud-client` (caused **everything** to be built with `keepDebugInfo`, not just our `nextcloud-client`).
+Version bump, also added myself as a maintainer. ~~Depends on https://github.com/NixOS/nixpkgs/pull/103461 as I added myself to the maintainers-nix in the linked PR but it will probably be merged in the next few hours. Ofborg will fail until this PR is merged.~~
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103750
+base-commit: 832665765fe907315e5dbeef22c5a360b0ccf5b9
