@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310: init at 3.10a1
-Date: Fri, 13 Nov 2020 00:51:49 +0000
-Message-ID: <100384.c726434626@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2020 01:00:31 +0000
+Message-ID: <100384.c726437626@nixpkgs.nixlore.dev>
 In-Reply-To: <100384@nixpkgs.nixlore.dev>
 References: <100384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100384#issuecomment-726434626
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100384#issuecomment-726437626
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for python, or any tool really, you should always pin something "up until" the next breaking change. python has breaking changes between minor versions, so getting the latest isn't what you want.
-
-Really the issue is with nix-env's trying to imply desired behavior.
+Yeah nix-shell with a derivation for a reproducible development environment makes more sense than nix-env, maybe there's a some packages that aren't meant to be used with `nix-env`.
