@@ -1,70 +1,35 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "qrevel" <qrevel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/codimd: add package option, refactor prettyJSON
-Date: Fri, 13 Nov 2020 15:48:49 +0000
-Message-ID: <103717.patch.74d354a3973d@nixpkgs.nixlore.dev>
-In-Reply-To: <103717@nixpkgs.nixlore.dev>
-References: <103717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awscli2: fix completion
+Date: Fri, 13 Nov 2020 15:49:20 +0000
+Message-ID: <103718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103717/commits/74d354a3973d3963280d5c6433f104343d749310
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103718
+X-GitHub-Login: qrevel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a `package` option to allow for easier overriding of the used
-CodiMD version and `runCommandLocal` with `nativeBuildInputs` is now
-used to pretty print the configuration.
----
- nixos/modules/services/web-apps/codimd.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+Generate index file for shell completion
 
-diff --git a/nixos/modules/services/web-apps/codimd.nix b/nixos/modules/services/web-apps/codimd.nix
-index c787c36b877c..0fbc9ee820e6 100644
---- a/nixos/modules/services/web-apps/codimd.nix
-+++ b/nixos/modules/services/web-apps/codimd.nix
-@@ -6,8 +6,10 @@ let
-   cfg = config.services.codimd;
- 
-   prettyJSON = conf:
--    pkgs.runCommand "codimd-config.json" { preferLocalBuild = true; } ''
--      echo '${builtins.toJSON conf}' | ${pkgs.jq}/bin/jq \
-+    pkgs.runCommandLocal "codimd-config.json" {
-+      nativeBuildInputs = [ pkgs.jq ];
-+    } ''
-+      echo '${builtins.toJSON conf}' | jq \
-         '{production:del(.[]|nulls)|del(.[][]?|nulls)}' > $out
-     '';
- in
-@@ -878,7 +880,6 @@ in
-       };
-     };
- 
--
-     environmentFile = mkOption {
-       type = with types; nullOr path;
-       default = null;
-@@ -908,6 +909,14 @@ in
-         <literal>CodiMD</literal> is running.
-       '';
-     };
-+
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.codimd;
-+      description = ''
-+        Package that provides CodiMD.
-+      '';
-+    };
-   };
- 
-   config = mkIf cfg.enable {
-@@ -938,7 +947,7 @@ in
-       '';
-       serviceConfig = {
-         WorkingDirectory = cfg.workDir;
--        ExecStart = "${pkgs.codimd}/bin/codimd";
-+        ExecStart = "${cfg.package}/bin/codimd";
-         EnvironmentFile = mkIf (cfg.environmentFile != null) [ cfg.environmentFile ];
-         Environment = [
-           "CMD_CONFIG_FILE=${cfg.workDir}/config.json"
+Fix #103709
+
+See-also: https://github.com/Homebrew/homebrew-core/pull/57547/files
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103718
+base-commit: 8be3b7c1057d3cbc790c674b6f63d8a6019c1052
