@@ -1,62 +1,31 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.gitlab: 2.9.0 -> 3.1.0
-Date: Fri, 13 Nov 2020 07:50:04 +0000
-Message-ID: <103632.c726582091@nixpkgs.nixlore.dev>
-In-Reply-To: <103632@nixpkgs.nixlore.dev>
-References: <103632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hetzner-kube: support for bash completion
+Date: Fri, 13 Nov 2020 07:54:00 +0000
+Message-ID: <103665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103632#issuecomment-726582091
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103665
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```console
-/tmp/gitlab-provider
-❯ cat versions.tf
-terraform {
-  required_providers {
-    gitlab = {
-      source  = "gitlabhq/gitlab"
-      version = "3.1.0"
-    }
-  }
-}
+###### Motivation for this change
 
-/tmp/gitlab-provider
-❯ nix-shell -I nixpkgs=$HOME/Sources/GitHub/nixpkgs -p 'terraform_0_13.withPlugins (p: with p; [gitlab])' --command "terraform init"                                                                                                       <<<
+###### Things done
 
-Initializing the backend...
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Initializing provider plugins...
-- Finding gitlabhq/gitlab versions matching "3.1.0"...
-- Installing gitlabhq/gitlab v3.1.0...
-- Installed gitlabhq/gitlab v3.1.0 (unauthenticated)
-
-Terraform has been successfully initialized!
-
-You may now begin working with Terraform. Try running "terraform plan" to see
-any changes that are required for your infrastructure. All Terraform commands
-should now work.
-
-If you ever set or change modules or backend configuration for Terraform,
-rerun this command to reinitialize your working directory. If you forget, other
-commands will detect it and remind you to do so if necessary.
-
-/tmp/gitlab-provider
-❯ cat .terraform/plugins/selections.json
-{
-  "registry.terraform.io/gitlabhq/gitlab": {
-    "hash": "h1:kxiwFkz+/Qs6hk8c0APZtk24I+8eIRwwxaYm2P+uCp4=",
-    "version": "3.1.0"
-  }
-}%
-
-/tmp/gitlab-provider
-❯ ls -alh .terraform/plugins/registry.terraform.io/gitlabhq/gitlab/3.1.0/linux_amd64
-lrwxrwxrwx 1 sevenfourk users 124 Nov 13 09:47 .terraform/plugins/registry.terraform.io/gitlabhq/gitlab/3.1.0/linux_amd64 -> /nix/store/mf8bmly8iyhrcak0j4iqykh3jzq6fm36-terraform-0.13.5/plugins/registry.terraform.io/gitlabhq/gitlab/3.1.0/linux_amd64
-
-/tmp/gitlab-provider
-❯
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103665
+base-commit: 440c5808a18980909ca2eb349d4819d266967e49
