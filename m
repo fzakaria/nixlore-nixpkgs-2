@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Provide libwpe for webkitgtk in Wayland
-Date: Fri, 13 Nov 2020 22:17:41 +0000
-Message-ID: <103728.c727063248@nixpkgs.nixlore.dev>
-In-Reply-To: <103728@nixpkgs.nixlore.dev>
-References: <103728@nixpkgs.nixlore.dev>
+Subject: Re: GNOME Session Crashes with Auto-Login
+Date: Fri, 13 Nov 2020 22:27:01 +0000
+Message-ID: <103746.c727066355@nixpkgs.nixlore.dev>
+In-Reply-To: <103746@nixpkgs.nixlore.dev>
+References: <103746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103728#issuecomment-727063248
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-727066355
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Weird, I thought we had already wpewebkit PR but cannot find it.
-
-Ah I had opened it in https://github.com/NixOS/nixpkgs/pull/96140 but forgot about it! Anyway this should be find to merge first, especially if it resolves the epiphany on wayland issue.
+Hmm, I rebooted and that gnome-keyring-daemon line wasn't present in the failed log. So I guess that wasn't it.
