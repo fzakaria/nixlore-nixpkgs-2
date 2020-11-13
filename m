@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum: 4.0.3 -> 4.0.4
-Date: Thu, 12 Nov 2020 07:31:36 +0000
-Message-ID: <100635.merged.1605166296@nixpkgs.nixlore.dev>
-In-Reply-To: <100635@nixpkgs.nixlore.dev>
-References: <100635@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_dotnetCorePackages.sdk=5F5=5F0:_5.0.100-rc.1.20?= =?utf-8?q?452.10_->_5.0.100-rc.2.204=E2=80=A6?=
+Date: Fri, 13 Nov 2020 09:11:33 +0000
+Message-ID: <101018.closed.1605258693@nixpkgs.nixlore.dev>
+In-Reply-To: <101018@nixpkgs.nixlore.dev>
+References: <101018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100635
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101018
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0ea78c7068d4f9e72e59a499879da2b7bbe8a02.
+Closed without merging.
