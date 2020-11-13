@@ -1,45 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] microcodeIntel: 20201110 -> 20201112
-Date: Fri, 13 Nov 2020 14:41:01 +0000
-Message-ID: <103707.patch.bad3f7b693be@nixpkgs.nixlore.dev>
-In-Reply-To: <103707@nixpkgs.nixlore.dev>
-References: <103707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [20.09] microcodeIntel: 20200616 -> 20201112
+Date: Fri, 13 Nov 2020 14:41:24 +0000
+Message-ID: <103708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103707/commits/bad3f7b693beedbd9dea34f75ef133ce5ba2f23d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103708
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to Pentium Silver N/J5xxx, Celeron N/J4xxx
+###### Motivation for this change
+
+Backport #103450 #103637
 
 https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00381.html
 https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00389.html
 
 Fixes: CVE-2020-8694, CVE-2020-8695, CVE-2020-8696, CVE-2020-8698
-(cherry picked from commit eaf889aea041d1dbaf1e7da8180b1401f7457a28)
----
- pkgs/os-specific/linux/microcode/intel.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
-index 258266183133..31595ef3a21b 100644
---- a/pkgs/os-specific/linux/microcode/intel.nix
-+++ b/pkgs/os-specific/linux/microcode/intel.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "microcode-intel";
--  version = "20201110";
-+  version = "20201112";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "Intel-Linux-Processor-Microcode-Data-Files";
-     rev = "microcode-${version}";
--    sha256 = "03a89mh5f8zwwg750pahr25qagkjh2rw27bm28vp0586hrd36ll6";
-+    sha256 = "104l3py5z6405wpa2fscqpc5r9dgrf1ckaf27hrswivi32gvp7f2";
-   };
- 
-   nativeBuildInputs = [ iucode-tool libarchive ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103708
+base-commit: a62679c2476d0cb2cd7ec5f2b20caea12f53437c
