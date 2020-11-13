@@ -1,40 +1,52 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kitty: 0.19.1 -> 0.19.2
-Date: Fri, 13 Nov 2020 13:19:08 +0000
-Message-ID: <103694.patch.182b7cfb71f7@nixpkgs.nixlore.dev>
-In-Reply-To: <103694@nixpkgs.nixlore.dev>
-References: <103694@nixpkgs.nixlore.dev>
+Subject: fontconfig: missing manpages
+Date: Fri, 13 Nov 2020 13:20:15 +0000
+Message-ID: <103695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103694/commits/182b7cfb71f794aea8320cee547ff941c98e1607
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103695
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kovidgoyal/kitty/releases/tag/v0.19.2
----
- pkgs/applications/terminal-emulators/kitty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
-index 4813f5890f8f..b6a93aefb594 100644
---- a/pkgs/applications/terminal-emulators/kitty/default.nix
-+++ b/pkgs/applications/terminal-emulators/kitty/default.nix
-@@ -21,14 +21,14 @@
- with python3Packages;
- buildPythonApplication rec {
-   pname = "kitty";
--  version = "0.19.1";
-+  version = "0.19.2";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "kovidgoyal";
-     repo = "kitty";
-     rev = "v${version}";
--    sha256 = "145fx4nnn0gszawllfwqf1h65ak0ij6ffargs7y0cgaxsc991s6m";
-+    sha256 = "06mlrc283k5f75y36fmmaxnj29jfc1s8vaykjph6a86m1gcl5wgi";
-   };
- 
-   buildInputs = [
+The fontconfig package is missing its manpages.
+
+**To Reproduce**
+
+```
+$ nix shell github:NixOS/Nixpkgs/nixos-unstable#fontconfig
+
+$ man 1 fc-cache
+No manual entry for fc-cache in section 1
+```
+
+**Expected behavior**
+
+The fontconfig package should have manpages.
+
+**Additional context**
+
+I already opened an upstream ticket a while ago: https://gitlab.freedesktop.org/fontconfig/fontconfig/-/issues/256
+
+Also my failed attempts to add manpages can be found here: https://github.com/erictapen/nixpkgs/tree/fontconfig-manpages
+
+**Notify maintainers**
+
+@vcunat , also pinging @jtojnar @worldofpeace as they recently edited the file.
+
+**Metadata**
+I guess this can be skipped since I tested on `nixos-unstable`.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: fontconfig
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/103695
