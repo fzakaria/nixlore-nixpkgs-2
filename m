@@ -1,15 +1,27 @@
-From: "caugner" <caugner@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client 3.0.3 crashes
-Date: Fri, 13 Nov 2020 20:50:46 +0000
-Message-ID: <103680.c727023909@nixpkgs.nixlore.dev>
-In-Reply-To: <103680@nixpkgs.nixlore.dev>
-References: <103680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qvge: init at 0.6.1
+Date: Fri, 13 Nov 2020 20:54:32 +0000
+Message-ID: <103647.rc523226427@nixpkgs.nixlore.dev>
+In-Reply-To: <103647.rc522536946@nixpkgs.nixlore.dev>
+References: <103647@nixpkgs.nixlore.dev> <103647.rc522536946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103680#issuecomment-727023909
-X-GitHub-Login: caugner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103647#discussion_r523226427
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now I arrived at the same point as @bachp in https://github.com/NixOS/nixpkgs/issues/103680#issuecomment-726875811 where the crash is suddenly no longer reproducible.
+> diff --git a/pkgs/applications/graphics/qvge/default.nix b/pkgs/applications/graphics/qvge/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "ArsMasiuk";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0j4ih03nl6iihhnxrfldkarg9hvxb62lpr58xspn417d3gj6xjll";
+> +  };
+> +
+> +  sourceRoot = "${src.name}/src";
+
+I see, fixed.
