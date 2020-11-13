@@ -1,19 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zathura: 0.4.5 -> 0.4.7
-Date: Fri, 13 Nov 2020 18:59:56 +0000
-Message-ID: <103727.r530328722@nixpkgs.nixlore.dev>
-In-Reply-To: <103727@nixpkgs.nixlore.dev>
-References: <103727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Provide libwpe for webkitgtk in Wayland
+Date: Fri, 13 Nov 2020 19:00:52 +0000
+Message-ID: <103728.rc523163731@nixpkgs.nixlore.dev>
+In-Reply-To: <103728.patch.eead181011f9@nixpkgs.nixlore.dev>
+References: <103728@nixpkgs.nixlore.dev> <103728.patch.eead181011f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103727#pullrequestreview-530328722
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103728#discussion_r523163731
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libwpe/default.nix b/pkgs/development/libraries/libwpe/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  src = fetchurl {
+> +    url = "https://wpewebkit.org/releases/${pname}-${version}.tar.xz";
+> +    sha256 = "0h6kh8wy2b370y705pl2vp6vp18dkdsgdxh0243ji2v51kxbg157";
+> +  };
+> +
+> +  buildInputs = [ libxkbcommon libGL libX11 ];
+> +
+> +  nativeBuildInputs = [ pkgconfig meson ninja ];
 
-Looks  good to me, thank you!
-
-Reviewed-by: timokau <timokau@users.noreply.github.com>
+In new expressions, `pkg-config` should be used instead of the `pkgconfig` alias.
