@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.digestif:_0.8.0_=E2=86=92_0.9.0?=
-Date: Fri, 13 Nov 2020 10:20:30 +0000
-Message-ID: <103082.rc522857468@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2020 10:30:07 +0000
+Message-ID: <103082.rc522862583@nixpkgs.nixlore.dev>
 In-Reply-To: <103082.rc522854838@nixpkgs.nixlore.dev>
 References: <103082@nixpkgs.nixlore.dev> <103082.rc522854838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103082#discussion_r522857468
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103082#discussion_r522862583
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  doCheck = true;
 > +  checkInputs = [ alcotest ];
 
-Maybe the `digestif.opam` is out of date?
+Seems to be necessary for <https://github.com/mirage/digestif/blob/f97216b8f3a501c8f0197be338ce85145fb46443/test/test_runes.ml>. Seems like this test is invoked separately which we could (should?) do as well.
