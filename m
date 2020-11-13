@@ -1,12 +1,12 @@
 From: "arapov" <arapov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] uboot: init (firmwareOdroidC2/C4, ubootOdroidC4) Hardkernel's Odroid C4 and Odroid C2 board support, drop Armbian dependency
-Date: Fri, 13 Nov 2020 16:08:44 +0000
-Message-ID: <101454.rc523049231@nixpkgs.nixlore.dev>
-In-Reply-To: <101454.rc510993850@nixpkgs.nixlore.dev>
-References: <101454@nixpkgs.nixlore.dev> <101454.rc510993850@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2020 16:09:03 +0000
+Message-ID: <101454.rc523049414@nixpkgs.nixlore.dev>
+In-Reply-To: <101454.rc510994563@nixpkgs.nixlore.dev>
+References: <101454@nixpkgs.nixlore.dev> <101454.rc510994563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101454#discussion_r523049231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101454#discussion_r523049414
 X-GitHub-Login: arapov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
 > @@ -179,50 +181,113 @@ in {
 > [...]
-> +        --bl301 ${firmwareOdroidC2}/bl301.bin \
-> +        --bl31 ${firmwareOdroidC2}/bl31.bin \
-> +        --bl33 u-boot.bin \
 >          fip.bin
 > -      cat '${firmwareBlobs}/gxb/bl2.package' fip.bin > boot_new.bin
 > -      '${buildPackages.meson-tools}/bin/amlbootsig' boot_new.bin u-boot.img
 > -      dd if=u-boot.img of=u-boot.gxbb bs=512 skip=96
 > +      ${firmwareOdroidC2}/fip_create --dump fip.bin
+> +
+> +      cat ${firmwareOdroidC2}/bl2.package fip.bin > boot_new.bin
+> +      ${firmwareOdroidC2}/aml_encrypt_gxb --bootsig \
 
-reverted back to fiptool
+reverted back to amlbootsig
