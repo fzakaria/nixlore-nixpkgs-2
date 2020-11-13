@@ -1,52 +1,85 @@
-From: "(cdep)illabout" <cdep.illabout@gmail.com>
+From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/43] spago: get building again with ghc8102
-Date: Fri, 13 Nov 2020 21:09:10 +0000
-Message-ID: <103740.patch.12d12e5b1f71@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/43] haskellPackages.neuron: Fix dependencies
+Date: Fri, 13 Nov 2020 21:09:11 +0000
+Message-ID: <103740.patch.33d504be0e72@nixpkgs.nixlore.dev>
 In-Reply-To: <103740@nixpkgs.nixlore.dev>
 References: <103740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103740/commits/12d12e5b1f71ea6f9b0b68bc23ac0c54334e711a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103740/commits/33d504be0e72682d32d67a9aedb5b053e2dad892
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Sadly neuron itself remains broken. Fix for it is yet to come.
 ---
- .../haskell-modules/configuration-nix.nix     | 23 ++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ .../haskell-modules/configuration-common.nix  | 50 ++++++++++++++++++-
+ 1 file changed, 49 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index d1e7da50f5e1..b9fd1a6fcdf9 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -664,9 +664,26 @@ self: super: builtins.intersectAttrs super {
-     let
-       # Spago needs a small patch to work with the latest versions of rio.
-       # https://github.com/purescript/spago/pull/647
--      spagoWithPatches = appendPatch super.spago (pkgs.fetchpatch {
--        url = "https://github.com/purescript/spago/pull/647/commits/917ee541a966db74f0f5d11f2f86df0030c35dd7.patch";
--        sha256 = "1nspqgcjk6z90cl9zhard0rn2q979kplcqz72x8xv5mh57zabk0w";
-+      spagoWithPatches = overrideCabal (appendPatch super.spago (
-+        # Spago-0.17 needs a small patch to work with the latest version of dhall.
-+        # This can probably be removed with Spago-0.18.
-+        # https://github.com/purescript/spago/pull/695
-+        pkgs.fetchpatch {
-+          url = "https://github.com/purescript/spago/commit/6258ac601480e776c215c989cc5faae46d5ca9f7.patch";
-+          sha256 = "02zy4jf24qlqz9fkcs2rqg64ijd8smncmra8s5yp2mln4dmmii1k";
-+        }
-+      )) (old: {
-+        # The above patch contains a completely new spago.cabal file, but our
-+        # source tree from Hackage already contains a cabal file.  Delete the
-+        # local cabal file and just take the one from the patch.
-+        #
-+        # WARNING: The empty line above the `rm` needs to be kept.
-+        prePatch = old.prePatch or "" + ''
-+
-+          rm spago.cabal
-+        '';
-+        # The above patch also adds a dependency on the stringsearch package.
-+        libraryHaskellDepends = old.libraryHaskellDepends or [] ++ [ self.stringsearch ];
-       });
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 4571ac3dcc65..4c61356c88c6 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1239,7 +1239,22 @@ self: super: {
+   patch = doJailbreak super.patch;
  
-       # spago requires an older version of megaparsec, but it appears to work
+   # Tests disabled and broken override needed because of missing lib chrome-test-utils: https://github.com/reflex-frp/reflex-dom/issues/392
+-  reflex-dom-core = doDistribute (unmarkBroken (dontCheck super.reflex-dom-core));
++  reflex-dom-core = doDistribute (unmarkBroken (dontCheck (appendPatch super.reflex-dom-core (pkgs.fetchpatch {
++    url = https://github.com/reflex-frp/reflex-dom/commit/6aed7b7ebb70372778f1a29a724fcb4de815ba04.patch;
++    sha256 = "1g7lgwj7rpziilif2gian412iy05gqbzwx9w0m6ajq3clxs5zs7l";
++    stripLen = 2;
++    extraPrefix = "";
++    includes = ["reflex-dom-core.cabal" ];
++  }))));
++
++  # Tests disabled and broken override needed because of missing lib chrome-test-utils: https://github.com/reflex-frp/reflex-dom/issues/392
++  reflex-dom = appendPatch super.reflex-dom (pkgs.fetchpatch {
++    url = https://github.com/reflex-frp/reflex-dom/commit/6aed7b7ebb70372778f1a29a724fcb4de815ba04.patch;
++    sha256 = "1g7lgwj2rpziilif2gian412iy05gqbzwx9w0m6ajq3clxs5zs7l";
++    stripLen = 2;
++    extraPrefix = "";
++    includes = ["reflex-dom.cabal" ];
++  });
+ 
+   # add unreleased commit fixing version constraint as a patch
+   # Can be removed if https://github.com/lpeterse/haskell-utc/issues/8 is resolved
+@@ -1431,4 +1446,37 @@ self: super: {
+   # https://github.com/adnelson/semver-range/issues/15
+   semver-range = dontCheck super.semver-range;
+ 
++  dependent-sum-aeson-orphans = appendPatch super.dependent-sum-aeson-orphans (pkgs.fetchpatch {
++    # 2020-11-18: https://github.com/obsidiansystems/dependent-sum-aeson-orphans/pull/9
++    # Bump version bounds for ghc 8.10
++    url = https://github.com/obsidiansystems/dependent-sum-aeson-orphans/commit/e1f5898116222a1bc557d41f3395066f83736093.patch;
++    sha256 = "01fj29xdblxpz4drasaygf9875fipylpj8w164lb0cszd1vmqwnb";
++  });
++
++  # 2020-11-18: https://github.com/srid/rib/issues/169
++  # aeson bound out of sync
++  rib-core = doJailbreak super.rib-core;
++
++  # 2020-11-18: https://github.com/obsidiansystems/aeson-gadt-th/issues/25
++  # Testsuite is broken
++  aeson-gadt-th = dontCheck super.aeson-gadt-th;
++
++  # 2020-11-18: https://github.com/srid/neuron/issues/474
++  # base upper bound is incompatible with ghc 8.10
++  neuron = doJailbreak super.neuron;
++
++  reflex = appendPatches super.reflex [
++    # https://github.com/reflex-frp/reflex/pull/444
++    # Fixes for ghc 8.10
++    (pkgs.fetchpatch {
++      url = https://github.com/reflex-frp/reflex/commit/d230632427fc1b7031163567c97f20050610c122.patch;
++      sha256 = "0gafqqi6q16m5y4mrc2f7lhahmazvcbiadn2v84y9p3zvx2v26xy";
++    })
++    # https://github.com/reflex-frp/reflex/pull/444
++    # Bound bumps for ghc 8.10
++    (pkgs.fetchpatch {
++      url = https://patch-diff.githubusercontent.com/raw/reflex-frp/reflex/pull/448.patch;
++      sha256 = "0a8gcq9g8dyyafkvs54mi3fnisff20r0x0qzmhxcp9md61nkf7gq";
++    })
++  ];
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
