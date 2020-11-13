@@ -1,31 +1,33 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: Add cabal2nixOptions to developPackage
-Date: Fri, 13 Nov 2020 07:57:05 +0000
-Message-ID: <103660.c726585435@nixpkgs.nixlore.dev>
-In-Reply-To: <103660@nixpkgs.nixlore.dev>
-References: <103660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.gsconnect: 43 -> 44
+Date: Fri, 13 Nov 2020 08:03:34 +0000
+Message-ID: <103666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103660#issuecomment-726585435
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103666
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! And thank you for being so generous with your time merging all
-these!
+###### Motivation for this change
 
-On Fri, Nov 13, 2020, 2:49 PM Dennis Gosnell <notifications@github.com>
-wrote:
+Gnome 3.38 - https://github.com/NixOS/nixpkgs/issues/95248 .
 
-> Merged #103660 <https://github.com/NixOS/nixpkgs/pull/103660> into
-> haskell-updates.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/103660#event-3992064951>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAGRJXDFBSF45C5POSH6NCDSPTJHHANCNFSM4TUFHPHA>
-> .
->
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103666
+base-commit: 440c5808a18980909ca2eb349d4819d266967e49
