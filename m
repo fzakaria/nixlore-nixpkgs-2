@@ -1,17 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310: init at 3.10a1
-Date: Fri, 13 Nov 2020 00:01:23 +0000
-Message-ID: <100384.c726416547@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2020 00:04:06 +0000
+Message-ID: <100384.c726417425@nixpkgs.nixlore.dev>
 In-Reply-To: <100384@nixpkgs.nixlore.dev>
 References: <100384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100384#issuecomment-726416547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100384#issuecomment-726417425
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh.... nix-env.... 
-
-python310 isn't really meant to be used... and can't even install wheels atm due to upstream issues.
+also, I don't have mac hardware, so a darwin contributor will need to contribute a working darwin build. I can mark this as a linux only to avoid it failing to build. But now that ofborg doesn't build darwin builds, the only "feedback" is hydra. And even then that's a particularly slow iteration loop
