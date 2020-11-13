@@ -1,39 +1,37 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [20.09] go_1_14: 1.14.9 -> 1.14.12, go_1_15: 1.15.2 -> 1.15.5
-Date: Fri, 13 Nov 2020 16:14:03 +0000
-Message-ID: <103719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] go_1_14: 1.14.9 -> 1.14.10
+Date: Fri, 13 Nov 2020 16:14:04 +0000
+Message-ID: <103719.patch.2fe1ee5ba754@nixpkgs.nixlore.dev>
+In-Reply-To: <103719@nixpkgs.nixlore.dev>
+References: <103719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103719/commits/2fe1ee5ba754883e24b80e47eba2134a6fa72e00
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1692a8a584c6fd1f3755eeaff897d0c4916cbcd7)
-
-###### Motivation for this change
-
-Backports #103649
-
-Go 1.14.12 and 1.15.5 contain a fix for CVE-2020-28362.
-
-Backporting this is a prerequisite for updating vulnerable go packages, such as go-ethereum.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 4f282b19bdfbc110ccd3613731b58b834e96caf4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103719
-base-commit: 1532d7b9d334c9b20b15e45bfebe1869309ba064
+ pkgs/development/compilers/go/1.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.14.nix b/pkgs/development/compilers/go/1.14.nix
+index b467c998c3ed..e8541de7170e 100644
+--- a/pkgs/development/compilers/go/1.14.nix
++++ b/pkgs/development/compilers/go/1.14.nix
+@@ -31,11 +31,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "go";
+-  version = "1.14.9";
++  version = "1.14.10";
+ 
+   src = fetchurl {
+     url = "https://dl.google.com/go/go${version}.src.tar.gz";
+-    sha256 = "0m2581pi1iid39dd0k81r6zypasr8byc6d75nprapg09ri4ci1y6";
++    sha256 = "0rfnjl582cm5klv8c2qyyvn26807zn89m5mk282gkc7awfkrjxmk";
+   };
+ 
+   # perl is used for testing go vet
