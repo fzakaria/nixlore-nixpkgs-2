@@ -1,36 +1,43 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetty: 9.4.31.v20200723 -> 9.4.34.v20201102
-Date: Fri, 13 Nov 2020 18:11:30 +0000
-Message-ID: <103729.patch.d4da5f9d3daa@nixpkgs.nixlore.dev>
-In-Reply-To: <103729@nixpkgs.nixlore.dev>
-References: <103729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bluespec unstable-2020.02.09 -> unstable-2020.11.04
+Date: Fri, 13 Nov 2020 18:13:05 +0000
+Message-ID: <103730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103729/commits/d4da5f9d3daab3db3ae37287e35bb19223b0ecee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103730
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/jetty/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+#  Continue on with #84142 
+  - (thanks @flokli).
+  - a small patch to install the STP stub (upstream PR: https://github.com/B-Lang-org/bsc/pull/278)
+  - set LD_LIBRARY_PATH during build so that bsc finishes bootstrapping
+  - use nixpkgs yices.src instead of a subrepo
+  - match yices gmp-static idiom
 
-diff --git a/pkgs/servers/http/jetty/default.nix b/pkgs/servers/http/jetty/default.nix
-index 20370fd37c70..b8374d62ddfc 100644
---- a/pkgs/servers/http/jetty/default.nix
-+++ b/pkgs/servers/http/jetty/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jetty";
--  version = "9.4.31.v20200723";
-+  version = "9.4.34.v20201102";
-   src = fetchurl {
-     url = "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-distribution/${version}/jetty-distribution-${version}.tar.gz";
-     name = "jetty-distribution-${version}.tar.gz";
--    sha256 = "1j1dhlrlj7xnijp55c1hd9r47m6bq37vpjkaf8f9fg7q9m2z9x6x";
-+    sha256 = "0c5zsnzcg2bz6z1s6hdzwzn813cgs26h1hwjjfhh1msfzyig30ma";
-   };
- 
-   phases = [ "unpackPhase" "installPhase" ];
+I ran this through https://github.com/jcumming/bsc-testsuite, and the 13 failures appear to mostly be nixos-isms.
+
+I'm waiting on to see if upstream takes the patch, so I can drop it from this PR. 
+
+###### Motivation for this change
+
+Update bluespec to latest version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- [x] ran bsc-testsuite
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103730
+base-commit: f53113e56c346d0c83de32e9440129d17587f37f
