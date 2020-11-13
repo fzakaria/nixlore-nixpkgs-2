@@ -1,38 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curaengine: 4.7.1 -> 4.8
-Date: Fri, 13 Nov 2020 05:03:04 +0000
-Message-ID: <103657.patch.26ddc5c8823f@nixpkgs.nixlore.dev>
-In-Reply-To: <103657@nixpkgs.nixlore.dev>
-References: <103657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.09] brave: 1.15.76 -> 1.17.73
+Date: Fri, 13 Nov 2020 05:05:13 +0000
+Message-ID: <103658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103657/commits/26ddc5c8823fc2a86ea1484437b929e55e2a0268
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103658
+X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/curaengine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backported from: #103268
 
-diff --git a/pkgs/applications/misc/curaengine/default.nix b/pkgs/applications/misc/curaengine/default.nix
-index 5cc5db3115fb..9bd44a8183e1 100644
---- a/pkgs/applications/misc/curaengine/default.nix
-+++ b/pkgs/applications/misc/curaengine/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "curaengine";
--  version = "4.7.1";
-+  version = "4.8";
- 
-   src = fetchFromGitHub {
-     owner = "Ultimaker";
-     repo = "CuraEngine";
-     rev = version;
--    sha256 = "177fk6j4gn3ssi8j1qxj8p4486f7jkz328vc75agxnh7vhd4mwsm";
-+    sha256 = "083l327ry6hv3yaa1p8dx1hx7fm12b0lh5nlbshxjyym0vi15rw2";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+(cherry picked from commit 13e4f189a1db7d1d9090d5da60d0eec09f18fdbf)
+Reason: The browser must be kept up-to-date
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103658
+base-commit: 3090c65041104931adda7625d37fa874b2b5c124
