@@ -1,15 +1,15 @@
-From: "GovanifY" <GovanifY@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pcsx2: update deps needed by upstream
-Date: Fri, 13 Nov 2020 08:46:04 +0000
-Message-ID: <103461.c726621206@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2020 08:47:23 +0000
+Message-ID: <103461.c726623225@nixpkgs.nixlore.dev>
 In-Reply-To: <103461@nixpkgs.nixlore.dev>
 References: <103461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103461#issuecomment-726621206
-X-GitHub-Login: GovanifY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103461#issuecomment-726623225
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the guidance @hrdinka , this should now be good to go!
+Great, I will merge it when ofborg has finished!
