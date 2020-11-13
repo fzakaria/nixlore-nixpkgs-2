@@ -1,31 +1,46 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hetzner-kube: support for bash completion
-Date: Fri, 13 Nov 2020 07:54:00 +0000
-Message-ID: <103665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hetzner-kube: support for bash completion
+Date: Fri, 13 Nov 2020 07:54:01 +0000
+Message-ID: <103665.patch.a226183b32f0@nixpkgs.nixlore.dev>
+In-Reply-To: <103665@nixpkgs.nixlore.dev>
+References: <103665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103665/commits/a226183b32f03b5659d9dc77b5f1a7b2e0a138bc
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103665
-base-commit: 440c5808a18980909ca2eb349d4819d266967e49
+ .../networking/cluster/hetzner-kube/default.nix     | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/cluster/hetzner-kube/default.nix b/pkgs/applications/networking/cluster/hetzner-kube/default.nix
+index 7409d71fe8ff..d0afe6d2e436 100644
+--- a/pkgs/applications/networking/cluster/hetzner-kube/default.nix
++++ b/pkgs/applications/networking/cluster/hetzner-kube/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
+ 
+ buildGoModule rec {
+   pname = "hetzner-kube";
+@@ -20,6 +20,17 @@ buildGoModule rec {
+     -X github.com/xetys/hetzner-kube/cmd.version=${version}
+   '';
+ 
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  postInstall = ''
++    $out/bin/hetzner-kube completion bash > hetzner-kube
++    $out/bin/hetzner-kube completion zsh > _hetzner-kube
++    installShellCompletion --zsh _hetzner-kube
++    installShellCompletion --bash hetzner-kube
++  '';
++
+   meta = {
+     description = "A CLI tool for provisioning Kubernetes clusters on Hetzner Cloud";
+     homepage = "https://github.com/xetys/hetzner-kube";
