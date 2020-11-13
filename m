@@ -1,24 +1,23 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.logging-effect: fix dependency resolution
-Date: Fri, 13 Nov 2020 20:30:36 +0000
-Message-ID: <98205.rc523206812@nixpkgs.nixlore.dev>
-In-Reply-To: <98205.rc490877183@nixpkgs.nixlore.dev>
-References: <98205@nixpkgs.nixlore.dev> <98205.rc490877183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] haskellPackage.binary-search: unbreak
+Date: Fri, 13 Nov 2020 20:31:08 +0000
+Message-ID: <98196.rc523207020@nixpkgs.nixlore.dev>
+In-Reply-To: <98196.rc490733189@nixpkgs.nixlore.dev>
+References: <98196@nixpkgs.nixlore.dev> <98196.rc490733189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98205#discussion_r523206812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98196#discussion_r523207020
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1360,6 +1360,10 @@ self: super: {
->      extraPrefix = "";
->    });
->  
-> +  logging-effect = markUnbroken (super.logging-effect.override {
-> +    unliftio-core = super.unliftio-core_0_2_0_1;
-> +  });
+> @@ -235,7 +235,7 @@ self: super: {
+>    aws = dontCheck super.aws;                            # needs aws credentials
+>    aws-kinesis = dontCheck super.aws-kinesis;            # needs aws credentials for testing
+>    binary-protocol = dontCheck super.binary-protocol;    # http://hydra.cryp.to/build/499749/log/raw
+> -  binary-search = dontCheck super.binary-search;
+> +  binary-search = dontCheck (appendPatch super.binary-search ./patches/binary-search-1.0.0.3-ghc-8.8.patch);
 
-Will there be more updates to this pull request?
+Ping?
