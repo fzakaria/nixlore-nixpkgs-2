@@ -1,64 +1,27 @@
-From: "Christian Kampka" <christian@kampka.net>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdbm: Fix multiple definitions error when building with clang
-Date: Fri, 13 Nov 2020 18:32:44 +0000
-Message-ID: <103732.patch.868866537ddc@nixpkgs.nixlore.dev>
-In-Reply-To: <103732@nixpkgs.nixlore.dev>
-References: <103732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [20.09] backport of graalvm{8,11}-ce, babashka clj kondo
+Date: Fri, 13 Nov 2020 18:45:03 +0000
+Message-ID: <103598.rc523155470@nixpkgs.nixlore.dev>
+In-Reply-To: <103598.patch.74b5b0a382cd@nixpkgs.nixlore.dev>
+References: <103598@nixpkgs.nixlore.dev> <103598.patch.74b5b0a382cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103732/commits/868866537ddc1d8366ff7ff05407e61796093396
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103598#discussion_r523155470
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../0001-Remove-duplicate-assignments.patch   | 25 +++++++++++++++++++
- pkgs/development/libraries/gdbm/default.nix   |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/libraries/gdbm/0001-Remove-duplicate-assignments.patch
+> diff --git a/pkgs/development/compilers/graalvm/community-edition.nix b/pkgs/development/compilers/graalvm/community-edition.nix
+> @@ -0,0 +1,167 @@
+> [...]
+> +                         system "ln -s $2 $ENV{out}/$1";
+> +                       }' $out/META-INF/symlinks
+> +             perl -ne 'if (/^(.+) = ([r-])([w-])([x-])([r-])([w-])([x-])([r-])([w-])([x-])$/) {
+> +                         my $mode = ($2 eq 'r' ? 0400 : 0) + ($3 eq 'w' ? 0200 : 0) + ($4  eq 'x' ? 0100 : 0) +
+> +                                    ($5 eq 'r' ? 0040 : 0) + ($6 eq 'w' ? 0020 : 0) + ($7  eq 'x' ? 0010 : 0) +
+> +                                    ($8 eq 'r' ? 0004 : 0) + ($9 eq 'w' ? 0002 : 0) + ($10 eq 'x' ? 0001 : 0);
+> +                         chmod $mode, "$ENV{out}/$1";
+> +                       }' $out/META-INF/permissions
 
-diff --git a/pkgs/development/libraries/gdbm/0001-Remove-duplicate-assignments.patch b/pkgs/development/libraries/gdbm/0001-Remove-duplicate-assignments.patch
-new file mode 100644
-index 000000000000..7583deb81098
---- /dev/null
-+++ b/pkgs/development/libraries/gdbm/0001-Remove-duplicate-assignments.patch
-@@ -0,0 +1,25 @@
-+From 2c31a95d9e57a4308c5159c50e69b5c9178dee72 Mon Sep 17 00:00:00 2001
-+From: Christian Kampka <christian@kampka.net>
-+Date: Fri, 13 Nov 2020 16:52:12 +0100
-+Subject: [PATCH] Remove duplicate assignments
-+
-+---
-+ src/parseopt.c | 2 --
-+ 1 file changed, 2 deletions(-)
-+
-+diff --git a/src/parseopt.c b/src/parseopt.c
-+index 268e080..a4c8576 100644
-+--- a/src/parseopt.c
-++++ b/src/parseopt.c
-+@@ -255,8 +255,6 @@ print_option_descr (const char *descr, size_t lmargin, size_t rmargin)
-+ }
-+ 
-+ char *parseopt_program_name;
-+-char *parseopt_program_doc;
-+-char *parseopt_program_args;
-+ const char *program_bug_address = "<" PACKAGE_BUGREPORT ">";
-+ void (*parseopt_help_hook) (FILE *stream);
-+ 
-+-- 
-+2.25.4
-+
-diff --git a/pkgs/development/libraries/gdbm/default.nix b/pkgs/development/libraries/gdbm/default.nix
-index 6cee01e799e7..3d333e503b2e 100644
---- a/pkgs/development/libraries/gdbm/default.nix
-+++ b/pkgs/development/libraries/gdbm/default.nix
-@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
- 
-   doCheck = true; # not cross;
- 
-+  patches = [ ./0001-Remove-duplicate-assignments.patch ];
-+
-   # Linking static stubs on cygwin requires correct ordering.
-   # Consider upstreaming this.
- 
+This seems to be a very unnecessarily complicated way of unpacking a jar :smile: Its probably best to keep it in sync with master though.
