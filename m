@@ -1,15 +1,17 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "aditsachde" <aditsachde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photoprism: init at 2020-09-21
-Date: Thu, 12 Nov 2020 19:37:14 +0000
-Message-ID: <99016.c726296944@nixpkgs.nixlore.dev>
-In-Reply-To: <99016@nixpkgs.nixlore.dev>
-References: <99016@nixpkgs.nixlore.dev>
+Subject: Re: nixos/k3s: dns not working (reply from unexpected source)
+Date: Fri, 13 Nov 2020 07:09:44 +0000
+Message-ID: <98766.c726566838@nixpkgs.nixlore.dev>
+In-Reply-To: <98766@nixpkgs.nixlore.dev>
+References: <98766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99016#issuecomment-726296944
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98766#issuecomment-726566838
+X-GitHub-Login: aditsachde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir I've tried to adapt your derivation to use npmlock2nix, but failed (When I try to set `packageLockJson` to `src + "/frontend/package-lock.json"` I get `/nix/store/ib6rys6q6pybfll90pdm4z3gzh2bhm95-source/frontend/package-lock.json must a path`). Do you think you can find the time to upstream your version? Not sure, if I can be of any help, but if you think so, just ping me.
+I've been having some different issues with networking, where all requests are resulting in a socket error or i/o timeouts, seemingly across all pods, but for sure with coredns and ingress-nginx, both on k3s on unstable, as well as #101744, so I can't say whether or not the PR solves the kernel issues. 
+
+I've managed to have tons of networking issues with K3s on Ubuntu, as well as NixOS, with only K3OS working reliability. I'd love to get to the bottom of it, but I'm really not sure where to start debugging.
