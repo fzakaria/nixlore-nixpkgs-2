@@ -1,31 +1,22 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "akirak" <akirak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qvge: init at 0.6.1
-Date: Fri, 13 Nov 2020 00:52:28 +0000
-Message-ID: <103647.rc522536946@nixpkgs.nixlore.dev>
-In-Reply-To: <103647.patch.986d973ff42a@nixpkgs.nixlore.dev>
-References: <103647@nixpkgs.nixlore.dev> <103647.patch.986d973ff42a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuse-overlayfs: Propagate fuse3
+Date: Fri, 13 Nov 2020 00:53:44 +0000
+Message-ID: <103608.c726435302@nixpkgs.nixlore.dev>
+In-Reply-To: <103608@nixpkgs.nixlore.dev>
+References: <103608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103647#discussion_r522536946
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103608#issuecomment-726435302
+X-GitHub-Login: akirak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/qvge/default.nix b/pkgs/applications/graphics/qvge/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "ArsMasiuk";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "0j4ih03nl6iihhnxrfldkarg9hvxb62lpr58xspn417d3gj6xjll";
-> +  };
-> +
-> +  sourceRoot = "${src.name}/src";
+Both `buildInputs` and `propagateBuildInputs` seem to be necessary. Without `buildInputs`, it fails to build:
 
-```suggestion
-  prePatch = ''
-    cd src
-  '';
-```
+> checking for fuse3 >= 3.2.1... no
+configure: error: *** libfuse not found
+builder for '/nix/store/jbsn5kasbdj96kk8njcmbhpdh53bc1p2-fuse-overlayfs-1.2.0.drv' failed with exit code 1
+error: build of '/nix/store/jbsn5kasbdj96kk8njcmbhpdh53bc1p2-fuse-overlayfs-1.2.0.drv' failed
+
+I've changed the commit.
