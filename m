@@ -1,40 +1,33 @@
 From: "Jamie McClymont" <jamie@kwiius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vte: add tested vte-based terminals to passthru.tests
-Date: Fri, 13 Nov 2020 19:09:30 +0000
-Message-ID: <103733.patch.2708692778b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/terminal-emulators: fix test for st
+Date: Fri, 13 Nov 2020 19:09:31 +0000
+Message-ID: <103733.patch.c9e1475085ec@nixpkgs.nixlore.dev>
 In-Reply-To: <103733@nixpkgs.nixlore.dev>
 References: <103733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103733/commits/2708692778b13e4eeeb9335cd7eecd5f6b93ca15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103733/commits/c9e1475085ec722c4398f23482c4fed1e34cac62
 X-GitHub-Login: JJJollyjim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+some change in the last 24 hours altered the behaviour of st such that
+it now dies with a non-zero exit code when the shell exits, so kill is
+now necessary
 ---
- pkgs/development/libraries/vte/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ nixos/tests/terminal-emulators.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
-index eae934a4ebb1..aae30390ee41 100644
---- a/pkgs/development/libraries/vte/default.nix
-+++ b/pkgs/development/libraries/vte/default.nix
-@@ -22,6 +22,7 @@
- , icu
- , systemd
- , systemdSupport ? stdenv.hostPlatform.isLinux
-+, nixosTests
- }:
+diff --git a/nixos/tests/terminal-emulators.nix b/nixos/tests/terminal-emulators.nix
+index a762b7b68db5..60161b80b965 100644
+--- a/nixos/tests/terminal-emulators.nix
++++ b/nixos/tests/terminal-emulators.nix
+@@ -77,6 +77,7 @@ let tests = {
+       sakura.pkg = p: p.sakura;
  
- stdenv.mkDerivation rec {
-@@ -91,6 +92,9 @@ stdenv.mkDerivation rec {
-       packageName = pname;
-       versionPolicy = "odd-unstable";
-     };
-+    tests = {
-+      inherit (nixosTests.terminal-emulators) gnome-terminal lxterminal mlterm roxterm sakura stupidterm terminator termite xfce4-terminal;
-+    };
-   };
+       st.pkg = p: p.st;
++      st.kill = true;
  
-   meta = with lib; {
+       stupidterm.pkg = p: p.stupidterm;
+       stupidterm.cmd = "stupidterm -- $command";
