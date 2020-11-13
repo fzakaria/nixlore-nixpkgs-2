@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exodus: 20.10.23 -> 20.11.10
-Date: Fri, 13 Nov 2020 05:27:13 +0000
-Message-ID: <103659.patch.c05095f0af00@nixpkgs.nixlore.dev>
-In-Reply-To: <103659@nixpkgs.nixlore.dev>
-References: <103659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell: Add cabal2nixOptions to developPackage
+Date: Fri, 13 Nov 2020 05:41:38 +0000
+Message-ID: <103660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103659/commits/c05095f0af0061b637b9b18b276bc3ed023b6680
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103660
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/exodus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/blockchains/exodus/default.nix b/pkgs/applications/blockchains/exodus/default.nix
-index c48cd7bb49c7..5630cb20d4de 100644
---- a/pkgs/applications/blockchains/exodus/default.nix
-+++ b/pkgs/applications/blockchains/exodus/default.nix
-@@ -4,11 +4,11 @@ cups, vivaldi-ffmpeg-codecs, libpulseaudio, at-spi2-core }:
- 
- stdenv.mkDerivation rec {
-   pname = "exodus";
--  version = "20.10.23";
-+  version = "20.11.10";
- 
-   src = fetchurl {
-     url = "https://downloads.exodus.io/releases/${pname}-linux-x64-${version}.zip";
--    sha256 = "083hcxljqg36ilpy6xa4j455ngpc775qgam0dbj26kg7sh33dz2c";
-+    sha256 = "1a7qrh5mdkqpz5cpk5jdq0s2cfrvn7ja76r5cmhs70ba1xnzd8rq";
-   };
- 
-   sourceRoot = ".";
+Currently it's quite cumbersome to set these options with developPackages (have to override `callCabal2xnix`)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103660
+base-commit: 57c9485e7bfb5389cbdd136592e4fac933c292c2
