@@ -1,61 +1,74 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libwpe: init at 1.7.1
-Date: Fri, 13 Nov 2020 17:51:23 +0000
-Message-ID: <103728.patch.eead181011f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libwpe-fdo: init at 1.7.1
+Date: Fri, 13 Nov 2020 17:51:24 +0000
+Message-ID: <103728.patch.73a958cfccca@nixpkgs.nixlore.dev>
 In-Reply-To: <103728@nixpkgs.nixlore.dev>
 References: <103728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103728/commits/eead181011f98f185d7dc0285ab12615f0faf2cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103728/commits/73a958cfccca0eaf47e641b9f59cd8854a5e81cf
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libwpe/default.nix | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/libraries/libwpe/default.nix
+ pkgs/development/libraries/libwpe/fdo.nix | 51 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/libraries/libwpe/fdo.nix
 
-diff --git a/pkgs/development/libraries/libwpe/default.nix b/pkgs/development/libraries/libwpe/default.nix
+diff --git a/pkgs/development/libraries/libwpe/fdo.nix b/pkgs/development/libraries/libwpe/fdo.nix
 new file mode 100644
-index 000000000000..9a2e8d5d3fc9
+index 000000000000..c42e30abad1e
 --- /dev/null
-+++ b/pkgs/development/libraries/libwpe/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/libraries/libwpe/fdo.nix
+@@ -0,0 +1,51 @@
 +{ stdenv
 +, fetchurl
 +, meson
 +, pkg-config
++, ninja
++, wayland
++, epoxy
++, glib
++, libwpe
 +, libxkbcommon
 +, libGL
-+, ninja
 +, libX11 }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libwpe";
++  pname = "wpebackend-fdo";
 +  version = "1.7.1";
 +
 +  src = fetchurl {
 +    url = "https://wpewebkit.org/releases/${pname}-${version}.tar.xz";
-+    sha256 = "0h6kh8wy2b370y705pl2vp6vp18dkdsgdxh0243ji2v51kxbg157";
++    sha256 = "1xf6akagvpyh0nyxkfijrx5avp6ravnivy28dhk64dsfx9rhm64v";
 +  };
 +
-+  nativeBuildInputs = [
++  depsBuildBuild = [
 +    pkg-config
++  ];
++
++  nativeBuildInputs = [
++    pkgconfig
 +    meson
 +    ninja
++    wayland
 +  ];
 +
 +  buildInputs = [
++    wayland
++    epoxy
++    glib
++    libwpe
 +    libxkbcommon
 +    libGL
 +    libX11
 +  ];
 +
 +  meta = with stdenv.lib; {
-+    description = "General-purpose library for WPE WebKit";
++    description = "Freedesktop.org backend for WPE WebKit";
 +    license = licenses.bsd2;
 +    homepage = "https://wpewebkit.org";
 +    maintainers = with maintainers; [ matthewbauer ];
@@ -63,14 +76,14 @@ index 000000000000..9a2e8d5d3fc9
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3667a63a03e6..a59a1b8bd500 100644
+index a59a1b8bd500..cdca6c88c5df 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14606,6 +14606,8 @@ in
+@@ -14608,6 +14608,8 @@ in
  
-   libixp_hg = callPackage ../development/libraries/libixp-hg { };
+   libwpe = callPackage ../development/libraries/libwpe { };
  
-+  libwpe = callPackage ../development/libraries/libwpe { };
++  libwpe-fdo = callPackage ../development/libraries/libwpe/fdo.nix { };
 +
    libyaml = callPackage ../development/libraries/libyaml { };
  
