@@ -1,8 +1,8 @@
 From: "caugner" <caugner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nextcloud-client 3.0.3 crashes
-Date: Fri, 13 Nov 2020 17:24:57 +0000
-Message-ID: <103680.closed.1605288297@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2020 17:25:02 +0000
+Message-ID: <103680.reopened.1605288302@nixpkgs.nixlore.dev>
 In-Reply-To: <103680@nixpkgs.nixlore.dev>
 References: <103680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
