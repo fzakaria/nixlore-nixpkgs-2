@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.bcc: 0.16.0 -> 0.17.0
-Date: Fri, 13 Nov 2020 07:37:13 +0000
-Message-ID: <103006.merged.1605253033@nixpkgs.nixlore.dev>
-In-Reply-To: <103006@nixpkgs.nixlore.dev>
-References: <103006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/57] treewide: Qt5.X -> Qt5.15 (when possible)
+Date: Fri, 13 Nov 2020 08:04:31 +0000
+Message-ID: <102840.c726590308@nixpkgs.nixlore.dev>
+In-Reply-To: <102840@nixpkgs.nixlore.dev>
+References: <102840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103006
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102840#issuecomment-726590308
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 440c5808a18980909ca2eb349d4819d266967e49.
+I won't mind keep adding packages here, until we get @ttuegel's approval. Perhaps even qtwebkit could be fixed here, and more qt5.14 pins could be dropped.
