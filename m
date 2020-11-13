@@ -1,36 +1,36 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] go_1_15: 1.15.4 -> 1.15.5
-Date: Thu, 12 Nov 2020 23:35:22 +0000
-Message-ID: <103649.patch.8bb7469549f7@nixpkgs.nixlore.dev>
-In-Reply-To: <103649@nixpkgs.nixlore.dev>
-References: <103649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] sc-controller: unbreak by restoring pygobject3 for python2
+Date: Fri, 13 Nov 2020 00:17:54 +0000
+Message-ID: <103650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103649/commits/8bb7469549f785fc152855f87e161aec1a17b739
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103650
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.15.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/go/1.15.nix b/pkgs/development/compilers/go/1.15.nix
-index 61531fb62b15..5dd55dee95a2 100644
---- a/pkgs/development/compilers/go/1.15.nix
-+++ b/pkgs/development/compilers/go/1.15.nix
-@@ -36,11 +36,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "go";
--  version = "1.15.4";
-+  version = "1.15.5";
- 
-   src = fetchurl {
-     url = "https://dl.google.com/go/go${version}.src.tar.gz";
--    sha256 = "0rr3gp99bmdzg381x5fdwa15brllihn57175l0c82sqqljlscg86";
-+    sha256 = "1wc43h3pmi92r6ypmh58vq13vm44rl1di09assz3xdwlry86n1y1";
-   };
- 
-   # perl is used for testing go vet
+Unbreak sc-controller.
+
+Upstream issue re. python3: https://github.com/kozec/sc-controller/issues/498.
+pygobject maintainers recommend keeping 3.36 for python2: https://github.com/GNOME/pygobject/blob/3.38.0/NEWS#L7
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103650
+base-commit: 30526f59a11838a45af8031c90ebf818aa74225e
