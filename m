@@ -1,19 +1,21 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "yurkobb" <yurkobb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librdf_raptor2: add patch for CVE-2017-18926
-Date: Fri, 13 Nov 2020 14:08:13 +0000
-Message-ID: <103134.c726784190@nixpkgs.nixlore.dev>
-In-Reply-To: <103134@nixpkgs.nixlore.dev>
-References: <103134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: rewrite using fhs-user-env approach
+Date: Fri, 13 Nov 2020 14:13:45 +0000
+Message-ID: <103156.c726787068@nixpkgs.nixlore.dev>
+In-Reply-To: <103156@nixpkgs.nixlore.dev>
+References: <103156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103134#issuecomment-726784190
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103156#issuecomment-726787068
+X-GitHub-Login: yurkobb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports:
-`20.09`: a62679c2476d0cb2cd7ec5f2b20caea12f53437c
-`20.03`: 51105e33db6efa6dbe3dd7b25ecfa02aefe391f5
+> > Hm, what if we had both options available to the users? Can we have this package as well, perhaps under `tor-browser-bundle-bin-mutable` name?
+> > I imagine there might be some people who would like to have a mutable Tor Browser installation (i.e. as close to the original Tor Browser). One use case is being able to update immediately via Tor Browser itself.
+> 
+> Agreed. With #103570 merged, I will close this pr and open a new one for a mutable variant of the tor browser bundle.
+> @yurkobb would you like to help maintain it, if it gets merged?
 
-I also [asked the author](https://github.com/dajobe/raptor/commit/590681e546cd9aa18d57dc2ea1858cb734a3863f#commitcomment-44152002) to link the patch on the CVE page.
+If I can be useful, yes, although my knowledge of the internals of firefox's profiles is near zero. But I can do simple updates I guess.
