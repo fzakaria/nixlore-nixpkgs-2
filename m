@@ -1,23 +1,23 @@
-From: "scalavision" <scalavision@users.noreply.github.com>
+From: "qrevel" <qrevel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mill: removing MILL_VERSION variable
-Date: Fri, 13 Nov 2020 20:40:22 +0000
-Message-ID: <103736.c727019560@nixpkgs.nixlore.dev>
-In-Reply-To: <103736@nixpkgs.nixlore.dev>
-References: <103736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: fix completion
+Date: Fri, 13 Nov 2020 20:50:09 +0000
+Message-ID: <103718.rc523222325@nixpkgs.nixlore.dev>
+In-Reply-To: <103718.rc523192975@nixpkgs.nixlore.dev>
+References: <103718@nixpkgs.nixlore.dev> <103718.rc523192975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103736#issuecomment-727019560
-X-GitHub-Login: scalavision
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103718#discussion_r523222325
+X-GitHub-Login: qrevel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the feedback, I didn't know about that setting :-)
+> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
+> @@ -67,6 +67,8 @@ with py.pkgs; buildPythonApplication rec {
+>    ];
+>  
+>    postInstall = ''
+> +    mkdir -p $out/autocomplete/data
+> +    python3 scripts/gen-ac-index --index-location $out/autocomplete/data/ac.index
 
-There is a variable setting the default version, here in the mill launcher script:
-
-https://github.com/lihaoyi/mill/blob/master/mill#L6
-
-Isn't it cleaner to let the tool handle this, and let the user override it if necessary? I have no strong opinions about this though. Is there any advantage to let nix handle this? Will it be more reproducible / reliable?
-
-The reason I removed it, was because a user wanted to be able to handle this himself. I agree with that, and adding this was probably a mistake on my part.
+Thanks for the review, let me know if the new changes are ok for you.
