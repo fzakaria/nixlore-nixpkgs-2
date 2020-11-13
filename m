@@ -1,32 +1,68 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jstest-gtk: init at master
-Date: Fri, 13 Nov 2020 11:45:57 +0000
-Message-ID: <103687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jstest-gtk: init at master
+Date: Fri, 13 Nov 2020 11:45:58 +0000
+Message-ID: <103687.patch.307d94e0e03c@nixpkgs.nixlore.dev>
+In-Reply-To: <103687@nixpkgs.nixlore.dev>
+References: <103687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103687/commits/307d94e0e03ccc54cf304429be1743a564d05b87
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I contributed to a joystick firmware and wanted to test the new joystick. This tool allows easy calibration, which is sweet!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103687
-base-commit: 5464a2355a08bfe7d841ea2f8a625761cda608b8
+ pkgs/tools/misc/jstest-gtk/default.nix | 29 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/misc/jstest-gtk/default.nix
+
+diff --git a/pkgs/tools/misc/jstest-gtk/default.nix b/pkgs/tools/misc/jstest-gtk/default.nix
+new file mode 100644
+index 000000000000..6824753c73ce
+--- /dev/null
++++ b/pkgs/tools/misc/jstest-gtk/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, lib, fetchFromGitLab, cmake, pkg-config, gtkmm3, libsigcxx, xorg }:
++
++stdenv.mkDerivation rec {
++  pname = "jstest-gtk";
++  version = "2018-07-10";
++
++  src = fetchFromGitLab {
++    owner = pname;
++    repo = pname;
++    rev = "62f6e2d7d44620e503149510c428df9e004c9f3b";
++    sha256 = "0icbbhrj5aqljhiavdy3hic60vp0zzfzyg0d6vpjaqkbzd5pv9d8";
++  };
++
++  nativeBuildInputs = [ cmake pkg-config ];
++  buildInputs = [ gtkmm3 libsigcxx xorg.libX11 ];
++
++  meta = with lib; {
++    description = "A simple joystick tester based on Gtk+";
++    longDescription = ''
++      It provides you with a list of attached joysticks, a way to display which
++      buttons and axis are pressed, a way to remap axis and buttons and a way
++      to calibrate your joystick.
++    '';
++    homepage = "https://jstest-gtk.gitlab.io/";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ wucke13 ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bd6d5e94e1ae..49a22d59efad 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28704,6 +28704,8 @@ in
+   libjack2 = jack2.override { prefix = "lib"; };
+   jack2Full = jack2; # TODO: move to aliases.nix
+ 
++  jstest-gtk = callPackage ../tools/misc/jstest-gtk { };
++
+   keynav = callPackage ../tools/X11/keynav { };
+ 
+   kmon = callPackage ../tools/system/kmon { };
