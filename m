@@ -1,55 +1,36 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] open-policy-agent: move to buildGoModule
-Date: Fri, 13 Nov 2020 21:11:34 +0000
-Message-ID: <103741.patch.55be94fd2849@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] open-policy-agent: add a longDescription
+Date: Fri, 13 Nov 2020 21:11:35 +0000
+Message-ID: <103741.patch.4c4742cb583f@nixpkgs.nixlore.dev>
 In-Reply-To: <103741@nixpkgs.nixlore.dev>
 References: <103741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103741/commits/55be94fd284917dd7465f246c15e9dc4f3395f3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103741/commits/4c4742cb583fcb98b582c1c1159bc98b30214486
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move from buildGoPackage to buildGoModule since opa is a go module.
+Added a long description of OPA
 ---
- .../tools/open-policy-agent/default.nix           | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/development/tools/open-policy-agent/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/tools/open-policy-agent/default.nix b/pkgs/development/tools/open-policy-agent/default.nix
-index d6dbbcc493db..7be36021b42a 100644
+index 7be36021b42a..8706a308011a 100644
 --- a/pkgs/development/tools/open-policy-agent/default.nix
 +++ b/pkgs/development/tools/open-policy-agent/default.nix
-@@ -1,10 +1,9 @@
--{ lib, buildGoPackage, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub }:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "open-policy-agent";
-   version = "0.24.0";
- 
--  goPackagePath = "github.com/open-policy-agent/opa";
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "opa";
-@@ -12,12 +11,14 @@ buildGoPackage rec {
-     sha256 = "0fv2rq8a01hapcpgfqp71v113iyyzs5w1sam14h9clyr1vqrbcf2";
-   };
- 
-+  vendorSha256 = null;
-+
-   subPackages = [ "." ];
- 
--  buildFlagsArray = ''
--    -ldflags=
--      -X ${goPackagePath}/version.Version=${version}
--  '';
-+  buildFlagsArray = [
-+    "-ldflags="
-+    "-X github.com/open-policy-agent/opa/version.Version=${version}"
-+  ];
+@@ -22,6 +22,12 @@ buildGoModule rec {
  
    meta = with lib; {
      description = "General-purpose policy engine";
++    longDescription = ''
++      The Open Policy Agent (OPA, pronounced "oh-pa") is an open source, general-purpose policy engine that unifies
++      policy enforcement across the stack. OPA provides a high-level declarative language that let’s you specify policy
++      as code and simple APIs to offload policy decision-making from your software. You can use OPA to enforce policies
++      in microservices, Kubernetes, CI/CD pipelines, API gateways, and more.
++    '';
+     homepage = "https://www.openpolicyagent.org";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ lewo ];
