@@ -1,15 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: Add cabal2nixOptions to developPackage
-Date: Fri, 13 Nov 2020 06:49:10 +0000
-Message-ID: <103660.merged.1605250150@nixpkgs.nixlore.dev>
-In-Reply-To: <103660@nixpkgs.nixlore.dev>
-References: <103660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qvge: init at 0.6.1
+Date: Fri, 13 Nov 2020 07:13:02 +0000
+Message-ID: <103647.rc522713269@nixpkgs.nixlore.dev>
+In-Reply-To: <103647.rc522536946@nixpkgs.nixlore.dev>
+References: <103647@nixpkgs.nixlore.dev> <103647.rc522536946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103660
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103647#discussion_r522713269
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as d3edc3a53ee646bb225b74d5d99bd7a2df33903d.
+> diff --git a/pkgs/applications/graphics/qvge/default.nix b/pkgs/applications/graphics/qvge/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "ArsMasiuk";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0j4ih03nl6iihhnxrfldkarg9hvxb62lpr58xspn417d3gj6xjll";
+> +  };
+> +
+> +  sourceRoot = "${src.name}/src";
+
+Why "cd src" is better here?
