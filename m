@@ -1,23 +1,15 @@
-From: "qrevel" <qrevel@users.noreply.github.com>
+From: "caugner" <caugner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: fix completion
-Date: Fri, 13 Nov 2020 20:50:09 +0000
-Message-ID: <103718.rc523222325@nixpkgs.nixlore.dev>
-In-Reply-To: <103718.rc523192975@nixpkgs.nixlore.dev>
-References: <103718@nixpkgs.nixlore.dev> <103718.rc523192975@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-client 3.0.3 crashes
+Date: Fri, 13 Nov 2020 20:50:46 +0000
+Message-ID: <103680.c727023909@nixpkgs.nixlore.dev>
+In-Reply-To: <103680@nixpkgs.nixlore.dev>
+References: <103680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103718#discussion_r523222325
-X-GitHub-Login: qrevel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103680#issuecomment-727023909
+X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-> @@ -67,6 +67,8 @@ with py.pkgs; buildPythonApplication rec {
->    ];
->  
->    postInstall = ''
-> +    mkdir -p $out/autocomplete/data
-> +    python3 scripts/gen-ac-index --index-location $out/autocomplete/data/ac.index
-
-Thanks for the review, let me know if the new changes are ok for you.
+Now I arrived at the same point as @bachp in https://github.com/NixOS/nixpkgs/issues/103680#issuecomment-726875811 where the crash is suddenly no longer reproducible.
