@@ -1,15 +1,15 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/57] treewide: Qt5.X -> Qt5.15 (when possible)
-Date: Fri, 13 Nov 2020 09:23:24 +0000
-Message-ID: <102840.c726651270@nixpkgs.nixlore.dev>
-In-Reply-To: <102840@nixpkgs.nixlore.dev>
-References: <102840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.mirage: init at 3.9.0
+Date: Fri, 13 Nov 2020 09:54:28 +0000
+Message-ID: <103040.c726666684@nixpkgs.nixlore.dev>
+In-Reply-To: <103040@nixpkgs.nixlore.dev>
+References: <103040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102840#issuecomment-726651270
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103040#issuecomment-726666684
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to complete this PR, I am working on other packages atm
+Might be a good idea to wrap `bin/mirage` to add some runtime dependencies to `PATH` like `dune`.
