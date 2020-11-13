@@ -1,24 +1,15 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: keycloak-10.0.2: 1 advisory [7.5]
-Date: Thu, 12 Nov 2020 03:59:10 +0000
-Message-ID: <99794.c725814673@nixpkgs.nixlore.dev>
-In-Reply-To: <99794@nixpkgs.nixlore.dev>
-References: <99794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] python3Packages.qiskit: 0.20.0 -> 0.23.1, update dependencies & subpackages
+Date: Fri, 13 Nov 2020 01:29:24 +0000
+Message-ID: <100007.c726448492@nixpkgs.nixlore.dev>
+In-Reply-To: <100007@nixpkgs.nixlore.dev>
+References: <100007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99794#issuecomment-725814673
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100007#issuecomment-726448492
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requires upgrade to the 11.0.x series.
-
-Dear @ngerstle 
-
-Could you take a look at this issue and help make a determination as to whether we can safely upgrade to the 11.0.x series without any breaking changes to stable.
-
-Thanks,
-
-
-Red
+@jonringer I built all of these packages locally, so it should be good for review. This can also test for #102724, the only thing missing before merge is removing the ``testing: timeout long tests`` commit (maybe, unless you'd prefer to have it in there for regular builds, but that could be flaky depending on server load) pending your review.
