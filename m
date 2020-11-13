@@ -1,47 +1,33 @@
-From: "Christian Kampka" <christian@kampka.net>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3: Fix clang / llvm build with optimizations
-Date: Fri, 13 Nov 2020 15:23:57 +0000
-Message-ID: <103715.patch.19689a7faddd@nixpkgs.nixlore.dev>
-In-Reply-To: <103715@nixpkgs.nixlore.dev>
-References: <103715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pastebinit: fix basic usage
+Date: Fri, 13 Nov 2020 15:29:56 +0000
+Message-ID: <103716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103715/commits/19689a7faddd96b3e48afc3d6bc38e6386691095
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103716
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/python/cpython/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 7a2a79b8cfed..25190c0ac088 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -64,9 +64,6 @@ assert bluezSupport -> bluez != null;
- 
- assert mimetypesSupport -> mime-types != null;
- 
--assert lib.assertMsg (enableOptimizations -> (!stdenv.cc.isClang))
--  "Optimizations with clang are not supported. configure: error: llvm-profdata is required for a --enable-optimizations build but could not be found.";
--
- assert lib.assertMsg (reproducibleBuild -> stripBytecode)
-   "Deterministic builds require stripping bytecode.";
- 
-@@ -109,11 +106,14 @@ let
-     autoconf-archive # needed for AX_CHECK_COMPILE_FLAG
-   ] ++ [
-     nukeReferences
-+    buildPackages.which
-   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-     buildPackages.stdenv.cc
-     pythonForBuild
-   ] ++ optionals (stdenv.cc.isClang && enableLTO) [
-     stdenv.cc.cc.libllvm.out
-+  ] ++ optionals (stdenv.cc.isClang && enableOptimizations) [
-+    stdenv.cc.cc.libllvm
-   ];
- 
-   buildInputs = filter (p: p != null) ([
+I like piping things from the commandline to a URL for sharing online
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103716
+base-commit: eb64d1518f08dc580780dcf179306606727548cd
