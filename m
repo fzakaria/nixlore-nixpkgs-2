@@ -1,37 +1,33 @@
-From: "Scott Worley" <scottworley@scottworley.com>
+From: "jsravn" <jsravn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lcms: Fix fetch URL
-Date: Fri, 13 Nov 2020 09:32:47 +0000
-Message-ID: <103674.patch.25334ec80362@nixpkgs.nixlore.dev>
-In-Reply-To: <103674@nixpkgs.nixlore.dev>
-References: <103674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-3.pomodoro: 0.17.0 -> 0.18.0
+Date: Fri, 13 Nov 2020 09:39:37 +0000
+Message-ID: <103675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103674/commits/25334ec8036247caee5713d988aac49758863be0
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103675
+X-GitHub-Login: jsravn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lcms/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/lcms/default.nix b/pkgs/development/libraries/lcms/default.nix
-index 01ec659a95b6..8fe2484facaf 100644
---- a/pkgs/development/libraries/lcms/default.nix
-+++ b/pkgs/development/libraries/lcms/default.nix
-@@ -1,10 +1,11 @@
- {stdenv, fetchurl}:
- 
--stdenv.mkDerivation {
--  name = "lcms-1.19";
-+stdenv.mkDerivation rec {
-+  pname = "lcms";
-+  version = "1.19";
- 
-   src = fetchurl {
--    url = "http://www.littlecms.com/lcms-1.19.tar.gz";
-+    url = "mirror://sourceforge/lcms/${pname}-${version}.tar.gz";
-     sha256 = "1abkf8iphwyfs3z305z3qczm3z1i9idc1lz4gvfg92jnkz5k5bl0";
-   };
- 
+Needed for the extension to work with the current Gnome 3 version in master.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103675
+base-commit: 8769c817f4f0af85f0ee1f166872ba7db9b2ed55
