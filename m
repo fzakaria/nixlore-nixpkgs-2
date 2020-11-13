@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libconfuse: 3.2.2 -> 3.3
-Date: Thu, 12 Nov 2020 11:22:48 +0000
-Message-ID: <91619.c726017331@nixpkgs.nixlore.dev>
-In-Reply-To: <91619@nixpkgs.nixlore.dev>
-References: <91619@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.opencv4 missing the UMat type
+Date: Fri, 13 Nov 2020 17:47:35 +0000
+Message-ID: <91791.c726913345@nixpkgs.nixlore.dev>
+In-Reply-To: <91791@nixpkgs.nixlore.dev>
+References: <91791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91619#issuecomment-726017331
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91791#issuecomment-726913345
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nvd.nist.gov/vuln/detail/CVE-2018-19760
+UMat is still missing even if OpenCV is compiled with -DWITH_OPENCL=OFF, so is that the problem?
