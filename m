@@ -1,32 +1,16 @@
-From: "scalavision" <scalavision@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mill: removing MILL_VERSION variable
-Date: Fri, 13 Nov 2020 20:04:02 +0000
-Message-ID: <103736.patch.e4bf36579df3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mill: removing MILL_VERSION variable
+Date: Fri, 13 Nov 2020 20:06:19 +0000
+Message-ID: <103736.c727005509@nixpkgs.nixlore.dev>
 In-Reply-To: <103736@nixpkgs.nixlore.dev>
 References: <103736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103736/commits/e4bf36579df375a59118c202514ec02b017f132b
-X-GitHub-Login: scalavision
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103736#issuecomment-727005509
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/mill/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/build-managers/mill/default.nix b/pkgs/development/tools/build-managers/mill/default.nix
-index 3fc893fd07cf..384385356d04 100644
---- a/pkgs/development/tools/build-managers/mill/default.nix
-+++ b/pkgs/development/tools/build-managers/mill/default.nix
-@@ -21,8 +21,7 @@ stdenv.mkDerivation rec {
-     # can't use wrapProgram because it sets --argv0
-     makeWrapper "$out/bin/.mill-wrapped" "$out/bin/mill" \
-       --prefix PATH : "${jre}/bin" \
--      --set JAVA_HOME "${jre}" \
--      --set MILL_VERSION "${version}"
-+      --set JAVA_HOME "${jre}"
-     runHook postInstall
-   '';
- 
+Do you think you should use `--set-default` instead?
+https://github.com/NixOS/nixpkgs/blob/6e9b71f0e197a8e15a7b70eab6060147fa4ecaca/pkgs/build-support/setup-hooks/make-wrapper.sh#L18-L19
