@@ -1,67 +1,43 @@
-From: "jmorag" <jmorag@users.noreply.github.com>
+From: "DerGuteMoritz" <DerGuteMoritz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Rework androidenv package list generation
-Date: Fri, 13 Nov 2020 14:32:50 +0000
-Message-ID: <89775.c726797272@nixpkgs.nixlore.dev>
+Date: Fri, 13 Nov 2020 14:34:13 +0000
+Message-ID: <89775.c726798100@nixpkgs.nixlore.dev>
 In-Reply-To: <89775@nixpkgs.nixlore.dev>
 References: <89775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89775#issuecomment-726797272
-X-GitHub-Login: jmorag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89775#issuecomment-726798100
+X-GitHub-Login: DerGuteMoritz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @jmorag Try the latest commit. I found a bug in the generator script that was messing up the emulator repo JSON, and compose-android-packages.nix hadn't been updated with the latest available version. With the latest changes, your shell.nix works.
+FWIW, this latest version broke the `cmake` build. For some reason, `autoPatchelfHook` is unable to find the `ncurses` libraries anymore now:
 
-Thanks, that seems to have made some progress. I think there's a similar problem with systemImageTypes and platformVersions now. The update shell.nix
-```nix
-let
-  nixpkgs = (import <nixpkgs> { }).fetchFromGitHub {
-    name = "numinit-android-pr-rebase";
-    owner = "numinit";
-    repo = "nixpkgs";
-    rev = "10d320878793f52a84d6cab98066b961f4760e28";
-    sha256 = "0d4n6yfb5fg82rmrnl9r43h9msy8rjpmk9din246szl73qbl4xyn";
-  };
-in with import nixpkgs { config.android_sdk.accept_license = true; };
-let
-  androidComposition = androidenv.composeAndroidPackages {
-    toolsVersion = "26.1.1";
-    includeEmulator = true;
-    includeSources = false;
-    includeSystemImages = true;
-    systemImageTypes = [ "default" ];
-    abiVersions = [ "x86_64" ];
-    includeNDK = true;
-    platformVersions = [ "28" ];
-    ndkVersion = "21.3.6528147";
-    useGoogleAPIs = true;
-    useGoogleTVAddOns = false;
-    includeExtras = [ "extras;google;gcm" ];
-  };
-in
-pkgs.mkShell {
-  buildInputs = with pkgs; [
-    glibc_multi
-    androidComposition.androidsdk
-    openssl
-  ];
-  ANDROID_HOME = "${androidComposition.androidsdk}/libexec/android-sdk";
-  GRADLE_OPTS =
-    "-Dorg.gradle.project.android.aapt2FromMavenOverride=$ANDROID_HOME/build-tools/28.0.3/aapt2";
-}
 ```
-now fails with
+searching for dependencies of /nix/store/60790ji32rd5w774rypv6g30qy9k2s48-cmake-3.18.1/libexec/android-sdk/cmake/3.18.1/bin/ccmake
+  libncurses.so.5 -> not found!
+  libtinfo.so.5 -> not found!
 ```
-error: while evaluating the attribute 'ANDROID_HOME' of the derivation 'nix-shell' at /nix/store/ppkiazgvf15d92hhhnb6l3z6drii51qa-numinit-android-pr-rebase/pkgs/build-support/mkshell/default.nix:28:3:
-while evaluating the attribute 'installPhase' of the derivation 'androidsdk' at /nix/store/ppkiazgvf15d92hhhnb6l3z6drii51qa-numinit-android-pr-rebase/pkgs/development/mobile/androidenv/tools/26.nix:4:3:
-while evaluating 'optionalString' at /nix/store/ppkiazgvf15d92hhhnb6l3z6drii51qa-numinit-android-pr-rebase/lib/strings.nix:180:5, called from /nix/store/ppkiazgvf15d92hhhnb6l3z6drii51qa-numinit-android-pr-rebase/pkgs/development/mobile/androidenv/compose-android-packages.nix:256:9:
-while evaluating 'concatMapStrings' at /nix/store/ppkiazgvf15d92hhhnb6l3z6drii51qa-numinit-android-pr-rebase/lib/strings.nix:31:25, called from /nix/store/ppkiazgvf15d92hhhnb6l3z6drii51qa-numinit-android-pr-rebase/pkgs/development/mobile/androidenv/compose-android-packages.nix:258:11:
-while evaluating anonymous function at /nix/store/ppkiazgvf15d92hhhnb6l3z6drii51qa-numinit-android-pr-rebase/pkgs/development/mobile/androidenv/compose-android-packages.nix:258:33, called from undefined position:
-while evaluating the derivation attribute 'name' at /nix/store/ppkiazgvf15d92hhhnb6l3z6drii51qa-numinit-android-pr-rebase/pkgs/stdenv/generic/make-derivation.nix:192:11:
-while evaluating the attribute 'pname' at /nix/store/ppkiazgvf15d92hhhnb6l3z6drii51qa-numinit-android-pr-rebase/pkgs/development/mobile/androidenv/deploy-androidpackage.nix:8:3:
-while evaluating the attribute '"28".default.x86_64' at undefined position:
-attribute 'default' missing, at /nix/store/ppkiazgvf15d92hhhnb6l3z6drii51qa-numinit-android-pr-rebase/pkgs/development/mobile/androidenv/compose-android-packages.nix:162:21
+
+The following patch fixes it:
+
+```diff
+diff --git a/pkgs/development/mobile/androidenv/cmake.nix b/pkgs/development/mobile/androidenv/cmake.nix
+index 1aeef467642..ade111cf3f9 100644
+--- a/pkgs/development/mobile/androidenv/cmake.nix
++++ b/pkgs/development/mobile/androidenv/cmake.nix
+@@ -2,8 +2,8 @@
+ 
+ deployAndroidPackage {
+   inherit package os;
+-  buildInputs = [ autoPatchelfHook ]
+-    ++ lib.optional (os == "linux") [ pkgs.stdenv.glibc pkgs.stdenv.cc.cc ];
++  nativeBuildInputs = [ autoPatchelfHook ];
++  buildInputs = lib.optional (os == "linux") [ pkgs.stdenv.glibc pkgs.stdenv.cc.cc pkgs.ncurses5 ];
+   patchInstructions = lib.optionalString (os == "linux") ''
+     autoPatchelf $packageBaseDir/bin
+   '';
 ```
-There doesn't seem to be a default platformVersion in `composeAndroidPackages`. Do you know of a semi-recent one that works?
+
+(Moved `autoPatchelfHook` to `nativeBuildInputs` while I was at it)
