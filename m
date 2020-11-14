@@ -1,15 +1,19 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zathura cannot load libpdf-mupdf.so
-Date: Sat, 14 Nov 2020 21:12:37 +0000
-Message-ID: <103723.c727266046@nixpkgs.nixlore.dev>
-In-Reply-To: <103723@nixpkgs.nixlore.dev>
-References: <103723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chicken: support darwin platform
+Date: Sat, 14 Nov 2020 21:16:02 +0000
+Message-ID: <103748.r530605246@nixpkgs.nixlore.dev>
+In-Reply-To: <103748@nixpkgs.nixlore.dev>
+References: <103748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103723#issuecomment-727266046
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103748#pullrequestreview-530605246
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sumnerevans @emmanuelrosa sorry for breaking things, and thanks @jonringer for fixing this in https://github.com/NixOS/nixpkgs/pull/103727
+Approved.
+
+Looks good.  Thanks!
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>
