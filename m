@@ -1,38 +1,29 @@
-From: "Daniel Fox Franke" <dfoxfranke@gmail.com>
+From: "wchresta" <wchresta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-x11: 450.66 -> 455.38
-Date: Sat, 14 Nov 2020 19:55:32 +0000
-Message-ID: <103834.patch.9f60ff63188f@nixpkgs.nixlore.dev>
-In-Reply-To: <103834@nixpkgs.nixlore.dev>
-References: <103834@nixpkgs.nixlore.dev>
+Subject: Re: Idris2: repl fails to start
+Date: Sat, 14 Nov 2020 19:56:49 +0000
+Message-ID: <103557.c727257620@nixpkgs.nixlore.dev>
+In-Reply-To: <103557@nixpkgs.nixlore.dev>
+References: <103557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103834/commits/9f60ff63188f10c78fad8847774f78d66605d733
-X-GitHub-Login: dfoxfranke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103557#issuecomment-727257620
+X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Also, compare the output of `idris2 --paths` in the working and non-working case:
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 4d45b2ee5918..96f600d211bb 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -22,11 +22,10 @@ rec {
-   # Policy: use the highest stable version as the default (on our master).
-   stable = if stdenv.hostPlatform.system == "x86_64-linux"
-     then generic {
--      version = "450.66";
--      sha256_64bit = "1a6va0gvbzpkyza693v2ml1is4xbv8wxasqk0zd5y7rxin94c1ms";
--      settingsSha256 = "0mkgs91gx7xb7f24xkq9fl7i8d4l7s0wr9a44b1gm1vkw82fm7lj";
--      persistencedSha256 = "02id8cg8fba7c1j4m6vj4gp2mv39lz2k557kdjw8lszcpw6f1fhh";
--      broken = with kernel; kernelAtLeast "5.9";
-+      version = "455.38";
-+      sha256_64bit = "0x6w2kcjm5q9z9l6rkxqabway4qq4h3ynngn36i8ky2dpxc1wzfq";
-+      settingsSha256 = "1hk4yvbb7xhfwm8jiwq6fj5m7vg3w7yvgglhfyhq7bbrlklfb4hm";
-+      persistencedSha256 = "00mmazv8sy93jvp60v7p954n250f4q3kxc13l4f8fmi28lgv0844";
-     }
-     else legacy_390;
- 
+```
+idris2 --paths
++ Working Directory      :: "/home/user"
++ Source Directory       :: Nothing
++ Build Directory        :: "build"
++ Output Directory       :: "build/exec"
++ Installation Prefix    :: "/nix/store/l8rj4sn0xjhz9jysxjc65ch0y6yfpqaj-idris2-0.2.1"
++ Extra Directories      :: [".", "/nix/store/l8rj4sn0xjhz9jysxjc65ch0y6yfpqaj-idris2-0.2.1/idris2-0.2.1/base", "/nix/store/l8rj4sn0xjhz9jysxjc65ch0y6yfpqaj-idris2-0.2.1/idris2-0.2.1/contrib", "/nix/store/l8rj4sn0xjhz9jysxjc65ch0y6yfpqaj-idris2-0.2.1/idris2-0.2.1/network", "/nix/store/l8rj4sn0xjhz9jysxjc65ch0y6yfpqaj-idris2-0.2.1/idris2-0.2.1/prelude", "/nix/store/l8rj4sn0xjhz9jysxjc65ch0y6yfpqaj-idris2-0.2.1/idris2-0.2.1/prelude", "/nix/store/l8rj4sn0xjhz9jysxjc65ch0y6yfpqaj-idris2-0.2.1/idris2-0.2.1/base"]
++ CG Library Directories :: ["/nix/store/l8rj4sn0xjhz9jysxjc65ch0y6yfpqaj-idris2-0.2.1/idris2-0.2.1/lib", "/nix/store/l8rj4sn0xjhz9jysxjc65ch0y6yfpqaj-idris2-0.2.1/idris2-0.2.1/lib", "/home/user"]
++ Data Directories       :: ["/nix/store/l8rj4sn0xjhz9jysxjc65ch0y6yfpqaj-idris2-0.2.1/idris2-0.2.1/support", "/nix/store/l8rj4sn0xjhz9jysxjc65ch0y6yfpqaj-idris2-0.2.1/idris2-0.2.1/support"]
+```
+
+This might also hint to the source of the problem.
