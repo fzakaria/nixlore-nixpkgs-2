@@ -1,36 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.dash-core-components: 1.12.1 -> 1.13.0
-Date: Sat, 14 Nov 2020 07:55:28 +0000
-Message-ID: <103781.patch.f4e3d4ef21a0@nixpkgs.nixlore.dev>
-In-Reply-To: <103781@nixpkgs.nixlore.dev>
-References: <103781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: fix darwin build
+Date: Sat, 14 Nov 2020 08:08:10 +0000
+Message-ID: <103774.r530562528@nixpkgs.nixlore.dev>
+In-Reply-To: <103774@nixpkgs.nixlore.dev>
+References: <103774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103781/commits/f4e3d4ef21a0a0e274f317fcb358d606f1ca4750
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103774#pullrequestreview-530562528
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dash-core-components/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/dash-core-components/default.nix b/pkgs/development/python-modules/dash-core-components/default.nix
-index 30f747d7fa37..9d5e650207bc 100644
---- a/pkgs/development/python-modules/dash-core-components/default.nix
-+++ b/pkgs/development/python-modules/dash-core-components/default.nix
-@@ -5,11 +5,11 @@
- 
- buildPythonPackage rec {
-   pname = "dash_core_components";
--  version = "1.12.1";
-+  version = "1.13.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "27f2ac612f5574dcd0d645f9302ceca5975bbdac6791865692e3ac51d0aec7f4";
-+    sha256 = "f92025b12931539cdda2173f2b4cd077119cbabbf3ddf62333f6302fd0d8a3ac";
-   };
- 
-   # No tests in archive
+Lgtm
+
+Reviewed-by: wmertens <wmertens@users.noreply.github.com>
