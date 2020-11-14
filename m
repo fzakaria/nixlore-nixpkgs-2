@@ -1,12 +1,12 @@
 From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] arc_unpacker: init at b9843a1
-Date: Sat, 14 Nov 2020 06:47:30 +0000
-Message-ID: <97028.rc523385769@nixpkgs.nixlore.dev>
+Date: Sat, 14 Nov 2020 07:27:47 +0000
+Message-ID: <97028.rc523388983@nixpkgs.nixlore.dev>
 In-Reply-To: <97028.rc523168355@nixpkgs.nixlore.dev>
 References: <97028@nixpkgs.nixlore.dev> <97028.rc523168355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97028#discussion_r523385769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97028#discussion_r523388983
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "arc_unpacker";
 > +  version = "unstable-2019-01-28";
 
-I've rebased and added a comment about the latest release not building.
+Issue opened upstream.
