@@ -1,37 +1,81 @@
 From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] zathura: 0.4.5 -> 0.4.7
-Date: Sat, 14 Nov 2020 22:02:20 +0000
-Message-ID: <103845.patch.05f336e3c40a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] zathura-pdf-mupdf: 0.3.5 -> 0.3.6, fix linking
+Date: Sat, 14 Nov 2020 22:02:21 +0000
+Message-ID: <103845.patch.ecbad7a1a00b@nixpkgs.nixlore.dev>
 In-Reply-To: <103845@nixpkgs.nixlore.dev>
 References: <103845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103845/commits/05f336e3c40a7c5a118fce1081e971d92708e877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103845/commits/ecbad7a1a00bd12ff5179cad5505c8cdcbbb92f0
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3c3f70cdce34aa001154707d7833f0e48fa27a19)
+(cherry picked from commit 2606a28a3a50e9bc6a175d32bc6c59de7722c65c)
 ---
- pkgs/applications/misc/zathura/core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../misc/zathura/pdf-mupdf/default.nix        | 40 +++++++++++++------
+ 1 file changed, 28 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
-index 58b1a81c90fc..2fc158daf62f 100644
---- a/pkgs/applications/misc/zathura/core/default.nix
-+++ b/pkgs/applications/misc/zathura/core/default.nix
-@@ -10,11 +10,11 @@ with stdenv.lib;
+diff --git a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
+index 32a2ec420110..97f36f828472 100644
+--- a/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
++++ b/pkgs/applications/misc/zathura/pdf-mupdf/default.nix
+@@ -1,29 +1,45 @@
+ { stdenv, lib, meson, ninja, fetchurl, fetchpatch
+-, pkgconfig, zathura_core, cairo , gtk-mac-integration, girara, mupdf }:
++, cairo
++, girara
++, gtk-mac-integration
++, gumbo
++, jbig2dec
++, libjpeg
++, mupdf
++, openjpeg_2
++, pkgconfig
++, zathura_core
++}:
  
  stdenv.mkDerivation rec {
-   pname = "zathura";
--  version = "0.4.5";
-+  version = "0.4.7";
+-  version = "0.3.5";
++  version = "0.3.6";
+   pname = "zathura-pdf-mupdf";
  
    src = fetchurl {
      url = "https://pwmt.org/projects/${pname}/download/${pname}-${version}.tar.xz";
--    sha256 = "0b3nrcvykkpv2vm99kijnic2gpfzva520bsjlihaxandzfm9ff8c";
-+    sha256 = "1rx1fk9s556fk59lmqgvhwrmv71ashh89bx9adjq46wq5gzdn4p0";
+-    sha256 = "1pjwsb7zwclxsvz229fl7y2saf1pv3ifwv3ay8viqxgrp9x3z9hq";
++    sha256 = "1r3v37k9fl2rxipvacgxr36llywvy7n20a25h3ajlyk70697sa66";
    };
  
-   outputs = [ "bin" "man" "dev" "out" ];
+-  patches = [
+-    # compatibility with MuPDF 1.17
+-    (fetchpatch {
+-      url = "https://git.pwmt.org/pwmt/zathura-pdf-mupdf/-/commit/c7f341addb76d5e6fd8c24c666d8fe97c451a4cb.patch";
+-      sha256 = "12rikx2j7dpngfma9x4i504w58a8xx3rc0gmyz183v19hn54c075";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ meson ninja pkgconfig ];
+ 
+   buildInputs = [
+-    zathura_core girara mupdf cairo
++    cairo
++    girara
++    gumbo
++    jbig2dec
++    libjpeg
++    mupdf
++    openjpeg_2
++    zathura_core
+   ] ++ lib.optional stdenv.isDarwin gtk-mac-integration;
+ 
++  mesonFlags = [
++    "-Dlink-external=true"
++  ];
++
++  # avoid: undefined symbol: gumbo_destroy_output
++  NIX_LDFLAGS = [ "-lgumbo" ];
++
+   PKG_CONFIG_ZATHURA_PLUGINDIR= "lib/zathura";
+ 
+   meta = with lib; {
