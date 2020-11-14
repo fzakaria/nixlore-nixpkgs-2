@@ -1,74 +1,35 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.aioextensions: init at 20.11.1517005
-Date: Sat, 14 Nov 2020 16:41:53 +0000
-Message-ID: <103819.patch.9ce1ca1bd262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.aioextensions: init at 20.11.1517005
+Date: Sat, 14 Nov 2020 16:43:06 +0000
+Message-ID: <103819.c727233045@nixpkgs.nixlore.dev>
 In-Reply-To: <103819@nixpkgs.nixlore.dev>
 References: <103819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103819/commits/9ce1ca1bd262cd14a29fc8460345d98f4376867f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103819#issuecomment-727233045
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aioextensions/default.nix  | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/aioextensions/default.nix
+```
+# Linux kamado 5.4.0-53-generic #59-Ubuntu SMP Wed Oct 21 09:38:44 UTC 2020 x86_64 x86_64 x86_64 GNU/Linux
+$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0
+$ git worktree add /home/kamado/.cache/nixpkgs-review/rev-458a7ced196c73854d1fe9a8b3766275d70537e1/nixpkgs ee9dabbdcc465cd28a7c282bda240aaaa224dc08
+Preparing worktree (detached HEAD ee9dabbdcc4)
+Updating files: 100% (23192/23192), done.
+HEAD is now at ee9dabbdcc4 Merge pull request #103806 from r-ryantm/auto-update/python3.7-sphinxcontrib-katex
+$ nix-env -f /home/kamado/.cache/nixpkgs-review/rev-458a7ced196c73854d1fe9a8b3766275d70537e1/nixpkgs -qaP --xml --out-path --show-trace
+$ git merge --no-commit 458a7ced196c73854d1fe9a8b3766275d70537e1
+Automatic merge went well; stopped before committing as requested
+$ nix-env -f /home/kamado/.cache/nixpkgs-review/rev-458a7ced196c73854d1fe9a8b3766275d70537e1/nixpkgs -qaP --xml --out-path --show-trace --meta
+2 packages added:
+python37Packages.aioextensions (init at 20.9.2315218) python38Packages.aioextensions (init at 20.9.2315218)
 
-diff --git a/pkgs/development/python-modules/aioextensions/default.nix b/pkgs/development/python-modules/aioextensions/default.nix
-new file mode 100644
-index 000000000000..62a6b90e9f8d
---- /dev/null
-+++ b/pkgs/development/python-modules/aioextensions/default.nix
-@@ -0,0 +1,35 @@
-+{ buildPythonPackage
-+, fetchPypi
-+, lib
-+, pythonOlder
-+
-+# Python dependencies
-+, uvloop
-+, pytest
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "aioextensions";
-+  version = "20.11.1517005";
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "10b8ddhd77ixxi2i8mw86m388smp324f7rr0mdpkwdb0ra99ra8m";
-+  };
-+
-+  propagatedBuildInputs = [ uvloop ];
-+
-+  checkInputs = [ pytest ];
-+  checkPhase = ''
-+    cd test/
-+    pytest
-+  '';
-+
-+  meta = with lib; {
-+    description = "High performance functions to work with the async IO";
-+    homepage = "https://kamadorueda.github.io/aioextensions";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ kamadorueda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ae79ca29f696..4efa23e9cb96 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -202,6 +202,8 @@ in {
- 
-   aioeventlet = callPackage ../development/python-modules/aioeventlet { };
- 
-+  aioextensions = callPackage ../development/python-modules/aioextensions { };
-+
-   aiofiles = callPackage ../development/python-modules/aiofiles { };
- 
-   aioftp = callPackage ../development/python-modules/aioftp { };
+$ nix build --no-link --keep-going --option build-use-sandbox relaxed -f /home/kamado/.cache/nixpkgs-review/rev-458a7ced196c73854d1fe9a8b3766275d70537e1/build.nix
+[3 built, 0.0 MiB DL]
+2 packages built:
+python37Packages.aioextensions python38Packages.aioextensions
+
+$ nix-shell /home/kamado/.cache/nixpkgs-review/rev-458a7ced196c73854d1fe9a8b3766275d70537e1/shell.nix
+```
