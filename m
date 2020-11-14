@@ -1,15 +1,35 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should we update alacritty to 0.6.0rc-1?
-Date: Sat, 14 Nov 2020 09:18:35 +0000
-Message-ID: <103785.c727173038@nixpkgs.nixlore.dev>
-In-Reply-To: <103785@nixpkgs.nixlore.dev>
-References: <103785@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_coq=5F8=5F12:_8.12.0_=E2=86=92_8.12.1?=
+Date: Sat, 14 Nov 2020 09:18:57 +0000
+Message-ID: <103787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103785#issuecomment-727173038
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103787
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Br1ght0ne you should update yourself in the maintainers list - I had to go to https://api.github.com/user/12615679 to see who is @filalex77 .
+###### Motivation for this change
+
+A few fixes: https://coq.github.io/doc/V8.12.1/refman/changes.html#changes-in-8-12-1
+
+cc maintainers @roconnor @thoughtpolice @Zimmi48 
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103787
+base-commit: d67b00e8f0b378b1700e12f5b8e68c0706839c9a
