@@ -1,64 +1,103 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.halo: init at 0.0.31
-Date: Sat, 14 Nov 2020 21:10:10 +0000
-Message-ID: <103841.patch.87bd7a5ed86e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.marshmallow2: init at 2.21.0
+Date: Sat, 14 Nov 2020 21:10:11 +0000
+Message-ID: <103841.patch.2c906fcd3fdf@nixpkgs.nixlore.dev>
 In-Reply-To: <103841@nixpkgs.nixlore.dev>
 References: <103841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103841/commits/87bd7a5ed86e7070cae2fe7e3c46c45b0324fcc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103841/commits/2c906fcd3fdff78887580a131609c52e220a0296
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 99e71b7125142fe33655cffe6b1a3ccf9b95e2a1)
----
- .../python-modules/halo/default.nix           | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/halo/default.nix
+This variant has been added for paperspace/gradient which requires and
+old version of this library
 
-diff --git a/pkgs/development/python-modules/halo/default.nix b/pkgs/development/python-modules/halo/default.nix
+(cherry picked from commit 7476483027be7be57aaa5dbe1c923be092e0d46c)
+---
+ .../python-modules/marshmallow/2.nix          | 14 +++++++++++
+ .../python-modules/marshmallow/default.nix    | 25 ++++++++++---------
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 29 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/development/python-modules/marshmallow/2.nix
+
+diff --git a/pkgs/development/python-modules/marshmallow/2.nix b/pkgs/development/python-modules/marshmallow/2.nix
 new file mode 100644
-index 000000000000..84cb89fd0cb4
+index 000000000000..c252d26e36f6
 --- /dev/null
-+++ b/pkgs/development/python-modules/halo/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, fetchPypi, buildPythonPackage, colorama, spinners }:
++++ b/pkgs/development/python-modules/marshmallow/2.nix
+@@ -0,0 +1,14 @@
++{ lib, marshmallow
++, buildPythonPackage, fetchPypi
++, dateutil, simplejson, isPy27, pytest
++, pytz
++}:
 +
-+buildPythonPackage rec {
-+  pname = "halo";
-+  version = "0.0.31";
-+
++marshmallow.overrideAttrs (_: rec {
++  version = "2.21.0";
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "e2ejUh7pHVO3FS1O40UoEeHSpjIZdRN3Yus9cAY8ydY=";
++    pname = "marshmallow";
++    inherit version;
++    sha256 = "6TkMDIBDfXoC2E49FjXcIPN6i8sUnKRD2TeRvcaD8o0=";
 +  };
++})
+diff --git a/pkgs/development/python-modules/marshmallow/default.nix b/pkgs/development/python-modules/marshmallow/default.nix
+index afc378d4aaa8..ff7ac2d6535b 100644
+--- a/pkgs/development/python-modules/marshmallow/default.nix
++++ b/pkgs/development/python-modules/marshmallow/default.nix
+@@ -1,5 +1,6 @@
+-{ lib, buildPythonPackage, fetchPypi,
+-  dateutil, simplejson, isPy27
++{ lib, buildPythonPackage, fetchPypi
++, dateutil, simplejson, isPy27, pytest
++, pytz
+ }:
+ 
+ buildPythonPackage rec {
+@@ -7,15 +8,6 @@ buildPythonPackage rec {
+   version = "3.9.1";
+   disabled = isPy27;
+ 
+-  meta = {
+-    homepage = "https://github.com/marshmallow-code/marshmallow";
+-    description = ''
+-      A lightweight library for converting complex objects to and from
+-      simple Python datatypes.
+-    '';
+-    license = lib.licenses.mit;
+-  };
+-
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "73facc37462dfc0b27f571bdaffbef7709e19f7a616beb3802ea425b07843f4e";
+@@ -23,5 +15,14 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ dateutil simplejson ];
+ 
+-  doCheck = false;
++  checkInputs = [ pytest pytz ];
 +
-+  propagatedBuildInputs = [ colorama spinners ];
-+
-+  # tries to use /homeless-shelter to mimic container usage, etc
-+  doCheck = false;
++  pythonImportCheck = [ "marshmallow" ];
 +
 +  meta = with lib; {
-+    description = "Python API for Paperspace Cloud";
-+    homepage    = "https://paperspace.com";
-+    license     = licenses.isc;
-+    platforms   = platforms.unix;
++    homepage = "https://github.com/marshmallow-code/marshmallow";
++    description = "lightweight library for converting complex objects to and from simple Python datatypes.";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ freezeboy ];
 +  };
-+}
+ }
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4d78b3e84705..0c794bfba58f 100644
+index 0c794bfba58f..023abc712d13 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2723,6 +2723,8 @@ in {
+@@ -3746,6 +3746,8 @@ in {
  
-   ha-ffmpeg = callPackage ../development/python-modules/ha-ffmpeg { };
+   marshmallow = callPackage ../development/python-modules/marshmallow { };
  
-+  halo = callPackage ../development/python-modules/halo { };
++  marshmallow2 = callPackage ../development/python-modules/marshmallow/2.nix { };
 +
-   handout = callPackage ../development/python-modules/handout { };
+   marshmallow-enum = callPackage ../development/python-modules/marshmallow-enum { };
  
-   HAP-python = callPackage ../development/python-modules/HAP-python { };
+   marshmallow-polyfield = callPackage ../development/python-modules/marshmallow-polyfield { };
