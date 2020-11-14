@@ -1,29 +1,27 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcsx2: update deps needed by upstream
-Date: Sat, 14 Nov 2020 12:38:43 +0000
-Message-ID: <103461.rc523415548@nixpkgs.nixlore.dev>
-In-Reply-To: <103461.rc523397786@nixpkgs.nixlore.dev>
-References: <103461@nixpkgs.nixlore.dev> <103461.rc523397786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pleroma-otp: init at 2.2.2
+Date: Sat, 14 Nov 2020 12:49:34 +0000
+Message-ID: <103138.c727202871@nixpkgs.nixlore.dev>
+In-Reply-To: <103138@nixpkgs.nixlore.dev>
+References: <103138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103461#discussion_r523415548
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103138#issuecomment-727202871
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/pcsx2/default.nix b/pkgs/misc/emulators/pcsx2/default.nix
-> @@ -1,17 +1,19 @@
-> [...]
-> +  version = "unstable-2020-11-13";
->  
->    src = fetchFromGitHub {
->      owner = "PCSX2";
->      repo = "pcsx2";
-> -    rev = "7e2ccd64e8e6049b6059141e8767037463421c33";
-> -    sha256 = "0c7m74ch68p4y9xlld34a9r38kb2py6wlkg4vranc6dicxvi1b3r";
-> +    fetchSubmodules = true;
+Bumped the PR to pleroma latest 2.2.0 release.
 
-One is gtest, which we don't need since we aren't building any tests. The other is xz, which is already packaged in nixpkgs.
-The line should be removed and xz added to `buildInputs`.
-I already built and tested pcsx2 with those changes.
+----------------------
+
+Ack @petabyteboy . To be franc, I don't really have any personal use of the elixir/otp ecosystem outside of Pleroma. I'm not really willing to invest a lot of the little hobby time I have in this ecosystem for now.
+
+Let's move on with the bindist for now and see if somebody is willing to improve the `mix.nix` situation.
+
+I wish I discovered your repo sooner, it'd have been very helpful. I just posted a comment on #62820 pointing to your source build to help with discoverability (in the secret hope to trigger more interest in upstreaming that :) ).
+
+------------------------
+
+Dear reader, feel free to review/test further this PR ;)
