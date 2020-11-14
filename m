@@ -1,56 +1,33 @@
-From: "Kai Harries" <kai.harries@posteo.de>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] [20.09] git-mediate: 1.0.8 -> 1.0.8.1
-Date: Sat, 14 Nov 2020 09:45:12 +0000
-Message-ID: <103788.patch.e5aef9821bf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] nextcloud: 20.0.0 -> 20.0.1
+Date: Sat, 14 Nov 2020 09:45:13 +0000
+Message-ID: <103788.patch.bae0cce2a52e@nixpkgs.nixlore.dev>
 In-Reply-To: <103788@nixpkgs.nixlore.dev>
 References: <103788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103788/commits/e5aef9821bf5ab8efa736f526a66de6396cdf25c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103788/commits/bae0cce2a52e209daa3d4d43ea5025f067dcef0a
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After update to 1.0.8.1 git-mediate is buildable again
+(cherry picked from commit 753f5ee01dcd50cacb9c353fcdd117b16e4d0e14)
 ---
- .../haskell-modules/configuration-hackage2nix.yaml          | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix       | 6 +++---
- 2 files changed, 3 insertions(+), 4 deletions(-)
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index adfa0106921a..0dc527f82430 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -5386,7 +5386,6 @@ broken-packages:
-   - git-fmt
-   - git-gpush
-   - git-jump
--  - git-mediate
-   - git-monitor
-   - git-object
-   - git-remote-ipfs
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 2447d02901b2..a8d75fd7c800 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -102182,8 +102182,8 @@ self: {
-      }:
-      mkDerivation {
-        pname = "git-mediate";
--       version = "1.0.8";
--       sha256 = "0g81v358vqlfsz5bx8arnzjn0bnjd9k835mn8z0kp4d341z0y8l1";
-+       version = "1.0.8.1";
-+       sha256 = "0ry437v01vc3d462zgg0jn113l24lcry5lgdv2y0rmyy6wfq8i7f";
-        isLibrary = false;
-        isExecutable = true;
-        executableHaskellDepends = [
-@@ -102193,7 +102193,7 @@ self: {
-        description = "Tool to help resolving git conflicts";
-        license = stdenv.lib.licenses.gpl2;
-        hydraPlatforms = stdenv.lib.platforms.none;
--       broken = true;
-+       broken = false;
-      }) {};
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index fa17e10da7b9..a072536dbfd8 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -51,7 +51,7 @@ in {
+   };
  
-   "git-monitor" = callPackage
+   nextcloud20 = generic {
+-    version = "20.0.0";
+-    sha256 = "1n2cv1i56g6qpzkbl5xaf420zzr4y7isg0lskmr7ymk83way0wx2";
++    version = "20.0.1";
++    sha256 = "1z1fzz1i41k4dhdhi005l3gzkvnmmgqqz3rdr374cvk73q7bbiln";
+   };
+ }
