@@ -1,16 +1,19 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.cypari2: 2.1.1 -> 2.1.2
-Date: Sat, 14 Nov 2020 14:04:42 +0000
-Message-ID: <103810.c727211745@nixpkgs.nixlore.dev>
-In-Reply-To: <103810@nixpkgs.nixlore.dev>
-References: <103810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore: fix unpack on darwin
+Date: Sat, 14 Nov 2020 14:06:13 +0000
+Message-ID: <103651.r530580199@nixpkgs.nixlore.dev>
+In-Reply-To: <103651@nixpkgs.nixlore.dev>
+References: <103651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103810#issuecomment-727211745
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103651#pullrequestreview-530580199
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @omasanori 
-Do you want me to add you as a maintainer for a bunch of these sage dependencies?
+Approved.
+
+Builds on x86_64-darwin
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
