@@ -1,35 +1,47 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jadx: 1.1.0 -> 1.2.0
-Date: Sat, 14 Nov 2020 20:21:39 +0000
-Message-ID: <103835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jadx: 1.1.0 -> 1.2.0
+Date: Sat, 14 Nov 2020 20:21:40 +0000
+Message-ID: <103835.patch.477a1763fcec@nixpkgs.nixlore.dev>
+In-Reply-To: <103835@nixpkgs.nixlore.dev>
+References: <103835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103835/commits/477a1763fcecfdd1120b113b6b0f136dcee9d144
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/skylot/jadx/releases/tag/v1.2.0
-
-Closes delroth/maintained-packages#1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103835
-base-commit: b94e7b7d8948652a13f3159eed34499f4ca64cb9
+ pkgs/tools/security/jadx/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/jadx/default.nix b/pkgs/tools/security/jadx/default.nix
+index 961f1e6954a1..770062736bf1 100644
+--- a/pkgs/tools/security/jadx/default.nix
++++ b/pkgs/tools/security/jadx/default.nix
+@@ -2,13 +2,13 @@
+ 
+ let
+   pname = "jadx";
+-  version = "1.1.0";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "skylot";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1dx3g0sm46qy57gggpg8bpmin5glzbxdbf0qzvha9r2dwh4mrwlg";
++    sha256 = "1w1wc81mkjcsgjbrihbsphxkcmwnfnf555pmlsd2vs2a04nki01y";
+   };
+ 
+   deps = stdenv.mkDerivation {
+@@ -33,7 +33,7 @@ let
+ 
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+-    outputHash = "083r4hg6m9cxzm2m8nckf10awq8kh901v5i39r60x47xk5yw84ps";
++    outputHash = "05fsycpd90dbak2vgdpd9cz08liq5j78ag9ry9y1s62ld776g0hz";
+   };
+ in stdenv.mkDerivation {
+   inherit pname version src;
