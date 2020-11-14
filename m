@@ -1,81 +1,49 @@
 From: "V" <v@anomalous.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] uemacs: remove
-Date: Sat, 14 Nov 2020 09:44:41 +0000
-Message-ID: <103788.patch.94fa8b823721@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] nixos/caddy: remove services.caddy.agree
+Date: Sat, 14 Nov 2020 09:44:42 +0000
+Message-ID: <103788.patch.6c30370d8dcc@nixpkgs.nixlore.dev>
 In-Reply-To: <103788@nixpkgs.nixlore.dev>
 References: <103788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103788/commits/94fa8b823721491bcaa3c309bf2ba39fb7085c2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103788/commits/6c30370d8dcc081daa744334ab352305525c08fb
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This crashes with a buffer overflow upon running it. It has likely been
-broken for some time. It has no maintainers. It is also unfree.
+This option is no longer referenced anywhere as of #99371.
 
-(cherry picked from commit 3835f35f2b965b78204344ab50dbba23fb9e48ff)
+(cherry picked from commit 580f0faa7512f09a7a6fd63282603111a0d48723)
 ---
- pkgs/applications/editors/uemacs/default.nix | 38 --------------------
- pkgs/top-level/all-packages.nix              |  2 --
- 2 files changed, 40 deletions(-)
- delete mode 100644 pkgs/applications/editors/uemacs/default.nix
+ nixos/modules/services/web-servers/caddy.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/editors/uemacs/default.nix b/pkgs/applications/editors/uemacs/default.nix
-deleted file mode 100644
-index e14a07eb6835..000000000000
---- a/pkgs/applications/editors/uemacs/default.nix
-+++ /dev/null
-@@ -1,38 +0,0 @@
--{ stdenv, fetchgit, ncurses }:
--
--stdenv.mkDerivation {
--  pname = "uemacs";
--  version = "2014-12-08";
--
--  src = fetchgit {
--    url = "git://git.kernel.org/pub/scm/editors/uemacs/uemacs.git";
--    rev = "8841922689769960fa074fbb053cb8507f2f3ed9";
--    sha256 = "14yq7kpkax111cg6k7i3mnqk7sq7a65krq6qizzj7vvnm7bsj3sd";
--  };
--
--  postPatch = ''
--    substituteInPlace Makefile \
--      --replace "-lcurses" "-lncurses" \
--      --replace "CFLAGS=-O2" "CFLAGS+=" \
--      --replace "BINDIR=/usr/bin" "BINDIR=$out/bin" \
--      --replace "LIBDIR=/usr/lib" "LIBDIR=$out/share/uemacs"
--    substituteInPlace epath.h \
--      --replace "/usr/global/lib/" "$out/share/uemacs/" \
--      --replace "/usr/local/bin/" "$out/bin/" \
--      --replace "/usr/local/lib/" "$out/share/uemacs/" \
--      --replace "/usr/local/" "$out/bin/" \
--      --replace "/usr/lib/" "$out/share/uemacs/"
--    mkdir -p $out/bin $out/share/uemacs
--  '';
--
--  buildInputs = [ ncurses ];
--
--  meta = with stdenv.lib; {
--    homepage = "https://git.kernel.org/cgit/editors/uemacs/uemacs.git";
--    description = "Torvalds Micro-emacs fork";
--    longDescription = ''
--      uEmacs/PK 4.0 is a full screen editor based on MicroEMACS 3.9e
--    '';
--    license = licenses.unfree;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8b696cf52b8d..3b7c852e4701 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7857,8 +7857,6 @@ in
+diff --git a/nixos/modules/services/web-servers/caddy.nix b/nixos/modules/services/web-servers/caddy.nix
+index dda26fe491a1..a729977d9099 100644
+--- a/nixos/modules/services/web-servers/caddy.nix
++++ b/nixos/modules/services/web-servers/caddy.nix
+@@ -26,6 +26,10 @@ let
+     ${pkgs.jq}/bin/jq -s '.[0] * .[1]' ${adaptedConfig} ${tlsJSON} > $out
+   '';
+ in {
++  imports = [
++    (mkRemovedOptionModule [ "services" "caddy" "agree" ] "this option is no longer necessary for Caddy 2")
++  ];
++
+   options.services.caddy = {
+     enable = mkEnableOption "Caddy web server";
  
-   udunits = callPackage ../development/libraries/udunits { };
+@@ -68,12 +72,6 @@ in {
+       description = "Email address (for Let's Encrypt certificate)";
+     };
  
--  uemacs = callPackage ../applications/editors/uemacs { };
+-    agree = mkOption {
+-      default = false;
+-      type = types.bool;
+-      description = "Agree to Let's Encrypt Subscriber Agreement";
+-    };
 -
-   uftp = callPackage ../servers/uftp {};
- 
-   uhttpmock = callPackage ../development/libraries/uhttpmock { };
+     dataDir = mkOption {
+       default = "/var/lib/caddy";
+       type = types.path;
