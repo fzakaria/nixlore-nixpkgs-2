@@ -1,15 +1,17 @@
-From: "pasunboneleve" <pasunboneleve@users.noreply.github.com>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytest-testmon: skip broken tests
-Date: Sat, 14 Nov 2020 09:44:06 +0000
-Message-ID: <103786.c727175704@nixpkgs.nixlore.dev>
-In-Reply-To: <103786@nixpkgs.nixlore.dev>
-References: <103786@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] [20.09] slack: 4.8.0 -> 4.10.3
+Date: Sat, 14 Nov 2020 09:44:38 +0000
+Message-ID: <103788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103786#issuecomment-727175704
-X-GitHub-Login: pasunboneleve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103788
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wouldn't it be better to wait for this issue to be sorted upstream before we included this (broken?) version in the nixpkgs?
+release-20.09
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103788
+base-commit: bff9a1a12437140ac900e5fc419b6c8185782abf
