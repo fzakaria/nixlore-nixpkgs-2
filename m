@@ -1,15 +1,17 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package "vistafonts" fails sha1 check
-Date: Sat, 14 Nov 2020 03:46:52 +0000
-Message-ID: <102450.c727138355@nixpkgs.nixlore.dev>
-In-Reply-To: <102450@nixpkgs.nixlore.dev>
-References: <102450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flood: init at 3.1.0
+Date: Sat, 14 Nov 2020 06:11:15 +0000
+Message-ID: <102552.c727152230@nixpkgs.nixlore.dev>
+In-Reply-To: <102552@nixpkgs.nixlore.dev>
+References: <102552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102450#issuecomment-727138355
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102552#issuecomment-727152230
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Ah, I see. Thank you for explanation!
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
