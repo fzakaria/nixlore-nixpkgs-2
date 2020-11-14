@@ -1,27 +1,17 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plik: init at 1.3.1
-Date: Sat, 14 Nov 2020 09:07:40 +0000
-Message-ID: <103705.rc523397211@nixpkgs.nixlore.dev>
-In-Reply-To: <103705.rc523337075@nixpkgs.nixlore.dev>
-References: <103705@nixpkgs.nixlore.dev> <103705.rc523337075@nixpkgs.nixlore.dev>
+Subject: Re: zathura cannot load libpdf-mupdf.so
+Date: Sat, 14 Nov 2020 09:08:23 +0000
+Message-ID: <103723.c727171904@nixpkgs.nixlore.dev>
+In-Reply-To: <103723@nixpkgs.nixlore.dev>
+References: <103723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103705#discussion_r523397211
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103723#issuecomment-727171904
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/plikd.nix b/nixos/tests/plikd.nix
-> @@ -0,0 +1,17 @@
-> [...]
-> +  };
-> +
-> +  machine = { ... }: let
-> +  in {
-> +    services.plikd.enable = true;
-> +  };
-> +
-> +  testScript = ''
+The issue was caused by e13120bb098f25ac552570c2f9ea5908ef102a50
 
-challenge accecpted
+libjpeg, jbig2dec, and libopenjpeg2 are no longer being linked to the zathura libpdf-mupdf.so library.
