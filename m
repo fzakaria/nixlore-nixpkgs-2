@@ -1,19 +1,36 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chicken: support darwin platform
-Date: Sat, 14 Nov 2020 21:16:02 +0000
-Message-ID: <103748.r530605246@nixpkgs.nixlore.dev>
-In-Reply-To: <103748@nixpkgs.nixlore.dev>
-References: <103748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pijul: 1.0.0-alpha -> 1.0.0-alpha.1
+Date: Sat, 14 Nov 2020 21:23:40 +0000
+Message-ID: <103842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103748#pullrequestreview-530605246
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103842
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Looks good.  Thanks!
+https://discourse.pijul.org/t/new-release-1-0-0-alpha-1/592
 
-Reviewed-by: corngood <corngood@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+------------
+cc @P-E-Meunier
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103842
+base-commit: 0c0b533fa7fb401517d3a7fe6103d6ecde6affeb
