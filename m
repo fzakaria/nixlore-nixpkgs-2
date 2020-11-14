@@ -1,17 +1,24 @@
-From: "yeetpro420" <yeetpro420@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zathura cannot load libpdf-mupdf.so
-Date: Sat, 14 Nov 2020 00:12:28 +0000
-Message-ID: <103723.c727094901@nixpkgs.nixlore.dev>
-In-Reply-To: <103723@nixpkgs.nixlore.dev>
-References: <103723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dipy: 1.2.0 -> 1.3.0
+Date: Sat, 14 Nov 2020 00:17:40 +0000
+Message-ID: <103753.r530492321@nixpkgs.nixlore.dev>
+In-Reply-To: <103753@nixpkgs.nixlore.dev>
+References: <103753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103723#issuecomment-727094901
-X-GitHub-Login: yeetpro420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103753#pullrequestreview-530492321
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as a temporary fix you can add 
-`zathura = super.zathura.override { useMupdf = false };`
-as an overlay
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 103753 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python37Packages.dipy
+- python38Packages.dipy
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
