@@ -1,47 +1,61 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jadx: 1.1.0 -> 1.2.0
-Date: Sat, 14 Nov 2020 20:21:40 +0000
-Message-ID: <103835.patch.477a1763fcec@nixpkgs.nixlore.dev>
-In-Reply-To: <103835@nixpkgs.nixlore.dev>
-References: <103835@nixpkgs.nixlore.dev>
+Subject: Kile (among others) does not find any dictionaries
+Date: Sat, 14 Nov 2020 20:22:07 +0000
+Message-ID: <103836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103835/commits/477a1763fcecfdd1120b113b6b0f136dcee9d144
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103836
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/jadx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+Kile, and many other KDE applications, cannot find any dictionaries.
 
-diff --git a/pkgs/tools/security/jadx/default.nix b/pkgs/tools/security/jadx/default.nix
-index 961f1e6954a1..770062736bf1 100644
---- a/pkgs/tools/security/jadx/default.nix
-+++ b/pkgs/tools/security/jadx/default.nix
-@@ -2,13 +2,13 @@
- 
- let
-   pname = "jadx";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "skylot";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1dx3g0sm46qy57gggpg8bpmin5glzbxdbf0qzvha9r2dwh4mrwlg";
-+    sha256 = "1w1wc81mkjcsgjbrihbsphxkcmwnfnf555pmlsd2vs2a04nki01y";
-   };
- 
-   deps = stdenv.mkDerivation {
-@@ -33,7 +33,7 @@ let
- 
-     outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
--    outputHash = "083r4hg6m9cxzm2m8nckf10awq8kh901v5i39r60x47xk5yw84ps";
-+    outputHash = "05fsycpd90dbak2vgdpd9cz08liq5j78ag9ry9y1s62ld776g0hz";
-   };
- in stdenv.mkDerivation {
-   inherit pname version src;
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-shell -p kate "(pkgs.aspellWithDicts (d: [d.en d.de]))" --run kile`
+2. Tools > Spelling > Change Dictionary
+
+**Expected behavior**
+The combobox contains a list of all English and German language packages.
+
+**Actual behavior**
+
+The list empty.
+
+**Screenshots**
+
+![image](https://user-images.githubusercontent.com/14054505/99156108-b9561400-26be-11eb-8380-b2304462fd6f.png)
+
+**Additional context**
+I know there are a lot of issues of this kind in Nix (with LibreOffice as well I think). But I fear we'll need a solution for almost each application and dictionary library pair (maybe we can fix all KDE applications at once as they share the editor code).
+
+I'm not even 100% shure if Kile uses aspell, I think it uses a KDE-specific middleware that may have different backends.
+
+**Notify maintainers**
+
+@FRidh
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.9.4-arch1-1, Arch Linux, noversion`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(user): `"nixpkgs-20.09.1500.edb26126d98, nixpkgs-unstable-21.03pre249617.ebe09a7ccc6"`
+ - nixpkgs: `~/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/103836
