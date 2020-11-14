@@ -1,10 +1,12 @@
-From: "jmpunkt" <jmpunkt@users.noreply.github.com>
+From: "Jonas Meurer" <jmpunkt@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] libreoffice-qt: wrap application
-Date: Sat, 14 Nov 2020 17:14:05 +0000
-Message-ID: <103824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libreoffice-qt: wrap application
+Date: Sat, 14 Nov 2020 17:14:06 +0000
+Message-ID: <103824.patch.9ec5ef555c97@nixpkgs.nixlore.dev>
+In-Reply-To: <103824@nixpkgs.nixlore.dev>
+References: <103824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103824/commits/9ec5ef555c978b4ec30804161e2f34d3ecbf55c9
 X-GitHub-Login: jmpunkt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,26 +17,45 @@ wrapQtQAppsHook is used manually since all executables are shell
 scripts which are not wrapped automatically.
 
 (cherry picked from commit ea12d880e0fd9b2f08f4f974c8af849bfd59a230)
-
-###### Motivation for this change
-Backport of https://github.com/NixOS/nixpkgs/pull/103734
-
-Currently it is not possible to launch libreoffice-qt on 20.09.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103824
-base-commit: 808f24928b8e4650cad4b0cc1ae777cadb1c1a6e
+ pkgs/applications/office/libreoffice/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index 111e50b7d454..8e5cb9af1fd3 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -17,6 +17,7 @@
+ , withHelp ? true
+ , kdeIntegration ? false, mkDerivation ? null, qtbase ? null, qtx11extras ? null
+ , ki18n ? null, kconfig ? null, kcoreaddons ? null, kio ? null, kwindowsystem ? null
++, wrapQtAppsHook ? null
+ , variant ? "fresh"
+ } @ args:
+ 
+@@ -303,8 +304,15 @@ in (mkDrv rec {
+ 
+     mkdir -p $dev
+     cp -r include $dev
++  '' + lib.optionalString kdeIntegration ''
++      for prog in $out/bin/*
++      do
++        wrapQtApp $prog
++      done
+   '';
+ 
++  dontWrapQtApps = true;
++
+   configureFlags = [
+     (if withHelp then "" else "--without-help")
+     "--with-boost=${boost.dev}"
+@@ -382,7 +390,8 @@ in (mkDrv rec {
+ 
+   nativeBuildInputs = [
+     gdb fontforge autoconf automake bison pkgconfig libtool
+-  ] ++ lib.optional (!kdeIntegration) wrapGAppsHook;
++  ] ++ lib.optional (!kdeIntegration) wrapGAppsHook
++    ++ lib.optional kdeIntegration wrapQtAppsHook;
+ 
+   buildInputs = with xorg;
+     [ ant ArchiveZip boost cairo clucene_core
