@@ -1,55 +1,39 @@
-From: "rtacconi" <rtacconi@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: terraform-provider-libvirt: Provider "libvirt" not available for installation
-Date: Sat, 14 Nov 2020 21:09:21 +0000
-Message-ID: <103840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] transition from paperspace to gradient
+Date: Sat, 14 Nov 2020 21:10:07 +0000
+Message-ID: <103841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103840
-X-GitHub-Login: rtacconi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103841
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-The Terraform libvirt provider is not found even if it is installed
+###### Motivation for this change
 
-**To Reproduce**
-I have the following packages installed:
+This PR contains some changes to resolve the reverse dependencies broken by the automatic PR #103814.
 
-  environment.systemPackages = with pkgs; [
-    wget vim curl pkgconfig pkg-config go git unzip
-    terraform-providers.libvirt terraform
-    libvirt libvirt-glib parted tmux
-    python38Packages.libvirt python38
-    ruby_2_7 rubyPackages_2_7.ruby-libvirt
-    nomad consul vault
-  ];
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+Upstream paperspace has worked to rewrite its SDK which involves an update of the complete stack. The dangerous this here is this update includes `wheel` and `numpy` (even though for this one, it is a revision update).
 
-When I run terraform init I get the message that libvirt provider is not found:
-# terraform init
+If you want to run nixpkgs-review, prepare for a big build I guess, I compiled the packages inside this PR only.
 
-Initializing the backend...
+This will not compile before PR #103814 is merged.
 
-Initializing provider plugins...
-- Checking for available provider plugins...
+###### Things done
 
-Provider "libvirt" not available for installation.
-
-**Notify maintainers**
-
-**Metadata**
-# nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.76, NixOS, 20.09.1721.896270d629e (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Package:
-terraform-provider-libvirt
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/103840
+GitHub: https://github.com/NixOS/nixpkgs/pull/103841
+base-commit: cb7c39605051c7b268f8e0c5c47818a06b5d88c5
