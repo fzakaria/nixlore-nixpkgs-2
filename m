@@ -1,56 +1,33 @@
-From: "wchresta" <wchresta@users.noreply.github.com>
+From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Idris2: repl fails to start
-Date: Sat, 14 Nov 2020 19:53:57 +0000
-Message-ID: <103557.c727257279@nixpkgs.nixlore.dev>
-In-Reply-To: <103557@nixpkgs.nixlore.dev>
-References: <103557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia-x11: 450.66 -> 455.38 [20.09]
+Date: Sat, 14 Nov 2020 19:55:31 +0000
+Message-ID: <103834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103557#issuecomment-727257279
-X-GitHub-Login: wchresta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103834
+X-GitHub-Login: dfoxfranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi. Yeah it looks like something is interacting with what you have in your env. The string `idris2_readBufferData` should show up twice; seems like pasting messed it up; sorry about that.
+###### Motivation for this change
 
-The big hammer would be to use strace: 
-```
-$ nix-shell -p idris2
-[nix-shell:~]$ strace idris2 2>&1 | grep ^openat
-```
+nvidia-x11 versions 450.31 through 455.28 contain a serious performance regression that make my system nearly unusable. This is fixed in 455.38; the relevant changelog entry is "Fixed a performance regression in the NVIDIA X driver which affected some X11 RENDER extension use cases". I'd appreciate seeing this backported to 20.09, given that (absent #99323) it's very difficult to use a custom version of nvidia-x11 without completely forking nixpkgs.
 
-And then look for which files and directories it's trying to access to find the supporting shared library. For me it looks like this:
-```
-openat(AT_FDCWD, "/nix/store/l8rj4sn0xjhz9jysxjc65ch0y6yfpqaj-idris2-0.2.1/bin/idris2", O_RDONLY) = 3
-[...]
-openat(AT_FDCWD, "/nix/store/l8rj4sn0xjhz9jysxjc65ch0y6yfpqaj-idris2-0.2.1/bin/.idris2-wrapped", O_RDONLY) = 3
-openat(AT_FDCWD, "/nix/store/l8rj4sn0xjhz9jysxjc65ch0y6yfpqaj-idris2-0.2.1/idris2-0.2.1/lib/libidris2_support.so", O_RDONLY|O_CLOEXEC) = 4
-``` 
+###### Things done
 
-Compare that with the `--pure` version that seems to work for you:
-```
-$ nix-shel --pure -p idris2
-[nix-shell:~]$ strace idris2 2>&1 | grep ^openat
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Do you have chez or scheme installed in your env?
-
-Another thing you could try is to check which scheme is used:
-```
-[nix-shell:~]$ head $(which -a .idris2-wrapped)
-#!/nix/store/0maz8kkzxs2z52d4h22rj1j2bavccwx1-chez-scheme-9.5.4/bin/scheme --script
-chez()$>,P�30���������Z����0���������p�`���lp�f��lZb��
-```
-
-There might be a difference for your scheme in the two cases (for pure and non-pure). (You can ignore the jibberisch; only the path after #!  is interesting).
-
-
-Another thing you could check is to look at some of the environment variables.
-
-```
-$ nix-shell --pure -p idris2 --run export > pure-export.log
-$ nix-shell -p idris2 --run export > non-pure-export.log
-```
-
-and then compare the two outputs. Especially interesting would be differences in `CHEZ`, anything that starts with `IDRIS2_`, or `LD_LIBRARY_PATH`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103834
+base-commit: 808f24928b8e4650cad4b0cc1ae777cadb1c1a6e
