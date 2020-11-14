@@ -1,37 +1,44 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] youtube-dl: 2020-09-20 -> 2020.11.01.1
-Date: Sat, 14 Nov 2020 09:45:15 +0000
-Message-ID: <103788.patch.226592a72f2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] openldap: add patch to fix unauthenticated nullptr dereference in slapd
+Date: Sat, 14 Nov 2020 09:45:16 +0000
+Message-ID: <103788.patch.4af6d342dfe8@nixpkgs.nixlore.dev>
 In-Reply-To: <103788@nixpkgs.nixlore.dev>
 References: <103788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103788/commits/226592a72f2e5bdc61d94f4284d3f38a892c2c29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103788/commits/4af6d342dfe8e9af59152231e0d600a6583a3294
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2038e9139ce70517bd4e7fe929bad174b4cbc4e7)
----
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This vulnerability does not have a CVE yet.
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index e3b64939a0a4..7de5f2369bc0 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -18,11 +18,11 @@ buildPythonPackage rec {
-   # The websites youtube-dl deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2020.09.20";
-+  version = "2020.11.01.1";
- 
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
--    sha256 = "1pkw3hnkddk1kqv0in152q1k4jjgbmf2xvc9j3r5nd38z6f7j6mc";
-+    sha256 = "06lhba4b9bm6f5yqrb5xvdr0l5shwd95djf9nlpg86prr5xihqks";
+https://security-tracker.debian.org/tracker/TEMP-0000000-DD4835
+https://bugs.openldap.org/show_bug.cgi?id=9370
+(cherry picked from commit 307abd9eae0d02de7a517a309145d0d9f162706f)
+---
+ pkgs/development/libraries/openldap/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index 7f9c2dbf3ee9..1304799f56c9 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -8,6 +8,16 @@ stdenv.mkDerivation rec {
+     sha256 = "0qmy2jkk6v9iqwrsdsn8s7lwzaplr01a2mgf21r6nl66lig7g47l";
    };
  
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
++  patches = [
++    (fetchurl {
++      # Fix a null-ptr dereference for unauthenticated packet in slapd
++      # NO CVE yet
++      # https://bugs.openldap.org/show_bug.cgi?id=9370
++      url = "https://git.openldap.org/openldap/openldap/-/commit/4c774220a752bf8e3284984890dc0931fe73165d.patch";
++      sha256 = "1vkbb6szscnhch5zzf6iq104l3dkwd50rih8jk9y0s2vgyz76mil";
++    })
++  ];
++
+   # TODO: separate "out" and "bin"
+   outputs = [ "out" "dev" "man" "devdoc" ];
+ 
