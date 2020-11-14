@@ -1,17 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flood: init at 3.1.0
-Date: Sat, 14 Nov 2020 06:11:15 +0000
-Message-ID: <102552.c727152230@nixpkgs.nixlore.dev>
-In-Reply-To: <102552@nixpkgs.nixlore.dev>
-References: <102552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 246.6 -> 247
+Date: Sat, 14 Nov 2020 10:15:39 +0000
+Message-ID: <102355.c727181483@nixpkgs.nixlore.dev>
+In-Reply-To: <102355@nixpkgs.nixlore.dev>
+References: <102355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102552#issuecomment-727152230
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102355#issuecomment-727181483
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
+I upstreamed https://github.com/systemd/systemd/pull/17580 which means a big patch less between nixos-systemd and upstream. This is included in rc2.
