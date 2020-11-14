@@ -1,27 +1,17 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "alex-ameen" <alex-ameen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eyewitness: init at v20201021.1
-Date: Fri, 13 Nov 2020 23:35:45 +0000
-Message-ID: <101893.rc523285542@nixpkgs.nixlore.dev>
-In-Reply-To: <101893.rc519726089@nixpkgs.nixlore.dev>
-References: <101893@nixpkgs.nixlore.dev> <101893.rc519726089@nixpkgs.nixlore.dev>
+Subject: Re: Fontconfig 2.13 without recent patches makes parts of Emacs unusable
+Date: Sat, 14 Nov 2020 05:46:17 +0000
+Message-ID: <101813.c727149764@nixpkgs.nixlore.dev>
+In-Reply-To: <101813@nixpkgs.nixlore.dev>
+References: <101813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101893#discussion_r523285542
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101813#issuecomment-727149764
+X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/eyewitness/default.nix b/pkgs/tools/security/eyewitness/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  # executing firefox in Xvfb so have a somewhat 'heavy' dependency tree.
-> +  #
-> +  # After EyeWitness finishes processing, firefox and Xvfb are terminated.
-> +  propagatedBuildInputs = [
-> +    firefox
-> +    geckodriver
-> +    xorg.xorgserver
-> +    python37
+I was stuck on this for 3 days. I can confirm that removing `google-fonts` fixed the issue...
 
-Done.
+Tracking the issue from `gdb` to here was so painful. So happy, I can sleep now.
