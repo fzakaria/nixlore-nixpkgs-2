@@ -1,12 +1,12 @@
 From: "RonanMacF" <macfhlar@tcd.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] vimPlugins.codi-vim: init at 2020-07-25
-Date: Sat, 14 Nov 2020 19:09:18 +0000
-Message-ID: <103828.patch.f196a521e209@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] vimPlugins.plenary-nvim: init at 2020-11-06
+Date: Sat, 14 Nov 2020 19:09:19 +0000
+Message-ID: <103828.patch.de57a4cf45f6@nixpkgs.nixlore.dev>
 In-Reply-To: <103828@nixpkgs.nixlore.dev>
 References: <103828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103828/commits/f196a521e20986529a54590d46548ed29f17efdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103828/commits/de57a4cf45f6488edb9dc9008c69ac46685ed84c
 X-GitHub-Login: RonanMacF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index dc4235dab2c6..0e6773884af0 100644
+index 0e6773884af0..8d584f89d793 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -483,6 +483,18 @@ let
-     meta.homepage = "https://github.com/neoclide/coc.nvim/";
+@@ -2782,6 +2782,18 @@ let
+     meta.homepage = "https://github.com/aklt/plantuml-syntax/";
    };
  
-+  codi-vim = buildVimPluginFrom2Nix {
-+    pname = "codi-vim";
-+    version = "2020-07-25";
++  plenary-nvim = buildVimPluginFrom2Nix {
++    pname = "plenary-nvim";
++    version = "2020-11-06";
 +    src = fetchFromGitHub {
-+      owner = "metakirby5";
-+      repo = "codi.vim";
-+      rev = "08e26f4dc4bdb0cbc790474beb29a48e7a9c8ceb";
-+      sha256 = "1qwacymipshfvvg7ya7gsfz1r65q44qjjsgya6wm81n04q9rpxfx";
++      owner = "nvim-lua";
++      repo = "plenary.nvim";
++      rev = "e2a73c8e238f0e8d70fe4c20f7120660ccecf6e7";
++      sha256 = "12l718c7r0jfnl95f6ifnzk5pyp08yp0mqxqa4nc8c2lwnc3pm6q";
 +    };
-+    meta.homepage = "https://github.com/metakirby5/codi.vim/";
++    meta.homepage = "https://github.com/nvim-lua/plenary.nvim/";
 +  };
 +
-   colorizer = buildVimPluginFrom2Nix {
-     pname = "colorizer";
-     version = "2020-07-23";
+   pony-vim-syntax = buildVimPluginFrom2Nix {
+     pname = "pony-vim-syntax";
+     version = "2017-09-26";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 3ddd3f5c132d..f108bb4fa48c 100644
+index f108bb4fa48c..9aa725a4e1b3 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -305,6 +305,7 @@ mboughaba/i3config.vim
- megaannum/forms
- megaannum/self
- mengelbrecht/lightline-bufferline
-+metakirby5/codi.vim
- mfukar/robotframework-vim
- mg979/vim-visual-multi
- mhartington/oceanic-next
+@@ -374,6 +374,7 @@ nvie/vim-flake8
+ nvim-lua/completion-nvim
+ nvim-lua/diagnostic-nvim
+ nvim-lua/lsp_extensions.nvim
++nvim-lua/plenary.nvim
+ nvim-telescope/telescope.nvim
+ nvim-treesitter/completion-treesitter
+ nvim-treesitter/nvim-treesitter
