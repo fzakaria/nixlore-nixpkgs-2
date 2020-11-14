@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liblinear: 2.41 -> 2.42
-Date: Sat, 14 Nov 2020 05:12:49 +0000
-Message-ID: <103771.patch.06d328c3460b@nixpkgs.nixlore.dev>
-In-Reply-To: <103771@nixpkgs.nixlore.dev>
-References: <103771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awsweeper: 0.7.0 -> 0.10.2
+Date: Sat, 14 Nov 2020 05:17:21 +0000
+Message-ID: <103772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103771/commits/06d328c3460bc07db4271bc3e63481c5ec1b45cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103772
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/liblinear/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/liblinear/default.nix b/pkgs/development/libraries/liblinear/default.nix
-index 86d306d0a07f..67eb8748f16c 100644
---- a/pkgs/development/libraries/liblinear/default.nix
-+++ b/pkgs/development/libraries/liblinear/default.nix
-@@ -4,13 +4,13 @@ let
-   soVersion = "4";
- in stdenv.mkDerivation rec {
-   pname = "liblinear";
--  version = "2.41";
-+  version = "2.42";
- 
-   src = fetchFromGitHub {
-     owner = "cjlin1";
-     repo = "liblinear";
-     rev = "v${builtins.replaceStrings ["."] [""] version}";
--    sha256 = "1mykrzka2wxnvvjh21hisabs5fsxqzdhkxw9m08h24c58vfiwsd8";
-+    sha256 = "0p0hpjajfkskhd7jiv5zwhfa8hi49q3mgifjlkqvy99xspv98ijj";
-   };
- 
-   outputs = [ "bin" "dev" "out" ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103772
+base-commit: 6502a6748cdc0104f6af40b99fd88782ad6f90cc
