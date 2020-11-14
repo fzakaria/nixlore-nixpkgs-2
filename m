@@ -1,15 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-slicer: 2.2.54.2 -> 2.3.55.2
-Date: Sat, 14 Nov 2020 10:51:11 +0000
-Message-ID: <103769.c727186836@nixpkgs.nixlore.dev>
-In-Reply-To: <103769@nixpkgs.nixlore.dev>
-References: <103769@nixpkgs.nixlore.dev>
+Subject: Re: How to "make" wifi drivers
+Date: Sat, 14 Nov 2020 10:53:15 +0000
+Message-ID: <103792.c727187231@nixpkgs.nixlore.dev>
+In-Reply-To: <103792@nixpkgs.nixlore.dev>
+References: <103792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103769#issuecomment-727186836
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103792#issuecomment-727187231
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just checked — it segfaults for some reason. Is it working for you?
+https://nixos.org/nixpkgs/manual/ is what you're looking for.
