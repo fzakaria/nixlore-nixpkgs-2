@@ -1,67 +1,64 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.spinners: init at 0.0.24
-Date: Sat, 14 Nov 2020 21:10:09 +0000
-Message-ID: <103841.patch.8750b7f1bcc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.halo: init at 0.0.31
+Date: Sat, 14 Nov 2020 21:10:10 +0000
+Message-ID: <103841.patch.87bd7a5ed86e@nixpkgs.nixlore.dev>
 In-Reply-To: <103841@nixpkgs.nixlore.dev>
 References: <103841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103841/commits/8750b7f1bcc2f1ccaafcf721ec1808fec13ef4c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103841/commits/87bd7a5ed86e7070cae2fe7e3c46c45b0324fcc2
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9c50f779a6302d18b7f7d7cee5593e3643840156)
+(cherry picked from commit 99e71b7125142fe33655cffe6b1a3ccf9b95e2a1)
 ---
- .../python-modules/spinners/default.nix       | 27 +++++++++++++++++++
+ .../python-modules/halo/default.nix           | 24 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/spinners/default.nix
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/halo/default.nix
 
-diff --git a/pkgs/development/python-modules/spinners/default.nix b/pkgs/development/python-modules/spinners/default.nix
+diff --git a/pkgs/development/python-modules/halo/default.nix b/pkgs/development/python-modules/halo/default.nix
 new file mode 100644
-index 000000000000..62cbb969fd2c
+index 000000000000..84cb89fd0cb4
 --- /dev/null
-+++ b/pkgs/development/python-modules/spinners/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, fetchPypi, buildPythonPackage, termcolor, six
-+, log-symbols }:
++++ b/pkgs/development/python-modules/halo/default.nix
+@@ -0,0 +1,24 @@
++{ lib, fetchPypi, buildPythonPackage, colorama, spinners }:
 +
 +buildPythonPackage rec {
-+  pname = "spinners";
-+  version = "0.0.24";
++  pname = "halo";
++  version = "0.0.31";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "HrautHgdcqtC7YoB3PIPMAK/UHQNcVTRL7jJdpv54n8=";
++    sha256 = "e2ejUh7pHVO3FS1O40UoEeHSpjIZdRN3Yus9cAY8ydY=";
 +  };
 +
-+  propagatedBuildInputs = [ termcolor six log-symbols ];
++  propagatedBuildInputs = [ colorama spinners ];
 +
 +  # tries to use /homeless-shelter to mimic container usage, etc
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "spinners" ];
-+
 +  meta = with lib; {
-+    description = "More than 60 spinners for terminal";
-+    homepage    = "https://github.com/manrajgrover/py-spinners";
-+    license     = licenses.mit;
++    description = "Python API for Paperspace Cloud";
++    homepage    = "https://paperspace.com";
++    license     = licenses.isc;
 +    platforms   = platforms.unix;
 +    maintainers = with maintainers; [ freezeboy ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2215e28f967c..4d78b3e84705 100644
+index 4d78b3e84705..0c794bfba58f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7013,6 +7013,8 @@ in {
+@@ -2723,6 +2723,8 @@ in {
  
-   spidev = callPackage ../development/python-modules/spidev { };
+   ha-ffmpeg = callPackage ../development/python-modules/ha-ffmpeg { };
  
-+  spinners = callPackage ../development/python-modules/spinners { };
++  halo = callPackage ../development/python-modules/halo { };
 +
-   splinter = callPackage ../development/python-modules/splinter { };
+   handout = callPackage ../development/python-modules/handout { };
  
-   spotipy = callPackage ../development/python-modules/spotipy { };
+   HAP-python = callPackage ../development/python-modules/HAP-python { };
