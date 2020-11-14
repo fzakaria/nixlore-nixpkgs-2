@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Initial implementation of cross-compilation to Knuth's MMIX
-Date: Sat, 14 Nov 2020 17:46:25 +0000
-Message-ID: <102766.merged.1605375985@nixpkgs.nixlore.dev>
-In-Reply-To: <102766@nixpkgs.nixlore.dev>
-References: <102766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] verilog: unstable-2020-08-24 -> 11.0
+Date: Sat, 14 Nov 2020 19:08:07 +0000
+Message-ID: <102943.c727252052@nixpkgs.nixlore.dev>
+In-Reply-To: <102943@nixpkgs.nixlore.dev>
+References: <102943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102766
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102943#issuecomment-727252052
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86fedc3a921e0e8a6d425613f28a5f37e2e6417f.
+Had to rebase because of the https://github.com/NixOS/nixpkgs/commit/58a906a7bf05482842cc9688a6a898e59b267de7
