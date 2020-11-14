@@ -1,15 +1,17 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: download from mercurial repository to GitHub
-Date: Fri, 13 Nov 2020 13:16:37 +0000
-Message-ID: <102418.c726758920@nixpkgs.nixlore.dev>
-In-Reply-To: <102418@nixpkgs.nixlore.dev>
-References: <102418@nixpkgs.nixlore.dev>
+Subject: Re: Package "vistafonts" fails sha1 check
+Date: Sat, 14 Nov 2020 00:36:57 +0000
+Message-ID: <102450.c727100586@nixpkgs.nixlore.dev>
+In-Reply-To: <102450@nixpkgs.nixlore.dev>
+References: <102450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102418#issuecomment-726758920
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102450#issuecomment-727100586
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@basvandijk from my understanding the repository contains code produced during intial development of first java 8 release. So I don't think that tag you mentioned reflects the current state nixpkgs is shipping now.
+Fixed by https://github.com/NixOS/nixpkgs/commit/999e24d2472213a76e549beb9a823fe380b70483.
+
+@omasanori You cannot use `nix-prefetch-url` since `fetchzip` builds a fixed output derivation and the hash is the checksun of the produced directory tree, not the downloaded file.
