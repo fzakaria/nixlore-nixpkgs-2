@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fingerprint support for Lenovo P50 was reverted
-Date: Sat, 14 Nov 2020 15:10:15 +0000
-Message-ID: <103739.c727220682@nixpkgs.nixlore.dev>
-In-Reply-To: <103739@nixpkgs.nixlore.dev>
-References: <103739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.cypari2: 2.1.1 -> 2.1.2
+Date: Sat, 14 Nov 2020 15:11:54 +0000
+Message-ID: <103810.c727220909@nixpkgs.nixlore.dev>
+In-Reply-To: <103810@nixpkgs.nixlore.dev>
+References: <103810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103739#issuecomment-727220682
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103810#issuecomment-727220909
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And there is also https://gitlab.freedesktop.org/3v1n0/libfprint-tod-vfs0090
-
-It is confusing https://gitlab.freedesktop.org/3v1n0/libfprint/-/issues/3
+Are maintainer teams a thing now?
