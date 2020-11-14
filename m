@@ -1,34 +1,32 @@
-From: "JesusMtnez" <jesusmartinez93@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.scalameta.metals: 1.9.4 -> 1.9.6
-Date: Sat, 14 Nov 2020 09:50:07 +0000
-Message-ID: <103791.patch.12e0feac117e@nixpkgs.nixlore.dev>
-In-Reply-To: <103791@nixpkgs.nixlore.dev>
-References: <103791@nixpkgs.nixlore.dev>
+Subject: How to "make" wifi drivers
+Date: Sat, 14 Nov 2020 09:52:09 +0000
+Message-ID: <103792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103791/commits/12e0feac117e9040334c2604f8d2b38d3d1ddf0a
-X-GitHub-Login: JesusMtnez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103792
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8281820c96651de93b37563971d17506b1d721af)
----
- pkgs/misc/vscode-extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I have some linux drivers for a Realtek wifi card. There is a simple bash script which gets the kernel version and architecture and runs the make command. I know some nixos and that it does things differently by softlinking them into the nix store.
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 04eabef9ec3c..881e47598180 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -158,8 +158,8 @@ in
-     mktplcRef = {
-       name = "metals";
-       publisher = "scalameta";
--      version = "1.9.0";
--      sha256 = "0p2wbnw98zmjbfiz4mi1mh131s78r01kjnja339lwdigqxg88gi6";
-+      version = "1.9.6";
-+      sha256 = "12sjzk64kz7z8zqh3zg1dyb3v4c5xxgi1ain1jvw8hwf0hicqlgi";
-     };
-     meta = {
-       license = stdenv.lib.licenses.asl20;
+I installed pkgs.gnumake and run the make command. The make command could not find the linux headers, so I installed those. But 'make' still could not find linux headers in appropriate place (as it does not know about nix store), I guess it is because of softlinking. Below is output of the bash script:
+
+`
+make ARCH=x86_64 CROSS_COMPILE= -C /lib/modules/5.4.75/build M=/home/rajat/Downloads/Linux/a/a1/driver/rtl8821CU_WiFi_linux_v5.2.5.3_24795.20171031_COEX20170310-1212  modules
+make[1]: *** /lib/modules/5.4.75/build: No such file or directory.  Stop.
+make: *** [Makefile:1893: modules] Error 2
+##################################################
+Compile make driver error: 2
+Please check error Mesg
+##################################################
+`
+
+Here's a link to drivers I am trying to install: https://drive.google.com/file/d/1WV9pv6aahT-s4J-nSZU_ne3c07r0kCUC/view?usp=sharing
+
+So how do you "make" packages the nix way?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/103792
