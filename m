@@ -1,31 +1,68 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] antiprism: init at 0.26
-Date: Sat, 14 Nov 2020 03:38:31 +0000
-Message-ID: <103768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] antiprism: init at 0.26
+Date: Sat, 14 Nov 2020 03:38:32 +0000
+Message-ID: <103768.patch.f61b91cec465@nixpkgs.nixlore.dev>
+In-Reply-To: <103768@nixpkgs.nixlore.dev>
+References: <103768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103768/commits/f61b91cec4654ce730141c1f58a9ec521ab70888
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103768
-base-commit: d95835945319eb9ee14ae1b2853c80991ce9ecae
+ .../science/geometry/antiprism/default.nix    | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/science/geometry/antiprism/default.nix
+
+diff --git a/pkgs/applications/science/geometry/antiprism/default.nix b/pkgs/applications/science/geometry/antiprism/default.nix
+new file mode 100644
+index 000000000000..4691291a4257
+--- /dev/null
++++ b/pkgs/applications/science/geometry/antiprism/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv
++, fetchFromGitHub
++, autoreconfHook
++, libX11
++, libGL
++, libGLU
++, freeglut }:
++
++stdenv.mkDerivation rec {
++  pname = "antiprism";
++  version = "0.26";
++
++  src = fetchFromGitHub {
++    owner = "antiprism";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-5FE6IbYKk7eMT985R9NCX3GDXE8SrdVHFcCpKeJvKtQ=";
++  };
++
++  nativeBuildInputs = [ autoreconfHook ];
++  buildInputs = [ libX11 libGLU libGL.dev freeglut.dev ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://www.antiprism.com";
++    description = "A collection of programs for generating, manipulating, transforming and viewing polyhedra";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ AndersonTorres ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 74b21e526bae..b30e42e100d8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1163,6 +1163,8 @@ in
+ 
+   gaia = callPackage ../development/libraries/gaia { };
+ 
++  antiprism = callPackage ../applications/science/geometry/antiprism { };
++
+   gama = callPackage ../applications/science/geometry/gama { };
+ 
+   gamecube-tools = callPackage ../development/tools/gamecube-tools { };
