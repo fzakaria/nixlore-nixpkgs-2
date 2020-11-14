@@ -1,12 +1,12 @@
 From: "Timothy Stott" <stott.timothy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/16] terraform-providers.local: build with Go module
-Date: Sat, 14 Nov 2020 17:07:13 +0000
-Message-ID: <103822.patch.59873c99a2e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/16] terraform-providers.http: 1.2.0 -> 2.0.0
+Date: Sat, 14 Nov 2020 17:07:14 +0000
+Message-ID: <103822.patch.f23ca5e08458@nixpkgs.nixlore.dev>
 In-Reply-To: <103822@nixpkgs.nixlore.dev>
 References: <103822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103822/commits/59873c99a2e8a7dd7b9987ddd450b6376de9a444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103822/commits/f23ca5e084582ffa02941ef6a70aabf8930d8ec0
 X-GitHub-Login: timstott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,22 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../networking/cluster/terraform-providers/default.nix    | 8 --------
- .../networking/cluster/terraform-providers/providers.json | 1 +
- 2 files changed, 1 insertion(+), 8 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json | 7 ++++---
+ 2 files changed, 4 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index d51e53f9c9bc..f433e3b74f26 100644
+index f433e3b74f26..2fd198d91406 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
 +++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -120,14 +120,6 @@ let
+@@ -112,14 +112,6 @@ let
        '';
      });
  
--    # https://github.com/hashicorp/terraform-provider-local/pull/40
--    local = automated-providers.local.overrideAttrs (attrs: {
+-    # https://github.com/hashicorp/terraform-provider-http/pull/40
+-    http = automated-providers.http.overrideAttrs (attrs: {
 -      prePatch = attrs.prePatch or "" + ''
--        substituteInPlace go.mod --replace terraform-providers/terraform-provider-local hashicorp/terraform-provider-local
--        substituteInPlace main.go --replace terraform-providers/terraform-provider-local hashicorp/terraform-provider-local
+-        substituteInPlace go.mod --replace terraform-providers/terraform-provider-http hashicorp/terraform-provider-http
+-        substituteInPlace main.go --replace terraform-providers/terraform-provider-http hashicorp/terraform-provider-http
 -      '';
 -    });
 -
@@ -37,14 +37,20 @@ index d51e53f9c9bc..f433e3b74f26 100644
      ansible = callPackage ./ansible {};
      cloudfoundry = callPackage ./cloudfoundry {};
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index b4b78658d330..ab1bbeff19df 100644
+index ab1bbeff19df..a3116fc17b8c 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -510,6 +510,7 @@
-     "repo": "terraform-provider-local",
-     "rev": "v2.0.0",
-     "sha256": "0c1mk63lh3qmj8pl80lyvvsgyg4gg7673abr8cfxrj45635h74z5",
+@@ -395,9 +395,10 @@
+     "owner": "hashicorp",
+     "provider-source-address": "registry.terraform.io/hashicorp/http",
+     "repo": "terraform-provider-http",
+-    "rev": "v1.2.0",
+-    "sha256": "0q8ichbqrq62q1j0rc7sdz1jzfwg2l9v4ac9jqf6y485dblhmwqd",
+-    "version": "1.2.0"
++    "rev": "v2.0.0",
++    "sha256": "0x6a9qf819g16dj9inyvhwff67xy0ixyy70ck56lkidrldara444",
 +    "vendorSha256": null,
-     "version": "2.0.0"
++    "version": "2.0.0"
    },
-   "logentries": {
+   "huaweicloud": {
+     "owner": "terraform-providers",
