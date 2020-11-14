@@ -1,64 +1,40 @@
 From: "Timothy Stott" <stott.timothy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/16] terraform-providers: support providers with Go module
-Date: Sat, 14 Nov 2020 17:07:06 +0000
-Message-ID: <103822.patch.3c5c4dbe9766@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/16] terraform-providers.aws: 2.65.0 -> 3.15.0
+Date: Sat, 14 Nov 2020 17:07:07 +0000
+Message-ID: <103822.patch.226a3908611a@nixpkgs.nixlore.dev>
 In-Reply-To: <103822@nixpkgs.nixlore.dev>
 References: <103822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103822/commits/3c5c4dbe9766ed9817e7bbc00fcd20b567e09751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103822/commits/226a3908611aa2cd9bd4187e232628cf9ce2b2c5
 X-GitHub-Login: timstott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cluster/terraform-providers/default.nix   | 23 +++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ .../cluster/terraform-providers/providers.json           | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index 6ce7ad6092af..a66da4748c14 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, buildGoModule
- , buildGoPackage
- , fetchFromGitHub
- , callPackage
-@@ -7,7 +8,23 @@
- let
-   list = lib.importJSON ./providers.json;
- 
--  toDrv = name: data:
-+  buildWithGoModule = data:
-+    buildGoModule {
-+      pname = data.repo;
-+      version = data.version;
-+      subPackages = [ "." ];
-+      src = fetchFromGitHub {
-+        inherit (data) owner repo rev sha256;
-+      };
-+      vendorSha256 = data.vendorSha256 or null;
-+
-+      # Terraform allow checking the provider versions, but this breaks
-+      # if the versions are not provided via file paths.
-+      postBuild = "mv $NIX_BUILD_TOP/go/bin/${data.repo}{,_v${data.version}}";
-+      passthru = data;
-+    };
-+
-+  buildWithGoPackage = data:
-     buildGoPackage {
-       pname = data.repo;
-       version = data.version;
-@@ -50,7 +67,9 @@ let
-     });
- 
-   # These providers are managed with the ./update-all script
--  automated-providers = lib.mapAttrs (toDrv) list;
-+  automated-providers = lib.mapAttrs (_: attrs:
-+    (if (lib.hasAttr "vendorSha256" attrs) then buildWithGoModule else buildWithGoPackage)
-+      attrs) list;
- 
-   # These are the providers that don't fall in line with the default model
-   special-providers = {
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 3136529baed4..97c950bdba7f 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -66,12 +66,13 @@
+     "version": "2.14.1"
+   },
+   "aws": {
+-    "owner": "terraform-providers",
++    "owner": "hashicorp",
+     "provider-source-address": "registry.terraform.io/hashicorp/aws",
+     "repo": "terraform-provider-aws",
+-    "rev": "v2.65.0",
+-    "sha256": "005vs1qd6payicxldc9lr4w6kzr58xw9b930j52g1q7hlddl5mbb",
+-    "version": "2.65.0"
++    "rev": "v3.15.0",
++    "sha256": "0rxpdxg5p478sipbhq2x347gs5wrlwz4ggy9z007cbp34yhb2wka",
++    "vendorSha256": "0vapfnd4c8jb15pdjnnb97vgsvfakjvl1czccbfy0znhdk2ynz02",
++    "version": "3.15.0"
+   },
+   "azuread": {
+     "owner": "terraform-providers",
