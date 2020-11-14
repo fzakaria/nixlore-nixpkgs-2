@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.cypari2: 2.1.1 -> 2.1.2
-Date: Sat, 14 Nov 2020 15:49:50 +0000
-Message-ID: <103810.c727226104@nixpkgs.nixlore.dev>
-In-Reply-To: <103810@nixpkgs.nixlore.dev>
-References: <103810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abcl: update source archive hash
+Date: Sat, 14 Nov 2020 15:51:31 +0000
+Message-ID: <103696.merged.1605369091@nixpkgs.nixlore.dev>
+In-Reply-To: <103696@nixpkgs.nixlore.dev>
+References: <103696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103810#issuecomment-727226104
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103696
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timokau yep https://github.com/NixOS/nixpkgs/blob/master/maintainers/team-list.nix
+Merged into master as 572bf2b5cb2b264456ef816cb0a4122d4ec554f2.
