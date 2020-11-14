@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qvge: init at 0.6.1
-Date: Sat, 14 Nov 2020 13:40:52 +0000
-Message-ID: <103647.c727208883@nixpkgs.nixlore.dev>
-In-Reply-To: <103647@nixpkgs.nixlore.dev>
-References: <103647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubootRockPi4: init
+Date: Sat, 14 Nov 2020 13:44:06 +0000
+Message-ID: <103735.rc523421258@nixpkgs.nixlore.dev>
+In-Reply-To: <103735.rc523299092@nixpkgs.nixlore.dev>
+References: <103735@nixpkgs.nixlore.dev> <103735.rc523299092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103647#issuecomment-727208883
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103735#discussion_r523421258
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sikmir Thanks for packaging this!
+> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+> @@ -394,4 +394,15 @@ in {
+> [...]
+> +
+> +  ubootRockPi4 = buildUBoot {
+> +    defconfig = "rock-pi-4-rk3399_defconfig";
+> +    extraMeta.platforms = ["aarch64-linux"];
+> +    BL31 = "${armTrustedFirmwareRK3399}/bl31.elf";
+> +    filesToInstall = [ "u-boot.itb" "idbloader.img"];
+> +    postBuild = ''
+> +      ./tools/mkimage -n rk3399 -T rksd -d tpl/u-boot-tpl.bin idbloader.img
+
+I guess this comment can be resolved as the code I had here was just duplicating efforts?
