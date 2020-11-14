@@ -1,102 +1,169 @@
 From: "xvuko" <nix@vuko.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ulogd: init at 2.0.7
-Date: Sat, 14 Nov 2020 12:05:54 +0000
-Message-ID: <103804.patch.d7d7431619e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/ulogd: init
+Date: Sat, 14 Nov 2020 12:05:55 +0000
+Message-ID: <103804.patch.06cfa0c23c15@nixpkgs.nixlore.dev>
 In-Reply-To: <103804@nixpkgs.nixlore.dev>
 References: <103804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103804/commits/d7d7431619e5430a30eb334dcf568bc46978ec3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103804/commits/06cfa0c23c15f57c219f2ed57bdfddf2f7e53119
 X-GitHub-Login: xvuko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/ulogd/default.nix | 63 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/os-specific/linux/ulogd/default.nix
+ nixos/modules/module-list.nix            |  1 +
+ nixos/modules/services/logging/ulogd.nix | 48 +++++++++++++++
+ nixos/tests/ulogd.nix                    | 75 ++++++++++++++++++++++++
+ 3 files changed, 124 insertions(+)
+ create mode 100644 nixos/modules/services/logging/ulogd.nix
+ create mode 100644 nixos/tests/ulogd.nix
 
-diff --git a/pkgs/os-specific/linux/ulogd/default.nix b/pkgs/os-specific/linux/ulogd/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 0a38fa317305..e113ed1d0df3 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -396,6 +396,7 @@
+   ./services/logging/rsyslogd.nix
+   ./services/logging/syslog-ng.nix
+   ./services/logging/syslogd.nix
++  ./services/logging/ulogd.nix
+   ./services/mail/clamsmtp.nix
+   ./services/mail/davmail.nix
+   ./services/mail/dkimproxy-out.nix
+diff --git a/nixos/modules/services/logging/ulogd.nix b/nixos/modules/services/logging/ulogd.nix
 new file mode 100644
-index 000000000000..da34df2add10
+index 000000000000..439048a66117
 --- /dev/null
-+++ b/pkgs/os-specific/linux/ulogd/default.nix
-@@ -0,0 +1,63 @@
-+{ stdenv, fetchurl, gnumake, libnetfilter_acct, libnetfilter_conntrack,
-+libnetfilter_log, libmnl, libnfnetlink, automake, autoconf, autogen, libtool,
-+pkg-config, libpcap, linuxdoc-tools, autoreconfHook }:
++++ b/nixos/modules/services/logging/ulogd.nix
+@@ -0,0 +1,48 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  version = "2.0.7";
-+  pname = "ulogd";
++with lib;
++let
++  cfg = config.services.ulogd;
++  settingsFormat = pkgs.formats.ini { };
++  settingsFile = settingsFormat.generate "ulogd.conf" cfg.settings;
++in {
++  options = {
++    services.ulogd = {
++      enable = mkEnableOption "ulogd";
 +
-+  src = fetchurl {
-+    url = "https://netfilter.org/projects/${pname}/files/${pname}-${version}.tar.bz2";
-+    sha256 = "0ax9959c4bapq78n13bbaibcf1gwjir3ngx8l2dh45lw9m4ha2lr";
++      settings = mkOption {
++        example = {
++          global.stack = "stack=log1:NFLOG,base1:BASE,pcap1:PCAP";
++          log1.group = 2;
++          pcap1 = {
++            file = "/var/log/ulogd.pcap";
++            sync = 1;
++          };
++        };
++        type = settingsFormat.type;
++        default = {};
++        description = "Configuration for ulogd. See <literal>./share/doc/ulogd/</literal> in <literal>pkgs.ulogd.doc</literal>.";
++      };
++
++      logLevel = mkOption {
++        type = types.enum [ 1 3 5 7 8 ];
++        default = 5;
++        description = "Log level (1 = debug, 3 = info, 5 = notice, 7 = error, 8 = fatal)";
++      };
++    };
 +  };
 +
-+  outputs = [ "out" "doc" "man"];
++  config = mkIf cfg.enable {
++    systemd.services.ulogd = with pkgs; {
++      description = "Ulogd Daemon";
++      wantedBy = [ "multi-user.target" ];
++      wants = [ "network-pre.target" ];
++      before = [ "network-pre.target" ];
 +
-+  prePath = ''
-+    substituteInPlace ulogd.8 --replace "/usr/share/doc" "$doc/share/doc"
-+  '';
-+
-+  postBuild = ''
-+    pushd doc/
-+    linuxdoc --backend=txt --filter ulogd.sgml
-+    linuxdoc --backend=html --split=0 ulogd.sgml
-+    popd
-+  '';
-+
-+  postInstall = ''
-+    install -Dm444 -t $out/share/doc/${pname} ulogd.conf doc/ulogd.txt doc/ulogd.html README doc/*table
-+    install -Dm444 -t $out/share/doc/${pname}-mysql doc/mysql*.sql
-+    install -Dm444 -t $out/share/doc/${pname}-pgsql doc/pgsql*.sql
-+  '';
-+
-+  buildInputs = [
-+    libnetfilter_acct libnetfilter_conntrack libnetfilter_log libmnl
-+    libnfnetlink libpcap
-+  ];
-+
-+  nativeBuildInputs = [
-+    autoreconfHook gnumake pkg-config automake autoconf autogen libtool
-+    linuxdoc-tools
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Userspace logging daemon for netfilter/iptables";
-+
-+    longDescription =
-+    '' Logging daemon that reads event messages coming from the Netfilter
-+       connection tracking, the Netfilter packet logging subsystem and from the
-+       Netfilter accounting subsystem. You have to enable support for connection
-+       tracking event delivery; ctnetlink and the NFLOG target in your Linux
-+       kernel 2.6.x or load their respective modules. The deprecated ULOG target
-+       (which has been superseded by NFLOG) is also supported.
-+
-+       The received messages can be logged into files or into a mySQL, sqlite3
-+       or PostgreSQL database. IPFIX and Graphite output are also supported.
-+    '';
-+
-+    homepage = "https://www.netfilter.org/projects/ulogd/index.html";
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ xvuko ];
++      serviceConfig = {
++        ExecStart = "${pkgs.ulogd}/bin/ulogd -c ${settingsFile} --verbose --loglevel ${toString cfg.logLevel}";
++        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index de4f553694d5..36fc5beef398 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8179,6 +8179,8 @@ in
-     inherit (chickenPackages_4) eggDerivation fetchegg;
-   };
- 
-+  ulogd = callPackage ../os-specific/linux/ulogd { };
+diff --git a/nixos/tests/ulogd.nix b/nixos/tests/ulogd.nix
+new file mode 100644
+index 000000000000..98d9327b8042
+--- /dev/null
++++ b/nixos/tests/ulogd.nix
+@@ -0,0 +1,75 @@
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "ulogd";
 +
-   unar = callPackage ../tools/archivers/unar { stdenv = clangStdenv; };
- 
-   unp = callPackage ../tools/archivers/unp { };
++  meta = with pkgs.stdenv.lib; {
++    maintainers = with maintainers; [ xvuko ];
++  };
++
++  machine = { ... }: {
++    networking.firewall.enable = false;
++    networking.nftables.enable = true;
++    networking.nftables.ruleset = ''
++      table inet filter {
++        chain input {
++          type filter hook input priority 0;
++          log group 2 accept
++        }
++
++        chain output {
++          type filter hook output priority 0; policy accept;
++          log group 2 accept
++        }
++
++        chain forward {
++          type filter hook forward priority 0; policy drop;
++          log group 2 accept
++        }
++
++      }
++    '';
++    services.ulogd = {
++      enable = true;
++      settings = {
++        global = {
++          logfile = "/var/log/ulogd.log";
++          stack = "log1:NFLOG,base1:BASE,pcap1:PCAP";
++        };
++
++        log1.group = 2;
++
++        pcap1 = {
++          file = "/var/log/ulogd.pcap";
++          sync = 1;
++        };
++      };
++    };
++
++    environment.systemPackages = with pkgs; [
++      tcpdump
++    ];
++  };
++
++  testScript = ''
++    start_all()
++    machine.wait_for_unit("ulogd.service")
++    machine.wait_for_unit("network-online.target")
++
++    with subtest("Ulogd is running"):
++        machine.succeed("pgrep ulogd >&2")
++
++    with subtest("Logs are collected"):
++        machine.succeed("ping -f localhost -c 5 >&2")
++        machine.wait_until_succeeds("du /var/log/ulogd.pcap >&2")
++        _, packets = machine.execute("tcpdump -r /var/log/ulogd.pcap")
++        assert len(packets.splitlines()) > 10
++        print(packets)
++
++    with subtest("Reloading service reopens log file"):
++        machine.succeed("mv /var/log/ulogd.pcap /var/log/old_ulogd.pcap")
++        machine.succeed("systemctl reload ulogd.service")
++        machine.succeed("ping -f localhost -c 5 >&2")
++        _, packets = machine.execute("tcpdump -r /var/log/ulogd.pcap")
++        assert len(packets.splitlines()) > 10
++        print(packets)
++  '';
++})
