@@ -1,19 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plik: init at 1.3.1
-Date: Sat, 14 Nov 2020 01:52:45 +0000
-Message-ID: <103705.r530525104@nixpkgs.nixlore.dev>
-In-Reply-To: <103705@nixpkgs.nixlore.dev>
-References: <103705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabai: 3.3.0 -> 3.3.3
+Date: Sat, 14 Nov 2020 02:02:22 +0000
+Message-ID: <103685.merged.1605319342@nixpkgs.nixlore.dev>
+In-Reply-To: <103685@nixpkgs.nixlore.dev>
+References: <103685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103705#pullrequestreview-530525104
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103685
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks for the module. I'll probably make use of it at some point :+1:
-
-I have left a few comments I hope you find helpful. If you have any questions or want any clarification just let me know. Happy to help in any way I can.
+Merged into master as 126e37ed45d2982df09e881cf3f13d50566563e6.
