@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "firefox: set build timeout at eight hours"
-Date: Sat, 14 Nov 2020 20:13:10 +0000
-Message-ID: <103474.merged.1605384790@nixpkgs.nixlore.dev>
-In-Reply-To: <103474@nixpkgs.nixlore.dev>
-References: <103474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] glibc: 2.31 -> 2.31-somethingIKnowNotWhatYet [20.09]
+Date: Sat, 14 Nov 2020 21:04:43 +0000
+Message-ID: <103539.c727265112@nixpkgs.nixlore.dev>
+In-Reply-To: <103539@nixpkgs.nixlore.dev>
+References: <103539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103474
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103539#issuecomment-727265112
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 739b762e5685ed9a252f6793cfd64886ad2b8f6e.
+Sounds good @vcunat - I can take a stab at it but honestly I'm probably not the best person to do it.
