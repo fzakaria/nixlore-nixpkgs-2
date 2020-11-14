@@ -1,67 +1,61 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] chromiumDev: 88.0.4292.2 -> 88.0.4298.4
-Date: Sat, 14 Nov 2020 09:45:51 +0000
-Message-ID: <103788.patch.c6d3d060f616@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] chromium: 86.0.4240.111 -> 86.0.4240.183
+Date: Sat, 14 Nov 2020 09:45:52 +0000
+Message-ID: <103788.patch.f34ebb077c26@nixpkgs.nixlore.dev>
 In-Reply-To: <103788@nixpkgs.nixlore.dev>
 References: <103788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103788/commits/c6d3d060f6165dafe8df577f65b67b037d63b0ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103788/commits/f34ebb077c261f48bc6ea1f29ee4b5b9b807eec3
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should also fix VA-API for chromiumBeta (though that part needs
-some cleanup). However, chromiumDev likely still fails due to the
-absence of dirmd (not included in the tarball so far, we might have to
-package and add it as a dependency).
+https://chromereleases.googleblog.com/2020/11/stable-channel-update-for-desktop.html
 
-(cherry picked from commit 50a2f50acbae3e10d523111258e6145f9ea5e3a5)
+This update includes 10 security fixes. Google is aware of reports that
+an exploit for CVE-2020-16009 exists in the wild.
+
+CVEs:
+CVE-2020-16004 CVE-2020-16005 CVE-2020-16006 CVE-2020-16007
+CVE-2020-16008 CVE-2020-16009 CVE-2020-16011
+
+(cherry picked from commit 531decc11d1e6e758b7d0f9d82f8c7c0f63c1bab)
+Backport of #102608. I'll push this directly as it should build fine and
+we need the security fixes timely (see above).
 ---
- pkgs/applications/networking/browsers/chromium/common.nix   | 2 +-
- pkgs/applications/networking/browsers/chromium/default.nix  | 1 +
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 3 files changed, 5 insertions(+), 4 deletions(-)
+ .../browsers/chromium/upstream-info.json       | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 663d66870b50..871f3bfb8987 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -161,7 +161,7 @@ let
-       #
-       # ++ optionals (channel == "dev") [ ( githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000" ) ]
-       # ++ optional (versionRange "68" "72") ( githubPatch "<patch>" "0000000000000000000000000000000000000000000000000000000000000000" )
--    ] ++ optionals (useVaapi) [
-+    ] ++ optionals (useVaapi && versionRange "86" "87") [
-       # Check for enable-accelerated-video-decode on Linux:
-       (githubPatch "54deb9811ca9bd2327def5c05ba6987b8c7a0897" "11jvxjlkzz1hm0pvfyr88j7z3zbwzplyl5idkx92l2lzv4459c8d")
-     ];
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index e4bde5122270..43e4717f82f6 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -47,6 +47,7 @@ let
-       });
-     } // lib.optionalAttrs (lib.versionAtLeast upstream-info.version "87") {
-       useOzone = true; # YAY: https://chromium-review.googlesource.com/c/chromium/src/+/2382834 \o/
-+      useVaapi = !stdenv.isAarch64; # TODO: Might be best to not set use_vaapi anymore (default is fine)
-       gnChromium = gn.overrideAttrs (oldAttrs: {
-         version = "2020-08-17";
-         src = fetchgit {
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 8a8bce3a194a..5fded39c749a 100644
+index 5fded39c749a..d6971da2c0f4 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -10,8 +10,8 @@
-     "sha256bin64": "1lsx4mhy8nachfb8c9f3mrx5nqw2bi046dqirb4lnv7y80jjjs1k"
+@@ -1,17 +1,17 @@
+ {
+   "stable": {
+-    "version": "86.0.4240.111",
+-    "sha256": "05y7lwr89awkhvgmwkx3br9j4ap2aypg2wsc0nz8mi7kxc1dnyzj",
+-    "sha256bin64": "10aqiiydw4i3jxnw8xxdgkgcqbfqc67n1fbrg40y54kg0v5dz8l6"
++    "version": "86.0.4240.183",
++    "sha256": "1g39i82js7fm4fqb8i66d6xs0kzqjxzi4vzvvwz5y9rkbikcc4ma",
++    "sha256bin64": "1r0dxqsx6j19hgwr3v2sdlb2vd7gb961c4wba4ymd8wy8j8pzly9"
+   },
+   "beta": {
+-    "version": "87.0.4280.27",
+-    "sha256": "0w0asxj7jlsw69cssfia8km4q9cx1c2mliks2rmhf4jk0hsghasm",
+-    "sha256bin64": "1lsx4mhy8nachfb8c9f3mrx5nqw2bi046dqirb4lnv7y80jjjs1k"
++    "version": "87.0.4280.40",
++    "sha256": "07xh76fl257np68way6i5rf64qbvirkfddy7m5gvqb0fzcqd7dp3",
++    "sha256bin64": "1b2z0aqlh28pqrk6dmabxp1d4mvp9iyfmi4kqmns4cdpg0qgaf41"
    },
    "dev": {
--    "version": "88.0.4292.2",
--    "sha256": "0b8ihgbvdqpbcgw9p9sak8nz599pah94jmysqigs4phl9slvir5d",
--    "sha256bin64": "13bx19r56m2r1yjy3b84phv96kkckf87n88kpscf867lgwbrc4fc"
-+    "version": "88.0.4298.4",
-+    "sha256": "0ka11gmpkyrmifajaxm66c16hrj3xakdvhjqg04slyp2sv0nlhrl",
-+    "sha256bin64": "0768y31jqbl1znp7yp6mvl5j12xl1nwjkh2l8zdga81q0wz52hh6"
+-    "version": "88.0.4298.4",
+-    "sha256": "0ka11gmpkyrmifajaxm66c16hrj3xakdvhjqg04slyp2sv0nlhrl",
+-    "sha256bin64": "0768y31jqbl1znp7yp6mvl5j12xl1nwjkh2l8zdga81q0wz52hh6"
++    "version": "88.0.4300.0",
++    "sha256": "00cfs2rp4h8ybn2snr1d8ygg635hx7q5gv2aqriy1j6f8a1pgh1b",
++    "sha256bin64": "110r1m14h91212nx6pfhn8wkics7wlwx1608l5cqsxxcpvpzl3pv"
    }
  }
