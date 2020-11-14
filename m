@@ -1,101 +1,102 @@
 From: "xvuko" <nix@vuko.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] linuxdoc-tools: init at 0.9.82
-Date: Sat, 14 Nov 2020 12:05:53 +0000
-Message-ID: <103804.patch.4192a72d08b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ulogd: init at 2.0.7
+Date: Sat, 14 Nov 2020 12:05:54 +0000
+Message-ID: <103804.patch.d7d7431619e5@nixpkgs.nixlore.dev>
 In-Reply-To: <103804@nixpkgs.nixlore.dev>
 References: <103804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103804/commits/4192a72d08b81317389ea29bd603393dab7b64d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103804/commits/d7d7431619e5430a30eb334dcf568bc46978ec3f
 X-GitHub-Login: xvuko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../text/sgml/linuxdoc-tools/default.nix      | 62 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/tools/text/sgml/linuxdoc-tools/default.nix
+ pkgs/os-specific/linux/ulogd/default.nix | 63 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/ulogd/default.nix
 
-diff --git a/pkgs/tools/text/sgml/linuxdoc-tools/default.nix b/pkgs/tools/text/sgml/linuxdoc-tools/default.nix
+diff --git a/pkgs/os-specific/linux/ulogd/default.nix b/pkgs/os-specific/linux/ulogd/default.nix
 new file mode 100644
-index 000000000000..18755524d647
+index 000000000000..da34df2add10
 --- /dev/null
-+++ b/pkgs/tools/text/sgml/linuxdoc-tools/default.nix
-@@ -0,0 +1,62 @@
-+{ stdenv, lib, makeWrapper, fetchFromGitLab, openjade, gnumake, perl, flex,
-+gnused, coreutils, which, opensp, groff, texlive, texinfo, withLatex ? false }:
++++ b/pkgs/os-specific/linux/ulogd/default.nix
+@@ -0,0 +1,63 @@
++{ stdenv, fetchurl, gnumake, libnetfilter_acct, libnetfilter_conntrack,
++libnetfilter_log, libmnl, libnfnetlink, automake, autoconf, autogen, libtool,
++pkg-config, libpcap, linuxdoc-tools, autoreconfHook }:
 +
 +stdenv.mkDerivation rec {
-+  version = "0.9.82";
-+  pname = "linuxdoc-tools";
++  version = "2.0.7";
++  pname = "ulogd";
 +
-+  src = fetchFromGitLab {
-+    rev = version;
-+    owner = "agmartin";
-+    repo = "linuxdoc-tools";
-+    sha256 = "17v9ilh79av4n94vk4m52aq57ykb9myffxd2qr8kb8b3xnq5d36z";
++  src = fetchurl {
++    url = "https://netfilter.org/projects/${pname}/files/${pname}-${version}.tar.bz2";
++    sha256 = "0ax9959c4bapq78n13bbaibcf1gwjir3ngx8l2dh45lw9m4ha2lr";
 +  };
 +
-+  outputs = [ "out" "man" "doc" ];
++  outputs = [ "out" "doc" "man"];
 +
-+  configureFlagsArray = [
-+    ("--enable-docs=txt info lyx html rtf" + lib.optionalString withLatex " pdf")
-+  ];
-+
-+  LEX="flex";
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/linuxdoc \
-+      --prefix PATH : "${stdenv.lib.makeBinPath buildInputs}:$out/bin" \
-+      --prefix PERL5LIB : "$out/share/linuxdoc-tools/"
++  prePath = ''
++    substituteInPlace ulogd.8 --replace "/usr/share/doc" "$doc/share/doc"
 +  '';
 +
-+  doInstallCheck = true;
-+
-+  installCheckPhase = ''
-+    pushd doc/example
-+    substituteInPlace Makefile \
-+      --replace "COMMAND=linuxdoc" "COMMAND=$out/bin/linuxdoc" \
-+      ${ lib.optionalString (!withLatex) "--replace '.tex .dvi .ps .pdf' ''"}
-+    make
++  postBuild = ''
++    pushd doc/
++    linuxdoc --backend=txt --filter ulogd.sgml
++    linuxdoc --backend=html --split=0 ulogd.sgml
 +    popd
 +  '';
 +
-+  nativeBuildInputs = [ gnumake flex which makeWrapper ];
++  postInstall = ''
++    install -Dm444 -t $out/share/doc/${pname} ulogd.conf doc/ulogd.txt doc/ulogd.html README doc/*table
++    install -Dm444 -t $out/share/doc/${pname}-mysql doc/mysql*.sql
++    install -Dm444 -t $out/share/doc/${pname}-pgsql doc/pgsql*.sql
++  '';
 +
-+  buildInputs = [ opensp groff texinfo perl gnused coreutils]
-+    ++ lib.optionals withLatex [ texlive.combined.scheme-medium ];
++  buildInputs = [
++    libnetfilter_acct libnetfilter_conntrack libnetfilter_log libmnl
++    libnfnetlink libpcap
++  ];
++
++  nativeBuildInputs = [
++    autoreconfHook gnumake pkg-config automake autoconf autogen libtool
++    linuxdoc-tools
++  ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Toolset for processing LinuxDoc DTD SGML files";
++    description = "Userspace logging daemon for netfilter/iptables";
 +
 +    longDescription =
-+    ''A collection of text formatters which understands a LinuxDoc DTD SGML
-+      source file. Each formatter (or "back-end") renders the source file into
-+      a variety of output formats, including HTML, TeX, DVI, PostScript, plain
-+      text, and groff source in manual-page format. The linuxdoc suite is
-+      provided for backward compatibility, because there are still many useful
-+      documents written in LinuxDoc DTD sgml source.
++    '' Logging daemon that reads event messages coming from the Netfilter
++       connection tracking, the Netfilter packet logging subsystem and from the
++       Netfilter accounting subsystem. You have to enable support for connection
++       tracking event delivery; ctnetlink and the NFLOG target in your Linux
++       kernel 2.6.x or load their respective modules. The deprecated ULOG target
++       (which has been superseded by NFLOG) is also supported.
++
++       The received messages can be logged into files or into a mySQL, sqlite3
++       or PostgreSQL database. IPFIX and Graphite output are also supported.
 +    '';
 +
-+    homepage = "https://gitlab.com/agmartin/linuxdoc-tools";
-+    license = licenses.gpl3Plus; # and some more permisive licenses
++    homepage = "https://www.netfilter.org/projects/ulogd/index.html";
++    license = licenses.gpl2;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ xvuko ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0e0efbb8d70a..de4f553694d5 100644
+index de4f553694d5..36fc5beef398 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2318,6 +2318,8 @@ in
+@@ -8179,6 +8179,8 @@ in
+     inherit (chickenPackages_4) eggDerivation fetchegg;
+   };
  
-   linuxptp = callPackage ../os-specific/linux/linuxptp { };
- 
-+  linuxdoc-tools = callPackage ../tools/text/sgml/linuxdoc-tools { };
++  ulogd = callPackage ../os-specific/linux/ulogd { };
 +
-   lite = callPackage ../applications/editors/lite { };
+   unar = callPackage ../tools/archivers/unar { stdenv = clangStdenv; };
  
-   loadwatch = callPackage ../tools/system/loadwatch { };
+   unp = callPackage ../tools/archivers/unp { };
