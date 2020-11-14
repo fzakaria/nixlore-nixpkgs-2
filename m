@@ -1,31 +1,47 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] openafs_1_8: disable for hardened kernels
-Date: Sat, 14 Nov 2020 09:45:31 +0000
-Message-ID: <103788.patch.e316a8d6c7d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] kernel/linuxManualConfig: add variant metadata
+Date: Sat, 14 Nov 2020 09:45:32 +0000
+Message-ID: <103788.patch.52f16181ef2c@nixpkgs.nixlore.dev>
 In-Reply-To: <103788@nixpkgs.nixlore.dev>
 References: <103788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103788/commits/e316a8d6c7d757576b19b5741f66e2769f297d68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103788/commits/52f16181ef2c51aa72507477c3f2a570eca4d055
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 613adb0e8809c51e02e6361c2e88068b6ec079bb)
 ---
- pkgs/servers/openafs/1.8/module.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/manual-config.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
-index e5a475e4625e..7b7a69fcf8ba 100644
---- a/pkgs/servers/openafs/1.8/module.nix
-+++ b/pkgs/servers/openafs/1.8/module.nix
-@@ -56,7 +56,7 @@ in stdenv.mkDerivation {
-     license = licenses.ipl10;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.maggesi maintainers.spacefrogg ];
--    broken = with kernel; kernelOlder "3.18" || kernelAtLeast "5.8";
-+    broken = with kernel; kernelOlder "3.18" || kernelAtLeast "5.8" || isHardened;
-   };
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index 3a2682b2cfe8..6393d0cabaf8 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -35,6 +35,13 @@ in {
+   randstructSeed ? "",
+   # Use defaultMeta // extraMeta
+   extraMeta ? {},
++
++  # for module compatibility
++  isXen      ? features.xen_dom0 or false,
++  isZen      ? false,
++  isLibre    ? false,
++  isHardened ? false,
++
+   # Whether to utilize the controversial import-from-derivation feature to parse the config
+   allowImportFromDerivation ? false,
+   # ignored
+@@ -87,6 +94,9 @@ let
+       passthru = {
+         inherit version modDirVersion config kernelPatches configfile
+           moduleBuildDependencies stdenv;
++        inherit isXen isZen isHardened isLibre;
++        kernelOlder = stdenv.lib.versionOlder version;
++        kernelAtLeast = stdenv.lib.versionAtLeast version;
+       };
  
- }
+       inherit src;
