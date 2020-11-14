@@ -1,36 +1,37 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Kai Harries" <kai.harries@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] lib.maitainers.lostnet: init at 1.0
-Date: Sat, 14 Nov 2020 09:45:29 +0000
-Message-ID: <103788.patch.c53f0aa2ca9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] [20.09] git-mediate: enable Hydra build again
+Date: Sat, 14 Nov 2020 09:45:30 +0000
+Message-ID: <103788.patch.86a6c86f1638@nixpkgs.nixlore.dev>
 In-Reply-To: <103788@nixpkgs.nixlore.dev>
 References: <103788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103788/commits/c53f0aa2ca9a199238f4ced50aa5cc147da26f23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103788/commits/86a6c86f16382084f2c5d3f490e1e454af0a69e0
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Picked from master (part of 0ef1be0aa).  Needed after PR #102477.
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+git-mediate was unbroke in e5aef9821bf5ab8efa736f526a66de6396cdf25c
+but I forgot to enable the Hydra build again by removing the
+hydraPlatforms line.  Fixing my faux pas with this commit.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index acdae46c763b..a68077accafd 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4928,6 +4928,12 @@
-     githubId = 1202012;
-     name = "Ignat Loskutov";
-   };
-+  lostnet = {
-+    email = "lost.networking@gmail.com";
-+    github = "lostnet";
-+    githubId = 1422781;
-+    name = "Will Young";
-+  };
-   louisdk1 = {
-     email = "louis@louis.dk";
-     github = "louisdk1";
+Additional I am removing the setting of broke to false, since false
+seems to be anyhow the default.
+---
+ pkgs/development/haskell-modules/hackage-packages.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index a8d75fd7c800..f864b54ca027 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -102192,8 +102192,6 @@ self: {
+        ];
+        description = "Tool to help resolving git conflicts";
+        license = stdenv.lib.licenses.gpl2;
+-       hydraPlatforms = stdenv.lib.platforms.none;
+-       broken = false;
+      }) {};
+ 
+   "git-monitor" = callPackage
