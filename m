@@ -1,57 +1,117 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [20.09] mupdf: 1.17.0 -> 1.18.0, pymupdf: 1.17.6 -> 1.18.0, llpp 32 -> 33, zathura: 0.4.5 -> 0.4.7
-Date: Sat, 14 Nov 2020 22:02:14 +0000
-Message-ID: <103845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] mupdf: 1.17.0 -> 1.18.0
+Date: Sat, 14 Nov 2020 22:02:15 +0000
+Message-ID: <103845.patch.cfc0b698575d@nixpkgs.nixlore.dev>
+In-Reply-To: <103845@nixpkgs.nixlore.dev>
+References: <103845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103845/commits/cfc0b698575df9c74f4448006bee1cb91db31728
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is a squashed backport of https://github.com/NixOS/nixpkgs/pull/100441 and https://github.com/NixOS/nixpkgs/pull/103727
-
-mupdf:
 fixes CVE-2017-5991
 fixes CVE-2020-26519
+
 also drops the patch for shared libs (not needed anymore)
+
 (cherry picked from commit 2b04dca238f64f089c16aa279c90ee0e7f0173a4)
-
-mupdf: adopt post-release bugfix-patches from upstream
-(cherry picked from commit 4a6235fcd6a666f99297f7bccf7ccdd352558d39)
-
-pymupdf: 1.17.6 -> 1.18.0
-(cherry picked from commit 5fd2f39726322f98d08c87903fb5f70c145ed1a2)
-
-llpp: 32 -> 33
-(cherry picked from commit 28e63e049e13739d68120e3a72ef253113f17b23)
-
-mupdf: mark 1.17 as insecure but as still required as dependency
-(cherry picked from commit 70e16bce7ab58829e710e75435f0112b88c75aeb)
-
-zathura: 0.4.5 -> 0.4.7
-(cherry picked from commit 3c3f70cdce34aa001154707d7833f0e48fa27a19)
-
-zathura-pdf-mupdf: 0.3.5 -> 0.3.6, fix linking
-(cherry picked from commit 2606a28a3a50e9bc6a175d32bc6c59de7722c65c)
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103845
-base-commit: 879bc29f7605c2e49798a1b26e2a0dacaa93671f
+ pkgs/applications/misc/mupdf/default.nix      | 14 ++++---
+ .../misc/mupdf/mupdf-1.14-shared_libs.patch   | 39 -------------------
+ 2 files changed, 8 insertions(+), 45 deletions(-)
+ delete mode 100644 pkgs/applications/misc/mupdf/mupdf-1.14-shared_libs.patch
+
+diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+index 61eb32bbd5cd..ecefbd17cfe0 100644
+--- a/pkgs/applications/misc/mupdf/default.nix
++++ b/pkgs/applications/misc/mupdf/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv, lib, fetchurl, fetchpatch, pkgconfig, freetype, harfbuzz, openjpeg
+ , jbig2dec, libjpeg , darwin
++, gumbo
+ , enableX11 ? true, libX11, libXext, libXi, libXrandr
+ , enableCurl ? true, curl, openssl
+ , enableGL ? true, freeglut, libGLU
+@@ -13,27 +14,28 @@ let
+ 
+ 
+ in stdenv.mkDerivation rec {
+-  version = "1.17.0";
++  version = "1.18.0";
+   pname = "mupdf";
+ 
+   src = fetchurl {
+     url = "https://mupdf.com/downloads/archive/${pname}-${version}-source.tar.gz";
+-    sha256 = "13nl9nrcx2awz9l83mlv2psi1lmn3hdnfwxvwgwiwbxlkjl3zqq0";
++    sha256 = "0rljl44y8p8hgaqializlyrgpij1wbnrzyp0ll5kcg7w05nylq48";
+   };
+ 
+   patches =
+-    # Use shared libraries to decrease size
+-    stdenv.lib.optional (!stdenv.isDarwin) ./mupdf-1.14-shared_libs.patch
+-    ++ stdenv.lib.optional stdenv.isDarwin ./darwin.patch
++    stdenv.lib.optional stdenv.isDarwin ./darwin.patch
+   ;
+ 
+   postPatch = ''
+     sed -i "s/__OPENJPEG__VERSION__/${openJpegVersion}/" source/fitz/load-jpx.c
+   '';
+ 
++  # Use shared libraries to decrease size
++  buildFlags = [ "shared" ];
++
+   makeFlags = [ "prefix=$(out) USE_SYSTEM_LIBS=yes" ];
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ freetype harfbuzz openjpeg jbig2dec libjpeg freeglut libGLU ]
++  buildInputs = [ freetype harfbuzz openjpeg jbig2dec libjpeg freeglut libGLU gumbo ]
+                 ++ lib.optionals enableX11 [ libX11 libXext libXi libXrandr ]
+                 ++ lib.optionals enableCurl [ curl openssl ]
+                 ++ lib.optionals enableGL (
+diff --git a/pkgs/applications/misc/mupdf/mupdf-1.14-shared_libs.patch b/pkgs/applications/misc/mupdf/mupdf-1.14-shared_libs.patch
+deleted file mode 100644
+index 131a1bbbf6bd..000000000000
+--- a/pkgs/applications/misc/mupdf/mupdf-1.14-shared_libs.patch
++++ /dev/null
+@@ -1,39 +0,0 @@
+---- mupdf-1.14.0-source.orig/Makefile	2018-11-02 06:57:12.114012496 +0100
+-+++ mupdf-1.14.0-source/Makefile	2018-11-02 09:57:10.067945307 +0100
+-@@ -20,7 +20,7 @@
+- # Do not specify CFLAGS or LIBS on the make invocation line - specify
+- # XCFLAGS or XLIBS instead. Make ignores any lines in the makefile that
+- # set a variable that was set on the command line.
+--CFLAGS += $(XCFLAGS) -Iinclude
+-+CFLAGS += $(XCFLAGS) -Iinclude -fPIC
+- LIBS += $(XLIBS) -lm
+- 
+- ifneq ($(threading),no)
+-@@ -190,17 +190,21 @@
+- 
+- # --- Library ---
+- 
+--MUPDF_LIB = $(OUT)/libmupdf.a
+--THIRD_LIB = $(OUT)/libmupdf-third.a
+--THREAD_LIB = $(OUT)/libmupdf-threads.a
+--PKCS7_LIB = $(OUT)/libmupdf-pkcs7.a
+-+MUPDF_LIB = $(OUT)/libmupdf.so
+-+THIRD_LIB = $(OUT)/libmupdf-third.so
+-+THREAD_LIB = $(OUT)/libmupdf-threads.so
+-+PKCS7_LIB = $(OUT)/libmupdf-pkcs7.so
+- 
+--$(MUPDF_LIB) : $(MUPDF_OBJ)
+-+$(MUPDF_LIB) : $(MUPDF_OBJ) $(THIRD_LIB) $(THREAD_LIB)
+-+	$(LINK_CMD) $(THIRD_LIBS) -shared -Wl,-soname -Wl,libmupdf.so -Wl,--no-undefined
+- $(THIRD_LIB) : $(THIRD_OBJ)
+-+	$(LINK_CMD) -shared -Wl,-soname -Wl,libmupdf-third.so -Wl,--no-undefined
+- $(THREAD_LIB) : $(THREAD_OBJ)
+-+	$(LINK_CMD) -shared -Wl,-soname -Wl,libmupdf-threads.so -Wl,--no-undefined -lpthread
+- $(PKCS7_LIB) : $(PKCS7_OBJ)
+-+	$(LINK_CMD) -shared -Wl,-soname -Wl,libmupdf-pkcs7.so
+- 
+--INSTALL_LIBS := $(MUPDF_LIB) $(THIRD_LIB)
+-+INSTALL_LIBS := $(MUPDF_LIB) $(THIRD_LIB) $(THREAD_LIB) $(PKCS7_LIB)
+- 
+- # --- Main tools and viewers ---
+- 
