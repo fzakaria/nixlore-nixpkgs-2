@@ -1,35 +1,43 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] slack: 4.8.0 -> 4.10.3
-Date: Sat, 14 Nov 2020 09:45:13 +0000
-Message-ID: <103789@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] nixos/nextcloud: fix several php endpoints
+Date: Sat, 14 Nov 2020 09:45:14 +0000
+Message-ID: <103788.patch.1c50dc407cfc@nixpkgs.nixlore.dev>
+In-Reply-To: <103788@nixpkgs.nixlore.dev>
+References: <103788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103788/commits/1c50dc407cfc4ed42cf753d2e41499842288d1d8
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump to latest slack release
-
-(cherry picked from commit fdc5b324d66a276ea5615e05afbc2b3854a6b573)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit b7a2a5f967a75bba3a39b709e0053b30b93779cd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103789
-base-commit: 7f5d9eca0b8afbbb7e179951501bda39e9f0ce1a
+ nixos/modules/services/web-apps/nextcloud.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 7de0c1d7ea15..519bb433e098 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -557,9 +557,7 @@ in {
+           };
+           "/" = {
+             priority = 900;
+-            extraConfig = if major < 20
+-              then "rewrite ^ /index.php;"
+-              else "try_files $uri $uri/ /index.php$request_uri;";
++            extraConfig = "rewrite ^ /index.php;";
+           };
+           "~ ^/store-apps" = {
+             priority = 201;
+@@ -583,7 +581,7 @@ in {
+           "~ ^/(?:\\.|autotest|occ|issue|indie|db_|console)".extraConfig = ''
+             return 404;
+           '';
+-          ${if major < 20 then "~ ^\\/(?:index|remote|public|cron|core\\/ajax\\/update|status|ocs\\/v[12]|updater\\/.+|oc[ms]-provider\\/.+|.+\\/richdocumentscode\\/proxy)\\.php(?:$|\\/)" else "~ \\.php(?:$|/)"} = {
++          "~ ^\\/(?:index|remote|public|cron|core\\/ajax\\/update|status|ocs\\/v[12]|updater\\/.+|oc[ms]-provider\\/.+|.+\\/richdocumentscode\\/proxy)\\.php(?:$|\\/)" = {
+             priority = 500;
+             extraConfig = ''
+               include ${config.services.nginx.package}/conf/fastcgi.conf;
