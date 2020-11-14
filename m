@@ -1,27 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.phonemizer: init at 2.2.1
-Date: Sat, 14 Nov 2020 16:41:41 +0000
-Message-ID: <103714.rc523438219@nixpkgs.nixlore.dev>
-In-Reply-To: <103714.patch.8578fb314495@nixpkgs.nixlore.dev>
-References: <103714@nixpkgs.nixlore.dev> <103714.patch.8578fb314495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.aioextensions: init at 20.11.1517005
+Date: Sat, 14 Nov 2020 16:41:52 +0000
+Message-ID: <103819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103714#discussion_r523438219
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103819
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/phonemizer/default.nix b/pkgs/development/python-modules/phonemizer/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    "test_relative"
-> +    "test_absolute"
-> +    "test_readme_festival_syll"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/bootphon/phonemizer";
-> +    description = "Simple text to phones converter for multiple languages";
+###### Motivation for this change
 
-to phonemes, II assume?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103819
+base-commit: 7e25b7113271cf80eb0f950da2e1aa7b382eb268
