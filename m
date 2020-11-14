@@ -1,15 +1,23 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [20.09] go_1_14: 1.14.9 -> 1.14.12, go_1_15: 1.15.2 -> 1.15.5
-Date: Sat, 14 Nov 2020 13:47:26 +0000
-Message-ID: <103719.merged.1605361646@nixpkgs.nixlore.dev>
-In-Reply-To: <103719@nixpkgs.nixlore.dev>
-References: <103719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: 9.1.2 -> 9.2
+Date: Sat, 14 Nov 2020 13:53:30 +0000
+Message-ID: <103750.rc523422090@nixpkgs.nixlore.dev>
+In-Reply-To: <103750.rc523412269@nixpkgs.nixlore.dev>
+References: <103750@nixpkgs.nixlore.dev> <103750.rc523412269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103719
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103750#discussion_r523422090
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 808f24928b8e4650cad4b0cc1ae777cadb1c1a6e.
+> diff --git a/pkgs/tools/security/ghidra/default.nix b/pkgs/tools/security/ghidra/default.nix
+> @@ -16,11 +16,11 @@
+>  
+>  in stdenv.mkDerivation {
+>  
+> -  name = "ghidra-9.1.2";
+> +  name = "ghidra-9.2";
+
+Nevermind, I was being dumb, thanks!
