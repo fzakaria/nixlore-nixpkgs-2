@@ -1,27 +1,15 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plik: init at 1.3.1
-Date: Sat, 14 Nov 2020 17:38:54 +0000
-Message-ID: <103705.rc523443716@nixpkgs.nixlore.dev>
-In-Reply-To: <103705.rc523335846@nixpkgs.nixlore.dev>
-References: <103705@nixpkgs.nixlore.dev> <103705.rc523335846@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ppx=5Fblob:_0.4.0_=E2=86=92_0.7.1?=
+Date: Sat, 14 Nov 2020 17:41:27 +0000
+Message-ID: <103784.c727240865@nixpkgs.nixlore.dev>
+In-Reply-To: <103784@nixpkgs.nixlore.dev>
+References: <103784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103705#discussion_r523443716
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103784#issuecomment-727240865
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/plikd.nix b/nixos/modules/services/misc/plikd.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +        type = types.str;
-> +        default = "plikd";
-> +        description = "User account under which Plikd runs.";
-> +      };
-> +
-> +      settings = mkOption {
-> +        type = format.type;
-> +        default = {
-
-Woa clever!
+@GrahamcOfBorg build stog dune-release jackline
