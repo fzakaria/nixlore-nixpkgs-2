@@ -1,157 +1,103 @@
-From: "Will Young" <lost.networking@gmail.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] ghc:8.10.2Binary bootstrap for 8.8 on aarch64 (NixOS#97407)
-Date: Sat, 14 Nov 2020 09:44:58 +0000
-Message-ID: <103788.patch.154b18287ec9@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] treewide: mark failing kernel modules broken
+Date: Sat, 14 Nov 2020 09:44:59 +0000
+Message-ID: <103788.patch.07946a120638@nixpkgs.nixlore.dev>
 In-Reply-To: <103788@nixpkgs.nixlore.dev>
 References: <103788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103788/commits/154b18287ec95bb4a1bd1ed82fb61d31f121159b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103788/commits/07946a120638a3376b69e2a7c1097463bbe4e513
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1c2ee215abdf98065f5011bcbc0e156688926b9d)
 ---
- .../compilers/ghc/8.10.2-binary.nix           | 53 +++++++++++++++----
- pkgs/development/compilers/ghc/8.8.4.nix      |  6 ++-
- pkgs/top-level/haskell-packages.nix           | 14 +++--
- 3 files changed, 58 insertions(+), 15 deletions(-)
+ pkgs/os-specific/linux/ena/default.nix                | 1 +
+ pkgs/os-specific/linux/exfat/default.nix              | 1 +
+ pkgs/os-specific/linux/netatop/default.nix            | 1 +
+ pkgs/os-specific/linux/nvidiabl/default.nix           | 1 +
+ pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix | 1 +
+ pkgs/servers/openafs/1.8/module.nix                   | 2 +-
+ pkgs/tools/security/chipsec/default.nix               | 1 +
+ 7 files changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
-index baa1d879b53e..37238bb13bda 100644
---- a/pkgs/development/compilers/ghc/8.10.2-binary.nix
-+++ b/pkgs/development/compilers/ghc/8.10.2-binary.nix
-@@ -82,7 +82,6 @@ stdenv.mkDerivation rec {
-       patchShebangs ghc-${version}/utils/
-       patchShebangs ghc-${version}/configure
-     '' +
--
-     # We have to patch the GMP paths for the integer-gmp package.
-     ''
-       find . -name integer-gmp.buildinfo \
-@@ -91,6 +90,12 @@ stdenv.mkDerivation rec {
-       find . -name base.buildinfo \
-           -exec sed -i "s@extra-lib-dirs: @extra-lib-dirs: ${libiconv}/lib@" {} \;
-     '' +
-+    # aarch64 does HAVE_NUMA so -lnuma requires it in library-dirs in rts/package.conf.in
-+    # FFI_LIB_DIR is a good indication of places it must be needed.
-+    stdenv.lib.optionalString stdenv.hostPlatform.isAarch64 ''
-+      find . -name package.conf.in \
-+          -exec sed -i "s@FFI_LIB_DIR@FFI_LIB_DIR ${numactl.out}/lib@g" {} \;
-+    '' +
-     # Rename needed libraries and binaries, fix interpreter
-     stdenv.lib.optionalString stdenv.isLinux ''
-       find . -type f -perm -0100 -exec patchelf \
-@@ -128,14 +133,35 @@ stdenv.mkDerivation rec {
- 
-   # On Linux, use patchelf to modify the executables so that they can
-   # find editline/gmp.
--  postFixup = stdenv.lib.optionalString stdenv.isLinux ''
--    for p in $(find "$out" -type f -executable); do
--      if isELF "$p"; then
--        echo "Patchelfing $p"
--        patchelf --set-rpath "${libPath}:$(patchelf --print-rpath $p)" $p
--      fi
--    done
--  '' + stdenv.lib.optionalString stdenv.isDarwin ''
-+  postFixup = stdenv.lib.optionalString stdenv.isLinux
-+    (if stdenv.hostPlatform.isAarch64 then
-+      # Keep rpath as small as possible on aarch64 for patchelf#244.  All Elfs
-+      # are 2 directories deep from $out/lib, so pooling symlinks there makes
-+      # a short rpath.
-+      ''
-+      (cd $out/lib; ln -s ${ncurses6.out}/lib/libtinfo.so.6)
-+      (cd $out/lib; ln -s ${gmp.out}/lib/libgmp.so.10)
-+      (cd $out/lib; ln -s ${numactl.out}/lib/libnuma.so.1)
-+      for p in $(find "$out/lib" -type f -name "*\.so*"); do
-+        (cd $out/lib; ln -s $p)
-+      done
-+
-+      for p in $(find "$out/lib" -type f -executable); do
-+        if isELF "$p"; then
-+          echo "Patchelfing $p"
-+          patchelf --set-rpath "\$ORIGIN:\$ORIGIN/../.." $p
-+        fi
-+      done
-+      ''
-+    else
-+      ''
-+      for p in $(find "$out" -type f -executable); do
-+        if isELF "$p"; then
-+          echo "Patchelfing $p"
-+          patchelf --set-rpath "${libPath}:$(patchelf --print-rpath $p)" $p
-+        fi
-+      done
-+    '') + stdenv.lib.optionalString stdenv.isDarwin ''
-     # not enough room in the object files for the full path to libiconv :(
-     for exe in $(find "$out" -type f -executable); do
-       isScript $exe && continue
-@@ -169,6 +195,11 @@ stdenv.mkDerivation rec {
-     enableShared = true;
+diff --git a/pkgs/os-specific/linux/ena/default.nix b/pkgs/os-specific/linux/ena/default.nix
+index b672dd170122..563c391ae255 100644
+--- a/pkgs/os-specific/linux/ena/default.nix
++++ b/pkgs/os-specific/linux/ena/default.nix
+@@ -37,5 +37,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2;
+     maintainers = [ maintainers.eelco ];
+     platforms = platforms.linux;
++    broken = kernel.kernelAtLeast "5.9";
+   };
+ }
+diff --git a/pkgs/os-specific/linux/exfat/default.nix b/pkgs/os-specific/linux/exfat/default.nix
+index 59f9c709e5fa..dc864d44009c 100644
+--- a/pkgs/os-specific/linux/exfat/default.nix
++++ b/pkgs/os-specific/linux/exfat/default.nix
+@@ -36,5 +36,6 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl2;
+     maintainers = with lib.maintainers; [ makefu ];
+     platforms = lib.platforms.linux;
++    broken = with kernel; kernelAtLeast "5.8";
+   };
+ }
+diff --git a/pkgs/os-specific/linux/netatop/default.nix b/pkgs/os-specific/linux/netatop/default.nix
+index 93bb1316d20d..697eca72a0b4 100644
+--- a/pkgs/os-specific/linux/netatop/default.nix
++++ b/pkgs/os-specific/linux/netatop/default.nix
+@@ -38,5 +38,6 @@ stdenv.mkDerivation {
+     license = stdenv.lib.licenses.gpl2;
+     platforms = stdenv.lib.platforms.linux;
+     maintainers = with stdenv.lib.maintainers; [viric];
++    broken = with kernel; kernelAtLeast "5.8";
+   };
+ }
+diff --git a/pkgs/os-specific/linux/nvidiabl/default.nix b/pkgs/os-specific/linux/nvidiabl/default.nix
+index 08af09d3d051..9fd7b7a727ff 100644
+--- a/pkgs/os-specific/linux/nvidiabl/default.nix
++++ b/pkgs/os-specific/linux/nvidiabl/default.nix
+@@ -32,5 +32,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2;
+     platforms = [ "x86_64-linux" "i686-linux" ];
+     maintainers = with maintainers; [ yorickvp ];
++    broken = kernel.kernelAtLeast "5.8";
+   };
+ }
+diff --git a/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix b/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix
+index a86d76a3be59..aba9d742b18f 100644
+--- a/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix
++++ b/pkgs/os-specific/linux/rtl88xxau-aircrack/default.nix
+@@ -36,5 +36,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2;
+     maintainers = [ maintainers.jethro ];
+     platforms = [ "x86_64-linux" "i686-linux" ];
++    broken = kernel.kernelAtLeast "5.8";
+   };
+ }
+diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
+index db44dbe2200d..e5a475e4625e 100644
+--- a/pkgs/servers/openafs/1.8/module.nix
++++ b/pkgs/servers/openafs/1.8/module.nix
+@@ -56,7 +56,7 @@ in stdenv.mkDerivation {
+     license = licenses.ipl10;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.maggesi maintainers.spacefrogg ];
+-    broken = versionOlder kernel.version "3.18";
++    broken = with kernel; kernelOlder "3.18" || kernelAtLeast "5.8";
    };
  
--  meta.license = stdenv.lib.licenses.bsd3;
--  meta.platforms = ["x86_64-linux" "armv7l-linux" "aarch64-linux" "i686-linux" "x86_64-darwin"];
-+  meta = {
-+    homepage = "http://haskell.org/ghc";
-+    description = "The Glasgow Haskell Compiler";
-+    license = stdenv.lib.licenses.bsd3;
-+    platforms = ["x86_64-linux" "armv7l-linux" "aarch64-linux" "i686-linux" "x86_64-darwin"];
-+    maintainers = with stdenv.lib.maintainers; [ lostnet ];
-+  };
  }
-diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
-index 22a9e6e25f9f..cd579c05ec54 100644
---- a/pkgs/development/compilers/ghc/8.8.4.nix
-+++ b/pkgs/development/compilers/ghc/8.8.4.nix
-@@ -119,7 +119,11 @@ stdenv.mkDerivation (rec {
-   postPatch = "patchShebangs .";
- 
-   # GHC is a bit confused on its cross terminology.
--  preConfigure = ''
-+  preConfigure = stdenv.lib.optionalString stdenv.isAarch64 ''
-+    # Aarch64 allow backward bootstrapping since earlier versions are unstable.
-+    find . -name \*\.cabal\* -exec sed -i -e 's/\(base.*\)4.14/\14.16/' {} \; \
-+      -exec sed -i -e 's/\(prim.*\)0.6/\10.8/' {} \;
-+  '' + ''
-     for env in $(env | grep '^TARGET_' | sed -E 's|\+?=.*||'); do
-       export "''${env#TARGET_}=''${!env}"
-     done
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 7a4ed9755188..faa7e9bc91b2 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -1,4 +1,4 @@
--{ buildPackages, pkgs, newScope }:
-+{ buildPackages, pkgs, newScope, stdenv }:
- 
- let
-   # These are attributes in compiler and packages that don't support integer-simple.
-@@ -72,7 +72,11 @@ in {
-       llvmPackages = pkgs.llvmPackages_7;
-     };
-     ghc884 = callPackage ../development/compilers/ghc/8.8.4.nix {
--      bootPkgs = packages.ghc865Binary;
-+      # aarch64 ghc865Binary gets SEGVs due to haskell#15449 or similar
-+      bootPkgs = if stdenv.isAarch64 then
-+          packages.ghc8102Binary
-+        else
-+          packages.ghc865Binary;
-       inherit (buildPackages.python3Packages) sphinx;
-       buildLlvmPackages = buildPackages.llvmPackages_7;
-       llvmPackages = pkgs.llvmPackages_7;
-@@ -84,7 +88,11 @@ in {
-       llvmPackages = pkgs.llvmPackages_9;
-     };
-     ghc8102 = callPackage ../development/compilers/ghc/8.10.2.nix {
--      bootPkgs = packages.ghc865Binary;
-+      # aarch64 ghc865Binary gets SEGVs due to haskell#15449 or similar
-+      bootPkgs = if stdenv.isAarch64 then
-+          packages.ghc8102Binary
-+        else
-+          packages.ghc865Binary;
-       inherit (buildPackages.python3Packages) sphinx;
-       buildLlvmPackages = buildPackages.llvmPackages_9;
-       llvmPackages = pkgs.llvmPackages_9;
+diff --git a/pkgs/tools/security/chipsec/default.nix b/pkgs/tools/security/chipsec/default.nix
+index 0f162347cc83..3d598e09458a 100644
+--- a/pkgs/tools/security/chipsec/default.nix
++++ b/pkgs/tools/security/chipsec/default.nix
+@@ -38,5 +38,6 @@ pythonPackages.buildPythonApplication rec {
+     homepage = "https://github.com/chipsec/chipsec";
+     maintainers = with maintainers; [ johnazoidberg ];
+     platforms = if withDriver then [ "x86_64-linux" ] else platforms.all;
++    broken = if kernel == null then false else kernel.kernelAtLeast "5.8";
+   };
+ }
