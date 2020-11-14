@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "thblt" <thblt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wal-g: 0.2.17 -> 0.2.18
-Date: Sat, 14 Nov 2020 10:57:28 +0000
-Message-ID: <103770.merged.1605351448@nixpkgs.nixlore.dev>
-In-Reply-To: <103770@nixpkgs.nixlore.dev>
-References: <103770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eduke32: 20190330 -> 20200907
+Date: Sat, 14 Nov 2020 10:58:11 +0000
+Message-ID: <103797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103770
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103797
+X-GitHub-Login: thblt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2f6ec28fe7217e6b5127308cbee0746607efc67.
+Update eduke32 to latest version.  I've had to add alsaLib to
+buildInputs, but I assume the system provides it at runtime, so
+there's no need to make it a full runtime dependency.  To make sure,
+I've tried to run the game after nix-collect-garbage, and it worked.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103797
+base-commit: b2f6ec28fe7217e6b5127308cbee0746607efc67
