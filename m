@@ -1,36 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dbirks" <dbirks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomecast: 1.4.1 -> 1.9.11
-Date: Sat, 14 Nov 2020 06:43:25 +0000
-Message-ID: <103777.patch.ec06cbd39963@nixpkgs.nixlore.dev>
-In-Reply-To: <103777@nixpkgs.nixlore.dev>
-References: <103777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gping: 1.1 -> 0.1.6
+Date: Sat, 14 Nov 2020 06:48:44 +0000
+Message-ID: <103767.r530559324@nixpkgs.nixlore.dev>
+In-Reply-To: <103767@nixpkgs.nixlore.dev>
+References: <103767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103777/commits/ec06cbd399632b54d83476b12e18111386d6ea94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103767#pullrequestreview-530559324
+X-GitHub-Login: dbirks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/gnomecast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/video/gnomecast/default.nix b/pkgs/applications/video/gnomecast/default.nix
-index 3a3ca044bb88..e4814e40c1fd 100644
---- a/pkgs/applications/video/gnomecast/default.nix
-+++ b/pkgs/applications/video/gnomecast/default.nix
-@@ -3,11 +3,11 @@
- with python3Packages;
- buildPythonApplication rec {
-   pname = "gnomecast";
--  version = "1.4.1";
-+  version = "1.9.11";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0mn03gqbwmhch0055bzgdwkzsl304qdyqwrgyiq0k5c5d2gyala5";
-+    sha256 = "4d8cd7a71f352137252c5a9ee13475bd67fb99594560ecff1efb0f718d8bbaac";
-   };
- 
-   nativeBuildInputs = [ wrapGAppsHook ];
+Thanks for the rewrite. I saw a post about it and wanted to give it a try. I can confirm it builds and runs nicely on NixOS:
+
+![image](https://user-images.githubusercontent.com/7545665/99141646-57909e00-261b-11eb-9666-8bc71c12e75a.png)
+
+And it looks like we're unblocked on the licensing issue as of [~5 min ago](https://github.com/orf/gping/commit/4f03d45a012fccd62f384a16c3ef0d3b3e954132) :slightly_smiling_face:
+
+Reviewed-by: dbirks <dbirks@users.noreply.github.com>
