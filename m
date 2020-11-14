@@ -1,23 +1,20 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.opencv4 missing the UMat type
-Date: Fri, 13 Nov 2020 22:32:22 +0000
-Message-ID: <91791.c727068014@nixpkgs.nixlore.dev>
-In-Reply-To: <91791@nixpkgs.nixlore.dev>
-References: <91791@nixpkgs.nixlore.dev>
+Subject: Re: Too many old Julia versions, 1.5 is not packaged, and all versions fail in tests
+Date: Sat, 14 Nov 2020 08:41:56 +0000
+Message-ID: <91930.c727169071@nixpkgs.nixlore.dev>
+In-Reply-To: <91930@nixpkgs.nixlore.dev>
+References: <91930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91791#issuecomment-727068014
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91930#issuecomment-727169071
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found the problem at this line:
+So, do we want anything else now that 1.5.3 is packaged (:green_heart: @cstich) ? I think we:
 
-https://github.com/NixOS/nixpkgs/blob/13a3e5023192b62d6c5662c37549d8bb9e5e6a28/pkgs/development/libraries/opencv/4.x.nix#L175 
+1. Don't need `julia_13`
+2. Can clean up the expressions a bit - not use the `shared.nix` file if it's not shared.
 
-The patch causes `modules/python/src2/gen2.py` to skip over `modules/core/misc/python/shadow_umat.hpp` which contains the actual definition of UMat used by the Python bindings. I commented out that line and everything works now. It appears the original issue #26304 mentioned in the comments was fixed another way in the meantime as `enableContrib = true` builds and works too.
-
-I'm not sure of the overall implications of just removing this line. Maybe an exception for that specific file should be added instead? By the way, the 3.x version has the same problem and solution.
-
-Maintainers, do you have any input? I can submit a PR to just cut out that line. @mdaiter @basvandijk
+I did (2) along with the julia_10 fix in https://github.com/NixOS/nixpkgs/pull/103783. As for (1) I will need a bit of feedback.
