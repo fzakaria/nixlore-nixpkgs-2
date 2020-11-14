@@ -1,15 +1,15 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "carlosdagos" <carlosdagos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: use the same wxGTK version for KiCad and for wxPython
-Date: Fri, 13 Nov 2020 19:20:58 +0000
-Message-ID: <98634.c726986261@nixpkgs.nixlore.dev>
-In-Reply-To: <98634@nixpkgs.nixlore.dev>
-References: <98634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kustomize: 3.8.1 -> 3.8.2
+Date: Sat, 14 Nov 2020 02:45:04 +0000
+Message-ID: <98613.c727131985@nixpkgs.nixlore.dev>
+In-Reply-To: <98613@nixpkgs.nixlore.dev>
+References: <98613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98634#issuecomment-726986261
-X-GitHub-Login: tfmoraes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98613#issuecomment-727131985
+X-GitHub-Login: carlosdagos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @evils! https://github.com/NixOS/nixpkgs/pull/98951 was already merged.
+Closing in favour of #103667
