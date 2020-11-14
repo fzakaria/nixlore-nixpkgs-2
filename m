@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mmahut" <mmahut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.dispatch:_0.4.1_=E2=86=92_0.5.0;_?= =?utf-8?q?ocamlPackages.webmachine:_0.6.2_=E2=86=92_0.7.0?=
-Date: Sat, 14 Nov 2020 18:10:26 +0000
-Message-ID: <103403.c727244871@nixpkgs.nixlore.dev>
-In-Reply-To: <103403@nixpkgs.nixlore.dev>
-References: <103403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monero: 0.17.1.1 -> 0.17.1.3
+Date: Sat, 14 Nov 2020 18:34:29 +0000
+Message-ID: <103208.merged.1605378869@nixpkgs.nixlore.dev>
+In-Reply-To: <103208@nixpkgs.nixlore.dev>
+References: <103208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103403#issuecomment-727244871
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103208
+X-GitHub-Login: mmahut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocamlPackages.irmin-unix ocamlPackages.dispatch ocamlPackages.webmachine
+Merged into master as e43e173ae129b584a5de74bd8683c939062e2b4e.
