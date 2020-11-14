@@ -1,19 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty: 0.5.0 -> 0.6.0-rc1
-Date: Sat, 14 Nov 2020 16:29:19 +0000
-Message-ID: <103817.r530588611@nixpkgs.nixlore.dev>
-In-Reply-To: <103817@nixpkgs.nixlore.dev>
-References: <103817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.sphinxcontrib-katex: 0.6.1 -> 0.7.1
+Date: Sat, 14 Nov 2020 16:30:05 +0000
+Message-ID: <103806.merged.1605371405@nixpkgs.nixlore.dev>
+In-Reply-To: <103806@nixpkgs.nixlore.dev>
+References: <103806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103817#pullrequestreview-530588611
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103806
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM.
-
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+Merged into master as ee9dabbdcc465cd28a7c282bda240aaaa224dc08.
