@@ -1,38 +1,64 @@
-From: "cyplo" <cyplo@users.noreply.github.com>
+From: =?utf-8?q?Cyryl_P=C5=82otnicki?= <cyplo@cyplo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmark-gfm: init at 0.29.0.gfm.0
-Date: Sat, 14 Nov 2020 13:11:35 +0000
-Message-ID: <103809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmark-gfm: init at 0.29.0.gfm.0
+Date: Sat, 14 Nov 2020 13:11:36 +0000
+Message-ID: <103809.patch.b20fa360b0b6@nixpkgs.nixlore.dev>
+In-Reply-To: <103809@nixpkgs.nixlore.dev>
+References: <103809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103809/commits/b20fa360b0b69491977d547200d47912d8b674a6
 X-GitHub-Login: cyplo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be working when included as a library in other programs, tested with new version of `mindforger` locally.
-I also tested the binary locally, parsed some simple markdown and got html back.
-
-I had hard time enabling unit tests as they seem to be loading the library dynamically.
-Would probably like to issue a second PR later when I figure out how to run them, but imho the inclusion of the library, even without the tests provides some benefit already.
-
-###### Motivation for this change
-I wanted to update `mindforger` and the new version requires `cmark-gfm`.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103809
-base-commit: 2d50a1f09ea140965aa41716f50cc1d4cb8d1fe1
+ .../libraries/cmark-gfm/default.nix           | 24 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/libraries/cmark-gfm/default.nix
+
+diff --git a/pkgs/development/libraries/cmark-gfm/default.nix b/pkgs/development/libraries/cmark-gfm/default.nix
+new file mode 100644
+index 000000000000..52a02772268b
+--- /dev/null
++++ b/pkgs/development/libraries/cmark-gfm/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchFromGitHub, cmake }:
++stdenv.mkDerivation rec {
++  pname = "cmark-gfm";
++  version = "0.29.0.gfm.0";
++
++  src = fetchFromGitHub {
++    owner = "github";
++    repo = "cmark-gfm";
++    rev = version;
++    sha256 = "0wfr3xwl4wria8vld71flv6vpsdj9aj81yqvj0azidyb8p229a1l";
++  };
++
++  nativeBuildInputs = [ cmake ];
++  # tests load the library dynamically which for unknown reason failed
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "GitHub's fork of cmark, a CommonMark parsing and rendering library and program in C";
++    homepage = "https://github.com/github/cmark-gfm";
++    maintainers = with maintainers; [ cyplo ];
++    platforms = platforms.unix;
++    license = licenses.bsd2;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fefdf4746ef9..eaf998b0a360 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -182,6 +182,8 @@ in
+ 
+   cmark = callPackage ../development/libraries/cmark { };
+ 
++  cmark-gfm = callPackage ../development/libraries/cmark-gfm { };
++
+   cm256cc = callPackage ../development/libraries/cm256cc {  };
+ 
+   conftest = callPackage ../development/tools/conftest { };
