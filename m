@@ -1,69 +1,96 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python-frontmatter: init at 0.5.0
-Date: Sat, 14 Nov 2020 15:26:52 +0000
-Message-ID: <103815.patch.a61dbb6c5a78@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] archivy: init at 0.8.5
+Date: Sat, 14 Nov 2020 15:26:53 +0000
+Message-ID: <103815.patch.53a6805044c9@nixpkgs.nixlore.dev>
 In-Reply-To: <103815@nixpkgs.nixlore.dev>
 References: <103815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103815/commits/a61dbb6c5a7812566469a89ccd22074412ca3172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103815/commits/53a6805044c9ee961fa147a38e67ec880be72c71
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-frontmatter/default.nix            | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-frontmatter/default.nix
+ pkgs/applications/misc/archivy/default.nix | 57 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/applications/misc/archivy/default.nix
 
-diff --git a/pkgs/development/python-modules/python-frontmatter/default.nix b/pkgs/development/python-modules/python-frontmatter/default.nix
+diff --git a/pkgs/applications/misc/archivy/default.nix b/pkgs/applications/misc/archivy/default.nix
 new file mode 100644
-index 000000000000..8edd87556675
+index 000000000000..d2fa48cd2348
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-frontmatter/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, lib, fetchFromGitHub, python3Packages }:
++++ b/pkgs/applications/misc/archivy/default.nix
+@@ -0,0 +1,57 @@
++{ stdenv, lib, python3, fetchPypi, appdirs, attrs, requests,
++beautifulsoup4, click-plugins, elasticsearch, flask_login, flask_wtf,
++pypandoc, python-dotenv, python-frontmatter, tinydb, validators,
++watchdog, wtforms }:
 +
-+python3Packages.buildPythonPackage rec {
-+  pname = "python-frontmatter";
-+  version = "0.5.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "archivy";
++  version = "0.8.5";
 +
-+  src = fetchFromGitHub {
-+    owner = "eyeseast";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1iki3rcbg7zs93m3mgqzncybqgdcch25qpwy84iz96qq8pipfs6g";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "144ckgxjaw29yp5flyxd1rnkm7hlim4zgy6xng7x0a9j54h527iq";
 +  };
 +
-+  propagatedBuildInputs = with python3Packages; [
-+    pyyaml
-+    six
++  # Relax some dependencies
++  postPatch = ''
++    substituteInPlace requirements.txt \
++      --replace 'validators ==' 'validators >=' \
++      --replace 'elasticsearch ==' 'elasticsearch >=' \
++      --replace 'python-dotenv ==' 'python-dotenv >=' \
++      --replace 'beautifulsoup4 ==' 'beautifulsoup4 >=' \
++      --replace 'WTForms ==' 'WTForms >=' \
++      --replace 'python_dotenv ==' 'python_dotenv >=' \
++      --replace 'attrs == 20.2.0' 'attrs' \
++      --replace 'python_frontmatter == 0.5.0' 'python_frontmatter' \
++      --replace 'requests ==' 'requests >='
++  '';
++
++  propagatedBuildInputs = [
++    appdirs
++    attrs
++    beautifulsoup4
++    click-plugins
++    elasticsearch
++    flask_login
++    flask_wtf
++    pypandoc
++    python-dotenv
++    python-frontmatter
++    tinydb
++    requests
++    validators
++    watchdog
++    wtforms
 +  ];
 +
-+  checkInputs = with python3Packages; [
-+    pytest
-+  ];
++  # __init__.py attempts to mkdir in read-only file system
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = "https://github.com/eyeseast/python-frontmatter";
-+    description = "Parse and manage posts with YAML (or other) frontmatter";
++    description = "Self-hosted knowledge repository";
++    homepage = "https://archivy.github.io";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ siraben ];
-+    platforms = lib.platforms.unix;
++    platforms = platforms.unix;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7ee90734ecb8..6f2daeefb751 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5848,6 +5848,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1ea78c5d1045..750afc6e02c0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -849,6 +849,8 @@ in
  
-   python-forecastio = callPackage ../development/python-modules/python-forecastio { };
+   archivemount = callPackage ../tools/filesystems/archivemount { };
  
-+  python-frontmatter = callPackage ../development/python-modules/python-frontmatter { };
++  archivy = python3Packages.callPackage ../applications/misc/archivy { };
 +
-   python-gitlab = callPackage ../development/python-modules/python-gitlab { };
+   arandr = callPackage ../tools/X11/arandr { };
  
-   python-gnupg = callPackage ../development/python-modules/python-gnupg { };
+   inherit (callPackages ../servers/nosql/arangodb {
