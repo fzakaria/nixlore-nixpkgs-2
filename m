@@ -1,17 +1,17 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gp2c: 0.0.11pl4 -> 0.0.12
-Date: Sat, 14 Nov 2020 03:55:00 +0000
-Message-ID: <103706.c727139135@nixpkgs.nixlore.dev>
-In-Reply-To: <103706@nixpkgs.nixlore.dev>
-References: <103706@nixpkgs.nixlore.dev>
+Subject: Re: GNOME Session Crashes with Auto-Login
+Date: Sat, 14 Nov 2020 04:10:00 +0000
+Message-ID: <103746.c727140907@nixpkgs.nixlore.dev>
+In-Reply-To: <103746@nixpkgs.nixlore.dev>
+References: <103746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103706#issuecomment-727139135
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-727140907
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres Thank you for your notice!
+> For what it’s worth, I don’t have any extensions installed. Tried both Xorg and Wayland sessions, using Intel GPU.
 
-SageMath itself bundles 0.0.10, but Debian uses newer ones and there seems no upstream bugs related to gp2c. No objections from my side.
+Unstable and not 20.09 right?
