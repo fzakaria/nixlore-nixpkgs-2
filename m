@@ -1,55 +1,38 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "cyplo" <cyplo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bambootracker: 0.4.4 -> 0.4.5
-Date: Sat, 14 Nov 2020 13:09:12 +0000
-Message-ID: <103808.patch.7600bc5c78f3@nixpkgs.nixlore.dev>
-In-Reply-To: <103808@nixpkgs.nixlore.dev>
-References: <103808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmark-gfm: init at 0.29.0.gfm.0
+Date: Sat, 14 Nov 2020 13:11:35 +0000
+Message-ID: <103809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103808/commits/7600bc5c78f38b0fbc347bd77c194cbd2533af2a
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103809
+X-GitHub-Login: cyplo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e940b82ab7959b4d254264f6cc266a654a520119)
----
- pkgs/applications/audio/bambootracker/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+It seems to be working when included as a library in other programs, tested with new version of `mindforger` locally.
+I also tested the binary locally, parsed some simple markdown and got html back.
 
-diff --git a/pkgs/applications/audio/bambootracker/default.nix b/pkgs/applications/audio/bambootracker/default.nix
-index a26431a82edf..f1f97de256e6 100644
---- a/pkgs/applications/audio/bambootracker/default.nix
-+++ b/pkgs/applications/audio/bambootracker/default.nix
-@@ -3,7 +3,6 @@
- , fetchFromGitHub
- , qmake
- , qtbase
--, qtmultimedia
- , qttools
- , alsaSupport ? stdenv.hostPlatform.isLinux
- , alsaLib
-@@ -19,20 +18,20 @@ let
- in
- mkDerivation rec {
-   pname = "bambootracker";
--  version = "0.4.4";
-+  version = "0.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "rerrahkr";
-     repo = "BambooTracker";
-     rev = "v${version}";
--    sha256 = "0d0f4jqzknsiq725pvfndarfjg183f92rb0lim3wzshnsixr5vdc";
-+    sha256 = "0ibi0sykxf6cp5la2c4pgxf5gvy56yv259fbmdwdrdyv6vlddf42";
-   };
- 
-   sourceRoot = "source/BambooTracker";
- 
-   nativeBuildInputs = [ qmake qttools ];
- 
--  buildInputs = [ qtbase qtmultimedia ]
-+  buildInputs = [ qtbase ]
-     ++ optional alsaSupport alsaLib
-     ++ optional pulseSupport libpulseaudio
-     ++ optional jackSupport libjack2;
+I had hard time enabling unit tests as they seem to be loading the library dynamically.
+Would probably like to issue a second PR later when I figure out how to run them, but imho the inclusion of the library, even without the tests provides some benefit already.
+
+###### Motivation for this change
+I wanted to update `mindforger` and the new version requires `cmark-gfm`.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103809
+base-commit: 2d50a1f09ea140965aa41716f50cc1d4cb8d1fe1
