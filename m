@@ -1,31 +1,60 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awsweeper: 0.7.0 -> 0.10.2
-Date: Sat, 14 Nov 2020 05:17:21 +0000
-Message-ID: <103772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awsweeper: 0.7.0 -> 0.10.2
+Date: Sat, 14 Nov 2020 05:17:22 +0000
+Message-ID: <103772.patch.4bdd40df0402@nixpkgs.nixlore.dev>
+In-Reply-To: <103772@nixpkgs.nixlore.dev>
+References: <103772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103772/commits/4bdd40df0402c3a609e2dc3de318e21f051e3279
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103772
-base-commit: 6502a6748cdc0104f6af40b99fd88782ad6f90cc
+ pkgs/tools/admin/awsweeper/default.nix | 20 ++++++++------------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/admin/awsweeper/default.nix b/pkgs/tools/admin/awsweeper/default.nix
+index 2417854fcad9..f148bd088f4b 100644
+--- a/pkgs/tools/admin/awsweeper/default.nix
++++ b/pkgs/tools/admin/awsweeper/default.nix
+@@ -1,29 +1,25 @@
+-{ lib, buildGoModule, fetchurl, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub }:
+ 
+ buildGoModule rec {
+   pname = "awsweeper";
+-  version = "0.7.0";
+-
+-  # Requires go generate to be run with mockgen, but doesn't check in the results.
+-  patches = fetchurl {
+-    url = "https://raw.githubusercontent.com/c00w/patches/master/awskeeper.patch";
+-    sha256 = "0dz553ffxc37m2iwygrbhxf7pm91hxdriic8a1gjf8q3nyn13npl";
+-  };
++  version = "0.10.2";
+ 
+   src = fetchFromGitHub {
+-    owner = "cloudetc";
++    owner = "jckuester";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1ybrrpnp6rh7rcwihww43cvhfhzzyy51rdk1hwy9ljpkg37k4y28";
++    sha256 = "1ln4s04n1qd1wv88ahhvvvphlxf6c9krqz9lmbcx3n67sb8xngm5";
+   };
+ 
+-  vendorSha256 = "0hnpb1xp135z2qpn1b6xad59739hffhs8dfpr3n5drmrvajpn4xp";
++  vendorSha256 = "0zlhb84fmrnwq71d0h83p28aqlfclcydndl0z2j9nx2skjlxax2i";
++
++  buildFlagsArray = [ "-ldflags=-s -w -X github.com/jckuester/awsweeper/internal.version=${version} -X github.com/jckuester/awsweeper/internal.commit=${src.rev} -X github.com/jckuester/awsweeper/internal.date=unknown" ];
+ 
+   doCheck = false;
+ 
+   meta = with lib; {
+     description = "A tool to clean out your AWS account";
+-    homepage = "https://github.com/cloudetc/awsweeper/";
++    homepage = "https://github.com/jckuester/awsweeper";
+     license = licenses.mpl20;
+     maintainers = [ maintainers.marsam ];
+   };
