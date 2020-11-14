@@ -1,36 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.cypari2: 2.1.1 -> 2.1.2
-Date: Sat, 14 Nov 2020 13:45:40 +0000
-Message-ID: <103810.patch.6a1222027227@nixpkgs.nixlore.dev>
-In-Reply-To: <103810@nixpkgs.nixlore.dev>
-References: <103810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.03] go_1_14: 1.14.8 -> 1.14.12
+Date: Sat, 14 Nov 2020 13:46:56 +0000
+Message-ID: <103722.r530579082@nixpkgs.nixlore.dev>
+In-Reply-To: <103722@nixpkgs.nixlore.dev>
+References: <103722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103810/commits/6a12220272270c3b16c600a6df9271a3a2c1af35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103722#pullrequestreview-530579082
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cypari2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/cypari2/default.nix b/pkgs/development/python-modules/cypari2/default.nix
-index 9308a13fb503..02c62d3c0ec1 100644
---- a/pkgs/development/python-modules/cypari2/default.nix
-+++ b/pkgs/development/python-modules/cypari2/default.nix
-@@ -11,11 +11,11 @@
- buildPythonPackage rec {
-   pname = "cypari2";
-   # upgrade may break sage, please test the sage build or ping @timokau on upgrade
--  version = "2.1.1";
-+  version = "2.1.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "df1ef62e771ec36e5a456f5fc8b51bc6745b70f0efdd0c7a30c3f0b5f1fb93db";
-+    sha256 = "03cd45edab8716ebbfdb754e65fea72e873c73dc91aec098fe4a01e35324ac7a";
-   };
- 
-   # This differs slightly from the default python installPhase in that it pip-installs
+Reviewed-by: zowoq <zowoq@users.noreply.github.com>
