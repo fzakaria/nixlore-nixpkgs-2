@@ -1,61 +1,27 @@
-From: "Jonas Meurer" <jmpunkt@outlook.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libreoffice-qt: wrap application
-Date: Sat, 14 Nov 2020 17:14:06 +0000
-Message-ID: <103824.patch.9ec5ef555c97@nixpkgs.nixlore.dev>
-In-Reply-To: <103824@nixpkgs.nixlore.dev>
-References: <103824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jstest-gtk: init at master
+Date: Sat, 14 Nov 2020 17:16:07 +0000
+Message-ID: <103687.rc523441579@nixpkgs.nixlore.dev>
+In-Reply-To: <103687.rc523007708@nixpkgs.nixlore.dev>
+References: <103687@nixpkgs.nixlore.dev> <103687.rc523007708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103824/commits/9ec5ef555c978b4ec30804161e2f34d3ecbf55c9
-X-GitHub-Login: jmpunkt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103687#discussion_r523441579
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Libreoffice-qt is not wrapped, thus does not launch. Notice that
-wrapQtQAppsHook is used manually since all executables are shell
-scripts which are not wrapped automatically.
+> diff --git a/pkgs/tools/misc/jstest-gtk/default.nix b/pkgs/tools/misc/jstest-gtk/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    description = "A simple joystick tester based on Gtk+";
+> +    longDescription = ''
+> +      It provides you with a list of attached joysticks, a way to display which
+> +      buttons and axis are pressed, a way to remap axis and buttons and a way
+> +      to calibrate your joystick.    
+> +    '';
+> +    homepage = "https://jstest-gtk.gitlab.io/";
+> +    license = licenses.gpl3;
 
-(cherry picked from commit ea12d880e0fd9b2f08f4f974c8af849bfd59a230)
----
- pkgs/applications/office/libreoffice/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
-index 111e50b7d454..8e5cb9af1fd3 100644
---- a/pkgs/applications/office/libreoffice/default.nix
-+++ b/pkgs/applications/office/libreoffice/default.nix
-@@ -17,6 +17,7 @@
- , withHelp ? true
- , kdeIntegration ? false, mkDerivation ? null, qtbase ? null, qtx11extras ? null
- , ki18n ? null, kconfig ? null, kcoreaddons ? null, kio ? null, kwindowsystem ? null
-+, wrapQtAppsHook ? null
- , variant ? "fresh"
- } @ args:
- 
-@@ -303,8 +304,15 @@ in (mkDrv rec {
- 
-     mkdir -p $dev
-     cp -r include $dev
-+  '' + lib.optionalString kdeIntegration ''
-+      for prog in $out/bin/*
-+      do
-+        wrapQtApp $prog
-+      done
-   '';
- 
-+  dontWrapQtApps = true;
-+
-   configureFlags = [
-     (if withHelp then "" else "--without-help")
-     "--with-boost=${boost.dev}"
-@@ -382,7 +390,8 @@ in (mkDrv rec {
- 
-   nativeBuildInputs = [
-     gdb fontforge autoconf automake bison pkgconfig libtool
--  ] ++ lib.optional (!kdeIntegration) wrapGAppsHook;
-+  ] ++ lib.optional (!kdeIntegration) wrapGAppsHook
-+    ++ lib.optional kdeIntegration wrapQtAppsHook;
- 
-   buildInputs = with xorg;
-     [ ant ArchiveZip boost cairo clucene_core
+@jtojnar  Oh yeah, thanks for letting me know - I fixed that just now :smile:
