@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutt: 2.0.0 -> 2.0.1
-Date: Sun, 15 Nov 2020 11:58:03 +0000
-Message-ID: <103892.merged.1605441483@nixpkgs.nixlore.dev>
-In-Reply-To: <103892@nixpkgs.nixlore.dev>
-References: <103892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scribusUnstable: 1.5.5 -> 1.5.6.1
+Date: Sun, 15 Nov 2020 12:02:21 +0000
+Message-ID: <103601.c727559008@nixpkgs.nixlore.dev>
+In-Reply-To: <103601@nixpkgs.nixlore.dev>
+References: <103601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103892
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103601#issuecomment-727559008
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01fc0e38f9148185d4a506a1cb632008c1a51fb7.
+Bumped to 1.5.6.1, which makes the patch unnecessary.
