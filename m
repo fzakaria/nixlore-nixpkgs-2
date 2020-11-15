@@ -1,40 +1,37 @@
 From: "Philipp Kern" <pkern@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] spamassassin: include dependencies for sa-compile
-Date: Sun, 15 Nov 2020 14:08:30 +0000
-Message-ID: <103902.patch.4d4a0b7ccaad@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/spamassassin: Run sa-compile after updating the rules
+Date: Sun, 15 Nov 2020 14:08:31 +0000
+Message-ID: <103902.patch.cc625c968dfb@nixpkgs.nixlore.dev>
 In-Reply-To: <103902@nixpkgs.nixlore.dev>
 References: <103902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103902/commits/4d4a0b7ccaad49f8ea790ecf6c1f15abd6099b05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103902/commits/cc625c968dfbc783d8f871da7e2b61f1372dd3f7
 X-GitHub-Login: pkern
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sa-compile requires re2c, gcc and gnumake to compile the expressions to
-performant C code. This compilation is done post-installation after
-every ruleset update and stored as local state.
+sa-compile speeds up processing the rules by compiling them from Perl to
+C.  This needs to be run after every update and is saved in the local
+state directory by Perl and SpamAssassin version.
 ---
- pkgs/servers/mail/spamassassin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/mail/spamassassin.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/mail/spamassassin/default.nix b/pkgs/servers/mail/spamassassin/default.nix
-index ff96f0e7c827..f3843502ee30 100644
---- a/pkgs/servers/mail/spamassassin/default.nix
-+++ b/pkgs/servers/mail/spamassassin/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchurl, perlPackages, makeWrapper, gnupg }:
-+{ lib, fetchurl, perlPackages, makeWrapper, gnupg, re2c, gcc, gnumake }:
- 
- perlPackages.buildPerlPackage rec {
-   pname = "SpamAssassin";
-@@ -28,7 +28,7 @@ perlPackages.buildPerlPackage rec {
-     mv "rules/"* $out/share/spamassassin/
- 
-     for n in "$out/bin/"*; do
--      wrapProgram "$n" --prefix PERL5LIB : "$PERL5LIB" --prefix PATH : "${gnupg}/bin"
-+      wrapProgram "$n" --prefix PERL5LIB : "$PERL5LIB" --prefix PATH : ${lib.makeBinPath [ gnupg re2c gcc gnumake ]}
-     done
-   '';
- 
+diff --git a/nixos/modules/services/mail/spamassassin.nix b/nixos/modules/services/mail/spamassassin.nix
+index 98d9e925dcd7..036f1bfebd37 100644
+--- a/nixos/modules/services/mail/spamassassin.nix
++++ b/nixos/modules/services/mail/spamassassin.nix
+@@ -135,7 +135,10 @@ in
+         User = "spamd";
+         Group = "spamd";
+         StateDirectory = "spamassassin";
+-        ExecStart = "${pkgs.spamassassin}/bin/sa-update --verbose --gpghomedir=%S/spamassassin/sa-update-keys/";
++        ExecStart = [
++          "${pkgs.spamassassin}/bin/sa-update --verbose --gpghomedir=%S/spamassassin/sa-update-keys/"
++          "${pkgs.spamassassin}/bin/sa-compile"
++        ];
+         ExecStartPost = "+${pkgs.systemd}/bin/systemctl -q --no-block try-reload-or-restart spamd.service";
+         SuccessExitStatus = "1";
+       };
