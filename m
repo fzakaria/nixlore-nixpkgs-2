@@ -1,19 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "alex-ameen" <alex-ameen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [20.09] mupdf: 1.17.0 -> 1.18.0, pymupdf: 1.17.6 -> 1.18.0, llpp 32 -> 33, zathura: 0.4.5 -> 0.4.7
-Date: Sun, 15 Nov 2020 00:34:36 +0000
-Message-ID: <103845.c727286957@nixpkgs.nixlore.dev>
-In-Reply-To: <103845@nixpkgs.nixlore.dev>
-References: <103845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Separate AdobeBlank-Regular.ttf from google-fonts package, moved to google-fonts.adobeBlank
+Date: Sun, 15 Nov 2020 00:34:59 +0000
+Message-ID: <103779.rc523509045@nixpkgs.nixlore.dev>
+In-Reply-To: <103779.rc523394872@nixpkgs.nixlore.dev>
+References: <103779@nixpkgs.nixlore.dev> <103779.rc523394872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103845#issuecomment-727286957
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103779#discussion_r523509045
+X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-usually there's a 1 to 1 correlation between commits cherry-pick, we would prefer not have them squashed.
+> diff --git a/pkgs/data/fonts/google-fonts/default.nix b/pkgs/data/fonts/google-fonts/default.nix
+> @@ -30,7 +30,11 @@ stdenv.mkDerivation {
+> [...]
+>        ofl/mavenpro/*.ttf \
+>        ofl/muli/*.ttf \
+> -      ofl/oswald/*.ttf
+> +      ofl/oswald/*.ttf \
+> +
+> +    # This abomination of a font causes crashes with `libfontconfig',
+> +    # It has an absurd number of symbols
+> +    rm -r ofl/adobeblank/
 
-When backporting changes, please follow https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes.
-
-Namely, you should be doing `git cherry-pick -x <rev>` from (a) commit(s) that has already landed in master. If the branches have diverged, you may alter the commit or add another commit to ensure that the package is able to still evaluate and build
+That sounds like a good plan.
