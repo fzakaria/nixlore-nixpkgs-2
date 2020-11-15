@@ -1,37 +1,48 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] doas: 6.6.1 -> 6.8
-Date: Sun, 15 Nov 2020 04:16:35 +0000
-Message-ID: <103866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] doas: 6.6.1 -> 6.8
+Date: Sun, 15 Nov 2020 04:16:36 +0000
+Message-ID: <103866.patch.caad9aba5a2e@nixpkgs.nixlore.dev>
+In-Reply-To: <103866@nixpkgs.nixlore.dev>
+References: <103866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103866/commits/caad9aba5a2ed81dc74b432660fa5766b4dd29d7
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/Duncaen/OpenDoas/compare/v6.6.1...v6.8
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/duncaen/opendoas/compare/v6.6.1...v6.8
 ---
+ pkgs/tools/security/doas/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-I tried creating a test for the new `nolog` option, but the `doas` output only appears on the serial console, not in `dmesg` or `journalctl -k`, or `machine.last_lines`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/103866
-base-commit: 9fa62187fe5890d7b4419ab806036c6ea2729496
+diff --git a/pkgs/tools/security/doas/default.nix b/pkgs/tools/security/doas/default.nix
+index 6aa9759affd3..6867256ea90c 100644
+--- a/pkgs/tools/security/doas/default.nix
++++ b/pkgs/tools/security/doas/default.nix
+@@ -10,13 +10,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "doas";
+-  version = "6.6.1";
++  version = "6.8";
+ 
+   src = fetchFromGitHub {
+     owner = "Duncaen";
+     repo = "OpenDoas";
+     rev = "v${version}";
+-    sha256 = "07kkc5729p654jrgfsc8zyhiwicgmq38yacmwfvay2b3gmy728zn";
++    sha256 = "1dlwnvy8r6slxcy260gfkximp1ms510wdslpfq9y6xvd2qi5izcb";
+   };
+ 
+   # otherwise confuses ./configure
+@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postPatch = ''
+-    sed -i '/\(chown\|chmod\)/d' bsd.prog.mk
++    sed -i '/\(chown\|chmod\)/d' GNUmakefile
+   '';
+ 
+   buildInputs = [ bison pam ];
