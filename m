@@ -1,36 +1,76 @@
 From: =?utf-8?q?Philipp_Steinpa=C3=9F?= <philipp@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gnunet: 0.13.2 -> 0.14.0
-Date: Sun, 15 Nov 2020 12:04:26 +0000
-Message-ID: <103896.patch.d2972cb88ee6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gnunet-fuse: init at 0.14.0
+Date: Sun, 15 Nov 2020 12:04:27 +0000
+Message-ID: <103896.patch.3ba591681b10@nixpkgs.nixlore.dev>
 In-Reply-To: <103896@nixpkgs.nixlore.dev>
 References: <103896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103896/commits/d2972cb88ee6b33117b4cfe072abeed8be8ecc5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103896/commits/3ba591681b106ea74187ef60a833b120a8a0fcc8
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/p2p/gnunet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/p2p/gnunet/fuse.nix            | 37 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/applications/networking/p2p/gnunet/fuse.nix
 
-diff --git a/pkgs/applications/networking/p2p/gnunet/default.nix b/pkgs/applications/networking/p2p/gnunet/default.nix
-index 618ca0749125..fd395cc4ab87 100644
---- a/pkgs/applications/networking/p2p/gnunet/default.nix
-+++ b/pkgs/applications/networking/p2p/gnunet/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnunet";
--  version = "0.13.2";
+diff --git a/pkgs/applications/networking/p2p/gnunet/fuse.nix b/pkgs/applications/networking/p2p/gnunet/fuse.nix
+new file mode 100644
+index 000000000000..93c99e92974e
+--- /dev/null
++++ b/pkgs/applications/networking/p2p/gnunet/fuse.nix
+@@ -0,0 +1,37 @@
++{ stdenv, fetchurl
++, fuse
++, gnunet
++, libextractor
++, libgcrypt
++, libsodium
++, pkg-config
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gnunet-fuse";
 +  version = "0.14.0";
++
++  src = fetchurl {
++    url = "mirror://gnu/gnunet/${pname}-${version}.tar.gz";
++    sha256 = "sha256-Tn1HDioRnhPk+oyp0rfbWKkL9BXd4JlJn54Ym0MZ13Q=";
++  };
++
++  nativeBuildInputs= [
++    pkg-config
++  ];
++
++  buildInputs = [
++    fuse
++    gnunet
++    libextractor
++    libgcrypt
++    libsodium
++  ];
++
++
++  meta = gnunet.meta // {
++    description = "GNUnet-fuse allows you to mount directories published on GNUnet
++as read-only file-systems";
++    homepage = "https://git.gnunet.org/gnunet-fuse.git";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 115b23032375..e415f3d23577 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21368,6 +21368,8 @@ julia_15 = callPackage ../development/compilers/julia/1.5.nix {
+   gnunet = callPackage ../applications/networking/p2p/gnunet { };
  
-   src = fetchurl {
-     url = "mirror://gnu/gnunet/${pname}-${version}.tar.gz";
--    sha256 = "0b4a6bxwhpmj274d281vhny7i5rwydrdmab76xk6ji8vf0p705dn";
-+    sha256 = "sha256-2u9gO9Mu0dM1yixcaqOnZcDfGcp69dc5CH5tkl6vRas=";
-   };
+   gnunet-gtk = callPackage ../applications/networking/p2p/gnunet/gtk.nix { };
++  
++  gnunet-fuse = callPackage ../applications/networking/p2p/gnunet/fuse.nix { };
  
-   enableParallelBuilding = true;
+   gocr = callPackage ../applications/graphics/gocr { };
+ 
