@@ -1,15 +1,29 @@
-From: "aaronjanse" <aaronjanse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.0.146 -> 0.0.149
-Date: Sun, 15 Nov 2020 07:57:35 +0000
-Message-ID: <103868.c727531012@nixpkgs.nixlore.dev>
-In-Reply-To: <103868@nixpkgs.nixlore.dev>
-References: <103868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.dropbox: 10.8.0 -> 10.10.0
+Date: Sun, 15 Nov 2020 07:57:42 +0000
+Message-ID: <103823.r530775061@nixpkgs.nixlore.dev>
+In-Reply-To: <103823@nixpkgs.nixlore.dev>
+References: <103823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103868#issuecomment-727531012
-X-GitHub-Login: aaronjanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103823#pullrequestreview-530775061
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I no longer use `flyctl`, so I should probably remove myself from the maintainer list, although I just confirmed that basic `flyctl` subcommands still work with this update
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 103823 [1](https://github.com/Mic92/nixpkgs-review)  7 packages built:
+
+- gitAndTools.git-annex-remote-dbx
+- maestral (python38Packages.maestral)
+- maestral-gui
+- python27Packages.dropbox
+- python37Packages.dropbox
+- python37Packages.maestral
+- python38Packages.dropbox
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
