@@ -1,60 +1,70 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tts: init at unstable-2020-06-17
-Date: Sun, 15 Nov 2020 00:12:03 +0000
-Message-ID: <103851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.pysbd: init at 0.3.3
+Date: Sun, 15 Nov 2020 00:12:04 +0000
+Message-ID: <103851.patch.a7455e691175@nixpkgs.nixlore.dev>
+In-Reply-To: <103851@nixpkgs.nixlore.dev>
+References: <103851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103851/commits/a7455e691175a1c70f94bcaa1ba94b11507dfa77
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Mozilla TTS is a text to speech engine based on pytorch and tensorflow. @Mic92 and I have been successfully using it for the last few days in combination with https://rhasspy.readthedocs.io, which we might eventually package, not sure yet.
-
-Demo: https://shells.darmstadt.ccc.de/~hexa/nixpkgs.wav
-
-To get this running one needs to download a TTS and Vocoder model, check out https://github.com/mozilla/TTS/wiki/Released-Models, from where we pulled a commit, that matched a given version.
-```
-  systemd.services.tts = {
-    after = [ "network.target" ];
-    wantedBy = [ "multi-user.target" ];
-    script = ''
-      ${pkgs.tts}/bin/tts-server \
-        --vocoder_config ./vocoder/config.json \
-        --vocoder_checkpoint ./vocoder/checkpoint_1450000.pth.tar \
-        --tts_config ./tts/config.json \
-        --tts_checkpoint ./tts/checkpoint_130000.pth.tar
-    '';
-    serviceConfig = {
-      User = "youruser";
-      # needed for pulseaudio
-      Environment = "XDG_RUNTIME_DIR=/run/user/1000";
-      WorkingDirectory = "/path/to/models";
-    };
-  };
-```
-Then reproduce the demo like this:
-```
-curl http://localhost:5002/api/tts\\?text\\=Dear%20NixOS%20Maintainer,%20I%20am%20Mozilla%20TTS.%20I%20am%20ready%20to%20be%20merged,%20please%20review%20me\\. > /tmp/nixpkgs.wav
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103851
-base-commit: 9fa62187fe5890d7b4419ab806036c6ea2729496
+ .../python-modules/pysbd/default.nix          | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysbd/default.nix
+
+diff --git a/pkgs/development/python-modules/pysbd/default.nix b/pkgs/development/python-modules/pysbd/default.nix
+new file mode 100644
+index 000000000000..e1e0578c83b8
+--- /dev/null
++++ b/pkgs/development/python-modules/pysbd/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, tqdm
++, spacy
++}:
++
++buildPythonPackage rec {
++  pname = "pysbd";
++  version = "0.3.3";
++  disabled = pythonOlder "3.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "56ab48a28a8470f0042a4cb7c9da8a6dde8621ecf87a86d75f201cbf1837e77f";
++  };
++
++  checkInputs = [ tqdm spacy ];
++
++  doCheck = false; # requires pyconll and blingfire
++
++  pythonImportsCheck = [ "pysbd" ];
++
++  meta = with lib; {
++    description = "Pysbd (Python Sentence Boundary Disambiguation) is a rule-based sentence boundary detection that works out-of-the-box across many languages";
++    homepage = "https://github.com/nipunsadvilkar/pySBD";
++    license = licenses.mit;
++    maintainers = [ maintainers.mic92 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 51ae93b0eb18..ec3145a630ca 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4568,6 +4568,8 @@ in {
+ 
+   pkuseg = callPackage ../development/python-modules/pkuseg { };
+ 
++  pysbd = callPackage ../development/python-modules/pysbd { };
++
+   python-csxcad = callPackage ../development/python-modules/python-csxcad { };
+ 
+   python-openems = callPackage ../development/python-modules/python-openems { };
