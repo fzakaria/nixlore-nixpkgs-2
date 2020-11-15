@@ -1,15 +1,17 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kak-prelude: Fix installation path
-Date: Sun, 15 Nov 2020 22:16:08 +0000
-Message-ID: <103937.c727646269@nixpkgs.nixlore.dev>
-In-Reply-To: <103937@nixpkgs.nixlore.dev>
-References: <103937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coreutils, findutils, gnutls: fix build on 32-bit ARM
+Date: Sun, 15 Nov 2020 22:19:51 +0000
+Message-ID: <103925.c727646851@nixpkgs.nixlore.dev>
+In-Reply-To: <103925@nixpkgs.nixlore.dev>
+References: <103925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103937#issuecomment-727646269
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103925#issuecomment-727646851
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm no Kakoune expert but as long as the plugin still can be found by Kakoune I think this should be fine. No need to change any revision.
+findutils also needs the same patch. I made a copy of the patch, so that we don't have to worry about someone deleting it while another package is still using it.
+
+I'm not sure if there are other packages that use gnulib and need this patch.
