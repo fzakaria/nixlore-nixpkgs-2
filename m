@@ -1,15 +1,35 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "enderger" <enderger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gstreamer: 1.18.0 -> 1.18.1
-Date: Sun, 15 Nov 2020 03:54:13 +0000
-Message-ID: <103849.c727412345@nixpkgs.nixlore.dev>
-In-Reply-To: <103849@nixpkgs.nixlore.dev>
-References: <103849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] kotlin-language-server: init at 0.7.0
+Date: Sun, 15 Nov 2020 04:11:59 +0000
+Message-ID: <103865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103849#issuecomment-727412345
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103865
+X-GitHub-Login: enderger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer
+###### Motivation for this change
+Currently, there is no package for the Kotlin Lanugage Server, often used by IDE plugins for the development of Kotlin.
+
+###### Things done
+
+-
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103865
+base-commit: 4a43b8918f5695e5d61da46c96d62e9b4084da6c
