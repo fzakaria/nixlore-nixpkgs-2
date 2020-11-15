@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Refactor rabbitvcs
-Date: Sun, 15 Nov 2020 00:22:54 +0000
-Message-ID: <102378.c727285800@nixpkgs.nixlore.dev>
-In-Reply-To: <102378@nixpkgs.nixlore.dev>
-References: <102378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] check-esxi-hardware: refactor from python2 to python3
+Date: Sun, 15 Nov 2020 00:22:57 +0000
+Message-ID: <102282.c727285810@nixpkgs.nixlore.dev>
+In-Reply-To: <102282@nixpkgs.nixlore.dev>
+References: <102282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102378#issuecomment-727285800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102282#issuecomment-727285810
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
