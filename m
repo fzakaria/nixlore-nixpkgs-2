@@ -1,43 +1,71 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iproute: Rename the attribute to iproute2
-Date: Sun, 15 Nov 2020 11:20:27 +0000
-Message-ID: <103894.patch.20a9caf0a474@nixpkgs.nixlore.dev>
-In-Reply-To: <103894@nixpkgs.nixlore.dev>
-References: <103894@nixpkgs.nixlore.dev>
+Subject: Re: gitea: preStart fails when there are users with a space in their username
+Date: Sun, 15 Nov 2020 11:30:58 +0000
+Message-ID: <103831.c727555150@nixpkgs.nixlore.dev>
+In-Reply-To: <103831@nixpkgs.nixlore.dev>
+References: <103831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103894/commits/20a9caf0a474e182909ac850fa675a4ded502e6c
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103831#issuecomment-727555150
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is done because the project is actually named iproute2:
-- https://wiki.linuxfoundation.org/networking/iproute2
-- https://git.kernel.org/pub/scm/network/iproute2/iproute2.git
-- https://en.wikipedia.org/wiki/Iproute2
+It seems this might do the trick (untested):
 
-Our package name already reflects that and for consistency the attribute
-name should also be iproute2.
-
-However, it is important to note that some distributions use "iproute"
-(but that might be for technical reasons):
-- https://repology.org/project/iproute2/versions
----
- pkgs/top-level/all-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d1d1b8a84a00..76a385398b33 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17913,7 +17913,8 @@ julia_15 = callPackage ../development/compilers/julia/1.5.nix {
+```patch
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index af80e99746b..bb306ae1ae1 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -462,19 +462,19 @@ in
+       in ''
+         # copy custom configuration and generate a random secret key if needed
+         ${optionalString (cfg.useWizard == false) ''
+-          cp -f ${configFile} ${runConfig}
++          cp -f ${configFile} "${runConfig}"
  
-   iotop = callPackage ../os-specific/linux/iotop { };
+-          if [ ! -e ${secretKey} ]; then
+-              ${gitea}/bin/gitea generate secret SECRET_KEY > ${secretKey}
++          if [ ! -e "${secretKey}" ]; then
++              ${gitea}/bin/gitea generate secret SECRET_KEY > "${secretKey}"
+           fi
  
--  iproute = callPackage ../os-specific/linux/iproute { };
-+  iproute2 = callPackage ../os-specific/linux/iproute { };
-+  iproute = iproute2; # Alias added 2020-11-15 (TODO: deprecate and move to pkgs/top-level/aliases.nix)
+-          if [ ! -e ${jwtSecret} ]; then
+-              ${gitea}/bin/gitea generate secret LFS_JWT_SECRET > ${jwtSecret}
++          if [ ! -e "${jwtSecret}" ]; then
++              ${gitea}/bin/gitea generate secret LFS_JWT_SECRET > "${jwtSecret}"
+           fi
  
-   iproute_mptcp = callPackage ../os-specific/linux/iproute/mptcp.nix { };
+-          KEY="$(head -n1 ${secretKey})"
++          KEY=$(head -n1 "${secretKey}")
+           DBPASS="$(head -n1 ${cfg.database.passwordFile})"
+-          JWTSECRET="$(head -n1 ${jwtSecret})"
++          JWTSECRET=$(head -n1 "${jwtSecret}")
+           ${if (cfg.mailerPasswordFile == null) then ''
+             MAILERPASSWORD="#mailerpass#"
+           '' else ''
+@@ -484,8 +484,8 @@ in
+               -e "s,#dbpass#,$DBPASS,g" \
+               -e "s,#jwtsecret#,$JWTSECRET,g" \
+               -e "s,#mailerpass#,$MAILERPASSWORD,g" \
+-              -i ${runConfig}
+-          chmod 640 ${runConfig} ${secretKey} ${jwtSecret}
++              -i "${runConfig}"
++          chmod 640 "${runConfig}" "${secretKey}" "${jwtSecret}"
+         ''}
  
+         # update all hooks' binary paths
+@@ -499,9 +499,9 @@ in
+         fi
+ 
+         # update command option in authorized_keys
+-        if [ -r ${cfg.stateDir}/.ssh/authorized_keys ]
++        if [ -r "${cfg.stateDir}/.ssh/authorized_keys" ]
+         then
+-          sed -ri 's,/nix/store/[a-z0-9.-]+/bin/gitea,${gitea}/bin/gitea,g' ${cfg.stateDir}/.ssh/authorized_keys
++          sed -ri 's,/nix/store/[a-z0-9.-]+/bin/gitea,${gitea}/bin/gitea,g' "${cfg.stateDir}/.ssh/authorized_keys"
+         fi
+       '';
+```
