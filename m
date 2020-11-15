@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matcha-gtk-theme: 2020-10-23 -> 2020-11-11-0
-Date: Sun, 15 Nov 2020 10:01:40 +0000
-Message-ID: <103888.patch.018696cbf257@nixpkgs.nixlore.dev>
-In-Reply-To: <103888@nixpkgs.nixlore.dev>
-References: <103888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.dash-to-panel: 39 -> 40
+Date: Sun, 15 Nov 2020 10:17:27 +0000
+Message-ID: <103702.merged.1605435447@nixpkgs.nixlore.dev>
+In-Reply-To: <103702@nixpkgs.nixlore.dev>
+References: <103702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103888/commits/018696cbf2574806a11273ce713bfc18247361d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103702
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/matcha/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/data/themes/matcha/default.nix b/pkgs/data/themes/matcha/default.nix
-index 7ed6acb2800e..8adaa3b18350 100644
---- a/pkgs/data/themes/matcha/default.nix
-+++ b/pkgs/data/themes/matcha/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "matcha-gtk-theme";
--  version = "2020-10-23";
-+  version = "2020-11-11-0";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    sha256 = "125wcvr457lbs8zxp8r18q7gzagp0wbg518iynzmbax8gsjds8w3";
-+    sha256 = "00nl887nm1syy23s9y590ycjlrl15h5scp9hp0yvg0n6jd78rsc7";
-   };
- 
-   buildInputs = [ gdk-pixbuf librsvg ];
+Merged into master as f2437fc077066dd15f57ce1855c4bb75a15761b0.
