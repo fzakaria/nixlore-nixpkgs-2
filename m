@@ -1,37 +1,34 @@
-From: "djanatyn" <djanatyn@users.noreply.github.com>
+From: "Jonathan Strickland" <djanatyn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xlife: init at 6.7.5
-Date: Sun, 15 Nov 2020 09:02:10 +0000
-Message-ID: <103884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] licenses: add HPND-sell-variant
+Date: Sun, 15 Nov 2020 09:02:11 +0000
+Message-ID: <103884.patch.986e9cfd6c44@nixpkgs.nixlore.dev>
+In-Reply-To: <103884@nixpkgs.nixlore.dev>
+References: <103884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103884/commits/986e9cfd6c44fe727eb3e3b436673bc9982f59fc
 X-GitHub-Login: djanatyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-There are a few different branches of `xlife` development. This is the `6.7 (2013)` branch, documented in the development history on the homepage:
-* http://litwr2.atspace.eu/xlife/XLIFE-DEVELOPMENT.html
-
-It appears to be the most recent development branch available.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I've also added the `hpndSellVariant` license that this application uses. I've done the same in a previous PR: #103518
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103884
-base-commit: b94a294363990d58be6b59863cab58c454935127
+ lib/licenses.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index a704a6884c7d..850de29e7d13 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -392,6 +392,11 @@ lib.mapAttrs (n: v: v // { shortName = n; }) {
+     fullName = "Historic Permission Notice and Disclaimer";
+   };
+ 
++  hpndSellVariant = spdx {
++    fullName = "Historical Permission Notice and Disclaimer - sell variant";
++    spdxId = "HPND-sell-variant";
++  };
++
+   # Intel's license, seems free
+   iasl = {
+     fullName = "iASL";
