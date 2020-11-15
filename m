@@ -1,22 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 246.6 -> 247
-Date: Sun, 15 Nov 2020 11:44:07 +0000
-Message-ID: <102355.rc523747217@nixpkgs.nixlore.dev>
-In-Reply-To: <102355.patch.ef050bc3d18d@nixpkgs.nixlore.dev>
-References: <102355@nixpkgs.nixlore.dev> <102355.patch.ef050bc3d18d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Paperwork 2.0
+Date: Sun, 15 Nov 2020 13:32:42 +0000
+Message-ID: <102235.c727570442@nixpkgs.nixlore.dev>
+In-Reply-To: <102235@nixpkgs.nixlore.dev>
+References: <102235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102355#discussion_r523747217
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102235#issuecomment-727570442
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -70,6 +71,7 @@
->  , withMachined ? true
->  , withNetworkd ? true
->  , withNss ? true
-> +, withOomd ? true
-
-is there anything in here that users need to configure? Can we test it being present in a VM test?
+fixed usage of wrapGappsHook. paperwork was crashing when opening a gtk file chooser, but I had not caught that when running paperwork in xfce-terminal because then paperwork was indirectly wrapped by xfce-terminal's own wrapper.
