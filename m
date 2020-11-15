@@ -1,15 +1,49 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "arjuns500" <arjuns500@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coq=5F8=5F12:_8.12.0_=E2=86=92_8.12.1?=
-Date: Sun, 15 Nov 2020 12:07:47 +0000
-Message-ID: <103787.c727559707@nixpkgs.nixlore.dev>
-In-Reply-To: <103787@nixpkgs.nixlore.dev>
-References: <103787@nixpkgs.nixlore.dev>
+Subject: Dart logs "Unable to find DartDev snapshot."
+Date: Sun, 15 Nov 2020 12:08:11 +0000
+Message-ID: <103897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103787#issuecomment-727559707
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103897
+X-GitHub-Login: arjuns500
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into 20.09 as 9be6b03fe1524db55a5277f87751cded5313b64b
+**Describe the bug**
+When the dart command is run, it only
+says:
+> Unable to find DartDev snapshot.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install `flutter-stable`.
+2. Run `dart` in the terminal.
+
+
+**Expected behavior**
+Dart logs the help message and exits.
+
+**Additional context**
+This problem only arises when using `dart` in the path.
+If I manually navigate to the dart-sdk folder, the dart command works.
+Also, manually installing the flutter sdk outside of nix OR installing `dart` works.
+
+When running a dart file, dart succeeds.
+
+**Notify maintainers**
+@babariviere 
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.128-microsoft-standard, Ubuntu, 20.04.1 LTS (Focal Fossa)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.8`
+ - channels(arjun): `"nixpkgs-21.03pre251181.dd1b7e377f6"`
+ - nixpkgs: `/home/arjun/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/103897
