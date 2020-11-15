@@ -1,40 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pmix: 3.2.0 -> 3.2.1
-Date: Sun, 15 Nov 2020 14:23:32 +0000
-Message-ID: <103904.patch.95bea3d78315@nixpkgs.nixlore.dev>
-In-Reply-To: <103904@nixpkgs.nixlore.dev>
-References: <103904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update clojure/default.nix
+Date: Sun, 15 Nov 2020 14:39:25 +0000
+Message-ID: <103759.c727580059@nixpkgs.nixlore.dev>
+In-Reply-To: <103759@nixpkgs.nixlore.dev>
+References: <103759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103904/commits/95bea3d7831537e0cd0bb3d1e02d2d6f45a83023
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103759#issuecomment-727580059
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pmix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@PlumpMath the changes to want to merge are already on master: https://github.com/NixOS/nixpkgs/pull/102272/commits/43776fb11e17781ebffb3bd110b83af224aa5624
 
-diff --git a/pkgs/development/libraries/pmix/default.nix b/pkgs/development/libraries/pmix/default.nix
-index 32e5c5381b64..60215c9531c2 100644
---- a/pkgs/development/libraries/pmix/default.nix
-+++ b/pkgs/development/libraries/pmix/default.nix
-@@ -3,7 +3,7 @@
- } :
- 
- let
--  version = "3.2.0";
-+  version = "3.2.1";
- 
- in stdenv.mkDerivation {
-   pname = "pmix";
-@@ -13,7 +13,7 @@ in stdenv.mkDerivation {
-     repo = "openpmix";
-     owner = "openpmix";
-     rev = "v${version}";
--    sha256 = "171hpz0m6lpyjd1hkxy7fl06fcgymz8cssqgbxzg92b7x595276b";
-+    sha256 = "0c9q9a18kdilj6ddqlsvalyv4js79qvslnccn79xl2gl3wm3lyzh";
-   };
- 
-   postPatch = ''
+If you want to backport the changes to 20.09, please follow https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes
+
+I think it would be easier to open a new PR to backport the changes. That's why I'm closing this PR, but feel free to open a new PR
