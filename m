@@ -1,24 +1,17 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package netcoredbg
-Date: Sun, 15 Nov 2020 21:48:10 +0000
-Message-ID: <103938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gping: 1.1 -> 0.1.6
+Date: Sun, 15 Nov 2020 21:49:40 +0000
+Message-ID: <103918.c727642726@nixpkgs.nixlore.dev>
+In-Reply-To: <103918@nixpkgs.nixlore.dev>
+References: <103918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103938
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103918#issuecomment-727642726
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-netcoredbg is an open-source debugger for .NET Core applications. The most popular one, vsdbg, is a binary blob distributed with the Visual Studio Code C# extension. However, [vsdbg's license](https://visualstudio.microsoft.com/license-terms/mt644895/) is incredibly restrictive. netcoredbg is a [drop-in replacement](https://github.com/VSCodium/vscodium/issues/82), and is also compatible with [other editors](https://github.com/puremourning/vimspector#supported-languages).
+I have build this (`nix-shell -p nixpkgs-review --run "nixpkgs-review pr 103918"`) and the result works for me. I'm using NixOS as well.
 
-**Metadata**
-
-* homepage URL: https://github.com/Samsung/netcoredbg
-* source URL: https://github.com/Samsung/netcoredbg
-* license: MIT
-* platforms: Linux, macOS, Windows (possibly others?)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/103938
+I did not use the module for the security wrapper, is that required for proper testing? Unsure how to apply / use it.
