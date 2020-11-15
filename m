@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazydocker: 0.9 -> 0.10
-Date: Sun, 15 Nov 2020 08:43:09 +0000
-Message-ID: <103881.patch.1ff209c98847@nixpkgs.nixlore.dev>
-In-Reply-To: <103881@nixpkgs.nixlore.dev>
-References: <103881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydra-cli: 0.2.0 -> 0.3.0
+Date: Sun, 15 Nov 2020 08:43:34 +0000
+Message-ID: <103882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103881/commits/1ff209c9884706c60e63ef4c3a4c7e6a49585eca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103882
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/lazydocker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/lazydocker/default.nix b/pkgs/tools/misc/lazydocker/default.nix
-index d0c4d71c58a6..4ab4e40de98d 100644
---- a/pkgs/tools/misc/lazydocker/default.nix
-+++ b/pkgs/tools/misc/lazydocker/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "lazydocker";
--  version = "0.9";
-+  version = "0.10";
- 
-   src = fetchFromGitHub {
-     owner = "jesseduffield";
-     repo = "lazydocker";
-     rev = "v${version}";
--    sha256 = "08j2qp632fdmswnb92wxa9lhnal4mrmq6gmxaxngnxiqgkfx37zy";
-+    sha256 = "04j5bcsxm2yf74zkphnjrg8j3w0v6bsny8sg2k4gbisgshl1i3p8";
-   };
- 
-   goPackagePath = "github.com/jesseduffield/lazydocker";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103882
+base-commit: b94a294363990d58be6b59863cab58c454935127
