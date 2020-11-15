@@ -1,15 +1,33 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vdesjardins" <vdesjardins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty: 0.5.0 -> 0.6.0-rc1
-Date: Sun, 15 Nov 2020 21:17:03 +0000
-Message-ID: <103817.c727638284@nixpkgs.nixlore.dev>
-In-Reply-To: <103817@nixpkgs.nixlore.dev>
-References: <103817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] velero: rename completion file names
+Date: Sun, 15 Nov 2020 21:21:09 +0000
+Message-ID: <103935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103817#issuecomment-727638284
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103935
+X-GitHub-Login: vdesjardins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yea they also said it will take a week if no surprises will be introduced, I'm kind of satisfied with this change in my fork so :shrug:. I'll try to remember to update it to 0.6.0 as soon as possible.
+###### Motivation for this change
+Prevent a collision between generated completion files of this package and Helm package.
+
+###### Things done
+Rename files
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103935
+base-commit: fcbef5bac5f2769e58951f4749f6370ecec117af
