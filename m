@@ -1,33 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lvm2-activation-generator: fix warnings on activation
-Date: Sun, 15 Nov 2020 07:06:32 +0000
-Message-ID: <103876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lvm2-activation-generator: fix warnings on activation
+Date: Sun, 15 Nov 2020 07:06:33 +0000
+Message-ID: <103876.patch.8ac3a1503af3@nixpkgs.nixlore.dev>
+In-Reply-To: <103876@nixpkgs.nixlore.dev>
+References: <103876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103876/commits/8ac3a1503af31ed444b6997ff9eea781c2507348
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fixes https://github.com/NixOS/nixpkgs/issues/103188#issuecomment-727019290
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103876
-base-commit: 9fa62187fe5890d7b4419ab806036c6ea2729496
+ nixos/modules/tasks/lvm.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/tasks/lvm.nix b/nixos/modules/tasks/lvm.nix
+index 2c3cc4c5467d..98a0e2ddef90 100644
+--- a/nixos/modules/tasks/lvm.nix
++++ b/nixos/modules/tasks/lvm.nix
+@@ -21,6 +21,10 @@ in {
+   };
+ 
+   config = mkMerge [
++    ({
++      # minimal configuration file to make lvmconfig/lvm2-activation-generator happy
++      environment.etc."lvm/lvm.conf".text = "config {}";
++    })
+     (mkIf (!config.boot.isContainer) {
+       systemd.tmpfiles.packages = [ cfg.package.out ];
+       environment.systemPackages = [ cfg.package ];
