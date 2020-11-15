@@ -1,19 +1,17 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11: 455.28 -> 455.38
-Date: Sun, 15 Nov 2020 00:37:59 +0000
-Message-ID: <103830.r530757881@nixpkgs.nixlore.dev>
-In-Reply-To: <103830@nixpkgs.nixlore.dev>
-References: <103830@nixpkgs.nixlore.dev>
+Subject: Re: zathura cannot load libpdf-mupdf.so
+Date: Sun, 15 Nov 2020 00:41:25 +0000
+Message-ID: <103723.c727287530@nixpkgs.nixlore.dev>
+In-Reply-To: <103723@nixpkgs.nixlore.dev>
+References: <103723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103830#pullrequestreview-530757881
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103723#issuecomment-727287530
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+oh yea, this was already fixed.
 
-Fine on my system.
-
-Reviewed-by: eadwu <eadwu@users.noreply.github.com>
+nix-channels might have just updated to a window where the fix wasn't in.
