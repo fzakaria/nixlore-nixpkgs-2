@@ -1,32 +1,17 @@
-From: "Soi Le Dit" <30585327+soulsoiledit@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] multimc: remove root directory flag
-Date: Sun, 15 Nov 2020 18:31:03 +0000
-Message-ID: <103927.patch.9f27b8fcbf8b@nixpkgs.nixlore.dev>
-In-Reply-To: <103927@nixpkgs.nixlore.dev>
-References: <103927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] font-manager: 0.7.8 -> 0.7.9
+Date: Sun, 15 Nov 2020 18:34:50 +0000
+Message-ID: <103870.r530823263@nixpkgs.nixlore.dev>
+In-Reply-To: <103870@nixpkgs.nixlore.dev>
+References: <103870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103927/commits/9f27b8fcbf8b4edf27661bafe4396333358b7d69
-X-GitHub-Login: soulsoiledit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103870#pullrequestreview-530823263
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MultiMC already uses $XDG_DATA_HOME/multimc and $HOME/.multimc as default root directories
----
- pkgs/games/multimc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/games/multimc/default.nix b/pkgs/games/multimc/default.nix
-index 472a8b2966c8..c114afe9a8e3 100644
---- a/pkgs/games/multimc/default.nix
-+++ b/pkgs/games/multimc/default.nix
-@@ -25,7 +25,7 @@ in mkDerivation rec {
-     install -Dm755 ../application/package/linux/multimc.desktop $out/share/applications/multimc.desktop
- 
-     # xorg.xrandr needed for LWJGL [2.9.2, 3) https://github.com/LWJGL/lwjgl/issues/128
--    wrapProgram $out/bin/multimc --add-flags "-d \$HOME/.multimc/" --set GAME_LIBRARY_PATH /run/opengl-driver/lib:${libpath} --prefix PATH : ${jdk}/bin/:${xorg.xrandr}/bin/
-+    wrapProgram $out/bin/multimc --set GAME_LIBRARY_PATH /run/opengl-driver/lib:${libpath} --prefix PATH : ${jdk}/bin/:${xorg.xrandr}/bin/
-   '';
- 
-   meta = with stdenv.lib; {
+Reviewed-by: romildo <romildo@users.noreply.github.com>
