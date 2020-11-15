@@ -1,26 +1,15 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gitlab version update
-Date: Sun, 15 Nov 2020 09:38:01 +0000
-Message-ID: <103886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [20.09] mupdf: 1.17.0 -> 1.18.0, pymupdf: 1.17.6 -> 1.18.0, llpp 32 -> 33, zathura: 0.4.5 -> 0.4.7
+Date: Sun, 15 Nov 2020 09:38:40 +0000
+Message-ID: <103845.c727541915@nixpkgs.nixlore.dev>
+In-Reply-To: <103845@nixpkgs.nixlore.dev>
+References: <103845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103886
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103845#issuecomment-727541915
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Gitlab is asking me to update my stack (13.0) to latest version for security reasons,
-I tried to use the update script in git repository, and it doesn't seem to work, can
-someone have a look at this script and update it (and the stack if possible).
-
-cc @fpletz @globin @krav @talyz
-
-**Metadata**
-
-* homepage URL: https://gitlab.com
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/103886
+Unsquashed and updated.
