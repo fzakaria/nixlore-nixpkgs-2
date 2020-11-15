@@ -1,21 +1,28 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitea: preStart fails when there are users with a space in their username
-Date: Sun, 15 Nov 2020 08:09:21 +0000
-Message-ID: <103831.c727532191@nixpkgs.nixlore.dev>
-In-Reply-To: <103831@nixpkgs.nixlore.dev>
-References: <103831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.cmd2: 1.3.11 -> 1.4.0
+Date: Sun, 15 Nov 2020 08:15:14 +0000
+Message-ID: <103800.r530776294@nixpkgs.nixlore.dev>
+In-Reply-To: <103800@nixpkgs.nixlore.dev>
+References: <103800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103831#issuecomment-727532191
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103800#pullrequestreview-530776294
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to create a user with a space in their username results in:
+Approved.
 
-```
-2020/11/15 09:08:10 main.go:111:main() [F] Failed to run app with [/nix/store/x8w3x414dc20v1m9qjnpjbsgqh0dbylq-gitea-1.12.5/bin/gitea admin create-user --username test user --password test --email foo@localhost]: CreateUser: User name is invalid [test user]: must be valid alpha or numeric or dash(-_) or dot characters
-```
+LGTM
 
-Maybe making the preStart more robust is still a good idea.
+Result of nixpkgs-review pr 103800 [1](https://github.com/Mic92/nixpkgs-review)  1 package marked as broken and skipped:
+
+- python37Packages.optuna    4 packages built:
+
+- python37Packages.cliff
+- python37Packages.cmd2
+- python38Packages.cliff
+- python38Packages.cmd2
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
