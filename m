@@ -1,33 +1,36 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpgme: 1.14.0 -> 1.15.0
-Date: Sun, 15 Nov 2020 16:56:44 +0000
-Message-ID: <103919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpgme: 1.14.0 -> 1.15.0
+Date: Sun, 15 Nov 2020 16:56:45 +0000
+Message-ID: <103919.patch.7c5620654591@nixpkgs.nixlore.dev>
+In-Reply-To: <103919@nixpkgs.nixlore.dev>
+References: <103919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103919/commits/7c5620654591aa197bd34df6a808c65d1dfd07b7
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Changelog and rebuilds look fine.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103919
-base-commit: d686ded08ce6b38dbb8316c46f505907a2a2a3ad
+ pkgs/development/libraries/gpgme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
+index ed07d8ba0580..067d62a11a27 100644
+--- a/pkgs/development/libraries/gpgme/default.nix
++++ b/pkgs/development/libraries/gpgme/default.nix
+@@ -14,11 +14,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "gpgme";
+-  version = "1.14.0";
++  version = "1.15.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/gpgme/${pname}-${version}.tar.bz2";
+-    sha256 = "01s3rlspykbm9vmi5rfbdm3d20ip6yni69r48idqzlmhlq8ggwff";
++    sha256 = "0nqfipv5s4npfidsm1rs3kpq0r0av9bfqfd5r035jibx5k0jniqb";
+   };
+ 
+   patches = [
