@@ -1,15 +1,17 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update clojure/default.nix
-Date: Sun, 15 Nov 2020 14:39:25 +0000
-Message-ID: <103759.closed.1605451165@nixpkgs.nixlore.dev>
-In-Reply-To: <103759@nixpkgs.nixlore.dev>
-References: <103759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [20.09] go-ethereum: 1.9.20 -> 1.9.24
+Date: Sun, 15 Nov 2020 14:42:56 +0000
+Message-ID: <103900.r530805117@nixpkgs.nixlore.dev>
+In-Reply-To: <103900@nixpkgs.nixlore.dev>
+References: <103900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103759
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103900#pullrequestreview-530805117
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
