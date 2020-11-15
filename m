@@ -1,38 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "hoppla20" <hoppla20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ptcollab: 0.3.4.1 -> 0.3.5
-Date: Sun, 15 Nov 2020 15:03:57 +0000
-Message-ID: <103906.patch.9c698f5f93dc@nixpkgs.nixlore.dev>
-In-Reply-To: <103906@nixpkgs.nixlore.dev>
-References: <103906@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-client 3.0.3 crashes
+Date: Sun, 15 Nov 2020 15:04:45 +0000
+Message-ID: <103680.c727583984@nixpkgs.nixlore.dev>
+In-Reply-To: <103680@nixpkgs.nixlore.dev>
+References: <103680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103906/commits/9c698f5f93dc2701a6b459b0d45fd7afcc84e35a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103680#issuecomment-727583984
+X-GitHub-Login: hoppla20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ptcollab/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+If anybody just wants a quickfix (using 3.0.2 instead of 3.0.3) you can use this overlay
+```nix
+self: super:
+{
+  nextcloud-client = super.nextcloud-client.overrideAttrs (old: {
+    version = "3.0.2";
 
-diff --git a/pkgs/applications/audio/ptcollab/default.nix b/pkgs/applications/audio/ptcollab/default.nix
-index 85890d8e83bf..da4db5f159a5 100644
---- a/pkgs/applications/audio/ptcollab/default.nix
-+++ b/pkgs/applications/audio/ptcollab/default.nix
-@@ -9,13 +9,13 @@
- 
- mkDerivation rec {
-   pname = "ptcollab";
--  version = "0.3.4.1";
-+  version = "0.3.5";
- 
-   src = fetchFromGitHub {
-     owner = "yuxshao";
-     repo = "ptcollab";
-     rev = "v${version}";
--    sha256 = "0rjyhxfad864w84n0bxyhc1jjxhzwwdx26r6psba2582g90cv024";
-+    sha256 = "0mgn7lkpgj72hsybnnj0kpfyls4aha1qvv4nhdyclqdfbb6mldxg";
-   };
- 
-   nativeBuildInputs = [ qmake ];
+    src = super.fetchFromGitHub {
+      owner = "nextcloud";
+      repo = "desktop";
+      rev = "v3.0.2";
+      sha256 = "0qzriiaj6sjdkgh61iihvpsvhi0kvfwjz1vvjnwdlfdx2s4xmv24";
+    };
+  });
+}
+```
