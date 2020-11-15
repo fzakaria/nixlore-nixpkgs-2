@@ -1,15 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doctl: 1.51.0 -> 1.52.0
-Date: Sun, 15 Nov 2020 18:18:34 +0000
-Message-ID: <103861.merged.1605464314@nixpkgs.nixlore.dev>
-In-Reply-To: <103861@nixpkgs.nixlore.dev>
-References: <103861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube3d: 3.2.0 -> 3.2.1
+Date: Sun, 15 Nov 2020 18:19:32 +0000
+Message-ID: <103880.merged.1605464372@nixpkgs.nixlore.dev>
+In-Reply-To: <103880@nixpkgs.nixlore.dev>
+References: <103880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103880
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cdbc0330ab964789bb35337225dd8f88fa13b3c.
+Merged into master as 412612ac36340fe30eb7ce536c97409ededd4d92.
