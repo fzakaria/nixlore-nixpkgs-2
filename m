@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: Remove propagated native C compiler
-Date: Sun, 15 Nov 2020 19:18:15 +0000
-Message-ID: <99176.merged.1605467895@nixpkgs.nixlore.dev>
-In-Reply-To: <99176@nixpkgs.nixlore.dev>
-References: <99176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio3: jack dependency fixed
+Date: Sun, 15 Nov 2020 20:18:43 +0000
+Message-ID: <99193.r530831399@nixpkgs.nixlore.dev>
+In-Reply-To: <99193@nixpkgs.nixlore.dev>
+References: <99193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99176
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99193#pullrequestreview-530831399
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5bafec36ef084a8f7437a2da35768ca38b4c2bfb.
+Approved.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
