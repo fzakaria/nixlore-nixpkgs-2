@@ -1,69 +1,70 @@
 From: "Peter Stewart" <peter@stewartmail.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] libnest2d: init at 2020-10-09-unstable
-Date: Sun, 15 Nov 2020 22:57:40 +0000
-Message-ID: <103941.patch.d4905adc32a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.pynest2d: init at 4.8.0
+Date: Sun, 15 Nov 2020 22:57:41 +0000
+Message-ID: <103941.patch.7769e4629b54@nixpkgs.nixlore.dev>
 In-Reply-To: <103941@nixpkgs.nixlore.dev>
 References: <103941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103941/commits/d4905adc32a0da14d4f055adae96c1fecba5e22f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103941/commits/7769e4629b542af9c5f65c6c68e3166e666db7df
 X-GitHub-Login: poita66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libnest2d/default.nix           | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/libraries/libnest2d/default.nix
+ .../python-modules/pynest2d/default.nix       | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pynest2d/default.nix
 
-diff --git a/pkgs/development/libraries/libnest2d/default.nix b/pkgs/development/libraries/libnest2d/default.nix
+diff --git a/pkgs/development/python-modules/pynest2d/default.nix b/pkgs/development/python-modules/pynest2d/default.nix
 new file mode 100644
-index 000000000000..ee61ef8a7232
+index 000000000000..3a7c6b43392b
 --- /dev/null
-+++ b/pkgs/development/libraries/libnest2d/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchFromGitHub, cmake, clipper, nlopt, boost, python3 }:
++++ b/pkgs/development/python-modules/pynest2d/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, buildPythonPackage, fetchFromGitHub, python3, cmake
++, pythonOlder, libnest2d, sip, clipper }:
 +
-+stdenv.mkDerivation rec {
-+  version = "2020-10-09-unstable";
-+  pname = "libnest2d";
++buildPythonPackage rec {
++  version = "4.8.0";
++  pname = "pynest2d";
++  format = "other";
 +
-+  # This revision is waiting to be merged upstream
-+  # Once it has been merged, this should be switched to it
-+  # Upstream PR: https://github.com/tamasmeszaros/libnest2d/pull/18
 +  src = fetchFromGitHub {
 +    owner = "Ultimaker";
-+    repo = "libnest2d";
-+    rev = "31391fd173249ad9b906390058e13b09238fadc8";
-+    sha256 = "1hzqi4z55x76rss3xk7hfqhy9hcaq2jaav5jqxa1aqmbvarr2gla";
++    repo = "pynest2d";
++    rev = version;
++    sha256 = "18dn92vgr4gvf9scfh93yg9bwrhdjvq62di08rpi7pqjrrvq2nvp";
 +  };
 +
-+  propagatedBuildInputs = [ clipper nlopt boost ];
++  propagatedBuildInputs = [ libnest2d sip clipper ];
 +  nativeBuildInputs = [ cmake ];
 +
 +  CLIPPER_PATH = "${clipper.out}";
-+  cmakeFlags = [ "-DLIBNEST2D_HEADER_ONLY=OFF" ];
++
++  postPatch = ''
++     sed -i 's#''${Python3_SITEARCH}#${placeholder "out"}/${python3.sitePackages}#' cmake/SIPMacros.cmake
++   '';
 +
 +  meta = with stdenv.lib; {
-+    description =
-+      "2D irregular bin packaging and nesting library written in modern C++";
-+    homepage = "https://github.com/Ultimaker/libnest2d";
++    description = "Python bindings for libnest2d";
++    homepage = "https://github.com/Ultimaker/pynest2d";
 +    license = licenses.lgpl3;
 +    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 817e475979d3..5c90c1bbff3f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14250,6 +14250,8 @@ in
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 015d27c56608..776848f8c3e2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5279,6 +5279,8 @@ in {
  
-   libndctl = callPackage ../development/libraries/libndctl { };
+   pync = callPackage ../development/python-modules/pync { };
  
-+  libnest2d = callPackage ../development/libraries/libnest2d { };
++  pynest2d = callPackage ../development/python-modules/pynest2d { };
 +
-   libnet = callPackage ../development/libraries/libnet { };
+   pynisher = callPackage ../development/python-modules/pynisher { };
  
-   libnetfilter_acct = callPackage ../development/libraries/libnetfilter_acct { };
+   pynmea2 = callPackage ../development/python-modules/pynmea2 { };
