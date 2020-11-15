@@ -1,38 +1,30 @@
 From: "Badi Abdul-Wahid" <abdulwahidc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] plex: 1.20.3.3483 -> 1.20.5.3600
-Date: Sun, 15 Nov 2020 16:34:07 +0000
-Message-ID: <103917.patch.51524e717632@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] plex: add badmutex (myself) to maintainers list
+Date: Sun, 15 Nov 2020 16:34:08 +0000
+Message-ID: <103917.patch.253650f6d0d3@nixpkgs.nixlore.dev>
 In-Reply-To: <103917@nixpkgs.nixlore.dev>
 References: <103917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103917/commits/51524e717632984ec288b9e1fbc6a79bd621bfde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103917/commits/253650f6d0d3f7886442292addd93456811db7ad
 X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/plex/raw.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/plex/raw.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/servers/plex/raw.nix b/pkgs/servers/plex/raw.nix
-index f06b0a486985..28cadc221296 100644
+index 28cadc221296..925c22091356 100644
 --- a/pkgs/servers/plex/raw.nix
 +++ b/pkgs/servers/plex/raw.nix
-@@ -8,13 +8,13 @@
- # server, and the FHS userenv and corresponding NixOS module should
- # automatically pick up the changes.
- stdenv.mkDerivation rec {
--  version = "1.20.3.3483-211702a9f";
-+  version = "1.20.5.3600-47c0d9038";
-   pname = "plexmediaserver";
- 
-   # Fetch the source
-   src = fetchurl {
-     url = "https://downloads.plex.tv/plex-media-server-new/${version}/redhat/plexmediaserver-${version}.x86_64.rpm";
--    sha256 = "0b05mxmvjn2sr0aqy8s2c41gz0vlpmwjwx42jpqddk3qzidvwkbd";
-+    sha256 = "0vqsmmgqcvvhxiqaw87qz9fdisyf9smp6ab069dz3nq39x7n9na0";
-   };
- 
-   outputs = [ "out" "basedb" ];
+@@ -54,6 +54,7 @@ stdenv.mkDerivation rec {
+     license = licenses.unfree;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [
++      badmutex
+       colemickens
+       forkk
+       lnl7
