@@ -1,334 +1,577 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openafs_1_8: mark the new stable version
-Date: Sun, 15 Nov 2020 02:53:29 +0000
-Message-ID: <103860.patch.a0e27c9c4749@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openafs_1_9: init at 1.9
+Date: Sun, 15 Nov 2020 02:53:30 +0000
+Message-ID: <103860.patch.42ae23ba76e6@nixpkgs.nixlore.dev>
 In-Reply-To: <103860@nixpkgs.nixlore.dev>
 References: <103860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103860/commits/a0e27c9c474944492004f13d24d2c1964972c4bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103860/commits/42ae23ba76e697df32ee99f4089c9eabf50609a6
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/openafs/1.6/default.nix  | 91 ---------------------------
- pkgs/servers/openafs/1.6/module.nix   | 77 -----------------------
- pkgs/servers/openafs/1.6/srcs.nix     | 14 -----
- pkgs/servers/openafs/1.6/tsmbac.patch | 62 ------------------
- pkgs/servers/openafs/1.8/module.nix   |  2 +-
- pkgs/top-level/all-packages.nix       |  6 +-
- 6 files changed, 5 insertions(+), 247 deletions(-)
- delete mode 100644 pkgs/servers/openafs/1.6/default.nix
- delete mode 100644 pkgs/servers/openafs/1.6/module.nix
- delete mode 100644 pkgs/servers/openafs/1.6/srcs.nix
- delete mode 100644 pkgs/servers/openafs/1.6/tsmbac.patch
+ pkgs/servers/openafs/1.9/bosserver.patch   |  30 +++
+ pkgs/servers/openafs/1.9/cross-build.patch | 223 +++++++++++++++++++++
+ pkgs/servers/openafs/1.9/default.nix       |  98 +++++++++
+ pkgs/servers/openafs/1.9/module.nix        |  64 ++++++
+ pkgs/servers/openafs/1.9/srcs.nix          |  14 ++
+ pkgs/servers/openafs/1.9/tsmbac.patch      |  62 ++++++
+ pkgs/top-level/all-packages.nix            |   2 +
+ 7 files changed, 493 insertions(+)
+ create mode 100644 pkgs/servers/openafs/1.9/bosserver.patch
+ create mode 100644 pkgs/servers/openafs/1.9/cross-build.patch
+ create mode 100644 pkgs/servers/openafs/1.9/default.nix
+ create mode 100644 pkgs/servers/openafs/1.9/module.nix
+ create mode 100644 pkgs/servers/openafs/1.9/srcs.nix
+ create mode 100644 pkgs/servers/openafs/1.9/tsmbac.patch
 
-diff --git a/pkgs/servers/openafs/1.6/default.nix b/pkgs/servers/openafs/1.6/default.nix
-deleted file mode 100644
-index 8835024c1df0..000000000000
---- a/pkgs/servers/openafs/1.6/default.nix
-+++ /dev/null
-@@ -1,91 +0,0 @@
--{ stdenv, fetchurl, which, autoconf, automake, flex, yacc
--, glibc, perl, kerberos, libxslt, docbook_xsl, docbook_xml_dtd_43
--, ncurses # Extra ncurses utilities. Only needed for debugging.
--, tsmbac ? null # Tivoli Storage Manager Backup Client from IBM
--}:
--
--with (import ./srcs.nix { inherit fetchurl; });
--
--stdenv.mkDerivation {
--  pname = "openafs";
--  inherit version srcs;
--
--  nativeBuildInputs = [ autoconf automake flex yacc perl which libxslt ];
--
--  buildInputs = [ ncurses ];
--
--  patches = stdenv.lib.optional (tsmbac != null) ./tsmbac.patch;
--
--  outputs = [ "out" "dev" "man" "doc" ];
--
--  preConfigure = ''
--
--    patchShebangs .
--    for i in `grep -l -R '/usr/\(include\|src\)' .`; do
--      echo "Patch /usr/include and /usr/src in $i"
--      substituteInPlace $i \
--        --replace "/usr/include" "${glibc.dev}/include" \
--        --replace "/usr/src" "$TMP"
--    done
--
--    for i in ./doc/xml/{AdminGuide,QuickStartUnix,UserGuide}/*.xml; do
--      substituteInPlace "''${i}" --replace "http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd" \
--        "${docbook_xml_dtd_43}/xml/dtd/docbook/docbookx.dtd"
--    done
--
--    ./regen.sh
--
--    ${stdenv.lib.optionalString (kerberos != null)
--      "export KRB5_CONFIG=${kerberos.dev}/bin/krb5-config"}
--
--    export AFS_SYSKVERS=26
--
--    configureFlagsArray=(
--      ${stdenv.lib.optionalString (kerberos != null) "--with-krb5"}
--      "--sysconfdir=/etc"
--      "--localstatedir=/var"
--      "--disable-kernel-module"
--      "--disable-fuse-client"
--      "--with-html-xsl=${docbook_xsl}/share/xml/docbook-xsl/html/chunk.xsl"
--      ${stdenv.lib.optionalString (tsmbac != null) "--enable-tivoli-tsm"}
--      ${stdenv.lib.optionalString (ncurses == null) "--disable-gtx"}
--      "--disable-linux-d_splice-alias-extra-iput"
--    )
--  '' + stdenv.lib.optionalString (tsmbac != null) ''
--    export XBSA_CFLAGS="-Dxbsa -DNEW_XBSA -I${tsmbac}/lib64/sample -DXBSA_TSMLIB=\\\"${tsmbac}/lib64/libApiTSM64.so\\\""
--    export XBSA_XLIBS="-ldl"
--  '';
--
--  buildFlags = [ "all_nolibafs" ];
--
--  postBuild = ''
--    for d in doc/xml/{AdminGuide,QuickStartUnix,UserGuide}; do
--      make -C "''${d}" html
--    done
--  '';
--
--  postInstall = ''
--    mkdir -p $doc/share/doc/openafs/{AdminGuide,QuickStartUnix,UserGuide}
--    cp -r doc/{arch,examples,pdf,protocol,txt} README NEWS $doc/share/doc/openafs
--    for d in AdminGuide QuickStartUnix UserGuide ; do
--      cp "doc/xml/''${d}"/*.html "$doc/share/doc/openafs/''${d}"
--    done
--
--    rm -r $out/lib/{openafs,afs,*.a}
--    rm $out/bin/kpasswd
--    rm $out/sbin/{kas,kdb,ka-forwarder,kadb_check}
--    rm $out/libexec/openafs/kaserver
--    rm $man/share/man/man{1/kpasswd*,5/kaserver*,8/{ka*,kdb*}}
--  '';
--
--  meta = with stdenv.lib; {
--    outputsToInstall = [ "out" "doc" "man" ];
--    description = "Open AFS client";
--    homepage = "https://www.openafs.org";
--    license = licenses.ipl10;
--    platforms = platforms.linux;
--    maintainers = [ maintainers.maggesi maintainers.spacefrogg ];
--    # Package will be removed in 21.03
--    broken = true;
--  };
--}
-diff --git a/pkgs/servers/openafs/1.6/module.nix b/pkgs/servers/openafs/1.6/module.nix
-deleted file mode 100644
-index 3354d8508efa..000000000000
---- a/pkgs/servers/openafs/1.6/module.nix
-+++ /dev/null
-@@ -1,77 +0,0 @@
--{ stdenv, fetchurl, fetchpatch, which, autoconf, automake, flex, bison
--, kernel, glibc, perl }:
--
--with (import ./srcs.nix { inherit fetchurl; });
--
--let
--  modDestDir = "$out/lib/modules/${kernel.modDirVersion}/extra/openafs";
--  kernelBuildDir = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
--
--in stdenv.mkDerivation {
--  name = "openafs-${version}-${kernel.modDirVersion}";
--  inherit version src;
--
--  patches = [
--    # Linux 4.20
--    (fetchpatch {
--      name = "openafs_1_6-current_kernel_time.patch";
--      url = "http://git.openafs.org/?p=openafs.git;a=patch;h=b9936e944a2b4f5773d66864cbb297993b050e65";
--      sha256 = "16fl9kp0l95dqm166jx3x4ijbzhf2bc9ilnipn3k1j00mfy4lnia";
--    })
--    (fetchpatch {
--      name = "openafs_1_6-do_settimeofday.patch";
--      url = "http://git.openafs.org/?p=openafs.git;a=patch;h=fe6fb38b3d4095351955b9872d0fd6cba64f8784";
--      sha256 = "0k6kgk1ybhm9xx2l0wbcyv7jimkr9mfs2ywvxy8hpyhcm7rbwjkp";
--    })
--    # Linux 5.0
--    (fetchpatch {
--      name = "openafs_1_6-super_block.patch";
--      url = "http://git.openafs.org/?p=openafs.git;a=patch;h=61db15f1badabd83e289efd622e274c47f0aefda";
--      sha256 = "0cdd76s1h1bhxj0hl7r6mcha1jcy5vhlvc5dc8m2i83a6281yjsa";
--    })
--  ];
--  nativeBuildInputs = [ autoconf automake flex perl bison which ] ++ kernel.moduleBuildDependencies;
--
--  hardeningDisable = [ "pic" ];
--
--  configureFlags = [
--    "--with-linux-kernel-build=${kernelBuildDir}"
--    "--sysconfdir=/etc"
--    "--localstatedir=/var"
--    "--disable-linux-d_splice-alias-extra-iput"
--  ];
--
--  preConfigure = ''
--    patchShebangs .
--    for i in `grep -l -R '/usr/\(include\|src\)' .`; do
--      echo "Patch /usr/include and /usr/src in $i"
--      substituteInPlace $i \
--        --replace "/usr/include" "${glibc.dev}/include" \
--        --replace "/usr/src" "${kernelBuildDir}"
--    done
--
--    ./regen.sh -q
--
--  '';
--
--  buildPhase = ''
--    make V=1 only_libafs
--  '';
--
--  installPhase = ''
--    mkdir -p ${modDestDir}
--    cp src/libafs/MODLOAD-*/libafs-${kernel.modDirVersion}.* ${modDestDir}/libafs.ko
--    xz -f ${modDestDir}/libafs.ko
--  '';
--
--  meta = with stdenv.lib; {
--    description = "Open AFS client kernel module";
--    homepage = "https://www.openafs.org";
--    license = licenses.ipl10;
--    platforms = platforms.linux;
--    maintainers = [ maintainers.maggesi maintainers.spacefrogg ];
--    # Package will be removed in 21.03
--    broken = true;
--  };
--
--}
-diff --git a/pkgs/servers/openafs/1.6/srcs.nix b/pkgs/servers/openafs/1.6/srcs.nix
-deleted file mode 100644
-index 888cef2f1eaa..000000000000
---- a/pkgs/servers/openafs/1.6/srcs.nix
-+++ /dev/null
-@@ -1,14 +0,0 @@
--{ fetchurl }:
--rec {
--  version = "1.6.24";
--  src = fetchurl {
--    url = "http://www.openafs.org/dl/openafs/${version}/openafs-${version}-src.tar.bz2";
--    sha256 = "1dxzc1y5mmx3ap0m94sx80vfs3qxkckid3wc1xm0wr5i6fh7zn1h";
--  };
--
--  srcs = [ src
--    (fetchurl {
--      url = "http://www.openafs.org/dl/openafs/${version}/openafs-${version}-doc.tar.bz2";
--      sha256 = "0aq9ipqpr2ksmk30h2dc4mlrkrqs16xnmspwfb6xj3rgr1pwszlx";
--    })];
--}
-diff --git a/pkgs/servers/openafs/1.6/tsmbac.patch b/pkgs/servers/openafs/1.6/tsmbac.patch
-deleted file mode 100644
-index 412765fe8a5b..000000000000
---- a/pkgs/servers/openafs/1.6/tsmbac.patch
-+++ /dev/null
-@@ -1,62 +0,0 @@
--diff -ru3 openafs-1.6.18.1/acinclude.m4 openafs-1.6.18.1.new/acinclude.m4
----- openafs-1.6.18.1/acinclude.m4	2016-06-21 17:13:39.000000000 +0200
--+++ openafs-1.6.18.1.new/acinclude.m4	2016-11-02 18:44:30.423039662 +0100
--@@ -1373,45 +1373,7 @@
-- 
-- dnl check for tivoli
-- AC_MSG_CHECKING(for tivoli tsm butc support)
---XBSA_CFLAGS=""
---if test "$enable_tivoli_tsm" = "yes"; then
---	XBSADIR1=/usr/tivoli/tsm/client/api/bin/xopen
---	XBSADIR2=/opt/tivoli/tsm/client/api/bin/xopen
---	XBSADIR3=/usr/tivoli/tsm/client/api/bin/sample
---	XBSADIR4=/opt/tivoli/tsm/client/api/bin/sample
---	XBSADIR5=/usr/tivoli/tsm/client/api/bin64/sample
---	XBSADIR6=/opt/tivoli/tsm/client/api/bin64/sample
---
---	if test -r "$XBSADIR3/dsmapifp.h"; then
---		XBSA_CFLAGS="-Dxbsa -DNEW_XBSA -I$XBSADIR3"
---		XBSA_XLIBS="-ldl"
---		AC_MSG_RESULT([yes, $XBSA_CFLAGS])
---	elif test -r "$XBSADIR4/dsmapifp.h"; then
---		XBSA_CFLAGS="-Dxbsa -DNEW_XBSA -I$XBSADIR4"
---		XBSA_XLIBS="-ldl"
---		AC_MSG_RESULT([yes, $XBSA_CFLAGS])
---	elif test -r "$XBSADIR5/dsmapifp.h"; then
---		XBSA_CFLAGS="-Dxbsa -DNEW_XBSA -I$XBSADIR5"
---		XBSA_XLIBS="-ldl"
---		AC_MSG_RESULT([yes, $XBSA_CFLAGS])
---	elif test -r "$XBSADIR6/dsmapifp.h"; then
---		XBSA_CFLAGS="-Dxbsa -DNEW_XBSA -I$XBSADIR6"
---		XBSA_XLIBS="-ldl"
---		AC_MSG_RESULT([yes, $XBSA_CFLAGS])
---	elif test -r "$XBSADIR1/xbsa.h"; then
---		XBSA_CFLAGS="-Dxbsa -I$XBSADIR1"
---		XBSA_XLIBS=""
---		AC_MSG_RESULT([yes, $XBSA_CFLAGS])
---	elif test -r "$XBSADIR2/xbsa.h"; then
---		XBSA_CFLAGS="-Dxbsa -I$XBSADIR2"
---		XBSA_XLIBS=""
---		AC_MSG_RESULT([yes, $XBSA_CFLAGS])
---	else
---		AC_MSG_RESULT([no, missing xbsa.h and dsmapifp.h header files])
---	fi
---else
---	AC_MSG_RESULT([no])
---fi
--+AC_MSG_RESULT([yes])
-- AC_SUBST(XBSA_CFLAGS)
-- AC_SUBST(XBSA_XLIBS) 
-- 
--diff -ru3 openafs-1.6.18.1/src/butc/afsxbsa.c openafs-1.6.18.1.new/src/butc/afsxbsa.c
----- openafs-1.6.18.1/src/butc/afsxbsa.c	2016-06-21 17:13:39.000000000 +0200
--+++ openafs-1.6.18.1.new/src/butc/afsxbsa.c	2016-11-02 18:45:10.734662987 +0100
--@@ -651,7 +651,7 @@
-- #if defined(AFS_AIX_ENV)
--         dynlib = dlopen("/usr/lib/libApiDS.a(dsmapish.o)", RTLD_NOW | RTLD_LOCAL | RTLD_MEMBER);
-- #elif defined (AFS_AMD64_LINUX26_ENV)
---	dynlib = dlopen("/usr/lib64/libApiTSM64.so", RTLD_NOW | RTLD_LOCAL);
--+	dynlib = dlopen(XBSA_TSMLIB, RTLD_NOW | RTLD_LOCAL);
-- #elif defined(AFS_SUN5_ENV) || defined(AFS_LINUX26_ENV)
--         dynlib = dlopen("/usr/lib/libApiDS.so", RTLD_NOW | RTLD_LOCAL);
-- #else
-diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
-index 8cb04ea7cdb5..a72df49d6f0b 100644
---- a/pkgs/servers/openafs/1.8/module.nix
-+++ b/pkgs/servers/openafs/1.8/module.nix
-@@ -75,7 +75,7 @@ in stdenv.mkDerivation {
-     license = licenses.ipl10;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.maggesi maintainers.spacefrogg ];
--    broken = versionOlder kernel.version "3.18";
+diff --git a/pkgs/servers/openafs/1.9/bosserver.patch b/pkgs/servers/openafs/1.9/bosserver.patch
+new file mode 100644
+index 000000000000..094d9871f64f
+--- /dev/null
++++ b/pkgs/servers/openafs/1.9/bosserver.patch
+@@ -0,0 +1,30 @@
++diff -u openafs-1.8.0/src/bozo/bosserver.c /tmp/buffer-content-13110-gd
++--- openafs-1.8.0/src/bozo/bosserver.c
+++++ #<buffer bosserver.c>
++@@ -244,24 +244,6 @@
++ static int
++ CreateDirs(const char *coredir)
++ {
++-    if ((!strncmp
++-	 (AFSDIR_USR_DIRPATH, AFSDIR_CLIENT_ETC_DIRPATH,
++-	  strlen(AFSDIR_USR_DIRPATH)))
++-	||
++-	(!strncmp
++-	 (AFSDIR_USR_DIRPATH, AFSDIR_SERVER_BIN_DIRPATH,
++-	  strlen(AFSDIR_USR_DIRPATH)))) {
++-	if (MakeDir(AFSDIR_USR_DIRPATH))
++-	    return errno;
++-    }
++-    if (!strncmp
++-	(AFSDIR_SERVER_AFS_DIRPATH, AFSDIR_SERVER_BIN_DIRPATH,
++-	 strlen(AFSDIR_SERVER_AFS_DIRPATH))) {
++-	if (MakeDir(AFSDIR_SERVER_AFS_DIRPATH))
++-	    return errno;
++-    }
++-    if (MakeDir(AFSDIR_SERVER_BIN_DIRPATH))
++-	return errno;
++     if (MakeDir(AFSDIR_SERVER_ETC_DIRPATH))
++ 	return errno;
++     if (MakeDir(AFSDIR_SERVER_LOCAL_DIRPATH))
++
++Diff finished.  Fri Jun 29 15:45:46 2018
+diff --git a/pkgs/servers/openafs/1.9/cross-build.patch b/pkgs/servers/openafs/1.9/cross-build.patch
+new file mode 100644
+index 000000000000..62254164a1b1
+--- /dev/null
++++ b/pkgs/servers/openafs/1.9/cross-build.patch
+@@ -0,0 +1,223 @@
++diff -Nur --unidirectional-new-file openafs-1.8.2/configure.ac openafs-1.8.2.new/configure.ac
++--- openafs-1.8.2/configure.ac	2018-09-11 17:52:48.000000000 +0200
+++++ openafs-1.8.2.new/configure.ac	2018-10-16 15:56:36.512277860 +0200
++@@ -23,6 +23,7 @@
++ AFS_LT_INIT
++ 
++ AC_PROG_CC
+++AX_PROG_CC_FOR_BUILD
++ 
++ AC_PATH_PROGS([PATH_CPP], [cpp], [${CC-cc} -E], [$PATH:/lib:/usr/ccs/lib])
++ AC_SUBST([PATH_CPP])
++diff -Nur --unidirectional-new-file openafs-1.8.2/src/cf/ax_prog_cc_for_build.m4 openafs-1.8.2.new/src/cf/ax_prog_cc_for_build.m4
++--- openafs-1.8.2/src/cf/ax_prog_cc_for_build.m4	1970-01-01 01:00:00.000000000 +0100
+++++ openafs-1.8.2.new/src/cf/ax_prog_cc_for_build.m4	2018-10-16 16:20:40.278641658 +0200
++@@ -0,0 +1,125 @@
+++# ===========================================================================
+++#   https://www.gnu.org/software/autoconf-archive/ax_prog_cc_for_build.html
+++# ===========================================================================
+++#
+++# SYNOPSIS
+++#
+++#   AX_PROG_CC_FOR_BUILD
+++#
+++# DESCRIPTION
+++#
+++#   This macro searches for a C compiler that generates native executables,
+++#   that is a C compiler that surely is not a cross-compiler. This can be
+++#   useful if you have to generate source code at compile-time like for
+++#   example GCC does.
+++#
+++#   The macro sets the CC_FOR_BUILD and CPP_FOR_BUILD macros to anything
+++#   needed to compile or link (CC_FOR_BUILD) and preprocess (CPP_FOR_BUILD).
+++#   The value of these variables can be overridden by the user by specifying
+++#   a compiler with an environment variable (like you do for standard CC).
+++#
+++#   It also sets BUILD_EXEEXT and BUILD_OBJEXT to the executable and object
+++#   file extensions for the build platform, and GCC_FOR_BUILD to `yes' if
+++#   the compiler we found is GCC. All these variables but GCC_FOR_BUILD are
+++#   substituted in the Makefile.
+++#
+++# LICENSE
+++#
+++#   Copyright (c) 2008 Paolo Bonzini <bonzini@gnu.org>
+++#
+++#   Copying and distribution of this file, with or without modification, are
+++#   permitted in any medium without royalty provided the copyright notice
+++#   and this notice are preserved. This file is offered as-is, without any
+++#   warranty.
+++
+++#serial 9
+++
+++AU_ALIAS([AC_PROG_CC_FOR_BUILD], [AX_PROG_CC_FOR_BUILD])
+++AC_DEFUN([AX_PROG_CC_FOR_BUILD], [dnl
+++AC_REQUIRE([AC_PROG_CC])dnl
+++AC_REQUIRE([AC_PROG_CPP])dnl
+++AC_REQUIRE([AC_EXEEXT])dnl
+++AC_REQUIRE([AC_CANONICAL_HOST])dnl
+++
+++dnl Use the standard macros, but make them use other variable names
+++dnl
+++pushdef([ac_cv_prog_CPP], ac_cv_build_prog_CPP)dnl
+++pushdef([ac_cv_prog_gcc], ac_cv_build_prog_gcc)dnl
+++pushdef([ac_cv_prog_cc_works], ac_cv_build_prog_cc_works)dnl
+++pushdef([ac_cv_prog_cc_cross], ac_cv_build_prog_cc_cross)dnl
+++pushdef([ac_cv_prog_cc_g], ac_cv_build_prog_cc_g)dnl
+++pushdef([ac_cv_exeext], ac_cv_build_exeext)dnl
+++pushdef([ac_cv_objext], ac_cv_build_objext)dnl
+++pushdef([ac_exeext], ac_build_exeext)dnl
+++pushdef([ac_objext], ac_build_objext)dnl
+++pushdef([CC], CC_FOR_BUILD)dnl
+++pushdef([CPP], CPP_FOR_BUILD)dnl
+++pushdef([CFLAGS], CFLAGS_FOR_BUILD)dnl
+++pushdef([CPPFLAGS], CPPFLAGS_FOR_BUILD)dnl
+++pushdef([LDFLAGS], LDFLAGS_FOR_BUILD)dnl
+++pushdef([host], build)dnl
+++pushdef([host_alias], build_alias)dnl
+++pushdef([host_cpu], build_cpu)dnl
+++pushdef([host_vendor], build_vendor)dnl
+++pushdef([host_os], build_os)dnl
+++pushdef([ac_cv_host], ac_cv_build)dnl
+++pushdef([ac_cv_host_alias], ac_cv_build_alias)dnl
+++pushdef([ac_cv_host_cpu], ac_cv_build_cpu)dnl
+++pushdef([ac_cv_host_vendor], ac_cv_build_vendor)dnl
+++pushdef([ac_cv_host_os], ac_cv_build_os)dnl
+++pushdef([ac_cpp], ac_build_cpp)dnl
+++pushdef([ac_compile], ac_build_compile)dnl
+++pushdef([ac_link], ac_build_link)dnl
+++
+++save_cross_compiling=$cross_compiling
+++save_ac_tool_prefix=$ac_tool_prefix
+++cross_compiling=no
+++ac_tool_prefix=
+++
+++AC_PROG_CC
+++AC_PROG_CPP
+++AC_EXEEXT
+++
+++ac_tool_prefix=$save_ac_tool_prefix
+++cross_compiling=$save_cross_compiling
+++
+++dnl Restore the old definitions
+++dnl
+++popdef([ac_link])dnl
+++popdef([ac_compile])dnl
+++popdef([ac_cpp])dnl
+++popdef([ac_cv_host_os])dnl
+++popdef([ac_cv_host_vendor])dnl
+++popdef([ac_cv_host_cpu])dnl
+++popdef([ac_cv_host_alias])dnl
+++popdef([ac_cv_host])dnl
+++popdef([host_os])dnl
+++popdef([host_vendor])dnl
+++popdef([host_cpu])dnl
+++popdef([host_alias])dnl
+++popdef([host])dnl
+++popdef([LDFLAGS])dnl
+++popdef([CPPFLAGS])dnl
+++popdef([CFLAGS])dnl
+++popdef([CPP])dnl
+++popdef([CC])dnl
+++popdef([ac_objext])dnl
+++popdef([ac_exeext])dnl
+++popdef([ac_cv_objext])dnl
+++popdef([ac_cv_exeext])dnl
+++popdef([ac_cv_prog_cc_g])dnl
+++popdef([ac_cv_prog_cc_cross])dnl
+++popdef([ac_cv_prog_cc_works])dnl
+++popdef([ac_cv_prog_gcc])dnl
+++popdef([ac_cv_prog_CPP])dnl
+++
+++dnl Finally, set Makefile variables
+++dnl
+++BUILD_EXEEXT=$ac_build_exeext
+++BUILD_OBJEXT=$ac_build_objext
+++AC_SUBST(BUILD_EXEEXT)dnl
+++AC_SUBST(BUILD_OBJEXT)dnl
+++AC_SUBST([CFLAGS_FOR_BUILD])dnl
+++AC_SUBST([CPPFLAGS_FOR_BUILD])dnl
+++AC_SUBST([LDFLAGS_FOR_BUILD])dnl
+++])
++diff -Nur --unidirectional-new-file openafs-1.8.2/src/comerr/Makefile.in openafs-1.8.2.new/src/comerr/Makefile.in
++--- openafs-1.8.2/src/comerr/Makefile.in	2018-09-11 17:52:48.000000000 +0200
+++++ openafs-1.8.2.new/src/comerr/Makefile.in	2018-10-16 15:48:19.678898925 +0200
++@@ -38,11 +38,14 @@
++ compile_et:	compile_et.o error_table.o
++ 	$(Q)case $(SYS_NAME) in \
++ 	*_linux* | *_umlinux* | *_darwin* ) \
++-	$(LT_LDRULE_static_NOQ) compile_et.o error_table.o -L${TOP_LIBDIR} -lopr $(buildtool_roken) $(MT_LIBS);; \
+++	$(LT_LDRULE_static_NOQ) compile_et.o error_table.o -L${TOP_LIBDIR} -lopr_build $(buildtool_roken) $(MT_LIBS);; \
++ 	* ) \
++-	$(LT_LDRULE_static_NOQ) compile_et.o error_table.o -L${TOP_LIBDIR} -lopr -ll $(buildtool_roken) $(MT_LIBS);; \
+++	$(LT_LDRULE_static_NOQ) compile_et.o error_table.o -L${TOP_LIBDIR} -lopr_build -ll $(buildtool_roken) $(MT_LIBS);; \
++ 	esac
++ 
+++compile_et compile_et.o error_table.o: CC=$(CC_FOR_BUILD)
+++compile_et compile_et.o error_table.o: LD=$(CC_FOR_BUILD)
+++
++ libafscom_err.a: $(LT_objs)
++ 	$(LT_LDLIB_lwp) $(LT_objs)
++ 
++diff -Nur --unidirectional-new-file openafs-1.8.2/src/config/Makefile.in openafs-1.8.2.new/src/config/Makefile.in
++--- openafs-1.8.2/src/config/Makefile.in	2018-09-11 17:52:48.000000000 +0200
+++++ openafs-1.8.2.new/src/config/Makefile.in	2018-10-16 15:48:19.677898926 +0200
++@@ -54,6 +54,8 @@
++ 
++ config.o: config.c AFS_component_version_number.c
++ 
+++config mkvers config.o mc.o: CC=$(CC_FOR_BUILD)
+++
++ #
++ # Include installation targets
++ #
++diff -Nur --unidirectional-new-file openafs-1.8.2/src/opr/Makefile.in openafs-1.8.2.new/src/opr/Makefile.in
++--- openafs-1.8.2/src/opr/Makefile.in	2018-09-11 17:52:48.000000000 +0200
+++++ openafs-1.8.2.new/src/opr/Makefile.in	2018-10-16 15:48:19.678898925 +0200
++@@ -21,7 +21,7 @@
++ 	  $(TOP_INCDIR)/opr/time.h \
++ 	  $(TOP_INCDIR)/opr/uuid.h
++ 
++-all: $(HEADERS) liboafs_opr.la $(TOP_LIBDIR)/libopr_pic.a $(TOP_LIBDIR)/libopr.a
+++all: $(HEADERS) liboafs_opr.la $(TOP_LIBDIR)/libopr_pic.a $(TOP_LIBDIR)/libopr.a $(TOP_LIBDIR)/libopr_build.a
++ 
++ liboafs_opr.la: liboafs_opr.la.sym $(LT_objs) $(LT_deps)
++ 	$(LT_LDLIB_shlib) $(LT_objs) $(LT_deps) $(LT_libs)
++@@ -29,12 +29,26 @@
++ libopr.a: $(LT_objs)
++ 	$(LT_LDLIB_static) $(LT_objs)
++ 
+++LT_objs_build = $(patsubst %.lo, %_build.lo, $(LT_objs))
+++
+++%_build.lo: %.c
+++	$(LT_CCRULE) $<
+++
+++libopr_build.a: $(LT_objs_build)
+++	$(LT_LDLIB_static) $(LT_objs_build)
+++
+++libopr_build.a $(LT_objs_build): CC=$(CC_FOR_BUILD)
+++libopr_build.a $(LT_objs_build): LD=$(CC_FOR_BUILD)
+++
++ libopr_pic.la: $(LT_objs)
++ 	$(LT_LDLIB_pic) $(LT_objs)
++ 
++ $(TOP_LIBDIR)/libopr.a: libopr.a
++ 	$(INSTALL_DATA) libopr.a $@
++ 
+++$(TOP_LIBDIR)/libopr_build.a: libopr_build.a
+++	$(INSTALL_DATA) libopr_build.a $@
+++
++ $(TOP_LIBDIR)/libopr_pic.a: libopr_pic.la
++ 	$(INSTALL_DATA) .libs/libopr_pic.a $@
++ 
++diff -Nur --unidirectional-new-file openafs-1.8.2/src/rxgen/Makefile.in openafs-1.8.2.new/src/rxgen/Makefile.in
++--- openafs-1.8.2/src/rxgen/Makefile.in	2018-09-11 17:52:48.000000000 +0200
+++++ openafs-1.8.2.new/src/rxgen/Makefile.in	2018-10-16 15:48:19.677898926 +0200
++@@ -25,6 +25,8 @@
++ 
++ CFLAGS_rpc_main.o= -DPATH_CPP="\"$(PATH_CPP)\""
++ 
+++rxgen $(OBJS): CC=$(CC_FOR_BUILD)
+++
++ #
++ # Install targets
++ #
+diff --git a/pkgs/servers/openafs/1.9/default.nix b/pkgs/servers/openafs/1.9/default.nix
+new file mode 100644
+index 000000000000..07f5560ff20a
+--- /dev/null
++++ b/pkgs/servers/openafs/1.9/default.nix
+@@ -0,0 +1,98 @@
++{ stdenv, buildPackages, fetchurl, which, autoconf, automake, flex
++, yacc , glibc, perl, kerberos, libxslt, docbook_xsl
++, docbook_xml_dtd_43 , libtool_2, removeReferencesTo
++, ncurses # Extra ncurses utilities. Only needed for debugging.
++, tsmbac ? null # Tivoli Storage Manager Backup Client from IBM
++}:
++
++with (import ./srcs.nix { inherit fetchurl; });
++
++stdenv.mkDerivation {
++  pname = "openafs";
++  inherit version srcs;
++
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
++  nativeBuildInputs = [ autoconf automake flex libxslt libtool_2 perl
++    removeReferencesTo which yacc ];
++
++  buildInputs = [ kerberos ncurses ];
++
++  patches = [ ./bosserver.patch ./cross-build.patch ] ++ stdenv.lib.optional (tsmbac != null) ./tsmbac.patch;
++
++  outputs = [ "out" "dev" "man" "doc" "server" ];
++
++  enableParallelBuilding = true;
++
++  setOutputFlags = false;
++
++  # Makefiles don't include install targets for all new shared libs, yet.
++  dontDisableStatic = true;
++
++  preConfigure = ''
++    patchShebangs .
++    for i in `grep -l -R '/usr/\(include\|src\)' .`; do
++      echo "Patch /usr/include and /usr/src in $i"
++      substituteInPlace $i \
++        --replace "/usr/include" "${glibc.dev}/include" \
++        --replace "/usr/src" "$TMP"
++    done
++
++    for i in ./doc/xml/{AdminGuide,QuickStartUnix,UserGuide}/*.xml; do
++      substituteInPlace "''${i}" --replace "http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd" \
++        "${docbook_xml_dtd_43}/xml/dtd/docbook/docbookx.dtd"
++    done
++
++    ./regen.sh
++
++    configureFlagsArray=(
++      "--with-gssapi"
++      "--sysconfdir=/etc"
++      "--localstatedir=/var"
++      "--disable-kernel-module"
++      "--disable-fuse-client"
++      "--with-html-xsl=${docbook_xsl}/share/xml/docbook-xsl/html/chunk.xsl"
++      ${stdenv.lib.optionalString (tsmbac != null) "--enable-tivoli-tsm"}
++      ${stdenv.lib.optionalString (ncurses == null) "--disable-gtx"}
++      "--disable-linux-d_splice-alias-extra-iput"
++      "--libexecdir=$server/libexec"
++    )
++  '' + stdenv.lib.optionalString (tsmbac != null) ''
++    export XBSA_CFLAGS="-Dxbsa -DNEW_XBSA -I${tsmbac}/lib64/sample -DXBSA_TSMLIB=\\\"${tsmbac}/lib64/libApiTSM64.so\\\""
++    export XBSA_XLIBS="-ldl"
++  '';
++
++  buildFlags = [ "all_nolibafs" ];
++
++  postBuild = ''
++    for d in doc/xml/{AdminGuide,QuickStartUnix,UserGuide}; do
++      make -C "''${d}" index.html
++    done
++  '';
++
++  postInstall = ''
++    mkdir -p $doc/share/doc/openafs/{AdminGuide,QuickStartUnix,UserGuide}
++    cp -r doc/{pdf,protocol,txt} README LICENSE $doc/share/doc/openafs
++    for d in AdminGuide QuickStartUnix UserGuide ; do
++      cp "doc/xml/''${d}"/*.html "$doc/share/doc/openafs/''${d}"
++    done
++
++    rm -r $out/lib/openafs
++  '';
++
++  # Avoid references to $TMPDIR by removing it and let patchelf cleanup the
++  # binaries.
++  preFixup = ''
++    rm -rf "$(pwd)" && mkdir "$(pwd)"
++
++    find $out -type f -exec remove-references-to -t $server '{}' '+'
++  '';
++
++  meta = with stdenv.lib; {
++    outputsToInstall = [ "out" "doc" "man" ];
++    description = "Open AFS client";
++    homepage = "https://www.openafs.org";
++    license = licenses.ipl10;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.maggesi maintainers.spacefrogg ];
++  };
++}
+diff --git a/pkgs/servers/openafs/1.9/module.nix b/pkgs/servers/openafs/1.9/module.nix
+new file mode 100644
+index 000000000000..462394199cd6
+--- /dev/null
++++ b/pkgs/servers/openafs/1.9/module.nix
+@@ -0,0 +1,64 @@
++{ stdenv, fetchurl, which, autoconf, automake, flex, yacc
++, kernel, glibc, perl, libtool_2, kerberos, fetchpatch }:
++
++with (import ./srcs.nix {
++  inherit fetchurl;
++});
++
++let
++  modDestDir = "$out/lib/modules/${kernel.modDirVersion}/extra/openafs";
++  kernelBuildDir = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
++
++in stdenv.mkDerivation {
++  name = "openafs-${version}-${kernel.modDirVersion}";
++  inherit version src;
++
++  nativeBuildInputs = [ autoconf automake flex libtool_2 perl which yacc ]
++    ++ kernel.moduleBuildDependencies;
++
++  buildInputs = [ kerberos ];
++
++  patches = [];
++
++  hardeningDisable = [ "pic" ];
++
++  configureFlags = [
++    "--with-linux-kernel-build=${kernelBuildDir}"
++    "--sysconfdir=/etc"
++    "--localstatedir=/var"
++    "--with-gssapi"
++    "--disable-linux-d_splice-alias-extra-iput"
++  ];
++
++  preConfigure = ''
++    patchShebangs .
++    for i in `grep -l -R '/usr/\(include\|src\)' .`; do
++      echo "Patch /usr/include and /usr/src in $i"
++      substituteInPlace $i \
++        --replace "/usr/include" "${glibc.dev}/include" \
++        --replace "/usr/src" "${kernelBuildDir}"
++    done
++
++    ./regen.sh -q
++  '';
++
++  buildPhase = ''
++    make V=1 only_libafs
++  '';
++
++  installPhase = ''
++    mkdir -p ${modDestDir}
++    cp src/libafs/MODLOAD-*/libafs-${kernel.modDirVersion}.* ${modDestDir}/libafs.ko
++    xz -f ${modDestDir}/libafs.ko
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Open AFS client kernel module";
++    homepage = "https://www.openafs.org";
++    license = licenses.ipl10;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.maggesi maintainers.spacefrogg ];
 +    broken = kernel.kernelOlder "3.18" || kernel.isHardened;
-   };
- 
- }
++  };
++
++}
+diff --git a/pkgs/servers/openafs/1.9/srcs.nix b/pkgs/servers/openafs/1.9/srcs.nix
+new file mode 100644
+index 000000000000..8c5f63cac111
+--- /dev/null
++++ b/pkgs/servers/openafs/1.9/srcs.nix
+@@ -0,0 +1,14 @@
++{ fetchurl }:
++rec {
++  version = "1.9.0";
++  src = fetchurl {
++    url = "https://www.openafs.org/dl/openafs/${version}/openafs-${version}-src.tar.bz2";
++    sha256 = "1jw99zwisq25l0smdm8f0gfwhynk532s2ch44blrvxyd7all8kcd";
++  };
++
++  srcs = [ src
++    (fetchurl {
++      url = "https://www.openafs.org/dl/openafs/${version}/openafs-${version}-doc.tar.bz2";
++      sha256 = "03x1pv8l4bv2fdns1l4sfy200nggy0a4b1f7qd0mnggdaj12c4jp";
++    })];
++}
+diff --git a/pkgs/servers/openafs/1.9/tsmbac.patch b/pkgs/servers/openafs/1.9/tsmbac.patch
+new file mode 100644
+index 000000000000..f68c777b6f09
+--- /dev/null
++++ b/pkgs/servers/openafs/1.9/tsmbac.patch
+@@ -0,0 +1,62 @@
++diff -ru openafs-1.8.0/src/butc/afsxbsa.c openafs-1.8.0.new/src/butc/afsxbsa.c
++--- openafs-1.8.0/src/butc/afsxbsa.c	2018-04-06 03:21:12.000000000 +0200
+++++ openafs-1.8.0.new/src/butc/afsxbsa.c	2018-06-12 16:26:26.272522305 +0200
++@@ -651,7 +651,7 @@
++ #if defined(AFS_AIX_ENV)
++         dynlib = dlopen("/usr/lib/libApiDS.a(dsmapish.o)", RTLD_NOW | RTLD_LOCAL | RTLD_MEMBER);
++ #elif defined (AFS_AMD64_LINUX26_ENV)
++-	dynlib = dlopen("/usr/lib64/libApiTSM64.so", RTLD_NOW | RTLD_LOCAL);
+++	dynlib = dlopen(XBSA_TSMLIB, RTLD_NOW | RTLD_LOCAL);
++ #elif defined(AFS_SUN5_ENV) || defined(AFS_LINUX26_ENV)
++         dynlib = dlopen("/usr/lib/libApiDS.so", RTLD_NOW | RTLD_LOCAL);
++ #else
++diff -ru openafs-1.8.0/src/cf/tivoli.m4 openafs-1.8.0.new/src/cf/tivoli.m4
++--- openafs-1.8.0/src/cf/tivoli.m4	2018-04-06 03:21:12.000000000 +0200
+++++ openafs-1.8.0.new/src/cf/tivoli.m4	2018-06-12 16:26:26.072522485 +0200
++@@ -1,45 +1,7 @@
++ AC_DEFUN([OPENAFS_TIVOLI_TESTS],[
++ dnl check for tivoli
++ AC_MSG_CHECKING(for tivoli tsm butc support)
++-XBSA_CFLAGS=""
++-if test "$enable_tivoli_tsm" = "yes"; then
++-        XBSADIR1=/usr/tivoli/tsm/client/api/bin/xopen
++-        XBSADIR2=/opt/tivoli/tsm/client/api/bin/xopen
++-        XBSADIR3=/usr/tivoli/tsm/client/api/bin/sample
++-        XBSADIR4=/opt/tivoli/tsm/client/api/bin/sample
++-        XBSADIR5=/usr/tivoli/tsm/client/api/bin64/sample
++-        XBSADIR6=/opt/tivoli/tsm/client/api/bin64/sample
++-
++-        if test -r "$XBSADIR3/dsmapifp.h"; then
++-                XBSA_CFLAGS="-Dxbsa -DNEW_XBSA -I$XBSADIR3"
++-                XBSA_XLIBS="-ldl"
++-                AC_MSG_RESULT([yes, $XBSA_CFLAGS])
++-        elif test -r "$XBSADIR4/dsmapifp.h"; then
++-                XBSA_CFLAGS="-Dxbsa -DNEW_XBSA -I$XBSADIR4"
++-                XBSA_XLIBS="-ldl"
++-                AC_MSG_RESULT([yes, $XBSA_CFLAGS])
++-        elif test -r "$XBSADIR5/dsmapifp.h"; then
++-                XBSA_CFLAGS="-Dxbsa -DNEW_XBSA -I$XBSADIR5"
++-                XBSA_XLIBS="-ldl"
++-                AC_MSG_RESULT([yes, $XBSA_CFLAGS])
++-        elif test -r "$XBSADIR6/dsmapifp.h"; then
++-                XBSA_CFLAGS="-Dxbsa -DNEW_XBSA -I$XBSADIR6"
++-                XBSA_XLIBS="-ldl"
++-                AC_MSG_RESULT([yes, $XBSA_CFLAGS])
++-        elif test -r "$XBSADIR1/xbsa.h"; then
++-                XBSA_CFLAGS="-Dxbsa -I$XBSADIR1"
++-                XBSA_XLIBS=""
++-                AC_MSG_RESULT([yes, $XBSA_CFLAGS])
++-        elif test -r "$XBSADIR2/xbsa.h"; then
++-                XBSA_CFLAGS="-Dxbsa -I$XBSADIR2"
++-                XBSA_XLIBS=""
++-                AC_MSG_RESULT([yes, $XBSA_CFLAGS])
++-        else
++-                AC_MSG_RESULT([no, missing xbsa.h and dsmapifp.h header files])
++-        fi
++-else
++-        AC_MSG_RESULT([no])
++-fi
+++AC_MSG_RESULT([yes])
++ AC_SUBST(XBSA_CFLAGS)
++ AC_SUBST(XBSA_XLIBS)
++ XLIBS="$XBSA_XLIBS $XLIBS"
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 115b23032375..140472549c24 100644
+index 140472549c24..22aaba8f628b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17025,8 +17025,9 @@ julia_15 = callPackage ../development/compilers/julia/1.5.nix {
- 
+@@ -17026,6 +17026,7 @@ julia_15 = callPackage ../development/compilers/julia/1.5.nix {
    openbgpd = callPackage ../servers/openbgpd { };
  
--  openafs = callPackage ../servers/openafs/1.6 { tsmbac = null; ncurses = null; };
    openafs_1_8 = callPackage ../servers/openafs/1.8 { tsmbac = null; ncurses = null; };
-+  # points to latest stable release
-+  openafs = openafs_1_8;
++  openafs_1_9 = callPackage ../servers/openafs/1.9 { tsmbac = null; ncurses = null; };
+   # points to latest stable release
+   openafs = openafs_1_8;
  
-   openresty = callPackage ../servers/http/openresty {
-     withPerl = false;
-@@ -18279,8 +18280,9 @@ julia_15 = callPackage ../development/compilers/julia/1.5.nix {
- 
+@@ -18281,6 +18282,7 @@ julia_15 = callPackage ../development/compilers/julia/1.5.nix {
      rtlwifi_new = callPackage ../os-specific/linux/rtlwifi_new { };
  
--    openafs = callPackage ../servers/openafs/1.6/module.nix { };
      openafs_1_8 = callPackage ../servers/openafs/1.8/module.nix { };
-+    # points to latest stable release
-+    openafs = openafs_1_8;
- 
-     facetimehd = callPackage ../os-specific/linux/facetimehd { };
++    openafs_1_9 = callPackage ../servers/openafs/1.9/module.nix { };
+     # points to latest stable release
+     openafs = openafs_1_8;
  
