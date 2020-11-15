@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.flatbuffers: init at 1.12.0
-Date: Sun, 15 Nov 2020 22:47:05 +0000
-Message-ID: <103554.rc523825698@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2020 22:57:36 +0000
+Message-ID: <103554.rc523827002@nixpkgs.nixlore.dev>
 In-Reply-To: <103554.rc523823106@nixpkgs.nixlore.dev>
 References: <103554@nixpkgs.nixlore.dev> <103554.rc523823106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103554#discussion_r523825698
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103554#discussion_r523827002
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  flatbuffers = callPackage ../development/python-modules/flatbuffers { inherit (pkgs) flatbuffers; };
 
-If it's short enough, personally, I would like to keep under 80 characters when possible. Like I said, it's just my preference, but I'm not adamant about it.
+I'll change it then, not really a big deal either way to me. I think this derivation should be good to go after that.
