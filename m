@@ -1,27 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] buildGo{Package,Module}: set trimpath in GOFLAGS
-Date: Sun, 15 Nov 2020 03:05:55 +0000
-Message-ID: <102986.rc523679365@nixpkgs.nixlore.dev>
-In-Reply-To: <102986.rc523642108@nixpkgs.nixlore.dev>
-References: <102986@nixpkgs.nixlore.dev> <102986.rc523642108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] [20.09] Staging next
+Date: Sun, 15 Nov 2020 20:14:49 +0000
+Message-ID: <102662.c727629359@nixpkgs.nixlore.dev>
+In-Reply-To: <102662@nixpkgs.nixlore.dev>
+References: <102662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102986#discussion_r523679365
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102662#issuecomment-727629359
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/direnv/default.nix b/pkgs/tools/misc/direnv/default.nix
-> @@ -18,6 +18,11 @@ buildGoModule rec {
-> [...]
-> +  # fix hardcoded GOFLAGS in makefile
-> +  postPatch = ''
-> +    substituteInPlace GNUmakefile --replace "export GOFLAGS=-mod=vendor" ""
-> +  '';
-> +
->    # replace the build phase to use the GNUMakefile instead
->    buildPhase = ''
->      make BASH_PATH=$BASH_PATH
+Not sure how to compare the jobsets, but I've made an attempt by searching in staging-20.09 and opening the various release jobsets.
+Do we have a documented method for comparing these?
 
-ok.
+Staging stats:
+
+based on eg https://hydra.nixos.org/eval/1626407?filter=x86_64-darwin&compare=1626149&full=#tabs-still-fail
+and adding the failure tabs
+x86_64-linux: 69 failures
+x86_64-darwin: 977 failures
+aarch64-linux: still building, haskell works
+
+Release stats:
+
+x86_64-linux: ~160 failures
+x86_64-darwin: 921 failures https://hydra.nixos.org/jobset/nixpkgs/nixpkgs-20.09-darwin
+aarch64-linux: ~7000 because of broken haskell
+
+##### Conclusion
+
+Seems like a improvement. Will merge base again to check for rebuilds from release-20.09 changes. If those aren't too many, I think we can merge.
+What do you think @vcunat @jonringer ?
