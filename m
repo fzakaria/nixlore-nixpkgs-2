@@ -1,46 +1,48 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] coreutils: fix build on 32-bit ARM
-Date: Sun, 15 Nov 2020 18:15:18 +0000
-Message-ID: <103925.patch.b70430a3ddf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] findutils: fix build on 32-bit ARM
+Date: Sun, 15 Nov 2020 18:15:19 +0000
+Message-ID: <103925.patch.0f5235b688df@nixpkgs.nixlore.dev>
 In-Reply-To: <103925@nixpkgs.nixlore.dev>
 References: <103925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103925/commits/b70430a3ddf8f9153606c4e5aa8034cf361c709b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103925/commits/0f5235b688df1ac3fa5f28d3011e06bdd720f704
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds an upstream patch to fix failing tests. The patch actually affects gnulib,
+Add an upstream patch to fix failing tests. The patch actually affects gnulib,
 which is included as a vendored dependency.
 ---
- pkgs/tools/misc/coreutils/default.nix         |  5 ++-
- .../misc/coreutils/fix-gnulib-tests-arm.patch | 45 +++++++++++++++++++
- 2 files changed, 49 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/misc/coreutils/fix-gnulib-tests-arm.patch
+ pkgs/tools/misc/findutils/default.nix         |  7 +--
+ .../misc/findutils/fix-gnulib-tests-arm.patch | 45 +++++++++++++++++++
+ 2 files changed, 49 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/tools/misc/findutils/fix-gnulib-tests-arm.patch
 
-diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index e3e2e167e33a..d0e032b7c10e 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -31,7 +31,10 @@ stdenv.mkDerivation (rec {
+diff --git a/pkgs/tools/misc/findutils/default.nix b/pkgs/tools/misc/findutils/default.nix
+index 84dd187e1fc7..6e07125ab724 100644
+--- a/pkgs/tools/misc/findutils/default.nix
++++ b/pkgs/tools/misc/findutils/default.nix
+@@ -20,9 +20,10 @@ stdenv.mkDerivation rec {
+     substituteInPlace xargs/xargs.c --replace 'char default_cmd[] = "echo";' 'char default_cmd[] = "${coreutils}/bin/echo";'
+   '';
  
-   patches = optional stdenv.hostPlatform.isCygwin ./coreutils-8.23-4.cygwin.patch
-     # included on coreutils master; TODO: apply unconditionally, I guess
--    ++ optional stdenv.hostPlatform.isAarch64 ./sys-getdents-undeclared.patch;
-+    ++ optional stdenv.hostPlatform.isAarch64 ./sys-getdents-undeclared.patch
-+    # fix gnulib tests on 32-bit ARM. Included on coreutils master.
+-  patches = [
+-    ./no-install-statedir.patch
+-  ];
++  patches = [ ./no-install-statedir.patch ]
++    # fix gnulib tests on 32-bit ARM. Included on findutils master.
 +    # https://lists.gnu.org/r/bug-gnulib/2020-08/msg00225.html
-+    ++ optional stdenv.hostPlatform.isAarch32 ./fix-gnulib-tests-arm.patch;
++    ++ stdenv.lib.optional stdenv.hostPlatform.isAarch32 ./fix-gnulib-tests-arm.patch;
  
-   postPatch = ''
-     # The test tends to fail on btrfs,f2fs and maybe other unusual filesystems.
-diff --git a/pkgs/tools/misc/coreutils/fix-gnulib-tests-arm.patch b/pkgs/tools/misc/coreutils/fix-gnulib-tests-arm.patch
+   buildInputs = [ coreutils ]; # bin/updatedb script needs to call sort
+ 
+diff --git a/pkgs/tools/misc/findutils/fix-gnulib-tests-arm.patch b/pkgs/tools/misc/findutils/fix-gnulib-tests-arm.patch
 new file mode 100644
 index 000000000000..39bd29f8439e
 --- /dev/null
-+++ b/pkgs/tools/misc/coreutils/fix-gnulib-tests-arm.patch
++++ b/pkgs/tools/misc/findutils/fix-gnulib-tests-arm.patch
 @@ -0,0 +1,45 @@
 +>From 175e0bc72808d564074c4adcc72aeadb74adfcc6 Mon Sep 17 00:00:00 2001
 +From: Paul Eggert <eggert@cs.ucla.edu>
