@@ -1,35 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "djanatyn" <djanatyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leatherman: 1.12.2 -> 1.12.3
-Date: Sun, 15 Nov 2020 08:54:53 +0000
-Message-ID: <103883.patch.6499d4b407b7@nixpkgs.nixlore.dev>
-In-Reply-To: <103883@nixpkgs.nixlore.dev>
-References: <103883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xlife: init at 6.7.5
+Date: Sun, 15 Nov 2020 09:02:10 +0000
+Message-ID: <103884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103883/commits/6499d4b407b727d7ad430a5971530ace9f48b434
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103884
+X-GitHub-Login: djanatyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/leatherman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+There are a few different branches of `xlife` development. This is the `6.7 (2013)` branch, documented in the development history on the homepage:
+* http://litwr2.atspace.eu/xlife/XLIFE-DEVELOPMENT.html
 
-diff --git a/pkgs/development/libraries/leatherman/default.nix b/pkgs/development/libraries/leatherman/default.nix
-index 75cb2db4f1b5..a1de88ef1ca4 100644
---- a/pkgs/development/libraries/leatherman/default.nix
-+++ b/pkgs/development/libraries/leatherman/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "leatherman";
--  version = "1.12.2";
-+  version = "1.12.3";
- 
-   src = fetchFromGitHub {
--    sha256 = "1iz8w0q4m7dqshjqfbwxwrasabs4j8jlil4w3kxdr3v9ldkl4v3d";
-+    sha256 = "1mhj29n40z7bvn1ns61wf8812ikm2mpc0d5ip0ha920z0anzqhwr";
-     rev = version;
-     repo = "leatherman";
-     owner = "puppetlabs";
+It appears to be the most recent development branch available.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I've also added the `hpndSellVariant` license that this application uses. I've done the same in a previous PR: #103518
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103884
+base-commit: b94a294363990d58be6b59863cab58c454935127
