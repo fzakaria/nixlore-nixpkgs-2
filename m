@@ -1,33 +1,35 @@
-From: "znewman01" <znewman01@users.noreply.github.com>
+From: "Zachary Newman" <z@znewman.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kenlm: init at unstable-2020-11-14
-Date: Sun, 15 Nov 2020 02:34:01 +0000
-Message-ID: <103858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add znewman01
+Date: Sun, 15 Nov 2020 02:34:02 +0000
+Message-ID: <103858.patch.169217eac89b@nixpkgs.nixlore.dev>
+In-Reply-To: <103858@nixpkgs.nixlore.dev>
+References: <103858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103858/commits/169217eac89b8e6bb3f312fe6609614dab14d2a6
 X-GitHub-Login: znewman01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`kenlm` is a natural language processing tool for dealing with language models: estimating, filtering, and querying.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103858
-base-commit: f2e4de720d80775eb198b252f0f31af6cbcce99e
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ceec2f8073e1..e20979dfeefa 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9740,6 +9740,12 @@
+     githubId = 1108325;
+     name = "Théo Zimmermann";
+   };
++  znewman01 = {
++    name = "Zachary Newman";
++    email = "nixpkgs@z.znewman.net";
++    github = "znewman01";
++    githubId = 873857;
++  };
+   zohl = {
+     email = "zohl@fmap.me";
+     github = "zohl";
