@@ -1,32 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tts: init at unstable-2020-06-17
-Date: Sun, 15 Nov 2020 02:59:21 +0000
-Message-ID: <103851.rc523675036@nixpkgs.nixlore.dev>
-In-Reply-To: <103851.patch.c84ad307e66e@nixpkgs.nixlore.dev>
-References: <103851@nixpkgs.nixlore.dev> <103851.patch.c84ad307e66e@nixpkgs.nixlore.dev>
+Date: Sun, 15 Nov 2020 03:00:08 +0000
+Message-ID: <103851.rc523675593@nixpkgs.nixlore.dev>
+In-Reply-To: <103851.rc523650277@nixpkgs.nixlore.dev>
+References: <103851@nixpkgs.nixlore.dev> <103851.rc523650277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103851#discussion_r523675036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103851#discussion_r523675593
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/audio/tts/default.nix b/pkgs/tools/audio/tts/default.nix
-> @@ -0,0 +1,122 @@
+> @@ -0,0 +1,103 @@
 > [...]
-> +#
-> +# Start like this:
-> +#   cd /tmp/tts
-> +#   tts-server \
-> +#     --vocoder_config /tmp/tts/vocoder/config.json \
-> +#     --vocoder_checkpoint /tmp/tts/vocoder/checkpoint_1450000.pth.tar \
-> +#     --tts_config /tmp/tts/config.json \
-> +#     --tts_checkpoint /tmp/tts/checkpoint_130000.pth.tar
+> +    export HOME=$TMPDIR
+> +    sed -i -e 's!tensorflow==.*!tensorflow!' requirements.txt
+> +    sed -i -e 's!librosa==[^"]*!librosa!' requirements.txt setup.py
+> +    sed -i -e 's!unidecode==[^"]*!unidecode!' requirements.txt setup.py
+> +    sed -i -e 's!bokeh==[^"]*!bokeh!' requirements.txt setup.py
+> +    sed -i -e 's!numba==[^"]*!numba!' requirements.txt setup.py
+> +    sed -i -e '/pylint/d' requirements.txt setup.py
+> +    sed -i -e '/cardboardlint/d' requirements.txt setup.py
 
-```suggestion
-#     --vocoder_config ./vocoder/config.json \
-#     --vocoder_checkpoint ./vocoder/checkpoint_1450000.pth.tar \
-#     --tts_config ./config.json \
-#     --tts_checkpoint ./checkpoint_130000.pth.tar
-```
+How is this solved?
