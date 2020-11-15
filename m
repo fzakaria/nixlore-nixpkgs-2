@@ -1,31 +1,33 @@
-From: "Echo Nolan" <echo@echonolan.net>
+From: "znewman01" <znewman01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] fix trailing whitespace
-Date: Sun, 15 Nov 2020 02:33:29 +0000
-Message-ID: <103857.patch.1c4bcd47777d@nixpkgs.nixlore.dev>
-In-Reply-To: <103857@nixpkgs.nixlore.dev>
-References: <103857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kenlm: init at unstable-2020-11-14
+Date: Sun, 15 Nov 2020 02:34:01 +0000
+Message-ID: <103858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103857/commits/1c4bcd47777da975d5c4cb847bf608c5b0ce78b0
-X-GitHub-Login: enolan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103858
+X-GitHub-Login: znewman01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/xidlehook.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/x11/xidlehook.nix b/nixos/modules/services/x11/xidlehook.nix
-index 994c0ed6367c..d5fe3f3e7b1a 100644
---- a/nixos/modules/services/x11/xidlehook.nix
-+++ b/nixos/modules/services/x11/xidlehook.nix
-@@ -37,7 +37,7 @@ in
-         };
- 
-         timers = mkOption {
--          default = let 
-+          default = let
-              brightnessCmd = tgt:
-                "xrandr --output $(xrandr | awk '/ connected/{print $1}') --brightness ${toString tgt} ; " +
-                "echo brightness ${toString tgt}";
+`kenlm` is a natural language processing tool for dealing with language models: estimating, filtering, and querying.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103858
+base-commit: f2e4de720d80775eb198b252f0f31af6cbcce99e
