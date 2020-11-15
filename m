@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 0.9.6 -> 0.9.11
-Date: Sun, 15 Nov 2020 02:39:44 +0000
-Message-ID: <103478.merged.1605407984@nixpkgs.nixlore.dev>
-In-Reply-To: <103478@nixpkgs.nixlore.dev>
-References: <103478@nixpkgs.nixlore.dev>
+Subject: Re: "lvm2-activation-generator: lvmconfig failed" displayed during boot etc.
+Date: Sun, 15 Nov 2020 07:09:07 +0000
+Message-ID: <103188.c727526586@nixpkgs.nixlore.dev>
+In-Reply-To: <103188@nixpkgs.nixlore.dev>
+References: <103188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103478
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103188#issuecomment-727526586
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fa62187fe5890d7b4419ab806036c6ea2729496.
+lvm seems to have its default hard coded so we don't need to copy over the whole file. To fix the loading error I just added an almost empty configuration to make the warning go away: https://github.com/NixOS/nixpkgs/pull/103876
