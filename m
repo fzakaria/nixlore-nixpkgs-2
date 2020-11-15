@@ -1,29 +1,27 @@
-From: "enderger" <enderger@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] kotlin-language-server: init at 0.7.0
-Date: Sun, 15 Nov 2020 04:11:59 +0000
-Message-ID: <103865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] doas: 6.6.1 -> 6.8
+Date: Sun, 15 Nov 2020 04:16:35 +0000
+Message-ID: <103866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103865
-X-GitHub-Login: enderger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103866
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ###### Motivation for this change
-Currently, there is no package for the Kotlin Lanugage Server, often used by IDE plugins for the development of Kotlin.
+
+https://github.com/Duncaen/OpenDoas/compare/v6.6.1...v6.8
 
 ###### Things done
 
--
-
 - [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-
 - Built on platform(s)
    - [x] NixOS
    - [ ] macOS
    - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
 - [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
 - [x] Tested execution of all binary files (usually in `./result/bin/`)
 - [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
@@ -31,5 +29,9 @@ Currently, there is no package for the Kotlin Lanugage Server, often used by IDE
 - [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103865
-base-commit: 4a43b8918f5695e5d61da46c96d62e9b4084da6c
+
+I tried creating a test for the new `nolog` option, but the `doas` output only appears on the serial console, not in `dmesg` or `journalctl -k`, or `machine.last_lines`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103866
+base-commit: 9fa62187fe5890d7b4419ab806036c6ea2729496
