@@ -1,15 +1,19 @@
-From: "smcv" <smcv@users.noreply.github.com>
+From: "enderger" <enderger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Sat, 14 Nov 2020 12:12:39 +0000
-Message-ID: <100655.c727198731@nixpkgs.nixlore.dev>
-In-Reply-To: <100655@nixpkgs.nixlore.dev>
-References: <100655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Literate: 2019-01-01 -> unstable-2020-09-02
+Date: Sun, 15 Nov 2020 00:27:39 +0000
+Message-ID: <100903.r530757473@nixpkgs.nixlore.dev>
+In-Reply-To: <100903@nixpkgs.nixlore.dev>
+References: <100903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-727198731
-X-GitHub-Login: smcv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100903#pullrequestreview-530757473
+X-GitHub-Login: enderger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing that might be helpful would be to try to run something simpler in the container: instead of running a complete Proton game, try to just run an xterm. When I'm back at work next week I'll put together a suitable command to try.
+Approved.
+
+Builds on my system, sorry for the long wait
+
+Reviewed-by: enderger <enderger@users.noreply.github.com>
