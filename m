@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmix: 3.2.0 -> 3.2.1
-Date: Sun, 15 Nov 2020 16:39:08 +0000
-Message-ID: <103904.merged.1605458348@nixpkgs.nixlore.dev>
-In-Reply-To: <103904@nixpkgs.nixlore.dev>
-References: <103904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lvm2-activation-generator: fix warnings on activation
+Date: Sun, 15 Nov 2020 16:48:09 +0000
+Message-ID: <103876.c727600080@nixpkgs.nixlore.dev>
+In-Reply-To: <103876@nixpkgs.nixlore.dev>
+References: <103876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103904
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103876#issuecomment-727600080
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81bd63045480df99fc3446ab9bba58517fd8e3cf.
+`.text` appends if it gets assigned multiple times, right?
+
+If so, is lvm actually happy with this with any of the other options in there?
