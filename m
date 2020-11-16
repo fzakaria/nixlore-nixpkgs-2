@@ -1,15 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify-unwrapped: 1.1.42.622.gbd112320-37 -> 1.1.46.916.g416cacf1
-Date: Mon, 16 Nov 2020 20:10:33 +0000
-Message-ID: <103965.merged.1605557433@nixpkgs.nixlore.dev>
-In-Reply-To: <103965@nixpkgs.nixlore.dev>
-References: <103965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcint: 4.0.2 -> 4.0.6
+Date: Mon, 16 Nov 2020 20:21:40 +0000
+Message-ID: <103885.r531704432@nixpkgs.nixlore.dev>
+In-Reply-To: <103885@nixpkgs.nixlore.dev>
+References: <103885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103965
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103885#pullrequestreview-531704432
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f42b0a5abfd5bddf6d687dad7e682109fd9d5bc.
+Approved.
+
+Reviewed-by: drewrisinger <drewrisinger@users.noreply.github.com>
