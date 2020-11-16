@@ -1,23 +1,21 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-image-utils: init at 2012-08-08
-Date: Mon, 16 Nov 2020 19:58:20 +0000
-Message-ID: <102959.rc524535859@nixpkgs.nixlore.dev>
-In-Reply-To: <102959.rc518471652@nixpkgs.nixlore.dev>
-References: <102959@nixpkgs.nixlore.dev> <102959.rc518471652@nixpkgs.nixlore.dev>
+Subject: Re: rspamd for aarch64 is broken on latest unstable
+Date: Mon, 16 Nov 2020 20:38:08 +0000
+Message-ID: <102751.c728313760@nixpkgs.nixlore.dev>
+In-Reply-To: <102751@nixpkgs.nixlore.dev>
+References: <102751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102959#discussion_r524535859
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102751#issuecomment-728313760
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/android-image-utils/default.nix b/pkgs/development/mobile/android-image-utils/default.nix
-> @@ -0,0 +1,26 @@
-> +{ stdenv, fetchFromGitHub, autoreconfHook, zlib }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "android-image-utils";
-> +  version = "2012-08-08";
+> commit ff7792dd0568bec57c600bfbc7e1739d3d28e88b, where rspamd was updated from 2.5 to 2.6.
 
-As an alternative for such outdated packages, consider contributing to [NUR](https://github.com/nix-community/NUR).
+Sorry, looks like I broke it in PR #100207. I didn't notice the failure, probably because it showed as a grey dot instead of a red cross :x:: https://github.com/NixOS/nixpkgs/pull/100207/checks?check_run_id=1237412226
+
+I'm not sure why that is, perhaps because it has both a build failure in the output (same one as you see), AND an evaluation failure
+
+> The following builds were skipped because they don't evaluate on aarch64-linux: rspamd.passthru.tests
