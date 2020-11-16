@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpgme: 1.14.0 -> 1.15.0
-Date: Mon, 16 Nov 2020 18:32:01 +0000
-Message-ID: <103919.merged.1605551521@nixpkgs.nixlore.dev>
-In-Reply-To: <103919@nixpkgs.nixlore.dev>
-References: <103919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] archivy: init at 0.8.5
+Date: Mon, 16 Nov 2020 18:32:39 +0000
+Message-ID: <103815.c728245858@nixpkgs.nixlore.dev>
+In-Reply-To: <103815@nixpkgs.nixlore.dev>
+References: <103815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103919
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103815#issuecomment-728245858
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1e1eb0eb446ea7aa6abd5e90a7c2d61f8f896537.
+I built this with `nix-review pr 103815`, and was able to open executable and start the application in the browser. LGTM.
