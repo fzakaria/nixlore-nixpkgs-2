@@ -1,385 +1,117 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] crystal: refactor and add 0.35.1
-Date: Mon, 16 Nov 2020 19:40:46 +0000
-Message-ID: <103987.patch.bed9540420a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] shards: refactor and 0.11.0 -> {0.11.1, 0.12.0}
+Date: Mon, 16 Nov 2020 19:40:47 +0000
+Message-ID: <103987.patch.a16775c212be@nixpkgs.nixlore.dev>
 In-Reply-To: <103987@nixpkgs.nixlore.dev>
 References: <103987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103987/commits/bed9540420a2ee755b71772b2ae55319221463b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103987/commits/a16775c212beb26332a1bfa4fa22a065d7289fd9
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/compilers/crystal/default.nix | 294 ++++++++++--------
- pkgs/top-level/all-packages.nix               |   3 +-
- 2 files changed, 167 insertions(+), 130 deletions(-)
+ .../tools/build-managers/shards/default.nix   | 68 +++++++++++++------
+ pkgs/top-level/all-packages.nix               |  5 +-
+ 2 files changed, 51 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-index a04d48dd0e5a..fa8198fabad9 100644
---- a/pkgs/development/compilers/crystal/default.nix
-+++ b/pkgs/development/compilers/crystal/default.nix
-@@ -1,7 +1,29 @@
--{ stdenv, lib, fetchFromGitHub, fetchurl, makeWrapper
--, coreutils, git, gmp, hostname, openssl, readline, tzdata, libxml2, libyaml
--, boehmgc, libatomic_ops, pcre, libevent, libiconv, llvm, clang, which, zlib, pkgconfig
--, callPackage }:
+diff --git a/pkgs/development/tools/build-managers/shards/default.nix b/pkgs/development/tools/build-managers/shards/default.nix
+index 53bc057fc131..dc990af910fe 100644
+--- a/pkgs/development/tools/build-managers/shards/default.nix
++++ b/pkgs/development/tools/build-managers/shards/default.nix
+@@ -1,30 +1,56 @@
+-{ stdenv, fetchFromGitHub, crystal }:
 +{ stdenv
-+, callPackage
 +, fetchFromGitHub
-+, fetchurl
-+, lib
-+# Dependencies
-+, boehmgc
-+, coreutils
-+, git
-+, gmp
-+, hostname
-+, libatomic_ops
-+, libevent
-+, libiconv
-+, libxml2
-+, libyaml
-+, llvmPackages
-+, makeWrapper
-+, openssl
-+, pcre
-+, pkgconfig
-+, readline
-+, tzdata
-+, which
-+, zlib
++, crystal_0_34
++, crystal_0_35
 +}:
  
- # We need multiple binaries as a given binary isn't always able to build
- # (even slightly) older or newer versions.
-@@ -43,144 +65,152 @@ let
-   ] ++ extraBuildInputs
-     ++ stdenv.lib.optionals stdenv.isDarwin [ libiconv ];
- 
+-crystal.buildCrystalPackage rec {
+-  pname = "shards";
+-  version = "0.10.0";
++let
 +  generic = (
 +    { version
 +    , sha256
-+    , binary
-+    , doCheck ? true
-+    , extraBuildInputs ? []
-+    , buildFlags ? ["all" "docs"]
++    , crystal
 +    }:
-+      lib.fix (compiler: stdenv.mkDerivation {
-+        pname = "crystal";
-+        inherit buildFlags doCheck version;
+ 
+-  src = fetchFromGitHub {
+-    owner = "crystal-lang";
+-    repo = "shards";
+-    rev = "v${version}";
+-    sha256 = "1bjy3hcdqq8769bx73f3pwn26rnkj23dngyfbw4iv32bw23x1d49";
+-  };
++    crystal.buildCrystalPackage {
++      pname = "shards";
++      inherit version;
 +
-+        src = fetchFromGitHub {
-+          owner = "crystal-lang";
-+          repo  = "crystal";
-+          rev   = version;
-+          inherit sha256;
-+        };
-+
-+        outputs = [ "out" "lib" "bin" ];
++      src = fetchFromGitHub {
++        owner = "crystal-lang";
++        repo  = "shards";
++        rev   = "v${version}";
++        inherit sha256;
++      };
  
--  generic = ({ version, sha256, binary, doCheck ? true, extraBuildInputs ? [] }:
--  lib.fix (compiler: stdenv.mkDerivation {
--    pname = "crystal";
--    inherit doCheck version;
-+        postPatch = ''
-+          # Add dependency of crystal to docs to avoid issue on flag changes between releases
-+          # https://github.com/crystal-lang/crystal/pull/8792#issuecomment-614004782
-+          substituteInPlace Makefile \
-+            --replace 'docs: ## Generate standard library documentation' 'docs: crystal ## Generate standard library documentation'
+-  # we cannot use `make` here as it would introduce a dependency on itself
+-  format = "crystal";
++      # we cannot use `make` here as it would introduce a dependency on itself
++      format = "crystal";
++      shardsFile = ./shards.nix;
++      crystalBinaries.shards.src = "./src/shards.cr";
  
--    src = fetchFromGitHub {
--      owner  = "crystal-lang";
--      repo   = "crystal";
--      rev    = version;
--      inherit sha256;
--    };
--
--    outputs = [ "out" "lib" "bin" ];
--
--    postPatch = ''
--      substituteInPlace src/crystal/system/unix/time.cr \
--        --replace /usr/share/zoneinfo ${tzdata}/share/zoneinfo
--
--      ln -sf spec/compiler spec/std
--
--      # Dirty fix for when no sandboxing is enabled
--      rm -rf /tmp/crystal
--      mkdir -p /tmp/crystal
--
--      substituteInPlace spec/std/file_spec.cr \
--        --replace '/bin/ls' '${coreutils}/bin/ls' \
--        --replace '/usr/share' '/tmp/crystal' \
--        --replace '/usr' '/tmp'
--
--      substituteInPlace spec/std/process_spec.cr \
--        --replace '/bin/cat' '${coreutils}/bin/cat' \
--        --replace '/bin/ls' '${coreutils}/bin/ls' \
--        --replace '/usr/bin/env' '${coreutils}/bin/env' \
--        --replace '"env"' '"${coreutils}/bin/env"' \
--        --replace '"/usr"' '"/tmp"'
--
--      substituteInPlace spec/std/socket/tcp_server_spec.cr \
--        --replace '{% if flag?(:gnu) %}"listen: "{% else %}"bind: "{% end %}' '"bind: "'
--
--      substituteInPlace spec/std/system_spec.cr \
--        --replace '`hostname`' '`${hostname}/bin/hostname`'
--
--      # See https://github.com/crystal-lang/crystal/pull/8640
--      substituteInPlace spec/std/http/cookie_spec.cr \
--        --replace '01 Jan 2020' '01 Jan #{Time.utc.year + 2}'
--
--      # See https://github.com/crystal-lang/crystal/issues/8629
--      substituteInPlace spec/std/socket/udp_socket_spec.cr \
--        --replace 'it "joins and transmits to multicast groups"' 'pending "joins and transmits to multicast groups"'
--
--      # See https://github.com/crystal-lang/crystal/pull/8699
--      substituteInPlace spec/std/xml/xml_spec.cr \
--        --replace 'it "handles errors"' 'pending "handles errors"'
--    '';
--
--    buildInputs = commonBuildInputs extraBuildInputs;
-+          substituteInPlace src/crystal/system/unix/time.cr \
-+            --replace /usr/share/zoneinfo ${tzdata}/share/zoneinfo
+-  shardsFile = ./shards.nix;
++      # tries to execute git which fails spectacularly
++      doCheck = false;
  
--    nativeBuildInputs = [ binary makeWrapper which pkgconfig llvm ];
-+          ln -sf spec/compiler spec/std
- 
--    makeFlags = [
--      "CRYSTAL_CONFIG_VERSION=${version}"
--    ];
-+          # Dirty fix for when no sandboxing is enabled
-+          rm -rf /tmp/crystal
-+          mkdir -p /tmp/crystal
- 
--    buildFlags = [
--      "all" "docs"
--    ];
-+          substituteInPlace spec/std/file_spec.cr \
-+            --replace '/bin/ls' '${coreutils}/bin/ls' \
-+            --replace '/usr/share' '/tmp/crystal' \
-+            --replace '/usr' '/tmp'
- 
--    LLVM_CONFIG = "${llvm}/bin/llvm-config";
-+          substituteInPlace spec/std/process_spec.cr \
-+            --replace '/bin/cat' '${coreutils}/bin/cat' \
-+            --replace '/bin/ls' '${coreutils}/bin/ls' \
-+            --replace '/usr/bin/env' '${coreutils}/bin/env' \
-+            --replace '"env"' '"${coreutils}/bin/env"' \
-+            --replace '"/usr"' '"/tmp"'
-+
-+          substituteInPlace spec/std/socket/tcp_server_spec.cr \
-+            --replace '{% if flag?(:gnu) %}"listen: "{% else %}"bind: "{% end %}' '"bind: "'
-+
-+          substituteInPlace spec/std/system_spec.cr \
-+            --replace '`hostname`' '`${hostname}/bin/hostname`'
-+
-+          # See https://github.com/crystal-lang/crystal/pull/8640
-+          substituteInPlace spec/std/http/cookie_spec.cr \
-+            --replace '01 Jan 2020' '01 Jan #{Time.utc.year + 2}'
-+
-+          # See https://github.com/crystal-lang/crystal/issues/8629
-+          substituteInPlace spec/std/socket/udp_socket_spec.cr \
-+            --replace 'it "joins and transmits to multicast groups"' 'pending "joins and transmits to multicast groups"'
-+
-+          # See https://github.com/crystal-lang/crystal/pull/8699
-+          substituteInPlace spec/std/xml/xml_spec.cr \
-+            --replace 'it "handles errors"' 'pending "handles errors"'
-+        '';
-+
-+        buildInputs = commonBuildInputs extraBuildInputs;
-+
-+        nativeBuildInputs = [ binary makeWrapper which pkgconfig llvmPackages.llvm ];
-+
-+        makeFlags = [
-+          "CRYSTAL_CONFIG_VERSION=${version}"
-+        ];
-+
-+        LLVM_CONFIG = "${llvmPackages.llvm}/bin/llvm-config";
-+
-+        FLAGS = [
-+          "--release"
-+          "--single-module" # needed for deterministic builds
-+        ];
-+
-+        # This makes sure we don't keep depending on the previous version of
-+        # crystal used to build this one.
-+        CRYSTAL_LIBRARY_PATH = "${placeholder "lib"}/crystal";
-+
-+        # We *have* to add `which` to the PATH or crystal is unable to build
-+        # stuff later if which is not available.
-+        installPhase = ''
-+          runHook preInstall
-+
-+          install -Dm755 .build/crystal $bin/bin/crystal
-+          wrapProgram $bin/bin/crystal \
-+            --suffix PATH : ${lib.makeBinPath [ pkgconfig llvmPackages.clang which ]} \
-+            --suffix CRYSTAL_PATH : lib:$lib/crystal \
-+            --suffix CRYSTAL_LIBRARY_PATH : ${
-+              lib.makeLibraryPath (commonBuildInputs extraBuildInputs)
-+            }
-+          install -dm755 $lib/crystal
-+          cp -r src/* $lib/crystal/
-+
-+          install -dm755 $out/share/doc/crystal/api
-+          cp -r docs/* $out/share/doc/crystal/api/
-+          cp -r samples $out/share/doc/crystal/
- 
--    FLAGS = [
--      "--release"
--      "--single-module" # needed for deterministic builds
--    ];
-+          install -Dm644 etc/completion.bash $out/share/bash-completion/completions/crystal
-+          install -Dm644 etc/completion.zsh $out/share/zsh/site-functions/_crystal
- 
--    # This makes sure we don't keep depending on the previous version of
--    # crystal used to build this one.
--    CRYSTAL_LIBRARY_PATH = "${placeholder "lib"}/crystal";
-+          install -Dm644 man/crystal.1 $out/share/man/man1/crystal.1
- 
--    # We *have* to add `which` to the PATH or crystal is unable to build stuff
--    # later if which is not available.
--    installPhase = ''
--      runHook preInstall
-+          install -Dm644 -t $out/share/licenses/crystal LICENSE README.md
- 
--      install -Dm755 .build/crystal $bin/bin/crystal
--      wrapProgram $bin/bin/crystal \
--          --suffix PATH : ${lib.makeBinPath [ pkgconfig clang which ]} \
--          --suffix CRYSTAL_PATH : lib:$lib/crystal \
--          --suffix CRYSTAL_LIBRARY_PATH : ${
--            lib.makeLibraryPath (commonBuildInputs extraBuildInputs)
--          }
--      install -dm755 $lib/crystal
--      cp -r src/* $lib/crystal/
-+          mkdir -p $out
-+          ln -s $bin/bin $out/bin
-+          ln -s $lib $out/lib
- 
--      install -dm755 $out/share/doc/crystal/api
--      cp -r docs/* $out/share/doc/crystal/api/
--      cp -r samples $out/share/doc/crystal/
-+          runHook postInstall
-+        '';
- 
--      install -Dm644 etc/completion.bash $out/share/bash-completion/completions/crystal
--      install -Dm644 etc/completion.zsh $out/share/zsh/site-functions/_crystal
-+        enableParallelBuilding = true;
- 
--      install -Dm644 man/crystal.1 $out/share/man/man1/crystal.1
-+        dontStrip = true;
- 
--      install -Dm644 -t $out/share/licenses/crystal LICENSE README.md
-+        checkTarget = "compiler_spec";
- 
--      mkdir -p $out
--      ln -s $bin/bin $out/bin
--      ln -s $lib $out/lib
--
--      runHook postInstall
--    '';
--
--    enableParallelBuilding = true;
--
--    dontStrip = true;
--
--    checkTarget = "spec";
--
--    preCheck = ''
--      export HOME=/tmp
--      mkdir -p $HOME/test
-+        preCheck = ''
-+          export HOME=/tmp
-+          mkdir -p $HOME/test
- 
--      export LIBRARY_PATH=${lib.makeLibraryPath checkInputs}:$LIBRARY_PATH
--      export PATH=${lib.makeBinPath checkInputs}:$PATH
--    '';
-+          export LIBRARY_PATH=${lib.makeLibraryPath checkInputs}:$LIBRARY_PATH
-+          export PATH=${lib.makeBinPath checkInputs}:$PATH
-+        '';
- 
--    passthru.buildCrystalPackage = callPackage ./build-package.nix {
--      crystal = compiler;
--    };
-+        passthru.buildCrystalPackage = callPackage ./build-package.nix {
-+          crystal = compiler;
-+        };
- 
--    meta = with lib; {
--      description = "A compiled language with Ruby like syntax and type inference";
--      homepage = "https://crystal-lang.org/";
--      license = licenses.asl20;
--      maintainers = with maintainers; [ manveru david50407 peterhoeg ];
--      platforms = builtins.attrNames archs;
--    };
--  }));
-+        meta = with lib; {
-+          description = "A compiled language with Ruby like syntax and type inference";
-+          homepage = "https://crystal-lang.org/";
-+          license = licenses.asl20;
-+          maintainers = with maintainers; [ david50407 fabianhjr manveru peterhoeg ];
-+          platforms = builtins.attrNames archs;
-+        };
-+      })
+-  crystalBinaries.shards.src = "./src/shards.cr";
++      meta = with stdenv.lib; {
++        description = "Dependency manager for the Crystal language";
++        license = licenses.asl20;
++        maintainers = with maintainers; [ peterhoeg ];
++        inherit (crystal.meta) homepage platforms;
++      };
++    }
 +  );
  
- in rec {
-   binaryCrystal_0_31 = genericBinary {
-@@ -202,24 +232,30 @@ in rec {
-   crystal_0_32 = generic {
-     version = "0.32.1";
-     sha256  = "120ndi3nhh2r52hjvhwfb49cdggr1bzdq6b8xg7irzavhjinfza6";
--    binary = binaryCrystal_0_31;
-+    binary = crystal_0_31;
-   };
- 
-   crystal_0_33 = generic {
-     version = "0.33.0";
-     sha256  = "1zg0qixcws81s083wrh54hp83ng2pa8iyyafaha55mzrh8293jbi";
--    binary = binaryCrystal_0_31;
--    doCheck = false; # 4 checks are failing now
-+    binary = crystal_0_32;
-   };
- 
-   crystal_0_34 = generic {
-     version = "0.34.0";
-     sha256  = "110lfpxk9jnqyznbfnilys65ixj5sdmy8pvvnlhqhc3ccvrlnmq4";
-     binary = crystal_0_33;
--    doCheck = false; # 4 checks are failing now
-   };
- 
--  crystal = crystal_0_34;
-+  crystal_0_35 = generic {
-+    version = "0.35.1";
-+    sha256  = "0p51bjl1nsvwsm64lqq421dcsxa201w7wwq8plw4r8wqarpq0g69";
-+    binary = crystal_0_34;
-+    # Needs git to build as per https://github.com/crystal-lang/crystal/issues/9789
-+    extraBuildInputs = [ git ];
+-  # tries to execute git which fails spectacularly
+-  doCheck = false;
++in rec {
++  shards_0_11 = generic {
++    version = "0.11.1";
++    sha256 = "05qnhc23xbmicdl4fwyxfpcvd8jq4inzh6v7jsjjw4n76vzb1f71";
++    crystal = crystal_0_34;
 +  };
-+
-+  crystal = crystal_0_35;
  
-   crystal2nix = callPackage ./crystal2nix.nix {};
+-  meta = with stdenv.lib; {
+-    description = "Dependency manager for the Crystal language";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ peterhoeg ];
+-    inherit (crystal.meta) homepage platforms;
++  shards_0_12 = generic {
++    version = "0.12.0";
++    sha256 = "0dginczw1gc5qlb9k4b6ldxzqz8n97jrrnjvj3mm9wcdbc9j6h3c";
++    crystal = crystal_0_35;
+   };
++
++  shards = shards_0_12;
  }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7a55699da1d0..23ca5ae11f75 100644
+index 23ca5ae11f75..a9de277aae71 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8797,12 +8797,13 @@ in
-   copper = callPackage ../development/compilers/copper {};
+@@ -11826,7 +11826,10 @@ julia_15 = callPackage ../development/compilers/julia/1.5.nix {
  
-   inherit (callPackages ../development/compilers/crystal {
--    inherit (llvmPackages_10) stdenv clang llvm;
-+    llvmPackages = llvmPackages_10;
-   })
-     crystal_0_31
-     crystal_0_32
-     crystal_0_33
-     crystal_0_34
-+    crystal_0_35
-     crystal
-     crystal2nix;
+   shallot = callPackage ../tools/misc/shallot { };
+ 
+-  shards = callPackage ../development/tools/build-managers/shards { };
++  inherit (callPackage ../development/tools/build-managers/shards { })
++    shards_0_11
++    shards_0_12
++    shards;
+ 
+   shellcheck = callPackage ../development/tools/shellcheck {};
  
