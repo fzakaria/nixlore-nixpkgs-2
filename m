@@ -1,33 +1,64 @@
-From: "Ivan Babrou" <github@ivan.computer>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] ocamlPackages.ocaml: fix assembler detection for aarch64-darwin
-Date: Mon, 16 Nov 2020 20:36:26 +0000
-Message-ID: <103993.patch.2e1a7b94f3c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] spidermonkey_78: 78.4.0 -> 78.8.0
+Date: Mon, 16 Nov 2020 20:36:27 +0000
+Message-ID: <103993.patch.0dcd780908e5@nixpkgs.nixlore.dev>
 In-Reply-To: <103993@nixpkgs.nixlore.dev>
 References: <103993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103993/commits/2e1a7b94f3c85c982da8cd659e7a8d563fd3cbc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103993/commits/0dcd780908e5fdfb3e879ebfb4a42f030d531c5c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ocaml/generic.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../interpreters/spidermonkey/78.nix            | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/ocaml/generic.nix b/pkgs/development/compilers/ocaml/generic.nix
-index d4a6b6250b52..d9853dd642ab 100644
---- a/pkgs/development/compilers/ocaml/generic.nix
-+++ b/pkgs/development/compilers/ocaml/generic.nix
-@@ -66,6 +66,10 @@ stdenv.mkDerivation (args // {
-   preConfigure = optionalString (!lib.versionAtLeast version "4.04") ''
-     CAT=$(type -tp cat)
-     sed -e "s@/bin/cat@$CAT@" -i config/auto-aux/sharpbang
-+  '' + optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
-+    # Do what upstream does by default now: https://github.com/ocaml/ocaml/pull/10176
-+    # This is required for aarch64-darwin, everything else works as is.
-+    AS="${stdenv.cc}/bin/cc -c" ASPP="${stdenv.cc}/bin/cc -c"
-   '';
-   postBuild = ''
-     mkdir -p $out/include
+diff --git a/pkgs/development/interpreters/spidermonkey/78.nix b/pkgs/development/interpreters/spidermonkey/78.nix
+index e04069f6aecc..23f24ca8ba46 100644
+--- a/pkgs/development/interpreters/spidermonkey/78.nix
++++ b/pkgs/development/interpreters/spidermonkey/78.nix
+@@ -1,6 +1,5 @@
+ { lib, stdenv
+ , fetchurl
+-, fetchpatch
+ , autoconf213
+ , pkg-config
+ , perl
+@@ -21,11 +20,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "spidermonkey";
+-  version = "78.4.0";
++  version = "78.8.0";
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}esr/source/firefox-${version}esr.source.tar.xz";
+-    sha256 = "1z3hj45bnd12z3g6ajv9qrgclca7fymi1sxj9l9nh9q6y6xz0g4f";
++    sha256 = "0451hhjrj9hb6limxim7sbhvw4gs6dd2gmnfxjjx07z3wbgdzwhw";
+   };
+ 
+   outputs = [ "out" "dev" ];
+@@ -96,9 +95,19 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  postPatch = ''
++    # This patch is a manually applied fix of
++    #   https://bugzilla.mozilla.org/show_bug.cgi?id=1644600
++    # Once that bug is fixed, this can be removed.
++    # This is needed in, for example, `zeroad`.
++    substituteInPlace js/public/StructuredClone.h \
++         --replace "class SharedArrayRawBufferRefs {" \
++                   "class JS_PUBLIC_API SharedArrayRawBufferRefs {"
++  '';
++
+   meta = with lib; {
+     description = "Mozilla's JavaScript engine written in C/C++";
+-    homepage = "https://developer.mozilla.org/en/SpiderMonkey";
++    homepage = "https://spidermonkey.dev/";
+     license = licenses.gpl2; # TODO: MPL/GPL/LGPL tri-license.
+     maintainers = with maintainers; [ abbradar lostnet ];
+     platforms = platforms.linux;
