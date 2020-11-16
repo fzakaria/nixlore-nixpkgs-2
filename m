@@ -1,27 +1,31 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cura: 4.7.1 -> 4.8.0
-Date: Mon, 16 Nov 2020 00:05:59 +0000
-Message-ID: <103941.rc523835198@nixpkgs.nixlore.dev>
-In-Reply-To: <103941.patch.7769e4629b54@nixpkgs.nixlore.dev>
-References: <103941@nixpkgs.nixlore.dev> <103941.patch.7769e4629b54@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cc65: init at 2.18
+Date: Mon, 16 Nov 2020 00:07:34 +0000
+Message-ID: <103942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103941#discussion_r523835198
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103942
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pynest2d/default.nix b/pkgs/development/python-modules/pynest2d/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  disabled = pythonOlder "3.5.0";
-> +
-> +  buildInputs = [ python3 ];
-> +  propagatedBuildInputs = [ libnest2d sip clipper ];
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  CLIPPER_PATH = "${clipper.out}";
-> +
+###### Motivation for this change
 
-The installation prefix problem has been previously solved in libarcus: https://github.com/NixOS/nixpkgs/blob/37379c0215c2f9296db7189cef2bdc74c6af2138/pkgs/development/python-modules/libarcus/default.nix#L22-L24
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103942
+base-commit: 25afd6a3ec121b60e775c30db9d6b46f2bb01c8d
