@@ -1,15 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Mazurel" <Mazurel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vdirsyncer: deprecate vdirsyncerStable
-Date: Mon, 16 Nov 2020 12:23:51 +0000
-Message-ID: <103073.merged.1605529431@nixpkgs.nixlore.dev>
-In-Reply-To: <103073@nixpkgs.nixlore.dev>
-References: <103073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devour: init at 12
+Date: Mon, 16 Nov 2020 13:27:17 +0000
+Message-ID: <103227.rc524265932@nixpkgs.nixlore.dev>
+In-Reply-To: <103227.rc520974308@nixpkgs.nixlore.dev>
+References: <103227@nixpkgs.nixlore.dev> <103227.rc520974308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103073
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103227#discussion_r524265932
+X-GitHub-Login: Mazurel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89fae7b7c7dc68726a216321162811ec93879635.
+> diff --git a/pkgs/tools/X11/devour/default.nix b/pkgs/tools/X11/devour/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    install -Dm555 -t $out/bin devour
+> +  '';
+> +
+> +  buildInputs = [ libX11 ];
+> +
+> +  meta = with stdenv.lib; {
+
+I have received a response from the author and set a proper license (GPLv2).
