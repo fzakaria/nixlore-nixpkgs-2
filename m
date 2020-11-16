@@ -1,29 +1,21 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages: add new 'seccomp' library
-Date: Mon, 16 Nov 2020 04:58:10 +0000
-Message-ID: <103952.c727734343@nixpkgs.nixlore.dev>
-In-Reply-To: <103952@nixpkgs.nixlore.dev>
-References: <103952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] haskellPackages.taffybar: overrides to fix build
+Date: Mon, 16 Nov 2020 05:27:09 +0000
+Message-ID: <103898.rc523906300@nixpkgs.nixlore.dev>
+In-Reply-To: <103898.rc523889682@nixpkgs.nixlore.dev>
+References: <103898@nixpkgs.nixlore.dev> <103898.rc523889682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103952#issuecomment-727734343
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103898#discussion_r523906300
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@deliciouslytyped If you want to try the Python library, please check out this branch and try it:
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -100362,7 +100362,6 @@ self: {
+>         description = "GI friendly Binding to the Cairo library";
+>         license = stdenv.lib.licenses.lgpl21;
+>         hydraPlatforms = stdenv.lib.platforms.none;
 
-```bash
-$ cd /path/to/nixpkgs
-
-$ nix-shell -p 'python3.withPackages (ps: [ ps.seccomp ])'
-
-[nix-shell:~]$ python
-Python 3.8.6 (default, Sep 23 2020, 13:54:27)
-[GCC 9.3.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import seccomp
->>> dir(seccomp)
-...
-```
+OK done.
