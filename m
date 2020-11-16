@@ -1,39 +1,43 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vulkan-tools-lunarg: init at 1.2.141.0
-Date: Mon, 16 Nov 2020 08:36:24 +0000
-Message-ID: <103957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vulkan-validation-layers: Add output for generated include files
+Date: Mon, 16 Nov 2020 08:36:25 +0000
+Message-ID: <103957.patch.1594881eb60f@nixpkgs.nixlore.dev>
+In-Reply-To: <103957@nixpkgs.nixlore.dev>
+References: <103957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103957/commits/1594881eb60f5750bee8012566eb63a2c13c54c5
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requires some small changes to vulkan-validation-layers on which it
-depends.
-
-I chose the name vulkan-tools-lunarg to keep it alphabetically near its
-sister packages, and to distinguish it from the other vulkan-tools.
-
-###### Things done
-
-I've tested that the binaries don't crash on start
-
-The setup hook exposes the layers correctly to the vulkan loader and I've tested a couple of the layers with a vulkan program.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+These are dependencies of other layers such as the layers in LunarG Vulkan Tools
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103957
-base-commit: db1dd3a0d34c4624b82502c431379e57d161bf07
+ pkgs/development/tools/vulkan-validation-layers/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/tools/vulkan-validation-layers/default.nix b/pkgs/development/tools/vulkan-validation-layers/default.nix
+index ec696339fdcb..6e89f03e5137 100644
+--- a/pkgs/development/tools/vulkan-validation-layers/default.nix
++++ b/pkgs/development/tools/vulkan-validation-layers/default.nix
+@@ -51,6 +51,11 @@ stdenv.mkDerivation rec {
+   pname = "vulkan-validation-layers";
+   version = "1.2.141.0";
+ 
++  # If we were to use "dev" here instead of headers, the setupHook would be
++  # placed in that output instead of "out".
++  outputs = ["out" "headers"];
++  outputInclude = "headers";
++
+   src = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "Vulkan-ValidationLayers";
+@@ -78,6 +83,7 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [
+     "-DGLSLANG_INSTALL_DIR=${localGlslang}"
++    "-DBUILD_LAYER_SUPPORT_FILES=ON"
+   ];
+ 
+   # Help vulkan-loader find the validation layers
