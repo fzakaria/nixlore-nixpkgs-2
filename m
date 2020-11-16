@@ -1,12 +1,12 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libgphoto: Switch to Github, allow building from repo.
-Date: Mon, 16 Nov 2020 21:46:23 +0000
-Message-ID: <104000.patch.25b7b8895c72@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gphoto2: Switch to Github, allow building from repo.
+Date: Mon, 16 Nov 2020 21:46:24 +0000
+Message-ID: <104000.patch.58957e42be44@nixpkgs.nixlore.dev>
 In-Reply-To: <104000@nixpkgs.nixlore.dev>
 References: <104000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104000/commits/25b7b8895c72184c0a251c47d584d1e9f5af754a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104000/commits/58957e42be44ac6e4dce883c20f21d458f9bdbbb
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,39 +17,43 @@ and building from repo makes adding patches and overriding the commit easier.
 
 Also use pname+version, see #103997.
 ---
- .../libraries/libgphoto2/default.nix          | 27 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 7 deletions(-)
+ pkgs/applications/misc/gphoto2/default.nix | 37 +++++++++++++++++-----
+ 1 file changed, 29 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/libgphoto2/default.nix b/pkgs/development/libraries/libgphoto2/default.nix
-index 95bb24ecb583..93c98bb1f121 100644
---- a/pkgs/development/libraries/libgphoto2/default.nix
-+++ b/pkgs/development/libraries/libgphoto2/default.nix
-@@ -1,19 +1,34 @@
--{ stdenv, fetchFromGitHub, pkgconfig, libusb1, libtool, libexif, libjpeg, gettext, autoreconfHook }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, gettext
-+, libusb1
-+, libtool
+diff --git a/pkgs/applications/misc/gphoto2/default.nix b/pkgs/applications/misc/gphoto2/default.nix
+index cdfbe3f6dc1f..7bda292a4cba 100644
+--- a/pkgs/applications/misc/gphoto2/default.nix
++++ b/pkgs/applications/misc/gphoto2/default.nix
+@@ -1,17 +1,38 @@
+-{ stdenv, fetchurl, pkgconfig, libgphoto2, libexif, popt, gettext
+-, libjpeg, readline, libtool
++{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig
++, gettext
 +, libexif
++, libgphoto2
 +, libjpeg
-+}:
++, libtool
++, popt
++, readline
+ }:
  
  stdenv.mkDerivation rec {
--  name = "libgphoto2-${meta.version}";
-+  pname = "libgphoto2";
-+  version = "2.5.23";
+-  name = "gphoto2-2.5.26";
++  pname = "gphoto2";
++  version = "2.5.26";
  
-   src = fetchFromGitHub {
-     owner = "gphoto";
-     repo = "libgphoto2";
--    rev = meta.tag;
-+    rev = "libgphoto2-${builtins.replaceStrings [ "." ] [ "_" ] version}-release";
-     sha256 = "1sc2ycx11khf0qzp1cqxxx1qymv6bjfbkx3vvbwz6wnbyvsigxz2";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/gphoto/${name}.tar.bz2";
+-    sha256 = "0bxbcn31xalsvjp8fra324hf2105y3ps7zlyfz11v71j0lxj2lvn";
++  src = fetchFromGitHub {
++    owner = "gphoto";
++    repo = "gphoto2";
++    rev = "v${version}";
++    sha256 = "1w01j3qvjl2nlfs38rnsmjvn3r0r2xf7prxz1i6yarbpj3fzwqqc";
    };
  
-   patches = [];
- 
--  nativeBuildInputs = [ pkgconfig gettext autoreconfHook ];
--  buildInputs = [ libtool libjpeg libusb1  ];
+-  nativeBuildInputs = [ pkgconfig gettext libtool ];
+-  buildInputs = [ libgphoto2 libexif popt libjpeg readline ];
 +  nativeBuildInputs = [
 +    autoreconfHook
 +    pkgconfig
@@ -58,18 +62,12 @@ index 95bb24ecb583..93c98bb1f121 100644
 +  ];
 +
 +  buildInputs = [
++    libexif
++    libgphoto2
 +    libjpeg
-+    libusb1
++    popt
++    readline
 +  ];
  
-   # These are mentioned in the Requires line of libgphoto's pkg-config file.
-   propagatedBuildInputs = [ libexif ];
-@@ -33,8 +48,6 @@ stdenv.mkDerivation rec {
-       MTP, and other vendor specific protocols for controlling and transferring data
-       from digital cameras.
-     '';
--    version = "2.5.23";
--    tag = "libgphoto2-2_5_23-release";
-     # XXX: the homepage claims LGPL, but several src files are lgpl21Plus
-     license = stdenv.lib.licenses.lgpl21Plus;
-     platforms = with stdenv.lib.platforms; unix;
+   meta = with stdenv.lib; {
+     description = "A ready to use set of digital camera software applications";
