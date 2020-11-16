@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cura: 4.7.1 -> 4.8.0
-Date: Mon, 16 Nov 2020 22:34:53 +0000
-Message-ID: <103941.c728371166@nixpkgs.nixlore.dev>
-In-Reply-To: <103941@nixpkgs.nixlore.dev>
-References: <103941@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-client 3.0.3 crashes
+Date: Mon, 16 Nov 2020 22:36:04 +0000
+Message-ID: <103680.c728371694@nixpkgs.nixlore.dev>
+In-Reply-To: <103680@nixpkgs.nixlore.dev>
+References: <103680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103941#issuecomment-728371166
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103680#issuecomment-728371694
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Beyond the 2 issues mentioned above, this upgrade works for me and slices my test file fine.
+@caugner Unfortunalty I'm not able to reproduce the issue anymore.
