@@ -1,15 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: 82.0.2 -> 82.0.3
-Date: Mon, 16 Nov 2020 15:37:13 +0000
-Message-ID: <103947.merged.1605541033@nixpkgs.nixlore.dev>
-In-Reply-To: <103947@nixpkgs.nixlore.dev>
-References: <103947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] firefox-bin: 82.0.2 -> 82.0.3
+Date: Mon, 16 Nov 2020 15:37:17 +0000
+Message-ID: <103949.merged.1605541037@nixpkgs.nixlore.dev>
+In-Reply-To: <103949@nixpkgs.nixlore.dev>
+References: <103949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103949
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 474c2d4c09b254c22e0d668c40b2caa679cf8852.
+Merged into release-20.09 as 2ef614d0f2c6cb7a49a2c7ba56991b667a23525d.
