@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: youtube-dl is broken due to DMCA takedown
-Date: Mon, 16 Nov 2020 22:05:06 +0000
-Message-ID: <101496.c728356740@nixpkgs.nixlore.dev>
-In-Reply-To: <101496@nixpkgs.nixlore.dev>
-References: <101496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/defaults: init
+Date: Mon, 16 Nov 2020 23:02:48 +0000
+Message-ID: <101127.rc524716289@nixpkgs.nixlore.dev>
+In-Reply-To: <101127.rc512148371@nixpkgs.nixlore.dev>
+References: <101127@nixpkgs.nixlore.dev> <101127.rc512148371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101496#issuecomment-728356740
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101127#discussion_r524716289
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's back up! https://github.blog/2020-11-16-standing-up-for-developers-youtube-dl-is-back/
+> diff --git a/nixos/modules/config/defaults.nix b/nixos/modules/config/defaults.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +
+> +    editorCommand = mkOption {
+> +      type = types.str;
+> +      default = cfg.editor.editorCommand;
+> +      defaultText = literalExample "config.users.defaults.editor.editorCommand";
+> +      example = "gvim";
+> +      description = "The command to set $EDITOR to.";
+> +    };
+
+I removed these options and added documentation on how to change the commands otherwise.
