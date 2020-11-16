@@ -1,15 +1,24 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-help: fixup .desktop file & smaller refactoring
-Date: Mon, 16 Nov 2020 11:17:29 +0000
-Message-ID: <102916.merged.1605525449@nixpkgs.nixlore.dev>
-In-Reply-To: <102916@nixpkgs.nixlore.dev>
-References: <102916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] buildGo{Package,Module}: set trimpath in GOFLAGS
+Date: Mon, 16 Nov 2020 11:21:31 +0000
+Message-ID: <102986.rc524146830@nixpkgs.nixlore.dev>
+In-Reply-To: <102986.patch.05a731d614b0@nixpkgs.nixlore.dev>
+References: <102986@nixpkgs.nixlore.dev> <102986.patch.05a731d614b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102916
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102986#discussion_r524146830
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad37c2c4459d4f0ddae8143d33a97ba74dd1c3b3.
+> diff --git a/pkgs/tools/misc/direnv/default.nix b/pkgs/tools/misc/direnv/default.nix
+> @@ -18,6 +18,11 @@ buildGoModule rec {
+>      stdenv.lib.optionalString (!stdenv.hostPlatform.isWindows)
+>      "${bash}/bin/bash";
+>  
+> +  # fix hardcoded GOFLAGS in makefile
+
+```suggestion
+  # fix hardcoded GOFLAGS in makefile. Remove once https://github.com/direnv/direnv/issues/718 is closed.
+```
