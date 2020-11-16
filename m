@@ -1,27 +1,31 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] haskellPackages.taffybar: overrides to fix build
-Date: Mon, 16 Nov 2020 05:29:40 +0000
-Message-ID: <103898.rc523906832@nixpkgs.nixlore.dev>
-In-Reply-To: <103898.rc523757499@nixpkgs.nixlore.dev>
-References: <103898@nixpkgs.nixlore.dev> <103898.rc523757499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] starship: 0.46.2 -> 0.47.0
+Date: Mon, 16 Nov 2020 05:35:29 +0000
+Message-ID: <103953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103898#discussion_r523906832
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103953
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1470,6 +1470,45 @@ self: super: {
-> [...]
-> +    # Fix for BoxedObject Change in haskell-gi 0.24
-> +    # https://github.com/taffybar/gi-cairo-render/pull/1
-> +    src = pkgs.fetchFromGitHub {
-> +      owner = "thestr4ng3r";
-> +      repo = "gi-cairo-render";
-> +      rev = "8727c43cdf91aeedffc9cb4c5575f56660a86399";
-> +      sha256 = "16kqh2ck0dad1l4m6q9xs5jqj9q0vgpqrzb2dc90jk8xwslmmhxd";
-> +    };
+###### Motivation for this change
 
-To be honest, I don't quite understand either. There are multiple PRs and forks of this package. But it turns out there is a new hackage version which will work, so I have used that.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103953
+base-commit: 300846f3c982ffc3e54775fa99b4ec01d56adf65
