@@ -1,12 +1,12 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libmtp: Switch to Github, allow building from repo.
-Date: Mon, 16 Nov 2020 21:46:22 +0000
-Message-ID: <104000.patch.c75b9da41d35@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libgphoto: Switch to Github, allow building from repo.
+Date: Mon, 16 Nov 2020 21:46:23 +0000
+Message-ID: <104000.patch.25b7b8895c72@nixpkgs.nixlore.dev>
 In-Reply-To: <104000@nixpkgs.nixlore.dev>
 References: <104000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104000/commits/c75b9da41d35619b135a3c9ecf4843328f604ca9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104000/commits/25b7b8895c72184c0a251c47d584d1e9f5af754a
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,59 +17,59 @@ and building from repo makes adding patches and overriding the commit easier.
 
 Also use pname+version, see #103997.
 ---
- pkgs/development/libraries/libmtp/default.nix | 38 +++++++++++++++----
- 1 file changed, 30 insertions(+), 8 deletions(-)
+ .../libraries/libgphoto2/default.nix          | 27 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/libmtp/default.nix b/pkgs/development/libraries/libmtp/default.nix
-index dc5410d65fd8..3a8da79b92f4 100644
---- a/pkgs/development/libraries/libmtp/default.nix
-+++ b/pkgs/development/libraries/libmtp/default.nix
-@@ -1,18 +1,40 @@
--{ stdenv, fetchurl, pkgconfig, libusb1, libiconv }:
-+{ stdenv, fetchFromGitHub, autoconf, automake, gettext, libtool, pkgconfig
+diff --git a/pkgs/development/libraries/libgphoto2/default.nix b/pkgs/development/libraries/libgphoto2/default.nix
+index 95bb24ecb583..93c98bb1f121 100644
+--- a/pkgs/development/libraries/libgphoto2/default.nix
++++ b/pkgs/development/libraries/libgphoto2/default.nix
+@@ -1,19 +1,34 @@
+-{ stdenv, fetchFromGitHub, pkgconfig, libusb1, libtool, libexif, libjpeg, gettext, autoreconfHook }:
++{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, gettext
 +, libusb1
-+, libiconv
++, libtool
++, libexif
++, libjpeg
 +}:
  
  stdenv.mkDerivation rec {
--  name = "libmtp-1.1.18";
-+  pname = "libmtp";
-+  version = "1.1.18";
+-  name = "libgphoto2-${meta.version}";
++  pname = "libgphoto2";
++  version = "2.5.23";
  
--  src = fetchurl {
--    url = "mirror://sourceforge/libmtp/${name}.tar.gz";
--    sha256 = "1w41l93yi0dmw218daiw36rylkc8rammxx37csh1ij24q18gx03j";
-+  src = fetchFromGitHub {
-+    owner = "libmtp";
-+    repo = "libmtp";
-+    rev = "libmtp-${builtins.replaceStrings [ "." ] [ "-" ] version}";
-+    sha256 = "0lniy0xq397zddlhsv6n4qjn0wwakli5p3ydzxmbzn0z0jgngjja";
+   src = fetchFromGitHub {
+     owner = "gphoto";
+     repo = "libgphoto2";
+-    rev = meta.tag;
++    rev = "libgphoto2-${builtins.replaceStrings [ "." ] [ "_" ] version}-release";
+     sha256 = "1sc2ycx11khf0qzp1cqxxx1qymv6bjfbkx3vvbwz6wnbyvsigxz2";
    };
  
-   outputs = [ "bin" "dev" "out" ];
+   patches = [];
  
--  buildInputs = [ libiconv ];
--  propagatedBuildInputs = [ libusb1 ];
--  nativeBuildInputs = [ pkgconfig ];
+-  nativeBuildInputs = [ pkgconfig gettext autoreconfHook ];
+-  buildInputs = [ libtool libjpeg libusb1  ];
 +  nativeBuildInputs = [
-+    autoconf
-+    automake
++    autoreconfHook
++    pkgconfig
 +    gettext
 +    libtool
-+    pkgconfig
 +  ];
 +
 +  buildInputs = [
-+    libiconv
-+  ];
-+
-+  propagatedBuildInputs = [
++    libjpeg
 +    libusb1
 +  ];
-+
-+  preConfigure = ''
-+    ./autogen.sh
-+  '';
  
-   # tried to install files to /lib/udev, hopefully OK
-   configureFlags = [ "--with-udev=$$bin/lib/udev" ];
+   # These are mentioned in the Requires line of libgphoto's pkg-config file.
+   propagatedBuildInputs = [ libexif ];
+@@ -33,8 +48,6 @@ stdenv.mkDerivation rec {
+       MTP, and other vendor specific protocols for controlling and transferring data
+       from digital cameras.
+     '';
+-    version = "2.5.23";
+-    tag = "libgphoto2-2_5_23-release";
+     # XXX: the homepage claims LGPL, but several src files are lgpl21Plus
+     license = stdenv.lib.licenses.lgpl21Plus;
+     platforms = with stdenv.lib.platforms; unix;
