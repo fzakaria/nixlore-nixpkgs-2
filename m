@@ -1,15 +1,33 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptcollab: 0.3.4.1 -> 0.3.5
-Date: Mon, 16 Nov 2020 14:05:14 +0000
-Message-ID: <103906.merged.1605535514@nixpkgs.nixlore.dev>
-In-Reply-To: <103906@nixpkgs.nixlore.dev>
-References: <103906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kakounePlugins.openscad-kak: init at unstable-2020-11-16
+Date: Mon, 16 Nov 2020 14:07:00 +0000
+Message-ID: <103969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103906
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103969
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2bde6c14fcd773faf1c3e0401bcf70c3e8b76f9.
+###### Motivation for this change
+
+New Kakoune plugin in Nix.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103969
+base-commit: 91f1d7e40503777cd24823b3899da4f50b12318e
