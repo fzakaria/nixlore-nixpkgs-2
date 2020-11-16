@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mirage doesn't start in plasma DE - incompatible Qt version
-Date: Sat, 14 Nov 2020 08:55:40 +0000
-Message-ID: <95887.c727170568@nixpkgs.nixlore.dev>
-In-Reply-To: <95887@nixpkgs.nixlore.dev>
-References: <95887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-utils: add missing dependencies
+Date: Mon, 16 Nov 2020 15:49:01 +0000
+Message-ID: <95675.merged.1605541741@nixpkgs.nixlore.dev>
+In-Reply-To: <95675@nixpkgs.nixlore.dev>
+References: <95675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95887#issuecomment-727170568
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95675
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am on Gnome so I can't help much in testing. @ZerataX when you are on a kde session, what's the output of `env | grep QT` ? I tested that the package doesn't get inputs of incompatible qt versions so I suspect this is a bug in the plasma nixos module or your setup / environment.
+Merged into master as d0925412b659d1761b3603693d366b0b50eb9a7c.
