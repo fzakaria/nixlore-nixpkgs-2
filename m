@@ -1,15 +1,23 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "poita66" <poita66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcint: 4.0.2 -> 4.0.6
-Date: Mon, 16 Nov 2020 23:13:27 +0000
-Message-ID: <103885.merged.1605568407@nixpkgs.nixlore.dev>
-In-Reply-To: <103885@nixpkgs.nixlore.dev>
-References: <103885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cura: 4.7.1 -> 4.8.0
+Date: Mon, 16 Nov 2020 23:20:58 +0000
+Message-ID: <103941.c728389119@nixpkgs.nixlore.dev>
+In-Reply-To: <103941@nixpkgs.nixlore.dev>
+References: <103941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103885
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103941#issuecomment-728389119
+X-GitHub-Login: poita66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb997de4bb3d7cf7681cfd03b58e07652d7ac253.
+> Perhaps you did the update, putting in that SHA and it was right at the time, and then changed the URL/version again but forgot to update the SHA, and it didn't re-download it to re-hash it because `fetchFromGitHub` produces a _fixed-output derivation_ that downloads only when you don't already have that SHA.
+> 
+> I didn't have the SHA, so for me it downloaded. This is a common pitfall.
+
+Ah that makes sense. I'll keep that in mind.
+
+> Please fix up the wrong commit using `git rebase --interactive` (e.g. [here](https://thoughtbot.com/blog/git-interactive-rebase-squash-amend-rewriting-history) or [here](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History)) and force-pushing, so that the wrong one doesn't make it into the history.
+
+Sure, will do after work.
