@@ -1,40 +1,35 @@
-From: "David Anderson" <dave@natulte.net>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale: 1.2.6 -> 1.2.7
-Date: Mon, 16 Nov 2020 22:38:15 +0000
-Message-ID: <104004.patch.94daf5eb7bb6@nixpkgs.nixlore.dev>
-In-Reply-To: <104004@nixpkgs.nixlore.dev>
-References: <104004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mirrors: fix lua mirrors
+Date: Mon, 16 Nov 2020 22:43:12 +0000
+Message-ID: <104005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104004/commits/94daf5eb7bb68b8a84d87e99f8d16baa024627d7
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104005
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tailscale/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Seems like urls in mirrors in a string format must end up with a / otherwise download fails (they got changed from nix url type into string is in march). We had one working mirror but now that it is unavailable I could not install any lua package not in the cache.
 
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 353ac4d5d882..edb99587b8bd 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "tailscale";
--  version = "1.2.6";
--  tagHash = "0423683af6500dacbbc0194cb97eedaa312a34f2"; # from `git rev-parse v1.2.6`
-+  version = "1.2.7";
-+  tagHash = "05169d3cebf489d88de23b85fca51ef810a06d9e"; # from `git rev-parse v1.2.7`
- 
-   src = fetchFromGitHub {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    sha256 = "0p2ygv2vwpjq6yhhaxis8j9gxkv0qcx0byxlf0vbmy9xqb03cs87";
-+    sha256 = "0acfyvqnf8b5rl5nl130qkacl4mh06xl0d6nwnclhwwr6bgbfphi";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+A similar issue may happen with   "http://tarballs.nixos.org" ?
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104005
+base-commit: 14f2dc1daf1a1c79a8eac26114924081f980b18f
