@@ -1,34 +1,19 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sshd: disable trigger limit for systemd socket
-Date: Mon, 16 Nov 2020 03:58:34 +0000
-Message-ID: <103946.patch.f5e0f2932e9a@nixpkgs.nixlore.dev>
-In-Reply-To: <103946@nixpkgs.nixlore.dev>
-References: <103946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] transition from paperspace to gradient
+Date: Mon, 16 Nov 2020 04:06:20 +0000
+Message-ID: <103841.r530907770@nixpkgs.nixlore.dev>
+In-Reply-To: <103841@nixpkgs.nixlore.dev>
+References: <103841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103946/commits/f5e0f2932e9a4f05bc267fbbf9c554e237cb91ba
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103841#pullrequestreview-530907770
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When startWhenNeeded is enabled, a brute force attack on sshd will cause
-systemd to shut down the socket, locking out all SSH access to the machine.
-Setting TriggerLimitIntervalSec to 0 disables this behavior.
----
- nixos/modules/services/networking/ssh/sshd.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Changes requested.
 
-diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-index 004b4f99670f..f19624aba022 100644
---- a/nixos/modules/services/networking/ssh/sshd.nix
-+++ b/nixos/modules/services/networking/ssh/sshd.nix
-@@ -480,6 +480,8 @@ in
-             else
-               cfg.ports;
-             socketConfig.Accept = true;
-+            # Prevent brute-force attacks from shutting down socket
-+            socketConfig.TriggerLimitIntervalSec = 0;
-           };
- 
-         services."sshd@" = service;
+Thanks, but you'll definitely need to retarget this to be based on the `staging` branch instead, because it will effectively rebuild the world. We can't merge this until then, so I'm just putting in a soft `Request Changes` &mdash; other than that your changes look fine to me, but someone like Jon or Frederik should take a look.
+
+Note that GitHub handles moving PRs onto new base branches very poorly (so poorly, in fact, that I cannot even describe how to do it properly; everybody messes it up completely for a reason, I suppose!) and it often ends up pinging hundreds of maintainers in the process, so you might actually want to just close this PR and open a new one...
