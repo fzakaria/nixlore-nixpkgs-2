@@ -1,15 +1,15 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] transition from paperspace to gradient
-Date: Mon, 16 Nov 2020 10:39:32 +0000
-Message-ID: <103841.c727894572@nixpkgs.nixlore.dev>
-In-Reply-To: <103841@nixpkgs.nixlore.dev>
-References: <103841@nixpkgs.nixlore.dev>
+Subject: Re: zathura cannot load libpdf-mupdf.so
+Date: Mon, 16 Nov 2020 10:43:38 +0000
+Message-ID: <103723.c727896681@nixpkgs.nixlore.dev>
+In-Reply-To: <103723@nixpkgs.nixlore.dev>
+References: <103723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103841#issuecomment-727894572
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103723#issuecomment-727896681
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wouldn't it be enough to rebase on staging on my side then push force here?
+It's fixed for me.
