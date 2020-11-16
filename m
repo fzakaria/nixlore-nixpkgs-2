@@ -1,32 +1,66 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "kfollesdal" <kristoffer.follesdal@bkk.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackage.python-crontab: init at 2.5.1
-Date: Mon, 16 Nov 2020 14:12:59 +0000
-Message-ID: <103970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackage.python-crontab: init at 2.5.1
+Date: Mon, 16 Nov 2020 14:13:00 +0000
+Message-ID: <103970.patch.ef90af465a34@nixpkgs.nixlore.dev>
+In-Reply-To: <103970@nixpkgs.nixlore.dev>
+References: <103970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103970/commits/ef90af465a341c63fdf0cebe816f182597375ea3
 X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add pythonPackage.python-crontab to nixpkgs
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103970
-base-commit: 8be3b7c1057d3cbc790c674b6f63d8a6019c1052
+ .../python-modules/python-crontab/default.nix | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-crontab/default.nix
+
+diff --git a/pkgs/development/python-modules/python-crontab/default.nix b/pkgs/development/python-modules/python-crontab/default.nix
+new file mode 100644
+index 000000000000..f5e368de0372
+--- /dev/null
++++ b/pkgs/development/python-modules/python-crontab/default.nix
+@@ -0,0 +1,27 @@
++{ lib, buildPythonPackage, fetchPypi, python-dateutil, pytestCheckHook }:
++
++buildPythonPackage rec {
++  pname = "python-crontab";
++  version = "2.5.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "4bbe7e720753a132ca4ca9d4094915f40e9d9dc8a807a4564007651018ce8c31";
++  };
++
++  checkInputs = [ pytestCheckHook ];
++  disabledTests = [ "test_07_non_posix_shell"];
++
++  propagatedBuildInputs = [ python-dateutil ];
++
++  meta = with lib; {
++    description = "Python API for crontab";
++    longDescription = ''
++      Crontab module for reading and writing crontab files
++      and accessing the system cron automatically and simply using a direct API.
++    '';
++    homepage = "https://pypi.org/project/python-crontab/";
++    license = licenses.lgpl3Plus;
++    maintainers = with maintainers; [ kfollesdal ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f2dcb3e7971b..a96a31b5a699 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5788,6 +5788,8 @@ in {
+ 
+   python-constraint = callPackage ../development/python-modules/python-constraint { };
+ 
++  python-crontab = callPackage ../development/python-modules/python-crontab { };
++
+   python-ctags3 = callPackage ../development/python-modules/python-ctags3 { };
+ 
+   python-daemon = callPackage ../development/python-modules/python-daemon { };
