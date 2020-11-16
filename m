@@ -1,17 +1,17 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: =?utf-8?q?F=C3=A9lix_Baylac-Jacqu=C3=A9?= <felix@alternativebit.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autogen: make man output reproducible
-Date: Mon, 16 Nov 2020 19:17:03 +0000
-Message-ID: <103985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autogen: make man output reproducible
+Date: Mon, 16 Nov 2020 19:17:04 +0000
+Message-ID: <103985.patch.176665877922@nixpkgs.nixlore.dev>
+In-Reply-To: <103985@nixpkgs.nixlore.dev>
+References: <103985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103985/commits/1766658779226d4b12a4fa10c149076e0a994968
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-```
 The man page output embeds the build datetime, injecting some
 indeterminism to this otherwise binary reproducible build.
 
@@ -28,21 +28,23 @@ After:
 
 cat columns.1 | grep "User Commands"
 .TH columns 1 "1970-01-01" "GNU AutoGen (1.2)" "User Commands"
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103985
-base-commit: a6b361d6276b7c413ffea0a28a1a3259d2275e2e
+ pkgs/development/tools/misc/autogen/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/tools/misc/autogen/default.nix b/pkgs/development/tools/misc/autogen/default.nix
+index 87b8bde58add..e2732dd2aeab 100644
+--- a/pkgs/development/tools/misc/autogen/default.nix
++++ b/pkgs/development/tools/misc/autogen/default.nix
+@@ -32,6 +32,11 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "bin" "dev" "lib" "out" "man" "info" ];
+ 
++  # Setting the man page date to make the man output binary
++  # reproducible. If we do not set that env variable, we'll end up
++  # with the build datetime in the man output.
++  MAN_PAGE_DATE = "1970-01-01";
++
+   nativeBuildInputs = [
+     which pkgconfig perl autoreconfHook/*patches applied*/
+   ] ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
