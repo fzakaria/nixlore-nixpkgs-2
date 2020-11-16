@@ -1,17 +1,15 @@
-From: "iclanzan" <iclanzan@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME Session Crashes with Auto-Login
-Date: Mon, 16 Nov 2020 00:53:58 +0000
-Message-ID: <103746.c727673500@nixpkgs.nixlore.dev>
-In-Reply-To: <103746@nixpkgs.nixlore.dev>
-References: <103746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox: 82.0.2 -> 82.0.3, firefox-esr: 78.4.0esr -> 78.4.1esr
+Date: Mon, 16 Nov 2020 00:57:06 +0000
+Message-ID: <103901.merged.1605488226@nixpkgs.nixlore.dev>
+In-Reply-To: <103901@nixpkgs.nixlore.dev>
+References: <103901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103746#issuecomment-727673500
-X-GitHub-Login: iclanzan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103901
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unstable and not 20.09 right?
-
-Correct, I am on commit https://github.com/NixOS/nixpkgs/commit/a371c1071161104d329f6a85d922fd92b7cbab63. Gnome 3.36 which is on 20.09 works fine.
+Merged into master as 4dfa36fe6d14e534c4d5a319563e46ada64ab097.
