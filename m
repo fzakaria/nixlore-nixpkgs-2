@@ -1,40 +1,29 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "python3Packages.pytest-testmon: 1.0.2 -> 1.0.3"
-Date: Mon, 16 Nov 2020 09:22:31 +0000
-Message-ID: <103958.patch.1538cd4b2f03@nixpkgs.nixlore.dev>
-In-Reply-To: <103958@nixpkgs.nixlore.dev>
-References: <103958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pytest-testmon: skip broken tests
+Date: Mon, 16 Nov 2020 09:26:40 +0000
+Message-ID: <103786.c727853140@nixpkgs.nixlore.dev>
+In-Reply-To: <103786@nixpkgs.nixlore.dev>
+References: <103786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103958/commits/1538cd4b2f03e59e83d88e4a71e993782f0ecbb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103786#issuecomment-727853140
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0fc5e60fd2510bea25434eadf7e986208632c29c.
+> If they're using semantic versioning, there would be no change in the API
 
-For some reason the v1.0.3 PyPI tarball ships with tests that expect pytest-testmon master instead of the v1.0.3 code (tarpas/pytest-testmon#158), causing these tests to fail against 1.0.3 itself.
----
- pkgs/development/python-modules/pytest-testmon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Looks like they're not...
 
-diff --git a/pkgs/development/python-modules/pytest-testmon/default.nix b/pkgs/development/python-modules/pytest-testmon/default.nix
-index b86947f5f758..9d9add167829 100644
---- a/pkgs/development/python-modules/pytest-testmon/default.nix
-+++ b/pkgs/development/python-modules/pytest-testmon/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-testmon";
--  version = "1.0.3";
-+  version = "1.0.2";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "927a73dd510b90a2e4a48ea4d37e82c4490b56caa745663262024ea0cd278169";
-+    sha256 = "fdb016d953036051d1ef0e36569b7168cefa4914014789a65a4ffefc87f85ac5";
-   };
- 
-   propagatedBuildInputs = [ coverage ];
+> I would not feel comfortable installing a test suite for which its own tests are failing.
+
+I agree it's a pretty bad look
+
+> How would you know the library is functioning as expected and bugs were not introduced between 1.0.2 and 1.0.3?
+
+I manually inspected the test failures, and they are all failing because 1.0.3 does not contain the changes from the post-1.0.3 https://github.com/tarpas/pytest-testmon/commit/cfb7c2ded825c3d10843703023fdf02b7f8112cc commit, which seem backwards-compatible.
+
+> Wouldn't it be better to wait for this issue to be sorted upstream before we included this (broken?) version in the nixpkgs?
+
+That works for me as well, #103958
