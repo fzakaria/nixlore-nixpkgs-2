@@ -1,45 +1,35 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] android-file-transfer: 3.9 -> 4.0
-Date: Mon, 16 Nov 2020 07:05:44 +0000
-Message-ID: <103955.patch.1c682556bb1b@nixpkgs.nixlore.dev>
-In-Reply-To: <103955@nixpkgs.nixlore.dev>
-References: <103955@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_pdfpc:_4.4.0_=E2=86=92_4.4.1?=
+Date: Mon, 16 Nov 2020 07:49:46 +0000
+Message-ID: <103956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103955/commits/1c682556bb1b0178eeef12d84068be55d2f6feaa
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103956
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/android-file-transfer/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/filesystems/android-file-transfer/default.nix b/pkgs/tools/filesystems/android-file-transfer/default.nix
-index 48e964bf687d..cd6c4302188a 100644
---- a/pkgs/tools/filesystems/android-file-transfer/default.nix
-+++ b/pkgs/tools/filesystems/android-file-transfer/default.nix
-@@ -1,18 +1,18 @@
--{ stdenv, mkDerivation, fetchFromGitHub, cmake, fuse, readline, pkgconfig, qtbase }:
-+{ stdenv, mkDerivation, fetchFromGitHub, cmake, fuse, readline, pkgconfig, qtbase, qttools }:
- 
- mkDerivation rec {
-   pname = "android-file-transfer";
--  version = "3.9";
-+  version = "4.0";
- 
-   src = fetchFromGitHub {
-     owner = "whoozle";
-     repo = "android-file-transfer-linux";
-     rev = "v${version}";
--    sha256 = "1pwayyd5xrmngfrmv2vwr8ns2wi199xkxf7dks8fl9zmlpizg3c3";
-+    sha256 = "11d4n4ybmc25gz18nlps3v11m3y8dw5bcb817gkik5m4nvqnbcsf";
-   };
- 
-   nativeBuildInputs = [ cmake readline pkgconfig ];
--  buildInputs = [ fuse qtbase ];
-+  buildInputs = [ fuse qtbase qttools ];
- 
-   meta = with stdenv.lib; {
-     description = "Reliable MTP client with minimalistic UI";
+Bug fixes: https://github.com/pdfpc/pdfpc/blob/v4.4.1/CHANGELOG.txt
+
+cc maintainer @pSub 
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103956
+base-commit: 300846f3c982ffc3e54775fa99b4ec01d56adf65
