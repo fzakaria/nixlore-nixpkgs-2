@@ -1,15 +1,15 @@
-From: "tscholak" <tscholak@users.noreply.github.com>
+From: "zyansheep" <zyansheep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Mon, 16 Nov 2020 14:32:44 +0000
-Message-ID: <103462.c728099796@nixpkgs.nixlore.dev>
-In-Reply-To: <103462@nixpkgs.nixlore.dev>
-References: <103462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lunar-client: init at version 2.4.0
+Date: Mon, 16 Nov 2020 14:46:29 +0000
+Message-ID: <103229.c728108065@nixpkgs.nixlore.dev>
+In-Reply-To: <103229@nixpkgs.nixlore.dev>
+References: <103229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462#issuecomment-728099796
-X-GitHub-Login: tscholak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103229#issuecomment-728108065
+X-GitHub-Login: zyansheep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wonderful, thank you!
+What else needs to be done to get this merged?
