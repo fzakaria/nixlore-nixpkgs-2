@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rspamd: fix builds on non-x86_64-linux platforms
-Date: Mon, 16 Nov 2020 21:47:03 +0000
-Message-ID: <103973.merged.1605563223@nixpkgs.nixlore.dev>
-In-Reply-To: <103973@nixpkgs.nixlore.dev>
-References: <103973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libmtp, libgphoto2, gphoto2: Switch to Github, allow building from repo
+Date: Mon, 16 Nov 2020 21:47:16 +0000
+Message-ID: <104000.c728348666@nixpkgs.nixlore.dev>
+In-Reply-To: <104000@nixpkgs.nixlore.dev>
+References: <104000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103973
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104000#issuecomment-728348666
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 655d913b1a3f123e5ff4d3f8c55553f58083c277.
+cc @jcumming
