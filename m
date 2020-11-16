@@ -1,10 +1,12 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "python3Packages.pytest-testmon: 1.0.2 -> 1.0.3"
-Date: Mon, 16 Nov 2020 09:22:30 +0000
-Message-ID: <103958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "python3Packages.pytest-testmon: 1.0.2 -> 1.0.3"
+Date: Mon, 16 Nov 2020 09:22:31 +0000
+Message-ID: <103958.patch.1538cd4b2f03@nixpkgs.nixlore.dev>
+In-Reply-To: <103958@nixpkgs.nixlore.dev>
+References: <103958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103958/commits/1538cd4b2f03e59e83d88e4a71e993782f0ecbb2
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,25 +15,26 @@ Content-Transfer-Encoding: 8bit
 This reverts commit 0fc5e60fd2510bea25434eadf7e986208632c29c.
 
 For some reason the v1.0.3 PyPI tarball ships with tests that expect pytest-testmon master instead of the v1.0.3 code (tarpas/pytest-testmon#158), causing these tests to fail against 1.0.3 itself.
-
-Alternative to #103786
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103958
-base-commit: 5bafec36ef084a8f7437a2da35768ca38b4c2bfb
+ pkgs/development/python-modules/pytest-testmon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-testmon/default.nix b/pkgs/development/python-modules/pytest-testmon/default.nix
+index b86947f5f758..9d9add167829 100644
+--- a/pkgs/development/python-modules/pytest-testmon/default.nix
++++ b/pkgs/development/python-modules/pytest-testmon/default.nix
+@@ -8,12 +8,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest-testmon";
+-  version = "1.0.3";
++  version = "1.0.2";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "927a73dd510b90a2e4a48ea4d37e82c4490b56caa745663262024ea0cd278169";
++    sha256 = "fdb016d953036051d1ef0e36569b7168cefa4914014789a65a4ffefc87f85ac5";
+   };
+ 
+   propagatedBuildInputs = [ coverage ];
