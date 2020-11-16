@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kernel config: explicitly enable CONFIG_IPV6
-Date: Mon, 16 Nov 2020 12:17:25 +0000
-Message-ID: <103966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kernel config: explicitly enable CONFIG_IPV6
+Date: Mon, 16 Nov 2020 12:17:26 +0000
+Message-ID: <103966.patch.13be37662d7e@nixpkgs.nixlore.dev>
+In-Reply-To: <103966@nixpkgs.nixlore.dev>
+References: <103966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103966/commits/13be37662d7e05c2e950ff849cb3745f14632925
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,30 +29,32 @@ space savings are negligible.
 People wanting to disable IPv6 still get the appropriate sysctls and
 options set (while having the kernel code loaded), nothing is really
 changing here.
-
-###### Motivation for this change
-```
-ip route add 1.2.3.4/32 via inet6 fe80::1 dev eth0
-```
-fails with the message "Error: IPv6 support not enabled in kernel." if
-CONFIG_IPV6 is `m`.
-
-###### Things done
-
-I poked one of the existing networking tests, and tried to program the route manually.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103966
-base-commit: ba889c781d5791c60406117e33d07047f634372f
+ nixos/modules/tasks/network-interfaces.nix      | 1 -
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 +
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index e5bd57753683..53c54c2e3980 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -1062,7 +1062,6 @@ in
+       ];
+ 
+     boot.kernelModules = [ ]
+-      ++ optional cfg.enableIPv6 "ipv6"
+       ++ optional hasVirtuals "tun"
+       ++ optional hasSits "sit"
+       ++ optional hasBonds "bonding";
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 8bd5d0212044..94558b890de1 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -132,6 +132,7 @@ let
+       IP_MROUTE_MULTIPLE_TABLES   = yes;
+       IP_MULTICAST                = yes;
+       IP_MULTIPLE_TABLES          = yes;
++      IPV6                        = yes;
+       IPV6_ROUTER_PREF            = yes;
+       IPV6_ROUTE_INFO             = yes;
+       IPV6_OPTIMISTIC_DAD         = yes;
