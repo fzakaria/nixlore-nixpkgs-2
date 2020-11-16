@@ -1,16 +1,17 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "bennyandresen" <bennyandresen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: move exec.jar to libexec
-Date: Mon, 16 Nov 2020 18:45:38 +0000
-Message-ID: <103982.c728252716@nixpkgs.nixlore.dev>
-In-Reply-To: <103982@nixpkgs.nixlore.dev>
-References: <103982@nixpkgs.nixlore.dev>
+Subject: Re: Clojure install possibly incorrect placement of exec.jar
+Date: Mon, 16 Nov 2020 18:46:51 +0000
+Message-ID: <103972.c728253348@nixpkgs.nixlore.dev>
+In-Reply-To: <103972@nixpkgs.nixlore.dev>
+References: <103972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103982#issuecomment-728252716
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103972#issuecomment-728253348
+X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Seems like exec.jar (or clj_exec.jar as it was previously named) was never in the right location.
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Thanks for the spot and the fix!
