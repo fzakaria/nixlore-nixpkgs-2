@@ -1,35 +1,48 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lz4: 1.9.2 -> 1.9.3
-Date: Mon, 16 Nov 2020 19:00:04 +0000
-Message-ID: <103984.patch.f909429a9a2a@nixpkgs.nixlore.dev>
-In-Reply-To: <103984@nixpkgs.nixlore.dev>
-References: <103984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] autogen: make man output reproducible
+Date: Mon, 16 Nov 2020 19:17:03 +0000
+Message-ID: <103985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103984/commits/f909429a9a2ad46f0fdf3007edb1cc7391bbea8c
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103985
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/compression/lz4/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+```
+The man page output embeds the build datetime, injecting some
+indeterminism to this otherwise binary reproducible build.
 
-diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
-index 6bc365b8e1e1..0124a0b3d63b 100644
---- a/pkgs/tools/compression/lz4/default.nix
-+++ b/pkgs/tools/compression/lz4/default.nix
-@@ -4,10 +4,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lz4";
--  version = "1.9.2";
-+  version = "1.9.3";
- 
-   src = fetchFromGitHub {
--    sha256 = "0lpaypmk70ag2ks3kf2dl4ac3ba40n5kc1ainkp9wfjawz76mh61";
-+    sha256 = "1w02kazh1fps3sji2sn89fz862j1199c5ajrqcgl1bnlxj09kcbz";
-     rev = "v${version}";
-     repo = pname;
-     owner = pname;
+Hardcoding this datetime to timestamp 0 via the MAN_PAGE_DATE env variable.
+
+----
+
+Before:
+
+cat columns.1 | grep "User Commands"
+.TH columns 1 "16 Nov 2020" "GNU AutoGen (1.2)" "User Commands"
+
+After:
+
+cat columns.1 | grep "User Commands"
+.TH columns 1 "1970-01-01" "GNU AutoGen (1.2)" "User Commands"
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103985
+base-commit: a6b361d6276b7c413ffea0a28a1a3259d2275e2e
