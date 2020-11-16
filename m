@@ -1,20 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update unstable version naming conventions
-Date: Mon, 16 Nov 2020 00:30:49 +0000
-Message-ID: <100833.c727666855@nixpkgs.nixlore.dev>
-In-Reply-To: <100833@nixpkgs.nixlore.dev>
-References: <100833@nixpkgs.nixlore.dev>
+Subject: Re: environment.memoryAllocator may cause crashes
+Date: Mon, 16 Nov 2020 03:35:27 +0000
+Message-ID: <100799.c727714961@nixpkgs.nixlore.dev>
+In-Reply-To: <100799@nixpkgs.nixlore.dev>
+References: <100799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100833#issuecomment-727666855
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100799#issuecomment-727714961
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that while the official status quo is to suffix `pname`, the reality is somewhat different:
-* `pname = "<name>-unstable"`: 121 matches
-* `version = "unstable-YYYY-MM-DD"`: 346 matches
-* `version = "YYYY-MM-DD-unstable"`: 3 matches
-
-We may want to write a script to automatically convert unstable version prefixes to suffixes. This would help people use the right format with looking at other packages for examples.
+Just to let you know that `environment.memoryAllocator.provider = "scudo"` is known to completely break NixOS when the `glibc` version is bumped, due to `/etc/ld-nix.so.preload`, as discussed in this old PR of mine trying to mitigate this problem: https://github.com/NixOS/nixpkgs/pull/96289
