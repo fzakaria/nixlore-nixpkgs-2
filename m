@@ -1,17 +1,19 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "nixinator" <nixinator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Paperwork 2.0
-Date: Sun, 15 Nov 2020 15:07:52 +0000
-Message-ID: <102235.r530807188@nixpkgs.nixlore.dev>
-In-Reply-To: <102235@nixpkgs.nixlore.dev>
-References: <102235@nixpkgs.nixlore.dev>
+Subject: Re: GNS3 needs to setcap on ubridge
+Date: Mon, 16 Nov 2020 02:53:02 +0000
+Message-ID: <102536.c727702351@nixpkgs.nixlore.dev>
+In-Reply-To: <102536@nixpkgs.nixlore.dev>
+References: <102536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102235#pullrequestreview-530807188
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102536#issuecomment-727702351
+X-GitHub-Login: nixinator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+security.wrappers seems to be able to provide this functionality.
 
-Reviewed-by: aszlig <aszlig@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/blob/nixos-20.09/nixos/modules/security/wrappers/default.nix
+
+just got work out how to intergrate this with a running system?
