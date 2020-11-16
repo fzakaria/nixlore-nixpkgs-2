@@ -1,54 +1,42 @@
-From: "Enteee" <Enteee@users.noreply.github.com>
+From: "bennyandresen" <bennyandresen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: spice-client-glib-usb-helper: Error setting facl: Operation not permitted
-Date: Mon, 16 Nov 2020 18:45:28 +0000
-Message-ID: <103981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clojure: move exec.jar to libexec
+Date: Mon, 16 Nov 2020 18:45:36 +0000
+Message-ID: <103982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103981
-X-GitHub-Login: Enteee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103982
+X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-After merging: https://github.com/NixOS/nixpkgs/pull/97826 spice usb redirection in virt-viewer still yields: `spice-client-glib-usb-helper: Error setting facl: Operation not permitted`
+###### Motivation for this change
+this change fixes #103972
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. set: `virtualisation.spiceUSBRedirection.enable = true`
-2. Start virt-viewer from command line and attach to vm
-3. Redirect a usb device to vm
+I've also tested the current 20.09 version of clj-new and it fails for a different reason, so this commit should only be an improvement.
 
-**Expected behavior**
-USB device should be redirected to VM.
+Whoever merges this, could you please also backport it to 20.09?
 
-**Additional context**
-According to the documentation [here](https://github.com/NixOS/nixpkgs/blob/002a5f9de16130ac9f8e474de75d9b5eca7bf4bd/nixos/modules/virtualisation/spice-usb-redirection.nix#L7), `spice-client-glib-usb-acl-helper` should be installed with setuid permissions. But on my system it is not. `sudo chmod u+s $(which spice-client-glib-usb-acl-helper)` is a workaround for the issue.
+###### Things done
 
-Do we maybe need a `setuid = true;` around [here](https://github.com/NixOS/nixpkgs/blob/002a5f9de16130ac9f8e474de75d9b5eca7bf4bd/nixos/modules/virtualisation/spice-usb-redirection.nix#L19) ?
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Notify maintainers**
-* @lheckemann 
+/marvin opt-in
+/status needs_reviewer
 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.77, NixOS, 21.03pre252083.2deeb58f494 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.8`
- - channels(root): `"home-manager, nixos-21.03pre252083.2deeb58f494, nixos-hardware"`
- - channels(ente): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-  - virtualisation.spiceUSBRedirection
-```
+cc:
+@will08rien
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/103981
+GitHub: https://github.com/NixOS/nixpkgs/pull/103982
+base-commit: 4180533bbfaee6e802c35fe34cf7803acf8beae3
