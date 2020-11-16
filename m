@@ -1,19 +1,23 @@
 From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vulkan-tools-lunarg: init at 1.2.141.0
-Date: Mon, 16 Nov 2020 19:57:35 +0000
-Message-ID: <103957.r531658816@nixpkgs.nixlore.dev>
-In-Reply-To: <103957@nixpkgs.nixlore.dev>
-References: <103957@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2020 19:58:19 +0000
+Message-ID: <103957.rc524535851@nixpkgs.nixlore.dev>
+In-Reply-To: <103957.rc524431993@nixpkgs.nixlore.dev>
+References: <103957@nixpkgs.nixlore.dev> <103957.rc524431993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103957#pullrequestreview-531658816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103957#discussion_r524535851
 X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/graphics/vulkan-tools/default.nix b/pkgs/tools/graphics/vulkan-tools/default.nix
+> @@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+>    ];
+>  
+>    meta = with stdenv.lib; {
+> -    description = "LunarG Vulkan loader";
+> +    description = "Khronos Vulkan Tools";
 
-Good stuff! Kinda confusing naming, but I guess that's upstream's fault. I wouldn't mind having a description field that disambiguates them with a little more detail.
-
-Reviewed-by: Ralith <Ralith@users.noreply.github.com>
+Probably because that would make confusion between the two worse.
