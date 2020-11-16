@@ -1,23 +1,19 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: 2.09 -> 2.10
-Date: Mon, 16 Nov 2020 09:49:38 +0000
-Message-ID: <103921.r531162058@nixpkgs.nixlore.dev>
-In-Reply-To: <103921@nixpkgs.nixlore.dev>
-References: <103921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages: add new 'seccomp' library
+Date: Mon, 16 Nov 2020 09:50:42 +0000
+Message-ID: <103952.rc524046234@nixpkgs.nixlore.dev>
+In-Reply-To: <103952@nixpkgs.nixlore.dev>
+References: <103952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103921#pullrequestreview-531162058
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103952#discussion_r524046234
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libseccomp/python.nix b/pkgs/development/libraries/libseccomp/python.nix
+> @@ -0,0 +1,29 @@
+> +{ buildPythonPackage, pythonPackages, lib
 
-> 0 of 0 passed binary check by having a zero exit code.
->
-> 0 of 0 passed binary check by having the new version present in output.
-
-`weed version` returns a 0 exit code and its output contains the version number - is it possible to configure nixpkgs-update to pick that up or would that require changes?
-
-Reviewed-by: raboof <raboof@users.noreply.github.com>
+please move this file to `pkgs/development/python-modules/seccomp/default.nix`
