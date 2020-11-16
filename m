@@ -1,17 +1,15 @@
-From: "bennyandresen" <bennyandresen@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clojure install possibly incorrect placement of exec.jar
-Date: Mon, 16 Nov 2020 18:46:51 +0000
-Message-ID: <103972.c728253348@nixpkgs.nixlore.dev>
-In-Reply-To: <103972@nixpkgs.nixlore.dev>
-References: <103972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wrapProgram for phpdbg in pkgs.php*
+Date: Mon, 16 Nov 2020 18:47:06 +0000
+Message-ID: <103976.merged.1605552426@nixpkgs.nixlore.dev>
+In-Reply-To: <103976@nixpkgs.nixlore.dev>
+References: <103976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103972#issuecomment-728253348
-X-GitHub-Login: bennyandresen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103976
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like exec.jar (or clj_exec.jar as it was previously named) was never in the right location.
-
-Thanks for the spot and the fix!
+Merged into master as a6b361d6276b7c413ffea0a28a1a3259d2275e2e.
