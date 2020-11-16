@@ -1,20 +1,24 @@
-From: "quidome" <quidome@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slack crashes intermittently
-Date: Mon, 16 Nov 2020 16:43:34 +0000
-Message-ID: <98245.c728181556@nixpkgs.nixlore.dev>
-In-Reply-To: <98245@nixpkgs.nixlore.dev>
-References: <98245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinxcontrib-autoapi: init at version 1.5.1
+Date: Mon, 16 Nov 2020 17:52:14 +0000
+Message-ID: <98202.r531565223@nixpkgs.nixlore.dev>
+In-Reply-To: <98202@nixpkgs.nixlore.dev>
+References: <98202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98245#issuecomment-728181556
-X-GitHub-Login: quidome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98202#pullrequestreview-531565223
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I experience similar crashes in both element and rambox. These are electron apps and they both crash on libgtk:
+Approved.
 
-```
-segfault at 18 ip 00007f8256af5460 sp 00007fffdef349e8 error 4 in libgtk-3.so.0.2404.17[7f82568f1000+35b000]
-segfault at 18 ip 00007f5ce0a68460 sp 00007ffc3d391cf8 error 4 in libgtk-3.so.0.2404.17[7f5ce0864000+35b000]
-```
+LGTM
+
+Result of nixpkgs-review pr 98202 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python37Packages.sphinxcontrib-autoapi
+- python38Packages.sphinxcontrib-autoapi
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
