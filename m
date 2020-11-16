@@ -1,38 +1,42 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] convos: 4.40 -> 5.00
-Date: Mon, 16 Nov 2020 04:32:02 +0000
-Message-ID: <103950.patch.b2a5ce6a9004@nixpkgs.nixlore.dev>
-In-Reply-To: <103950@nixpkgs.nixlore.dev>
-References: <103950@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firefox-beta-bin: 81.0b4 -> 84.0b4, firefox-devedition-bin: 80.0b8 -> 84.0b4
+Date: Mon, 16 Nov 2020 04:51:12 +0000
+Message-ID: <103951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103950/commits/b2a5ce6a90045c24c1e56f4630fc74897fc22271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103951
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/irc/convos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/irc/convos/default.nix b/pkgs/applications/networking/irc/convos/default.nix
-index 9487780634da..551953d43375 100644
---- a/pkgs/applications/networking/irc/convos/default.nix
-+++ b/pkgs/applications/networking/irc/convos/default.nix
-@@ -6,13 +6,13 @@ with stdenv.lib;
- 
- perlPackages.buildPerlPackage rec {
-   pname = "convos";
--  version = "4.40";
-+  version = "5.00";
- 
-   src = fetchFromGitHub {
-     owner = "Nordaaker";
-     repo = pname;
-     rev = version;
--    sha256 = "0yyykr86d494xq1ga5ncr6jmdf0ny1r4gm0wzwn49bxn2x1l0xck";
-+    sha256 = "0mdbh9q1vclwgnjwvb3z637s7v804h65zxazbhmd7qi3zislnhg1";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ]
+https://www.mozilla.org/en-US/firefox/84.0beta/releasenotes/
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- firefox-beta-bin
+- firefox-beta-bin-unwrapped
+- firefox-devedition-bin
+- firefox-devedition-bin-unwrapped
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103951
+base-commit: 15a07be25037d7d13ad561fd4b0339850c4d120b
