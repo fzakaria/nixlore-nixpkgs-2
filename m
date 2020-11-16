@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xdg-desktop-portal 1.8.0 crashing (under Sway?)
-Date: Sun, 15 Nov 2020 22:51:50 +0000
-Message-ID: <101297.c727651388@nixpkgs.nixlore.dev>
-In-Reply-To: <101297@nixpkgs.nixlore.dev>
-References: <101297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc9: add patches required for target musl
+Date: Mon, 16 Nov 2020 01:26:07 +0000
+Message-ID: <101189.c727680470@nixpkgs.nixlore.dev>
+In-Reply-To: <101189@nixpkgs.nixlore.dev>
+References: <101189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101297#issuecomment-727651388
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101189#issuecomment-727680470
+X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe related: https://github.com/emersion/xdg-desktop-portal-wlr/issues/68
+@dtzWill Anything remaining that I should take care of?
