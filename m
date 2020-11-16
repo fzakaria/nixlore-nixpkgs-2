@@ -1,21 +1,27 @@
 From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [20.09] haskellPackages.taffybar: overrides to fix build
-Date: Mon, 16 Nov 2020 05:27:09 +0000
-Message-ID: <103898.rc523906300@nixpkgs.nixlore.dev>
-In-Reply-To: <103898.rc523889682@nixpkgs.nixlore.dev>
-References: <103898@nixpkgs.nixlore.dev> <103898.rc523889682@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2020 05:29:40 +0000
+Message-ID: <103898.rc523906832@nixpkgs.nixlore.dev>
+In-Reply-To: <103898.rc523757499@nixpkgs.nixlore.dev>
+References: <103898@nixpkgs.nixlore.dev> <103898.rc523757499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103898#discussion_r523906300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103898#discussion_r523906832
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -100362,7 +100362,6 @@ self: {
->         description = "GI friendly Binding to the Cairo library";
->         license = stdenv.lib.licenses.lgpl21;
->         hydraPlatforms = stdenv.lib.platforms.none;
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1470,6 +1470,45 @@ self: super: {
+> [...]
+> +    # Fix for BoxedObject Change in haskell-gi 0.24
+> +    # https://github.com/taffybar/gi-cairo-render/pull/1
+> +    src = pkgs.fetchFromGitHub {
+> +      owner = "thestr4ng3r";
+> +      repo = "gi-cairo-render";
+> +      rev = "8727c43cdf91aeedffc9cb4c5575f56660a86399";
+> +      sha256 = "16kqh2ck0dad1l4m6q9xs5jqj9q0vgpqrzb2dc90jk8xwslmmhxd";
+> +    };
 
-OK done.
+To be honest, I don't quite understand either. There are multiple PRs and forks of this package. But it turns out there is a new hackage version which will work, so I have used that.
