@@ -1,39 +1,24 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xmlschema: 1.2.5 -> 1.3.1
-Date: Mon, 16 Nov 2020 01:38:49 +0000
-Message-ID: <103943.patch.5f9fd9ef7cdf@nixpkgs.nixlore.dev>
-In-Reply-To: <103943@nixpkgs.nixlore.dev>
-References: <103943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] haskellPackages.taffybar: overrides to fix build
+Date: Mon, 16 Nov 2020 02:22:39 +0000
+Message-ID: <103898.rc523862600@nixpkgs.nixlore.dev>
+In-Reply-To: <103898.rc523757359@nixpkgs.nixlore.dev>
+References: <103898@nixpkgs.nixlore.dev> <103898.rc523757359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103943/commits/5f9fd9ef7cdfc42c74e8ac8effddf94d776f3aa1
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103898#discussion_r523862600
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xmlschema/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1470,6 +1470,45 @@ self: super: {
+>    pandoc-types = self.pandoc-types_1_21;
+>    rfc5051 = self.rfc5051_0_2;
+>  
+> +  # 2020-11-15: Taffybar and gi-* dependencies need these overrides to
+> +  # be compatible with haskell-gi-base 0.24.
+> +  taffybar = markUnbroken (appendPatch super.taffybar (pkgs.fetchpatch {
 
-diff --git a/pkgs/development/python-modules/xmlschema/default.nix b/pkgs/development/python-modules/xmlschema/default.nix
-index d06bbd409b5c..55b45fb51714 100644
---- a/pkgs/development/python-modules/xmlschema/default.nix
-+++ b/pkgs/development/python-modules/xmlschema/default.nix
-@@ -5,14 +5,14 @@
- }:
- 
- buildPythonPackage rec {
--  version = "1.2.5";
-+  version = "1.3.1";
-   pname = "xmlschema";
- 
-   src = fetchFromGitHub {
-     owner = "sissaschool";
-     repo = "xmlschema";
-     rev = "v${version}";
--    sha256 = "0rsa75x86gdjalvy4riq7613szb616hff80crx006chyppzdkxmq";
-+    sha256 = "08p6fm15600h40r5h7f3gfv34cys481f89pf57dv3y8gf6y2if56";
-   };
- 
-   propagatedBuildInputs = [ elementpath ];
+OK great - makes sense - done.
