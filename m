@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah: 1.17.0 -> 1.18.0
-Date: Mon, 16 Nov 2020 21:22:05 +0000
-Message-ID: <103977.merged.1605561725@nixpkgs.nixlore.dev>
-In-Reply-To: <103977@nixpkgs.nixlore.dev>
-References: <103977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.5.2 -> 1.5.3
+Date: Mon, 16 Nov 2020 21:22:17 +0000
+Message-ID: <103995.c728336894@nixpkgs.nixlore.dev>
+In-Reply-To: <103995@nixpkgs.nixlore.dev>
+References: <103995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103977
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103995#issuecomment-728336894
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 204f52ce65513c0448a283959902fb166adc39f5.
+Result of `nixpkgs-review pr 103995` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- deno
