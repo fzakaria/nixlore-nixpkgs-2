@@ -1,33 +1,63 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: cleanup eval-config
-Date: Mon, 16 Nov 2020 20:57:19 +0000
-Message-ID: <103994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: cleanup eval-config
+Date: Mon, 16 Nov 2020 20:57:20 +0000
+Message-ID: <103994.patch.c88b1b755fe6@nixpkgs.nixlore.dev>
+In-Reply-To: <103994@nixpkgs.nixlore.dev>
+References: <103994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103994/commits/c88b1b755fe6441c98b281611b84e1d8cac284b4
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Remove the double let binding, format a little bit.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103994
-base-commit: dd9d37aac56eb1fe6db10bee57ba7372da540ce2
+ nixos/lib/eval-config.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/lib/eval-config.nix b/nixos/lib/eval-config.nix
+index 15429a7160c5..765c0bed0490 100644
+--- a/nixos/lib/eval-config.nix
++++ b/nixos/lib/eval-config.nix
+@@ -27,11 +27,10 @@
+ , extraModules ? let e = builtins.getEnv "NIXOS_EXTRA_MODULE_PATH";
+                  in if e == "" then [] else [(import e)]
+ }:
+-
+-let extraArgs_ = extraArgs; pkgs_ = pkgs;
+-in
+-
+ let
++  extraArgs_ = extraArgs;
++  pkgs_ = pkgs;
++
+   pkgsModule = rec {
+     _file = ./eval-config.nix;
+     key = _file;
+@@ -51,17 +50,18 @@ let
+     };
+   };
+ 
+-in rec {
+-
+-  # Merge the option definitions in all modules, forming the full
+-  # system configuration.
+-  inherit (lib.evalModules {
++  evalResult = lib.evalModules {
+     inherit prefix check;
+     modules = baseModules ++ extraModules ++ [ pkgsModule ] ++ modules;
+     args = extraArgs;
+     specialArgs =
+       { modulesPath = builtins.toString ../modules; } // specialArgs;
+-  }) config options _module;
++  };
++in
++rec {
++  # Merge the option definitions in all modules, forming the full
++  # system configuration.
++  inherit (evalResult) config options _module;
+ 
+   # These are the extra arguments passed to every module.  In
+   # particular, Nixpkgs is passed through the "pkgs" argument.
