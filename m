@@ -1,23 +1,27 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rspamd: fix builds on non-x86_64-linux platforms
-Date: Mon, 16 Nov 2020 23:02:37 +0000
-Message-ID: <103973.c728382264@nixpkgs.nixlore.dev>
-In-Reply-To: <103973@nixpkgs.nixlore.dev>
-References: <103973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cura: 4.7.1 -> 4.8.0
+Date: Mon, 16 Nov 2020 23:04:23 +0000
+Message-ID: <103941.rc524717951@nixpkgs.nixlore.dev>
+In-Reply-To: <103941.rc524682850@nixpkgs.nixlore.dev>
+References: <103941@nixpkgs.nixlore.dev> <103941.rc524682850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103973#issuecomment-728382264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103941#discussion_r524717951
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it doesn't have any support for that right now
+> diff --git a/pkgs/applications/misc/cura/default.nix b/pkgs/applications/misc/cura/default.nix
+> @@ -1,26 +1,27 @@
+> [...]
+> +    rev = "4.8";
+> +    sha256 = "060fqzspipm93ks0inrj7yrj5wmvkdfv8xaxrv22590yb9f95s9m";
+>    };
+>  
+>    materials = fetchFromGitHub {
+>      owner = "Ultimaker";
+>      repo = "fdm_materials";
+> -    rev = version;
 
-@timokau @kisik21 My request isn't to allow the bot to auto-merge (that'd be nice for another day), but to address the fact that the [usage](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md) doesn't describe what to do. It says:
-
-> if the PR has been reviewed and the reviewer would merge this PR if they could, but does not have the permission to do so
-
-so the first thing any commiter is thinking is _"'does not have the permission to do so'_ doesn't apply to me, so what do I do now, well the document doesn't say, so I guess ... nothing?"
-
-If "nothing" is the right answer, it'd still be nice to write that into the doc.
+Ah OK, then please add a comment in the file(s) that says that, so that people who change in the future get it and it doesn't cargo-cult.
