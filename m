@@ -1,19 +1,35 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rspamd: fix builds on non-x86_64-linux platforms
-Date: Mon, 16 Nov 2020 21:33:29 +0000
-Message-ID: <103973.c728342125@nixpkgs.nixlore.dev>
-In-Reply-To: <103973@nixpkgs.nixlore.dev>
-References: <103973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] polkit: 0.116 -> 0.118
+Date: Mon, 16 Nov 2020 21:34:31 +0000
+Message-ID: <103998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103973#issuecomment-728342125
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103998
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kisik21 no, I consider that out of scope. Its not necessary for marvin's core functionality ("Making sure your PR gets a review and your reviews don't get lost.") and I don't want to have that kind of responsibility.
+###### Motivation for this change
 
-A merge bot has been / is discussed a lot though, for example [this](https://discourse.nixos.org/t/steam-engine-bors-for-merge-train/9676) might interest you.
+This version of polkit uses a newer version of mozjs, so this removes a
+transitive python2 dependency from the nixos-minimal test set used for
+https://r13y.com
 
-@nh2 it doesn't have any support for that right now. I could imagine a simply reminder functionality at some point in the future. I have thought about some ofBorg integration anyway (it could ask the PR author to fix ofBorg errors before requesting a reviewer). Reminders are pretty far down the backlog for now though.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103998
+base-commit: 0ce17eace8b8dabe8d0a6a4cb1da03303a5e2ad6
