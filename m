@@ -1,20 +1,15 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "jasoncarr0" <jasoncarr0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: After upgrading to NixOS 20.09, some applications do not start when using linuxPackages_hardened, complaining about chrome-sandbox
-Date: Sat, 14 Nov 2020 22:30:35 +0000
-Message-ID: <97682.c727274283@nixpkgs.nixlore.dev>
-In-Reply-To: <97682@nixpkgs.nixlore.dev>
-References: <97682@nixpkgs.nixlore.dev>
+Subject: Re: gpg path of pinentry listed by nixos is not installed ...
+Date: Mon, 16 Nov 2020 07:22:56 +0000
+Message-ID: <97861.c727788880@nixpkgs.nixlore.dev>
+In-Reply-To: <97861@nixpkgs.nixlore.dev>
+References: <97861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97682#issuecomment-727274283
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97861#issuecomment-727788880
+X-GitHub-Login: jasoncarr0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabianhjr wrote—
-> Hi @8573, wouldn't it be better to use the [security.allowUserNamespaces](https://nixos.org/manual/nixos/stable/options.html#opt-security.allowUserNamespaces) option rather than `boot.kernel.sysctl."kernel.unprivileged_userns_clone" = 1;` ?
-> 
-> Edit: Nvm, has no effect on this issue.
-
-If one chooses to use the unprivileged user namespace sandbox rather than `security.wrappers`, it is necessary to use both of the NixOS options that you cite: the first enables user namespaces in general; the second allows *unprivileged* users to use user namespaces.
+I am getting gnupg from a nix-shell and ran into this. It previously worked fine but now gives me this error. I don't have any configuration in my nixos config for it
