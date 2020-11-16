@@ -1,33 +1,80 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nano: Update script, test
-Date: Mon, 16 Nov 2020 19:41:16 +0000
-Message-ID: <103988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nano: Add update script
+Date: Mon, 16 Nov 2020 19:41:17 +0000
+Message-ID: <103988.patch.701df1a3dc5b@nixpkgs.nixlore.dev>
+In-Reply-To: <103988@nixpkgs.nixlore.dev>
+References: <103988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103988/commits/701df1a3dc5b2a60ab348a3c06600250d0382457
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- Add update script
-- Add test
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103988
-base-commit: a6b361d6276b7c413ffea0a28a1a3259d2275e2e
+ pkgs/applications/editors/nano/default.nix | 43 +++++++++++++++++-----
+ 1 file changed, 33 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/editors/nano/default.nix b/pkgs/applications/editors/nano/default.nix
+index 6909af712fa0..63b849f06f99 100644
+--- a/pkgs/applications/editors/nano/default.nix
++++ b/pkgs/applications/editors/nano/default.nix
+@@ -1,10 +1,6 @@
+-{ stdenv, fetchurl, fetchFromGitHub
+-, ncurses
+-, texinfo
+-, gettext ? null
+-, enableNls ? true
+-, enableTiny ? false
+-}:
++{ stdenv, fetchurl, fetchFromGitHub, ncurses, texinfo, writeScript
++, common-updater-scripts, git, nix, nixfmt, coreutils, gnused, gettext ? null
++, enableNls ? true, enableTiny ? false }:
+ 
+ assert enableNls -> (gettext != null);
+ 
+@@ -44,13 +40,40 @@ in stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  passthru = {
++    updateScript = writeScript "update.sh" ''
++      #!${stdenv.shell}
++      set -o errexit
++      PATH=${
++        stdenv.lib.makeBinPath [
++          common-updater-scripts
++          git
++          nixfmt
++          nix
++          coreutils
++          gnused
++        ]
++      }
++
++      oldVersion="$(nix-instantiate --eval -E "with import ./. {}; lib.getVersion ${pname}" | tr -d '"')"
++      latestTag="$(git -c 'versionsort.suffix=-' ls-remote --exit-code --refs --sort='version:refname' --tags git://git.savannah.gnu.org/nano.git '*' | tail --lines=1 | cut --delimiter='/' --fields=3 | sed 's|^v||g')"
++
++      if [ ! "$oldVersion" = "$latestTag" ]; then
++        update-source-version ${pname} "$latestTag" --version-key=version --print-changes
++        nixpkgs="$(git rev-parse --show-toplevel)"
++        default_nix="$nixpkgs/pkgs/applications/editors/nano/default.nix"
++        nixfmt "$default_nix"
++      else
++        echo "${pname} is already up-to-date"
++      fi
++    '';
++  };
++
+   meta = {
+     homepage = "https://www.nano-editor.org/";
+     description = "A small, user-friendly console text editor";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [
+-      joachifm
+-    ];
++    maintainers = with maintainers; [ joachifm ];
+     platforms = platforms.all;
+   };
+ }
