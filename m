@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] Merge staging-next into staging
-Date: Mon, 16 Nov 2020 20:36:46 +0000
-Message-ID: <103993.patch.5863e720378c@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] Merge staging-next into staging
+Date: Mon, 16 Nov 2020 20:36:47 +0000
+Message-ID: <103993.patch.b9b22451f022@nixpkgs.nixlore.dev>
 In-Reply-To: <103993@nixpkgs.nixlore.dev>
 References: <103993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103993/commits/5863e720378c22ad4f69b56cbfb610873b4df68d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103993/commits/b9b22451f022a445c4176af19a29f830025dc62a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5863e720378c22ad4f69b56cbfb610873b4df68d is a merge and has no patch of its own.]
+[nixlore: commit b9b22451f022a445c4176af19a29f830025dc62a is a merge and has no patch of its own.]
