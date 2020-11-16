@@ -1,32 +1,22 @@
 From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] netdata: facilitate building netdata with cloud support
-Date: Mon, 16 Nov 2020 14:52:15 +0000
-Message-ID: <92782.rc524325487@nixpkgs.nixlore.dev>
-In-Reply-To: <92782.patch.edc637fc444e@nixpkgs.nixlore.dev>
-References: <92782@nixpkgs.nixlore.dev> <92782.patch.edc637fc444e@nixpkgs.nixlore.dev>
+Date: Mon, 16 Nov 2020 15:01:34 +0000
+Message-ID: <92782.r531391545@nixpkgs.nixlore.dev>
+In-Reply-To: <92782@nixpkgs.nixlore.dev>
+References: <92782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92782#discussion_r524325487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92782#pullrequestreview-531391545
 X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-> @@ -57,18 +60,22 @@ in stdenv.mkDerivation rec {
->      ''}
->    '';
->  
-> -  preConfigure = optionalString (!stdenv.isDarwin) ''
-> +  preConfigure = optionalString withCloud ''
-> +    mkdir -p externaldeps
-> +    cp -r "${mosquitto}/lib" externaldeps/mosquitto;
-> +    cp -r "${libwebsockets_3_2}/lib" externaldeps/libwebsockets;
+Changes requested.
 
-The build process also wants `libwebsockets`' include files. I'd do something like this:
+When testing this with Netdata 1.25.0 (basically applying your changes on top of `nixos-20.09`), it fails with
 ```
-mkdir -p externaldeps/libwebsockets
-cp -r ${libwebsockets_3_2}/lib/* externaldeps/libwebsockets/
-cp -r ${libwebsockets_3_2}/include externaldeps/libwebsockets/include
+/nix/store/hiwz81i1g3fn3p0acjs042a4h5fri6dh-binutils-2.31.1/bin/ld: externaldeps/libwebsockets/libwebsockets.a(unix-plugins.c.o): undefined reference to symbol 'dlclose@@GLIBC_2.2.5'
+  /nix/store/hiwz81i1g3fn3p0acjs042a4h5fri6dh-binutils-2.31.1/bin/ld: /nix/store/bdf8iipzya03h2amgfncqpclf6bmy3a1-glibc-2.32/lib/libdl.so.2: error adding symbols: DSO missing from command line
 ```
-Although, as https://github.com/netdata/netdata/pull/9984 has been merged. it might be worth waiting for it, instead of hacking this.
+However, it works fine when building from this commit https://github.com/netdata/netdata/commit/593e1b6dbc6c979955e503d431d32c0dce1a2e09 and not using the bundled `libwebsockets`. I think we can wait for the next Netdata release to be able to use this.
