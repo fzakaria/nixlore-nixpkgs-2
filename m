@@ -1,27 +1,33 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] haskellPackages.taffybar: overrides to fix build
-Date: Mon, 16 Nov 2020 04:22:48 +0000
-Message-ID: <103898.rc523892547@nixpkgs.nixlore.dev>
-In-Reply-To: <103898.rc523757499@nixpkgs.nixlore.dev>
-References: <103898@nixpkgs.nixlore.dev> <103898.rc523757499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] firefox-bin: 82.0.2 -> 82.0.3
+Date: Mon, 16 Nov 2020 04:26:45 +0000
+Message-ID: <103949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103898#discussion_r523892547
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103949
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1470,6 +1470,45 @@ self: super: {
-> [...]
-> +    # Fix for BoxedObject Change in haskell-gi 0.24
-> +    # https://github.com/taffybar/gi-cairo-render/pull/1
-> +    src = pkgs.fetchFromGitHub {
-> +      owner = "thestr4ng3r";
-> +      repo = "gi-cairo-render";
-> +      rev = "8727c43cdf91aeedffc9cb4c5575f56660a86399";
-> +      sha256 = "16kqh2ck0dad1l4m6q9xs5jqj9q0vgpqrzb2dc90jk8xwslmmhxd";
-> +    };
+###### Motivation for this change
 
-Hmm, I don't think I quite understand.  If `thestr4ng3r/gi-cairo-render` is forked from `taffybar/gi-cairo-render`, then is there something preventing you from taking the patch from the diff between them?
+Backport of #103947
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/103949
+base-commit: f41c0fc7d8e49d94220f74495d4d702922df2a67
