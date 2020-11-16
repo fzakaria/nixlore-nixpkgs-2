@@ -1,21 +1,20 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "quidome" <quidome@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] darwin (Big Sur): tbd based stdenv
-Date: Mon, 16 Nov 2020 13:53:00 +0000
-Message-ID: <98541.c728053387@nixpkgs.nixlore.dev>
-In-Reply-To: <98541@nixpkgs.nixlore.dev>
-References: <98541@nixpkgs.nixlore.dev>
+Subject: Re: Slack crashes intermittently
+Date: Mon, 16 Nov 2020 16:43:34 +0000
+Message-ID: <98245.c728181556@nixpkgs.nixlore.dev>
+In-Reply-To: <98245@nixpkgs.nixlore.dev>
+References: <98245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98541#issuecomment-728053387
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98245#issuecomment-728181556
+X-GitHub-Login: quidome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks again for all the work on this!
+I experience similar crashes in both element and rambox. These are electron apps and they both crash on libgtk:
 
-I'm testing this out with a reasonably large macOS package set, and this is the only issue I've run into so far:
-
-~* [`libu2f-host` tests fail with `Segmentation fault: 11`](https://gist.github.com/dhess/9b237322df8facd3792eb014ad1f73c1)~
-
-Can anyone else reproduce this? I'm on 986c2d36da97856f392dd66d265b7646b32fa3b9. The build hosts are running macOS 10.14 and 10.15.
+```
+segfault at 18 ip 00007f8256af5460 sp 00007fffdef349e8 error 4 in libgtk-3.so.0.2404.17[7f82568f1000+35b000]
+segfault at 18 ip 00007f5ce0a68460 sp 00007ffc3d391cf8 error 4 in libgtk-3.so.0.2404.17[7f5ce0864000+35b000]
+```
