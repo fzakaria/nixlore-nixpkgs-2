@@ -1,31 +1,46 @@
-From: "80aff123-9163-4f3e-a93d-4a2f35af9be1" <80aff123-9163-4f3e-a93d-4a2f35af9be1@users.noreply.github.com>
+From: "Carla Cao" <ccao001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darkhttpd service: chroot option
-Date: Mon, 16 Nov 2020 20:23:07 +0000
-Message-ID: <103991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos darkhttpd: add chroot option to darkhttpd service
+Date: Mon, 16 Nov 2020 20:23:08 +0000
+Message-ID: <103991.patch.ef7672e62480@nixpkgs.nixlore.dev>
+In-Reply-To: <103991@nixpkgs.nixlore.dev>
+References: <103991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103991/commits/ef7672e624801745fc9da9a0ea82d5d65fcf60ea
 X-GitHub-Login: 80aff123-9163-4f3e-a93d-4a2f35af9be1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+I added the option to enable the chroot in the darkhttpd service.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103991
-base-commit: dd9d37aac56eb1fe6db10bee57ba7372da540ce2
+ nixos/modules/services/web-servers/darkhttpd.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/nixos/modules/services/web-servers/darkhttpd.nix b/nixos/modules/services/web-servers/darkhttpd.nix
+index d6649fd472d9..c1cde19ca308 100644
+--- a/nixos/modules/services/web-servers/darkhttpd.nix
++++ b/nixos/modules/services/web-servers/darkhttpd.nix
+@@ -10,6 +10,7 @@ let
+     "--port ${toString cfg.port}"
+     "--addr ${cfg.address}"
+   ] ++ cfg.extraArgs
++    ++ optional cfg.chrootServer             "--chroot"
+     ++ optional cfg.hideServerId             "--no-server-id"
+     ++ optional config.networking.enableIPv6 "--ipv6");
+ 
+@@ -50,6 +51,14 @@ in {
+       '';
+     };
+ 
++    chrootServer = mkOption {
++      type = bool;
++      default = false;
++      description = ''
++        Lock server into its root directory for added security.
++      '';
++    };
++
+     extraArgs = mkOption {
+       type = listOf str;
+       default = [];
