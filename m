@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty: 0.5.0 -> 0.6.0-rc1
-Date: Mon, 16 Nov 2020 11:17:02 +0000
-Message-ID: <103817.c727914656@nixpkgs.nixlore.dev>
-In-Reply-To: <103817@nixpkgs.nixlore.dev>
-References: <103817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ptcollab: 0.3.4.1 -> 0.3.5
+Date: Mon, 16 Nov 2020 11:33:14 +0000
+Message-ID: <103906.r531238908@nixpkgs.nixlore.dev>
+In-Reply-To: <103906@nixpkgs.nixlore.dev>
+References: <103906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103817#issuecomment-727914656
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103906#pullrequestreview-531238908
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rc2 is now official released: https://github.com/alacritty/alacritty/releases/tag/v0.6.0-rc2
+Approved.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
