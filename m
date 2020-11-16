@@ -1,35 +1,38 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_pdfpc:_4.4.0_=E2=86=92_4.4.1?=
-Date: Mon, 16 Nov 2020 07:49:46 +0000
-Message-ID: <103956@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_pdfpc:_4.4.0_=E2=86=92_4.4.1?=
+Date: Mon, 16 Nov 2020 07:49:47 +0000
+Message-ID: <103956.patch.89e35b3fd3fa@nixpkgs.nixlore.dev>
+In-Reply-To: <103956@nixpkgs.nixlore.dev>
+References: <103956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103956/commits/89e35b3fd3fa8ab5be5f90c782a4ddc170de38ea
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bug fixes: https://github.com/pdfpc/pdfpc/blob/v4.4.1/CHANGELOG.txt
-
-cc maintainer @pSub 
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/103956
-base-commit: 300846f3c982ffc3e54775fa99b4ec01d56adf65
+ pkgs/applications/misc/pdfpc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/pdfpc/default.nix b/pkgs/applications/misc/pdfpc/default.nix
+index 4e172e5fd7c1..fc0bf62f1e9f 100644
+--- a/pkgs/applications/misc/pdfpc/default.nix
++++ b/pkgs/applications/misc/pdfpc/default.nix
+@@ -4,13 +4,13 @@
+ stdenv.mkDerivation rec {
+   name = "${product}-${version}";
+   product = "pdfpc";
+-  version = "4.4.0";
++  version = "4.4.1";
+ 
+   src = fetchFromGitHub {
+     repo = product;
+     owner = product;
+     rev = "v${version}";
+-    sha256 = "0vh2r32akvasdrghkaq7ard24r2qncp34jfiyshi3zxabm9bhfaa";
++    sha256 = "11n925c5jj3yfwnqkgxzqrmsrpqh8ls1g4idmqqzpsanpam1xvna";
+   };
+ 
+   nativeBuildInputs = [
