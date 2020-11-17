@@ -1,72 +1,15 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixosTests.podman: run default backends, don't run runc rootless
-Date: Tue, 17 Nov 2020 21:16:57 +0000
-Message-ID: <104094.patch.90d5bdb12fc4@nixpkgs.nixlore.dev>
-In-Reply-To: <104094@nixpkgs.nixlore.dev>
-References: <104094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matterbridge: 1.18.0 -> 1.19.0
+Date: Tue, 17 Nov 2020 21:18:11 +0000
+Message-ID: <104090.merged.1605647891@nixpkgs.nixlore.dev>
+In-Reply-To: <104090@nixpkgs.nixlore.dev>
+References: <104090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104094/commits/90d5bdb12fc4db671db9ec11043fe26f51c88404
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104090
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The runc backend doesn't work with unified cgroup hierarchy, and it
-failing is a known issue.
-
-However, the default backends should work in both rootless and as-root
-scenarios, so make sure we test these.
----
- nixos/tests/podman.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
-
-diff --git a/nixos/tests/podman.nix b/nixos/tests/podman.nix
-index cd8c2b4308c8..bccd2de7c9b9 100644
---- a/nixos/tests/podman.nix
-+++ b/nixos/tests/podman.nix
-@@ -34,7 +34,6 @@ import ./make-test-python.nix (
-       podman.wait_for_unit("sockets.target")
-       start_all()
- 
--
-       with subtest("Run container as root with runc"):
-           podman.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
-           podman.succeed(
-@@ -53,22 +52,32 @@ import ./make-test-python.nix (
-           podman.succeed("podman stop sleeping")
-           podman.succeed("podman rm sleeping")
- 
--      with subtest("Run container rootless with runc"):
-+      with subtest("Run container as root with the default backend"):
-+          podman.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
-+          podman.succeed(
-+              "podman run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
-+          )
-+          podman.succeed("podman ps | grep sleeping")
-+          podman.succeed("podman stop sleeping")
-+          podman.succeed("podman rm sleeping")
-+
-+      with subtest("Run container rootless with crun"):
-           podman.succeed(su_cmd("tar cv --files-from /dev/null | podman import - scratchimg"))
-           podman.succeed(
-               su_cmd(
--                  "podman run --runtime=runc -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
-+                  "podman run --runtime=crun -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
-               )
-           )
-           podman.succeed(su_cmd("podman ps | grep sleeping"))
-           podman.succeed(su_cmd("podman stop sleeping"))
-           podman.succeed(su_cmd("podman rm sleeping"))
-+      # As of 2020-11-20, the runc backend doesn't work with cgroupsv2 yet, so we don't run that test.
- 
--      with subtest("Run container rootless with crun"):
-+      with subtest("Run container rootless with the default backend"):
-           podman.succeed(su_cmd("tar cv --files-from /dev/null | podman import - scratchimg"))
-           podman.succeed(
-               su_cmd(
--                  "podman run --runtime=crun -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
-+                  "podman run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
-               )
-           )
-           podman.succeed(su_cmd("podman ps | grep sleeping"))
+Merged into master as fc5fcabbfd514bb954dc6dd0e4f2861b0437d704.
