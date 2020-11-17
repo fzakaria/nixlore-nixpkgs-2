@@ -1,23 +1,17 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "toschmidt" <toschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-image-utils: init at 2012-08-08
-Date: Tue, 17 Nov 2020 18:19:53 +0000
-Message-ID: <102959.rc525385199@nixpkgs.nixlore.dev>
-In-Reply-To: <102959.rc518471652@nixpkgs.nixlore.dev>
-References: <102959@nixpkgs.nixlore.dev> <102959.rc518471652@nixpkgs.nixlore.dev>
+Subject: Re: undocumented: Mailspring requires `gnome-keyring.enable = true;`
+Date: Tue, 17 Nov 2020 19:23:57 +0000
+Message-ID: <102637.c729148570@nixpkgs.nixlore.dev>
+In-Reply-To: <102637@nixpkgs.nixlore.dev>
+References: <102637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102959#discussion_r525385199
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102637#issuecomment-729148570
+X-GitHub-Login: toschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/android-image-utils/default.nix b/pkgs/development/mobile/android-image-utils/default.nix
-> @@ -0,0 +1,26 @@
-> +{ stdenv, fetchFromGitHub, autoreconfHook, zlib }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "android-image-utils";
-> +  version = "2012-08-08";
+It should be enough to put  `services.gnome3.gnome-keyring.enable = true;` into your configuration.nix. 
 
-Indeed, since upstream is unmaintained, the NUR seems to be the most appropriate place.
+Do you get any error message when trying to run Mailspring?
