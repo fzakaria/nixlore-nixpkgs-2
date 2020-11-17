@@ -1,17 +1,25 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rspamd: fix builds on non-x86_64-linux platforms
-Date: Tue, 17 Nov 2020 20:03:37 +0000
-Message-ID: <103973.c729170004@nixpkgs.nixlore.dev>
-In-Reply-To: <103973@nixpkgs.nixlore.dev>
-References: <103973@nixpkgs.nixlore.dev>
+Subject: Re: Ceph build broken in unstable
+Date: Tue, 17 Nov 2020 20:05:54 +0000
+Message-ID: <104047.c729171136@nixpkgs.nixlore.dev>
+In-Reply-To: <104047@nixpkgs.nixlore.dev>
+References: <104047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103973#issuecomment-729170004
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104047#issuecomment-729171136
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marvin just augments the usual PR review process. So in cases where it can't help (yet), the usual process (or lack thereoff) applies. In my case that would be "keep a tab open for a while, then check if something might be wrong with ofBorg if the check still hasn't passed".
+bisect appears to indicate 61a04f735af6a3cdbbb6d2d234fd2dfea934fd18 as the cause, probably revealing some bad packaging issues in our tree. Specifically it's reproducible with the expression:
 
-Still, any contribution to or clarification of the contributing document is appreciated, feel free to [open](https://github.com/timokau/marvin-mk2) a PR :)
+```
+> nix-build -E 'with import ./. { config = {}; overlays = []; }; python3.withPackages (ps: with ps; [ jaraco_functools jaraco_collections])'
+this derivation will be built:
+  /nix/store/7s07p89snm3r9y9ryiwj2x3vqhjyjwcd-python3-3.8.6-env.drv
+building '/nix/store/7s07p89snm3r9y9ryiwj2x3vqhjyjwcd-python3-3.8.6-env.drv'...
+collision between `/nix/store/vpgacm1mhm9dwmdl9ixbcmhfj6g7dmgi-python3.8-jaraco.collections-3.0.0/lib/python3.8/site-packages/jaraco/__pycache__/__init__.cpython-38.pyc' and `/nix/store/s2hbnqf6ha2ynpkjxhp26m0ds3bimf06-python3.8-jaraco.functools-3.0.1/lib/python3.8/site-packages/jaraco/__pycache__/__init__.cpython-38.pyc'
+```
+
+I feel like that `__pycache__` shouldn't even exist, and that the change in 61a04f735af6a3cdbbb6d2d234fd2dfea934fd18 has just highlighted that issue.
