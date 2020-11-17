@@ -1,27 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crate2nix: init at 0.8.0
-Date: Tue, 17 Nov 2020 16:16:12 +0000
-Message-ID: <104027.rc525290696@nixpkgs.nixlore.dev>
-In-Reply-To: <104027.rc524987106@nixpkgs.nixlore.dev>
-References: <104027@nixpkgs.nixlore.dev> <104027.rc524987106@nixpkgs.nixlore.dev>
+Subject: Re: openjdk11: package is huger than expected
+Date: Tue, 17 Nov 2020 16:19:08 +0000
+Message-ID: <104038.c729037902@nixpkgs.nixlore.dev>
+In-Reply-To: <104038@nixpkgs.nixlore.dev>
+References: <104038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104027#discussion_r525290696
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104038#issuecomment-729037902
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/crate2nix/default.nix b/pkgs/development/tools/rust/crate2nix/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +      Crate2nix generates Nix files from Cargo.toml/lock files
-> +      so that you can build every crate individually in a Nix sandbox.
-> +    '';
-> +    homepage = "https://github.com/kolloch/crate2nix";
-> +    license = lib.licenses.asl20;
-> +    maintainers = with lib.maintainers; [ kolloch andir cole-h ];
-> +    platforms = lib.platforms.all;
-> +  };
-
-This is fine I suppose, but I do like to keep `with` scopes as small as possible (or even gone altogether). Since I didn't think there's much that would be modified in here that would need more functionality from `lib`, I figured I could finally not-use `with` in one of my packages.
+From my understanding:
+* `--with-debug-level` is for debugging internal java classes
+* `--with-native-debug-symbols` is for debugging native system code
