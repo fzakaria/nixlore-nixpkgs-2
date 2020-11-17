@@ -1,26 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] Update Haskell package set to Stackage Nightly (plus other fixes)
-Date: Tue, 17 Nov 2020 00:03:52 +0000
-Message-ID: <103740.c728458604@nixpkgs.nixlore.dev>
-In-Reply-To: <103740@nixpkgs.nixlore.dev>
-References: <103740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crystal: refactor and add 0.35.1
+Date: Tue, 17 Nov 2020 00:04:22 +0000
+Message-ID: <103987.c728459439@nixpkgs.nixlore.dev>
+In-Reply-To: <103987@nixpkgs.nixlore.dev>
+References: <103987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103740#issuecomment-728458604
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103987#issuecomment-728459439
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will just very informally document here, what packages are still on my list to be fixed:
-
-- [x] cabal-install
-- [x] hls
-- [x] stack
-- [x] neuron
-- [x] stan
-- [x] git-annex
-- [x] password
-- [x] snap
-
-Of course, I don‘t know if I can fix them all.
+Hi @peterhoeg, sure, will take a look. Though, from that PR seems like there is interest on keeping multiple versions or should I just upgrade it to the latest one?
