@@ -1,15 +1,29 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Openafs: drop 1.6; init 1.9
-Date: Tue, 17 Nov 2020 12:28:38 +0000
-Message-ID: <103860.c728894980@nixpkgs.nixlore.dev>
-In-Reply-To: <103860@nixpkgs.nixlore.dev>
-References: <103860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cde-gtk-theme: add ability to override palette
+Date: Tue, 17 Nov 2020 12:29:29 +0000
+Message-ID: <103980.rc525117070@nixpkgs.nixlore.dev>
+In-Reply-To: <103980.patch.c6c9632b1a27@nixpkgs.nixlore.dev>
+References: <103980@nixpkgs.nixlore.dev> <103980.patch.c6c9632b1a27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103860#issuecomment-728894980
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103980#discussion_r525117070
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are re-introducing the server output. This leads to broken binaries in 1.8, as the path to the salvage binary is compiled into `bos` and `bosserver` binaries. Did you verify that this works in 1.9 or did you base your derivation on and older version?
+> diff --git a/pkgs/data/themes/cdetheme/default.nix b/pkgs/data/themes/cdetheme/default.nix
+> @@ -11,16 +15,26 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  installPhase = ''
+> -    mkdir -p $out/share/themes
+> -    cp -r cdetheme $out/share/themes
+> -    patchShebangs $out/share/themes/cdetheme/scripts/switchtheme
+> -    wrapPythonProgramsIn "$out/share/themes/cdetheme/scripts" "$out $pythonPath"
+> +  buildPhase = ''
+> +    export HOME=`pwd`
+
+```suggestion
+    export HOME=$(pwd)
+```
