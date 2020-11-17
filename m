@@ -1,27 +1,27 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] getmail6: init at 6.9
-Date: Tue, 17 Nov 2020 14:53:55 +0000
-Message-ID: <104054.rc525216467@nixpkgs.nixlore.dev>
-In-Reply-To: <104054.rc525207761@nixpkgs.nixlore.dev>
-References: <104054@nixpkgs.nixlore.dev> <104054.rc525207761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia_10: rewrite
+Date: Tue, 17 Nov 2020 14:57:07 +0000
+Message-ID: <103783.rc525219268@nixpkgs.nixlore.dev>
+In-Reply-To: <103783.rc524306957@nixpkgs.nixlore.dev>
+References: <103783@nixpkgs.nixlore.dev> <103783.rc524306957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104054#discussion_r525216467
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103783#discussion_r525219268
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/getmail6/default.nix b/pkgs/tools/networking/getmail6/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/compilers/julia/1.0.nix b/pkgs/development/compilers/julia/1.0.nix
+> @@ -1,9 +1,209 @@
 > [...]
-> +    maintainers = [ stdenv.lib.maintainers.abbe ];
-> +    platforms = stdenv.lib.platforms.all;
-> +
-> +    homepage = "https://getmail6.org";
-> +    inherit version;
-> +    updateWalker = true;
-> +    license = stdenv.lib.licenses.gpl2Plus;
-> +  };
+> +  makeFlags =
+> +    let
+> +      arch = stdenv.lib.head (stdenv.lib.splitString "-" stdenv.system);
+> +      march = { x86_64 = stdenv.hostPlatform.platform.gcc.arch or "x86-64"; i686 = "pentium4"; }.${arch}
+> +              or (throw "unsupported architecture: ${arch}");
+> +      # Julia requires Pentium 4 (SSE2) or better
+> +      cpuTarget = { x86_64 = "x86-64"; i686 = "pentium4"; }.${arch}
+> +                  or (throw "unsupported architecture: ${arch}");
 
-Thank you!
+How about `armv8-a+crc`? https://gcc.gnu.org/onlinedocs/gcc/AArch64-Options.html
