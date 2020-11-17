@@ -1,32 +1,76 @@
-From: "kmein" <kmein@users.noreply.github.com>
+From: =?utf-8?q?Kier=C3=A1n_Meinhardt?= <kmein@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] urlwatch: 2.19 -> 2.21
-Date: Tue, 17 Nov 2020 19:59:28 +0000
-Message-ID: <104085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pyee: init at 7.0.4
+Date: Tue, 17 Nov 2020 19:59:29 +0000
+Message-ID: <104085.patch.3a30b1fc16d7@nixpkgs.nixlore.dev>
+In-Reply-To: <104085@nixpkgs.nixlore.dev>
+References: <104085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104085/commits/3a30b1fc16d746792e939ac604931a6e699df56b
 X-GitHub-Login: kmein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The `urlwatch` package was out of date.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104085
-base-commit: 6cdf5b354aa8491a86bad694bc8936996467dc36
+ .../python-modules/pyee/default.nix           | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyee/default.nix
+
+diff --git a/pkgs/development/python-modules/pyee/default.nix b/pkgs/development/python-modules/pyee/default.nix
+new file mode 100644
+index 000000000000..0b2f4560d354
+--- /dev/null
++++ b/pkgs/development/python-modules/pyee/default.nix
+@@ -0,0 +1,37 @@
++{ buildPythonPackage, fetchPypi, lib, vcversioner, pytestrunner, mock, pytest, pytest-asyncio, pytest-trio, twisted, zipp, pyparsing, pyhamcrest, futures, attrs, stdenv, isPy27 }:
++
++buildPythonPackage rec {
++  pname = "pyee";
++  version = "7.0.4";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "105n8jzw8vy6cm8mm5sm86mwyaqqr8zjh8w9xvcb7hp29p0vrihm";
++  };
++
++  buildInputs = [
++    vcversioner
++  ];
++
++  checkInputs = [
++    mock
++    pyhamcrest
++    pytest
++    pytest-asyncio
++    pytest-trio
++    pytestrunner
++    twisted
++  ] ++ stdenv.lib.optional isPy27 [
++    attrs
++    futures
++    pyparsing
++    zipp
++  ];
++
++  meta = {
++    description = "A port of Node.js's EventEmitter to python";
++    homepage = "https://github.com/jfhbrook/pyee";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ kmein ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0b5f211684e2..1e196bd0c824 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4984,6 +4984,8 @@ in {
+ 
+   pyechonest = callPackage ../development/python-modules/pyechonest { };
+ 
++  pyee = callPackage ../development/python-modules/pyee { };
++
+   pyelftools = callPackage ../development/python-modules/pyelftools { };
+ 
+   pyemd = callPackage ../development/python-modules/pyemd { };
