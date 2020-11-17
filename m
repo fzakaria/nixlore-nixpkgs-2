@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliases: rfkill is replaced by utillinux, not util-linux
-Date: Tue, 17 Nov 2020 19:15:50 +0000
-Message-ID: <104078.merged.1605640550@nixpkgs.nixlore.dev>
-In-Reply-To: <104078@nixpkgs.nixlore.dev>
-References: <104078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bat: Add update script
+Date: Tue, 17 Nov 2020 19:15:59 +0000
+Message-ID: <104072.rc525422436@nixpkgs.nixlore.dev>
+In-Reply-To: <104072.patch.de6eb0eb00d8@nixpkgs.nixlore.dev>
+References: <104072@nixpkgs.nixlore.dev> <104072.patch.de6eb0eb00d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104078
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104072#discussion_r525422436
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f3ffe7ae98b537a81eb63c60d773d5039384a8b.
+> diff --git a/pkgs/tools/misc/bat/default.nix b/pkgs/tools/misc/bat/default.nix
+> @@ -38,10 +31,51 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +          gnused
+> +          gnugrep
+> +          gawk
+> +        ]
+> +      }
+> +
+> +      oldVersion="$(nix-instantiate --eval -E "with import ./. {}; lib.getVersion ${pname}" | tr -d '"')"
+> +      latestTag="$(git -c 'versionsort.suffix=-' ls-remote --exit-code --refs --sort='version:refname' --tags git@github.com:sharkdp/bat.git '*' | tail --lines=1 | cut --delimiter='/' --fields=3 | sed 's|^v||g')"
+
+Would it be easy to reuse something from fetchFromGitHub. Also ssh links only work when the people have working ssh to github. Https works for everyone.
