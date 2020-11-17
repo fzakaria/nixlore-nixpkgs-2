@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crate2nix: init at 0.8.0
-Date: Tue, 17 Nov 2020 16:14:19 +0000
-Message-ID: <104027.rc525289192@nixpkgs.nixlore.dev>
-In-Reply-To: <104027.rc524986751@nixpkgs.nixlore.dev>
-References: <104027@nixpkgs.nixlore.dev> <104027.rc524986751@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2020 16:16:12 +0000
+Message-ID: <104027.rc525290696@nixpkgs.nixlore.dev>
+In-Reply-To: <104027.rc524987106@nixpkgs.nixlore.dev>
+References: <104027@nixpkgs.nixlore.dev> <104027.rc524987106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104027#discussion_r525289192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104027#discussion_r525290696
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/rust/crate2nix/default.nix b/pkgs/development/tools/rust/crate2nix/default.nix
 > @@ -0,0 +1,47 @@
 > [...]
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "crate2nix";
-> +  version = "0.8.0";
-> +
-> +  src = fetchFromGitHub
-> +    {
+> +      Crate2nix generates Nix files from Cargo.toml/lock files
+> +      so that you can build every crate individually in a Nix sandbox.
+> +    '';
+> +    homepage = "https://github.com/kolloch/crate2nix";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ kolloch andir cole-h ];
+> +    platforms = lib.platforms.all;
+> +  };
 
-Thanks, but I undid this change because I use `nixpkgs-fmt` (with an autoformat hook in all my editors), which really doesn't like that.
+This is fine I suppose, but I do like to keep `with` scopes as small as possible (or even gone altogether). Since I didn't think there's much that would be modified in here that would need more functionality from `lib`, I figured I could finally not-use `with` in one of my packages.
