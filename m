@@ -1,25 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reattach-to-user-namespace: 2.8 -> 2.9
-Date: Tue, 17 Nov 2020 12:44:28 +0000
-Message-ID: <104021.rc525125686@nixpkgs.nixlore.dev>
-In-Reply-To: <104021.patch.49325a0d7f72@nixpkgs.nixlore.dev>
-References: <104021@nixpkgs.nixlore.dev> <104021.patch.49325a0d7f72@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libmtp, libgphoto2, gphoto2: Switch to Github, allow building from repo
+Date: Tue, 17 Nov 2020 12:46:07 +0000
+Message-ID: <104000.rc525126645@nixpkgs.nixlore.dev>
+In-Reply-To: <104000.patch.25b7b8895c72@nixpkgs.nixlore.dev>
+References: <104000@nixpkgs.nixlore.dev> <104000.patch.25b7b8895c72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104021#discussion_r525125686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104000#discussion_r525126645
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/reattach-to-user-namespace/default.nix b/pkgs/os-specific/darwin/reattach-to-user-namespace/default.nix
-> @@ -2,11 +2,11 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "reattach-to-user-namespace";
-> -  version = "2.8";
-> +  version = "2.9";
->  
->    src = fetchurl {
+> diff --git a/pkgs/development/libraries/libgphoto2/default.nix b/pkgs/development/libraries/libgphoto2/default.nix
+> @@ -33,8 +48,6 @@ stdenv.mkDerivation rec {
+>        MTP, and other vendor specific protocols for controlling and transferring data
+>        from digital cameras.
+>      '';
+> -    version = "2.5.23";
+> -    tag = "libgphoto2-2_5_23-release";
+>      # XXX: the homepage claims LGPL, but several src files are lgpl21Plus
 
-fetchFromGitHub could be used here.
+What does the XXX: mean?
