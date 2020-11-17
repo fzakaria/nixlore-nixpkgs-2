@@ -1,34 +1,45 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tor: 0.4.4.5 -> 0.4.4.6
-Date: Tue, 17 Nov 2020 18:44:09 +0000
-Message-ID: <104076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor: 0.4.4.5 -> 0.4.4.6
+Date: Tue, 17 Nov 2020 18:44:10 +0000
+Message-ID: <104076.patch.4c0678ca9a4b@nixpkgs.nixlore.dev>
+In-Reply-To: <104076@nixpkgs.nixlore.dev>
+References: <104076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104076/commits/4c0678ca9a4ba96eccceba80856581ef80cc1a3e
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* Version update
-* Add me to maintainers
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104076
-base-commit: 1491bab2b1113e745f107a36c7b81f89aed8cf1c
+ pkgs/tools/security/tor/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
+index 791ba8028866..04bf598d132a 100644
+--- a/pkgs/tools/security/tor/default.nix
++++ b/pkgs/tools/security/tor/default.nix
+@@ -15,11 +15,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tor";
+-  version = "0.4.4.5";
++  version = "0.4.4.6";
+ 
+   src = fetchurl {
+     url = "https://dist.torproject.org/${pname}-${version}.tar.gz";
+-    sha256 = "09lr6l98qmc69pzsi8r02z86v969dbfwjrwphfm3npknzq5a0p54";
++    sha256 = "1p0zpqmbskygx0wmiijhprg8r45n2wqbbjl7kv4gbb83b0alq5az";
+   };
+ 
+   outputs = [ "out" "geoip" ];
+@@ -90,7 +90,7 @@ stdenv.mkDerivation rec {
+     license = licenses.bsd3;
+ 
+     maintainers = with maintainers;
+-      [ phreedom thoughtpolice joachifm ];
++      [ phreedom thoughtpolice joachifm prusnak ];
+     platforms = platforms.unix;
+   };
+ }
