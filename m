@@ -1,53 +1,38 @@
 From: "Basile Henry" <bjm.henry@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] setuptools: Remove date from release tag
-Date: Tue, 17 Nov 2020 00:17:52 +0000
-Message-ID: <104009.patch.dc53ad9ca68c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] setuptools: Fix timestamps in sdist
+Date: Tue, 17 Nov 2020 00:17:53 +0000
+Message-ID: <104009.patch.4f0d61911a06@nixpkgs.nixlore.dev>
 In-Reply-To: <104009@nixpkgs.nixlore.dev>
 References: <104009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104009/commits/dc53ad9ca68c8198d2894e6ef96609623a8138d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104009/commits/4f0d61911a06538d1b46976125a019cca823cdd9
 X-GitHub-Login: basile-henry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/setuptools/default.nix            |  4 ++++
- .../python-modules/setuptools/tag-date.patch         | 12 ++++++++++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/python-modules/setuptools/tag-date.patch
+ pkgs/development/python-modules/setuptools/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
-index b618ec6f634b..51a7330db678 100644
+index 51a7330db678..5f8298a19cb0 100644
 --- a/pkgs/development/python-modules/setuptools/default.nix
 +++ b/pkgs/development/python-modules/setuptools/default.nix
-@@ -27,6 +27,10 @@ let
-       name = "${pname}-${version}-source";
-     };
- 
-+    patches = [
-+      ./tag-date.patch
-+    ];
-+
-     buildPhase = ''
-       ${python.pythonForBuild.interpreter} bootstrap.py
+@@ -36,9 +36,13 @@ let
        ${python.pythonForBuild.interpreter} setup.py sdist --formats=gztar
-diff --git a/pkgs/development/python-modules/setuptools/tag-date.patch b/pkgs/development/python-modules/setuptools/tag-date.patch
-new file mode 100644
-index 000000000000..441177a5d17e
---- /dev/null
-+++ b/pkgs/development/python-modules/setuptools/tag-date.patch
-@@ -0,0 +1,12 @@
-+diff --git a/setup.cfg b/setup.cfg
-+index f23714b6..8aaeb330 100644
-+--- a/setup.cfg
-++++ b/setup.cfg
-+@@ -1,6 +1,6 @@
-+ [egg_info]
-+ tag_build = .post
-+-tag_date = 1
-++tag_date = 0
-+
-+ [aliases]
-+ clean_egg_info = egg_info -Db ''
+     '';
+ 
++    # Here we untar the sdist and retar it in order to control the timestamps
++    # of all the files included
+     installPhase = ''
+-      echo "Moving sdist..."
+-      mv dist/*.tar.gz $out
++      echo "Repackaging sdist..."
++      mkdir temp
++      tar -xzf dist/*.tar.gz -C temp/
++      tar -czf $out -C temp/ --mtime='1970-01-01' ${pname}-${version}.post0
+     '';
+   };
+ in buildPythonPackage rec {
