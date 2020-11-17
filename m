@@ -1,48 +1,84 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_06/16]_gnome-connections:_3.38.0_=E2=86=92_3.38.1?=
-Date: Tue, 17 Nov 2020 18:29:45 +0000
-Message-ID: <104074.patch.9800410742f8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_07/16]_gspell:_1.8.4_=E2=86=92_1.9.1?=
+Date: Tue, 17 Nov 2020 18:29:46 +0000
+Message-ID: <104074.patch.9bf45755a85a@nixpkgs.nixlore.dev>
 In-Reply-To: <104074@nixpkgs.nixlore.dev>
 References: <104074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104074/commits/9800410742f8af8f9b3893b95a30cfc7bb33a27e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104074/commits/9bf45755a85a4880e5e2f8d95718f58f35201706
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just translations
-https://ftp.gnome.org/pub/GNOME/sources/connections/3.38/connections-3.38.1.news
+https://gitlab.gnome.org/GNOME/gspell/-/commit/5300d93dae00998801ef1be48da71dac4e2ebd1b
 ---
- pkgs/desktops/gnome-3/apps/gnome-connections/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/gspell/default.nix | 43 ++++++++++++++-----
+ 1 file changed, 33 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/apps/gnome-connections/default.nix b/pkgs/desktops/gnome-3/apps/gnome-connections/default.nix
-index 676e2359995d..02c2a4f3da84 100644
---- a/pkgs/desktops/gnome-3/apps/gnome-connections/default.nix
-+++ b/pkgs/desktops/gnome-3/apps/gnome-connections/default.nix
-@@ -20,11 +20,11 @@
+diff --git a/pkgs/development/libraries/gspell/default.nix b/pkgs/development/libraries/gspell/default.nix
+index 582244f4f497..37e54c825955 100644
+--- a/pkgs/development/libraries/gspell/default.nix
++++ b/pkgs/development/libraries/gspell/default.nix
+@@ -1,27 +1,50 @@
+-{ stdenv, fetchurl, pkgconfig, libxml2, glib, gtk3, enchant2, isocodes, vala, gobject-introspection, gnome3 }:
++{ stdenv
++, fetchurl
++, pkgconfig
++, libxml2
++, glib
++, gtk3
++, enchant2
++, icu
++, vala
++, gobject-introspection
++, gnome3
++}:
  
- stdenv.mkDerivation rec {
-   pname = "gnome-connections";
--  version = "3.38.0";
-+  version = "3.38.1";
+-let
++stdenv.mkDerivation rec {
+   pname = "gspell";
+-  version = "1.8.4";
+-in stdenv.mkDerivation rec {
+-  name = "${pname}-${version}";
++  version = "1.9.1";
+ 
+   outputs = [ "out" "dev" ];
+   outputBin = "dev";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/connections/${stdenv.lib.versions.majorMinor version}/connections-${version}.tar.xz";
--    hash = "sha256-Eob36/zoWIGdYMpWks280FoIHGL7AHUhinFA4cEqels=";
-+    hash = "sha256-5c7uBFkh9Vsw6bWWUDjNTMDrrFqI5JEgYlsWpfyuTpA=";
+-    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "1d23pl9956dkpy52pbndp0vrba0y030msh1issdl84z82skickfg";
++    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "1pdb4gbjrs8mk6r0ipw5vxyvzav1wvkjq46kiq53r3nyznfpdfyw";
    };
  
-   nativeBuildInputs = [
-@@ -60,7 +60,8 @@ stdenv.mkDerivation rec {
+-  propagatedBuildInputs = [ enchant2 ]; # required for pkgconfig
++  nativeBuildInputs = [
++    pkgconfig
++    vala
++    gobject-introspection
++    libxml2
++  ];
+ 
+-  nativeBuildInputs = [ pkgconfig vala gobject-introspection libxml2 ];
+-  buildInputs = [ glib gtk3 isocodes ];
++  buildInputs = [
++    glib
++    gtk3
++    icu
++  ];
++
++  propagatedBuildInputs = [
++    # required for pkgconfig
++    enchant2
++  ];
  
    passthru = {
      updateScript = gnome3.updateScript {
--      packageName = pname;
-+      packageName = "connections";
-+      attrPath = "gnome-connections";
+       packageName = pname;
++      versionPolicy = "none";
      };
    };
  
