@@ -1,27 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cde-gtk-theme: add ability to override palette
-Date: Tue, 17 Nov 2020 13:05:42 +0000
-Message-ID: <103980.rc525137934@nixpkgs.nixlore.dev>
-In-Reply-To: <103980.rc525117070@nixpkgs.nixlore.dev>
-References: <103980@nixpkgs.nixlore.dev> <103980.rc525117070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.vscode-json-languageserver: init at 1.3.1
+Date: Tue, 17 Nov 2020 13:20:53 +0000
+Message-ID: <104042.r532351939@nixpkgs.nixlore.dev>
+In-Reply-To: <104042@nixpkgs.nixlore.dev>
+References: <104042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103980#discussion_r525137934
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104042#pullrequestreview-532351939
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/cdetheme/default.nix b/pkgs/data/themes/cdetheme/default.nix
-> @@ -11,16 +15,26 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  installPhase = ''
-> -    mkdir -p $out/share/themes
-> -    cp -r cdetheme $out/share/themes
-> -    patchShebangs $out/share/themes/cdetheme/scripts/switchtheme
-> -    wrapPythonProgramsIn "$out/share/themes/cdetheme/scripts" "$out $pythonPath"
-> +  buildPhase = ''
-> +    export HOME=`pwd`
+Approved.
 
-@SuperSandro2000 Thanks!
+Needs rebasing, but otherwise looks okay.
+
+Reviewed-by: midchildan <midchildan@users.noreply.github.com>
