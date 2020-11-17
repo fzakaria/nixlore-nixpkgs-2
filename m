@@ -1,20 +1,19 @@
-From: "djmaze" <djmaze@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slack crashes intermittently
-Date: Mon, 16 Nov 2020 21:36:56 +0000
-Message-ID: <98245.c728343738@nixpkgs.nixlore.dev>
-In-Reply-To: <98245@nixpkgs.nixlore.dev>
-References: <98245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] darwin (Big Sur): tbd based stdenv
+Date: Tue, 17 Nov 2020 01:26:42 +0000
+Message-ID: <98541.c728620775@nixpkgs.nixlore.dev>
+In-Reply-To: <98541@nixpkgs.nixlore.dev>
+References: <98541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98245#issuecomment-728343738
-X-GitHub-Login: djmaze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98541#issuecomment-728620775
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As there is a temporal relation, I am adding that *volumeicon* and *nm-applet* began crashing as well, but in libglib:
+Thanks for the testing this out. I'm trying to keep an eye on hydra but appreciate pings for things it might have broken.
 
-```bash
-[67558.407595] traps: volumeicon[28721] trap int3 ip:7f010f6893f5 sp:7ffc62410940 error:0 in libglib-2.0.so.0.6400.5[7f010f64f000+81000]
-[67558.424783] traps: .nm-applet-wrap[11177] trap int3 ip:7fe3787293f5 sp:7ffea5eb4930 error:0 in libglib-2.0.so.0.6400.5[7fe3786ef000+81000]
-```
+> Can anyone else reproduce this? I'm on [986c2d3](https://github.com/NixOS/nixpkgs/commit/986c2d36da97856f392dd66d265b7646b32fa3b9). The build hosts are running macOS 10.14 and 10.15.
+
+I'm trying on the same commit and this builds for me on 10.15 and 11, even after a few `--check` runs. The [hydra build](https://hydra.nixos.org/build/130404694) also passed.
