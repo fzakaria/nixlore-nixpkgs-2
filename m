@@ -1,15 +1,19 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "Kiwi" <Kiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Change all packages from "name" to "pname"+"version", remove all uses of meta.version and meta.tag
-Date: Tue, 17 Nov 2020 07:55:21 +0000
-Message-ID: <103997.c728753085@nixpkgs.nixlore.dev>
-In-Reply-To: <103997@nixpkgs.nixlore.dev>
-References: <103997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden: 1.22.2 -> 1.23.0
+Date: Tue, 17 Nov 2020 08:00:28 +0000
+Message-ID: <104025.r532100079@nixpkgs.nixlore.dev>
+In-Reply-To: <104025@nixpkgs.nixlore.dev>
+References: <104025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103997#issuecomment-728753085
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104025#pullrequestreview-532100079
+X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This list might contain some errors, since I used a fairly naive regex to make it. I already marked three items for which @nh2 filed a PR.
+Approved.
+
+LGTM :heart:
+
+Reviewed-by: Kiwi <Kiwi@users.noreply.github.com>
