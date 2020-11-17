@@ -1,35 +1,44 @@
-From: "dotkrnl" <dotkrnl@users.noreply.github.com>
+From: "Jason Lau" <i@dotkrnl.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vim_configurable: restore python derivation overriding
-Date: Tue, 17 Nov 2020 19:07:15 +0000
-Message-ID: <104077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vim_configurable: restore python derivation overriding
+Date: Tue, 17 Nov 2020 19:07:16 +0000
+Message-ID: <104077.patch.9fd2cb7597c9@nixpkgs.nixlore.dev>
+In-Reply-To: <104077@nixpkgs.nixlore.dev>
+References: <104077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104077/commits/9fd2cb7597c9174720db9f09f58d92818da0ade0
 X-GitHub-Login: dotkrnl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Motivation for this change
+In the current Vim, the Python support can be implemented by linking to
+the Python library, e.g., lib/libpython3.8.dylib on darwin.  The
+previous workaround of wrapping Vim to prefix $PATH is not sufficient
+anymore.  Since in the current Vim, the Python interpreter is no longer
+invoked, but instead, the dynamically linked library is used, in which
+only the original Python modules are loaded, causing plugins to fail
+to load their required Python modules.
 
-In the current Vim, the Python support can be implemented by linking to the Python library, e.g., `lib/libpython3.8.dylib` on darwin.  The [previous workaround](https://github.com/NixOS/nixpkgs/commit/f43446c9ca382e8d50901b409080171a2087f630) of wrapping Vim to prefix `$PATH` is not sufficient anymore.  Since in the current Vim, the Python interpreter is no longer invoked, but instead, the dynamically linked library is used, in which only the original Python modules are loaded, causing plugins to fail to load their required Python modules.
-
-Experiments show that, however, it is controlled by the `$NIX_PYTHONPATH` environment variable, as in [development/interpreters/python/wrapper.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/wrapper.nix).  In this commit, we add the required environment variable to the wrapped Vim workaround [as previously proposed](https://github.com/NixOS/nixpkgs/commit/f43446c9ca382e8d50901b409080171a2087f630).  So that the Vim plugins can use Python modules in the specified Python derivation.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Experiments show that, however, it is controlled by the $NIX_PYTHONPATH
+environment variable.  In this commit, we add the required environment
+variable to the wrapped Vim workaround as previously proposed.  So that
+the Vim plugins can use Python modules in the specified Python derivation.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104077
-base-commit: 821b34edaf9911481ad4dd5de6bea43739f578be
+ pkgs/applications/editors/vim/configurable.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/vim/configurable.nix b/pkgs/applications/editors/vim/configurable.nix
+index aa8120470d14..edc33098bf1d 100644
+--- a/pkgs/applications/editors/vim/configurable.nix
++++ b/pkgs/applications/editors/vim/configurable.nix
+@@ -162,7 +162,8 @@ in stdenv.mkDerivation rec {
+ 
+     ln -sfn '${nixosRuntimepath}' "$out"/share/vim/vimrc
+   '' + stdenv.lib.optionalString wrapPythonDrv ''
+-    wrapProgram "$out/bin/vim" --prefix PATH : "${python3}/bin"
++    wrapProgram "$out/bin/vim" --prefix PATH : "${python3}/bin" \
++      --set NIX_PYTHONPATH "${python3}/${python3.sitePackages}"
+   '' + stdenv.lib.optionalString (guiSupport == "gtk3") ''
+ 
+     rewrap () {
