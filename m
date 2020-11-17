@@ -1,34 +1,36 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "Robbert Gurdeep Singh" <git@beardhatcode.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] languagetool: 5.0 -> 5.1
-Date: Tue, 17 Nov 2020 11:47:33 +0000
-Message-ID: <104044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] languagetool: 5.0 -> 5.1
+Date: Tue, 17 Nov 2020 11:47:34 +0000
+Message-ID: <104044.patch.b4b17543c37f@nixpkgs.nixlore.dev>
+In-Reply-To: <104044@nixpkgs.nixlore.dev>
+References: <104044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104044/commits/b4b17543c37fbdbb0a6ff5b8c8bebf47d21721b4
 X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update LanguageTool
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-  -> Error in nixpkgs-review-2.4.2:
-  ```xml.etree.ElementTree.ParseError: no element found: line 71141, column 0```
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104044
-base-commit: 5d30b8ad31f89dcb6ea57e1e083d8c2d4624ec7d
+ pkgs/tools/text/languagetool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/languagetool/default.nix b/pkgs/tools/text/languagetool/default.nix
+index 0dd01d382ed0..fc0ec487ad50 100644
+--- a/pkgs/tools/text/languagetool/default.nix
++++ b/pkgs/tools/text/languagetool/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "LanguageTool";
+-  version = "5.0";
++  version = "5.1";
+ 
+   src = fetchzip {
+     url = "https://www.languagetool.org/download/${pname}-${version}.zip";
+-    sha256 = "1jyd4z62ldwhqx9r7v4b9k4pl300wr4b7ggj4f0yjf0gpwg7l9p7";
++    sha256 = "07a2cxsa04lzifphlf5mv88xpnixalmryd0blawblxsmdyhmvg3y";
+   };
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ jre ];
