@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinnamon.cinnamon-control-center: 4.6.0 -> 4.6.2
-Date: Tue, 17 Nov 2020 07:00:12 +0000
-Message-ID: <104029.merged.1605596412@nixpkgs.nixlore.dev>
-In-Reply-To: <104029@nixpkgs.nixlore.dev>
-References: <104029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vulkan-tools-lunarg: init at 1.2.141.0
+Date: Tue, 17 Nov 2020 07:00:17 +0000
+Message-ID: <103957.c728730371@nixpkgs.nixlore.dev>
+In-Reply-To: <103957@nixpkgs.nixlore.dev>
+References: <103957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104029
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103957#issuecomment-728730371
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db1dd3a0d34c4624b82502c431379e57d161bf07.
+@Ralith, Would it be possible for you to write a comment explaining the `dontPatchElf` and `libPath` lines? I just copied them from the other layer derivation. It kind of makes sense given the dynamic loading these things do but it would be nice to have that written down somewhere.
