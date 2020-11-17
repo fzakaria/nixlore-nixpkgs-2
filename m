@@ -1,15 +1,16 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "rajivr" <rajivr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openshot-qt: enable on darwin
-Date: Tue, 17 Nov 2020 01:45:15 +0000
-Message-ID: <103339.merged.1605577515@nixpkgs.nixlore.dev>
-In-Reply-To: <103339@nixpkgs.nixlore.dev>
-References: <103339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfsbackup: update unstable-2019-03-05 -> unstable-2020-09-30
+Date: Tue, 17 Nov 2020 02:22:30 +0000
+Message-ID: <103205.c728643809@nixpkgs.nixlore.dev>
+In-Reply-To: <103205@nixpkgs.nixlore.dev>
+References: <103205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103339
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103205#issuecomment-728643809
+X-GitHub-Login: rajivr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8e3f7d3984b3ef39b4b12c2e17de9443ebf9541.
+/marvin opt-in
+/status needs_merger
