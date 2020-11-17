@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vault: 1.5.5 -> 1.6.0
-Date: Tue, 17 Nov 2020 00:35:19 +0000
-Message-ID: <104011.patch.e22d0c28beb1@nixpkgs.nixlore.dev>
-In-Reply-To: <104011@nixpkgs.nixlore.dev>
-References: <104011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: Add nativeComp packaging infrastructure
+Date: Tue, 17 Nov 2020 00:35:30 +0000
+Message-ID: <104010.rc524808078@nixpkgs.nixlore.dev>
+In-Reply-To: <104010.patch.a7cb8e36ac17@nixpkgs.nixlore.dev>
+References: <104010@nixpkgs.nixlore.dev> <104010.patch.a7cb8e36ac17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104011/commits/e22d0c28beb128cecb72572c39b40112aa3a4ab3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104010#discussion_r524808078
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/vault/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/emacs/generic.nix b/pkgs/build-support/emacs/generic.nix
+> @@ -60,8 +60,35 @@ stdenv.mkDerivation ({
+> [...]
+> +  dontPatchELF = true;
+> +  dontStrip = true;
+> +
+>    postInstall = ''
+> -    find $out/share/emacs -type f -name '*.el' -print0 | xargs -0 -n 1 -I {} -P $NIX_BUILD_CORES sh -c "emacs --batch -f batch-native-compile {} || true"
+> +    find $out/share/emacs -type f -name '*.el' -print0 \
+> +      | xargs -0 -n 1 -I {} -P $NIX_BUILD_CORES sh -c \
+> +          "emacs --batch --eval=\"(add-to-list 'comp-eln-load-path \\\"$out/share/emacs/native-lisp/\\\")\" -f batch-native-compile {} || true"
 
-diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-index b51542a8edde..d992da8840c8 100644
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "vault";
--  version = "1.5.5";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "vault";
-     rev = "v${version}";
--    sha256 = "144v7vmp2amv29y6d50jzc21zrcw0g6qlwks16mvqy2hnbsnzdwa";
-+    sha256 = "13fasdiijxy87m33wfyd8gylyz556i0bdd7xp706ip2fcckrmz7a";
-   };
- 
-   goPackagePath = "github.com/hashicorp/vault";
+If our `site-start.el` is loaded, we may not have to set `comp-eln-load-path` here.
