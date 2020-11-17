@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crystal: refactor and add 0.35.1
-Date: Tue, 17 Nov 2020 01:37:43 +0000
-Message-ID: <103987.c728629557@nixpkgs.nixlore.dev>
-In-Reply-To: <103987@nixpkgs.nixlore.dev>
-References: <103987@nixpkgs.nixlore.dev>
+Subject: Re: Change all packages from "name" to "pname"+"version", remove all uses of meta.version and meta.tag
+Date: Tue, 17 Nov 2020 01:46:04 +0000
+Message-ID: <103997.c728632143@nixpkgs.nixlore.dev>
+In-Reply-To: <103997@nixpkgs.nixlore.dev>
+References: <103997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103987#issuecomment-728629557
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103997#issuecomment-728632143
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everything fixuped to keep crystal-0.32.0 and shards-0.11.0.
+I can do it too :)
