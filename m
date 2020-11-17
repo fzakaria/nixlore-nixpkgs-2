@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openjdk11: package is huger than expected
-Date: Tue, 17 Nov 2020 16:38:22 +0000
-Message-ID: <104038.c729049888@nixpkgs.nixlore.dev>
-In-Reply-To: <104038@nixpkgs.nixlore.dev>
-References: <104038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.vscode-json-languageserver: init at 1.3.1
+Date: Tue, 17 Nov 2020 16:46:02 +0000
+Message-ID: <104042.c729054674@nixpkgs.nixlore.dev>
+In-Reply-To: <104042@nixpkgs.nixlore.dev>
+References: <104042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104038#issuecomment-729049888
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104042#issuecomment-729054674
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A simple `strip lib/*/*.so lib/*.so` should do it than.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/287
