@@ -1,40 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdk: 5.0-20190224 -> 5.0-20200923
-Date: Tue, 17 Nov 2020 09:22:37 +0000
-Message-ID: <104036.patch.cbf437c44269@nixpkgs.nixlore.dev>
-In-Reply-To: <104036@nixpkgs.nixlore.dev>
-References: <104036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] toybox: 0.8.3 -> 0.8.4
+Date: Tue, 17 Nov 2020 09:22:40 +0000
+Message-ID: <104037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104036/commits/cbf437c442695e4a2c1c7307ec4ef96f6be3899e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104037
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
 
-diff --git a/pkgs/development/libraries/cdk/default.nix b/pkgs/development/libraries/cdk/default.nix
-index 8487435981ca..4613eefd3b90 100644
---- a/pkgs/development/libraries/cdk/default.nix
-+++ b/pkgs/development/libraries/cdk/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cdk";
--  version ="5.0-20190224";
-+  version ="5.0-20200923";
- 
-   buildInputs = [
-     ncurses
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-       "ftp://ftp.invisible-island.net/cdk/cdk-${version}.tgz"
-       "https://invisible-mirror.net/archives/cdk/cdk-${version}.tgz"
-     ];
--    sha256 = "0767xqwm377ak909c589vqm0v83slsnkm2ycq7bg545xx5nycncs";
-+    sha256 = "1vdakz119a13d7p7w53hk56fdmbkhv6y9xvdapcfnbnbh3l5szq0";
-   };
- 
-   meta = with stdenv.lib; {
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104037
+base-commit: d47eb666b1eb9d43d2bb261d3d9cd2b5a3e147a2
