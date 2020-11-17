@@ -1,28 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vulkan-tools-lunarg: init at 1.2.141.0
+Subject: Re: [PATCH 0/1] wine: only use strictDeps when mingwSupport is enabled
 Date: Tue, 17 Nov 2020 08:58:20 +0000
-Message-ID: <103957.c728786359@nixpkgs.nixlore.dev>
-In-Reply-To: <103957@nixpkgs.nixlore.dev>
-References: <103957@nixpkgs.nixlore.dev>
+Message-ID: <104001.merged.1605603500@nixpkgs.nixlore.dev>
+In-Reply-To: <104001@nixpkgs.nixlore.dev>
+References: <104001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103957#issuecomment-728786359
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104001
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
-
-On Tue, Nov 17, 2020, 4:44 PM Doron Behar <notifications@github.com> wrote:
-
-> *@doronbehar* approved this pull request.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/103957#pullrequestreview-532132770>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAGRJXBRNKUSTGKZKF7AV2LSQIZPXANCNFSM4TW3VI6Q>
-> .
->
+Merged into master as 0ccc3ec57110ef069b12dd565a8f98336a8dfa40.
