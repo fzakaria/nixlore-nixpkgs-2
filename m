@@ -1,17 +1,17 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: environment.memoryAllocator may cause crashes
-Date: Tue, 17 Nov 2020 14:09:52 +0000
-Message-ID: <100799.c728952594@nixpkgs.nixlore.dev>
-In-Reply-To: <100799@nixpkgs.nixlore.dev>
-References: <100799@nixpkgs.nixlore.dev>
+Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
+Date: Tue, 17 Nov 2020 15:18:27 +0000
+Message-ID: <100655.c728997296@nixpkgs.nixlore.dev>
+In-Reply-To: <100655@nixpkgs.nixlore.dev>
+References: <100655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100799#issuecomment-728952594
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-728997296
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->I will submit a pull request to remove Scudo from it
+I did with the `SteamLinuxRuntime_soldier` folder.
 
-Never mind, I fixed the segmentation faults; pull request incoming.
+[steam.log](https://github.com/NixOS/nixpkgs/files/5554355/steam.log)
