@@ -1,17 +1,15 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nnn:_3.4_=E2=86=92_3.5?=
-Date: Tue, 17 Nov 2020 10:38:15 +0000
-Message-ID: <104022.r532230494@nixpkgs.nixlore.dev>
-In-Reply-To: <104022@nixpkgs.nixlore.dev>
-References: <104022@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-client 3.0.3 crashes
+Date: Tue, 17 Nov 2020 10:45:42 +0000
+Message-ID: <103680.c728846063@nixpkgs.nixlore.dev>
+In-Reply-To: <103680@nixpkgs.nixlore.dev>
+References: <103680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104022#pullrequestreview-532230494
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103680#issuecomment-728846063
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+Same :/ very strange. Close? Or write a nixos test and bisect?
