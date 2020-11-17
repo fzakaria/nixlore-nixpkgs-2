@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia_10: rewrite
-Date: Tue, 17 Nov 2020 08:46:11 +0000
-Message-ID: <103783.c728779909@nixpkgs.nixlore.dev>
-In-Reply-To: <103783@nixpkgs.nixlore.dev>
-References: <103783@nixpkgs.nixlore.dev>
+Subject: Re: binutils postFixup is non-portable
+Date: Tue, 17 Nov 2020 08:48:13 +0000
+Message-ID: <103978.c728781014@nixpkgs.nixlore.dev>
+In-Reply-To: <103978@nixpkgs.nixlore.dev>
+References: <103978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103783#issuecomment-728779909
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103978#issuecomment-728781014
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would put the same as in 1.5, then see whether ofborg complains…
+> I'm not sure if using `${stdEnv.hostPlatform.extensions.sharedLibrary}` instead of .so is sufficient.
 
-Good idea. Done now.
+I don't have access to a darwin machine, so it may be hard to move forward unless there's someone who will do such checks.
