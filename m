@@ -1,17 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: binutils postFixup is non-portable
-Date: Tue, 17 Nov 2020 08:48:13 +0000
-Message-ID: <103978.c728781014@nixpkgs.nixlore.dev>
-In-Reply-To: <103978@nixpkgs.nixlore.dev>
-References: <103978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vulkan-tools-lunarg: init at 1.2.141.0
+Date: Tue, 17 Nov 2020 08:58:20 +0000
+Message-ID: <103957.c728786359@nixpkgs.nixlore.dev>
+In-Reply-To: <103957@nixpkgs.nixlore.dev>
+References: <103957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103978#issuecomment-728781014
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103957#issuecomment-728786359
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure if using `${stdEnv.hostPlatform.extensions.sharedLibrary}` instead of .so is sufficient.
+Thanks!
 
-I don't have access to a darwin machine, so it may be hard to move forward unless there's someone who will do such checks.
+On Tue, Nov 17, 2020, 4:44 PM Doron Behar <notifications@github.com> wrote:
+
+> *@doronbehar* approved this pull request.
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/103957#pullrequestreview-532132770>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAGRJXBRNKUSTGKZKF7AV2LSQIZPXANCNFSM4TW3VI6Q>
+> .
+>
