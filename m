@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mm: 2016.11.04 -> 2020.11.17
-Date: Tue, 17 Nov 2020 14:45:16 +0000
-Message-ID: <104055.rc525209201@nixpkgs.nixlore.dev>
-In-Reply-To: <104055.patch.d39e238ff437@nixpkgs.nixlore.dev>
-References: <104055@nixpkgs.nixlore.dev> <104055.patch.d39e238ff437@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2020 14:46:06 +0000
+Message-ID: <104055.rc525209903@nixpkgs.nixlore.dev>
+In-Reply-To: <104055.rc525209201@nixpkgs.nixlore.dev>
+References: <104055@nixpkgs.nixlore.dev> <104055.rc525209201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104055#discussion_r525209201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104055#discussion_r525209903
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://git.lost.host/meutraa/mm";
 >      license = stdenv.lib.licenses.isc;
 
-If you like you could add yourself as a maintainer.
+```suggestion
+    license = licenses.isc;
+```
+
+together with:
+
+```
+meta = with stdenv.lib; {
+```
