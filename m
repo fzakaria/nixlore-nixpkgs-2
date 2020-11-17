@@ -1,15 +1,17 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio3: add libjack2 at runtime
-Date: Tue, 17 Nov 2020 22:56:27 +0000
-Message-ID: <104084.closed.1605653787@nixpkgs.nixlore.dev>
-In-Reply-To: <104084@nixpkgs.nixlore.dev>
-References: <104084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remove genesis maintainer
+Date: Tue, 17 Nov 2020 22:58:03 +0000
+Message-ID: <104075.r532882785@nixpkgs.nixlore.dev>
+In-Reply-To: <104075@nixpkgs.nixlore.dev>
+References: <104075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104075#pullrequestreview-532882785
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
