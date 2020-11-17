@@ -1,15 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine: only use strictDeps when mingwSupport is enabled
-Date: Tue, 17 Nov 2020 08:58:20 +0000
-Message-ID: <104001.merged.1605603500@nixpkgs.nixlore.dev>
-In-Reply-To: <104001@nixpkgs.nixlore.dev>
-References: <104001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crate2nix: init at 0.8.0
+Date: Tue, 17 Nov 2020 08:59:23 +0000
+Message-ID: <104027.rc524986751@nixpkgs.nixlore.dev>
+In-Reply-To: <104027.patch.011ecb8f904d@nixpkgs.nixlore.dev>
+References: <104027@nixpkgs.nixlore.dev> <104027.patch.011ecb8f904d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104001
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104027#discussion_r524986751
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ccc3ec57110ef069b12dd565a8f98336a8dfa40.
+> diff --git a/pkgs/development/tools/rust/crate2nix/default.nix b/pkgs/development/tools/rust/crate2nix/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "crate2nix";
+> +  version = "0.8.0";
+> +
+> +  src = fetchFromGitHub
+> +    {
+
+```suggestion
+  src = fetchFromGitHub {
+```
