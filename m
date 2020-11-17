@@ -1,42 +1,31 @@
-From: "Jason Lau" <github.com@dotkr.nl>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reattach-to-user-namespace: 2.8 -> 2.9
-Date: Tue, 17 Nov 2020 04:36:08 +0000
-Message-ID: <104021.patch.49325a0d7f72@nixpkgs.nixlore.dev>
-In-Reply-To: <104021@nixpkgs.nixlore.dev>
-References: <104021@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_nnn:_3.4_=E2=86=92_3.5?=
+Date: Tue, 17 Nov 2020 04:50:16 +0000
+Message-ID: <104022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104021/commits/49325a0d7f727bb23464f2d996da613cc5c758a2
-X-GitHub-Login: dotkrnl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104022
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../darwin/reattach-to-user-namespace/default.nix    | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+###### Motivation for this change
+[CHANGELOG](https://github.com/jarun/nnn/blob/master/CHANGELOG)
 
-diff --git a/pkgs/os-specific/darwin/reattach-to-user-namespace/default.nix b/pkgs/os-specific/darwin/reattach-to-user-namespace/default.nix
-index 768ca6cf9c97..685837768504 100644
---- a/pkgs/os-specific/darwin/reattach-to-user-namespace/default.nix
-+++ b/pkgs/os-specific/darwin/reattach-to-user-namespace/default.nix
-@@ -1,12 +1,14 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchFromGitHub }:
- 
- stdenv.mkDerivation rec {
-   pname = "reattach-to-user-namespace";
--  version = "2.8";
-+  version = "2.9";
- 
--  src = fetchurl {
--    url = "https://github.com/ChrisJohnsen/tmux-MacOSX-pasteboard/archive/v${version}.tar.gz";
--    sha256 = "0xxxdd26rcplhpvi2vy6crxadk3d1qkq4xry10lwq6dyya2jf6wb";
-+  src = fetchFromGitHub {
-+    owner = "ChrisJohnsen";
-+    repo = "tmux-MacOSX-pasteboard";
-+    rev = "v${version}";
-+    sha256 = "1qgimh58hcx5f646gj2kpd36ayvrdkw616ad8cb3lcm11kg0ag79";
-   };
- 
-   buildFlags = [ "ARCHES=x86_64" ];
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104022
+base-commit: 80b6df2a17baed9a685fc0ef1002ea3fb297cbc8
