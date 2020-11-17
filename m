@@ -1,8 +1,8 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitwig-studio3: add libjack2 at runtime
-Date: Tue, 17 Nov 2020 22:56:17 +0000
-Message-ID: <104084.reopened.1605653777@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2020 22:56:27 +0000
+Message-ID: <104084.closed.1605653787@nixpkgs.nixlore.dev>
 In-Reply-To: <104084@nixpkgs.nixlore.dev>
 References: <104084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
