@@ -1,15 +1,16 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Tue, 17 Nov 2020 05:06:58 +0000
-Message-ID: <103462.c728688886@nixpkgs.nixlore.dev>
-In-Reply-To: <103462@nixpkgs.nixlore.dev>
-References: <103462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maestral-gui: 1.2.1 -> 1.2.2
+Date: Tue, 17 Nov 2020 06:00:06 +0000
+Message-ID: <103327.c728705734@nixpkgs.nixlore.dev>
+In-Reply-To: <103327@nixpkgs.nixlore.dev>
+References: <103327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103462#issuecomment-728688886
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103327#issuecomment-728705734
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a potential channel blocker from the Darwin merge. I've opened a PR to address it here: https://github.com/NixOS/nixpkgs/pull/104013
+> but maestral-qt doesn't play well with nix-review's read-only filesystem
+In what way @zyansheep
