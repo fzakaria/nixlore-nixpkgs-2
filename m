@@ -1,15 +1,15 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Change all packages from "name" to "pname"+"version", remove all uses of meta.version and meta.tag
-Date: Tue, 17 Nov 2020 12:03:50 +0000
-Message-ID: <103997.c728882699@nixpkgs.nixlore.dev>
-In-Reply-To: <103997@nixpkgs.nixlore.dev>
-References: <103997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Treewide: change all occurrences of "name" to "pname-version"
+Date: Tue, 17 Nov 2020 12:07:18 +0000
+Message-ID: <104045.c728884328@nixpkgs.nixlore.dev>
+In-Reply-To: <104045@nixpkgs.nixlore.dev>
+References: <104045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103997#issuecomment-728882699
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104045#issuecomment-728884328
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we should coordinate this with 21.03 release then?
+Is it expected that none of these derivations will build differently because the interpolated strings are the same as they were before?
