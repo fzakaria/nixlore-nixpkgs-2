@@ -1,33 +1,37 @@
-From: "alexjg" <alexjg@users.noreply.github.com>
+From: "Alex Good" <alex.good@mypulse.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fixDarwinDylibNames for libargon2
-Date: Tue, 17 Nov 2020 10:34:54 +0000
-Message-ID: <104041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fixDarwinDylibNames for libargon2
+Date: Tue, 17 Nov 2020 10:34:55 +0000
+Message-ID: <104041.patch.69439fe21ab9@nixpkgs.nixlore.dev>
+In-Reply-To: <104041@nixpkgs.nixlore.dev>
+References: <104041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104041/commits/69439fe21ab95c97248c819d7486f7f57f24c6bf
 X-GitHub-Login: alexjg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The dylib name for argon2 was incorrect, which was causing broken rpath entries in darwin executables.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104041
-base-commit: b605b989c5fa327625eb1027b06368bd26f08dd1
+ pkgs/development/libraries/libargon2/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libargon2/default.nix b/pkgs/development/libraries/libargon2/default.nix
+index 9bf05a679cc0..6de98f6b2da5 100644
+--- a/pkgs/development/libraries/libargon2/default.nix
++++ b/pkgs/development/libraries/libargon2/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, fetchpatch }:
++{ stdenv, fetchFromGitHub, fetchpatch, fixDarwinDylibNames }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libargon2";
+@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
+     sha256 = "0p4ry9dn0mi9js0byijxdyiwx74p1nr8zj7wjpd1fjgqva4sk23i";
+   };
+ 
++  nativeBuildInputs = [fixDarwinDylibNames];
++
+   patches = [
+     # TODO: remove when https://github.com/P-H-C/phc-winner-argon2/pull/277 is merged + released
+     (fetchpatch {
