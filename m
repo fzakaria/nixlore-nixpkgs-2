@@ -1,19 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmicrodns: Change platforms to `unix`
-Date: Tue, 17 Nov 2020 19:19:06 +0000
-Message-ID: <104071.c729145959@nixpkgs.nixlore.dev>
-In-Reply-To: <104071@nixpkgs.nixlore.dev>
-References: <104071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bat: Add update script
+Date: Tue, 17 Nov 2020 19:20:24 +0000
+Message-ID: <104072.rc525424999@nixpkgs.nixlore.dev>
+In-Reply-To: <104072.patch.de6eb0eb00d8@nixpkgs.nixlore.dev>
+References: <104072@nixpkgs.nixlore.dev> <104072.patch.de6eb0eb00d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104071#issuecomment-729145959
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104072#discussion_r525424999
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104071` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/bat/default.nix b/pkgs/tools/misc/bat/default.nix
+> @@ -38,10 +31,51 @@ rustPlatform.buildRustPackage rec {
+>        --prefix PATH : "${stdenv.lib.makeBinPath [ less ]}"
+>    '';
+>  
+> +  passthru = {
+> +    tests = { inherit (nixosTests) bat; };
+> +
+> +    updateScript = writeScript "update.sh" ''
+> +      #!${stdenv.shell}
 
-  1 package built:
+If you use `writeShellScript` instead you can avoid the shebang line and Nix will syntax-check it for you.
 
-- libmicrodns
+```suggestion
+    updateScript = writeShellScript "update.sh" ''
+```
