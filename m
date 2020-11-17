@@ -1,38 +1,54 @@
-From: "Sebastian Neubauer" <sebastian.neubauer@amd.com>
+From: "basile-henry" <basile-henry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amdvlk: 2020.Q4.3 -> 2020.Q4.4
-Date: Tue, 17 Nov 2020 10:19:22 +0000
-Message-ID: <104040.patch.6e4fbac88b9f@nixpkgs.nixlore.dev>
-In-Reply-To: <104040@nixpkgs.nixlore.dev>
-References: <104040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Reproducible setuptools
+Date: Tue, 17 Nov 2020 10:24:17 +0000
+Message-ID: <104009.c728835238@nixpkgs.nixlore.dev>
+In-Reply-To: <104009@nixpkgs.nixlore.dev>
+References: <104009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104040/commits/6e4fbac88b9f892d397eec36d3d38c6503699447
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104009#issuecomment-728835238
+X-GitHub-Login: basile-henry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/amdvlk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Building it once on darwin is indeed sufficient to check if the tar command works. Thanks for checking that :+1:
 
-diff --git a/pkgs/development/libraries/amdvlk/default.nix b/pkgs/development/libraries/amdvlk/default.nix
-index 033780b8ef65..541e15ea769f 100644
---- a/pkgs/development/libraries/amdvlk/default.nix
-+++ b/pkgs/development/libraries/amdvlk/default.nix
-@@ -21,13 +21,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "amdvlk";
--  version = "2020.Q4.3";
-+  version = "2020.Q4.4";
- 
-   src = fetchRepoProject {
-     name = "${pname}-src";
-     manifest = "https://github.com/GPUOpen-Drivers/AMDVLK.git";
-     rev = "refs/tags/v-${version}";
--    sha256 = "O1+w2R9Fvoc+1vegiCkBA9pE/yi/p0aK82fY4jML/2c=";
-+    sha256 = "vlTmJlBHRZOiQFsziefh9VIomFPv8oUr9paagC+q6+8=";
-   };
- 
-   buildInputs = [
+I just wanted to check for myself if `--check` recursed or not and as you said it does not:
+```
+➜ cat test.nix
+let pkgs = import <nixpkgs> {};
+
+    not-deterministic = pkgs.stdenv.mkDerivation {
+      name = "date";
+      buildPhase = ''
+        mkdir $out
+        date > $out/date
+      '';
+      phases = [ "buildPhase" ];
+    };
+in
+pkgs.stdenv.mkDerivation {
+  name = "test";
+  src = not-deterministic;
+  buildPhase = ''
+    mkdir $out
+    cp date $out/date
+  '';
+  phases = [ "unpackPhase" "buildPhase" ];
+}
+
+➜ nix-build test.nix
+/nix/store/sf7p5x1wr070vkg668dlndlfjhl83mbk-test
+
+➜ nix-build test.nix --check
+checking outputs of '/nix/store/53ryaaxhd4xd8bs4jh3rm3i0dbxf9fdf-test.drv'...
+unpacking sources
+unpacking source archive /nix/store/q3dnl180w8b7pc8lm4j8k978jr872n8p-date
+source root is date
+building
+/nix/store/sf7p5x1wr070vkg668dlndlfjhl83mbk-test
+
+➜ cat $(nix-build test.nix)/date
+Tue Nov 17 10:17:21 UTC 2020
+```
