@@ -1,30 +1,17 @@
-From: "Echo Nolan" <echo@echonolan.net>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duplicity: add missing boto3 dependency for new S3 backend
-Date: Tue, 17 Nov 2020 20:39:07 +0000
-Message-ID: <104089.patch.9c54156b09f5@nixpkgs.nixlore.dev>
-In-Reply-To: <104089@nixpkgs.nixlore.dev>
-References: <104089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bat: Add update script
+Date: Tue, 17 Nov 2020 20:44:56 +0000
+Message-ID: <104072.c729203429@nixpkgs.nixlore.dev>
+In-Reply-To: <104072@nixpkgs.nixlore.dev>
+References: <104072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104089/commits/9c54156b09f5f26f785a737c759924000d96c821
-X-GitHub-Login: enolan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104072#issuecomment-729203429
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/duplicity/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+I don't see anything about the way bat is written that would stop it from getting updated by r-ryantm. The last time it tried to update it was in May and it stopped early because there was already an open PR for the update.
 
-diff --git a/pkgs/tools/backup/duplicity/default.nix b/pkgs/tools/backup/duplicity/default.nix
-index c12cc1198c9c..74527a891147 100644
---- a/pkgs/tools/backup/duplicity/default.nix
-+++ b/pkgs/tools/backup/duplicity/default.nix
-@@ -49,6 +49,7 @@ pythonPackages.buildPythonApplication rec {
-   propagatedBuildInputs = with pythonPackages; [
-     b2sdk
-     boto
-+    boto3
-     cffi
-     cryptography
-     ecdsa
+This update script looks more complicated than necessary. Can we look for other Rust packages that already have updatescripts? https://github.com/Mic92/nix-update/ supports rust updates by the way.
