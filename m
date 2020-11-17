@@ -1,79 +1,76 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_14/16]_gnome-online-accounts:_3.37.90_=E2=86=92_3.38.0?=
-Date: Tue, 17 Nov 2020 18:29:53 +0000
-Message-ID: <104074.patch.ab7661ed7c43@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] libhandy_0: disable glade catalog
+Date: Tue, 17 Nov 2020 18:29:54 +0000
+Message-ID: <104074.patch.4a99872c976b@nixpkgs.nixlore.dev>
 In-Reply-To: <104074@nixpkgs.nixlore.dev>
 References: <104074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104074/commits/ab7661ed7c43f5c10695d584a3b9cebe19e8251b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104074/commits/4a99872c976bfff4fc422b79bd4411bf64d36fd5
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just translations
-https://ftp.gnome.org/pub/GNOME/sources/gnome-online-accounts/3.38/gnome-online-accounts-3.38.0.news
+It does not work with recent glade.
 ---
- .../libraries/gnome-online-accounts/default.nix    | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/libhandy/0.x.nix | 23 +++++----------------
+ 1 file changed, 5 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/libraries/gnome-online-accounts/default.nix b/pkgs/development/libraries/gnome-online-accounts/default.nix
-index b8369db59fbc..342cfcbc4da2 100644
---- a/pkgs/development/libraries/gnome-online-accounts/default.nix
-+++ b/pkgs/development/libraries/gnome-online-accounts/default.nix
+diff --git a/pkgs/development/libraries/libhandy/0.x.nix b/pkgs/development/libraries/libhandy/0.x.nix
+index 2923f2da25d0..9cf4f615dd28 100644
+--- a/pkgs/development/libraries/libhandy/0.x.nix
++++ b/pkgs/development/libraries/libhandy/0.x.nix
 @@ -1,6 +1,6 @@
- { stdenv
- , fetchFromGitLab
--, pkgconfig
-+, pkg-config
- , vala
- , glib
- , meson
-@@ -18,7 +18,7 @@
- , icu
- , glib-networking
- , libsoup
--, docbook_xsl
-+, docbook-xsl-nons
- , docbook_xml_dtd_412
- , gnome3
- , gcr
-@@ -30,7 +30,7 @@
+-{ stdenv, fetchFromGitLab, fetchpatch, meson, ninja, pkgconfig, gobject-introspection, vala
++{ stdenv, fetchFromGitLab, meson, ninja, pkgconfig, gobject-introspection, vala
+ , gtk-doc, docbook_xsl, docbook_xml_dtd_43
+-, gtk3, gnome3, glade
++, gtk3, gnome3
+ , dbus, xvfb_run, libxml2
+ , hicolor-icon-theme
+ }:
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+   pname = "libhandy";
+   version = "0.0.13";
  
- stdenv.mkDerivation rec {
-   pname = "gnome-online-accounts";
--  version = "3.37.90";
-+  version = "3.38.0";
+-  outputs = [ "out" "dev" "devdoc" "glade" ];
++  outputs = [ "out" "dev" "devdoc" ];
+   outputBin = "dev";
  
-   # https://gitlab.gnome.org/GNOME/gnome-online-accounts/issues/87
    src = fetchFromGitLab {
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-     owner = "GNOME";
-     repo = "gnome-online-accounts";
-     rev = version;
--    sha256 = "05ahib6bjbfyj2gbqjijzg9i7x1q0r67hyph0fbrgnnadlpk2cv8";
-+    sha256 = "sha256-NRGab/CMJxe31rr20+5wYZF2rOzoSNdztfNVojBd5ag=";
+@@ -20,32 +20,19 @@ stdenv.mkDerivation rec {
+     sha256 = "1y23k623sjkldfrdiwfarpchg5mg58smcy1pkgnwfwca15wm1ra5";
    };
  
-   outputs = [ "out" "man" "dev" "devdoc" ];
-@@ -52,16 +52,16 @@ stdenv.mkDerivation rec {
+-  patches = [
+-    # Fix build with Glade 3.36.0
+-    # https://source.puri.sm/Librem5/libhandy/merge_requests/451
+-    (fetchpatch {
+-      url = "https://source.puri.sm/Librem5/libhandy/commit/887beedb467984ab5c7b91830181645fadef7849.patch";
+-      sha256 = "0qgh4i0l1028qxqmig4x2c10yj5s80skl70qnc5wnp71s45alvk5";
+-      excludes = [ "glade/glade-hdy-header-bar.c" ];
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     meson ninja pkgconfig gobject-introspection vala libxml2
+     gtk-doc docbook_xsl docbook_xml_dtd_43
+   ];
+-  buildInputs = [ gnome3.gnome-desktop gtk3 glade libxml2 ];
++  buildInputs = [ gnome3.gnome-desktop gtk3 libxml2 ];
+   checkInputs = [ dbus xvfb_run hicolor-icon-theme ];
+ 
+   mesonFlags = [
+     "-Dgtk_doc=true"
+-    "-Dglade_catalog=enabled"
++    "-Dglade_catalog=disabled"
+     "-Dintrospection=enabled"
    ];
  
-   nativeBuildInputs = [
--    dbus # used for checks and pkgconfig to install dbus service/s
-+    dbus # used for checks and pkg-config to install dbus service/s
-     docbook_xml_dtd_412
--    docbook_xsl
-+    docbook-xsl-nons
-     gettext
-     gobject-introspection
-     gtk-doc
-     libxslt
-     meson
-     ninja
--    pkgconfig
-+    pkg-config
-     python3
-     vala
-     wrapGAppsHook
+-  PKG_CONFIG_GLADEUI_2_0_MODULEDIR = "${placeholder "glade"}/lib/glade/modules";
+-  PKG_CONFIG_GLADEUI_2_0_CATALOGDIR = "${placeholder "glade"}/share/glade/catalogs";
+-
+   doCheck = true;
+ 
+   checkPhase = ''
