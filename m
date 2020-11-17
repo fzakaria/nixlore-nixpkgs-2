@@ -1,15 +1,17 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "winpat" <winpat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vulkan-tools-lunarg: init at 1.2.141.0
-Date: Tue, 17 Nov 2020 07:09:59 +0000
-Message-ID: <103957.c728734456@nixpkgs.nixlore.dev>
-In-Reply-To: <103957@nixpkgs.nixlore.dev>
-References: <103957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypoint: init at 0.1.5
+Date: Tue, 17 Nov 2020 07:19:26 +0000
+Message-ID: <103754.c728738129@nixpkgs.nixlore.dev>
+In-Reply-To: <103754@nixpkgs.nixlore.dev>
+References: <103754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103957#issuecomment-728734456
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103754#issuecomment-728738129
+X-GitHub-Login: winpat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've made some changes to the metadata of both packages and it should be a little clearer, although given the similarity of both project and their similar naming there's only so much that can be done...
+> I'm also happy to add back in the git stuff for setting the version if you'd like
+
+That sounds like a good idea.
