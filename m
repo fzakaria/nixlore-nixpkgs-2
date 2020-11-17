@@ -1,35 +1,56 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gst_all_1.gst-plugins-bad: libva is Linux-only
-Date: Tue, 17 Nov 2020 21:39:00 +0000
-Message-ID: <104098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gst_all_1.gst-plugins-bad: libva/v4l2codecs are Linux-only. Fixes #104062
+Date: Tue, 17 Nov 2020 21:39:01 +0000
+Message-ID: <104098.patch.691e6e4c2600@nixpkgs.nixlore.dev>
+In-Reply-To: <104098@nixpkgs.nixlore.dev>
+References: <104098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104098/commits/691e6e4c26007f70b91f608e585f486aaf1f16ed
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #104062 (build on Darwin).
-
-This will be a mass-rebuild because `buildInputs` was reordered, but I want to switch to `staging` only after ofborg or somebody else confirms the build.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104098
-base-commit: 04a641bd4fee0f6b5bf8563d1f98434e1f692814
+ pkgs/development/libraries/gstreamer/bad/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index a29fad8a4c94..0863d7d1a3e7 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -161,7 +161,6 @@ in stdenv.mkDerivation rec {
+     soundtouch
+     srtp
+     fluidsynth
+-    libva
+     libvdpau
+     libwebp
+     xvidcore
+@@ -180,6 +179,7 @@ in stdenv.mkDerivation rec {
+     faac
+   ] ++ optionals stdenv.isLinux [
+     bluez
++    libva # vaapi requires libva -> libdrm -> libpciaccess, which is Linux-only in nixpkgs
+     wayland
+     wayland-protocols
+   ] ++ optionals (!stdenv.isDarwin) [
+@@ -259,6 +259,9 @@ in stdenv.mkDerivation rec {
+     "-Dwpe=disabled" # required `wpe-webkit` library not packaged in nixpkgs as of writing
+     "-Dzxing=disabled" # required `zxing-cpp` library not packaged in nixpkgs as of writing
+   ]
++  ++ optionals (!stdenv.isLinux) [
++    "-Dva=disabled" # see comment on `libva` in `buildInputs`
++  ]
+   ++ optionals stdenv.isDarwin [
+     "-Dbluez=disabled"
+     "-Dchromaprint=disabled"
+@@ -272,6 +275,7 @@ in stdenv.mkDerivation rec {
+     "-Ddvb=disabled"
+     "-Dfbdev=disabled"
+     "-Duvch264=disabled" # requires gudev
++    "-Dv4l2codecs=disabled" # requires gudev
+     "-Dladspa=disabled" # requires lrdf
+     "-Dwebrtc=disabled" # requires libnice, which as of writing doesn't work on Darwin in nixpkgs
+     "-Dwildmidi=disabled" # see dependencies above
