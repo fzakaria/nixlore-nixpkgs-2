@@ -1,10 +1,12 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crate2nix: init at 0.8.0
-Date: Tue, 17 Nov 2020 06:23:29 +0000
-Message-ID: <104027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crate2nix: init at 0.8.0
+Date: Tue, 17 Nov 2020 06:23:30 +0000
+Message-ID: <104027.patch.011ecb8f904d@nixpkgs.nixlore.dev>
+In-Reply-To: <104027@nixpkgs.nixlore.dev>
+References: <104027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104027/commits/011ecb8f904daf95f238cc594f016f15a97cd7f3
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,76 @@ Content-Transfer-Encoding: 8bit
 crate2nix is a tool that "generates nix build files for rust crates
 using cargo".
 
-###### Motivation for this change
-
-For flakes-enabled Rust projects, it would be very nice to rely on crate2nix through Nixpkgs, rather than having to add a non-flake input. If it's in Nixpkgs, it's built by Hydra, and the result will be uploaded to the cache, meaning users don't have to rebuild it every time (themselves, at least).
-
-Closes https://github.com/kolloch/crate2nix/issues/137.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
+ .../tools/rust/crate2nix/default.nix          | 47 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/tools/rust/crate2nix/default.nix
 
-cc @andir @kolloch: I added you two as maintainers for obvious reasons -- if, for whatever reason, you'd rather not be added, let me know and I'll remove your name.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/104027
-base-commit: bbd083c7f206670a9a2134aa3435d63f59b82336
+diff --git a/pkgs/development/tools/rust/crate2nix/default.nix b/pkgs/development/tools/rust/crate2nix/default.nix
+new file mode 100644
+index 000000000000..a941d43bb9d8
+--- /dev/null
++++ b/pkgs/development/tools/rust/crate2nix/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, makeWrapper
++
++, cargo
++, nix
++, nix-prefetch-git
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "crate2nix";
++  version = "0.8.0";
++
++  src = fetchFromGitHub
++    {
++      owner = "kolloch";
++      repo = pname;
++      rev = version;
++      sha256 = "sha256-pqg1BsEq3kGmUzt1zpQvXgdnRcIsiuIyvtUBi3VxtZ4=";
++    } + "/crate2nix";
++
++  cargoSha256 = "sha256-dAMWrGNMleQ3lDbG46Hr4qvCyxR+QcPOUZw9r2/CxV4=";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  # Tests use nix(1), which tries (and fails) to set up /nix/var inside the
++  # sandbox
++  doCheck = false;
++
++  postFixup = ''
++    wrapProgram $out/bin/crate2nix \
++        --suffix PATH ":" ${lib.makeBinPath [ cargo nix nix-prefetch-git ]}
++  '';
++
++  meta = with lib; {
++    description = "A Nix build file generator for Rust crates.";
++    longDescription = ''
++      Crate2nix generates Nix files from Cargo.toml/lock files
++      so that you can build every crate individually in a Nix sandbox.
++    '';
++    homepage = "https://github.com/kolloch/crate2nix";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ kolloch andir cole-h ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7a55699da1d0..6541b5fcbf94 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9969,6 +9969,8 @@ julia_15 = callPackage ../development/compilers/julia/1.5.nix {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
++  crate2nix = callPackage ../development/tools/rust/crate2nix { };
++
+   maturin = callPackage ../development/tools/rust/maturin { };
+   inherit (rustPackages) rls;
+   rustfmt = rustPackages.rustfmt;
