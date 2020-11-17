@@ -1,15 +1,27 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: R built with MKL computes incorrect results
-Date: Tue, 17 Nov 2020 19:29:05 +0000
-Message-ID: <104026.c729151302@nixpkgs.nixlore.dev>
-In-Reply-To: <104026@nixpkgs.nixlore.dev>
-References: <104026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia_10: rewrite
+Date: Tue, 17 Nov 2020 19:41:44 +0000
+Message-ID: <103783.rc525442736@nixpkgs.nixlore.dev>
+In-Reply-To: <103783.rc524306957@nixpkgs.nixlore.dev>
+References: <103783@nixpkgs.nixlore.dev> <103783.rc524306957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104026#issuecomment-729151302
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103783#discussion_r525442736
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested numpy built using the same overlay and got correct results, so this seems to be specific to R.
+> diff --git a/pkgs/development/compilers/julia/1.0.nix b/pkgs/development/compilers/julia/1.0.nix
+> @@ -1,9 +1,209 @@
+> [...]
+> +  makeFlags =
+> +    let
+> +      arch = stdenv.lib.head (stdenv.lib.splitString "-" stdenv.system);
+> +      march = { x86_64 = stdenv.hostPlatform.platform.gcc.arch or "x86-64"; i686 = "pentium4"; }.${arch}
+> +              or (throw "unsupported architecture: ${arch}");
+> +      # Julia requires Pentium 4 (SSE2) or better
+> +      cpuTarget = { x86_64 = "x86-64"; i686 = "pentium4"; }.${arch}
+> +                  or (throw "unsupported architecture: ${arch}");
+
+First of all these are not even gcc options (apparently llc, but I am not sure there are no catches)…
