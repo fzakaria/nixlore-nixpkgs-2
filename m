@@ -1,88 +1,40 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_09/16]_glade:_3.36.0_=E2=86=92_3.38.1?=
-Date: Tue, 17 Nov 2020 18:29:48 +0000
-Message-ID: <104074.patch.f0e0e272de89@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_10/16]_gnome3.aisleriot:_3.22.11_=E2=86=92_3.22.13?=
+Date: Tue, 17 Nov 2020 18:29:49 +0000
+Message-ID: <104074.patch.f4ce49f9898f@nixpkgs.nixlore.dev>
 In-Reply-To: <104074@nixpkgs.nixlore.dev>
 References: <104074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104074/commits/f0e0e272de8900bc0e077477d4605666c22a0b0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104074/commits/f4ce49f9898f11f61f8b7f6369b42af4735f0636
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ftp.gnome.org/pub/GNOME/sources/glade/3.37/glade-3.37.0.news
-https://ftp.gnome.org/pub/GNOME/sources/glade/3.38/glade-3.38.0.news
-https://ftp.gnome.org/pub/GNOME/sources/glade/3.38/glade-3.38.1.news
+https://gitlab.gnome.org/GNOME/aisleriot/-/compare/3.22.11...3.22.13
 ---
- pkgs/development/tools/glade/default.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ pkgs/desktops/gnome-3/games/aisleriot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/glade/default.nix b/pkgs/development/tools/glade/default.nix
-index 85bc037b1976..4cc7dbd8a7c2 100644
---- a/pkgs/development/tools/glade/default.nix
-+++ b/pkgs/development/tools/glade/default.nix
-@@ -2,14 +2,19 @@
- , gettext
- , fetchurl
- , python3
-+, meson
-+, ninja
- , pkg-config
- , gtk3
- , glib
-+, gjs
-+, webkitgtk
- , gobject-introspection
- , wrapGAppsHook
- , itstool
- , libxml2
- , docbook-xsl-nons
-+, docbook_xml_dtd_42
- , gnome3
- , gdk-pixbuf
- , libxslt
-@@ -18,19 +23,22 @@
+diff --git a/pkgs/desktops/gnome-3/games/aisleriot/default.nix b/pkgs/desktops/gnome-3/games/aisleriot/default.nix
+index d58e608c9576..e441462921b5 100644
+--- a/pkgs/desktops/gnome-3/games/aisleriot/default.nix
++++ b/pkgs/desktops/gnome-3/games/aisleriot/default.nix
+@@ -19,14 +19,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "glade";
--  version = "3.36.0";
-+  version = "3.38.1";
+   pname = "aisleriot";
+-  version = "3.22.11";
++  version = "3.22.13";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/glade/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "023gx8rj51njn8fsb6ma5kz1irjpxi4js0n8rwy22inc4ysldd8r";
-+    sha256 = "1kfgs2dpjd8dnnjkfc4xdy8yjjavlzimqzyfr1pq1m1h96z506hp";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = pname;
+     rev = version;
+-    sha256 = "1asm0y6485xqsysdg586y3hzz8bhxqwnc82k6vhfnxpxz7l62qa1";
++    sha256 = "05k84bbgrrxchxg08l1jjcz384kpjdmxd24g0wnf731aa9zcnp5k";
    };
  
    nativeBuildInputs = [
-+    meson
-+    ninja
-     pkg-config
-     gettext
-     itstool
-     wrapGAppsHook
-     docbook-xsl-nons
-+    docbook_xml_dtd_42
-     libxslt
-     libxml2
-     gobject-introspection
-@@ -39,6 +47,8 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     gtk3
-     glib
-+    gjs
-+    webkitgtk
-     libxml2
-     python3
-     python3.pkgs.pygobject3
-@@ -47,8 +57,6 @@ stdenv.mkDerivation rec {
-     gnome3.adwaita-icon-theme
-   ];
- 
--  enableParallelBuilding = true;
--
-   passthru = {
-     updateScript = gnome3.updateScript {
-       packageName = pname;
