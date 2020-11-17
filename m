@@ -1,17 +1,15 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vulkan-tools-lunarg: init at 1.2.141.0
-Date: Tue, 17 Nov 2020 19:16:17 +0000
-Message-ID: <103957.c729144412@nixpkgs.nixlore.dev>
-In-Reply-To: <103957@nixpkgs.nixlore.dev>
-References: <103957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.libvirt: 0.6.2 -> 0.6.3
+Date: Tue, 17 Nov 2020 19:18:11 +0000
+Message-ID: <103928.merged.1605640691@nixpkgs.nixlore.dev>
+In-Reply-To: <103928@nixpkgs.nixlore.dev>
+References: <103928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103957#issuecomment-729144412
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103928
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Ralith, Would it be possible for you to write a comment explaining the dontPatchElf and libPath lines?
-
-I'm not sure, actually. @CajuM wrote those, maybe they can help?
+Merged into master as 9b5f49e2f79d9f5ace0c5674aaa33e631b129876.
