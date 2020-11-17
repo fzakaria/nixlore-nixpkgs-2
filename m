@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uefitool.new-engine: A57 -> A58
-Date: Tue, 17 Nov 2020 15:12:50 +0000
-Message-ID: <103853.merged.1605625970@nixpkgs.nixlore.dev>
-In-Reply-To: <103853@nixpkgs.nixlore.dev>
-References: <103853@nixpkgs.nixlore.dev>
+Subject: Re: Ceph build broken in unstable
+Date: Tue, 17 Nov 2020 15:32:24 +0000
+Message-ID: <104047.c729006332@nixpkgs.nixlore.dev>
+In-Reply-To: <104047@nixpkgs.nixlore.dev>
+References: <104047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103853
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104047#issuecomment-729006332
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 490342ffe855d56b8d43d2019cd1a16a5261b915.
+Oh, wow, I had forgotten how hacky the py integration is.. Let's say within the week instead :sweat_smile:
