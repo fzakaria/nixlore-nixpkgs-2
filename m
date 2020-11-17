@@ -1,35 +1,47 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/builders: Remove out-of-date example
-Date: Tue, 17 Nov 2020 16:29:02 +0000
-Message-ID: <104060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/builders: Remove out-of-date example
+Date: Tue, 17 Nov 2020 16:29:03 +0000
+Message-ID: <104060.patch.4984b2d56c50@nixpkgs.nixlore.dev>
+In-Reply-To: <104060@nixpkgs.nixlore.dev>
+References: <104060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104060/commits/4984b2d56c50f5f0b8829a8dd2a5df95513116a8
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Pamplemousse <xav.maso@gmail.com>
-
-###### Motivation for this change
-
-There is no `autojump-share` script!
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104060
-base-commit: bbd083c7f206670a9a2134aa3435d63f59b82336
+ doc/builders/packages/shell-helpers.xml | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/doc/builders/packages/shell-helpers.xml b/doc/builders/packages/shell-helpers.xml
+index cb70d527d67b..a4ac9022c4ce 100644
+--- a/doc/builders/packages/shell-helpers.xml
++++ b/doc/builders/packages/shell-helpers.xml
+@@ -6,20 +6,16 @@
+  <para>
+   Some packages provide the shell integration to be more useful. But unlike other systems, nix doesn't have a standard share directory location. This is why a bunch <command>PACKAGE-share</command> scripts are shipped that print the location of the corresponding shared folder. Current list of such packages is as following:
+   <itemizedlist>
+-   <listitem>
+-    <para>
+-     <literal>autojump</literal>: <command>autojump-share</command>
+-    </para>
+-   </listitem>
+    <listitem>
+     <para>
+      <literal>fzf</literal>: <command>fzf-share</command>
+     </para>
+    </listitem>
+   </itemizedlist>
+-  E.g. <literal>autojump</literal> can then used in the .bashrc like this:
++  E.g. <literal>fzf</literal> can then used in the .bashrc like this:
+ <screen>
+-  source "$(autojump-share)/autojump.bash"
++  source "$(fzf-share)/completion.bash"
++  source "$(fzf-share)/key-bindings.bash"
+ </screen>
+  </para>
+ </section>
