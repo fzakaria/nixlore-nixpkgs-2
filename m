@@ -1,15 +1,15 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musl: 1.2.0 -> 1.2.1
-Date: Tue, 17 Nov 2020 09:30:51 +0000
-Message-ID: <104039.c728804944@nixpkgs.nixlore.dev>
-In-Reply-To: <104039@nixpkgs.nixlore.dev>
-References: <104039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Reproducible setuptools
+Date: Tue, 17 Nov 2020 09:35:18 +0000
+Message-ID: <104009.c728807433@nixpkgs.nixlore.dev>
+In-Reply-To: <104009@nixpkgs.nixlore.dev>
+References: <104009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104039#issuecomment-728804944
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104009#issuecomment-728807433
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofBorg build musl
+@GrahamcOfBorg build python3.pkgs.setuptools
