@@ -1,49 +1,34 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: MuPDF thinks it wasn't built with a new-enough FreeGLUT, yet there doesn't appear to exist a new-enough FreeGLUT for it
-Date: Tue, 17 Nov 2020 02:59:02 +0000
-Message-ID: <104017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] xterm: 353 -> 362, add test, add update script
+Date: Tue, 17 Nov 2020 03:22:00 +0000
+Message-ID: <104018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104017
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104018
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Although the Nix expression for [MuPDF](https://mupdf.com) does provide FreeGLUT to its build— https://github.com/NixOS/nixpkgs/blob/3bf2464a68ee3f9c258cd503078c7e6c0f5349b4/pkgs/applications/misc/mupdf/default.nix#L53 —`mupdf-gl` issues the following warning when run—
-> warning: This version of MuPDF has been built WITHOUT clipboard or unicode input support!
-> warning: Please file a complaint with your friendly local distribution manager.
+###### Motivation for this change
+- Update
+- Add update script
+- Add test
 
-—which, grepping the source code, I see is issued [if a macro `FREEGLUT` is not defined or `GLUT_API_VERSION` is less than 6](https://git.ghostscript.com/?p=mupdf.git;a=blob;f=platform/gl/gl-ui.c;h=838ce61ade8acfc550e1d8409cf93f7bba0e9b63;hb=HEAD#l399). Grepping the source of the FreeGLUT version that nixpkgs provides, 3.2.1, the only mention I see of `GLUT_API_VERSION` is the following at [line 123 of its file `include/GL/freeglut_std.h`](https://sourceforge.net/p/freeglut/code/HEAD/tree/tags/FG_3_2_1/include/GL/freeglut_std.h#l123):
-```c
-#define  GLUT_API_VERSION     4
-```
+###### Things done
 
-3.2.1 seems to be the most recent version of FreeGLUT, so I'm afraid I don't know what MuPDF is thinking to expect a `GLUT_API_VERSION` of 6 or higher.
-
-**Expected behavior**
-`mupdf-gl` should run without issuing warnings about its packaging.
-
-**Notify maintainers**
-@vrthra and @fpletz as package maintainers for MuPDF, @wamserma who recently updated the MuPDF expression, and @bjornfor as package maintainer for FreeGLUT
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.75-hardened, NixOS, 21.03pre251971.a371c107116 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.8`
- - channels(root): `"nixos-21.03pre251971.a371c107116"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: [mupdf] # and freeglut?
-# a list of nixos modules affected by the problem
-module: []
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/104017
+GitHub: https://github.com/NixOS/nixpkgs/pull/104018
+base-commit: 80b6df2a17baed9a685fc0ef1002ea3fb297cbc8
