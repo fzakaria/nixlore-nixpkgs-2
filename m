@@ -1,35 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mm: 2016.11.04 -> 2020.11.17
-Date: Tue, 17 Nov 2020 14:46:06 +0000
-Message-ID: <104055.rc525209903@nixpkgs.nixlore.dev>
-In-Reply-To: <104055.rc525209201@nixpkgs.nixlore.dev>
-References: <104055@nixpkgs.nixlore.dev> <104055.rc525209201@nixpkgs.nixlore.dev>
+Subject: Re: openjdk11: package is huger than expected
+Date: Tue, 17 Nov 2020 14:50:35 +0000
+Message-ID: <104038.c728978518@nixpkgs.nixlore.dev>
+In-Reply-To: <104038@nixpkgs.nixlore.dev>
+References: <104038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104055#discussion_r525209903
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104038#issuecomment-728978518
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/mm/default.nix b/pkgs/applications/networking/instant-messengers/mm/default.nix
-> @@ -1,21 +1,20 @@
-> [...]
->  
-> +  vendorSha256 = "sha256-zJJ9PzQShv2iRNyCg1XVscbwjV9ZtMIojJDtXXm3rVM=";
-> +
->    meta = {
->      description = "A file system based matrix client";
-> -    homepage = "https://gitlab.com/meutraa/mm";
-> +    homepage = "https://git.lost.host/meutraa/mm";
->      license = stdenv.lib.licenses.isc;
-
-```suggestion
-    license = licenses.isc;
-```
-
-together with:
+I am confused... Which openjdk are you pulling?
 
 ```
-meta = with stdenv.lib; {
+upstream_nix on  master λ nix-build -A openjdk11
+/nix/store/rmk1s78arwlmwc2vc9j493kkrzxjp121-openjdk-11.0.9+11
+
+upstream_nix on  master λ find ./result/ -name 'libjvm.so' -exec ls -lah {} \;
+-r--r--r-- 1 tsteinbach tsteinbach 21M Dec 31  1969 ./result/lib/openjdk/lib/server/libjvm.so
+```
+
+All of these may be interesting flags for our builds: (from https://ci.adoptopenjdk.net/job/build-scripts/job/jobs/job/jdk11u/job/jdk11u-linux-x64-hotspot/803/consoleText)
+
+```
+--with-jvm-features=shenandoahgc
+--with-debug-level=release
+--with-native-debug-symbols=none
+--with-jvm-variants=server
+--disable-warnings-as-errors
+--enable-ccache
+--enable-dtrace=auto
 ```
