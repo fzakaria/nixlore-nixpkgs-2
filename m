@@ -1,31 +1,38 @@
-From: "toonn" <toonn@toonn.io>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gumbo: Add darwin to platforms
-Date: Tue, 17 Nov 2020 20:07:04 +0000
-Message-ID: <104086.patch.327a00a7cf11@nixpkgs.nixlore.dev>
-In-Reply-To: <104086@nixpkgs.nixlore.dev>
-References: <104086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] selinux: 2.9 -> 3.0
+Date: Tue, 17 Nov 2020 20:10:44 +0000
+Message-ID: <104087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104086/commits/327a00a7cf11f9d5fc12d4bab6cba58ab58006a4
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104087
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gumbo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/gumbo/default.nix b/pkgs/development/libraries/gumbo/default.nix
-index 9acc48ae0b85..e8035d8b1cf9 100644
---- a/pkgs/development/libraries/gumbo/default.nix
-+++ b/pkgs/development/libraries/gumbo/default.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     description = "C99 HTML parsing algorithm";
-     homepage = "https://github.com/google/gumbo-parser";
-     maintainers = [ maintainers.nico202 ];
--    platforms = platforms.linux;
-+    platforms = with platforms; linux ++ darwin;
-     license = licenses.asl20;
-   };
- }
+Notably, Python 2 code is not be supported in this project anymore and
+new Python code should be written only for Python 3, which is no longer
+restricted to Python 3.7 (see 780fb563c74171aafc2fb802cfdebd56a68d0705,
+5dfd3c497540bb172ff0d04cc8eb5ecbeb59b938)
+
+https://github.com/SELinuxProject/selinux/releases/tag/20191204
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104087
+base-commit: e949d758998fafbef608adcf9f54d79a6e7da4c8
