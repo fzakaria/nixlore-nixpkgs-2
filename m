@@ -1,84 +1,37 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_07/16]_gspell:_1.8.4_=E2=86=92_1.9.1?=
-Date: Tue, 17 Nov 2020 18:29:46 +0000
-Message-ID: <104074.patch.9bf45755a85a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_08/16]_gnome-user-docs:_3.38.0_=E2=86=92_3.38.1?=
+Date: Tue, 17 Nov 2020 18:29:47 +0000
+Message-ID: <104074.patch.613f224d3569@nixpkgs.nixlore.dev>
 In-Reply-To: <104074@nixpkgs.nixlore.dev>
 References: <104074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104074/commits/9bf45755a85a4880e5e2f8d95718f58f35201706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104074/commits/613f224d356931b3ff3b49f5aaf29ed0f4a662d2
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gspell/-/commit/5300d93dae00998801ef1be48da71dac4e2ebd1b
+https://ftp.gnome.org/pub/GNOME/sources/gnome-user-docs/3.38/gnome-user-docs-3.38.1.news
 ---
- pkgs/development/libraries/gspell/default.nix | 43 ++++++++++++++-----
- 1 file changed, 33 insertions(+), 10 deletions(-)
+ pkgs/data/documentation/gnome-user-docs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gspell/default.nix b/pkgs/development/libraries/gspell/default.nix
-index 582244f4f497..37e54c825955 100644
---- a/pkgs/development/libraries/gspell/default.nix
-+++ b/pkgs/development/libraries/gspell/default.nix
-@@ -1,27 +1,50 @@
--{ stdenv, fetchurl, pkgconfig, libxml2, glib, gtk3, enchant2, isocodes, vala, gobject-introspection, gnome3 }:
-+{ stdenv
-+, fetchurl
-+, pkgconfig
-+, libxml2
-+, glib
-+, gtk3
-+, enchant2
-+, icu
-+, vala
-+, gobject-introspection
-+, gnome3
-+}:
+diff --git a/pkgs/data/documentation/gnome-user-docs/default.nix b/pkgs/data/documentation/gnome-user-docs/default.nix
+index 91abb04116a9..688c606519a0 100644
+--- a/pkgs/data/documentation/gnome-user-docs/default.nix
++++ b/pkgs/data/documentation/gnome-user-docs/default.nix
+@@ -9,11 +9,11 @@
  
--let
-+stdenv.mkDerivation rec {
-   pname = "gspell";
--  version = "1.8.4";
--in stdenv.mkDerivation rec {
--  name = "${pname}-${version}";
-+  version = "1.9.1";
- 
-   outputs = [ "out" "dev" ];
-   outputBin = "dev";
+ stdenv.mkDerivation rec {
+   pname = "gnome-user-docs";
+-  version = "3.38.0";
++  version = "3.38.1";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1d23pl9956dkpy52pbndp0vrba0y030msh1issdl84z82skickfg";
-+    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "1pdb4gbjrs8mk6r0ipw5vxyvzav1wvkjq46kiq53r3nyznfpdfyw";
+     url = "mirror://gnome/sources/gnome-user-docs/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "12pfvivsgz4qvx3y6zndxln28fgvbdv2kjy6l892i4f5bmdxplrq";
++    sha256 = "0j4yfv6b31dwv3aky20bnap6gql1xpl3fz3qzjx1lmr3bngz92jf";
    };
  
--  propagatedBuildInputs = [ enchant2 ]; # required for pkgconfig
-+  nativeBuildInputs = [
-+    pkgconfig
-+    vala
-+    gobject-introspection
-+    libxml2
-+  ];
- 
--  nativeBuildInputs = [ pkgconfig vala gobject-introspection libxml2 ];
--  buildInputs = [ glib gtk3 isocodes ];
-+  buildInputs = [
-+    glib
-+    gtk3
-+    icu
-+  ];
-+
-+  propagatedBuildInputs = [
-+    # required for pkgconfig
-+    enchant2
-+  ];
- 
-   passthru = {
-     updateScript = gnome3.updateScript {
-       packageName = pname;
-+      versionPolicy = "none";
-     };
-   };
- 
+   nativeBuildInputs = [
