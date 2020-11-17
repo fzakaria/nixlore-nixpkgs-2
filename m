@@ -1,33 +1,31 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aliases: rfkill is replaced by utillinux, not util-linux
-Date: Tue, 17 Nov 2020 19:14:22 +0000
-Message-ID: <104078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aliases: rfkill is replaced by utillinux, not util-linux
+Date: Tue, 17 Nov 2020 19:14:23 +0000
+Message-ID: <104078.patch.955548855dad@nixpkgs.nixlore.dev>
+In-Reply-To: <104078@nixpkgs.nixlore.dev>
+References: <104078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104078/commits/955548855dad8a3d249bc9ab36a2578aaa6d12fe
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Stumbled upon the warning for rfkill, however the replacement package is called utillinux (at least in nixpkgs) and not util-inux
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104078
-base-commit: bdcd2d82eea6c7f0f1a9eba479e748f90be0e2d3
+ pkgs/top-level/aliases.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 4bdb91651f74..ddd94bc9b9a4 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -488,7 +488,7 @@ mapAliases ({
+   recordmydesktop = throw "recordmydesktop has been removed from nixpkgs, as it's unmaintained and uses deprecated libraries"; # added 2019-12-10
+   gtk-recordmydesktop = throw "gtk-recordmydesktop has been removed from nixpkgs, as it's unmaintained and uses deprecated libraries"; # added 2019-12-10
+   qt-recordmydesktop = throw "qt-recordmydesktop has been removed from nixpkgs, as it's abandoned and uses deprecated libraries"; # added 2019-12-10
+-  rfkill = throw "rfkill has been removed, as it's included in util-linux"; # added 2020-08-23
++  rfkill = throw "rfkill has been removed, as it's included in utillinux"; # added 2020-08-23
+   riak-cs = throw "riak-cs is not maintained anymore"; # added 2020-10-14
+   rkt = throw "rkt was archived by upstream"; # added 2020-05-16
+   ruby_2_0_0 = throw "ruby_2_0_0 was deprecated on 2018-02-13: use a newer version of ruby";
