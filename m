@@ -1,31 +1,33 @@
-From: "makefu" <github@syntax-fehler.de>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aliases: rfkill is replaced by utillinux, not util-linux
-Date: Tue, 17 Nov 2020 19:25:10 +0000
-Message-ID: <104079.patch.cd90058df884@nixpkgs.nixlore.dev>
-In-Reply-To: <104079@nixpkgs.nixlore.dev>
-References: <104079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] terragrunt: 0.26.2 -> 0.26.3 - 0.26.4
+Date: Tue, 17 Nov 2020 19:26:19 +0000
+Message-ID: <104080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104079/commits/cd90058df8842ecb99829dc41a0c82bd511ab11e
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104080
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/aliases.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4805c931959a..b3b0b7d99da1 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -478,7 +478,7 @@ mapAliases ({
-   recordmydesktop = throw "recordmydesktop has been removed from nixpkgs, as it's unmaintained and uses deprecated libraries"; # added 2019-12-10
-   gtk-recordmydesktop = throw "gtk-recordmydesktop has been removed from nixpkgs, as it's unmaintained and uses deprecated libraries"; # added 2019-12-10
-   qt-recordmydesktop = throw "qt-recordmydesktop has been removed from nixpkgs, as it's abandoned and uses deprecated libraries"; # added 2019-12-10
--  rfkill = throw "rfkill has been removed, as it's included in util-linux"; # added 2020-08-23
-+  rfkill = throw "rfkill has been removed, as it's included in utillinux"; # added 2020-08-23
-   rkt = throw "rkt was archived by upstream"; # added 2020-05-16
-   ruby_2_0_0 = throw "deprecated 2018-0213: use a newer version of ruby";
-   ruby_2_1_0 = throw "deprecated 2018-0213: use a newer version of ruby";
+Bump terragrunt ~`0.26.3`~ `0.26.4`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS (x86_64)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104080
+base-commit: 6625284c397b44bc9518a5a1567c1b5aae455c08
