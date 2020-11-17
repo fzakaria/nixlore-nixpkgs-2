@@ -1,27 +1,33 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] systemd: switch to unified cgroup hierarchy by default
-Date: Tue, 17 Nov 2020 21:31:10 +0000
-Message-ID: <104094.rc525537644@nixpkgs.nixlore.dev>
-In-Reply-To: <104094.rc525531356@nixpkgs.nixlore.dev>
-References: <104094@nixpkgs.nixlore.dev> <104094.rc525531356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] signal-desktop: 1.37.3 -> 1.38.1
+Date: Tue, 17 Nov 2020 21:31:53 +0000
+Message-ID: <104096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104094#discussion_r525537644
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104096
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
-> @@ -264,6 +264,19 @@
-> [...]
->      </para>
->     </listitem>
-> +   <listitem>
-> +    <para>
-> +     NixOS now defaults to the unified cgroup hierarchy (cgroupsv2), which has been made a default
-> +     in other distributions, like Fedora 32.
-> +     See the <link xlink:href="https://www.redhat.com/sysadmin/fedora-31-control-group-v2">Fedora Article for 32</link>
-> +     for details on why this is desirable, and how it impacts containers.
+(cherry picked from commit 5545c83c17321cdddb02c97cbd3a8cd78ce9fcb7)
 
-Updated, thanks!
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104096
+base-commit: 2f437c733834597b69b82caf8f5af63e7817cad9
