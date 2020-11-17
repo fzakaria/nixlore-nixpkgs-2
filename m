@@ -1,15 +1,24 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.0.54 -> 2.0.61
-Date: Tue, 17 Nov 2020 18:31:24 +0000
-Message-ID: <102134.c729119539@nixpkgs.nixlore.dev>
-In-Reply-To: <102134@nixpkgs.nixlore.dev>
-References: <102134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Initial implementation of remarkable1 cross-compile
+Date: Tue, 17 Nov 2020 18:31:40 +0000
+Message-ID: <102503.rc525392885@nixpkgs.nixlore.dev>
+In-Reply-To: <102503@nixpkgs.nixlore.dev>
+References: <102503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102134#issuecomment-729119539
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102503#discussion_r525392885
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like colorama needs overriding to <0.4.4, also it looks like there's a 2.1 version now
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -55,6 +55,7 @@ rec {
+>        # Misc boolean options
+>        useAndroidPrebuilt = false;
+>        useiOSPrebuilt = false;
+> +      isRemarkable = false;
+
+```suggestion
+```
+This is not how this is done. I don't think you need this at all, in fact.
