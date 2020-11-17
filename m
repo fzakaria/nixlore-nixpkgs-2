@@ -1,78 +1,79 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_13/16]_telepathy-mission-control:_5.16.5_=E2=86=92_5.16.?= =?utf-8?q?6?=
-Date: Tue, 17 Nov 2020 18:29:52 +0000
-Message-ID: <104074.patch.3a7079390470@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_14/16]_gnome-online-accounts:_3.37.90_=E2=86=92_3.38.0?=
+Date: Tue, 17 Nov 2020 18:29:53 +0000
+Message-ID: <104074.patch.ab7661ed7c43@nixpkgs.nixlore.dev>
 In-Reply-To: <104074@nixpkgs.nixlore.dev>
 References: <104074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104074/commits/3a707939047059a6e1200697ac2b239df4365735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104074/commits/ab7661ed7c43f5c10695d584a3b9cebe19e8251b
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just includes a fix we were already cherry-picking:
-
-https://github.com/TelepathyIM/telepathy-mission-control/commit/67df52b68b28e2a3755702b669a58747e21dd12b
+just translations
+https://ftp.gnome.org/pub/GNOME/sources/gnome-online-accounts/3.38/gnome-online-accounts-3.38.0.news
 ---
- .../telepathy/mission-control/default.nix     | 21 +++++--------------
- 1 file changed, 5 insertions(+), 16 deletions(-)
+ .../libraries/gnome-online-accounts/default.nix    | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telepathy/mission-control/default.nix b/pkgs/applications/networking/instant-messengers/telepathy/mission-control/default.nix
-index a6e74443f291..bc0657f7b1a7 100644
---- a/pkgs/applications/networking/instant-messengers/telepathy/mission-control/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telepathy/mission-control/default.nix
-@@ -1,7 +1,6 @@
+diff --git a/pkgs/development/libraries/gnome-online-accounts/default.nix b/pkgs/development/libraries/gnome-online-accounts/default.nix
+index b8369db59fbc..342cfcbc4da2 100644
+--- a/pkgs/development/libraries/gnome-online-accounts/default.nix
++++ b/pkgs/development/libraries/gnome-online-accounts/default.nix
+@@ -1,6 +1,6 @@
  { stdenv
- , fetchurl
--, fetchpatch
+ , fetchFromGitLab
 -, pkgconfig
 +, pkg-config
- , dconf
- , telepathy-glib
- , python3
-@@ -11,31 +10,21 @@
+ , vala
+ , glib
+ , meson
+@@ -18,7 +18,7 @@
+ , icu
+ , glib-networking
+ , libsoup
+-, docbook_xsl
++, docbook-xsl-nons
+ , docbook_xml_dtd_412
+ , gnome3
+ , gcr
+@@ -30,7 +30,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "telepathy-mission-control";
--  version = "5.16.5";
-+  version = "5.16.6";
+   pname = "gnome-online-accounts";
+-  version = "3.37.90";
++  version = "3.38.0";
  
-   outputs = [ "out" "lib" "dev" ];
- 
-   src = fetchurl {
-     url = "https://telepathy.freedesktop.org/releases/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "00xxv38cfdirnfvgyd56m60j0nkmsv5fz6p2ydyzsychicxl6ssc";
-+    sha256 = "0ibs575pfr0wmhfcw6ln6iz7gw2y45l3bah11rksf6g9jlwsxy1d";
+   # https://gitlab.gnome.org/GNOME/gnome-online-accounts/issues/87
+   src = fetchFromGitLab {
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+     owner = "GNOME";
+     repo = "gnome-online-accounts";
+     rev = version;
+-    sha256 = "05ahib6bjbfyj2gbqjijzg9i7x1q0r67hyph0fbrgnnadlpk2cv8";
++    sha256 = "sha256-NRGab/CMJxe31rr20+5wYZF2rOzoSNdztfNVojBd5ag=";
    };
  
--  patches = [
--    # Fix property name (new GLib is stricter)
--    # https://github.com/NixOS/nixpkgs/pull/81626#issuecomment-601494939
--    # https://gitlab.gnome.org/GNOME/polari/-/merge_requests/141
--    (fetchpatch {
--      url = "https://github.com/TelepathyIM/telepathy-mission-control/commit/d8dab08fe8db137c6bbd8bbdc3d9b01d98c48910.patch";
--      sha256 = "1rchl0lyfj5c3yhl63spzvx9b6ny3967dlq4hgp9qhqn0zjra3sb";
--    })
--  ];
--
-   buildInputs = [
-     python3
-   ]; # ToDo: optional stuff missing
+   outputs = [ "out" "man" "dev" "devdoc" ];
+@@ -52,16 +52,16 @@ stdenv.mkDerivation rec {
+   ];
  
    nativeBuildInputs = [
+-    dbus # used for checks and pkgconfig to install dbus service/s
++    dbus # used for checks and pkg-config to install dbus service/s
+     docbook_xml_dtd_412
+-    docbook_xsl
++    docbook-xsl-nons
+     gettext
+     gobject-introspection
+     gtk-doc
+     libxslt
+     meson
+     ninja
 -    pkgconfig
 +    pkg-config
-     libxslt
-     makeWrapper
-   ];
-@@ -57,7 +46,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "An account manager and channel dispatcher for the Telepathy framework";
-     homepage = "https://telepathy.freedesktop.org/components/telepathy-mission-control/";
--    license = licenses.lgpl21;
-+    license = licenses.lgpl21Only;
-     maintainers = with maintainers; [ jtojnar ];
-     platforms = platforms.unix;
-   };
+     python3
+     vala
+     wrapGAppsHook
