@@ -1,37 +1,26 @@
-From: "bhpdt" <no-reply@pdt-partners.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] woff2: use canonical prefixes
-Date: Mon, 16 Nov 2020 23:46:58 +0000
-Message-ID: <104007.patch.c2d85c30ae31@nixpkgs.nixlore.dev>
-In-Reply-To: <104007@nixpkgs.nixlore.dev>
-References: <104007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/43] Update Haskell package set to Stackage Nightly (plus other fixes)
+Date: Tue, 17 Nov 2020 00:03:52 +0000
+Message-ID: <103740.c728458604@nixpkgs.nixlore.dev>
+In-Reply-To: <103740@nixpkgs.nixlore.dev>
+References: <103740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104007/commits/c2d85c30ae31f9f0d8fb1df15678257047baf4a6
-X-GitHub-Login: bhpdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103740#issuecomment-728458604
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building with a native stdenv, which wraps CC, we need to resolve nix store
-symlinks when building woff2.
----
- pkgs/development/web/woff2/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+I will just very informally document here, what packages are still on my list to be fixed:
 
-diff --git a/pkgs/development/web/woff2/default.nix b/pkgs/development/web/woff2/default.nix
-index ff0484547fc2..d770fb627536 100644
---- a/pkgs/development/web/woff2/default.nix
-+++ b/pkgs/development/web/woff2/default.nix
-@@ -18,8 +18,10 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
- 
--  cmakeFlags = [ "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}" ]
--    ++ stdenv.lib.optional static "-DCMAKE_SKIP_RPATH:BOOL=TRUE";
-+  cmakeFlags = [
-+    "-DCANONICAL_PREFIXES=ON"
-+    "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
-+  ] ++ stdenv.lib.optional static "-DCMAKE_SKIP_RPATH:BOOL=TRUE";
- 
-   propagatedBuildInputs = [ brotli ];
- 
+- [x] cabal-install
+- [x] hls
+- [x] stack
+- [x] neuron
+- [x] stan
+- [x] git-annex
+- [x] password
+- [x] snap
+
+Of course, I don‘t know if I can fix them all.
