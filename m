@@ -1,79 +1,72 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixosTests.systemd: increase accounting coverage
-Date: Tue, 17 Nov 2020 21:16:56 +0000
-Message-ID: <104094.patch.f6832971f511@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixosTests.podman: run default backends, don't run runc rootless
+Date: Tue, 17 Nov 2020 21:16:57 +0000
+Message-ID: <104094.patch.90d5bdb12fc4@nixpkgs.nixlore.dev>
 In-Reply-To: <104094@nixpkgs.nixlore.dev>
 References: <104094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104094/commits/f6832971f5111039e365d70048fe55b3a291cfe5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104094/commits/90d5bdb12fc4db671db9ec11043fe26f51c88404
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now, testing IO Accounting is skipped, as it seems to be either
-broken, or hard to reproduce in a VM.
----
- nixos/tests/systemd.nix | 35 ++++++++++++++++++++++++-----------
- 1 file changed, 24 insertions(+), 11 deletions(-)
+The runc backend doesn't work with unified cgroup hierarchy, and it
+failing is a known issue.
 
-diff --git a/nixos/tests/systemd.nix b/nixos/tests/systemd.nix
-index dfa16eecfad2..390a1bd30f90 100644
---- a/nixos/tests/systemd.nix
-+++ b/nixos/tests/systemd.nix
-@@ -82,6 +82,10 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-             "systemd-run --pty --property=Type=oneshot --property=DynamicUser=yes --property=User=iamatest whoami"
-         )
+However, the default backends should work in both rootless and as-root
+scenarios, so make sure we test these.
+---
+ nixos/tests/podman.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/tests/podman.nix b/nixos/tests/podman.nix
+index cd8c2b4308c8..bccd2de7c9b9 100644
+--- a/nixos/tests/podman.nix
++++ b/nixos/tests/podman.nix
+@@ -34,7 +34,6 @@ import ./make-test-python.nix (
+       podman.wait_for_unit("sockets.target")
+       start_all()
  
-+    with subtest("regression test for https://bugs.freedesktop.org/show_bug.cgi?id=77507"):
-+        retcode, output = machine.execute("systemctl status testservice1.service")
-+        assert retcode in [0, 3]  # https://bugs.freedesktop.org/show_bug.cgi?id=77507
-+
-     # Regression test for https://github.com/NixOS/nixpkgs/issues/35268
-     with subtest("file system with x-initrd.mount is not unmounted"):
-         machine.succeed("mountpoint -q /test-x-initrd-mount")
-@@ -122,17 +126,6 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-         machine.wait_for_unit("multi-user.target")
-         assert "fq_codel" in machine.succeed("sysctl net.core.default_qdisc")
+-
+       with subtest("Run container as root with runc"):
+           podman.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
+           podman.succeed(
+@@ -53,22 +52,32 @@ import ./make-test-python.nix (
+           podman.succeed("podman stop sleeping")
+           podman.succeed("podman rm sleeping")
  
--    # Test cgroup accounting is enabled
--    with subtest("systemd cgroup accounting is enabled"):
--        machine.wait_for_unit("multi-user.target")
--        assert "yes" in machine.succeed(
--            "systemctl show testservice1.service -p IOAccounting"
--        )
--
--        retcode, output = machine.execute("systemctl status testservice1.service")
--        assert retcode in [0, 3]  # https://bugs.freedesktop.org/show_bug.cgi?id=77507
--        assert "CPU:" in output
--
-     # Test systemd is configured to manage a watchdog
-     with subtest("systemd manages hardware watchdog"):
-         machine.wait_for_unit("multi-user.target")
-@@ -168,5 +161,25 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-         machine.succeed("systemctl status systemd-cryptsetup@luks1.service")
-         machine.succeed("mkdir -p /tmp/luks1")
-         machine.succeed("mount /dev/mapper/luks1 /tmp/luks1")
+-      with subtest("Run container rootless with runc"):
++      with subtest("Run container as root with the default backend"):
++          podman.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
++          podman.succeed(
++              "podman run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
++          )
++          podman.succeed("podman ps | grep sleeping")
++          podman.succeed("podman stop sleeping")
++          podman.succeed("podman rm sleeping")
 +
-+    # Do some IP traffic
-+    output_ping = machine.succeed(
-+        "systemd-run --wait -- /run/wrappers/bin/ping -c 1 127.0.0.1 2>&1"
-+    )
-+
-+    with subtest("systemd reports accounting data on system.slice"):
-+        output = machine.succeed("systemctl status system.slice")
-+        assert "CPU:" in output
-+        assert "Memory:" in output
-+
-+        assert "IP:" in output
-+        assert "0B in, 0B out" not in output
-+
-+        assert "IO:" in output
-+        assert "0B read, 0B written" not in output
-+
-+    with subtest("systemd per-unit accounting works"):
-+        assert "IP traffic received: 84B" in output_ping
-+        assert "IP traffic sent: 84B" in output_ping
-   '';
- })
++      with subtest("Run container rootless with crun"):
+           podman.succeed(su_cmd("tar cv --files-from /dev/null | podman import - scratchimg"))
+           podman.succeed(
+               su_cmd(
+-                  "podman run --runtime=runc -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
++                  "podman run --runtime=crun -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
+               )
+           )
+           podman.succeed(su_cmd("podman ps | grep sleeping"))
+           podman.succeed(su_cmd("podman stop sleeping"))
+           podman.succeed(su_cmd("podman rm sleeping"))
++      # As of 2020-11-20, the runc backend doesn't work with cgroupsv2 yet, so we don't run that test.
+ 
+-      with subtest("Run container rootless with crun"):
++      with subtest("Run container rootless with the default backend"):
+           podman.succeed(su_cmd("tar cv --files-from /dev/null | podman import - scratchimg"))
+           podman.succeed(
+               su_cmd(
+-                  "podman run --runtime=crun -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
++                  "podman run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
+               )
+           )
+           podman.succeed(su_cmd("podman ps | grep sleeping"))
