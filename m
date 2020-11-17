@@ -1,19 +1,27 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ec2-metadata-fetcher: use IMDSv2, fetch public-ipv4 as well
-Date: Mon, 16 Nov 2020 22:04:37 +0000
-Message-ID: <96593.c728356543@nixpkgs.nixlore.dev>
-In-Reply-To: <96593@nixpkgs.nixlore.dev>
-References: <96593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freeswitch: 1.10.3 -> 1.10.5
+Date: Tue, 17 Nov 2020 01:30:55 +0000
+Message-ID: <96987.rc524826322@nixpkgs.nixlore.dev>
+In-Reply-To: <96987.rc482744153@nixpkgs.nixlore.dev>
+References: <96987@nixpkgs.nixlore.dev> <96987.rc482744153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96593#issuecomment-728356543
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96987#discussion_r524826322
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I have learned enough about VPCs to do the test I wanted. I built a nixos AMI with the changes in this PR, booted that AMI into a private subnet. The fetch of `http://169.254.169.254/meta-data/public-ipv4` 404s, and doesn't create `/etc/ec2-metadata/public-ipv4`. Which seems fine.
+> diff --git a/pkgs/development/libraries/spandsp/default.nix b/pkgs/development/libraries/spandsp/default.nix
+> @@ -1,23 +1,24 @@
+> -{stdenv, fetchurl, audiofile, libtiff}:
+> +{ stdenv, fetchFromGitHub, audiofile, libtiff, autoreconfHook }:
+>  stdenv.mkDerivation rec {
+> -  version = "0.0.6";
+> +  version = "3.0.0";
 
-Other things from the metadata fetcher work (e.g., I can SSH in with the keypair I tell AWS to use).
+I checked again. The only other things using `spandsp` are:
+- pkgs/development/libraries/gstreamer/bad/default.nix
+- pkgs/applications/networking/instant-messengers/baresip/default.nix
 
-Given that the openstack side of things is impossible to test (see above), I'm now calling this ready-to-merge. What else do I need to do?
+Which both seem to compile fine with this update. So I'd actually rather *not* duplicate this.
