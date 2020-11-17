@@ -1,15 +1,15 @@
-From: "divanorama" <divanorama@users.noreply.github.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mitmproxy uninstallable in NixOS 20.09
-Date: Tue, 17 Nov 2020 19:24:20 +0000
-Message-ID: <103992.c729148774@nixpkgs.nixlore.dev>
-In-Reply-To: <103992@nixpkgs.nixlore.dev>
-References: <103992@nixpkgs.nixlore.dev>
+Subject: Re: R built with MKL computes incorrect results
+Date: Tue, 17 Nov 2020 19:29:05 +0000
+Message-ID: <104026.c729151302@nixpkgs.nixlore.dev>
+In-Reply-To: <104026@nixpkgs.nixlore.dev>
+References: <104026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103992#issuecomment-729148774
-X-GitHub-Login: divanorama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104026#issuecomment-729151302
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-git bisect points to c2526545844bdbb8347f9d9169a77728bf2bdd73 for when it broke in master, which is a merge commit so will try bisecting further
+I tested numpy built using the same overlay and got correct results, so this seems to be specific to R.
