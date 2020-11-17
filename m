@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] julia_10: rewrite
-Date: Tue, 17 Nov 2020 12:35:53 +0000
-Message-ID: <103783.rc525120808@nixpkgs.nixlore.dev>
+Date: Tue, 17 Nov 2020 12:38:27 +0000
+Message-ID: <103783.rc525122238@nixpkgs.nixlore.dev>
 In-Reply-To: <103783.patch.ba9d95ca8f5d@nixpkgs.nixlore.dev>
 References: <103783@nixpkgs.nixlore.dev> <103783.patch.ba9d95ca8f5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103783#discussion_r525120808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103783#discussion_r525122238
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,20 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -1,9 +1,213 @@
 > [...]
 > +
-> +  meta = {
-> +    description = "High-level performance-oriented dynamical language for technical computing";
-> +    homepage = "https://julialang.org/";
-> +    license = stdenv.lib.licenses.mit;
-> +    maintainers = with stdenv.lib.maintainers; [ raskin rob garrison ];
-> +    platforms = [ "i686-linux" "x86_64-linux" "x86_64-darwin" "aarch64-linux" ];
-> +  };
+> +  # We assert that compatible blas and lapack are used.
+> +  buildInputs = assert (blas.isILP64 == lapack.isILP64); [
+> +    arpack fftw fftwSinglePrec gmp libgit2 libunwind mpfr
+> +    pcre2.dev blas lapack openlibm openspecfun readline utf8proc
+> +    zlib
+> +  ]
+> +  ++ stdenv.lib.optionals stdenv.isDarwin [CoreServices ApplicationServices]
 
 ```suggestion
-  meta = with stdenv.lib; {
-    description = "High-level performance-oriented dynamical language for technical computing";
-    homepage = "https://julialang.org/";
-    license = licenses.mit;
-    maintainers = with maintainers; [ raskin rob garrison ];
-    platforms = [ "i686-linux" "x86_64-linux" "x86_64-darwin" "aarch64-linux" ];
-  };
+  ++ stdenv.lib.optionals stdenv.isDarwin [ CoreServices ApplicationServices ]
 ```
