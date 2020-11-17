@@ -1,54 +1,33 @@
-From: "basile-henry" <basile-henry@users.noreply.github.com>
+From: "alexjg" <alexjg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Reproducible setuptools
-Date: Tue, 17 Nov 2020 10:24:17 +0000
-Message-ID: <104009.c728835238@nixpkgs.nixlore.dev>
-In-Reply-To: <104009@nixpkgs.nixlore.dev>
-References: <104009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fixDarwinDylibNames for libargon2
+Date: Tue, 17 Nov 2020 10:34:54 +0000
+Message-ID: <104041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104009#issuecomment-728835238
-X-GitHub-Login: basile-henry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104041
+X-GitHub-Login: alexjg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building it once on darwin is indeed sufficient to check if the tar command works. Thanks for checking that :+1:
+###### Motivation for this change
 
-I just wanted to check for myself if `--check` recursed or not and as you said it does not:
-```
-➜ cat test.nix
-let pkgs = import <nixpkgs> {};
+The dylib name for argon2 was incorrect, which was causing broken rpath entries in darwin executables.
 
-    not-deterministic = pkgs.stdenv.mkDerivation {
-      name = "date";
-      buildPhase = ''
-        mkdir $out
-        date > $out/date
-      '';
-      phases = [ "buildPhase" ];
-    };
-in
-pkgs.stdenv.mkDerivation {
-  name = "test";
-  src = not-deterministic;
-  buildPhase = ''
-    mkdir $out
-    cp date $out/date
-  '';
-  phases = [ "unpackPhase" "buildPhase" ];
-}
+###### Things done
 
-➜ nix-build test.nix
-/nix/store/sf7p5x1wr070vkg668dlndlfjhl83mbk-test
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-➜ nix-build test.nix --check
-checking outputs of '/nix/store/53ryaaxhd4xd8bs4jh3rm3i0dbxf9fdf-test.drv'...
-unpacking sources
-unpacking source archive /nix/store/q3dnl180w8b7pc8lm4j8k978jr872n8p-date
-source root is date
-building
-/nix/store/sf7p5x1wr070vkg668dlndlfjhl83mbk-test
-
-➜ cat $(nix-build test.nix)/date
-Tue Nov 17 10:17:21 UTC 2020
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104041
+base-commit: b605b989c5fa327625eb1027b06368bd26f08dd1
