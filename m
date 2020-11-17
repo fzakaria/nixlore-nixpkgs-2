@@ -1,17 +1,19 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Startx improvements
-Date: Mon, 16 Nov 2020 18:45:44 +0000
-Message-ID: <100774.c728252754@nixpkgs.nixlore.dev>
-In-Reply-To: <100774@nixpkgs.nixlore.dev>
-References: <100774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] koreader: 2020.09 -> 2020.11
+Date: Tue, 17 Nov 2020 02:57:46 +0000
+Message-ID: <100763.r531986454@nixpkgs.nixlore.dev>
+In-Reply-To: <100763@nixpkgs.nixlore.dev>
+References: <100763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100774#issuecomment-728252754
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100763#pullrequestreview-531986454
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Approved.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
+A working `./result/koreader/bin/koreader` is buitl with `nix-review pr 100763`.
+
+Reviewed-by: contrun <contrun@users.noreply.github.com>
