@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "basile-henry" <basile-henry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vulkan-tools-lunarg: init at 1.2.141.0
-Date: Tue, 17 Nov 2020 08:43:57 +0000
-Message-ID: <103957.merged.1605602637@nixpkgs.nixlore.dev>
-In-Reply-To: <103957@nixpkgs.nixlore.dev>
-References: <103957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Reproducible setuptools
+Date: Tue, 17 Nov 2020 08:45:48 +0000
+Message-ID: <104009.c728779726@nixpkgs.nixlore.dev>
+In-Reply-To: <104009@nixpkgs.nixlore.dev>
+References: <104009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103957
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104009#issuecomment-728779726
+X-GitHub-Login: basile-henry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bd360b4a49cf9cd970744bbc1b41afdc5c9cc52.
+@FRidh `nix-build -A python38Packages.bootstrapped-pip --check` seems to work just fine :+1: Are there more checks you would like me to do?
+
+Someone on IRC mentioned that only `gnutar` exposes the `--mtime` flag (and not `bsdtar`). Do I need to do something special on darwin?
