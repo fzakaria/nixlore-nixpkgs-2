@@ -1,16 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: 82.0.3 -> 83.0
-Date: Tue, 17 Nov 2020 19:49:38 +0000
-Message-ID: <104051.c729162542@nixpkgs.nixlore.dev>
-In-Reply-To: <104051@nixpkgs.nixlore.dev>
-References: <104051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rspamd: fix builds on non-x86_64-linux platforms
+Date: Tue, 17 Nov 2020 20:03:37 +0000
+Message-ID: <103973.c729170004@nixpkgs.nixlore.dev>
+In-Reply-To: <103973@nixpkgs.nixlore.dev>
+References: <103973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104051#issuecomment-729162542
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103973#issuecomment-729170004
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- added patch to remove pipewire
-- nss >= 3.58 is also needed, so attempting a build with #100765
+Marvin just augments the usual PR review process. So in cases where it can't help (yet), the usual process (or lack thereoff) applies. In my case that would be "keep a tab open for a while, then check if something might be wrong with ofBorg if the check still hasn't passed".
+
+Still, any contribution to or clarification of the contributing document is appreciated, feel free to [open](https://github.com/timokau/marvin-mk2) a PR :)
