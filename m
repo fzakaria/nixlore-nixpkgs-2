@@ -1,17 +1,17 @@
-From: "basile-henry" <basile-henry@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Reproducible setuptools
-Date: Tue, 17 Nov 2020 08:45:48 +0000
-Message-ID: <104009.c728779726@nixpkgs.nixlore.dev>
-In-Reply-To: <104009@nixpkgs.nixlore.dev>
-References: <104009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia_10: rewrite
+Date: Tue, 17 Nov 2020 08:46:11 +0000
+Message-ID: <103783.c728779909@nixpkgs.nixlore.dev>
+In-Reply-To: <103783@nixpkgs.nixlore.dev>
+References: <103783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104009#issuecomment-728779726
-X-GitHub-Login: basile-henry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103783#issuecomment-728779909
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh `nix-build -A python38Packages.bootstrapped-pip --check` seems to work just fine :+1: Are there more checks you would like me to do?
+> I would put the same as in 1.5, then see whether ofborg complains…
 
-Someone on IRC mentioned that only `gnutar` exposes the `--mtime` flag (and not `bsdtar`). Do I need to do something special on darwin?
+Good idea. Done now.
