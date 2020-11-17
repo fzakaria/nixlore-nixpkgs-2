@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nice-dcv-client: init at 2020.2.1737-1
-Date: Tue, 17 Nov 2020 12:39:52 +0000
-Message-ID: <103939.rc525123046@nixpkgs.nixlore.dev>
-In-Reply-To: <103939.patch.7e8e71f73e37@nixpkgs.nixlore.dev>
-References: <103939@nixpkgs.nixlore.dev> <103939.patch.7e8e71f73e37@nixpkgs.nixlore.dev>
+Subject: Re: spice-client-glib-usb-helper: Error setting facl: Operation not permitted
+Date: Tue, 17 Nov 2020 12:43:21 +0000
+Message-ID: <103981.c728903043@nixpkgs.nixlore.dev>
+In-Reply-To: <103981@nixpkgs.nixlore.dev>
+References: <103981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103939#discussion_r525123046
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103981#issuecomment-728903043
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/nice-dcv-client/default.nix b/pkgs/applications/networking/remote/nice-dcv-client/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  , libX11, gst_all_1, sqlite, epoxy, pango, cairo, gdk-pixbuf, e2fsprogs, libkrb5, libva, openssl
-> +  , pcsclite, gtk3, libselinux, libxml2
-> +  , python3Packages
-> +  , cpio
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "nice-dcv-client-${version}";
-
-```suggestion
-  pname = "nice-dcv-client";
-```
+No, it shouldn't need setuid, the fowner capability [as set by the module](https://github.com/NixOS/nixpkgs/pull/97826/files#diff-47f4417b57b1d8a86d2588e3101694c353969055d71a7c3d1415f7c36261bc87R19) should be enough… Is it set correctly on your system? Check using `getcap /run/wrappers/bin/spice-client-glib-usb-acl-helper`.
