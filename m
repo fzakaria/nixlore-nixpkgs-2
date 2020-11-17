@@ -1,46 +1,27 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openjdk11: package is huger than expected
-Date: Tue, 17 Nov 2020 09:26:34 +0000
-Message-ID: <104038@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] musl: 1.2.0 -> 1.2.1
+Date: Tue, 17 Nov 2020 09:29:20 +0000
+Message-ID: <104039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104038
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104039
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recently wondered why downloading jdk is taking ages with my current internet connection.
-
-I found out that NixOS cache size is about 700MB. Adoptopenjdk releases are about 330MB.
-
-The biggest difference in size is `java.base.jmod` with about 200MB. I extracted that module with `jmod extract` and found out that `libjvm.so` is about 200MB bigger.
-
-I suspect that `libjvm.so` contains debug information. But recompiling openjdk with `--with-native-debug-symbols=none` does not solve that package size issue.
-
-**Notify maintainers**
-@edwtjo @NeQuissimus @svalaskevicius @Mic92 
-
-**Metadata**
-```
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.9.8, NixOS, 21.03pre252083.2deeb58f494 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.8`
- - channels(root): `"nixos-21.03pre252083.2deeb58f494, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-  - openjdk11
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/104038
+GitHub: https://github.com/NixOS/nixpkgs/pull/104039
+base-commit: 0a5ed777f09d32d7a3e607f0f1c0ed11c399c3c5
