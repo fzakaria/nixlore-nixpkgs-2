@@ -1,26 +1,32 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Change all packages from "name" to "pname"+"version", remove all uses of meta.version and meta.tag
-Date: Tue, 17 Nov 2020 11:00:43 +0000
-Message-ID: <103997.c728853441@nixpkgs.nixlore.dev>
-In-Reply-To: <103997@nixpkgs.nixlore.dev>
-References: <103997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: rename filalex77 -> Br1ght0ne
+Date: Tue, 17 Nov 2020 11:02:28 +0000
+Message-ID: <104043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103997#issuecomment-728853441
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104043
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any ideas on how to automate this process? Take `pngcrush` for example,
+###### Motivation for this change
+My handle on GitHub changed.
 
-```nix
-  name = "pngcrush-1.8.13";
+###### Things done
 
-  src = fetchurl {
-    url = "mirror://sourceforge/pmt/${name}-nolib.tar.xz";
-    sha256 = "0l43c59d6v9l0g07z3q3ywhb8xb3vz74llv3mna0izk9bj6aqkiv";
-  };
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Seems like we would need some more complex meta-programming to be able to do this change en masse.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104043
+base-commit: c68b6ad5c46c965ac255e41d5d69fcef466d3505
