@@ -1,22 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Initial implementation of remarkable1 cross-compile
-Date: Tue, 17 Nov 2020 14:52:43 +0000
-Message-ID: <102503.c728980034@nixpkgs.nixlore.dev>
-In-Reply-To: <102503@nixpkgs.nixlore.dev>
-References: <102503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackmix: 0.5.2 -> 0.6.0
+Date: Tue, 17 Nov 2020 15:13:48 +0000
+Message-ID: <102124.merged.1605626028@nixpkgs.nixlore.dev>
+In-Reply-To: <102124@nixpkgs.nixlore.dev>
+References: <102124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102503#issuecomment-728980034
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102124
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per discussion on Discourse, there seems to be an issue with setting the appropriate dynamic linker. @Ericson2314 is there some way we could do the following two commands to set the dynamic linker?
-
-```
-# copied from the default wrapper script since there's no way to
-# set this :-(
-echo "/lib/ld-linux-armhf.so.3" >$out/nix-support/dynamic-linker
-echo "-dynamic-linker /lib/ld-linux-armhf.so.3" > $out/nix-support/libc-ldflags-before
-```
+Merged into master as 9706108b63cb59f046b094da5f684c990ec1c16d.
