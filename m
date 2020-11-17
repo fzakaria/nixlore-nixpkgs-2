@@ -1,143 +1,58 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "madetara" <madetara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] selinux: 2.9 -> 3.0
-Date: Tue, 17 Nov 2020 20:10:45 +0000
-Message-ID: <104087.patch.c3af648535b4@nixpkgs.nixlore.dev>
-In-Reply-To: <104087@nixpkgs.nixlore.dev>
-References: <104087@nixpkgs.nixlore.dev>
+Subject: passExtensions.pass-import not working due to breaking change in pykeepass
+Date: Tue, 17 Nov 2020 20:17:27 +0000
+Message-ID: <104088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104087/commits/c3af648535b4b7ae1220590336eb145a3ee24f57
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104088
+X-GitHub-Login: madetara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notably, Python 2 code is not be supported in this project anymore and
-new Python code should be written only for Python 3, which is no longer
-restricted to Python 3.7 (see 780fb563c74171aafc2fb802cfdebd56a68d0705,
-5dfd3c497540bb172ff0d04cc8eb5ecbeb59b938)
+**Describe the bug**
 
-https://github.com/SELinuxProject/selinux/releases/tag/20191204
+[pass-import](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/security/pass/extensions/import.nix) fails to run with following error:
+```
+[x] Error: Importing keepass, missing required dependency: pykeepass
+You can install it with:
+  'sudo apt-get install python3-pykeepass', or
+  'pip3 install pykeepass'
+```
+It's likely related to this [issue](https://github.com/roddhjav/pass-import/issues/121) and should be fixed by upgrading pass-import version
+
+But it's a major version upgrade which brings a lot of breaking changes, so I decided to make an issue prior to creating a patch
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install `pass` with `pass-import` package
+2. Install `python3` with `pykeepass` package
+3. Create empty keepass database (e.g. using `pykeepass.create_database()`)
+4. run `pass import keepass <database_name>`
+
+**Expected behavior**
+No error
+
+**Notify maintainers**
+
+Tagging @Mic92 as last person who upgraded the version
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.77, NixOS, 20.09.1784.29e9c10750e (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-20.09.1784.29e9c10750e"`
+ - channels(madetara): `"home-manager, nixos-20.09.1818.98e46cec92f"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+passExtensions.pass-import
+```
+
 ---
- pkgs/os-specific/linux/libselinux/default.nix | 20 +++++++++++--------
- pkgs/os-specific/linux/libsepol/default.nix   |  6 +++---
- pkgs/top-level/all-packages.nix               |  4 +---
- pkgs/top-level/python-packages.nix            |  4 ++--
- 4 files changed, 18 insertions(+), 16 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/libselinux/default.nix b/pkgs/os-specific/linux/libselinux/default.nix
-index 741c51e2233b..4dfd6a3f2cd6 100644
---- a/pkgs/os-specific/linux/libselinux/default.nix
-+++ b/pkgs/os-specific/linux/libselinux/default.nix
-@@ -1,26 +1,26 @@
- { stdenv, fetchurl, pcre, pkgconfig, libsepol
--, enablePython ? true, swig ? null, python ? null
-+, enablePython ? true, swig ? null, python3 ? null
- , fts
- }:
- 
--assert enablePython -> swig != null && python != null;
-+assert enablePython -> swig != null && python3 != null;
- 
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "libselinux";
--  version = "2.9";
-+  version = "3.0";
-   inherit (libsepol) se_release se_url;
- 
-   outputs = [ "bin" "out" "dev" "man" ] ++ optional enablePython "py";
- 
-   src = fetchurl {
-     url = "${se_url}/${se_release}/libselinux-${version}.tar.gz";
--    sha256 = "14r69mgmz7najf9wbizvp68q56mqx4yjbkxjlbcqg5a47s3wik0v";
-+    sha256 = "0cr4p0qkr4qd5z1x677vwhz6mlz55kxyijwi2dmrvbhxcw7v78if";
-   };
- 
--  nativeBuildInputs = [ pkgconfig ] ++ optionals enablePython [ swig python ];
--  buildInputs = [ libsepol pcre fts ] ++ optionals enablePython [ python ];
-+  nativeBuildInputs = [ pkgconfig ] ++ optionals enablePython [ swig python3 ];
-+  buildInputs = [ libsepol pcre fts ] ++ optionals enablePython [ python3 ];
- 
-   # drop fortify here since package uses it by default, leading to compile error:
-   # command-line>:0:0: error: "_FORTIFY_SOURCE" redefined [-Werror]
-@@ -35,14 +35,18 @@ stdenv.mkDerivation rec {
-     "MAN3DIR=$(man)/share/man/man3"
-     "MAN5DIR=$(man)/share/man/man5"
-     "MAN8DIR=$(man)/share/man/man8"
--    "PYTHON=${python.pythonForBuild}/bin/python"
--    "PYTHONLIBDIR=$(py)/${python.sitePackages}"
-+    "PYTHON=${python3.pythonForBuild}/bin/python"
-+    "PYTHONLIBDIR=$(py)/${python3.sitePackages}"
-     "SBINDIR=$(bin)/sbin"
-     "SHLIBDIR=$(out)/lib"
- 
-     "LIBSEPOLA=${stdenv.lib.getLib libsepol}/lib/libsepol.a"
-   ];
- 
-+  preInstall = ''
-+    mkdir -p $py/${python3.sitePackages}/selinux
-+  '';
-+
-   installTargets = [ "install" ] ++ optional enablePython "install-pywrap";
- 
-   meta = removeAttrs libsepol.meta ["outputsToInstall"] // {
-diff --git a/pkgs/os-specific/linux/libsepol/default.nix b/pkgs/os-specific/linux/libsepol/default.nix
-index 497961af11b4..3592ba1637c1 100644
---- a/pkgs/os-specific/linux/libsepol/default.nix
-+++ b/pkgs/os-specific/linux/libsepol/default.nix
-@@ -2,15 +2,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libsepol";
--  version = "2.9";
--  se_release = "20190315";
-+  version = "3.0";
-+  se_release = "20191204";
-   se_url = "https://github.com/SELinuxProject/selinux/releases/download";
- 
-   outputs = [ "bin" "out" "dev" "man" ];
- 
-   src = fetchurl {
-     url = "${se_url}/${se_release}/libsepol-${version}.tar.gz";
--    sha256 = "0p8x7w73jn1nysx1d7416wqrhbi0r6isrjxib7jf68fi72q14jx3";
-+    sha256 = "0ygb6dh5lng91xs6xiqf5v0nxa68qmjc787p0s5h9w89364f2yjv";
-   };
- 
-   nativeBuildInputs = [ flex ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a66fefcf4495..978a1c11aff4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18443,9 +18443,7 @@ in
- 
-   keyutils = callPackage ../os-specific/linux/keyutils { };
- 
--  libselinux = callPackage ../os-specific/linux/libselinux {
--    python = python37;
--  };
-+  libselinux = callPackage ../os-specific/linux/libselinux { };
- 
-   libsemanage = callPackage ../os-specific/linux/libsemanage {
-     python = python3;
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e803e50c84f3..bed4fe400a68 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3434,13 +3434,13 @@ in {
-       p.overrideAttrs (super: {
-         meta = super.meta // {
-           outputsToInstall = [ "py" ];
--          broken = (super.meta.broken or false) || pythonAtLeast "3.8";
-+          broken = super.meta.broken or isPy27;
-         };
-       }))
-     (p:
-       p.override {
-         enablePython = true;
--        inherit python;
-+        python3 = python;
-       })
-     (p: p.py)
-   ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/104088
