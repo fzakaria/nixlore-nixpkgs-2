@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: 82.0.3 -> 83.0
-Date: Tue, 17 Nov 2020 17:37:03 +0000
-Message-ID: <104051.c729087059@nixpkgs.nixlore.dev>
-In-Reply-To: <104051@nixpkgs.nixlore.dev>
-References: <104051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release: disable darwin bootstrapped stdenv test
+Date: Tue, 17 Nov 2020 17:45:12 +0000
+Message-ID: <104013.r532630377@nixpkgs.nixlore.dev>
+In-Reply-To: <104013@nixpkgs.nixlore.dev>
+References: <104013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104051#issuecomment-729087059
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104013#pullrequestreview-532630377
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  We can follow suit and replace that patch with those seven, but I don't use pipewire, so idk.
+Approved.
 
-Yes, please. I do use pipewire with firefox.
+For now it's more important to get 11.0 support out. With how much the libSystem approach changed now it's better to clean things up a bit instead of making both cases work.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
