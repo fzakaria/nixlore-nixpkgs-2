@@ -1,15 +1,36 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crystal: refactor and add 0.35.1
-Date: Tue, 17 Nov 2020 01:15:07 +0000
-Message-ID: <103987.c728601735@nixpkgs.nixlore.dev>
-In-Reply-To: <103987@nixpkgs.nixlore.dev>
-References: <103987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant: loosen aiohttp version pin to unbreak build
+Date: Tue, 17 Nov 2020 01:16:45 +0000
+Message-ID: <104014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103987#issuecomment-728601735
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104014
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah ok, will fixup the commits to keep previous versions, though I dont mind backporting this to 20.09 as a commit that keeps previous versions there.
+###### Motivation for this change
+
+https://hydra.nixos.org/build/130630467
+
+nixpkgs's aiohttp is currently 3.6.3, which is API compatible with 3.6.2
+required by home-assistant.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104014
+base-commit: fb997de4bb3d7cf7681cfd03b58e07652d7ac253
