@@ -1,27 +1,36 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] musl: 1.2.0 -> 1.2.1
-Date: Tue, 17 Nov 2020 09:29:20 +0000
-Message-ID: <104039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] musl: 1.2.0 -> 1.2.1
+Date: Tue, 17 Nov 2020 09:29:21 +0000
+Message-ID: <104039.patch.94d31024af0c@nixpkgs.nixlore.dev>
+In-Reply-To: <104039@nixpkgs.nixlore.dev>
+References: <104039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104039/commits/94d31024af0cc19ede33ad5763dc051f50c5233e
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104039
-base-commit: 0a5ed777f09d32d7a3e607f0f1c0ed11c399c3c5
+ pkgs/os-specific/linux/musl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
+index 67d08454a844..0324b8f1fba8 100644
+--- a/pkgs/os-specific/linux/musl/default.nix
++++ b/pkgs/os-specific/linux/musl/default.nix
+@@ -35,11 +35,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "musl";
+-  version = "1.2.0";
++  version = "1.2.1";
+ 
+   src = fetchurl {
+     url    = "https://www.musl-libc.org/releases/${pname}-${version}.tar.gz";
+-    sha256 = "1s6lix02k1ijm4nmhzpmwzk5w6xfkhn70nvvk8zjs51r24cpppn6";
++    sha256 = "0jz8fzwgvfyjgxjbpw35ixdglp2apqjvp8m386f6yr4zacc6xbv8";
+   };
+ 
+   enableParallelBuilding = true;
