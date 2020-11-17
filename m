@@ -1,37 +1,29 @@
-From: "jasom" <jasom@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AQBanking cannot connect to OFX providers in 6.0.2
-Date: Tue, 17 Nov 2020 22:16:59 +0000
-Message-ID: <104095.c729247377@nixpkgs.nixlore.dev>
-In-Reply-To: <104095@nixpkgs.nixlore.dev>
-References: <104095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] snakemake: 5.19.3 -> 5.28.0
+Date: Tue, 17 Nov 2020 22:39:27 +0000
+Message-ID: <104103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104095#issuecomment-729247377
-X-GitHub-Login: jasom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104103
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I fixed the first error, which appears to be a configuration incompatibility by reconfiguring the account with the gnucash aqbanking wizard.
+###### Motivation for this change
 
-Now I'm getting an assertion failure with the same test-case:
+###### Things done
 
-```
-aqbanking-cli: buffer.c:275: GWEN_Buffer_GetUsedBytes: Assertion `bf' failed.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- [x] Revised changelog https://snakemake.readthedocs.io/en/stable/project_info/history.html#changelog
 
-Program received signal SIGABRT, Aborted.
-0x00007ffff78c915a in raise () from /nix/store/nwsn18fysga1n5s0bj4jp4wfwvlbx8b1-glibc-2.30/lib/libc.so.6
-(gdb) backtrace
-#0  0x00007ffff78c915a in raise () from /nix/store/nwsn18fysga1n5s0bj4jp4wfwvlbx8b1-glibc-2.30/lib/libc.so.6
-#1  0x00007ffff78b3548 in abort () from /nix/store/nwsn18fysga1n5s0bj4jp4wfwvlbx8b1-glibc-2.30/lib/libc.so.6
-#2  0x00007ffff78b342f in __assert_fail_base.cold.0 () from /nix/store/nwsn18fysga1n5s0bj4jp4wfwvlbx8b1-glibc-2.30/lib/libc.so.6
-#3  0x00007ffff78c1ad2 in __assert_fail () from /nix/store/nwsn18fysga1n5s0bj4jp4wfwvlbx8b1-glibc-2.30/lib/libc.so.6
-#4  0x00007ffff7c9a3d9 in GWEN_Buffer_GetUsedBytes () from /nix/store/ccmhdqbgs28c29bpq1x86xrdk2wjrs3m-gwenhywfar-5.1.3/lib/libgwenhywfar.so.79
-#5  0x00007ffff7efbb8c in AO_V2_RequestStatements () from /nix/store/15wi0fgjphvxiqhans7m1rhdy59zfld8-aqbanking-6.0.2/lib/libaqbanking.so.44
-#6  0x00007ffff7eb8886 in AO_Provider_RequestStatements () from /nix/store/15wi0fgjphvxiqhans7m1rhdy59zfld8-aqbanking-6.0.2/lib/libaqbanking.so.44
-#7  0x00007ffff7eb8f40 in AO_Provider_SendCommands () from /nix/store/15wi0fgjphvxiqhans7m1rhdy59zfld8-aqbanking-6.0.2/lib/libaqbanking.so.44
-#8  0x00007ffff7de31b3 in AB_Banking_SendCommands () from /nix/store/15wi0fgjphvxiqhans7m1rhdy59zfld8-aqbanking-6.0.2/lib/libaqbanking.so.44
-#9  0x000000000040ca91 in execBankingJobs ()
-#10 0x000000000040a510 in request ()
-#11 0x00000000004067af in main ()
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104103
+base-commit: d712598fe2b91f07b4682823a172d89955d48b07
