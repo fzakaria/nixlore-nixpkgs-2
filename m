@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reedsolo: init at 1.5.4
-Date: Tue, 17 Nov 2020 17:12:41 +0000
-Message-ID: <103615.c729072358@nixpkgs.nixlore.dev>
-In-Reply-To: <103615@nixpkgs.nixlore.dev>
-References: <103615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nano: Update script, test
+Date: Tue, 17 Nov 2020 17:14:52 +0000
+Message-ID: <103988.merged.1605633292@nixpkgs.nixlore.dev>
+In-Reply-To: <103988@nixpkgs.nixlore.dev>
+References: <103988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103615#issuecomment-729072358
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103988
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, rebased. Please update your example to `--force-with-lease` ;)
+Merged into master as 098412567624d20f5e776aceb9fb3838159f950b.
