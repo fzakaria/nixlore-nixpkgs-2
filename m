@@ -1,40 +1,17 @@
-From: "Sarah Brofeldt" <sarah@qtr.dk>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ceph: Fix CVE-2020-25660
-Date: Tue, 17 Nov 2020 19:34:25 +0000
-Message-ID: <104082.patch.d835ad4f1a7c@nixpkgs.nixlore.dev>
-In-Reply-To: <104082@nixpkgs.nixlore.dev>
-References: <104082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bat: Add update script
+Date: Tue, 17 Nov 2020 19:34:26 +0000
+Message-ID: <104072.r532714663@nixpkgs.nixlore.dev>
+In-Reply-To: <104072@nixpkgs.nixlore.dev>
+References: <104072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104082/commits/d835ad4f1a7cdcf794d58ccd658a538b848671d0
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104072#pullrequestreview-532714663
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/ceph/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+@ryantm's bot @r-ryantm seems to know how to update cargo packages already using [nixpkgs-update](https://github.com/ryantm/nixpkgs-update), as evidenced by https://github.com/NixOS/nixpkgs/pull/93033. Is there some reason we can't let it handle `bat` as well? I'm not sure what sort of delay there is when letting it deal with packages.
 
-diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-index b221025f85b8..0da8d2a32503 100644
---- a/pkgs/tools/filesystems/ceph/default.nix
-+++ b/pkgs/tools/filesystems/ceph/default.nix
-@@ -1,4 +1,5 @@
- { stdenv, runCommand, fetchurl
-+, fetchpatch
- , ensureNewerSourcesHook
- , cmake, pkgconfig
- , which, git
-@@ -134,6 +135,11 @@ in rec {
-     patches = [
-       ./0000-fix-SPDK-build-env.patch
-       ./ceph-glibc-2-32-sigdescr_np.patch
-+      (fetchpatch {
-+        name = "CVE-2020-25660";
-+        url = "https://github.com/ceph/ceph/compare/2c93eff00150f0cc5f106a559557a58d3d7b6f1f...6c14c2fb5650426285428dfe6ca1597e5ea1d07d.patch";
-+        sha256 = "032hl15q34gq7y6bnljmklpsbd3bpkzmg7r3w0x0ly786iz7zwhm";
-+      })
-     ];
- 
-     nativeBuildInputs = [
+Or alternatively, is there any way to hook into its logic for the `updateScript`? I don't know if nixpkgs-update is available in any way from nixpkgs. Maybe once nix flakes is stable?
