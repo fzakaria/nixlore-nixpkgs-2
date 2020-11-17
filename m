@@ -1,40 +1,33 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gst-plugins-bad-1.18.0 does not build on Darwin
-Date: Tue, 17 Nov 2020 16:38:26 +0000
-Message-ID: <104062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [20.09] Backport Unbreak qt512 apps: elisa, kwave, minuet
+Date: Tue, 17 Nov 2020 16:39:25 +0000
+Message-ID: <104063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104062
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104063
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Building gst-plugins-bad-1.18.0 errors out on Darwin with:
-``Package ‘libmicrodns-0.2.0’ in .../libmicrodns/default.nix:26 is not supported on ‘x86_64-darwin’, refusing to evaluate.``
+###### Motivation for this change
 
-**To Reproduce**
-On master:
-``nix-shell -p gst_all_1.gst-plugins-bad``
+Original PR #102761
 
-**Expected behavior**
-should compile
+###### Things done
 
-**Additional context**
-Version bump from 1.16.2 -> 1.18.0 in 0672de5b894a15e97da9cf82bf3052bde7919691 includes new dependencies libmicrodns and libva that might be incompatible for macOS
-
-**Notify maintainers**
-@matthewbauer @nh2 @jtojnar
-
-**Metadata**
-```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 20.1.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3`
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/104062
+GitHub: https://github.com/NixOS/nixpkgs/pull/104063
+base-commit: 949544fd63336f6874efdd893b27111e12dd0355
