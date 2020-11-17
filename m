@@ -1,15 +1,16 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.awkward1: 0.2.38 -> 0.4.4
-Date: Tue, 17 Nov 2020 22:33:10 +0000
-Message-ID: <103641.merged.1605652390@nixpkgs.nixlore.dev>
-In-Reply-To: <103641@nixpkgs.nixlore.dev>
-References: <103641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tektoncd-cli: 0.13.1 -> 0.14.0
+Date: Tue, 17 Nov 2020 22:42:05 +0000
+Message-ID: <103999.c729257858@nixpkgs.nixlore.dev>
+In-Reply-To: <103999@nixpkgs.nixlore.dev>
+References: <103999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103641
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103999#issuecomment-729257858
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d712598fe2b91f07b4682823a172d89955d48b07.
+/marvin opt-in
+/status needs_reviewer
