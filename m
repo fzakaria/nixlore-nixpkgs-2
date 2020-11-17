@@ -1,19 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/builders: Remove out-of-date example
-Date: Tue, 17 Nov 2020 17:13:33 +0000
-Message-ID: <104060.r532602424@nixpkgs.nixlore.dev>
-In-Reply-To: <104060@nixpkgs.nixlore.dev>
-References: <104060@nixpkgs.nixlore.dev>
+Subject: Chromium client ID policy change
+Date: Tue, 17 Nov 2020 17:14:15 +0000
+Message-ID: <104067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104060#pullrequestreview-532602424
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104067
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I got this email from Google:
 
-LGTM
+> Hi,
+>
+> We are writing to let you know that Google will discontinue support for sign-ins to Google accounts from embedded browser frameworks, starting January 4, 2021.
+>
+> We are following up with you about a recent blog post outlining our effort to block less secure browsers and applications. Most of the traffic we have detected from your client ID in the last 30 days would not be affected by this change.
+>
+> Nevertheless, we recommend that you take the time to review your use of Google Account authorization flows in the following Google OAuth client IDs and confirm that you are in compliance with the policy before January 4, 2021:
+> 
+>     Chromium on NixOS
+> 
+> Please refer to our blog post for more information about the policy enforcement and how to test your apps for potential impact. If necessary, you may request a Policy enforcement extension request for embedded browser frameworks, expiring June 30, 2021, by providing all required information.
+> 
+> Sincerely,
+> 
+> The Google Account Security Team
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+This refers to the `google_default_client_id` (404761575300.apps.googleusercontent.com) in pkgs/applications/networking/browsers/chromium/common.nix.
+
+No idea what the impact of this policy change is on Chromium in NixOS.
+
+@primeos @thefloweringash @bendlas
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/104067
