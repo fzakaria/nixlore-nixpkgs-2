@@ -1,57 +1,46 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopls: 0.5.1 -> 0.5.3
-Date: Tue, 17 Nov 2020 17:26:30 +0000
-Message-ID: <104065.r532614205@nixpkgs.nixlore.dev>
-In-Reply-To: <104065@nixpkgs.nixlore.dev>
-References: <104065@nixpkgs.nixlore.dev>
+Subject: systemd unit doesn't report IP traffic
+Date: Tue, 17 Nov 2020 17:39:45 +0000
+Message-ID: <104070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104065#pullrequestreview-532614205
-X-GitHub-Login: mdlayher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104070
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Describe the bug**
+Systemd is supposed to account IP traffic for all units that are being ran. Currently when I run `systemctl status someunit.service` it returns `[…]IP: 0B in, 0B out[…]` regardless of the amount of traffic the unit has already made.
 
-LGTM.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `systemctl status systemd-timesyncd.service | grep IP:`
+
+**Expected behavior**
+I would expect to see any number of bytes being displayed but not zero.
+
+**Additional context**
+This is happening on 20.09 as well as on unstable.
+
+**Notify maintainers**
+@NixOS/systemd 
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 
 ```
-✔ ~/src/github.com/nixos/nixpkgs [master|✔] 
-12:24 $ nixpkgs-review pr 104065
-$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/104065/head:refs/nixpkgs-review/1
-remote: Enumerating objects: 7, done.
-remote: Counting objects: 100% (7/7), done.
-remote: Total 7 (delta 5), reused 7 (delta 5), pack-reused 0
-Unpacking objects: 100% (7/7), 1004 bytes | 167.00 KiB/s, done.
-From ssh://github.com/NixOS/nixpkgs
-   ba20bc872f3..08e6c4d0017  master                -> refs/nixpkgs-review/0
- + e7f584a2728...62d6a76324c refs/pull/104065/head -> refs/nixpkgs-review/1  (forced update)
-$ git worktree add /home/matt/.cache/nixpkgs-review/pr-104065/nixpkgs 08e6c4d00175aa8f026aea12e03b601787d69658
-Preparing worktree (detached HEAD 08e6c4d0017)
-HEAD is now at 08e6c4d0017 Merge pull request #104018 from NeQuissimus/xterm_update
-$ git merge --no-commit 62d6a76324c7e6bb88161fdc7dad2a617ba33743
-Automatic merge went well; stopped before committing as requested
-$ nix build --no-link --keep-going --option build-use-sandbox relaxed -f /home/matt/.cache/nixpkgs-review/pr-104065/build.nix
-[6 built, 124 copied (1239.9 MiB), 263.7 MiB DL]
-https://github.com/NixOS/nixpkgs/pull/104065
-2 packages built:
-gopls vimPlugins.vim-go
-
-$ nix-shell /home/matt/.cache/nixpkgs-review/pr-104065/shell.nix
-these paths will be fetched (0.51 MiB download, 2.47 MiB unpacked):
-  /nix/store/7lcyaj255bpb02niabwziw958zyng9r4-bash-interactive-4.4-p23-dev
-  /nix/store/b9njmjgz6clraszgq8rq4hkzymd8y1g7-bash-interactive-4.4-p23-doc
-  /nix/store/hddxf1kvz6lxz573pa9zaz0nmxx85f3w-bash-interactive-4.4-p23-info
-  /nix/store/nlmnrkphg45vwy69vnaaf4a4j21wa6fz-bash-interactive-4.4-p23-man
-copying path '/nix/store/b9njmjgz6clraszgq8rq4hkzymd8y1g7-bash-interactive-4.4-p23-doc' from 'https://cache.nixos.org'...
-copying path '/nix/store/7lcyaj255bpb02niabwziw958zyng9r4-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/hddxf1kvz6lxz573pa9zaz0nmxx85f3w-bash-interactive-4.4-p23-info' from 'https://cache.nixos.org'...
-copying path '/nix/store/nlmnrkphg45vwy69vnaaf4a4j21wa6fz-bash-interactive-4.4-p23-man' from 'https://cache.nixos.org'...
-
-[nix-shell:~/.cache/nixpkgs-review/pr-104065]$ ./results/gopls/bin/gopls version
-golang.org/x/tools/gopls v0.5.3
-    golang.org/x/tools/gopls@(devel)
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.9.2, NixOS, 21.03pre251971.a371c107116 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.8`
+ - channels(root): `"nixos-21.03pre251971.a371c107116"`
+ - channels(andi): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
 
-Reviewed-by: mdlayher <mdlayher@users.noreply.github.com>
+Also happening on this 20.09 revision: f41c0fc7d8e49d94220f74495d4d702922df2a67
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/104070
