@@ -1,36 +1,36 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/58] python3Packages.requests: 2.24.0 -> 2.25.0
-Date: Wed, 18 Nov 2020 15:02:53 +0000
-Message-ID: <104174.patch.d72a58a6848c@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/58] python3Packages.numpy: fix tests for >64 core machines
+Date: Wed, 18 Nov 2020 15:02:54 +0000
+Message-ID: <104174.patch.8f7cec22975b@nixpkgs.nixlore.dev>
 In-Reply-To: <104174@nixpkgs.nixlore.dev>
 References: <104174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104174/commits/d72a58a6848c4b9e15a8eb4c09975f4bc828d737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104174/commits/8f7cec22975b172500ce5e83ecdcc23aea6fb262
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/requests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/numpy/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
-index 9ed590ba19ba..47431274b2c6 100644
---- a/pkgs/development/python-modules/requests/default.nix
-+++ b/pkgs/development/python-modules/requests/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+index b8faccb155b5..622f784fb8ba 100644
+--- a/pkgs/development/python-modules/numpy/default.nix
++++ b/pkgs/development/python-modules/numpy/default.nix
+@@ -58,9 +58,13 @@ in buildPythonPackage rec {
+     ./numpy-distutils-C++.patch
+   ];
  
- buildPythonPackage rec {
-   pname = "requests";
--  version = "2.24.0";
-+  version = "2.25.0";
++  # we default openblas to build with 64 threads
++  # if a machine has more than 64 threads, it will segfault
++  # see https://github.com/xianyi/OpenBLAS/issues/2993
+   preConfigure = ''
+     sed -i 's/-faltivec//' numpy/distutils/system_info.py
+     export NPY_NUM_BUILD_JOBS=$NIX_BUILD_CORES
++    export OMP_NUM_THREADS=$((NIX_BUILD_CORES > 64 ? 64 : NIX_BUILD_CORES))
+   '';
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b3559a131db72c33ee969480840fff4bb6dd111de7dd27c8ee1f820f4f00231b";
-+    sha256 = "1y6mb8c0ipd64d5axq2p368yxndp3f966hmabjka2q2a5y9hn6kz";
-   };
- 
-   nativeBuildInputs = [ pytest ];
+   preBuild = ''
