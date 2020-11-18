@@ -1,13 +1,13 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] firefox: 82.0.3 -> 83.0, firefox-esr: 78.4.1esr -> 78.5.0esr, nss: 3.56 -> 3.58, cacert refactor
-Date: Wed, 18 Nov 2020 21:57:10 +0000
-Message-ID: <104176.rc526449389@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2020 22:00:15 +0000
+Message-ID: <104176.rc526451128@nixpkgs.nixlore.dev>
 In-Reply-To: <104176.rc526175150@nixpkgs.nixlore.dev>
 References: <104176@nixpkgs.nixlore.dev> <104176.rc526175150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104176#discussion_r526449389
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104176#discussion_r526451128
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  '' + lib.optionalString pipewireSupport ''
 > +  '' + lib.optionalString (pipewireSupport && lib.versionOlder ffversion "83") ''
 
-I am tempted to keep them enabled as they are now.. Things will not work entirely but maybe it is also an environmental thing and works for someone else.
+Fine with me.
