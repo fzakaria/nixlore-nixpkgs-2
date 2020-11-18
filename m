@@ -1,39 +1,44 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] python3Packages.csvw: 1.8.0 -> 1.8.1
-Date: Wed, 18 Nov 2020 03:14:46 +0000
-Message-ID: <104119.patch.4d9b93698d33@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] python3Packages.mocket: 3.9.2 -> 3.9.3
+Date: Wed, 18 Nov 2020 03:14:47 +0000
+Message-ID: <104119.patch.48226575cc4d@nixpkgs.nixlore.dev>
 In-Reply-To: <104119@nixpkgs.nixlore.dev>
 References: <104119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104119/commits/4d9b93698d331bfca54f588dc29d086db1605273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104119/commits/48226575cc4d4780bb554c5837b820b0b0c72b27
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/csvw/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/mocket/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/csvw/default.nix b/pkgs/development/python-modules/csvw/default.nix
-index 76f7cb73b4c4..70e817dc2991 100644
---- a/pkgs/development/python-modules/csvw/default.nix
-+++ b/pkgs/development/python-modules/csvw/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
+index ab9be69e58eb..9adf675a9feb 100644
+--- a/pkgs/development/python-modules/mocket/default.nix
++++ b/pkgs/development/python-modules/mocket/default.nix
+@@ -9,17 +9,16 @@
  
  buildPythonPackage rec {
-   pname = "csvw";
--  version = "1.8.0";
-+  version = "1.8.1";
-   disabled = isPy27;
+   pname = "mocket";
+-  version = "3.9.2";
++  version = "3.9.3";
  
-   src = fetchFromGitHub {
-     owner = "cldf";
-     repo = "csvw";
-     rev = "v${version}";
--    sha256 = "0maxrsiv9i9hkg627hwqyq8g6jg3g8iv8gdqaxz4aysjd9xddydd";
-+    sha256 = "1cafwgkspkc299shsa5x8wfzkx1d63p9rvslj9jwr68fipd1830w";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "25aba0b343784b27b1d77e731ed868a728d5209911f9f4728f33088582e491c9";
++    sha256 = "15npwf0f8g5vmwpmyvmsyi4p9ia1w95z8jips0nkfs978pnjy69g";
    };
  
    patchPhase = ''
+-    substituteInPlace requirements.txt \
+-      --replace "python-magic==0.4.18" "python-magic" \
+-      --replace "urllib3==1.25.10" "urllib3"
++    sed -iE "s,python-magic==.*,python-magic," requirements.txt
++    sed -iE "s,urllib3==.*,urllib3," requirements.txt
+     substituteInPlace setup.py --replace 'setup_requires=["pipenv"]' "setup_requires=[]"
+   '';
+ 
