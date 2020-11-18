@@ -1,44 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] python3Packages.mocket: 3.9.2 -> 3.9.3
-Date: Wed, 18 Nov 2020 03:14:47 +0000
-Message-ID: <104119.patch.48226575cc4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] python3Packages.async_stagger: 0.3.0 -> 0.3.1
+Date: Wed, 18 Nov 2020 03:14:48 +0000
+Message-ID: <104119.patch.b6a0ae466503@nixpkgs.nixlore.dev>
 In-Reply-To: <104119@nixpkgs.nixlore.dev>
 References: <104119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104119/commits/48226575cc4d4780bb554c5837b820b0b0c72b27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104119/commits/b6a0ae466503b20c8a482a989bb020cd0eaf8e59
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mocket/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ .../python-modules/async_stagger/default.nix        | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
-index ab9be69e58eb..9adf675a9feb 100644
---- a/pkgs/development/python-modules/mocket/default.nix
-+++ b/pkgs/development/python-modules/mocket/default.nix
-@@ -9,17 +9,16 @@
+diff --git a/pkgs/development/python-modules/async_stagger/default.nix b/pkgs/development/python-modules/async_stagger/default.nix
+index 034a8329b121..bb57a7f1ecf3 100644
+--- a/pkgs/development/python-modules/async_stagger/default.nix
++++ b/pkgs/development/python-modules/async_stagger/default.nix
+@@ -10,23 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "mocket";
--  version = "3.9.2";
-+  version = "3.9.3";
+   pname = "async_stagger";
+-  version = "0.3.0";
++  version = "0.3.1";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "25aba0b343784b27b1d77e731ed868a728d5209911f9f4728f33088582e491c9";
-+    sha256 = "15npwf0f8g5vmwpmyvmsyi4p9ia1w95z8jips0nkfs978pnjy69g";
+-    sha256 = "007l54fbk2dfzv3vmqz98m1i37mzxkkva5r4fiwq2pg8nb61fy0w";
++    sha256 = "1mj3daaqxjdavbxcjrdwx5ky9maa2blbv53aa6d7w9zxkrz3b7xa";
    };
  
-   patchPhase = ''
--    substituteInPlace requirements.txt \
--      --replace "python-magic==0.4.18" "python-magic" \
--      --replace "urllib3==1.25.10" "urllib3"
-+    sed -iE "s,python-magic==.*,python-magic," requirements.txt
-+    sed -iE "s,urllib3==.*,urllib3," requirements.txt
-     substituteInPlace setup.py --replace 'setup_requires=["pipenv"]' "setup_requires=[]"
-   '';
- 
+-  patches = [
+-    (fetchpatch {
+-      # Fix test failures on Python 3.8
+-      # https://github.com/twisteroidambassador/async_stagger/issues/4
+-      url = "https://github.com/twisteroidambassador/async_stagger/commit/736ab20ff9c172628d911f1e6f72420399ec9631.patch";
+-      sha256 = "1ygqd9n56sj83lvgmv6nrx3m0sp3646s5k7z697qx43xslixj731";
+-    })
+-  ];
+-
+   checkInputs = [
+     pytestCheckHook
+     pytest-asyncio
