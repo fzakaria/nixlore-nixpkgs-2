@@ -1,19 +1,35 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] runLaTeX: fixed empty table of contents + refactor
-Date: Wed, 18 Nov 2020 22:21:54 +0000
-Message-ID: <104185.r533929983@nixpkgs.nixlore.dev>
-In-Reply-To: <104185@nixpkgs.nixlore.dev>
-References: <104185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] prometheus: 2.22.1 -> 2.22.2
+Date: Wed, 18 Nov 2020 22:22:59 +0000
+Message-ID: <104213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104185#pullrequestreview-533929983
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104213
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+This stopped building after https://github.com/NixOS/nixpkgs/pull/102986, seems to be the only one affected.
 
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+Darwin tests have been broken since the `2.22` version bump.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104213
+base-commit: 30d7b9341291dbe1e3361a5cca9052ee1437bc97
