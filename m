@@ -1,33 +1,38 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libavif: upgrade + disable libaom decode because performance
-Date: Wed, 18 Nov 2020 22:21:20 +0000
-Message-ID: <104212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libavif: 0.8.2 -> 0.8.3
+Date: Wed, 18 Nov 2020 22:21:21 +0000
+Message-ID: <104212.patch.c27fa3002831@nixpkgs.nixlore.dev>
+In-Reply-To: <104212@nixpkgs.nixlore.dev>
+References: <104212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104212/commits/c27fa30028316dd8d8c9907e8b9deb4cedbef7b2
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrades & Tweaks
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104212
-base-commit: 30d7b9341291dbe1e3361a5cca9052ee1437bc97
+ pkgs/development/libraries/libavif/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libavif/default.nix b/pkgs/development/libraries/libavif/default.nix
+index e8fdc6eb206b..e19e03032939 100644
+--- a/pkgs/development/libraries/libavif/default.nix
++++ b/pkgs/development/libraries/libavif/default.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libavif";
+-  version = "0.8.2";
++  version = "0.8.3";
+ 
+   src = fetchFromGitHub {
+     owner = "AOMediaCodec";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0f0l8ywz2jhc9mkfrzdxdvr3q39a404yn9wcyvqshfbkbprsan4p";
++    sha256 = "1d6ql4vq338dvz61d5im06dh8m9rqfk37f9i356j3njpq604i1f6";
+   };
+ 
+   # reco: encode libaom slowest but best, decode dav1d fastest
