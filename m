@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NixOS EC2 AMI: Support IMDSv2
-Date: Wed, 18 Nov 2020 22:10:56 +0000
-Message-ID: <104193.c729988662@nixpkgs.nixlore.dev>
-In-Reply-To: <104193@nixpkgs.nixlore.dev>
-References: <104193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] curaLulzbot: Move from Python 3.8 back to 3.6 to avoid showstopper bugs
+Date: Wed, 18 Nov 2020 22:16:12 +0000
+Message-ID: <104205.c729991529@nixpkgs.nixlore.dev>
+In-Reply-To: <104205@nixpkgs.nixlore.dev>
+References: <104205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104193#issuecomment-729988662
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104205#issuecomment-729991529
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done, @andir. I've tested this with real AWS machines and it works correctly, fixing the issue preventing our AMI from working with IMDSv2.
+It should be enough to just drop the line `linux_distro_name = platform.linux_distribution()[0].lower()` in `cura_app.py`. It does not seem that the assigned variable `linux_distro_name` is used anywhere.
