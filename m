@@ -1,40 +1,15 @@
-From: "Raghav Sood" <r@raghavsood.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dsniff: fix src
-Date: Wed, 18 Nov 2020 15:26:17 +0000
-Message-ID: <104177.patch.e875f355e34b@nixpkgs.nixlore.dev>
-In-Reply-To: <104177@nixpkgs.nixlore.dev>
-References: <104177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] firefox: 82.0.3 -> 83.0, firefox-esr: 78.4.1esr -> 78.5.0esr, nss: 3.56 -> 3.58, cacert refactor
+Date: Wed, 18 Nov 2020 15:29:10 +0000
+Message-ID: <104176.c729755711@nixpkgs.nixlore.dev>
+In-Reply-To: <104176@nixpkgs.nixlore.dev>
+References: <104176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104177/commits/e875f355e34b9291cbdfdf321b463ff09e410997
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104176#issuecomment-729755711
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dsniff/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/dsniff/default.nix b/pkgs/tools/networking/dsniff/default.nix
-index 7d8cf97f46d8..db9c608e931b 100644
---- a/pkgs/tools/networking/dsniff/default.nix
-+++ b/pkgs/tools/networking/dsniff/default.nix
-@@ -38,7 +38,7 @@ let
-     inherit (openssl) name;
-     paths = with openssl.override { static = true; }; [ out dev ];
-   };
--in stdenv.mkDerivation {
-+in stdenv.mkDerivation rec {
-   pname = "dsniff";
-   version = "2.4b1";
-   # upstream is so old that nearly every distribution packages the beta version.
-@@ -49,7 +49,7 @@ in stdenv.mkDerivation {
-     domain = "salsa.debian.org";
-     owner = "pkg-security-team";
-     repo = "dsniff";
--    rev = "debian%2F2.4b1%2Bdebian-29"; # %2B = urlquote("+"), %2F = urlquote("/")
-+    rev = "debian/${version}+debian-29";
-     sha256 = "10zz9krf65jsqvlcr72ycp5cd27xwr18jkc38zqp2i4j6x0caj2g";
-     name = "dsniff.tar.gz";
-   };
+Shouldn't we go with NSS 3.53 instead of 3.57 for ESR? 3.53 is an [NSS ESR release](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/NSS_3.53_release_notes), whereas I don't think [3.57](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/NSS_3.57_release_notes) is.
