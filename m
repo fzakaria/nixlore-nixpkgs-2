@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtk3: 3.24.21 -> 3.24.23
-Date: Wed, 18 Nov 2020 14:56:50 +0000
-Message-ID: <100621.closed.1605711410@nixpkgs.nixlore.dev>
-In-Reply-To: <100621@nixpkgs.nixlore.dev>
-References: <100621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update unstable version naming conventions
+Date: Wed, 18 Nov 2020 21:41:04 +0000
+Message-ID: <100833.c729973540@nixpkgs.nixlore.dev>
+In-Reply-To: <100833@nixpkgs.nixlore.dev>
+References: <100833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100621
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100833#issuecomment-729973540
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/NixOS/nix/issues/3579#issuecomment-630592366 and https://github.com/NixOS/nixpkgs/pull/88023#issuecomment-630326316 seem relevant here.
