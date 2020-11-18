@@ -1,22 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackage.uvicorn 0.11.5 -> 0.12.2 and fix tests on darwin
-Date: Wed, 18 Nov 2020 00:18:08 +0000
-Message-ID: <104006.rc525611352@nixpkgs.nixlore.dev>
-In-Reply-To: <104006.patch.2f4e88794407@nixpkgs.nixlore.dev>
-References: <104006@nixpkgs.nixlore.dev> <104006.patch.2f4e88794407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kenlm: init at unstable-2020-11-14
+Date: Wed, 18 Nov 2020 00:18:51 +0000
+Message-ID: <103858.rc525611605@nixpkgs.nixlore.dev>
+In-Reply-To: <103858.patch.9e5bf5765ed7@nixpkgs.nixlore.dev>
+References: <103858@nixpkgs.nixlore.dev> <103858.patch.9e5bf5765ed7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104006#discussion_r525611352
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103858#discussion_r525611605
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/uvicorn/default.nix b/pkgs/development/python-modules/uvicorn/default.nix
-> @@ -33,17 +37,22 @@ buildPythonPackage rec {
->      wsproto
->    ];
+> diff --git a/pkgs/tools/text/kenlm/default.nix b/pkgs/tools/text/kenlm/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "kenlm";
+> +  version = "unstable-2020-11-03";
+> +  name = "${pname}-${version}";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "kpu";
+> +    repo = "${pname}";
 
+String interpolation is not required here.
 ```suggestion
-  ] ++ lib.optional pythonOlder "3.8" typing-extensions;
+    repo = pname;
 ```
+(IMO just using  `repo = "kenlm";` looks cleaner, but that's just preference)
