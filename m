@@ -1,59 +1,33 @@
-From: "iko" <ilyakooo0@gmail.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] runLaTeX: add additional pass condition and comments
-Date: Wed, 18 Nov 2020 16:37:17 +0000
-Message-ID: <104185.patch.cdf63f308d36@nixpkgs.nixlore.dev>
-In-Reply-To: <104185@nixpkgs.nixlore.dev>
-References: <104185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python2Packages.bayesian-optimization: disable for py2
+Date: Wed, 18 Nov 2020 16:40:24 +0000
+Message-ID: <104186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104185/commits/cdf63f308d3674855f748f5522d930ae909263ae
-X-GitHub-Login: iko-soy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104186
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/nix/run-latex.sh | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/typesetting/tex/nix/run-latex.sh b/pkgs/tools/typesetting/tex/nix/run-latex.sh
-index bafa9ee4a45d..3f8a16580ea5 100644
---- a/pkgs/tools/typesetting/tex/nix/run-latex.sh
-+++ b/pkgs/tools/typesetting/tex/nix/run-latex.sh
-@@ -41,9 +41,10 @@ showError() {
-     exit 1
- }
- 
--pass=1
-+pass=0
- 
- runLaTeX() {
-+    ((pass=pass+1))
-     echo "PASS $pass..."
-     if ! $latex $latexFlags $rootName >$tmpFile 2>&1; then showError; fi
-     runNeeded=
-@@ -55,7 +56,6 @@ runLaTeX() {
-         runNeeded=1
-     fi
-     echo
--    ((pass=pass+1))
- }
- 
- echo
-@@ -106,9 +106,13 @@ if test -f $rootNameBase.idx; then
-     echo
- fi
- 
--
--runLaTeX
--
-+# We check that pass is less than 2 to catch situations where the document is
-+# simple enough (no bibtex, etc.) so that it would otherwise require only one
-+# pass but also contains a ToC.
-+# In essence this check ensures that we do at least two passes on all documents.
-+if test "$runNeeded" = 1 -o "$pass" -lt 2 ; then
-+    runLaTeX
-+fi
- 
- if test "$runNeeded"; then
-     runLaTeX
+Source code now contains python3 only syntax
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104186
+base-commit: 6625284c397b44bc9518a5a1567c1b5aae455c08
