@@ -1,48 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python3Packages.async_stagger: 0.3.0 -> 0.3.1
-Date: Wed, 18 Nov 2020 03:14:48 +0000
-Message-ID: <104119.patch.b6a0ae466503@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python3Packages.async-upnp-client: 0.14.14 -> 0.14.15
+Date: Wed, 18 Nov 2020 03:14:49 +0000
+Message-ID: <104119.patch.1c4b9f4704b6@nixpkgs.nixlore.dev>
 In-Reply-To: <104119@nixpkgs.nixlore.dev>
 References: <104119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104119/commits/b6a0ae466503b20c8a482a989bb020cd0eaf8e59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104119/commits/1c4b9f4704b6a22c221a1e9d50250ec495670414
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/async_stagger/default.nix        | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ .../python-modules/async-upnp-client/default.nix          | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/async_stagger/default.nix b/pkgs/development/python-modules/async_stagger/default.nix
-index 034a8329b121..bb57a7f1ecf3 100644
---- a/pkgs/development/python-modules/async_stagger/default.nix
-+++ b/pkgs/development/python-modules/async_stagger/default.nix
-@@ -10,23 +10,14 @@
+diff --git a/pkgs/development/python-modules/async-upnp-client/default.nix b/pkgs/development/python-modules/async-upnp-client/default.nix
+index b1ed1c45f85a..6697cb5d13e8 100644
+--- a/pkgs/development/python-modules/async-upnp-client/default.nix
++++ b/pkgs/development/python-modules/async-upnp-client/default.nix
+@@ -1,17 +1,17 @@
+ { lib, buildPythonPackage, fetchFromGitHub, pythonOlder
+ , voluptuous, aiohttp, async-timeout, python-didl-lite, defusedxml
+-, pytest, pytest-asyncio }:
++, pytest_6, pytest-asyncio }:
  
  buildPythonPackage rec {
-   pname = "async_stagger";
--  version = "0.3.0";
-+  version = "0.3.1";
-   disabled = pythonOlder "3.6";
+   pname = "async-upnp-client";
+-  version = "0.14.14";
++  version = "0.14.15";
+   disabled = pythonOlder "3.5";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "007l54fbk2dfzv3vmqz98m1i37mzxkkva5r4fiwq2pg8nb61fy0w";
-+    sha256 = "1mj3daaqxjdavbxcjrdwx5ky9maa2blbv53aa6d7w9zxkrz3b7xa";
+   src = fetchFromGitHub {
+     owner = "StevenLooman";
+     repo = "async_upnp_client";
+     rev = version;
+-    sha256 = "1ysj72l4z78h427ar95x7af0jw0xq1cbca0k8b34vqyyhgs8wc6y";
++    sha256 = "1mr65msdc51wq7326z3q41x79yi9dsmcjrmyzkgj9h9vgpxdk2nw";
    };
  
--  patches = [
--    (fetchpatch {
--      # Fix test failures on Python 3.8
--      # https://github.com/twisteroidambassador/async_stagger/issues/4
--      url = "https://github.com/twisteroidambassador/async_stagger/commit/736ab20ff9c172628d911f1e6f72420399ec9631.patch";
--      sha256 = "1ygqd9n56sj83lvgmv6nrx3m0sp3646s5k7z697qx43xslixj731";
--    })
--  ];
--
+   propagatedBuildInputs = [
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   ];
+ 
    checkInputs = [
-     pytestCheckHook
+-    pytest
++    pytest_6
      pytest-asyncio
+   ];
+ 
