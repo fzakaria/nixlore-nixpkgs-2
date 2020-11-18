@@ -1,20 +1,23 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Initial implementation of remarkable1 cross-compile
-Date: Wed, 18 Nov 2020 02:51:23 +0000
-Message-ID: <102503.c729342388@nixpkgs.nixlore.dev>
-In-Reply-To: <102503@nixpkgs.nixlore.dev>
-References: <102503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclear: init at 0.6.6
+Date: Wed, 18 Nov 2020 03:32:37 +0000
+Message-ID: <102497.rc525736742@nixpkgs.nixlore.dev>
+In-Reply-To: <102497.patch.9df15228fcdc@nixpkgs.nixlore.dev>
+References: <102497@nixpkgs.nixlore.dev> <102497.patch.9df15228fcdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102503#issuecomment-729342388
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102497#discussion_r525736742
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 Ok. I've followed your suggestions regarding the custom toolchain/depending on on-device dynamic linker.
+> diff --git a/pkgs/applications/audio/nuclear/default.nix b/pkgs/applications/audio/nuclear/default.nix
+> @@ -0,0 +1,32 @@
+> +{ appimageTools, lib, fetchurl }:
+> +let
+> +  pname = "nuclear";
+> +  version = "0.6.6";
+> +  name = "${pname}-v${version}";
 
->  Build from scratch, statically linked, should be able to drop in
->  Build from scratch, dynamically linked, can use patchelf to replace libraries with pre-installed versions if desired.
-
-Could you clarify how `patchelf` could be used to achieve this?
+name is auto generated and should not contain the v before the version.
