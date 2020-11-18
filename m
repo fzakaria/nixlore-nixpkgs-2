@@ -1,15 +1,26 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden: 1.22.2 -> 1.23.0
-Date: Wed, 18 Nov 2020 00:13:05 +0000
-Message-ID: <104025.merged.1605658385@nixpkgs.nixlore.dev>
-In-Reply-To: <104025@nixpkgs.nixlore.dev>
-References: <104025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kenlm: init at unstable-2020-11-14
+Date: Wed, 18 Nov 2020 00:16:18 +0000
+Message-ID: <103858.rc525610791@nixpkgs.nixlore.dev>
+In-Reply-To: <103858.patch.9e5bf5765ed7@nixpkgs.nixlore.dev>
+References: <103858@nixpkgs.nixlore.dev> <103858.patch.9e5bf5765ed7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104025
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103858#discussion_r525610791
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef20cdc5f004714124d615f93110955a962b6fdd.
+> diff --git a/pkgs/tools/text/kenlm/default.nix b/pkgs/tools/text/kenlm/default.nix
+> @@ -0,0 +1,39 @@
+> +{ stdenv, fetchFromGitHub, cmake, boost, eigen, xz, zlib, bzip2 }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "kenlm";
+
+See #68518
+```suggestion
+  pname = "kenlm-unstable"
+  version = "2020-11-03";
+```
