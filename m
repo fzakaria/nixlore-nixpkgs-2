@@ -1,17 +1,22 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "znewman01" <znewman01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Change all packages from "name" to "pname"+"version", remove all uses of meta.version and meta.tag
-Date: Wed, 18 Nov 2020 14:50:38 +0000
-Message-ID: <103997.c729729472@nixpkgs.nixlore.dev>
-In-Reply-To: <103997@nixpkgs.nixlore.dev>
-References: <103997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kenlm: init at unstable-2020-11-14
+Date: Wed, 18 Nov 2020 14:53:20 +0000
+Message-ID: <103858.rc526148772@nixpkgs.nixlore.dev>
+In-Reply-To: <103858.rc525608422@nixpkgs.nixlore.dev>
+References: <103858@nixpkgs.nixlore.dev> <103858.rc525608422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103997#issuecomment-729729472
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103858#discussion_r526148772
+X-GitHub-Login: znewman01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess it also simplifies automation and such in nixpkgs itself, because the interface is better. E.g. extracting versions of all packages etc..
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -9730,6 +9730,12 @@
+>      githubId = 1108325;
+>      name = "Théo Zimmermann";
+>    };
+> +  znewman01 = {
 
-@xaverdh is it known if this would have a positive impact on automation such as @ryantm's nix-update bot?
+done
