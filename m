@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlsunset: init at 0.1.0
-Date: Wed, 18 Nov 2020 03:25:01 +0000
-Message-ID: <103606.rc525729553@nixpkgs.nixlore.dev>
-In-Reply-To: <103606.patch.ca9db0674c8a@nixpkgs.nixlore.dev>
-References: <103606@nixpkgs.nixlore.dev> <103606.patch.ca9db0674c8a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.aioextensions: init at 20.11.1517005
+Date: Wed, 18 Nov 2020 03:25:56 +0000
+Message-ID: <103819.rc525730399@nixpkgs.nixlore.dev>
+In-Reply-To: <103819.patch.9ce1ca1bd262@nixpkgs.nixlore.dev>
+References: <103819@nixpkgs.nixlore.dev> <103819.patch.9ce1ca1bd262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103606#discussion_r525729553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103819#discussion_r525730399
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/wayland/wlsunset/default.nix b/pkgs/tools/wayland/wlsunset/default.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/development/python-modules/aioextensions/default.nix b/pkgs/development/python-modules/aioextensions/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
 > +
-> +  src = fetchurl {
-> +    url = "https://git.sr.ht/~kennylevinsen/wlsunset/archive/${version}.tar.gz";
-> +    sha256 = "0g7mk14hlbwbhq6nqr84452sbgcja3hdxsqf0vws4njhfjgqiv3q";
-> +  };
-> +
-> +  nativeBuildInputs = [ meson pkg-config ninja wayland ];
-> +  buildInputs = [ wayland wayland-protocols ];
+> +  meta = with lib; {
+> +    description = "High performance functions to work with the async IO";
+> +    homepage = "https://kamadorueda.github.io/aioextensions";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [
+> +      kamadorueda
+> +    ];
 
-wayland shouldn't be in both.
+```suggestion
+    maintainers = with maintainers; [ kamadorueda ];
+```
