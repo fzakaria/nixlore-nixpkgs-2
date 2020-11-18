@@ -1,15 +1,33 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.debugpy fails to build with Python 3
-Date: Wed, 18 Nov 2020 06:02:28 +0000
-Message-ID: <104125.c729450664@nixpkgs.nixlore.dev>
-In-Reply-To: <104125@nixpkgs.nixlore.dev>
-References: <104125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tcpreplay: fix darwin build
+Date: Wed, 18 Nov 2020 06:04:26 +0000
+Message-ID: <104140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104125#issuecomment-729450664
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104140
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I narrowed down the commit that introduced this issue to 4bfbcbeb383 `python3Packages.greenlet: 0.4.16 -> 0.4.17`. It seems like this is a bug in greenlet, but I will look into it a bit more.
+###### Motivation for this change
+
+Another package for darwin
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104140
+base-commit: c1e60d958402a7750193c803e5e52fc0d7017b05
