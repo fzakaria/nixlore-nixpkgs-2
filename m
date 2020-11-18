@@ -1,15 +1,15 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcsx2: update deps needed by upstream
-Date: Wed, 18 Nov 2020 08:54:59 +0000
-Message-ID: <103461.c729533846@nixpkgs.nixlore.dev>
-In-Reply-To: <103461@nixpkgs.nixlore.dev>
-References: <103461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.ndiswrapper: 1.62-pre -> 1.63
+Date: Wed, 18 Nov 2020 09:50:54 +0000
+Message-ID: <103124.c729564495@nixpkgs.nixlore.dev>
+In-Reply-To: <103124@nixpkgs.nixlore.dev>
+References: <103124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103461#issuecomment-729533846
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103124#issuecomment-729564495
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great that we got this done, thanks to everyone :+1:
+@ofborg build linuxPackages_4_4.ndiswrapper linuxPackages_4_9.ndiswrapper linuxPackages_4_14.ndiswrapper linuxPackages_4_19.ndiswrapper linuxPackages_5_4.ndiswrapper
