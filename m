@@ -1,17 +1,35 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NixOS EC2 AMI: Support IMDSv2
-Date: Wed, 18 Nov 2020 22:55:22 +0000
-Message-ID: <104193.r533942626@nixpkgs.nixlore.dev>
-In-Reply-To: <104193@nixpkgs.nixlore.dev>
-References: <104193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rippled: unbreak adding libnsl
+Date: Wed, 18 Nov 2020 22:56:40 +0000
+Message-ID: <104220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104193#pullrequestreview-533942626
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104220
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't run this but the solution really looks straight forward. Given that this is for AWS instances and not for my kettle's IoT interface the additional 30M do not seem too bad. If, in fact, this becomes an issue we could still use a slimmer version of curl or revisit our options here.
+###### Motivation for this change
 
-There are a few comments that I'd like to see clarified before I can "approve" this.
+From hydra error I saw the problem with libnsl missing in buildInputs.
+
+I tried to compile it, but didn't succeed my machine was frozen around 81%, so thank you to check it on your side before merging
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104220
+base-commit: d0b5ba2d4fa672b229d8b6e8a1c0cdba2d5a8468
