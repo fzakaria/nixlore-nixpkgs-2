@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libavif: 0.8.2 -> 0.8.3
-Date: Wed, 18 Nov 2020 22:21:21 +0000
-Message-ID: <104212.patch.c27fa3002831@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libavif: disable libaom decoder
+Date: Wed, 18 Nov 2020 22:21:22 +0000
+Message-ID: <104212.patch.88db71c9aae7@nixpkgs.nixlore.dev>
 In-Reply-To: <104212@nixpkgs.nixlore.dev>
 References: <104212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104212/commits/c27fa30028316dd8d8c9907e8b9deb4cedbef7b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104212/commits/88db71c9aae7938d9b375ccc7c78d9582d078c9f
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libavif/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libavif/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/libavif/default.nix b/pkgs/development/libraries/libavif/default.nix
-index e8fdc6eb206b..e19e03032939 100644
+index e19e03032939..09456433c1ac 100644
 --- a/pkgs/development/libraries/libavif/default.nix
 +++ b/pkgs/development/libraries/libavif/default.nix
-@@ -11,13 +11,13 @@
+@@ -24,8 +24,9 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "libavif";
--  version = "0.8.2";
-+  version = "0.8.3";
+   cmakeFlags = [
+     "-DBUILD_SHARED_LIBS=ON"
+-    "-DAVIF_CODEC_AOM=ON"
+-    "-DAVIF_CODEC_DAV1D=ON"
++    "-DAVIF_CODEC_AOM=ON" # best encoder (slow but small)
++    "-DAVIF_CODEC_DAV1D=ON" # best decoder (fast)
++    "-DAVIF_CODEC_AOM_DECODE=OFF"
+     "-DAVIF_BUILD_APPS=ON"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "AOMediaCodec";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0f0l8ywz2jhc9mkfrzdxdvr3q39a404yn9wcyvqshfbkbprsan4p";
-+    sha256 = "1d6ql4vq338dvz61d5im06dh8m9rqfk37f9i356j3njpq604i1f6";
-   };
- 
-   # reco: encode libaom slowest but best, decode dav1d fastest
