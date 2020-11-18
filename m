@@ -1,26 +1,25 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "wd15" <wd15@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kenlm: init at unstable-2020-11-14
-Date: Wed, 18 Nov 2020 00:10:19 +0000
-Message-ID: <103858.rc525608747@nixpkgs.nixlore.dev>
-In-Reply-To: <103858.patch.9e5bf5765ed7@nixpkgs.nixlore.dev>
-References: <103858@nixpkgs.nixlore.dev> <103858.patch.9e5bf5765ed7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackage.uvicorn 0.11.5 -> 0.12.2 and fix tests on darwin
+Date: Wed, 18 Nov 2020 00:10:34 +0000
+Message-ID: <104006.c729290485@nixpkgs.nixlore.dev>
+In-Reply-To: <104006@nixpkgs.nixlore.dev>
+References: <104006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103858#discussion_r525608747
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104006#issuecomment-729290485
+X-GitHub-Login: wd15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/kenlm/default.nix b/pkgs/tools/text/kenlm/default.nix
-> @@ -0,0 +1,39 @@
-> +{ stdenv, fetchFromGitHub, cmake, boost, eigen, xz, zlib, bzip2 }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "kenlm";
-> +  version = "unstable-2020-11-03";
-> +  name = "${pname}-${version}";
-
-This is not required.
-```suggestion
+Built for Python 3.8, but not Python 3.7. Should it build for Python 3.7 and if not then add `isPy37` along with `isPy27`?
+```
+$ nix-build . -A python37Packages.uvicorn
+these derivations will be built:                                                                                                                             
+  /nix/store/dsqapcd4nzxkasn4pw9psdqrhrlr10yl-python3.7-uvicorn-0.12.2.drv
+...
+ERROR: Could not find a version that satisfies the requirement typing-extensions; python_version < "3.8" (from uvicorn==0.12.2) (from versions: none)
+ERROR: No matching distribution found for typing-extensions; python_version < "3.8" (from uvicorn==0.12.2)
+builder for '/nix/store/dsqapcd4nzxkasn4pw9psdqrhrlr10yl-python3.7-uvicorn-0.12.2.drv' failed with exit code 1
+error: build of '/nix/store/dsqapcd4nzxkasn4pw9psdqrhrlr10yl-python3.7-uvicorn-0.12.2.drv' failed
 ```
