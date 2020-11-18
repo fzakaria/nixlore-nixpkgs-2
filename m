@@ -1,17 +1,36 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gem: 2020-03-26 -> 2020-09-22
-Date: Wed, 18 Nov 2020 08:57:02 +0000
-Message-ID: <98462.c729534918@nixpkgs.nixlore.dev>
-In-Reply-To: <98462@nixpkgs.nixlore.dev>
-References: <98462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telepresence: 0.105 -> 0.108
+Date: Wed, 18 Nov 2020 11:55:19 +0000
+Message-ID: <98423.rc526029717@nixpkgs.nixlore.dev>
+In-Reply-To: <98423.patch.1846d6578c58@nixpkgs.nixlore.dev>
+References: <98423@nixpkgs.nixlore.dev> <98423.patch.1846d6578c58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98462#issuecomment-729534918
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98423#discussion_r526029717
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/networking/telepresence/default.nix b/pkgs/tools/networking/telepresence/default.nix
+> @@ -22,13 +22,13 @@ let
+> [...]
+> +  version = "0.108";
+>  
+>    src = fetchFromGitHub {
+>      owner = "telepresenceio";
+>      repo = "telepresence";
+>      rev = version;
+> -    sha256 = "0fccbd54ryd9rcbhfh5lx8qcc3kx3k9jads918rwnzwllqzjf7sg";
+> +    sha256 = "1bidsmxgw4dyx1pb1kxawpza78lw5f3g4l0ym0sqxlvwg6kjqi4f";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/375
+I get a hash mismatch here.
+
+Was the release artifact modified in the meantime?
+
+```
+hash mismatch in fixed-output derivation '/nix/store/dchkph5d9iiivys61mjpwz9fzhfgj8rg-source':
+  wanted: sha256:1bidsmxgw4dyx1pb1kxawpza78lw5f3g4l0ym0sqxlvwg6kjqi4f
+  got:    sha256:1f3bamcsdgyjjd9k6ykqx7c2k9bm9qr26c5xh11i7nvy8qrjqpg9
+cannot build derivation '/nix/store/q0774w45nggjqfa4jpwn7k767mb2lnmq-python3.8-telepresence-0.108.drv': 1 dependencies couldn't be built
+```
