@@ -1,13 +1,13 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/defaults: init
-Date: Wed, 18 Nov 2020 00:30:39 +0000
-Message-ID: <101127.rc525615930@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2020 00:33:42 +0000
+Message-ID: <101127.rc525616934@nixpkgs.nixlore.dev>
 In-Reply-To: <101127.rc525613681@nixpkgs.nixlore.dev>
 References: <101127@nixpkgs.nixlore.dev> <101127.rc525613681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101127#discussion_r525615930
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101127#discussion_r525616934
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        <programlisting>
 > +        users.defaults.editor = pkgs.vim // { editorCommand = "gvim -f"; };
 
-In the options documentation?
+I am not sure! I was just thinking about that when I saw the suggested ad-hoc set merging,.
