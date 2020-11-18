@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "pittma" <pittma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Add nvim-tree.lua, nvim-web-devicons, popfix, nvim-lsputils, vim-hexokinase, ci_dark, completion-buffers, nvim-highlite, vim-qf, nlua-nvim, BetterLua-vim, nvim-treesitter-context, nvcode-color-schemes-vim
-Date: Wed, 18 Nov 2020 17:05:01 +0000
-Message-ID: <98560.c729817481@nixpkgs.nixlore.dev>
-In-Reply-To: <98560@nixpkgs.nixlore.dev>
-References: <98560@nixpkgs.nixlore.dev>
+Subject: Re: thunderbird@78: enable smartcard gpg support
+Date: Wed, 18 Nov 2020 18:05:56 +0000
+Message-ID: <98765.c729858544@nixpkgs.nixlore.dev>
+In-Reply-To: <98765@nixpkgs.nixlore.dev>
+References: <98765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98560#issuecomment-729817481
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98765#issuecomment-729858544
+X-GitHub-Login: pittma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-could you regenerate the last commit (many changes in the neovim ecosystem this week).
+> That's not ideal, as 68 has unfixed vulnerabilities (though perhaps hard to exploit if you're careful with e-mail content).
+
+Turns out I was premature on that anyway. 68 failed to build.
