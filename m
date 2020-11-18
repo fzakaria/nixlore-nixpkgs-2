@@ -1,33 +1,37 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unicon-lang: unbreak adding libnsl
-Date: Wed, 18 Nov 2020 21:06:26 +0000
-Message-ID: <104208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unicon-lang: unbreak adding libnsl
+Date: Wed, 18 Nov 2020 21:06:27 +0000
+Message-ID: <104208.patch.b0d21af997e0@nixpkgs.nixlore.dev>
+In-Reply-To: <104208@nixpkgs.nixlore.dev>
+References: <104208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104208/commits/b0d21af997e0b66eaa2ddfb85f5044b83ba9e79c
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-libnsl was missing in the buildInputs
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104208
-base-commit: 624285d029490d2585a24554ede4edbbddbde9d9
+ pkgs/development/interpreters/unicon-lang/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/unicon-lang/default.nix b/pkgs/development/interpreters/unicon-lang/default.nix
+index d908346f1962..9bdd31f400a8 100644
+--- a/pkgs/development/interpreters/unicon-lang/default.nix
++++ b/pkgs/development/interpreters/unicon-lang/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, unzip, libX11, libXt }:
++{ stdenv, fetchurl, unzip, libX11, libXt, libnsl }:
+ 
+ stdenv.mkDerivation {
+   pname = "unicon-lang";
+@@ -7,7 +7,7 @@ stdenv.mkDerivation {
+     url = "http://unicon.org/dist/uni-2-4-2010.zip";
+     sha256 = "1g9l2dfp99dqih2ir2limqfjgagh3v9aqly6x0l3qavx3qkkwf61";
+   };
+-  buildInputs = [ libX11 libXt unzip ];
++  buildInputs = [ libnsl libX11 libXt unzip ];
+ 
+   hardeningDisable = [ "fortify" ];
+ 
