@@ -1,28 +1,22 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libmtp, libgphoto2, gphoto2: Switch to Github, allow building from repo
-Date: Wed, 18 Nov 2020 00:08:51 +0000
-Message-ID: <104000.rc525608185@nixpkgs.nixlore.dev>
-In-Reply-To: <104000.rc525126645@nixpkgs.nixlore.dev>
-References: <104000@nixpkgs.nixlore.dev> <104000.rc525126645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kenlm: init at unstable-2020-11-14
+Date: Wed, 18 Nov 2020 00:09:32 +0000
+Message-ID: <103858.rc525608422@nixpkgs.nixlore.dev>
+In-Reply-To: <103858.patch.169217eac89b@nixpkgs.nixlore.dev>
+References: <103858@nixpkgs.nixlore.dev> <103858.patch.169217eac89b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104000#discussion_r525608185
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103858#discussion_r525608422
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgphoto2/default.nix b/pkgs/development/libraries/libgphoto2/default.nix
-> @@ -33,8 +48,6 @@ stdenv.mkDerivation rec {
->        MTP, and other vendor specific protocols for controlling and transferring data
->        from digital cameras.
->      '';
-> -    version = "2.5.23";
-> -    tag = "libgphoto2-2_5_23-release";
->      # XXX: the homepage claims LGPL, but several src files are lgpl21Plus
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -9730,6 +9730,12 @@
+>      githubId = 1108325;
+>      name = "Théo Zimmermann";
+>    };
+> +  znewman01 = {
 
-I recognized the writing style as mine, but I didn't remember writing that comment. 
-
-Git blame claims I wrote it 8 years ago!
-
-The upstream project now reports: [GNU Lesser General Public License v2.1](https://github.com/gphoto/libgphoto2/blob/master/COPYING). Let's use that.
+This should be in a seperate commit.
