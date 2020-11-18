@@ -1,34 +1,35 @@
-From: "remunds" <remunds@users.noreply.github.com>
+From: "remunds" <raban.emunds@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] pop-os-shell: init at 1.1.0
-Date: Wed, 18 Nov 2020 12:56:45 +0000
-Message-ID: <104160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: add remunds
+Date: Wed, 18 Nov 2020 12:56:46 +0000
+Message-ID: <104160.patch.b3f018e517f7@nixpkgs.nixlore.dev>
+In-Reply-To: <104160@nixpkgs.nixlore.dev>
+References: <104160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104160/commits/b3f018e517f7384d796139d1233756a98285fab1
 X-GitHub-Login: remunds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-pop-os-shell version 1.0.0 was released 20 days ago. Now it's time to be a package :)
-This is my first pr, so please tell me, if something is wrong :)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104160
-base-commit: 2a058487cb7a50e7650f1657ee0151a19c59ec3b
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 856d2280efe3..a5380b514d78 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7415,6 +7415,12 @@
+     githubId = 801525;
+     name = "rembo10";
+   };
++  remunds = {
++    email = "raban.emunds@gmail.com";
++    github = "remunds";
++    githubId = 61607050;
++    name = "R. Emunds";
++  };
+   renatoGarcia = {
+     email = "fgarcia.renato@gmail.com";
+     github = "renatoGarcia";
