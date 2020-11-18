@@ -1,16 +1,17 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: 5.9.6 -> 5.9.8
-Date: Wed, 18 Nov 2020 18:18:57 +0000
-Message-ID: <103934.c729865825@nixpkgs.nixlore.dev>
-In-Reply-To: <103934@nixpkgs.nixlore.dev>
-References: <103934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plex: 1.20.3.3483 -> 1.20.5.3600
+Date: Wed, 18 Nov 2020 18:44:57 +0000
+Message-ID: <103917.r533768530@nixpkgs.nixlore.dev>
+In-Reply-To: <103917@nixpkgs.nixlore.dev>
+References: <103917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103934#issuecomment-729865825
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103917#pullrequestreview-533768530
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
