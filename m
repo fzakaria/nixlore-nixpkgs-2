@@ -1,22 +1,24 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] archivy: init at 0.8.5
-Date: Wed, 18 Nov 2020 16:34:00 +0000
-Message-ID: <103815.c729798014@nixpkgs.nixlore.dev>
-In-Reply-To: <103815@nixpkgs.nixlore.dev>
-References: <103815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: removing terraform dependency
+Date: Wed, 18 Nov 2020 17:25:58 +0000
+Message-ID: <103670.c729830337@nixpkgs.nixlore.dev>
+In-Reply-To: <103670@nixpkgs.nixlore.dev>
+References: <103670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103815#issuecomment-729798014
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103670#issuecomment-729830337
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 103815` [1](https://github.com/Mic92/nixpkgs-review)
+I agree with your frustrations, I patch my terragrunt to use normal terraform and I've seen several posts on here and the Discourse.
 
-  4 packages built:
+For a while I've been trying to set up a `terragrunt.full` option like the `terraform.full` but now that I think about it this is much easier. It makes it a bit less nix-ie but if people want maximum nix we can either put in a `terragrunt.full` or let people patch this wrapper back in.
+Thoughts @zimbatm 
 
-- archivy
-- python27Packages.python-frontmatter
-- python37Packages.python-frontmatter
-- python38Packages.python-frontmatter
+---
+
+As a note for future packages or changes you should be targeting `master` rather than `nixos-unstable`.
+
+Although since this is a breaking change for some users this will need to be done carefully and might need to be be merged into `staging-next` instead :thinking:
