@@ -1,36 +1,54 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gnome-contacts: 3.38 -> 3.38.1
-Date: Wed, 18 Nov 2020 03:23:10 +0000
-Message-ID: <104120.patch.38c53054bd6a@nixpkgs.nixlore.dev>
-In-Reply-To: <104120@nixpkgs.nixlore.dev>
-References: <104120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] pythonPackages: update packages I maintain
+Date: Wed, 18 Nov 2020 03:23:17 +0000
+Message-ID: <104119.r533076260@nixpkgs.nixlore.dev>
+In-Reply-To: <104119@nixpkgs.nixlore.dev>
+References: <104119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104120/commits/38c53054bd6a47ee94bc6d5b9dcdac1db54a1130
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104119#pullrequestreview-533076260
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/core/gnome-contacts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix b/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
-index 23e3821ac8cc..4c75ed8418f6 100644
---- a/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-contacts";
--  version = "3.38";
-+  version = "3.38.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-contacts/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "f8LuaJwfOcLmN163YLlOFlHOSoKK1AggbToD4TPaGa8=";
-+    sha256 = "0hsq0dwxjahcaxnm1m4r1lync9k2fkwzybfmkchrmn95vqcwwvf9";
-   };
- 
-   propagatedUserEnvPkgs = [ evolution-data-server ];
+LGTM
+
+Result of nixpkgs-review pr 104119 [1](https://github.com/Mic92/nixpkgs-review)  32 packages built:
+
+- python27Packages.mocket
+- python37Packages.PyRMVtransport
+- python37Packages.async-upnp-client
+- python37Packages.async_stagger
+- python37Packages.clldutils
+- python37Packages.csvw
+- python37Packages.geoip2
+- python37Packages.ircrobots
+- python37Packages.ircstates
+- python37Packages.junos-eznc
+- python37Packages.mocket
+- python37Packages.ntc-templates
+- python37Packages.phonemizer
+- python37Packages.python-didl-lite
+- python37Packages.segments
+- python37Packages.sopel
+- python38Packages.PyRMVtransport
+- python38Packages.async-upnp-client
+- python38Packages.async_stagger
+- python38Packages.brother
+- python38Packages.clldutils
+- python38Packages.csvw
+- python38Packages.geoip2
+- python38Packages.ircrobots
+- python38Packages.ircstates
+- python38Packages.junos-eznc
+- python38Packages.mocket
+- python38Packages.ntc-templates
+- python38Packages.phonemizer
+- python38Packages.python-didl-lite
+- python38Packages.segments
+- python38Packages.sopel
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
