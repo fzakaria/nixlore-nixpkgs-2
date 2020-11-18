@@ -1,27 +1,33 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] firefox: 82.0.3 -> 83.0, firefox-esr: 78.4.1esr -> 78.5.0esr, nss: 3.56 -> 3.58, cacert refactor
-Date: Wed, 18 Nov 2020 19:16:38 +0000
-Message-ID: <104176.rc526355120@nixpkgs.nixlore.dev>
-In-Reply-To: <104176.rc526175150@nixpkgs.nixlore.dev>
-References: <104176@nixpkgs.nixlore.dev> <104176.rc526175150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] home-assistant: 0.117.6 -> 0.118.0
+Date: Wed, 18 Nov 2020 19:17:14 +0000
+Message-ID: <104202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104176#discussion_r526355120
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104202
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -165,14 +192,14 @@ buildStdenv.mkDerivation ({
-> [...]
->    ];
->  
->    MACH_USE_SYSTEM_PYTHON = "1";
->  
->    postPatch = ''
->      rm -rf obj-x86_64-pc-linux-gnu
-> -  '' + lib.optionalString pipewireSupport ''
-> +  '' + lib.optionalString (pipewireSupport && lib.versionOlder ffversion "83") ''
+###### Motivation for this change
 
-Make sure your /tmp has enough inodes as otherwise the build fails frequently.
+https://www.home-assistant.io/blog/2020/11/18/release-118/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104202
+base-commit: 12de08a7e225becc20b9f2eb86689c9ba7387e28
