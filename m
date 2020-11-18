@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-nibbles: 3.38.1 -> 3.38.2
-Date: Wed, 18 Nov 2020 12:07:53 +0000
-Message-ID: <104138.closed.1605701273@nixpkgs.nixlore.dev>
-In-Reply-To: <104138@nixpkgs.nixlore.dev>
-References: <104138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btc-rpc-explorer: init at 2.0.2
+Date: Wed, 18 Nov 2020 12:11:29 +0000
+Message-ID: <104073.c729638130@nixpkgs.nixlore.dev>
+In-Reply-To: <104073@nixpkgs.nixlore.dev>
+References: <104073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104138
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104073#issuecomment-729638130
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+rebased on `master`
