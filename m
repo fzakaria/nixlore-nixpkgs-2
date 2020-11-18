@@ -1,33 +1,28 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "remunds" <remunds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NixOS EC2 AMI: Support IMDSv2
-Date: Wed, 18 Nov 2020 23:45:00 +0000
-Message-ID: <104193.rc526497072@nixpkgs.nixlore.dev>
-In-Reply-To: <104193.rc526476309@nixpkgs.nixlore.dev>
-References: <104193@nixpkgs.nixlore.dev> <104193.rc526476309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pop-os-shell: init at 1.1.0
+Date: Wed, 18 Nov 2020 23:45:42 +0000
+Message-ID: <104160.rc526497371@nixpkgs.nixlore.dev>
+In-Reply-To: <104160.rc526155818@nixpkgs.nixlore.dev>
+References: <104160@nixpkgs.nixlore.dev> <104160.rc526155818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104193#discussion_r526497072
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104160#discussion_r526497371
+X-GitHub-Login: remunds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/ec2-metadata-fetcher.nix b/nixos/modules/virtualisation/ec2-metadata-fetcher.nix
-> @@ -1,23 +1,58 @@
+> diff --git a/pkgs/desktops/gnome-3/extensions/pop-os-shell/default.nix b/pkgs/desktops/gnome-3/extensions/pop-os-shell/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
->  
-> +  get_imds_token() {
-> +    # retry-delay of 1 selected to give the system a second to get going,
-> +    # but not add a lot to the bootup time
-> +    ${curl}/bin/curl \
-> +      -v \
-> +      --retry 3 \
-> +      --retry-delay 1 \
+> +    rev =  "1.0.0";
+> +    sha256 = "sha256-gv9knhG1/HOUsIyPWfBRBpJWg/bfRXbbg/x2QDgSmls=";
+> +  };
+> +
+> +  buildInputs = [ glib nodePackages.typescript ];
+> +
+> +
+> +  uuid = "pop-shell@system76.com";
 
-> Is there a chance to not have v2 enabled where this will always fail on some AWS account? If that is the case we might want to check what the error values there are.
-
-No. You can only have V1 & V2 _or_ V2 only: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html#instance-metadata-v2-how-it-works
-
-> If the metadata service wasn't available just yet would it be worse to delay the boot (and be useless?) or to delay it by 30s and have it potentially recover?
-
-The instance metadata service is never not available, and is provided by the hypervisor. The race here is "did we setup the network yet?" In general, I think this almost-never fails past the initial request, and so giving it up to 9 seconds seems generous already.
+I'm not sure. Just saw this being set in all the other extensions. 
+Should i remove it?
