@@ -1,36 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enet: 1.3.16 -> 1.3.17
-Date: Wed, 18 Nov 2020 02:21:20 +0000
-Message-ID: <104116.patch.73567fc1e642@nixpkgs.nixlore.dev>
-In-Reply-To: <104116@nixpkgs.nixlore.dev>
-References: <104116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: create sage team
+Date: Wed, 18 Nov 2020 02:23:33 +0000
+Message-ID: <104083.rc525658988@nixpkgs.nixlore.dev>
+In-Reply-To: <104083.patch.ff8338343b3f@nixpkgs.nixlore.dev>
+References: <104083@nixpkgs.nixlore.dev> <104083.patch.ff8338343b3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104116/commits/73567fc1e642fa23b8ecc91aab491f21d7c9252d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104083#discussion_r525658988
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/enet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/glpk/default.nix b/pkgs/development/libraries/glpk/default.nix
+> @@ -72,7 +73,7 @@ stdenv.mkDerivation rec {
+>      homepage = "https://www.gnu.org/software/glpk/";
+>      license = stdenv.lib.licenses.gpl3Plus;
+>  
+> -    maintainers = with stdenv.lib.maintainers; [ bjg timokau ];
+> +    maintainers = with lib.maintainers; [ bjg ] ++ teams.sage.members;
 
-diff --git a/pkgs/development/libraries/enet/default.nix b/pkgs/development/libraries/enet/default.nix
-index 8a264d73b621..61b8c1be4f2b 100644
---- a/pkgs/development/libraries/enet/default.nix
-+++ b/pkgs/development/libraries/enet/default.nix
-@@ -1,11 +1,11 @@
- {stdenv, fetchurl}:
- 
- stdenv.mkDerivation rec {
--  name = "enet-1.3.16";
-+  name = "enet-1.3.17";
- 
-   src = fetchurl {
-     url = "http://enet.bespin.org/download/${name}.tar.gz";
--    sha256 = "1lggc82rbzscci057dqqyhkbq4j6mr5k01hbrvn06jkzc2xpxdxv";
-+    sha256 = "1p6f9mby86af6cs7pv6h48032ip9g32c05cb7d9mimam8lchz3x3";
-   };
- 
-   meta = {
+```
+  meta = with stdenv.lib; {
+    description = "The GNU Linear Programming Kit";
+    longDescription =
+      '' The GNU Linear Programming Kit is intended for solving large
+         scale linear programming problems by means of the revised
+         simplex method.  It is a set of routines written in the ANSI C
+         programming language and organized in the form of a library.
+      '';
+    homepage = "https://www.gnu.org/software/glpk/";
+    license = stdenv.lib.licenses.gpl3Plus;
+    maintainers = with maintainers; [ bjg ] ++ teams.sage.members;
+    platforms = platforms.all;
+  };
+```
+
+I think this fixes the current eval error. Also the change in line two where you added lib can be reverted with this.
