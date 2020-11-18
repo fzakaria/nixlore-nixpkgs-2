@@ -1,21 +1,36 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] kube3d: increase discoverability
-Date: Wed, 18 Nov 2020 15:07:39 +0000
-Message-ID: <99563.c729740761@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2020 15:36:23 +0000
+Message-ID: <99563.c729760638@nixpkgs.nixlore.dev>
 In-Reply-To: <99563@nixpkgs.nixlore.dev>
 References: <99563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99563#issuecomment-729740761
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99563#issuecomment-729760638
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@06kellyjac thanks for the PR, I like your changes, but I have 2 questions:
-- Why did you convert buildFlagsArray to an array?
-- Why did you replaced stdenv.lib with lib?
+> Why did you convert buildFlagsArray to an array?
 
-About the first question, I found this related issue: https://github.com/NixOS/nixpkgs/issues/99200 but I still don't understand the reason. 
+IMO it makes more sense for me that something called an "Array" actually be an array. I'm not sure if there are any other advantages or disadvantages that are more substantial.
+I've never had any issues like the one you mentioned. Just from scanning it I'm not sure what's wrong with the concat output
 
-I'm not opposed to do that changes, I just want to understand the motivation behind them
+```bash
+λ BOB=("a" "b" "c")
+λ echo "${BOB[@]}"
+a b c
+```
+
+```bash
+λ BUILDFLAGSARRAY=("-tags" "netgo" "-ldflags='-w -X PACKAGE.gitTag=VERSION'")
+λ echo "${BUILDFLAGSARRAY[@]}" # notwrapped in 'quotes'
+-tags netgo -ldflags='-w -X PACKAGE.gitTag=VERSION'
+```
+
+`-tags netgo -ldflags='-w -X PACKAGE.gitTag=VERSION'` looks fine to me, and at the very least it's working for k3d
+
+> Why did you replaced `stdenv.lib` with `lib`?
+
+If `stdenv` is only being used for `stdenv.lib` then why not just grab `lib` directly like many other golang packages. If `stdenv` was being used for additional things it'd make sense to keep it like it was.
