@@ -1,29 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackage.uvicorn 0.11.5 -> 0.12.2 and fix tests on darwin
-Date: Wed, 18 Nov 2020 01:10:37 +0000
-Message-ID: <104006.c729310987@nixpkgs.nixlore.dev>
-In-Reply-To: <104006@nixpkgs.nixlore.dev>
-References: <104006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plik: init at 1.3.1
+Date: Wed, 18 Nov 2020 03:03:53 +0000
+Message-ID: <103705.rc525697210@nixpkgs.nixlore.dev>
+In-Reply-To: <103705.rc523335846@nixpkgs.nixlore.dev>
+References: <103705@nixpkgs.nixlore.dev> <103705.rc523335846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104006#issuecomment-729310987
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103705#discussion_r525697210
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change breaks the httpx tests, they reproducibly get stuck at:
+> diff --git a/nixos/modules/services/misc/plikd.nix b/nixos/modules/services/misc/plikd.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +        type = types.str;
+> +        default = "plikd";
+> +        description = "User account under which Plikd runs.";
+> +      };
+> +
+> +      settings = mkOption {
+> +        type = format.type;
+> +        default = {
 
-```
-============================= test session starts ==============================
-platform linux -- Python 3.8.6, pytest-5.4.3, py-1.9.0, pluggy-0.13.1
-rootdir: /build/source, inifile: setup.cfg
-plugins: asyncio-0.14.0, trio-0.6.0, cov-2.10.1
-collected 584 items / 4 deselected / 580 selected
-
-tests/test_api.py ..........                                             [  1%]
-tests/test_asgi.py ..............                                        [  4%]
-tests/test_auth.py ...                                                   [  4%]
-```
-
-specifically during the `test_load_ssl_config_verify_env_file` the case.
+I mean `config` as written above. You should move those default values into the `config` section.
