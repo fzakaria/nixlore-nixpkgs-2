@@ -1,49 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prometheus: 2.22.1 -> 2.22.2
-Date: Wed, 18 Nov 2020 22:23:01 +0000
-Message-ID: <104213.patch.20f3e3a02be1@nixpkgs.nixlore.dev>
-In-Reply-To: <104213@nixpkgs.nixlore.dev>
-References: <104213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] runLaTeX: fixed empty table of contents + refactor
+Date: Wed, 18 Nov 2020 22:24:14 +0000
+Message-ID: <104185.rc526463557@nixpkgs.nixlore.dev>
+In-Reply-To: <104185.patch.cdf63f308d36@nixpkgs.nixlore.dev>
+References: <104185@nixpkgs.nixlore.dev> <104185.patch.cdf63f308d36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104213/commits/20f3e3a02be1c76dfcf7b74527c669a8e56ecfea
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104185#discussion_r526463557
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/prometheus/prometheus/releases/tag/v2.22.2
----
- pkgs/servers/monitoring/prometheus/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/tools/typesetting/tex/nix/run-latex.sh b/pkgs/tools/typesetting/tex/nix/run-latex.sh
+> @@ -105,20 +104,14 @@ if test -f $rootNameBase.idx; then
+> [...]
+>  
+>  
+> -if test "$runNeeded"; then
+> -    echo "PASS 3..."
+> -    runLaTeX
+> -    echo
+> -fi
+> +runLaTeX
 
-diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-index 445872bbe5fb..6ab1c80ecedf 100644
---- a/pkgs/servers/monitoring/prometheus/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/default.nix
-@@ -1,13 +1,13 @@
--{ lib, go, buildGoPackage, fetchFromGitHub, mkYarnPackage, nixosTests }:
-+{ stdenv, lib, go, buildGoPackage, fetchFromGitHub, mkYarnPackage, nixosTests }:
- 
- let
--  version = "2.22.1";
-+  version = "2.22.2";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "prometheus";
-     repo = "prometheus";
--    sha256 = "0wilx675b0a8ww7bj36hzcaip0zqzndkzan04rjsjigz5bw6kba0";
-+    sha256 = "04pf3shdfd25wf8snkan5hzv1gjzazjw06i11xaamnc8gfahnzdv";
-   };
- 
-   webui = mkYarnPackage {
-@@ -59,7 +59,7 @@ in buildGoPackage rec {
-     cp -a $src/console_libraries $src/consoles $out/etc/prometheus
-   '';
- 
--  doCheck = true;
-+  doCheck = !stdenv.isDarwin; # https://hydra.nixos.org/build/130673870/nixlog/1
- 
-   passthru.tests = { inherit (nixosTests) prometheus; };
- 
+Actually, should we not re-run this if pass is already equal or bigger than 2?
