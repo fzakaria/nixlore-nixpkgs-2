@@ -1,33 +1,31 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.psycopg2: document pypy incompatibility
-Date: Wed, 18 Nov 2020 08:59:44 +0000
-Message-ID: <104151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.psycopg2: document pypy incompatibility
+Date: Wed, 18 Nov 2020 08:59:45 +0000
+Message-ID: <104151.patch.c17499b5d663@nixpkgs.nixlore.dev>
+In-Reply-To: <104151@nixpkgs.nixlore.dev>
+References: <104151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104151/commits/c17499b5d663df044c248c9f66fc8aab05f9dc36
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I don't see any reason why it shouldn't work, and I can't find the original
-rationale for it being disabled documented.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104151
-base-commit: 377c7b160b54e15c2723ec892414d95bc8bb7c7b
+ pkgs/development/python-modules/psycopg2/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/psycopg2/default.nix b/pkgs/development/python-modules/psycopg2/default.nix
+index 604431612a09..4e0a2771e9a8 100644
+--- a/pkgs/development/python-modules/psycopg2/default.nix
++++ b/pkgs/development/python-modules/psycopg2/default.nix
+@@ -4,6 +4,8 @@ buildPythonPackage rec {
+   pname = "psycopg2";
+   version = "2.8.6";
+ 
++  # Extension modules don't work well with PyPy. Use psycopg2cffi instead.
++  # c.f. https://github.com/NixOS/nixpkgs/pull/104151#issuecomment-729750892
+   disabled = isPyPy;
+ 
+   src = fetchPypi {
