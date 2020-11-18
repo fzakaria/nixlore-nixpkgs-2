@@ -1,42 +1,53 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] wineUnstable: 5.20 -> 5.21
-Date: Wed, 18 Nov 2020 18:43:17 +0000
-Message-ID: <104198.patch.be92ba6ccd2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] wineWowPackages.staging: attempt to fix
+Date: Wed, 18 Nov 2020 18:43:18 +0000
+Message-ID: <104198.patch.7cd21a8821d1@nixpkgs.nixlore.dev>
 In-Reply-To: <104198@nixpkgs.nixlore.dev>
 References: <104198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104198/commits/be92ba6ccd2d0d3724a4dac18858a87ea7ced38d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104198/commits/7cd21a8821d1c21c42e2cbb3836799c1990fefce
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/wine/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/misc/emulators/wine/base.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
-index c26b84ffa0aa..11ead75ade0f 100644
---- a/pkgs/misc/emulators/wine/sources.nix
-+++ b/pkgs/misc/emulators/wine/sources.nix
-@@ -39,16 +39,16 @@ in rec {
+diff --git a/pkgs/misc/emulators/wine/base.nix b/pkgs/misc/emulators/wine/base.nix
+index 9b228fba095d..3c3c2a4aff0e 100644
+--- a/pkgs/misc/emulators/wine/base.nix
++++ b/pkgs/misc/emulators/wine/base.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, pkgArches, callPackage,
+   name, version, src, mingwGccs, monos, geckos, platforms,
+   pkgconfig, fontforge, makeWrapper, flex, bison,
+-  supportFlags,
++  supportFlags, utillinux, autoconf, perl,
+   buildScript ? null, configureFlags ? []
+ }:
  
-   unstable = fetchurl rec {
-     # NOTE: Don't forget to change the SHA256 for staging as well.
--    version = "5.20";
-+    version = "5.21";
-     url = "https://dl.winehq.org/wine/source/5.x/wine-${version}.tar.xz";
--    sha256 = "sha256-j1Ui+M6+vbqhL1jhumcaEfZjcuCu33T7kyz1qJOQhhw=";
-+    sha256 = "0h185lfpid6cw1sz8rmkpky2l11izpb0w8j0cq6ww6yi94jmq6js";
-     inherit (stable) mono gecko32 gecko64;
-   };
+@@ -19,7 +19,7 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
+   strictDeps = true;
  
-   staging = fetchFromGitHub rec {
-     # https://github.com/wine-staging/wine-staging/releases
-     inherit (unstable) version;
--    sha256 = "sha256-1oWoLb5w9g3wDghpvHpNsJCws7QoZ/E2dqxLuaIgi6o=";
-+    sha256 = "0q4dlghdb8ymz9vi6pw2jx3y62ysh1x8lvyms6pzsrcidis270ph";
-     owner = "wine-staging";
-     repo = "wine-staging";
-     rev = "v${version}";
+   nativeBuildInputs = [
+-    pkgconfig fontforge makeWrapper flex bison
++    autoconf pkgconfig fontforge makeWrapper flex bison utillinux perl
+   ]
+   ++ lib.optionals supportFlags.mingwSupport mingwGccs;
+ 
+@@ -77,6 +77,12 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
+     ./cert-path.patch
+   ];
+ 
++  postPatch = ''
++    if [ -d ./tools ]; then
++      patchShebangs $(find ./tools -executable -type f)
++    fi
++  '';
++
+   # Wine locates a lot of libraries dynamically through dlopen().  Add
+   # them to the RPATH so that the user doesn't have to set them in
+   # LD_LIBRARY_PATH.
