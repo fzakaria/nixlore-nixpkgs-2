@@ -1,59 +1,65 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.python-bidi: init at 0.4.2
-Date: Wed, 18 Nov 2020 23:40:14 +0000
-Message-ID: <104226.patch.37d990806b5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.arabic-reshaper: init at 2.1.1
+Date: Wed, 18 Nov 2020 23:40:15 +0000
+Message-ID: <104226.patch.5ef0a9fcd8e0@nixpkgs.nixlore.dev>
 In-Reply-To: <104226@nixpkgs.nixlore.dev>
 References: <104226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104226/commits/37d990806b5a98a28493bc2893271709ae2336fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104226/commits/5ef0a9fcd8e032def224712adce495991d03251e
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-bidi/default.nix    | 20 +++++++++++++++++++
+ .../arabic-reshaper/default.nix               | 26 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-bidi/default.nix
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/arabic-reshaper/default.nix
 
-diff --git a/pkgs/development/python-modules/python-bidi/default.nix b/pkgs/development/python-modules/python-bidi/default.nix
+diff --git a/pkgs/development/python-modules/arabic-reshaper/default.nix b/pkgs/development/python-modules/arabic-reshaper/default.nix
 new file mode 100644
-index 000000000000..1a4a5d5b77cc
+index 000000000000..ad5f64146a69
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-bidi/default.nix
-@@ -0,0 +1,20 @@
-+{ lib, buildPythonPackage, fetchPypi, six }:
++++ b/pkgs/development/python-modules/arabic-reshaper/default.nix
+@@ -0,0 +1,26 @@
++{ lib, buildPythonPackage, fetchPypi, future, configparser, isPy27 }:
 +
 +buildPythonPackage rec {
-+  pname = "python-bidi";
-+  version = "0.4.2";
++  pname = "arabic_reshaper";
++  version = "2.1.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "U0f3HoKz6Zdtxlfwne0r/jm6jWd3yoGlssVsMBIcSW4=";
++    sha256 = "zzGPpdUdLSJPpJv2vbu0aE9r0sBot1z84OYH+JrBmdw=";
 +  };
 +
-+  propagatedBuildInputs = [ six ];
++  propagatedBuildInputs = [ future ]
++    ++ lib.optionals isPy27 [ configparser ];
++
++  # Tests are not published on pypi
++  doCheck = false;
++
++  pythonImportsCheck = [ "arabic_reshaper" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/MeirKriheli/python-bidi";
-+    description = "Pure python implementation of the BiDi layout algorithm";
++    homepage = "https://github.com/mpcabd/python-arabic-reshaper";
++    description = "Reconstruct Arabic sentences to be used in applications that don't support Arabic";
 +    platforms = platforms.unix;
 +    maintainers = with maintainers; [ freezeboy ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 988f3fc886f1..38071fef82bf 100644
+index 38071fef82bf..9b5861c10745 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5770,6 +5770,8 @@ in {
+@@ -358,6 +358,8 @@ in {
  
-   python-baseconv = callPackage ../development/python-modules/python-baseconv { };
+   apsw = callPackage ../development/python-modules/apsw { };
  
-+  python-bidi = callPackage ../development/python-modules/python-bidi { };
++  arabic-reshaper = callPackage ../development/python-modules/arabic-reshaper { };
 +
-   python-binance = callPackage ../development/python-modules/python-binance { };
+   area = callPackage ../development/python-modules/area { };
  
-   python-constraint = callPackage ../development/python-modules/python-constraint { };
+   arelle = callPackage ../development/python-modules/arelle { gui = true; };
