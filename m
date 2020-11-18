@@ -1,22 +1,27 @@
 From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/defaults: init
-Date: Wed, 18 Nov 2020 00:25:48 +0000
-Message-ID: <101127.rc525614108@nixpkgs.nixlore.dev>
-In-Reply-To: <101127.rc525613012@nixpkgs.nixlore.dev>
-References: <101127@nixpkgs.nixlore.dev> <101127.rc525613012@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2020 00:29:02 +0000
+Message-ID: <101127.rc525615187@nixpkgs.nixlore.dev>
+In-Reply-To: <101127.rc525611077@nixpkgs.nixlore.dev>
+References: <101127@nixpkgs.nixlore.dev> <101127.rc525611077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101127#discussion_r525614108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101127#discussion_r525615187
 X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
-> @@ -26,6 +26,22 @@
->     <listitem>
->      <para>GNOME desktop environment was upgraded to 3.38, see its <link xlink:href="https://help.gnome.org/misc/release-notes/3.38/">release notes</link>.</para>
->     </listitem>
-> +   <listitem>
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -336,10 +336,16 @@ rec {
+> [...]
+>      };
+>  
+> -    shellPackage = package // {
+> -      check = x: (package.check x) && (hasAttr "shellPath" x);
+> +    packageWithAttr = type: attr: package // {
+> +      name = "${type}Package";
+> +      description = "${type} package";
+> +      check = x: package.check x && hasAttr attr x;
 
-Is there a place in the documentation that guides people through how to add a new editor/pager/shell/specific type of package, already? I don't remember seeing anything of that sort, and it'd be more easily discoverable there.
+I think the most meaningful error message we're likely to end up with is "package with the passthru ${attr}", and I'm unsure as to whether that's any more clear than the error that's already produced.
