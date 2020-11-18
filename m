@@ -1,19 +1,27 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt: removing terraform dependency
-Date: Wed, 18 Nov 2020 17:49:49 +0000
-Message-ID: <103670.c729847720@nixpkgs.nixlore.dev>
-In-Reply-To: <103670@nixpkgs.nixlore.dev>
-References: <103670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlsunset: init at 0.1.0
+Date: Wed, 18 Nov 2020 17:50:51 +0000
+Message-ID: <103606.rc526299776@nixpkgs.nixlore.dev>
+In-Reply-To: <103606.rc525729553@nixpkgs.nixlore.dev>
+References: <103606@nixpkgs.nixlore.dev> <103606.rc525729553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103670#issuecomment-729847720
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103606#discussion_r526299776
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@06kellyjac thanks for your input. i've changed target branch to `staging-next`.
+> diff --git a/pkgs/tools/wayland/wlsunset/default.nix b/pkgs/tools/wayland/wlsunset/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://git.sr.ht/~kennylevinsen/wlsunset/archive/${version}.tar.gz";
+> +    sha256 = "0g7mk14hlbwbhq6nqr84452sbgcja3hdxsqf0vws4njhfjgqiv3q";
+> +  };
+> +
+> +  nativeBuildInputs = [ meson pkg-config ninja wayland ];
+> +  buildInputs = [ wayland wayland-protocols ];
 
-ideally what we would need: to have terraform packaged (whatever version along side terragrunt), as terragrunt obviously useless without terraform, but me being still novice in nixos pushed this change to at least make things simpler, before making them more complex.
-
-and we would probably need to control providers download _only_ in a terraform wrapper.
+Is ``wayland-scanner`` part of the wayland package?
