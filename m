@@ -1,27 +1,31 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] firefox: 82.0.3 -> 83.0, firefox-esr: 78.4.1esr -> 78.5.0esr, nss: 3.56 -> 3.58, cacert refactor
-Date: Wed, 18 Nov 2020 20:35:45 +0000
-Message-ID: <104176.rc526403648@nixpkgs.nixlore.dev>
-In-Reply-To: <104176.rc526175150@nixpkgs.nixlore.dev>
-References: <104176@nixpkgs.nixlore.dev> <104176.rc526175150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/telegraf: fix test
+Date: Wed, 18 Nov 2020 20:42:38 +0000
+Message-ID: <104206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104176#discussion_r526403648
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104206
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -165,14 +192,14 @@ buildStdenv.mkDerivation ({
-> [...]
->    ];
->  
->    MACH_USE_SYSTEM_PYTHON = "1";
->  
->    postPatch = ''
->      rm -rf obj-x86_64-pc-linux-gnu
-> -  '' + lib.optionalString pipewireSupport ''
-> +  '' + lib.optionalString (pipewireSupport && lib.versionOlder ffversion "83") ''
+###### Motivation for this change
 
-*shrug* shall we disable it then? I have zero clues how to debug this.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104206
+base-commit: e4883cb78ec9db5467398e971ab1e165a3e5f9bf
