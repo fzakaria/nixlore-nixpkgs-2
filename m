@@ -1,33 +1,38 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] akonadi: disable Qt5 <5.13
-Date: Wed, 18 Nov 2020 15:13:07 +0000
-Message-ID: <104175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] akonadi: disable Qt5 <5.13
+Date: Wed, 18 Nov 2020 15:13:08 +0000
+Message-ID: <104175.patch.bd6a7d4fa3d7@nixpkgs.nixlore.dev>
+In-Reply-To: <104175@nixpkgs.nixlore.dev>
+References: <104175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104175/commits/bd6a7d4fa3d71a14bb26d605460d4f45e0a855ad
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream only supports Qt5.13 and above
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104175
-base-commit: f2e4de720d80775eb198b252f0f31af6cbcce99e
+ pkgs/applications/kde/akonadi/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/kde/akonadi/default.nix b/pkgs/applications/kde/akonadi/default.nix
+index 7bb4e9217942..6ffe1e2de8aa 100644
+--- a/pkgs/applications/kde/akonadi/default.nix
++++ b/pkgs/applications/kde/akonadi/default.nix
+@@ -1,6 +1,6 @@
+ {
+   mkDerivation, lib, kdepimTeam,
+-  extra-cmake-modules, shared-mime-info,
++  extra-cmake-modules, shared-mime-info, qtbase,
+   boost, kcompletion, kconfigwidgets, kcrash, kdbusaddons, kdesignerplugin,
+   ki18n, kiconthemes, kio, kitemmodels, kwindowsystem, mysql, qttools,
+ }:
+@@ -10,6 +10,7 @@ mkDerivation {
+   meta = {
+     license = [ lib.licenses.lgpl21 ];
+     maintainers = kdepimTeam;
++    broken = lib.versionOlder qtbase.version "5.13";
+   };
+   patches = [
+     ./0001-akonadi-paths.patch
