@@ -1,32 +1,34 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/58] bintools-wrapper: remove redundant arg
-Date: Wed, 18 Nov 2020 15:02:39 +0000
-Message-ID: <104174.patch.473b341fb1aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/58] Revert "ruby: fix build on darwin"
+Date: Wed, 18 Nov 2020 15:02:40 +0000
+Message-ID: <104174.patch.051812b8cfed@nixpkgs.nixlore.dev>
 In-Reply-To: <104174@nixpkgs.nixlore.dev>
 References: <104174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104174/commits/473b341fb1aa01c23eb0ed942a03463cf029e21b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104174/commits/051812b8cfed50d14d72b3bfce0b9b3ca6316841
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cctools 949.0.1 warns if min version is passed twice.
+This reverts commit d73cc1e58601a4d12cfc353e7478fee8b18126cd.
 ---
- pkgs/build-support/bintools-wrapper/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/interpreters/ruby/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index b9cdd0b1b2e2..0acae87329ac 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -253,7 +253,7 @@ stdenv.mkDerivation {
- 
-     # Ensure consistent LC_VERSION_MIN_MACOSX and remove LC_UUID.
-     + optionalString stdenv.targetPlatform.isMacOS ''
--      echo "-macosx_version_min 10.12 -sdk_version 10.12 -no_uuid" >> $out/nix-support/libc-ldflags-before
-+      echo "-sdk_version 10.12 -no_uuid" >> $out/nix-support/libc-ldflags-before
-     ''
- 
-     ##
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 7d58dcdafbc1..87aa5aca1e14 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -140,10 +140,6 @@ let
+             "--with-out-ext=tk"
+             # on yosemite, "generating encdb.h" will hang for a very long time without this flag
+             "--with-setjmp-type=setjmp"
+-            # silence linker warnings after upgrading darwin.cctools to 949.0.1,
+-            # which ruby treats as problem with LDFLAGS
+-            # https://github.com/NixOS/nixpkgs/issues/101330
+-            "LDFLAGS=-Wl,-w"
+           ]
+           ++ op (stdenv.hostPlatform != stdenv.buildPlatform)
+              "--with-baseruby=${buildRuby}";
