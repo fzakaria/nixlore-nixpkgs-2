@@ -1,36 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gns3-server: relax aiohttp pin
-Date: Wed, 18 Nov 2020 01:07:08 +0000
-Message-ID: <104112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gns3-server: relax aiohttp pin
+Date: Wed, 18 Nov 2020 01:07:09 +0000
+Message-ID: <104112.patch.c05b2e7eea25@nixpkgs.nixlore.dev>
+In-Reply-To: <104112@nixpkgs.nixlore.dev>
+References: <104112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104112/commits/c05b2e7eea2501cc298fed3c1291fb835ca7f209
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-While reviewing #104006 I noticed that the aiohttp pin was too strict.
-
-  ERROR: Could not find a version that satisfies the requirement aiohttp==3.6.2 (from gns3-server==2.2.16) (from versions: none)
-  ERROR: No matching distribution found for aiohttp==3.6.2 (from gns3-server==2.2.16)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104112
-base-commit: 9ca12dc4c7ba8c738150f73640514c2824662c9f
+ pkgs/applications/networking/gns3/server.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/gns3/server.nix b/pkgs/applications/networking/gns3/server.nix
+index bbf3f0514c45..ad346104f969 100644
+--- a/pkgs/applications/networking/gns3/server.nix
++++ b/pkgs/applications/networking/gns3/server.nix
+@@ -35,7 +35,9 @@ in python.pkgs.buildPythonPackage {
+ 
+   postPatch = ''
+     # yarl 1.4+ only requires Python 3.6+
+-    sed -iE "s/yarl==1.3.0//" requirements.txt
++    substituteInPlace requirements.txt \
++      --replace "aiohttp==3.6.2" "aiohttp>=3.6.2" \
++      --replace "yarl==1.3.0" ""
+   '';
+ 
+   propagatedBuildInputs = with python.pkgs; [
