@@ -1,15 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: 82.0.3 -> 83.0
-Date: Wed, 18 Nov 2020 11:32:29 +0000
-Message-ID: <104051.c729620361@nixpkgs.nixlore.dev>
-In-Reply-To: <104051@nixpkgs.nixlore.dev>
-References: <104051@nixpkgs.nixlore.dev>
+Subject: Re: Change all packages from "name" to "pname"+"version", remove all uses of meta.version and meta.tag
+Date: Wed, 18 Nov 2020 11:45:44 +0000
+Message-ID: <103997.c729626604@nixpkgs.nixlore.dev>
+In-Reply-To: <103997@nixpkgs.nixlore.dev>
+References: <103997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104051#issuecomment-729620361
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103997#issuecomment-729626604
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm picking this up and creating a revision of this with the latest PW patches.
+ > @edolstra I don't understand, 13000 packages already use pname + version.
+
+Yes, and it doesn't actually do anything since Nix doesn't know about those attributes. For instance, `nix-env -u` doesn't look at the version attribute.
