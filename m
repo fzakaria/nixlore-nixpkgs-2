@@ -1,48 +1,34 @@
-From: "NeoTheFox" <NeoTheFox@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qbittorrent doesn't see python
-Date: Wed, 18 Nov 2020 23:14:48 +0000
-Message-ID: <104221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.tubeup: unbreak
+Date: Wed, 18 Nov 2020 23:14:52 +0000
+Message-ID: <104222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104221
-X-GitHub-Login: NeoTheFox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104222
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-For the search functionality qBittorrent requires Python. The version from nixpkgs can't find it.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Open qBittorrent
-2. Press "View" and try to enable "Search Engine"
-3. An error message about not having Python will be displayed.
+Unbreak tubeup python module. It seems there are two different youtube-dl(c) packages.
+The selected one was not the correct one
 
-**Expected behavior**
-A new tab named "Search" appears in the UI
+###### Things done
 
-**Additional context**
-Looks like the path to python doesn't get set right during the build
-
-@Anton-Latukha 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.9.8-xanmod1, NixOS, 20.09.1870.14cf906f33c (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(root): `"nixos-20.09.1870.14cf906f33c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: qbittorrent
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/104221
+GitHub: https://github.com/NixOS/nixpkgs/pull/104222
+base-commit: c999bcbf8971470f6dda8f430237af4f4ea1d6c1
