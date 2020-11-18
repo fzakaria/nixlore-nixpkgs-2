@@ -1,15 +1,37 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsMusl.gdb does not compile
-Date: Wed, 18 Nov 2020 05:18:38 +0000
-Message-ID: <104133.c729434491@nixpkgs.nixlore.dev>
-In-Reply-To: <104133@nixpkgs.nixlore.dev>
-References: <104133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pypy: enable aarch64-linux platform
+Date: Wed, 18 Nov 2020 05:20:11 +0000
+Message-ID: <104136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104133#issuecomment-729434491
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104136
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is python needs splicing. I opened #104135 for this.
+###### Motivation for this change
+
+Closes #104123
+
+~Still testing.~ It works!
+
+cc. @andersk
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104136
+base-commit: a823dee9d9cdcbf9a3fd22a073e75a5bfb2b36eb
