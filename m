@@ -1,21 +1,37 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.debugpy: 1.1.0 -> 1.2.0
-Date: Wed, 18 Nov 2020 03:32:52 +0000
-Message-ID: <104117.c729365681@nixpkgs.nixlore.dev>
-In-Reply-To: <104117@nixpkgs.nixlore.dev>
-References: <104117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpuminer-multi: fix src
+Date: Wed, 18 Nov 2020 03:39:29 +0000
+Message-ID: <104121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104117#issuecomment-729365681
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104121
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, right I pulled after testing, it's not working anymore :confused:. I can force push the changes that were originally working, but then it will fail again once we merge to master.
+###### Motivation for this change
 
-Based on 2deeb58f49480f468adca6b08291322de4dbce6b, the python37 & python38 packages sucesfully build:
-- /nix/store/5hkggci2rv3xbkjrsnban5j9apj379f3-python3.7-debugpy-1.2.0
-- /nix/store/0cs28avp6riwin82qxwi8c3vykm23kal-python3.8-debugpy-1.2.0
+#104048
 
-I will try bisecting the cause.
+The original repository has been deleted.
+
+hyc is a collaborator on the Monero project, and I would consider him a trustworthy source. In any case, since we are picking up the same version of the package, the source is also verified via the hash.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104121
+base-commit: a823dee9d9cdcbf9a3fd22a073e75a5bfb2b36eb
