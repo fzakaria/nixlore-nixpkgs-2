@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] buildGo{Package,Module}: set trimpath in GOFLAGS
-Date: Tue, 17 Nov 2020 22:13:35 +0000
-Message-ID: <102986.merged.1605651215@nixpkgs.nixlore.dev>
-In-Reply-To: <102986@nixpkgs.nixlore.dev>
-References: <102986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdr-plus: init at 2020-10-29
+Date: Wed, 18 Nov 2020 00:38:00 +0000
+Message-ID: <102922.rc525618474@nixpkgs.nixlore.dev>
+In-Reply-To: <102922.r532926358@nixpkgs.nixlore.dev>
+References: <102922@nixpkgs.nixlore.dev> <102922.r532926358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102986
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102922#discussion_r525618474
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87aa3671e803f32617e899980c72dd7bc308cd1e.
+> diff --git a/pkgs/applications/graphics/hdr-plus/0001-Update-to-Halide-10.0.0.patch b/pkgs/applications/graphics/hdr-plus/0001-Update-to-Halide-10.0.0.patch
+> @@ -0,0 +1,183 @@
+> [...]
+> + bin/stack_frames.cpp       |  3 +--
+> + src/halide_load_raw.h      |  1 -
+> + 5 files changed, 31 insertions(+), 24 deletions(-)
+> +
+> +diff --git a/.github/workflows/main.yml b/.github/workflows/main.yml
+> +index 7e16b27..0db6c41 100644
+> +--- a/.github/workflows/main.yml
+> ++++ b/.github/workflows/main.yml
+
+I don't think this GitHub Actions stuff matters to nix.
