@@ -1,17 +1,19 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Reproducible setuptools
-Date: Wed, 18 Nov 2020 13:48:30 +0000
-Message-ID: <104009.r533461620@nixpkgs.nixlore.dev>
-In-Reply-To: <104009@nixpkgs.nixlore.dev>
-References: <104009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make autogen.man reproducible
+Date: Wed, 18 Nov 2020 13:49:32 +0000
+Message-ID: <103974.r533462542@nixpkgs.nixlore.dev>
+In-Reply-To: <103974@nixpkgs.nixlore.dev>
+References: <103974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104009#pullrequestreview-533461620
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103974#pullrequestreview-533462542
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+LGTM
+
+Reviewed-by: picnoir <picnoir@users.noreply.github.com>
