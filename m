@@ -1,35 +1,38 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] davix: fix src
-Date: Wed, 18 Nov 2020 14:01:43 +0000
-Message-ID: <104167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] davix: fix src
+Date: Wed, 18 Nov 2020 14:01:44 +0000
+Message-ID: <104167.patch.eecd658af06a@nixpkgs.nixlore.dev>
+In-Reply-To: <104167@nixpkgs.nixlore.dev>
+References: <104167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104167/commits/eecd658af06a93f2af5aa76950fddcac2bde1a9b
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#104048
-
-The previously used CERN url no longer exist, and the upstream GitHub requests that we download the provided tarball instead of the auto generated one.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104167
-base-commit: 7712acb90be72c91e637375e8707fa218865c11e
+ pkgs/tools/networking/davix/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/davix/default.nix b/pkgs/tools/networking/davix/default.nix
+index 797791e1c0b9..ca9e7b033c51 100644
+--- a/pkgs/tools/networking/davix/default.nix
++++ b/pkgs/tools/networking/davix/default.nix
+@@ -6,11 +6,11 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake pkgconfig python3 ];
+   buildInputs = [ openssl libxml2 boost libuuid ];
+ 
+-  # using the url below since the 0.7.6 release did carry a broken CMake file,
+-  # supposedly fixed in the next release
+-  # https://github.com/cern-fts/davix/issues/40
++  # using the url below since the github release page states
++  # "please ignore the GitHub-generated tarballs, as they are incomplete"
++  # https://github.com/cern-fts/davix/releases/tag/R_0_7_6
+   src = fetchurl {
+-    url = "http://grid-deployment.web.cern.ch/grid-deployment/dms/lcgutil/tar/davix/${version}/davix-${version}.tar.gz";
++    url = "https://github.com/cern-fts/${pname}/releases/download/R_${stdenv.lib.replaceStrings ["."] ["_"] version}/${pname}-${version}.tar.gz";
+     sha256 = "0wq66spnr616cns72f9dvr2xfvkdvfqqmc6d7dx29fpp57zzvrx2";
+   };
+ 
