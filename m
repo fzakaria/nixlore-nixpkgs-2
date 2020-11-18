@@ -1,35 +1,37 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prometheus: 2.22.1 -> 2.22.2
-Date: Wed, 18 Nov 2020 22:22:59 +0000
-Message-ID: <104213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "prometheus: pin to go 1.14"
+Date: Wed, 18 Nov 2020 22:23:00 +0000
+Message-ID: <104213.patch.8ec3ec72263e@nixpkgs.nixlore.dev>
+In-Reply-To: <104213@nixpkgs.nixlore.dev>
+References: <104213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104213/commits/8ec3ec72263e69f39039cab13359a64fb8eba63d
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This reverts commit ba17782524508c5e4f8af646bfeb7553185d4a6e.
 
-This stopped building after https://github.com/NixOS/nixpkgs/pull/102986, seems to be the only one affected.
-
-Darwin tests have been broken since the `2.22` version bump.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixed in https://github.com/prometheus/prometheus/releases/tag/v2.21.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104213
-base-commit: 30d7b9341291dbe1e3361a5cca9052ee1437bc97
+ pkgs/top-level/all-packages.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6ae76b9242d3..384502f21115 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17291,10 +17291,7 @@ julia_15 = callPackage ../development/compilers/julia/1.5.nix {
+   postgresql_jdbc = callPackage ../development/java-modules/postgresql_jdbc { };
+ 
+   prom2json = callPackage ../servers/monitoring/prometheus/prom2json.nix { };
+-  prometheus = callPackage ../servers/monitoring/prometheus {
+-    buildGoPackage = buildGo114Package;
+-    go = go_1_14;
+-  };
++  prometheus = callPackage ../servers/monitoring/prometheus { };
+   prometheus-alertmanager = callPackage ../servers/monitoring/prometheus/alertmanager.nix { };
+   prometheus-apcupsd-exporter = callPackage ../servers/monitoring/prometheus/apcupsd-exporter.nix { };
+   prometheus-aws-s3-exporter = callPackage ../servers/monitoring/prometheus/aws-s3-exporter.nix { };
