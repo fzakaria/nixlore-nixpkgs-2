@@ -1,25 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: create sage team
-Date: Wed, 18 Nov 2020 02:25:14 +0000
-Message-ID: <104083.rc525660529@nixpkgs.nixlore.dev>
-In-Reply-To: <104083.patch.ff8338343b3f@nixpkgs.nixlore.dev>
-References: <104083@nixpkgs.nixlore.dev> <104083.patch.ff8338343b3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.debugpy: 1.1.0 -> 1.2.0
+Date: Wed, 18 Nov 2020 02:41:04 +0000
+Message-ID: <104117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104083#discussion_r525660529
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104117
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sympy/1_5.nix b/pkgs/development/python-modules/sympy/1_5.nix
-> @@ -31,6 +31,6 @@ buildPythonPackage rec {
->      description = "A Python library for symbolic mathematics";
->      homepage    = "https://www.sympy.org/";
->      license     = licenses.bsd3;
-> -    maintainers = with maintainers; [ lovek323 timokau ];
-> +    maintainers = with maintainers; [ lovek323 ] + teams.sage.members;
+###### Motivation for this change
+Upgrade to the latest version: https://github.com/microsoft/debugpy/releases/tag/v1.2.0
 
-```suggestion
-    maintainers = with maintainers; [ lovek323 ] ++ teams.sage.members;
-```
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  No binary files, only a Python library.
+  Tested through dap-mode in Emacs.
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104117
+base-commit: 52d3cc44385384a64ed39af7bdb13a5620e07568
