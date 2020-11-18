@@ -1,38 +1,40 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/58] ocamlPackages.qtest: 2.11 -> 2.11.1
-Date: Wed, 18 Nov 2020 15:02:25 +0000
-Message-ID: <104174.patch.6872c4df544c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/58] libwacom: 1.5 -> 1.6
+Date: Wed, 18 Nov 2020 15:02:26 +0000
+Message-ID: <104174.patch.cca6c43b255d@nixpkgs.nixlore.dev>
 In-Reply-To: <104174@nixpkgs.nixlore.dev>
 References: <104174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104174/commits/6872c4df544cfe1504754e52aa3703819ea29396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104174/commits/cca6c43b255d7cf18d62b090d41c9e7c228c152a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/qtest/default.nix | 4 ++--
+ pkgs/development/libraries/libwacom/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/qtest/default.nix b/pkgs/development/ocaml-modules/qtest/default.nix
-index 3bbb542bcba5..e7f00803a19c 100644
---- a/pkgs/development/ocaml-modules/qtest/default.nix
-+++ b/pkgs/development/ocaml-modules/qtest/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/libwacom/default.nix b/pkgs/development/libraries/libwacom/default.nix
+index 7c71dc4388b8..6ae116356f8a 100644
+--- a/pkgs/development/libraries/libwacom/default.nix
++++ b/pkgs/development/libraries/libwacom/default.nix
+@@ -2,7 +2,7 @@
  
- buildDunePackage rec {
-   pname = "qtest";
--  version = "2.11";
-+  version = "2.11.1";
+ stdenv.mkDerivation rec {
+   pname = "libwacom";
+-  version = "1.5";
++  version = "1.6";
  
-   src = fetchFromGitHub {
-     owner = "vincent-hugot";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "10fi2093ny8pp3jsi1gdqsllp3lr4r5mfcs2hrm7qvbnhrdbb0g3";
-+    sha256 = "01aaqnblpkrkv1b2iy5cwn92vxdj4yjiav9s2nvvrqz5m8b9hi1f";
+   outputs = [ "out" "dev" ];
+ 
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     owner = "linuxwacom";
+     repo = "libwacom";
+     rev = "libwacom-${version}";
+-    sha256 = "1a3qkzpkag1vqd2xl7b7f2b8kbg1y1g6gg5ydzb1ppyqw3zdjf9x";
++    sha256 = "10wphlk5v591mlvcyr6bjqp60zmhbpqg3lmsq9dza738v97ws8ci";
    };
  
-   propagatedBuildInputs = [ qcheck ];
+   nativeBuildInputs = [ pkgconfig meson ninja doxygen ];
