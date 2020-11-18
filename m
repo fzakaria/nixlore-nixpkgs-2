@@ -1,15 +1,23 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plex: 1.20.3.3483 -> 1.20.5.3600
-Date: Wed, 18 Nov 2020 18:45:06 +0000
-Message-ID: <103917.merged.1605725106@nixpkgs.nixlore.dev>
-In-Reply-To: <103917@nixpkgs.nixlore.dev>
-References: <103917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cointop: 1.5.4 -> 1.5.5
+Date: Wed, 18 Nov 2020 19:06:24 +0000
+Message-ID: <104034.r533785607@nixpkgs.nixlore.dev>
+In-Reply-To: <104034@nixpkgs.nixlore.dev>
+References: <104034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103917
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104034#pullrequestreview-533785607
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0ca6b396ed286fd0cdfd13fc07a763ef1fe47a8.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 104034 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- cointop
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
