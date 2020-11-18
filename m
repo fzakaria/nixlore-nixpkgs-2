@@ -1,19 +1,15 @@
-From: "pittma" <pittma@users.noreply.github.com>
+From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: thunderbird@78: enable smartcard gpg support
-Date: Wed, 18 Nov 2020 19:07:25 +0000
-Message-ID: <98765.c729892214@nixpkgs.nixlore.dev>
-In-Reply-To: <98765@nixpkgs.nixlore.dev>
-References: <98765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Add nvim-tree.lua, nvim-web-devicons, popfix, nvim-lsputils, vim-hexokinase, ci_dark, completion-buffers, nvim-highlite, vim-qf, nlua-nvim, BetterLua-vim, nvim-treesitter-context, nvcode-color-schemes-vim
+Date: Wed, 18 Nov 2020 19:19:10 +0000
+Message-ID: <98560.closed.1605727150@nixpkgs.nixlore.dev>
+In-Reply-To: <98560@nixpkgs.nixlore.dev>
+References: <98560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98765#issuecomment-729892214
-X-GitHub-Login: pittma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98560
+X-GitHub-Login: onsails
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With a slight modification to @vcunat's command above, I was able to get the pinentry prompt to pop up:
-
-```shell
- LD_LIBRARY_PATH="$(nix-env -q --out-path gpgme | awk '{print $2}')/lib" thunderbird
-```
+Closed without merging.
