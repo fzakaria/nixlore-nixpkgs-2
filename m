@@ -1,27 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] runLaTeX: fixed empty table of contents + refactor
-Date: Wed, 18 Nov 2020 22:25:35 +0000
-Message-ID: <104185.rc526464253@nixpkgs.nixlore.dev>
-In-Reply-To: <104185.patch.cdf63f308d36@nixpkgs.nixlore.dev>
-References: <104185@nixpkgs.nixlore.dev> <104185.patch.cdf63f308d36@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] systemd: switch to unified cgroup hierarchy by default
+Date: Wed, 18 Nov 2020 22:25:55 +0000
+Message-ID: <104094.c729996203@nixpkgs.nixlore.dev>
+In-Reply-To: <104094@nixpkgs.nixlore.dev>
+References: <104094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104185#discussion_r526464253
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104094#issuecomment-729996203
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/nix/run-latex.sh b/pkgs/tools/typesetting/tex/nix/run-latex.sh
-> @@ -61,10 +66,7 @@ if test -n "$copySources"; then
-> [...]
->  
->  
-> -echo "PASS 1..."
->  runLaTeX
-> -echo
-> -
->  
->  for auxFile in $(find . -name "*.aux"); do
+This will make user@ services fail when using with the hardened profile. Specifically [this line of the hardened profile](https://github.com/NixOS/nixpkgs/blob/b6e21a7/nixos/modules/profiles/hardened.nix#L20) and [this issue](https://github.com/systemd/systemd/issues/12955#issuecomment-508490893) marked as "not supported".
 
-Would it be possible to detect section references in the aux file?
+There are several solutions to this and it definitely should not block this, but I thought it was worth noting.
+
+cc @joachifm (because of the hardened profile).
