@@ -1,37 +1,41 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cpuminer-multi: fix src
-Date: Wed, 18 Nov 2020 03:39:29 +0000
-Message-ID: <104121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cpuminer-multi: fix src
+Date: Wed, 18 Nov 2020 03:39:30 +0000
+Message-ID: <104121.patch.51c95b4416c3@nixpkgs.nixlore.dev>
+In-Reply-To: <104121@nixpkgs.nixlore.dev>
+References: <104121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104121/commits/51c95b4416c3d99889b2e7cfe9e6c598a257baaf
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#104048
-
-The original repository has been deleted.
-
-hyc is a collaborator on the Monero project, and I would consider him a trustworthy source. In any case, since we are picking up the same version of the package, the source is also verified via the hash.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104121
-base-commit: a823dee9d9cdcbf9a3fd22a073e75a5bfb2b36eb
+ pkgs/tools/misc/cpuminer-multi/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/cpuminer-multi/default.nix b/pkgs/tools/misc/cpuminer-multi/default.nix
+index dba42e4bfea8..2856bc2f1e0c 100644
+--- a/pkgs/tools/misc/cpuminer-multi/default.nix
++++ b/pkgs/tools/misc/cpuminer-multi/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchgit, curl, jansson, autoconf, automake
++{ stdenv, fetchFromGitHub, curl, jansson, autoconf, automake
+ , aesni ? stdenv.hostPlatform.aesSupport }:
+ 
+ let
+@@ -8,9 +8,10 @@ in
+ stdenv.mkDerivation {
+   name = "cpuminer-multi-${date}-${stdenv.lib.strings.substring 0 7 rev}";
+ 
+-  src = fetchgit {
++  src = fetchFromGitHub {
++    owner = "hyc";
++    repo = "cpuminer-multi";
+     inherit rev;
+-    url = "https://github.com/wolf9466/cpuminer-multi.git";
+     sha256 = "11dg4rra4dgfb9x6q85irn0hrkx2lkwyrdpgdh10pag09s3vhy4v";
+   };
+ 
