@@ -1,24 +1,31 @@
-From: "layday" <layday@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PyOxidizer
-Date: Wed, 18 Nov 2020 22:51:26 +0000
-Message-ID: <104218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grobi: fix failing test on go 1.15
+Date: Wed, 18 Nov 2020 22:52:45 +0000
+Message-ID: <104219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104218
-X-GitHub-Login: layday
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104219
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Rust tool for producing binaries which embed the Python runtime.
+###### Motivation for this change
 
-**Metadata**
+###### Things done
 
-* homepage URL: https://github.com/indygreg/PyOxidizer
-* source URL: https://github.com/indygreg/PyOxidizer
-* license: mpl-2.0
-* platforms: all
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/104218
+GitHub: https://github.com/NixOS/nixpkgs/pull/104219
+base-commit: d0b5ba2d4fa672b229d8b6e8a1c0cdba2d5a8468
