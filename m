@@ -1,71 +1,93 @@
 From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pyupgrade: init at 2.7.4
-Date: Wed, 18 Nov 2020 12:28:37 +0000
-Message-ID: <104156.patch.785c306b509c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] snallygaster: init at 0.0.9
+Date: Wed, 18 Nov 2020 12:28:38 +0000
+Message-ID: <104156.patch.48113ce80608@nixpkgs.nixlore.dev>
 In-Reply-To: <104156@nixpkgs.nixlore.dev>
 References: <104156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104156/commits/785c306b509c42593ac64837f83c906ae09e1dca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104156/commits/48113ce806084f1e51009834e77981df3439e738
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyupgrade/default.nix      | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyupgrade/default.nix
+ .../python-modules/snallygaster/default.nix   | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/snallygaster/default.nix
 
-diff --git a/pkgs/development/python-modules/pyupgrade/default.nix b/pkgs/development/python-modules/pyupgrade/default.nix
+diff --git a/pkgs/development/python-modules/snallygaster/default.nix b/pkgs/development/python-modules/snallygaster/default.nix
 new file mode 100644
-index 000000000000..4f7a8ddcf76f
+index 000000000000..d6c9cfe4a3cb
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyupgrade/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/snallygaster/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
 +, isPy27
 +, fetchFromGitHub
 +, buildPythonPackage
 +, pytestCheckHook
-+, tokenize-rt
++, urllib3
++, beautifulsoup4
++, dnspython
++# required by tests
++, pycodestyle
++, pyflakes
++, pylint
++, flake8
++, pyupgrade
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyupgrade";
-+  version = "2.7.4";
++  pname = "snallygaster";
++  version = "0.0.9";
 +  disabled = isPy27;
 +
 +  src = fetchFromGitHub {
-+    owner = "asottile";
++    owner = "hannob";
 +    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "0mqsp284db8vb1v7xa3g88vfnn76jv3wn6djimig5w7icqgjyq3z";
++    sha256 = "1gan5asgrxdgfi9lalhxzj3vs7nkazi8nqia36bpz1qb5fz7jrx3";
 +  };
 +
-+  propagatedBuildInputs = [ tokenize-rt ];
++  propagatedBuildInputs = [ urllib3 beautifulsoup4 dnspython ];
 +
-+  checkInputs = [ pytestCheckHook ];
++  checkInputs = [ pytestCheckHook pycodestyle pyflakes pylint flake8 pyupgrade ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/asottile/pyupgrade";
-+    description = "A tool (and pre-commit hook) to automatically upgrade syntax for newer versions of the language.";
++    homepage = "https://github.com/hannob/snallygaster";
++    description = "Finds file leaks and other security problems on HTTP servers.";
 +    platforms = with platforms; linux ++ darwin;
-+    license = licenses.mit;
++    license = licenses.cc0;
 +    maintainers = with maintainers; [ veehaitch ];
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e2efe9633b92..653d74991d92 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23731,6 +23731,8 @@ julia_15 = callPackage ../development/compilers/julia/1.5.nix {
+ 
+   squeezelite = callPackage ../applications/audio/squeezelite { };
+ 
++  snallygaster = with python3Packages; toPythonApplication snallygaster;
++
+   ltunify = callPackage ../tools/misc/ltunify { };
+ 
+   src = callPackage ../applications/version-management/src {
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 280e54a2b329..e8b4c7391599 100644
+index e8b4c7391599..55ccbf11a4d2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6008,6 +6008,8 @@ in {
+@@ -6709,6 +6709,8 @@ in {
  
-   pyupdate = callPackage ../development/python-modules/pyupdate { };
+   snakeviz = callPackage ../development/python-modules/snakeviz { };
  
-+  pyupgrade = callPackage ../development/python-modules/pyupgrade { };
++  snallygaster = callPackage ../development/python-modules/snallygaster { };
 +
-   pyusb = callPackage ../development/python-modules/pyusb { libusb1 = pkgs.libusb1; };
+   snapcast = callPackage ../development/python-modules/snapcast { };
  
-   pyutil = callPackage ../development/python-modules/pyutil { };
+   snapperGUI = callPackage ../development/python-modules/snappergui { };
