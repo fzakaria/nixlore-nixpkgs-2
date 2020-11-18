@@ -1,53 +1,34 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] wineWowPackages.staging: attempt to fix
-Date: Wed, 18 Nov 2020 18:43:18 +0000
-Message-ID: <104198.patch.7cd21a8821d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] wineStable: 5.0.2 -> 5.0.3
+Date: Wed, 18 Nov 2020 18:43:19 +0000
+Message-ID: <104198.patch.d69794bff125@nixpkgs.nixlore.dev>
 In-Reply-To: <104198@nixpkgs.nixlore.dev>
 References: <104198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104198/commits/7cd21a8821d1c21c42e2cbb3836799c1990fefce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104198/commits/d69794bff1257c20772fea6fa5f38898df4a925b
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/wine/base.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/misc/emulators/wine/sources.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/emulators/wine/base.nix b/pkgs/misc/emulators/wine/base.nix
-index 9b228fba095d..3c3c2a4aff0e 100644
---- a/pkgs/misc/emulators/wine/base.nix
-+++ b/pkgs/misc/emulators/wine/base.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, pkgArches, callPackage,
-   name, version, src, mingwGccs, monos, geckos, platforms,
-   pkgconfig, fontforge, makeWrapper, flex, bison,
--  supportFlags,
-+  supportFlags, utillinux, autoconf, perl,
-   buildScript ? null, configureFlags ? []
- }:
+diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
+index 11ead75ade0f..3ccc72103aa8 100644
+--- a/pkgs/misc/emulators/wine/sources.nix
++++ b/pkgs/misc/emulators/wine/sources.nix
+@@ -13,9 +13,9 @@ let fetchurl = args@{url, sha256, ...}:
+ in rec {
  
-@@ -19,7 +19,7 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
-   strictDeps = true;
+   stable = fetchurl rec {
+-    version = "5.0.2";
++    version = "5.0.3";
+     url = "https://dl.winehq.org/wine/source/5.0/wine-${version}.tar.xz";
+-    sha256 = "1g7c5djbi262h6zivmxbk26rsflwq8mrghr7hci3ajw7f3s89hn2";
++    sha256 = "0byj6spn24zp0fjll56799wml47acgd7dgs5r3sxy4ym5wv3a6lw";
  
-   nativeBuildInputs = [
--    pkgconfig fontforge makeWrapper flex bison
-+    autoconf pkgconfig fontforge makeWrapper flex bison utillinux perl
-   ]
-   ++ lib.optionals supportFlags.mingwSupport mingwGccs;
- 
-@@ -77,6 +77,12 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
-     ./cert-path.patch
-   ];
- 
-+  postPatch = ''
-+    if [ -d ./tools ]; then
-+      patchShebangs $(find ./tools -executable -type f)
-+    fi
-+  '';
-+
-   # Wine locates a lot of libraries dynamically through dlopen().  Add
-   # them to the RPATH so that the user doesn't have to set them in
-   # LD_LIBRARY_PATH.
+     ## see http://wiki.winehq.org/Gecko
+     gecko32 = fetchurl rec {
