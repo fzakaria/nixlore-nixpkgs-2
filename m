@@ -1,36 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gnome-mahjongg: 3.38.2 -> 3.38.3
-Date: Wed, 18 Nov 2020 07:50:44 +0000
-Message-ID: <104149.patch.3519c69f8601@nixpkgs.nixlore.dev>
-In-Reply-To: <104149@nixpkgs.nixlore.dev>
-References: <104149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy: enable aarch64-linux platform
+Date: Wed, 18 Nov 2020 08:12:40 +0000
+Message-ID: <104136.rc525886347@nixpkgs.nixlore.dev>
+In-Reply-To: <104136.patch.8cc79bb3343e@nixpkgs.nixlore.dev>
+References: <104136@nixpkgs.nixlore.dev> <104136.patch.8cc79bb3343e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104149/commits/3519c69f860137dd328abd427d666134c2b7b8fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104136#discussion_r525886347
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/games/gnome-mahjongg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
+> @@ -151,7 +151,7 @@ in with passthru; stdenv.mkDerivation rec {
+>      homepage = "http://pypy.org/";
+>      description = "Fast, compliant alternative implementation of the Python language (${pythonVersion})";
+>      license = licenses.mit;
+> -    platforms = [ "i686-linux" "x86_64-linux" "x86_64-darwin" ];
+> +    platforms = [ "aarch64-linux" "i686-linux" "x86_64-linux" "x86_64-darwin" ];
 
-diff --git a/pkgs/desktops/gnome-3/games/gnome-mahjongg/default.nix b/pkgs/desktops/gnome-3/games/gnome-mahjongg/default.nix
-index 7a97002bc569..9bb9540708ca 100644
---- a/pkgs/desktops/gnome-3/games/gnome-mahjongg/default.nix
-+++ b/pkgs/desktops/gnome-3/games/gnome-mahjongg/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-mahjongg";
--  version = "3.38.2";
-+  version = "3.38.3";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-mahjongg/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1wslwhr782pdzrvca7wa6smvyid5yr42kjlra6qd9ji5qss0i1wj";
-+    sha256 = "144ia3zn9rhwa1xbdkvsz6m0dsysl6mxvqw9bnrlh845hmyy9cfj";
-   };
- 
-   nativeBuildInputs = [
+Shouldn't we just use `platforms = platforms.unix;` at this point?
