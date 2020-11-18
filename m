@@ -1,31 +1,24 @@
-From: "Johan Thomsen" <jth@dbc.dk>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vector: include the "unix" cargo feature if targetPlatform isUnix
-Date: Wed, 18 Nov 2020 15:46:46 +0000
-Message-ID: <104179.patch.1096a6d77e0c@nixpkgs.nixlore.dev>
-In-Reply-To: <104179@nixpkgs.nixlore.dev>
-References: <104179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Unbreak appdaemon
+Date: Wed, 18 Nov 2020 15:46:56 +0000
+Message-ID: <104173.c729767471@nixpkgs.nixlore.dev>
+In-Reply-To: <104173@nixpkgs.nixlore.dev>
+References: <104173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104179/commits/1096a6d77e0cfad231980d8cbc1087b29721120d
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104173#issuecomment-729767471
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/vector/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 104173` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
-index 701e86dbf901..1525d3a22963 100644
---- a/pkgs/tools/misc/vector/default.nix
-+++ b/pkgs/tools/misc/vector/default.nix
-@@ -8,6 +8,8 @@
-      then [ "jemallocator" "rdkafka" "rdkafka/dynamic_linking" ]
-      else [ "leveldb" "leveldb/leveldb-sys-2" "jemallocator" "rdkafka" "rdkafka/dynamic_linking" ])
-      ++
-+     (lib.optional stdenv.targetPlatform.isUnix "unix")
-+     ++
-      [ "sinks" "sources" "transforms" ])
- , coreutils
- , CoreServices
+  1 package failed to build:
+
+- appdaemon
+
+  2 packages built:
+
+- python37Packages.sockjs
+- python38Packages.sockjs
