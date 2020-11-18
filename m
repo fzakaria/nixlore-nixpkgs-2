@@ -1,17 +1,15 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] curaLulzbot: Move from Python 3.8 back to 3.6 to avoid showstopper bugs
-Date: Wed, 18 Nov 2020 23:30:42 +0000
-Message-ID: <104205.c730022230@nixpkgs.nixlore.dev>
-In-Reply-To: <104205@nixpkgs.nixlore.dev>
-References: <104205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sourceInputCompletionHook: init
+Date: Wed, 18 Nov 2020 23:33:52 +0000
+Message-ID: <104225.c730023616@nixpkgs.nixlore.dev>
+In-Reply-To: <104225@nixpkgs.nixlore.dev>
+References: <104225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104205#issuecomment-730022230
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104225#issuecomment-730023616
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It should be enough to just drop the line `linux_distro_name = platform.linux_distribution()[0].lower()` in `cura_app.py`. It does not seem that the assigned variable `linux_distro_name` is used anywhere.
-
-True. However, I'm very hesitant to try to ship against a Python version upstream has (clearly) never tested.
+Looks like #103501 is related?
