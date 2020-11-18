@@ -1,8 +1,8 @@
 From: "onsails" <onsails@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] Add nvim-tree.lua, nvim-web-devicons, popfix, nvim-lsputils, vim-hexokinase, ci_dark, completion-buffers, nvim-highlite, vim-qf, nlua-nvim, BetterLua-vim, nvim-treesitter-context, nvcode-color-schemes-vim
-Date: Wed, 18 Nov 2020 19:19:10 +0000
-Message-ID: <98560.closed.1605727150@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2020 19:30:27 +0000
+Message-ID: <98560.reopened.1605727827@nixpkgs.nixlore.dev>
 In-Reply-To: <98560@nixpkgs.nixlore.dev>
 References: <98560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
