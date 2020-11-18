@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmark-gfm: init at 0.29.0.gfm.0
-Date: Wed, 18 Nov 2020 03:29:33 +0000
-Message-ID: <103809.rc525733632@nixpkgs.nixlore.dev>
-In-Reply-To: <103809.patch.b20fa360b0b6@nixpkgs.nixlore.dev>
-References: <103809@nixpkgs.nixlore.dev> <103809.patch.b20fa360b0b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shaarli-material: remove package
+Date: Wed, 18 Nov 2020 05:21:19 +0000
+Message-ID: <104024.merged.1605676879@nixpkgs.nixlore.dev>
+In-Reply-To: <104024@nixpkgs.nixlore.dev>
+References: <104024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103809#discussion_r525733632
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104024
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cmark-gfm/default.nix b/pkgs/development/libraries/cmark-gfm/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, fetchFromGitHub, cmake }:
-> +
-> +
-> +stdenv.mkDerivation rec {
-> +  version = "0.29.0.gfm.0";
-> +  pname = "cmark-gfm";
-
-```suggestion
-  pname = "cmark-gfm";
-  version = "0.29.0.gfm.0";
-```
+Merged into master as c12b401432c8c413195cb09266065d02e315e1d9.
