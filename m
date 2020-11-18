@@ -1,13 +1,13 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pypy: enable aarch64-linux platform
-Date: Wed, 18 Nov 2020 08:12:40 +0000
-Message-ID: <104136.rc525886347@nixpkgs.nixlore.dev>
-In-Reply-To: <104136.patch.8cc79bb3343e@nixpkgs.nixlore.dev>
-References: <104136@nixpkgs.nixlore.dev> <104136.patch.8cc79bb3343e@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2020 08:13:45 +0000
+Message-ID: <104136.rc525887839@nixpkgs.nixlore.dev>
+In-Reply-To: <104136.rc525886347@nixpkgs.nixlore.dev>
+References: <104136@nixpkgs.nixlore.dev> <104136.rc525886347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104136#discussion_r525886347
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104136#discussion_r525887839
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    platforms = [ "i686-linux" "x86_64-linux" "x86_64-darwin" ];
 > +    platforms = [ "aarch64-linux" "i686-linux" "x86_64-linux" "x86_64-darwin" ];
 
-Shouldn't we just use `platforms = platforms.unix;` at this point?
+Maybe? Does it work on `ppc`?
