@@ -1,10 +1,12 @@
-From: "herrwiese" <herrwiese@users.noreply.github.com>
+From: "Andreas Wiese" <aw-nixos@meterriblecrew.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-dl: (unstable-)2019-09-22 -> unstable-2020-07-14
-Date: Wed, 18 Nov 2020 23:50:16 +0000
-Message-ID: <104228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-dl: (unstable-)2019-09-22 -> unstable-2020-07-14
+Date: Wed, 18 Nov 2020 23:50:17 +0000
+Message-ID: <104228.patch.fe4cc65814bc@nixpkgs.nixlore.dev>
+In-Reply-To: <104228@nixpkgs.nixlore.dev>
+References: <104228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104228/commits/fe4cc65814bcfc0e248d6e8d5b6bd56cde61e8c9
 X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,23 +24,31 @@ to
 
 This allows $pname as $repo in fetchFromGitHub and also seems to be the
 more common way in nixpkgs.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104228
-base-commit: e5f945b13b3f6a39ec9fbb66c9794b277dc32aa1
+ .../instant-messengers/matrix-dl/default.nix           | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/matrix-dl/default.nix b/pkgs/applications/networking/instant-messengers/matrix-dl/default.nix
+index 97f775220229..caf6669e120b 100644
+--- a/pkgs/applications/networking/instant-messengers/matrix-dl/default.nix
++++ b/pkgs/applications/networking/instant-messengers/matrix-dl/default.nix
+@@ -1,14 +1,14 @@
+ { lib, python3Packages, fetchFromGitHub }:
+ 
+ python3Packages.buildPythonApplication rec {
+-  pname = "matrix-dl-unstable";
+-  version = "2019-09-22";
++  pname = "matrix-dl";
++  version = "unstable-2020-07-14";
+ 
+   src = fetchFromGitHub {
+     owner = "rubo77";
+-    repo = "matrix-dl";
+-    rev = "e91610f45b7b3b0aca34923309fc83ba377f8a69";
+-    sha256 = "036xfdd21pcfjlilknc67z5jqpk0vz07853wwcsiac32iypc6f2q";
++    repo = pname;
++    rev = "b1a86d1421f39ee327284e1023f09dc165e3c8a5";
++    sha256 = "1l8nh8z7kz24v0wcy3ll3w6in2yxwa1yz8lyc3x0blz37d8ss4ql";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
