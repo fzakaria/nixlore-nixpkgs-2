@@ -1,24 +1,25 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerc: 0.4.0 -> 0.5.2
-Date: Wed, 18 Nov 2020 15:45:31 +0000
-Message-ID: <103472.c729766521@nixpkgs.nixlore.dev>
-In-Reply-To: <103472@nixpkgs.nixlore.dev>
-References: <103472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.flatbuffers: init at 1.12.0
+Date: Wed, 18 Nov 2020 21:23:36 +0000
+Message-ID: <103554.r533887652@nixpkgs.nixlore.dev>
+In-Reply-To: <103554@nixpkgs.nixlore.dev>
+References: <103554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103472#issuecomment-729766521
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103554#pullrequestreview-533887652
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built on macOS. I don't have a aerc config but also getting @wizeman's error.
-```
-[nix-shell:~/.../nixpkgs-review/pr-103472-1]$ ./results/aerc/bin/aerc 
-Failed to load config: Can't find template "quoted_reply" in any of [/usr/local/share/aerc/templates/] 
-```
-Result of `nixpkgs-review pr 103472` [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM
 
-- aerc
+```
+https://github.com/NixOS/nixpkgs/pull/103554
+3 packages built:
+python27Packages.flatbuffers python37Packages.flatbuffers python38Packages.flatbuffers
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
