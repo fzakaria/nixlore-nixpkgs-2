@@ -1,27 +1,50 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-move-transition: init at 2.0.2
-Date: Wed, 18 Nov 2020 03:17:01 +0000
-Message-ID: <104104.rc525718194@nixpkgs.nixlore.dev>
-In-Reply-To: <104104.patch.161a78037bd5@nixpkgs.nixlore.dev>
-References: <104104@nixpkgs.nixlore.dev> <104104.patch.161a78037bd5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] pythonPackages: update packages I maintain
+Date: Wed, 18 Nov 2020 03:17:38 +0000
+Message-ID: <104119.c729350449@nixpkgs.nixlore.dev>
+In-Reply-To: <104119@nixpkgs.nixlore.dev>
+References: <104119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104104#discussion_r525718194
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104119#issuecomment-729350449
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/obs-move-transition.nix b/pkgs/applications/video/obs-studio/obs-move-transition.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "obs-move-transition";
-> +  version = "2.0.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "exeldro";
-> +    repo = "obs-move-transition";
-> +    rev = "42b3e46f73d23929796a11c3c29fa294212d045d";
+Result of `nixpkgs-review pr 104119` [1](https://github.com/Mic92/nixpkgs-review)
 
-Is there a reason why you did not track a tag?
+  32 packages built:
+
+- python27Packages.mocket
+- python37Packages.PyRMVtransport
+- python37Packages.async-upnp-client
+- python37Packages.async_stagger
+- python37Packages.clldutils
+- python37Packages.csvw
+- python37Packages.geoip2
+- python37Packages.ircrobots
+- python37Packages.ircstates
+- python37Packages.junos-eznc
+- python37Packages.mocket
+- python37Packages.ntc-templates
+- python37Packages.phonemizer
+- python37Packages.python-didl-lite
+- python37Packages.segments
+- python37Packages.sopel
+- python38Packages.PyRMVtransport
+- python38Packages.async-upnp-client
+- python38Packages.async_stagger
+- python38Packages.brother
+- python38Packages.clldutils
+- python38Packages.csvw
+- python38Packages.geoip2
+- python38Packages.ircrobots
+- python38Packages.ircstates
+- python38Packages.junos-eznc
+- python38Packages.mocket
+- python38Packages.ntc-templates
+- python38Packages.phonemizer
+- python38Packages.python-didl-lite
+- python38Packages.segments
+- python38Packages.sopel
