@@ -1,25 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedora-backgrounds.f33: init at 33.0.7
-Date: Wed, 18 Nov 2020 09:26:30 +0000
-Message-ID: <103622.rc525934553@nixpkgs.nixlore.dev>
-In-Reply-To: <103622.rc525911413@nixpkgs.nixlore.dev>
-References: <103622@nixpkgs.nixlore.dev> <103622.rc525911413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlsunset: init at 0.1.0
+Date: Wed, 18 Nov 2020 10:30:56 +0000
+Message-ID: <103606.rc525978156@nixpkgs.nixlore.dev>
+In-Reply-To: <103606.rc525729553@nixpkgs.nixlore.dev>
+References: <103606@nixpkgs.nixlore.dev> <103606.rc525729553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103622#discussion_r525934553
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103606#discussion_r525978156
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/fedora-backgrounds/default.nix b/pkgs/data/misc/fedora-backgrounds/default.nix
-> @@ -0,0 +1,25 @@
-> +{ callPackage, lib, fetchurl }:
+> diff --git a/pkgs/tools/wayland/wlsunset/default.nix b/pkgs/tools/wayland/wlsunset/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
 > +
-> +let
-> +  fedoraBackground = callPackage ./generic.nix { };
-> +in {
-> +  f32 = fedoraBackground rec {
-> +    fedoraVersion = "32";
+> +  src = fetchurl {
+> +    url = "https://git.sr.ht/~kennylevinsen/wlsunset/archive/${version}.tar.gz";
+> +    sha256 = "0g7mk14hlbwbhq6nqr84452sbgcja3hdxsqf0vws4njhfjgqiv3q";
+> +  };
+> +
+> +  nativeBuildInputs = [ meson pkg-config ninja wayland ];
+> +  buildInputs = [ wayland wayland-protocols ];
 
-Thanks, that's indeed much nicer. Fixed.
+AFAIK it actually should because `wayland-scanner` is a "build-time" dependency and the `wayland` library is a "run-time" dependency.
