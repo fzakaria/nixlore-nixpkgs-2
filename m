@@ -1,33 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/defaults: init
-Date: Wed, 18 Nov 2020 00:36:44 +0000
-Message-ID: <101127.rc525618038@nixpkgs.nixlore.dev>
-In-Reply-To: <101127.rc525611077@nixpkgs.nixlore.dev>
-References: <101127@nixpkgs.nixlore.dev> <101127.rc525611077@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2020 00:36:57 +0000
+Message-ID: <101127.rc525618125@nixpkgs.nixlore.dev>
+In-Reply-To: <101127.rc525613681@nixpkgs.nixlore.dev>
+References: <101127@nixpkgs.nixlore.dev> <101127.rc525613681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101127#discussion_r525618038
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101127#discussion_r525618125
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -336,10 +336,16 @@ rec {
+> diff --git a/nixos/modules/config/defaults.nix b/nixos/modules/config/defaults.nix
+> @@ -0,0 +1,68 @@
 > [...]
->      };
->  
-> -    shellPackage = package // {
-> -      check = x: (package.check x) && (hasAttr "shellPath" x);
-> +    packageWithAttr = type: attr: package // {
-> +      name = "${type}Package";
-> +      description = "${type} package";
-> +      check = x: package.check x && hasAttr attr x;
+> +      description = ''
+> +        The package to use as the default editor.
+> +
+> +        To change the <varname>$EDITOR</varname> variable, set
+> +        the editorCommand passthru of the package. For example:
+> +
+> +        <programlisting>
+> +        users.defaults.editor = pkgs.vim // { editorCommand = "gvim -f"; };
 
-I was thinking about something like:
-
-```
-The package you provided as defaults.editor does not have the required attribute `editorCommand`. Please select the correct package or add the passthru to the package as documented in the option.
-```
-
-NIx is often already bad enough user experience for new users so it is probably worth being helpful in error messages.
+Do you feel the description isn't clear enough about that being the way to *override* the attribute instead of merely adding it? I could perhaps reword that a bit if you feel it's ambiguous.
