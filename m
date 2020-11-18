@@ -1,37 +1,31 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pypy: enable aarch64-linux platform
-Date: Wed, 18 Nov 2020 05:20:11 +0000
-Message-ID: <104136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pypy: enable aarch64-linux platform
+Date: Wed, 18 Nov 2020 05:20:12 +0000
+Message-ID: <104136.patch.8cc79bb3343e@nixpkgs.nixlore.dev>
+In-Reply-To: <104136@nixpkgs.nixlore.dev>
+References: <104136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104136/commits/8cc79bb3343ea03a3f425c6117f0c050262ceaf6
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes #104123
-
-~Still testing.~ It works!
-
-cc. @andersk
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104136
-base-commit: a823dee9d9cdcbf9a3fd22a073e75a5bfb2b36eb
+ pkgs/development/interpreters/python/pypy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
+index 10073602071a..482ba5df54ce 100644
+--- a/pkgs/development/interpreters/python/pypy/default.nix
++++ b/pkgs/development/interpreters/python/pypy/default.nix
+@@ -151,7 +151,7 @@ in with passthru; stdenv.mkDerivation rec {
+     homepage = "http://pypy.org/";
+     description = "Fast, compliant alternative implementation of the Python language (${pythonVersion})";
+     license = licenses.mit;
+-    platforms = [ "i686-linux" "x86_64-linux" "x86_64-darwin" ];
++    platforms = [ "aarch64-linux" "i686-linux" "x86_64-linux" "x86_64-darwin" ];
+     maintainers = with maintainers; [ andersk ];
+   };
+ }
