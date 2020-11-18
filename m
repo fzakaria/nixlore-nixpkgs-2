@@ -1,36 +1,60 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/58] bison: 3.7.2 -> 3.7.3
-Date: Wed, 18 Nov 2020 15:03:13 +0000
-Message-ID: <104174.patch.a41a2375c951@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/58] fribidi: 1.0.7 -> 1.0.10
+Date: Wed, 18 Nov 2020 15:03:14 +0000
+Message-ID: <104174.patch.0f05f224fa0c@nixpkgs.nixlore.dev>
 In-Reply-To: <104174@nixpkgs.nixlore.dev>
 References: <104174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104174/commits/a41a2375c95160440947d572cb1f73755320a9b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104174/commits/0f05f224fa0cb4ecacb2ea209b62736a4b4bd2d1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/fribidi/fribidi/releases/tag/v1.0.8
+https://github.com/fribidi/fribidi/releases/tag/v1.0.9
+https://github.com/fribidi/fribidi/releases/tag/v1.0.10
 ---
- pkgs/development/tools/parsing/bison/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/fribidi/default.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/tools/parsing/bison/default.nix b/pkgs/development/tools/parsing/bison/default.nix
-index 70fd733e1ee5..2fe17a23fc2b 100644
---- a/pkgs/development/tools/parsing/bison/default.nix
-+++ b/pkgs/development/tools/parsing/bison/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/libraries/fribidi/default.nix b/pkgs/development/libraries/fribidi/default.nix
+index 35ae4c8e6ca9..0022cbde7c55 100644
+--- a/pkgs/development/libraries/fribidi/default.nix
++++ b/pkgs/development/libraries/fribidi/default.nix
+@@ -1,6 +1,5 @@
+ { stdenv
+ , fetchurl
+-, fetchpatch
+ , meson
+ , ninja
+ , pkgconfig
+@@ -10,24 +9,16 @@
  
  stdenv.mkDerivation rec {
-   pname = "bison";
--  version = "3.7.2";
-+  version = "3.7.3";
+   pname = "fribidi";
+-  version = "1.0.7";
++  version = "1.0.10";
  
+   outputs = [ "out" "devdoc" ];
+ 
+   # NOTE: Only URL tarball has "Have pre-generated man pages: true", which works-around upstream usage of some rare ancient `c2man` fossil application.
    src = fetchurl {
-     url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "111ax2imnydvrpcys5ami8ixn0a50m7a5pims7cbyysi8h8djp21";
-+    sha256 = "1ixk4wglpign8glpil9qziph96ki7flqiy4xlpjb8ai1y89fjkqh";
+-    url = "https://github.com/fribidi/fribidi/releases/download/v${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "0pckda4fcn0aw32lpycwdp25r2m7vca8zspq815ppi9gkwgg5das";
++    url = "https://github.com/fribidi/fribidi/releases/download/v${version}/${pname}-${version}.tar.xz";
++    sha256 = "009wcpgk4jj5x52skjkfs6xar6x38mcngs75rb59nj9ig1y6h73z";
    };
  
-   nativeBuildInputs = [ m4 perl ] ++ stdenv.lib.optional stdenv.isSunOS help2man;
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2019-18397.patch";
+-      url = "https://github.com/fribidi/fribidi/commit/034c6e9a1d296286305f4cfd1e0072b879f52568.patch";
+-      sha256 = "102xrbf1l5gvavkxd6csx8pj3rlgcw10c0y4h4d40yhn84b1p0y8";
+-    })
+-  ];
+-
+   postPatch = ''
+     patchShebangs test
+   '';
