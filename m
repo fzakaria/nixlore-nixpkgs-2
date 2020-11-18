@@ -1,45 +1,29 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.xhtml2pdf: unbreak dependencies
-Date: Wed, 18 Nov 2020 23:40:16 +0000
-Message-ID: <104226.patch.66918046fe58@nixpkgs.nixlore.dev>
-In-Reply-To: <104226@nixpkgs.nixlore.dev>
-References: <104226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] NixOS EC2 AMI: Support IMDSv2
+Date: Wed, 18 Nov 2020 23:40:28 +0000
+Message-ID: <104193.rc526495309@nixpkgs.nixlore.dev>
+In-Reply-To: <104193.rc526476309@nixpkgs.nixlore.dev>
+References: <104193@nixpkgs.nixlore.dev> <104193.rc526476309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104226/commits/66918046fe588ef87df8fab7bc5bab5cd1fe2186
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104193#discussion_r526495309
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needing to add setuptools, python-bidi and arabic-reshaper
-to make the package compile and run
----
- pkgs/development/python-modules/xhtml2pdf/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/virtualisation/ec2-metadata-fetcher.nix b/nixos/modules/virtualisation/ec2-metadata-fetcher.nix
+> @@ -1,23 +1,58 @@
+> [...]
+>  
+> +  get_imds_token() {
+> +    # retry-delay of 1 selected to give the system a second to get going,
+> +    # but not add a lot to the bootup time
+> +    ${curl}/bin/curl \
+> +      -v \
+> +      --retry 3 \
+> +      --retry-delay 1 \
 
-diff --git a/pkgs/development/python-modules/xhtml2pdf/default.nix b/pkgs/development/python-modules/xhtml2pdf/default.nix
-index c35d0b484d37..88143b2193f4 100644
---- a/pkgs/development/python-modules/xhtml2pdf/default.nix
-+++ b/pkgs/development/python-modules/xhtml2pdf/default.nix
-@@ -6,13 +6,19 @@
- , pypdf2
- , reportlab
- , six
-+, python-bidi
-+, arabic-reshaper
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "xhtml2pdf";
-   version = "0.2.5";
- 
--  propagatedBuildInputs = [pillow html5lib pypdf2 reportlab six];
-+  propagatedBuildInputs = [
-+    pillow html5lib pypdf2 reportlab six
-+    setuptools python-bidi arabic-reshaper
-+  ];
- 
-   src = fetchPypi {
-     inherit pname version;
+Is there a chance to *not* have v2 enabled where this will always fail on some AWS account? If that is the case we might want to check what the error values there are.
+
+If the metadata service wasn't available just yet would it be worse to delay the boot (and be useless?) or to delay it by 30s and have it potentially recover?
