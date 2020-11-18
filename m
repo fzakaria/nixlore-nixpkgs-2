@@ -1,37 +1,41 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.kaggle: unbreak, removing useless slugify dep
-Date: Wed, 18 Nov 2020 15:43:29 +0000
-Message-ID: <104178.patch.0c7e24c4f205@nixpkgs.nixlore.dev>
-In-Reply-To: <104178@nixpkgs.nixlore.dev>
-References: <104178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vector: include the "unix" cargo feature if targetPlatform isUnix
+Date: Wed, 18 Nov 2020 15:46:45 +0000
+Message-ID: <104179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104178/commits/0c7e24c4f205879875d8c0aa1385fa31e1dbfd64
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104179
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kaggle/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/kaggle/default.nix b/pkgs/development/python-modules/kaggle/default.nix
-index 12b46be69b94..15fecba25890 100644
---- a/pkgs/development/python-modules/kaggle/default.nix
-+++ b/pkgs/development/python-modules/kaggle/default.nix
-@@ -20,10 +20,12 @@ buildPythonPackage rec {
-   };
- 
-   # The version bounds in the setup.py file are unnecessarily restrictive.
-+  # They have both python-slugify and slugify, don't know why
-   patchPhase = ''
-     substituteInPlace setup.py \
--      --replace 'urllib3 >= 1.21.1, < 1.25' 'urllib3'
--  '';
-+      --replace 'urllib3 >= 1.21.1, < 1.25' 'urllib3' \
-+      --replace " 'slugify'," " "
-+    '';
- 
-   propagatedBuildInputs = [
-     certifi
+###### Motivation for this change
+
+Fixes the issue that @happysalada is facing here: https://github.com/NixOS/nixpkgs/pull/103393#issuecomment-726434830
+
+The journald source is apparently guarded by the "unix" cargo feature flag:
+https://github.com/timberio/vector/blob/v0.10.0/src/sources/mod.rs#L14-L15
+
+Don't know why the Vector folks made the choice that unix is a "feature". There might be a good reason why it's not just: `#[cfg(unix)]`, but never mind. Including "unix" in the default features when targetPlatform is unix should be sufficient for nixpkgs.
+
+cc @thoughtpolice
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104179
+base-commit: 6625284c397b44bc9518a5a1567c1b5aae455c08
