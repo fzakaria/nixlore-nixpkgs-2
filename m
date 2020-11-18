@@ -1,36 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgda: 5.2.9 -> 5.2.10
-Date: Wed, 18 Nov 2020 14:13:16 +0000
-Message-ID: <104168.patch.30eed76c2f25@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgda: 5.2.9 -> 5.2.10
+Date: Wed, 18 Nov 2020 14:24:29 +0000
+Message-ID: <104168.r533495979@nixpkgs.nixlore.dev>
 In-Reply-To: <104168@nixpkgs.nixlore.dev>
 References: <104168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104168/commits/30eed76c2f2501d84e5fe25bb28dbc838e386198
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104168#pullrequestreview-533495979
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libgda/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/libgda/default.nix b/pkgs/development/libraries/libgda/default.nix
-index a46b2aa74118..f0b430c91d81 100644
---- a/pkgs/development/libraries/libgda/default.nix
-+++ b/pkgs/development/libraries/libgda/default.nix
-@@ -9,11 +9,11 @@ assert postgresSupport -> postgresql != null;
- 
- (if stdenv.isAarch64 then overrideCC stdenv gcc6 else stdenv).mkDerivation rec {
-   pname = "libgda";
--  version = "5.2.9";
-+  version = "5.2.10";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "16vxv2qvysh22s8h9h6irx96sacagxkz0i4qgi1wc6ibly6fvjjr";
-+    sha256 = "1j1l4dwjgw6w4d1v4bl5a4kwyj7bcih8mj700ywm7xakh1xxyv3g";
-   };
-   configureFlags = with stdenv.lib; [
-     "--enable-gi-system-install=no"
+Changes look okay: https://ftp.gnome.org/pub/GNOME/sources/libgda/5.2/libgda-5.2.10.news
+
+> ### libgda 5.2.10
+>  - MySQL: initial support for JSON type
+>  - MySQL: test against 8.0
+>  - GdaParser: remove spaces and enters before next statement, fix 203
+>  - GdauiSet: fix gdaui_set_source_get_ref_columns() return value, fix [#123](https://gitlab.gnome.org/GNOME/libgda/issues/123)
+>  - SqlParser: fix Vala bindings
+>  - Vala: added missing variadic methods to VAPI
+>  - Removing Python 2 support to use Python 3 by default
+>  - Glade catalog and pixmaps installation directory fixed for make distcheck
+>
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
