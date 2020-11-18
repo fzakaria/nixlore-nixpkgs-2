@@ -1,78 +1,35 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svkbd: init at 0.2.2
-Date: Wed, 18 Nov 2020 07:35:13 +0000
-Message-ID: <104147.patch.5e2d683c1828@nixpkgs.nixlore.dev>
-In-Reply-To: <104147@nixpkgs.nixlore.dev>
-References: <104147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drawio: 13.9.5 -> 13.9.9
+Date: Wed, 18 Nov 2020 07:41:50 +0000
+Message-ID: <104148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104147/commits/5e2d683c1828675c2f56e4d7023604f0e1066e3a
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104148
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/svkbd/default.nix | 39 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/tools/X11/svkbd/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/X11/svkbd/default.nix b/pkgs/tools/X11/svkbd/default.nix
-new file mode 100644
-index 000000000000..772ef3c4df83
---- /dev/null
-+++ b/pkgs/tools/X11/svkbd/default.nix
-@@ -0,0 +1,39 @@
-+{ stdenv
-+, lib
-+, fetchurl
-+, pkg-config
-+, libX11
-+, libXft
-+, libXtst
-+, libXi
-+, libXinerama
-+, layout ? "mobile-intl"
-+}:
-+
-+assert lib.assertOneOf "layout" layout [ "mobile-intl" "mobile-plain" "de" "en" "ru" "sh" "arrows" ];
-+
-+stdenv.mkDerivation rec {
-+  pname = "svkbd";
-+  version = "0.3";
-+
-+  src = fetchurl {
-+    url = "https://dl.suckless.org/tools/svkbd-${version}.tar.gz";
-+    sha256 = "108khx665d7dlzs04iy4g1nw3fyqpy6kd0afrwiapaibgv4xhfsk";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ libX11 libXft libXtst libXi libXinerama ];
-+
-+  makeFlags = [ "LAYOUT=${layout}" ];
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = with lib; {
-+    description = "Simple Virtual Keyboard";
-+    homepage = "https://tools.suckless.org/x/svkbd/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ sikmir ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fbd03d2edf3a..0612ab4dec25 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13197,6 +13197,8 @@ in
- 
-   sselp = callPackage ../tools/X11/sselp{ };
- 
-+  svkbd = callPackage ../tools/X11/svkbd { };
-+
-   stm32cubemx = callPackage ../development/tools/misc/stm32cubemx { };
- 
-   stm32flash = callPackage ../development/tools/misc/stm32flash { };
+Changelog:
+
+https://github.com/jgraph/drawio-desktop/releases/tag/v13.9.9
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104148
+base-commit: 47b02b30e32a5f8f47ed4cf370a0ddf3b9aa9ba8
