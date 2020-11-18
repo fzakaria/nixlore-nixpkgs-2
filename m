@@ -1,15 +1,15 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btc-rpc-explorer: init at 2.0.2
-Date: Wed, 18 Nov 2020 12:11:29 +0000
-Message-ID: <104073.c729638130@nixpkgs.nixlore.dev>
-In-Reply-To: <104073@nixpkgs.nixlore.dev>
-References: <104073@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocaml-ng.ocamlPackages=5F4=5F12.ocaml:_init_at_?= =?utf-8?q?4.12.0-=CE=B11?=
+Date: Wed, 18 Nov 2020 12:12:04 +0000
+Message-ID: <104145.c729638405@nixpkgs.nixlore.dev>
+In-Reply-To: <104145@nixpkgs.nixlore.dev>
+References: <104145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104073#issuecomment-729638130
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104145#issuecomment-729638405
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased on `master`
+@GrahamcOfBorg build ocaml-ng.ocamlPackages_4_12.findlib
