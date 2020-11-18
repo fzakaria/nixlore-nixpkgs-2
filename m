@@ -1,57 +1,15 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electrum: 4.0.4 -> 4.0.5
-Date: Wed, 18 Nov 2020 22:07:29 +0000
-Message-ID: <104211.patch.e4c6febee706@nixpkgs.nixlore.dev>
-In-Reply-To: <104211@nixpkgs.nixlore.dev>
-References: <104211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] NixOS EC2 AMI: Support IMDSv2
+Date: Wed, 18 Nov 2020 22:10:56 +0000
+Message-ID: <104193.c729988662@nixpkgs.nixlore.dev>
+In-Reply-To: <104193@nixpkgs.nixlore.dev>
+References: <104193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104211/commits/e4c6febee706cc66fba28beeab8bdd3b308975cf
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104193#issuecomment-729988662
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/electrum/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index f2d779c8a650..40ecd61304f1 100644
---- a/pkgs/applications/misc/electrum/default.nix
-+++ b/pkgs/applications/misc/electrum/default.nix
-@@ -19,7 +19,7 @@
- }:
- 
- let
--  version = "4.0.4";
-+  version = "4.0.5";
- 
-   # electrum is not compatible with dnspython 2.0.0 yet
-   # use the latest 1.x release instead
-@@ -43,7 +43,7 @@ let
-     owner = "spesmilo";
-     repo = "electrum";
-     rev = version;
--    sha256 = "0bzvyfqnd0r0l8syf95hr3nsh8rmmmcs74bvc7v04v0nm5m0fmf1";
-+    sha256 = "0fdsgxzgsxvx6hhjag894nzzdfq989bx1d4anljzcz2ppy4ivpxg";
- 
-     extraPostFetch = ''
-       mv $out ./all
-@@ -58,7 +58,7 @@ py.pkgs.buildPythonApplication {
- 
-   src = fetchurl {
-     url = "https://download.electrum.org/${version}/Electrum-${version}.tar.gz";
--    sha256 = "03dc5jwgp18sism5v4lbqfyn2zljchng8j2yi07yf8i01ivy2mmv";
-+    sha256 = "06ml9lwa5k2dp56sm5s7dsl6qirqmgim7rn853cqcq9n45z41437";
-   };
- 
-   postUnpack = ''
-@@ -154,6 +154,6 @@ py.pkgs.buildPythonApplication {
-     homepage = "https://electrum.org/";
-     license = licenses.mit;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ ehmry joachifm np ];
-+    maintainers = with maintainers; [ ehmry joachifm np prusnak ];
-   };
- }
+Done, @andir. I've tested this with real AWS machines and it works correctly, fixing the issue preventing our AMI from working with IMDSv2.
