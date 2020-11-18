@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minikube: 1.14.2 -> 1.15.0
-Date: Wed, 18 Nov 2020 23:07:04 +0000
-Message-ID: <103889.merged.1605740824@nixpkgs.nixlore.dev>
-In-Reply-To: <103889@nixpkgs.nixlore.dev>
-References: <103889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kenlm: init at unstable-2020-11-14
+Date: Wed, 18 Nov 2020 23:20:36 +0000
+Message-ID: <103858.r533960719@nixpkgs.nixlore.dev>
+In-Reply-To: <103858@nixpkgs.nixlore.dev>
+References: <103858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103889
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103858#pullrequestreview-533960719
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecd3ac0fbdb94a4cacf84e9c2ca6f1f8d670cba4.
+Approved.
+
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
