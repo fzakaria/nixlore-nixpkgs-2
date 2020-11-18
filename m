@@ -1,30 +1,24 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octoprint: add plugin option-type
-Date: Wed, 18 Nov 2020 00:03:02 +0000
-Message-ID: <104111.patch.99c609477725@nixpkgs.nixlore.dev>
-In-Reply-To: <104111@nixpkgs.nixlore.dev>
-References: <104111@nixpkgs.nixlore.dev>
+Subject: Re: gst-plugins-bad-1.18.0 does not build on Darwin
+Date: Wed, 18 Nov 2020 00:06:07 +0000
+Message-ID: <104062.c729289018@nixpkgs.nixlore.dev>
+In-Reply-To: <104062@nixpkgs.nixlore.dev>
+References: <104062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104111/commits/99c609477725dcf8a9bd577cf5077e7da2388248
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104062#issuecomment-729289018
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/octoprint.nix | 1 +
- 1 file changed, 1 insertion(+)
+> @kfiz Thanks, I hadn't found that override, that's what I needed to know.
+> 
+> This might fix it, give it a try: PR #104098
 
-diff --git a/nixos/modules/services/misc/octoprint.nix b/nixos/modules/services/misc/octoprint.nix
-index a69e65073050..f03836e9506a 100644
---- a/nixos/modules/services/misc/octoprint.nix
-+++ b/nixos/modules/services/misc/octoprint.nix
-@@ -66,6 +66,7 @@ in
-       };
- 
-       plugins = mkOption {
-+        type = types.isFunction;
-         default = plugins: [];
-         defaultText = "plugins: []";
-         example = literalExample "plugins: with plugins; [ themeify stlviewer ]";
+build continues as expected, yet leads to
+```
+un-time dependency gudev-1.0 found: NO (tried pkgconfig and framework)
+
+sys/v4l2codecs/meson.build:12:0: ERROR: Dependency "gudev-1.0" not found, tried pkgconfig and framework
+```
