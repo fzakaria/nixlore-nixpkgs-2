@@ -1,15 +1,17 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-markdown-composer: init at 2020-08-15
-Date: Wed, 18 Nov 2020 18:08:51 +0000
-Message-ID: <102824.c729860251@nixpkgs.nixlore.dev>
-In-Reply-To: <102824@nixpkgs.nixlore.dev>
-References: <102824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/54] Various fixes for apple frameworks
+Date: Wed, 18 Nov 2020 19:39:15 +0000
+Message-ID: <103002.c729909268@nixpkgs.nixlore.dev>
+In-Reply-To: <103002@nixpkgs.nixlore.dev>
+References: <103002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102824#issuecomment-729860251
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103002#issuecomment-729909268
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Friendly ping for review
+~~@Mic92 Can you rebase this?~~
+
+There are actually a lot of changes. Probably the better way is to repick them when I updated my PR.
