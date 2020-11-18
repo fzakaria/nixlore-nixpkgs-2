@@ -1,41 +1,32 @@
-From: "Raghav Sood" <r@raghavsood.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpuminer-multi: fix src
-Date: Wed, 18 Nov 2020 03:39:30 +0000
-Message-ID: <104121.patch.51c95b4416c3@nixpkgs.nixlore.dev>
-In-Reply-To: <104121@nixpkgs.nixlore.dev>
-References: <104121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rav1e: 0.3.4 -> 0.4.0-alpha // ffmpeg-full: re-enable rav1e
+Date: Wed, 18 Nov 2020 03:42:15 +0000
+Message-ID: <104122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104121/commits/51c95b4416c3d99889b2e7cfe9e6c598a257baaf
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104122
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/cpuminer-multi/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Fix #100029
 
-diff --git a/pkgs/tools/misc/cpuminer-multi/default.nix b/pkgs/tools/misc/cpuminer-multi/default.nix
-index dba42e4bfea8..2856bc2f1e0c 100644
---- a/pkgs/tools/misc/cpuminer-multi/default.nix
-+++ b/pkgs/tools/misc/cpuminer-multi/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchgit, curl, jansson, autoconf, automake
-+{ stdenv, fetchFromGitHub, curl, jansson, autoconf, automake
- , aesni ? stdenv.hostPlatform.aesSupport }:
- 
- let
-@@ -8,9 +8,10 @@ in
- stdenv.mkDerivation {
-   name = "cpuminer-multi-${date}-${stdenv.lib.strings.substring 0 7 rev}";
- 
--  src = fetchgit {
-+  src = fetchFromGitHub {
-+    owner = "hyc";
-+    repo = "cpuminer-multi";
-     inherit rev;
--    url = "https://github.com/wolf9466/cpuminer-multi.git";
-     sha256 = "11dg4rra4dgfb9x6q85irn0hrkx2lkwyrdpgdh10pag09s3vhy4v";
-   };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104122
+base-commit: 7c8451d51c70229b59d6cc4d0709c8290cec550e
