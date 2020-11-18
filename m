@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recode: 3.7.7 -> 3.7.8
-Date: Wed, 18 Nov 2020 14:43:09 +0000
-Message-ID: <103912.merged.1605710589@nixpkgs.nixlore.dev>
-In-Reply-To: <103912@nixpkgs.nixlore.dev>
-References: <103912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinput: 1.16.2 -> 1.16.3
+Date: Wed, 18 Nov 2020 14:44:14 +0000
+Message-ID: <103764.merged.1605710654@nixpkgs.nixlore.dev>
+In-Reply-To: <103764@nixpkgs.nixlore.dev>
+References: <103764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103764
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 62f4f2299855a05e345f5f40304171078b46a5c9.
+Merged into staging as 6dd536a3cb57531aa1356743f2496f551f2bffe2.
