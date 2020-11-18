@@ -1,35 +1,60 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rippled: unbreak adding libnsl
-Date: Wed, 18 Nov 2020 22:56:40 +0000
-Message-ID: <104220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rippled: unbreak adding libnsl
+Date: Wed, 18 Nov 2020 22:56:41 +0000
+Message-ID: <104220.patch.259056fae4d2@nixpkgs.nixlore.dev>
+In-Reply-To: <104220@nixpkgs.nixlore.dev>
+References: <104220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104220/commits/259056fae4d2ddb9ab1ac5abaed31e80c931764e
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-From hydra error I saw the problem with libnsl missing in buildInputs.
-
-I tried to compile it, but didn't succeed my machine was frozen around 81%, so thank you to check it on your side before merging
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104220
-base-commit: d0b5ba2d4fa672b229d8b6e8a1c0cdba2d5a8468
+ pkgs/servers/rippled/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/rippled/default.nix b/pkgs/servers/rippled/default.nix
+index c9095339cc34..c95d043106cd 100644
+--- a/pkgs/servers/rippled/default.nix
++++ b/pkgs/servers/rippled/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, fetchgit, fetchurl, runCommand, git, cmake, pkgconfig
+-, openssl,  zlib, boost, grpc, c-ares, abseil-cpp, protobuf3_8 }:
++, openssl,  zlib, boost, grpc, c-ares, abseil-cpp, protobuf3_8, libnsl }:
+ 
+ let
+   sqlite3 = fetchurl rec {
+@@ -9,7 +9,7 @@ let
+   };
+ 
+   boostSharedStatic = boost.override {
+-    enableShared = true; 
++    enableShared = true;
+     enabledStatic = true;
+   };
+ 
+@@ -130,7 +130,7 @@ in stdenv.mkDerivation rec {
+   cmakeFlags = ["-Dstatic=OFF" "-DBoost_NO_BOOST_CMAKE=ON"];
+ 
+   nativeBuildInputs = [ pkgconfig cmake git ];
+-  buildInputs = [ openssl openssl.dev boostSharedStatic zlib grpc c-ares c-ares.cmake-config abseil-cpp protobuf3_8 ];
++  buildInputs = [ openssl openssl.dev boostSharedStatic zlib grpc c-ares c-ares.cmake-config abseil-cpp protobuf3_8 libnsl ];
+ 
+   preConfigure = ''
+     export HOME=$PWD
+@@ -146,9 +146,9 @@ in stdenv.mkDerivation rec {
+     git config --global url."file://${google-test}".insteadOf "${google-test.url}"
+     git config --global url."file://${date}".insteadOf "${date.url}"
+ 
+-    substituteInPlace Builds/CMake/deps/Sqlite.cmake --replace "http://www.sqlite.org/2018/sqlite-amalgamation-3260000.zip" "" 
+-    substituteInPlace Builds/CMake/deps/Sqlite.cmake --replace "https://www2.sqlite.org/2018/sqlite-amalgamation-3260000.zip" "" 
+-    substituteInPlace Builds/CMake/deps/Sqlite.cmake --replace "http://www2.sqlite.org/2018/sqlite-amalgamation-3260000.zip" "" 
++    substituteInPlace Builds/CMake/deps/Sqlite.cmake --replace "http://www.sqlite.org/2018/sqlite-amalgamation-3260000.zip" ""
++    substituteInPlace Builds/CMake/deps/Sqlite.cmake --replace "https://www2.sqlite.org/2018/sqlite-amalgamation-3260000.zip" ""
++    substituteInPlace Builds/CMake/deps/Sqlite.cmake --replace "http://www2.sqlite.org/2018/sqlite-amalgamation-3260000.zip" ""
+     substituteInPlace Builds/CMake/deps/Sqlite.cmake --replace "URL ${sqlite3.url}" "URL ${sqlite3}"
+   '';
+ 
