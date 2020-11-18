@@ -1,35 +1,41 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] firefox-esr-78: 78.4.1esr -> 78.5.0esr
-Date: Wed, 18 Nov 2020 15:23:45 +0000
-Message-ID: <104176.patch.ccb42da9a940@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] nss: 3.58 -> 3.59
+Date: Wed, 18 Nov 2020 15:23:46 +0000
+Message-ID: <104176.patch.fce1a3ee1ad7@nixpkgs.nixlore.dev>
 In-Reply-To: <104176@nixpkgs.nixlore.dev>
 References: <104176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104176/commits/ccb42da9a940947a7d3e27fb9e1a1ffa4589580c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104176/commits/fce1a3ee1ad7e064e323c2798a1d6407552601fb
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/NSS_3.59_release_notes
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ pkgs/development/libraries/nss/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index b39cc303ffac..352e7bac5e9c 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -35,10 +35,10 @@ rec {
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index 12316451c6ab..ef1cef84df5f 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -15,7 +15,7 @@ let
+   #       It will rebuild itself using the version of this package (NSS) and if
+   #       an update is required do the required changes to the expression.
+   #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
+-  version = "3.58";
++  version = "3.59";
+   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
  
-   firefox-esr-78 = common rec {
-     pname = "firefox-esr";
--    ffversion = "78.4.1esr";
-+    ffversion = "78.5.0esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "3gfhipbihyznnh822lxams6rm0bcslh31b58lzibjx8a9dn99hy3p04h07slygcqazbz1rrs7b2b8q321fknp27aisk0sz8cynrcw18";
-+      sha512 = "20h53cn7p4dds1yfm166iwbjdmw4fkv5pfk4z0pni6x8ddjvg19imzs6ggmpnfhaji8mnlknm7xp5j7x9vi24awvdxdds5n88rh25hd";
-     };
+ in stdenv.mkDerivation rec {
+@@ -24,7 +24,7 @@ in stdenv.mkDerivation rec {
  
-     patches = [
+   src = fetchurl {
+     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
+-    sha256 = "1h2kjdicnxprwf6brw0qinlay34vc0dmafajisbrn42zkdwcywwz";
++    sha256 = "096fs3z21r171q24ca3rq53p1389xmvqz1f2rpm7nlm8r9s82ag6";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
