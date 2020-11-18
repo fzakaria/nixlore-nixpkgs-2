@@ -1,17 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2020.11.12 -> 2020.11.19
-Date: Wed, 18 Nov 2020 22:57:22 +0000
-Message-ID: <104214.r533949967@nixpkgs.nixlore.dev>
-In-Reply-To: <104214@nixpkgs.nixlore.dev>
-References: <104214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] NixOS EC2 AMI: Support IMDSv2
+Date: Wed, 18 Nov 2020 23:04:40 +0000
+Message-ID: <104193.rc526481971@nixpkgs.nixlore.dev>
+In-Reply-To: <104193.rc526476309@nixpkgs.nixlore.dev>
+References: <104193@nixpkgs.nixlore.dev> <104193.rc526476309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104214#pullrequestreview-533949967
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104193#discussion_r526481971
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/virtualisation/ec2-metadata-fetcher.nix b/nixos/modules/virtualisation/ec2-metadata-fetcher.nix
+> @@ -1,23 +1,58 @@
+> [...]
+>  
+> +  get_imds_token() {
+> +    # retry-delay of 1 selected to give the system a second to get going,
+> +    # but not add a lot to the bootup time
+> +    ${curl}/bin/curl \
+> +      -v \
+> +      --retry 3 \
+> +      --retry-delay 1 \
 
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+Yeah. It could easily succeed within a second or so. Blocking early boot for 30s at a time seems intense.
