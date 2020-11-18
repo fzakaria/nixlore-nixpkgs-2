@@ -1,15 +1,19 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] curaLulzbot: Move from Python 3.8 back to 3.6 to avoid showstopper bugs
-Date: Wed, 18 Nov 2020 22:16:12 +0000
-Message-ID: <104205.c729991529@nixpkgs.nixlore.dev>
-In-Reply-To: <104205@nixpkgs.nixlore.dev>
-References: <104205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marvin: 20.19.0 -> 20.20.0
+Date: Wed, 18 Nov 2020 22:18:35 +0000
+Message-ID: <104209.r533927952@nixpkgs.nixlore.dev>
+In-Reply-To: <104209@nixpkgs.nixlore.dev>
+References: <104209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104205#issuecomment-729991529
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104209#pullrequestreview-533927952
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be enough to just drop the line `linux_distro_name = platform.linux_distribution()[0].lower()` in `cura_app.py`. It does not seem that the assigned variable `linux_distro_name` is used anywhere.
+Approved.
+
+Looks good.
+
+Reviewed-by: fusion809 <fusion809@users.noreply.github.com>
