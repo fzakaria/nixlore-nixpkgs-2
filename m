@@ -1,15 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Unbreak appdaemon
-Date: Wed, 18 Nov 2020 17:36:34 +0000
-Message-ID: <104173.c729836788@nixpkgs.nixlore.dev>
+Date: Wed, 18 Nov 2020 17:36:49 +0000
+Message-ID: <104173.c729836949@nixpkgs.nixlore.dev>
 In-Reply-To: <104173@nixpkgs.nixlore.dev>
 References: <104173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104173#issuecomment-729836788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104173#issuecomment-729836949
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-False negative again...
+Result of `nixpkgs-review pr 104173` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- appdaemon
+- python37Packages.sockjs
+- python38Packages.sockjs
