@@ -1,60 +1,38 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/58] fribidi: 1.0.7 -> 1.0.10
-Date: Wed, 18 Nov 2020 15:03:14 +0000
-Message-ID: <104174.patch.0f05f224fa0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/58] faad2: 2.9.2 -> 2.10.0
+Date: Wed, 18 Nov 2020 15:03:15 +0000
+Message-ID: <104174.patch.d9b359d8fe9f@nixpkgs.nixlore.dev>
 In-Reply-To: <104174@nixpkgs.nixlore.dev>
 References: <104174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104174/commits/0f05f224fa0cb4ecacb2ea209b62736a4b4bd2d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104174/commits/d9b359d8fe9fb8a83dc95d413d6552fc72b550c6
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fribidi/fribidi/releases/tag/v1.0.8
-https://github.com/fribidi/fribidi/releases/tag/v1.0.9
-https://github.com/fribidi/fribidi/releases/tag/v1.0.10
 ---
- pkgs/development/libraries/fribidi/default.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+ pkgs/development/libraries/faad2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/fribidi/default.nix b/pkgs/development/libraries/fribidi/default.nix
-index 35ae4c8e6ca9..0022cbde7c55 100644
---- a/pkgs/development/libraries/fribidi/default.nix
-+++ b/pkgs/development/libraries/fribidi/default.nix
-@@ -1,6 +1,5 @@
- { stdenv
- , fetchurl
--, fetchpatch
- , meson
- , ninja
- , pkgconfig
-@@ -10,24 +9,16 @@
- 
+diff --git a/pkgs/development/libraries/faad2/default.nix b/pkgs/development/libraries/faad2/default.nix
+index 6842f191abe3..90b1a182e553 100644
+--- a/pkgs/development/libraries/faad2/default.nix
++++ b/pkgs/development/libraries/faad2/default.nix
+@@ -5,13 +5,13 @@
+ with stdenv.lib;
  stdenv.mkDerivation rec {
-   pname = "fribidi";
--  version = "1.0.7";
-+  version = "1.0.10";
+   pname = "faad2";
+-  version = "2.9.2";
++  version = "2.10.0";
  
-   outputs = [ "out" "devdoc" ];
- 
-   # NOTE: Only URL tarball has "Have pre-generated man pages: true", which works-around upstream usage of some rare ancient `c2man` fossil application.
-   src = fetchurl {
--    url = "https://github.com/fribidi/fribidi/releases/download/v${version}/${pname}-${version}.tar.bz2";
--    sha256 = "0pckda4fcn0aw32lpycwdp25r2m7vca8zspq815ppi9gkwgg5das";
-+    url = "https://github.com/fribidi/fribidi/releases/download/v${version}/${pname}-${version}.tar.xz";
-+    sha256 = "009wcpgk4jj5x52skjkfs6xar6x38mcngs75rb59nj9ig1y6h73z";
+   src = fetchFromGitHub {
+     owner = "knik0";
+     repo = "faad2";
+     rev = builtins.replaceStrings [ "." ] [ "_" ] version;
+-    sha256 = "0rdi6bmyryhkwf4mpprrsp78m6lv1nppav2f0lf1ywifm92ng59c";
++    sha256 = "0q52kdd95ls6ihzyspx176wg9x22425v5qsknrmrjq30q25qmmlg";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "CVE-2019-18397.patch";
--      url = "https://github.com/fribidi/fribidi/commit/034c6e9a1d296286305f4cfd1e0072b879f52568.patch";
--      sha256 = "102xrbf1l5gvavkxd6csx8pj3rlgcw10c0y4h4d40yhn84b1p0y8";
--    })
--  ];
--
-   postPatch = ''
-     patchShebangs test
-   '';
+   configureFlags = []
