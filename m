@@ -1,27 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python: Splice packages to better support cross
-Date: Wed, 18 Nov 2020 21:05:03 +0000
-Message-ID: <104201.rc526419568@nixpkgs.nixlore.dev>
-In-Reply-To: <104201.rc526390413@nixpkgs.nixlore.dev>
-References: <104201@nixpkgs.nixlore.dev> <104201.rc526390413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unicon-lang: unbreak adding libnsl
+Date: Wed, 18 Nov 2020 21:06:26 +0000
+Message-ID: <104208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104201#discussion_r526419568
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104208
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-> @@ -14,13 +14,61 @@ with pkgs;
-> [...]
-> +
-> +            wrapPython
-> +
-> +            pythonPackages
-> +
-> +            recursivePthLoader
-> +          ;
-> +        })
+###### Motivation for this change
 
-Oh oops, sorry. I used to have that. Will fix.
+libnsl was missing in the buildInputs
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104208
+base-commit: 624285d029490d2585a24554ede4edbbddbde9d9
