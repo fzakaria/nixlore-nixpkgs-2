@@ -1,53 +1,110 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Basile Henry" <bjm.henry@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/58] openldap: 2.4.51 -> 2.4.56
-Date: Wed, 18 Nov 2020 15:03:03 +0000
-Message-ID: <104174.patch.abbe6217245a@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/58] pythonPackages.setuptools: reproducible sdist (#104009)
+Date: Wed, 18 Nov 2020 15:03:04 +0000
+Message-ID: <104174.patch.548db366fdfe@nixpkgs.nixlore.dev>
 In-Reply-To: <104174@nixpkgs.nixlore.dev>
 References: <104174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104174/commits/abbe6217245a13e78ee341082a4adf5abcadf107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104174/commits/548db366fdfe49c4418967c7582130313241dc03
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drop patch for what became CVE-2020-25692, it was fixed in 2.4.55.
+* setuptools: Remove date from release tag
 
-Fixes: CVE-2020-25709, CVE-2020-25710
+* setuptools: Fix timestamps in sdist
+
+* setuptools: Move untar/retar to buildPhase
+
+* setuptools: Reproducible 44.0
+
+* setuptools: Use $SOURCE_DATE_EPOCH for src
+
+Co-authored-by: Pavol Rusnak <pavol@rusnak.io>
+
+Co-authored-by: Pavol Rusnak <pavol@rusnak.io>
 ---
- pkgs/development/libraries/openldap/default.nix | 17 ++++-------------
- 1 file changed, 4 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/setuptools/44.0.nix  | 11 ++++++++++-
+ .../python-modules/setuptools/default.nix            | 11 ++++++++++-
+ .../python-modules/setuptools/tag-date.patch         | 12 ++++++++++++
+ 3 files changed, 32 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/python-modules/setuptools/tag-date.patch
 
-diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
-index 1304799f56c9..fdf3298a6fad 100644
---- a/pkgs/development/libraries/openldap/default.nix
-+++ b/pkgs/development/libraries/openldap/default.nix
-@@ -1,23 +1,14 @@
- { stdenv, fetchurl, openssl, cyrus_sasl, db, groff, libtool }:
+diff --git a/pkgs/development/python-modules/setuptools/44.0.nix b/pkgs/development/python-modules/setuptools/44.0.nix
+index 66330ca250f8..c2f6eb230b47 100644
+--- a/pkgs/development/python-modules/setuptools/44.0.nix
++++ b/pkgs/development/python-modules/setuptools/44.0.nix
+@@ -27,14 +27,23 @@ let
+       name = "${pname}-${version}-source";
+     };
  
- stdenv.mkDerivation rec {
--  name = "openldap-2.4.51";
-+  pname = "openldap";
-+  version = "2.4.56";
++    patches = [
++      ./tag-date.patch
++    ];
++
+     buildPhase = ''
+       ${python.pythonForBuild.interpreter} bootstrap.py
+       ${python.pythonForBuild.interpreter} setup.py sdist --formats=gztar
++
++      # Here we untar the sdist and retar it in order to control the timestamps
++      # of all the files included
++      tar -xzf dist/${pname}-${version}.post0.tar.gz -C dist/
++      tar -czf dist/${name} -C dist/ --mtime="@$SOURCE_DATE_EPOCH" ${pname}-${version}.post0
+     '';
  
-   src = fetchurl {
--    url = "https://www.openldap.org/software/download/OpenLDAP/openldap-release/${name}.tgz";
--    sha256 = "0qmy2jkk6v9iqwrsdsn8s7lwzaplr01a2mgf21r6nl66lig7g47l";
-+    url = "https://www.openldap.org/software/download/OpenLDAP/openldap-release/${pname}-${version}.tgz";
-+    sha256 = "1q0m26kbab96r73y0dll0c36411kvfillal0i75kngy9cc1hwli5";
+     installPhase = ''
+       echo "Moving sdist..."
+-      mv dist/*.tar.gz $out
++      mv dist/${name} $out
+     '';
    };
+ in buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index b618ec6f634b..54eacea892ef 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -27,14 +27,23 @@ let
+       name = "${pname}-${version}-source";
+     };
  
--  patches = [
--    (fetchurl {
--      # Fix a null-ptr dereference for unauthenticated packet in slapd
--      # NO CVE yet
--      # https://bugs.openldap.org/show_bug.cgi?id=9370
--      url = "https://git.openldap.org/openldap/openldap/-/commit/4c774220a752bf8e3284984890dc0931fe73165d.patch";
--      sha256 = "1vkbb6szscnhch5zzf6iq104l3dkwd50rih8jk9y0s2vgyz76mil";
--    })
--  ];
--
-   # TODO: separate "out" and "bin"
-   outputs = [ "out" "dev" "man" "devdoc" ];
++    patches = [
++      ./tag-date.patch
++    ];
++
+     buildPhase = ''
+       ${python.pythonForBuild.interpreter} bootstrap.py
+       ${python.pythonForBuild.interpreter} setup.py sdist --formats=gztar
++
++      # Here we untar the sdist and retar it in order to control the timestamps
++      # of all the files included
++      tar -xzf dist/${pname}-${version}.post0.tar.gz -C dist/
++      tar -czf dist/${name} -C dist/ --mtime="@$SOURCE_DATE_EPOCH"  ${pname}-${version}.post0
+     '';
  
+     installPhase = ''
+       echo "Moving sdist..."
+-      mv dist/*.tar.gz $out
++      mv dist/${name} $out
+     '';
+   };
+ in buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/setuptools/tag-date.patch b/pkgs/development/python-modules/setuptools/tag-date.patch
+new file mode 100644
+index 000000000000..441177a5d17e
+--- /dev/null
++++ b/pkgs/development/python-modules/setuptools/tag-date.patch
+@@ -0,0 +1,12 @@
++diff --git a/setup.cfg b/setup.cfg
++index f23714b6..8aaeb330 100644
++--- a/setup.cfg
+++++ b/setup.cfg
++@@ -1,6 +1,6 @@
++ [egg_info]
++ tag_build = .post
++-tag_date = 1
+++tag_date = 0
++
++ [aliases]
++ clean_egg_info = egg_info -Db ''
