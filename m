@@ -1,23 +1,33 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypy: enable aarch64-linux platform
-Date: Wed, 18 Nov 2020 08:22:44 +0000
-Message-ID: <104136.rc525893756@nixpkgs.nixlore.dev>
-In-Reply-To: <104136.rc525886347@nixpkgs.nixlore.dev>
-References: <104136@nixpkgs.nixlore.dev> <104136.rc525886347@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_pypy,_pypy3:_7.3.1_=E2=86=92_7.3.2?=
+Date: Wed, 18 Nov 2020 08:26:38 +0000
+Message-ID: <104150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104136#discussion_r525893756
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104150
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
-> @@ -151,7 +151,7 @@ in with passthru; stdenv.mkDerivation rec {
->      homepage = "http://pypy.org/";
->      description = "Fast, compliant alternative implementation of the Python language (${pythonVersion})";
->      license = licenses.mit;
-> -    platforms = [ "i686-linux" "x86_64-linux" "x86_64-darwin" ];
-> +    platforms = [ "aarch64-linux" "i686-linux" "x86_64-linux" "x86_64-darwin" ];
+###### Motivation for this change
 
-Sounds right. Thanks for explanation.
+Upgrade pypy.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104150
+base-commit: 9a38c3a11b8db6c20611e536236d3b4831ef4498
