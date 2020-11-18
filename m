@@ -1,20 +1,40 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.bayesian-optimization: disable for py2
-Date: Wed, 18 Nov 2020 17:08:36 +0000
-Message-ID: <104186.c729819664@nixpkgs.nixlore.dev>
-In-Reply-To: <104186@nixpkgs.nixlore.dev>
-References: <104186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clojure: Mimic upstream install script
+Date: Wed, 18 Nov 2020 17:10:57 +0000
+Message-ID: <104190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104186#issuecomment-729819664
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104190
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you mind changing the commit to be:
-```
-python2Packages.bayesian-optimization: disable for py2
-```
+Also installs exec.jar in the expected location
 
-remove gives the impression that the package was removed altogether.
+###### Motivation for this change
+Fixes #103972
+Closes #103982
+
+I think is better to keep as close as possible to
+https://github.com/clojure/brew-install/blob/1.10.1/src/main/resources/clojure/install/linux-install.sh
+
+ping @bennyandresen
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104190
+base-commit: a610ed10e0b04ca3961cc41bcefbac5dd4c580c5
