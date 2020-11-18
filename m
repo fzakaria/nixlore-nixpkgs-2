@@ -1,23 +1,30 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/defaults: init
-Date: Wed, 18 Nov 2020 01:48:23 +0000
-Message-ID: <101127.rc525641817@nixpkgs.nixlore.dev>
-In-Reply-To: <101127.rc525624707@nixpkgs.nixlore.dev>
-References: <101127@nixpkgs.nixlore.dev> <101127.rc525624707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surf: 2.0 -> unstable-2019-02-08
+Date: Wed, 18 Nov 2020 06:49:53 +0000
+Message-ID: <101430.rc525849698@nixpkgs.nixlore.dev>
+In-Reply-To: <101430.patch.80c78cc2e4f3@nixpkgs.nixlore.dev>
+References: <101430@nixpkgs.nixlore.dev> <101430.patch.80c78cc2e4f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101127#discussion_r525641817
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101430#discussion_r525849698
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
-> @@ -34,7 +34,7 @@ in
+> diff --git a/pkgs/applications/networking/browsers/surf/default.nix b/pkgs/applications/networking/browsers/surf/default.nix
+> @@ -1,21 +1,22 @@
+> [...]
+>  , xorg, dmenu, findutils, gnused, coreutils
+>  , patches ? null
+>  }:
 >  
->      environment.variables = mkOption {
->        default = {};
-> -      example = { EDITOR = "nvim"; VISUAL = "nvim"; };
-> +      example = { MANWIDTH = "72"; POSIXLY_CORRECT = "yes"; };
+>  stdenv.mkDerivation rec {
+>    pname = "surf";
+> -  version = "2.0";
+> +  version = "2019-02-08-unstable";
 
-I've already made this change locally, will push it in a while.
+```suggestion
+  version = "unstable-2019-02-08";
+```
+See https://nixos.org/manual/nixpkgs/stable/#sec-package-naming
