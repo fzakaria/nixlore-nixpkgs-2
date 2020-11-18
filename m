@@ -1,23 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: create sage team
-Date: Wed, 18 Nov 2020 20:17:41 +0000
-Message-ID: <104083.rc526391968@nixpkgs.nixlore.dev>
-In-Reply-To: <104083.rc525658988@nixpkgs.nixlore.dev>
-References: <104083@nixpkgs.nixlore.dev> <104083.rc525658988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] firefox: 82.0.3 -> 83.0, firefox-esr: 78.4.1esr -> 78.5.0esr, nss: 3.56 -> 3.58, cacert refactor
+Date: Wed, 18 Nov 2020 20:21:15 +0000
+Message-ID: <104176.rc526395614@nixpkgs.nixlore.dev>
+In-Reply-To: <104176.rc526175150@nixpkgs.nixlore.dev>
+References: <104176@nixpkgs.nixlore.dev> <104176.rc526175150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104083#discussion_r526391968
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104176#discussion_r526395614
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glpk/default.nix b/pkgs/development/libraries/glpk/default.nix
-> @@ -72,7 +73,7 @@ stdenv.mkDerivation rec {
->      homepage = "https://www.gnu.org/software/glpk/";
->      license = stdenv.lib.licenses.gpl3Plus;
+> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+> @@ -165,14 +192,14 @@ buildStdenv.mkDerivation ({
+> [...]
+>    ];
 >  
-> -    maintainers = with stdenv.lib.maintainers; [ bjg timokau ];
-> +    maintainers = with lib.maintainers; [ bjg ] ++ teams.sage.members;
+>    MACH_USE_SYSTEM_PYTHON = "1";
+>  
+>    postPatch = ''
+>      rm -rf obj-x86_64-pc-linux-gnu
+> -  '' + lib.optionalString pipewireSupport ''
+> +  '' + lib.optionalString (pipewireSupport && lib.versionOlder ffversion "83") ''
 
-Oh, I had assumed `teams` was an attribute of `maintainers`, not of `lib` directly. Thanks!
+Doesn't work with Firefox 83.0 unfortunately. When trying to share my screen I only see "Use operating system settings". I see no reaction in the pipewire unit.
