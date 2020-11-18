@@ -1,37 +1,36 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/58] mailutils: update guile to current version (#103209)
-Date: Wed, 18 Nov 2020 15:02:52 +0000
-Message-ID: <104174.patch.2d9839d431b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/58] python3Packages.requests: 2.24.0 -> 2.25.0
+Date: Wed, 18 Nov 2020 15:02:53 +0000
+Message-ID: <104174.patch.d72a58a6848c@nixpkgs.nixlore.dev>
 In-Reply-To: <104174@nixpkgs.nixlore.dev>
 References: <104174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104174/commits/2d9839d431b123de6742563de4bd8929119cf06d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104174/commits/d72a58a6848c4b9e15a8eb4c09975f4bc828d737
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently a previous version of mailutils didn't compile
-with guile 2.2, but this does no longer appear to be the case.
-
-This is particularly relevant because mailutils is part of
-the iso_minimal test set we are currently focusing on for
-getting more of NixOS reproducible, and guile_2_0 is not
-reproducible (https://r13y.com/)
 ---
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/python-modules/requests/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b698966c213a..cc6d4868f62a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5524,7 +5524,6 @@ in
-   mailpile = callPackage ../applications/networking/mailreaders/mailpile { };
+diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
+index 9ed590ba19ba..47431274b2c6 100644
+--- a/pkgs/development/python-modules/requests/default.nix
++++ b/pkgs/development/python-modules/requests/default.nix
+@@ -4,11 +4,11 @@
  
-   mailutils = callPackage ../tools/networking/mailutils {
--    guile = guile_2_0;  # compilation fails with guile 2.2
-     sasl = gsasl;
+ buildPythonPackage rec {
+   pname = "requests";
+-  version = "2.24.0";
++  version = "2.25.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b3559a131db72c33ee969480840fff4bb6dd111de7dd27c8ee1f820f4f00231b";
++    sha256 = "1y6mb8c0ipd64d5axq2p368yxndp3f966hmabjka2q2a5y9hn6kz";
    };
  
+   nativeBuildInputs = [ pytest ];
