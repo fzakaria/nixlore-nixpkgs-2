@@ -1,34 +1,62 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.tubeup: unbreak
-Date: Wed, 18 Nov 2020 23:14:52 +0000
-Message-ID: <104222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.youtube-dlc: init at 2020.11.11.post3
+Date: Wed, 18 Nov 2020 23:14:53 +0000
+Message-ID: <104222.patch.6bc595771445@nixpkgs.nixlore.dev>
+In-Reply-To: <104222@nixpkgs.nixlore.dev>
+References: <104222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104222/commits/6bc59577144521f43a9d4877662c3bd60713fa97
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Unbreak tubeup python module. It seems there are two different youtube-dl(c) packages.
-The selected one was not the correct one
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104222
-base-commit: c999bcbf8971470f6dda8f430237af4f4ea1d6c1
+ .../python-modules/youtube-dlc/default.nix    | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/youtube-dlc/default.nix
+
+diff --git a/pkgs/development/python-modules/youtube-dlc/default.nix b/pkgs/development/python-modules/youtube-dlc/default.nix
+new file mode 100644
+index 000000000000..9599828e65ee
+--- /dev/null
++++ b/pkgs/development/python-modules/youtube-dlc/default.nix
+@@ -0,0 +1,23 @@
++{ lib, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "youtube_dlc";
++  version = "2020.11.11.post3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "WqoKpfvVPZrN+pW6s8JoApJusn5CXyPcg9VcsY8R0FM=";
++  };
++
++  # They are broken
++  doCheck = false;
++
++  pythonImportsCheck = [ "youtube_dlc" ];
++
++  meta = with lib; {
++    homepage = "Media downloader supporting various sites such as youtube";
++    description = "https://github.com/blackjack4494/yt-dlc";
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ freezeboy ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4fef3c3946fc..c7e5ea279748 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7839,6 +7839,8 @@ in {
+     phantomjsSupport = false;
+   };
+ 
++  youtube-dlc = callPackage ../development/python-modules/youtube-dlc { };
++
+   yowsup = callPackage ../development/python-modules/yowsup { };
+ 
+   yq = callPackage ../development/python-modules/yq { };
