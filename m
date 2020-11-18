@@ -1,39 +1,38 @@
-From: "Raghav Sood" <r@raghavsood.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deskew: fix src
-Date: Wed, 18 Nov 2020 14:39:00 +0000
-Message-ID: <104170.patch.39955760108d@nixpkgs.nixlore.dev>
-In-Reply-To: <104170@nixpkgs.nixlore.dev>
-References: <104170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dsview: 0.99 -> 1.12
+Date: Wed, 18 Nov 2020 14:40:18 +0000
+Message-ID: <104171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104170/commits/39955760108d8825b2d704fa49c81cddcbb9b42a
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104171
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/deskew/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Adapted the patches and took a commit from upstream master branch to
+allow the migration to Qt5.15.
 
-diff --git a/pkgs/applications/graphics/deskew/default.nix b/pkgs/applications/graphics/deskew/default.nix
-index 422c7a0e15e8..6af6d93477a5 100644
---- a/pkgs/applications/graphics/deskew/default.nix
-+++ b/pkgs/applications/graphics/deskew/default.nix
-@@ -1,13 +1,13 @@
--{ stdenv, fetchFromBitbucket, libtiff, fpc }:
-+{ stdenv, fetchFromGitHub, libtiff, fpc }:
- 
- stdenv.mkDerivation rec {
- 
-   pname = "deskew";
-   version = "1.25";
- 
--  src = fetchFromBitbucket {
-+  src = fetchFromGitHub {
-     owner = "galfar";
--    repo = "app-deskew";
-+    repo = pname;
-     rev = "v${version}";
-     sha256 = "0zjjj66qhgqkmfxl3q7p78dv4xl4ci918pgl4d5259pqdj1bfgc8";
-   };
+Had to copy the patch because of the custom sourceRoot.
+
+###### Motivation for this change
+
+Updated to latest version + specific patch to allow Qt 5.15
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104171
+base-commit: f01bfd6843cada594383a5ab67c01f30b571a185
