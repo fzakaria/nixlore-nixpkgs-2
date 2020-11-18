@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix GHC bootstrap in pkgsMusl and include patch for binutils/16177
-Date: Wed, 18 Nov 2020 07:14:23 +0000
-Message-ID: <103183.c729485234@nixpkgs.nixlore.dev>
-In-Reply-To: <103183@nixpkgs.nixlore.dev>
-References: <103183@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.dispatch:_0.4.1_=E2=86=92_0.5.0;_?= =?utf-8?q?ocamlPackages.webmachine:_0.6.2_=E2=86=92_0.7.0?=
+Date: Wed, 18 Nov 2020 07:24:30 +0000
+Message-ID: <103403.merged.1605684270@nixpkgs.nixlore.dev>
+In-Reply-To: <103403@nixpkgs.nixlore.dev>
+References: <103403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103183#issuecomment-729485234
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103403
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I revert the gdb change then `pkgsMusl.haskellPackages.hello` builds fine, obviously this update shouldn't be reverted but it's nice to know that this change should enable `pkgsMusl.haskellPackages.hello` to work once gdb is working again.
+Merged into master as 597e7748d1fa603062a66cb74ff8d5f5eaf2f481.
