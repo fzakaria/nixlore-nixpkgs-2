@@ -1,40 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.aioextensions: init at 20.11.1517005
-Date: Wed, 18 Nov 2020 06:23:24 +0000
-Message-ID: <103819.rc525840249@nixpkgs.nixlore.dev>
-In-Reply-To: <103819.patch.9ce1ca1bd262@nixpkgs.nixlore.dev>
-References: <103819@nixpkgs.nixlore.dev> <103819.patch.9ce1ca1bd262@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ppx=5Fblob:_0.4.0_=E2=86=92_0.7.1?=
+Date: Wed, 18 Nov 2020 07:25:16 +0000
+Message-ID: <103784.merged.1605684316@nixpkgs.nixlore.dev>
+In-Reply-To: <103784@nixpkgs.nixlore.dev>
+References: <103784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103819#discussion_r525840249
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103784
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aioextensions/default.nix b/pkgs/development/python-modules/aioextensions/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  propagatedBuildInputs = [
-> +    uvloop
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytest
-> +  ];
-> +
-
-```suggestion
-  checkInputs = [
-    pytest
-  ];
-
-```
-please add tests
-```
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
+Merged into master as 47b02b30e32a5f8f47ed4cf370a0ddf3b9aa9ba8.
