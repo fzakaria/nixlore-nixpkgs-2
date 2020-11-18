@@ -1,22 +1,17 @@
-From: "znewman01" <znewman01@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kenlm: init at unstable-2020-11-14
-Date: Wed, 18 Nov 2020 14:53:20 +0000
-Message-ID: <103858.rc526148772@nixpkgs.nixlore.dev>
-In-Reply-To: <103858.rc525608422@nixpkgs.nixlore.dev>
-References: <103858@nixpkgs.nixlore.dev> <103858.rc525608422@nixpkgs.nixlore.dev>
+Subject: Re: Change all packages from "name" to "pname"+"version", remove all uses of meta.version and meta.tag
+Date: Wed, 18 Nov 2020 14:54:15 +0000
+Message-ID: <103997.c729731696@nixpkgs.nixlore.dev>
+In-Reply-To: <103997@nixpkgs.nixlore.dev>
+References: <103997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103858#discussion_r526148772
-X-GitHub-Login: znewman01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103997#issuecomment-729731696
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -9730,6 +9730,12 @@
->      githubId = 1108325;
->      name = "Théo Zimmermann";
->    };
-> +  znewman01 = {
+> I can't remember if there's some thing with repology only using `pname` and `version`?
 
-done
+Repology just uses `pname` and `version` from `packages.json`, which are not the derivation attributes of the same name – the JSON fields are [created by parsing `name`](https://github.com/NixOS/nixos-channel-scripts/issues/39#issuecomment-530435181) :crying_cat_face: That is what is meant by Nix not knowing about `pname` and `version` attributes.
