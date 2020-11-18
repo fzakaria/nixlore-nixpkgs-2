@@ -1,27 +1,37 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] firefox: 82.0.3 -> 83.0, firefox-esr: 78.4.1esr -> 78.5.0esr, nss: 3.56 -> 3.58, cacert refactor
-Date: Wed, 18 Nov 2020 15:25:50 +0000
-Message-ID: <104176.rc526175150@nixpkgs.nixlore.dev>
-In-Reply-To: <104176.patch.c1cfe8b84eda@nixpkgs.nixlore.dev>
-References: <104176@nixpkgs.nixlore.dev> <104176.patch.c1cfe8b84eda@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dsniff: fix src
+Date: Wed, 18 Nov 2020 15:26:16 +0000
+Message-ID: <104177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104176#discussion_r526175150
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104177
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -165,14 +192,14 @@ buildStdenv.mkDerivation ({
-> [...]
->    ];
->  
->    MACH_USE_SYSTEM_PYTHON = "1";
->  
->    postPatch = ''
->      rm -rf obj-x86_64-pc-linux-gnu
-> -  '' + lib.optionalString pipewireSupport ''
-> +  '' + lib.optionalString (pipewireSupport && lib.versionOlder ffversion "83") ''
+###### Motivation for this change
 
-@worldofpeace & @mweinelt can you also test pipewire on the esr build? If it didn't and does not work we can remove this section (and the entire old patch).
+#104048
+
+Similar issue to #104059
+
+The original issue seems to have been #65796, but looks like whatever we were doing to require a manual escape is no longer being done
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104177
+base-commit: da3516f694217cc183c93f661a815ff7222e911c
