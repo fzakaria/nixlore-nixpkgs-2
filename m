@@ -1,38 +1,22 @@
-From: "cmacrae" <hi@cmacr.ae>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yabai: 3.3.3 -> 3.3.4
-Date: Wed, 18 Nov 2020 17:15:50 +0000
-Message-ID: <104192.patch.69d9d5d88ef6@nixpkgs.nixlore.dev>
-In-Reply-To: <104192@nixpkgs.nixlore.dev>
-References: <104192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] firefox: 82.0.3 -> 83.0, firefox-esr: 78.4.1esr -> 78.5.0esr, nss: 3.56 -> 3.58, cacert refactor
+Date: Wed, 18 Nov 2020 17:20:14 +0000
+Message-ID: <104176.c729826929@nixpkgs.nixlore.dev>
+In-Reply-To: <104176@nixpkgs.nixlore.dev>
+References: <104176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104192/commits/69d9d5d88ef6d971046714db120372993403b287
-X-GitHub-Login: cmacrae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104176#issuecomment-729826929
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/yabai/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+>   NOTE: Whenever you update this version also update the `cacert` package
+>         with a PR to staging. `cacert` is decoupled from this to reduce the
+>         amount of unnecessary rebuilds while both a built from the same
+>         source project. 
 
-diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
-index 3c3378b323ad..d4471da4781f 100644
---- a/pkgs/os-specific/darwin/yabai/default.nix
-+++ b/pkgs/os-specific/darwin/yabai/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yabai";
--  version = "3.3.3";
-+  version = "3.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "koekeishiya";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0rxl0in3rhmrgg3v3l91amr497x37i2w1jqm52k0jb9my1sk67rs";
-+    sha256 = "1pvyjdxgy7yxxz4x87f8an0dlxvxbnmv5kya8hkzw2na453ihvab";
-   };
- 
-   buildInputs = [ Carbon Cocoa ScriptingBridge xxd ];
+Maybe we could use a script to compare whether this makes a difference and thus avoid generating meaningless rebuilds even on staging.  For example, I compared the current difference (3.57 vs 3.59) and the cert bundles are binary equal.
+
+EDIT: it could be simple... like `cacert.overrideAttrs (a_:{ inherit (nss) src version; })`.  (after switching to `pname` to avoid confusion)
