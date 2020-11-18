@@ -1,35 +1,62 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocaml-ng.ocamlPackages=5F4=5F12.ocaml:_init_at_4.12?= =?utf-8?q?.0-=CE=B11?=
-Date: Wed, 18 Nov 2020 07:18:35 +0000
-Message-ID: <104145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocaml: minor refactoring
+Date: Wed, 18 Nov 2020 07:18:36 +0000
+Message-ID: <104145.patch.e018e2eb85e8@nixpkgs.nixlore.dev>
+In-Reply-To: <104145@nixpkgs.nixlore.dev>
+References: <104145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104145/commits/e018e2eb85e82561319a6133e3faceb30bc191ba
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Prepare for next version: https://inbox.ocaml.org/caml-list/21bbad4a-a932-0213-3bb4-6ab7e92b054a@inria.fr/T/#u
-
-The `~` in the version confuses both `mkDerivation` and `fetchurl`; this motivated the minor refactoring.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104145
-base-commit: c1e60d958402a7750193c803e5e52fc0d7017b05
+ pkgs/development/compilers/ocaml/generic.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/compilers/ocaml/generic.nix b/pkgs/development/compilers/ocaml/generic.nix
+index 1558756e16b1..79aab1ffe831 100644
+--- a/pkgs/development/compilers/ocaml/generic.nix
++++ b/pkgs/development/compilers/ocaml/generic.nix
+@@ -1,12 +1,8 @@
+ { minor_version, major_version, patch_version
+-, url ? null
+-, sha256, ...}@args:
++, ...}@args:
+ let
+   versionNoPatch = "${toString major_version}.${toString minor_version}";
+   version = "${versionNoPatch}.${toString patch_version}";
+-  real_url = if url == null then
+-    "http://caml.inria.fr/pub/distrib/ocaml-${versionNoPatch}/ocaml-${version}.tar.xz"
+-  else url;
+   safeX11 = stdenv: !(stdenv.isAarch32 || stdenv.isMips);
+ in
+ 
+@@ -22,6 +18,13 @@ assert aflSupport -> stdenv.lib.versionAtLeast version "4.05";
+ assert flambdaSupport -> stdenv.lib.versionAtLeast version "4.03";
+ assert spaceTimeSupport -> stdenv.lib.versionAtLeast version "4.04";
+ 
++let
++  src = args.src or (fetchurl {
++    url = args.url or "http://caml.inria.fr/pub/distrib/ocaml-${versionNoPatch}/ocaml-${version}.tar.xz";
++    inherit (args) sha256;
++  });
++in
++
+ let
+    useNativeCompilers = !stdenv.isMips;
+    inherit (stdenv.lib) optional optionals optionalString;
+@@ -39,10 +42,7 @@ stdenv.mkDerivation (args // {
+   inherit name;
+   inherit version;
+ 
+-  src = fetchurl {
+-    url = real_url;
+-    inherit sha256;
+-  };
++  inherit src;
+ 
+   prefixKey = "-prefix ";
+   configureFlags =
