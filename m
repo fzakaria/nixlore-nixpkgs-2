@@ -1,15 +1,27 @@
-From: "cust0dian-old" <cust0dian-old@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pueue: 0.7.1 -> 0.8.1
-Date: Tue, 17 Nov 2020 19:19:50 +0000
-Message-ID: <101697.c729146328@nixpkgs.nixlore.dev>
-In-Reply-To: <101697@nixpkgs.nixlore.dev>
-References: <101697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages.feedparser: 5.2.1 -> 6.0.1
+Date: Wed, 18 Nov 2020 06:26:37 +0000
+Message-ID: <101635.rc525841374@nixpkgs.nixlore.dev>
+In-Reply-To: <101635.patch.1f4449aaf543@nixpkgs.nixlore.dev>
+References: <101635@nixpkgs.nixlore.dev> <101635.patch.1f4449aaf543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101697#issuecomment-729146328
-X-GitHub-Login: cust0dian-old
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101635#discussion_r525841374
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam sorry for the ping, but this PR has been sitting for a while here and I wanted to check if you'd be able to give it a review (it's a pretty cookie-cutter update) some time soon?
+> diff --git a/pkgs/development/python-modules/sgmllib3k/default.nix b/pkgs/development/python-modules/sgmllib3k/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  disabled = !isPy3k;
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1s8jm3dgqabgf8x96931scji679qkhvczlv3qld4qxpsicfgns3q";
+> +  };
+> +
+> +  doCheck = false;  # No tests.
+
+If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors. Please see [pythonImportsCheck documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck) for more information.
