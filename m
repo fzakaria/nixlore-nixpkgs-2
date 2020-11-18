@@ -1,34 +1,34 @@
-From: "Soner Sayakci" <s.sayakci@shopware.com>
+From: "remunds" <remunds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] php80.packages.couchbase: mark as broken for php 8.0
-Date: Wed, 18 Nov 2020 12:36:44 +0000
-Message-ID: <104159.patch.2be15aa35dee@nixpkgs.nixlore.dev>
-In-Reply-To: <104159@nixpkgs.nixlore.dev>
-References: <104159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] pop-os-shell: init at 1.1.0
+Date: Wed, 18 Nov 2020 12:56:45 +0000
+Message-ID: <104160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104159/commits/2be15aa35dee70bf1e36c703d33e7d3d4e5e0625
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104160
+X-GitHub-Login: remunds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/couchbase/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/php-packages/couchbase/default.nix b/pkgs/development/php-packages/couchbase/default.nix
-index abe4b7efdea8..4ec718469197 100644
---- a/pkgs/development/php-packages/couchbase/default.nix
-+++ b/pkgs/development/php-packages/couchbase/default.nix
-@@ -14,9 +14,10 @@ buildPecl {
-   };
- 
-   configureFlags = [ "--with-couchbase" ];
-+  broken = lib.versionAtLeast php.version "8.0";
- 
-   buildInputs = with pkgs; [ libcouchbase zlib ];
--  internalDeps = [ php.extensions.json ];
-+  internalDeps = [] ++ lib.optionals (lib.versionOlder php.version "8.0") [ php.extensions.json ];
-   peclDeps = [ php.extensions.igbinary ];
- 
-   patches = [
+pop-os-shell version 1.0.0 was released 20 days ago. Now it's time to be a package :)
+This is my first pr, so please tell me, if something is wrong :)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104160
+base-commit: 2a058487cb7a50e7650f1657ee0151a19c59ec3b
