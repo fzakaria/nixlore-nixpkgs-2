@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] Update Haskell package set to Stackage Nightly (plus other fixes)
-Date: Wed, 18 Nov 2020 22:59:11 +0000
-Message-ID: <103740.c730010493@nixpkgs.nixlore.dev>
-In-Reply-To: <103740@nixpkgs.nixlore.dev>
-References: <103740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: 1.14.2 -> 1.15.0
+Date: Wed, 18 Nov 2020 23:07:04 +0000
+Message-ID: <103889.merged.1605740824@nixpkgs.nixlore.dev>
+In-Reply-To: <103889@nixpkgs.nixlore.dev>
+References: <103889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103740#issuecomment-730010493
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103889
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have fixed all neuron deps other than neuron itself. It fails with this error message: https://github.com/srid/neuron/issues/475
+Merged into master as ecd3ac0fbdb94a4cacf84e9c2ca6f1f8d670cba4.
