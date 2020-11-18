@@ -1,17 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Change all packages from "name" to "pname"+"version", remove all uses of meta.version and meta.tag
-Date: Wed, 18 Nov 2020 03:11:56 +0000
-Message-ID: <103997.c729348618@nixpkgs.nixlore.dev>
-In-Reply-To: <103997@nixpkgs.nixlore.dev>
-References: <103997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlsunset: init at 0.1.0
+Date: Wed, 18 Nov 2020 03:25:01 +0000
+Message-ID: <103606.rc525729553@nixpkgs.nixlore.dev>
+In-Reply-To: <103606.patch.ca9db0674c8a@nixpkgs.nixlore.dev>
+References: <103606@nixpkgs.nixlore.dev> <103606.patch.ca9db0674c8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103997#issuecomment-729348618
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103606#discussion_r525729553
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are we talking about something else?
+> diff --git a/pkgs/tools/wayland/wlsunset/default.nix b/pkgs/tools/wayland/wlsunset/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://git.sr.ht/~kennylevinsen/wlsunset/archive/${version}.tar.gz";
+> +    sha256 = "0g7mk14hlbwbhq6nqr84452sbgcja3hdxsqf0vws4njhfjgqiv3q";
+> +  };
+> +
+> +  nativeBuildInputs = [ meson pkg-config ninja wayland ];
+> +  buildInputs = [ wayland wayland-protocols ];
 
-"Migrating" here has the sense of a full migration. In the sense of parsing etc. the Nix language doesn't care much about it - it's just cosmetical.
+wayland shouldn't be in both.
