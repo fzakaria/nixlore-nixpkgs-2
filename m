@@ -1,82 +1,89 @@
-From: "iko-soy" <iko-soy@users.noreply.github.com>
+From: "iko" <ilyakooo0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] runLaTeX: fixed empty table of contents + refactor
-Date: Wed, 18 Nov 2020 16:37:15 +0000
-Message-ID: <104185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] runLaTeX: fixed empty table of contents + refactor.
+Date: Wed, 18 Nov 2020 16:37:16 +0000
+Message-ID: <104185.patch.5fa5eeb5564f@nixpkgs.nixlore.dev>
+In-Reply-To: <104185@nixpkgs.nixlore.dev>
+References: <104185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104185/commits/5fa5eeb5564f37b9f27d81aa09ea98e23d3e358b
 X-GitHub-Login: iko-soy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The current behavior of `nixpkgs.texFunctions.runLaTeX` does not always yield a valid document. More precisely, the builder determines whether LaTeX should be run additional times based on the files written during the previous run and whether the logs mention the need for a rerun. However, there are situations when the document needs to be rebuilt but there is no indication of it. An example of such a situation is the presence of a table of contents in the document. If the document is built once, the table of contents will be empty. LaTeX needs to be run twice to get a proper table of contents.
-
-The current versions of nixpkgs yields a document with an empty table of contents:
-```bash
-cat <<EOF > default.nix
-(import (builtins.fetchGit {
-  url = "https://github.com/NixOS/nixpkgs";
-  rev = "f2e4de720d80775eb198b252f0f31af6cbcce99e";
-}) {}).texFunctions.runLaTeX {rootFile = ./doc.tex;}
-EOF
-
-cat <<EOF > doc.tex
-\documentclass[12pt]{article}
-\begin{document}
-\tableofcontents
-\section{Hello}
-\end{document}
-EOF
-
-nix-build
-```
-[doc.pdf](https://github.com/NixOS/nixpkgs/files/5561341/doc.pdf)
-
-![Screenshot 2020-11-18 at 19 28 27](https://user-images.githubusercontent.com/6209627/99557914-3d1c4300-29d4-11eb-9d88-7c4de760c5bb.png)
-
-My branch yields a non-empty table of contents which seems to clearly be more desireable:
-```bash
-cat <<EOF > default.nix
-(import (builtins.fetchGit {
-  url = "https://github.com/ilyakooo0/nixpkgs";
-  ref = "fix-latex-empty-contents";
-}) {}).texFunctions.runLaTeX {rootFile = ./doc.tex;}
-EOF
-
-cat <<EOF > doc.tex
-\documentclass[12pt]{article}
-\begin{document}
-\tableofcontents
-\section{Hello}
-\end{document}
-EOF
-
-nix-build
-```
-[doc.pdf](https://github.com/NixOS/nixpkgs/files/5561349/doc.pdf)
-![Screenshot 2020-11-18 at 19 29 47](https://user-images.githubusercontent.com/6209627/99558092-6ccb4b00-29d4-11eb-9769-92f1627f4054.png)
-
-###### Perofmance considerations
-
-The only situation where the additional `runLaTeX` would not have been needed is when there is no table of contents and `runLaTeX` would have been run once (when bibTeX was not used). If building the document called `runLaTeX` multiple times before this PR, then the number `runLaTeX` calls will not be changed.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Building a simple LaTeX document without bibTeX with a table of contents yielded a document with an empty table of contents since LaTeX was only run once
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104185
-base-commit: 6625284c397b44bc9518a5a1567c1b5aae455c08
+ pkgs/tools/typesetting/tex/nix/run-latex.sh | 21 +++++++--------------
+ 1 file changed, 7 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/nix/run-latex.sh b/pkgs/tools/typesetting/tex/nix/run-latex.sh
+index 7a5767f9c063..bafa9ee4a45d 100644
+--- a/pkgs/tools/typesetting/tex/nix/run-latex.sh
++++ b/pkgs/tools/typesetting/tex/nix/run-latex.sh
+@@ -41,7 +41,10 @@ showError() {
+     exit 1
+ }
+ 
++pass=1
++
+ runLaTeX() {
++    echo "PASS $pass..."
+     if ! $latex $latexFlags $rootName >$tmpFile 2>&1; then showError; fi
+     runNeeded=
+     if fgrep -q \
+@@ -51,6 +54,8 @@ runLaTeX() {
+         "$tmpFile"; then
+         runNeeded=1
+     fi
++    echo
++    ((pass=pass+1))
+ }
+ 
+ echo
+@@ -61,10 +66,7 @@ if test -n "$copySources"; then
+ fi
+ 
+ 
+-echo "PASS 1..."
+ runLaTeX
+-echo
+-
+ 
+ for auxFile in $(find . -name "*.aux"); do
+     # Run bibtex to process all bibliographies.  There may be several
+@@ -89,11 +91,8 @@ for auxFile in $(find . -name "*.aux"); do
+     fi
+ done
+ 
+-
+ if test "$runNeeded"; then
+-    echo "PASS 2..."
+     runLaTeX
+-    echo
+ fi
+ 
+ 
+@@ -105,20 +104,14 @@ if test -f $rootNameBase.idx; then
+     makeindex $makeindexFlags $rootNameBase.idx
+     runNeeded=1
+     echo
+-fi    
++fi
+ 
+ 
+-if test "$runNeeded"; then
+-    echo "PASS 3..."
+-    runLaTeX
+-    echo
+-fi
++runLaTeX
+ 
+ 
+ if test "$runNeeded"; then
+-    echo "PASS 4..."
+     runLaTeX
+-    echo
+ fi
+ 
+ 
