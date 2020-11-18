@@ -1,32 +1,41 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Okina Matara" <okinan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux_testing_bcachefs: 5.8.0-2020.09.07 -> 5.9.0-2020.11.17 // bcachefs-tools: 2020-08-25 -> 2020-11-17
-Date: Wed, 18 Nov 2020 18:43:01 +0000
-Message-ID: <104197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_testing_bcachefs: 5.8.0-2020.09.07 -> 5.9.0-2020.11.20
+Date: Wed, 18 Nov 2020 18:43:02 +0000
+Message-ID: <104197.patch.f872c5fee4a9@nixpkgs.nixlore.dev>
+In-Reply-To: <104197@nixpkgs.nixlore.dev>
+References: <104197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104197/commits/f872c5fee4a9bdd7df355f584b66b5685e8ab2b5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update bcachefs
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104197
-base-commit: b83e5dbc3cd164481cb556e6a5d1c0451d8bd950
+ pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+index 81dcb5d4563b..dd9ce3e080a3 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+@@ -1,14 +1,14 @@
+ { stdenv, buildPackages, fetchFromGitHub, fetchpatch, perl, buildLinux, ... } @ args:
+ 
+ buildLinux (args // {
+-  version = "5.8.0-2020.09.07";
+-  modDirVersion = "5.8.0";
++  version = "5.9.0-2020.11.20";
++  modDirVersion = "5.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "koverstreet";
+     repo = "bcachefs";
+-    rev = "fb2821e72648f35d3cff61ac26041d634fd1dacf";
+-    sha256 = "0f9hx6fz27rm8h1lk9868v727klvyzcbw6hcgm5mypbfq1nqirdy";
++    rev = "6a505b63ed3003faf5000f19fd08bbd477d93fbc";
++    sha256 = "1rf34gzv9npafp1c3i6lymk3b0gnqp4rb0wl33pw6yrpgnsry3cc";
+   };
+ 
+   extraConfig = "BCACHEFS_FS m";
