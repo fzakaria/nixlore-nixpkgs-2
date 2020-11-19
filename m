@@ -1,32 +1,31 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] ocamlPackages.duff: use Dune 2
-Date: Thu, 19 Nov 2020 06:44:38 +0000
-Message-ID: <104245.patch.f397eb98cb59@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] ocamlPackages.tuntap: use Dune 2
+Date: Thu, 19 Nov 2020 06:44:39 +0000
+Message-ID: <104245.patch.79335e265868@nixpkgs.nixlore.dev>
 In-Reply-To: <104245@nixpkgs.nixlore.dev>
 References: <104245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104245/commits/f397eb98cb59c112258ad69fac0a9b70bd188bbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104245/commits/79335e265868000263fc5660b409da151e19dc0e
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/duff/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/ocaml-modules/tuntap/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/duff/default.nix b/pkgs/development/ocaml-modules/duff/default.nix
-index 1c6b59961ef2..8c9dad42fd7a 100644
---- a/pkgs/development/ocaml-modules/duff/default.nix
-+++ b/pkgs/development/ocaml-modules/duff/default.nix
-@@ -7,6 +7,9 @@
- buildDunePackage rec {
-   pname = "duff";
-   version = "0.2";
-+
+diff --git a/pkgs/development/ocaml-modules/tuntap/default.nix b/pkgs/development/ocaml-modules/tuntap/default.nix
+index a4536316ba41..981f05b01e38 100644
+--- a/pkgs/development/ocaml-modules/tuntap/default.nix
++++ b/pkgs/development/ocaml-modules/tuntap/default.nix
+@@ -6,6 +6,8 @@ buildDunePackage rec {
+   pname = "tuntap";
+   version = "2.0.0";
+ 
 +  useDune2 = true;
 +
+   minimumOCamlVersion = "4.04.2";
+ 
    src = fetchurl {
-     url = "https://github.com/mirage/duff/releases/download/v${version}/duff-v${version}.tbz";
-     sha256 = "0bi081w4349cqc1n9jsjh1lrcqlnv3nycmvh9fniscv8lz1c0gjq";
