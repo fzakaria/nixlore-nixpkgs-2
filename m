@@ -1,23 +1,30 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fldigi: 4.1.15 -> 4.1.16
-Date: Thu, 19 Nov 2020 06:47:49 +0000
-Message-ID: <104137.r534122503@nixpkgs.nixlore.dev>
-In-Reply-To: <104137@nixpkgs.nixlore.dev>
-References: <104137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pop-os-shell: init at 1.1.0
+Date: Thu, 19 Nov 2020 06:49:10 +0000
+Message-ID: <104160.rc526629744@nixpkgs.nixlore.dev>
+In-Reply-To: <104160.patch.b3f018e517f7@nixpkgs.nixlore.dev>
+References: <104160@nixpkgs.nixlore.dev> <104160.patch.b3f018e517f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104137#pullrequestreview-534122503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104160#discussion_r526629744
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7289,6 +7289,12 @@
+> [...]
+>      name = "rembo10";
+>    };
+> +  remunds = {
+> +    email = "raban.emunds@gmail.com";
+> +    github = "remunds";
+> +    githubId = 61607050;
+> +    name = "R. Emunds";
+> +  };
 
-LGTM
-
-Result of nixpkgs-review pr 104137 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- fldigi
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Please make this into a separate commit:
+```
+maintainers: add <name>
+```
