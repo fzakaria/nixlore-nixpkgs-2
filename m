@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reattach-to-user-namespace: 2.8 -> 2.9
-Date: Thu, 19 Nov 2020 15:01:59 +0000
-Message-ID: <104021.r534535538@nixpkgs.nixlore.dev>
-In-Reply-To: <104021@nixpkgs.nixlore.dev>
-References: <104021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] elixir_1_6: remove
+Date: Thu, 19 Nov 2020 15:26:48 +0000
+Message-ID: <103971.c730449620@nixpkgs.nixlore.dev>
+In-Reply-To: <103971@nixpkgs.nixlore.dev>
+References: <103971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104021#pullrequestreview-534535538
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103971#issuecomment-730449620
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@DianaOlympos Can we then remove it for all versions except for 1.6?
