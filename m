@@ -1,13 +1,13 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] NixOS EC2 AMI: Support IMDSv2
-Date: Thu, 19 Nov 2020 18:58:58 +0000
-Message-ID: <104193.rc527125353@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2020 18:59:53 +0000
+Message-ID: <104193.rc527125941@nixpkgs.nixlore.dev>
 In-Reply-To: <104193.rc527118041@nixpkgs.nixlore.dev>
 References: <104193@nixpkgs.nixlore.dev> <104193.rc527118041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104193#discussion_r527125353
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104193#discussion_r527125941
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sleep 1
 > +  done
 
-Ok, we talked on IRC and it is moment not minutes. I guess 30s are fine then?!
+"minutes" was a mistake on my part. I updated it to say "moments". I too hope we don't need more, it is already growing to the limits of comfort. I think once we get evidence of a working token, we're good to go, but I'm happy to be shown wrong.
