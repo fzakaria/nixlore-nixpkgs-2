@@ -1,15 +1,25 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: Mimic upstream install script
-Date: Thu, 19 Nov 2020 18:17:52 +0000
-Message-ID: <104190.merged.1605809872@nixpkgs.nixlore.dev>
-In-Reply-To: <104190@nixpkgs.nixlore.dev>
-References: <104190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: create sage team
+Date: Thu, 19 Nov 2020 18:20:33 +0000
+Message-ID: <104083.c730552935@nixpkgs.nixlore.dev>
+In-Reply-To: <104083@nixpkgs.nixlore.dev>
+References: <104083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104083#issuecomment-730552935
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e8d073cbdbce88b47c336a5095fd92598c87bfd.
+> Sorry for my late response.
+
+I'd say that was quite fast :)
+
+> I read what I merge, but I always trust other people's claim of testing, and mostly trust some people's claims of impact evaluation.
+
+Similar for me.
+
+> I am also OK as being listed in the team
+
+Alright, let's go ahead with this then!
