@@ -1,35 +1,32 @@
-From: "Matt Votava" <mvnetbiz@gmail.com>
+From: "georgewhewell" <georgewhewell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant: add allowlist_external_dirs to systemd unit ReadWritePaths
-Date: Thu, 19 Nov 2020 12:40:58 +0000
-Message-ID: <104268.patch.746efadcce6c@nixpkgs.nixlore.dev>
-In-Reply-To: <104268@nixpkgs.nixlore.dev>
-References: <104268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.pyro-ppl: fix build, unmark as broken
+Date: Thu, 19 Nov 2020 12:42:05 +0000
+Message-ID: <104269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104268/commits/746efadcce6ce729225c9a6e51f6721bc52ae340
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104269
+X-GitHub-Login: georgewhewell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/home-assistant.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+###### Motivation for this change
+pythonPackages.pyro-ppl is broken
 
-diff --git a/nixos/modules/services/misc/home-assistant.nix b/nixos/modules/services/misc/home-assistant.nix
-index 0477254e7c18..1f2e13f37325 100644
---- a/nixos/modules/services/misc/home-assistant.nix
-+++ b/nixos/modules/services/misc/home-assistant.nix
-@@ -245,7 +245,11 @@ in {
-         Group = "hass";
-         Restart = "on-failure";
-         ProtectSystem = "strict";
--        ReadWritePaths = "${cfg.configDir}";
-+        ReadWritePaths = let
-+          cfgPath = [ "config" "homeassistant" "allowlist_external_dirs" ];
-+          value = attrByPath cfgPath [] cfg;
-+          allowPaths = if isList value then value else singleton value;
-+        in [ "${cfg.configDir}" ] ++ allowPaths;
-         KillSignal = "SIGINT";
-         PrivateTmp = true;
-         RemoveIPC = true;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104269
+base-commit: 258903e725db91db53f0ed8badfad8b988ba0e05
