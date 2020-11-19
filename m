@@ -1,15 +1,15 @@
-From: "yihuang" <yihuang@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: impossible to link (ld / clang) liboping on macOS Big Sur 11 Beta
-Date: Thu, 19 Nov 2020 03:58:19 +0000
-Message-ID: <91748.c730113611@nixpkgs.nixlore.dev>
-In-Reply-To: <91748@nixpkgs.nixlore.dev>
-References: <91748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mariadb: 10.4.15 -> 10.5.8
+Date: Thu, 19 Nov 2020 04:48:27 +0000
+Message-ID: <91944.c730127077@nixpkgs.nixlore.dev>
+In-Reply-To: <91944@nixpkgs.nixlore.dev>
+References: <91944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91748#issuecomment-730113611
-X-GitHub-Login: yihuang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91944#issuecomment-730127077
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it seems works now, after updated to nixpkgs master.
+I will redo in a few days
