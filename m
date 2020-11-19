@@ -1,25 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] systemd: switch to unified cgroup hierarchy by default
-Date: Thu, 19 Nov 2020 01:58:18 +0000
-Message-ID: <104094.c730074959@nixpkgs.nixlore.dev>
-In-Reply-To: <104094@nixpkgs.nixlore.dev>
-References: <104094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.streamly: fix build
+Date: Thu, 19 Nov 2020 02:09:34 +0000
+Message-ID: <104232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104094#issuecomment-730074959
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104232
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > are you aware of any timelines on docker 20.* getting released?
-> 
-> No but I assume it could take a month.
+###### Things done
 
-Okay. So I propose we keep this PR as-is (disable unified cgroup when you enable docker), and we can remove this once docker has landed and supports it.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> > Would you be up to packaging their rc, to see how it behaves?
-> 
-> I can get it to build but for testing I miss experience.
-
-`nixosTests.docker` should probably be enough to verify basic functionality, and once that works, people could take a more closer look in that new PR :-)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104232
+base-commit: f133f71eaa99554865131511bba2d4c650b9e3ed
