@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/54] Various fixes for apple frameworks
-Date: Wed, 18 Nov 2020 21:24:41 +0000
-Message-ID: <103002.c729964830@nixpkgs.nixlore.dev>
-In-Reply-To: <103002@nixpkgs.nixlore.dev>
-References: <103002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdr-plus: init at 2020-10-29
+Date: Thu, 19 Nov 2020 06:58:10 +0000
+Message-ID: <102922.rc526632956@nixpkgs.nixlore.dev>
+In-Reply-To: <102922.rc525618474@nixpkgs.nixlore.dev>
+References: <102922@nixpkgs.nixlore.dev> <102922.rc525618474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103002#issuecomment-729964830
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102922#discussion_r526632956
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-some merge conflicts. Also, this now does 5000+ darwin rebuilds, please target staging
+> diff --git a/pkgs/applications/graphics/hdr-plus/0001-Update-to-Halide-10.0.0.patch b/pkgs/applications/graphics/hdr-plus/0001-Update-to-Halide-10.0.0.patch
+> @@ -0,0 +1,183 @@
+> [...]
+> + bin/stack_frames.cpp       |  3 +--
+> + src/halide_load_raw.h      |  1 -
+> + 5 files changed, 31 insertions(+), 24 deletions(-)
+> +
+> +diff --git a/.github/workflows/main.yml b/.github/workflows/main.yml
+> +index 7e16b27..0db6c41 100644
+> +--- a/.github/workflows/main.yml
+> ++++ b/.github/workflows/main.yml
+
+Removed it from the patch.
