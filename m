@@ -1,16 +1,27 @@
-From: "rjpcasalino" <rjpcasalino@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 B+ can't boot with latest kernel 5.7.19
-Date: Wed, 18 Nov 2020 19:07:35 +0000
-Message-ID: <97064.c729892281@nixpkgs.nixlore.dev>
-In-Reply-To: <97064@nixpkgs.nixlore.dev>
-References: <97064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca
+Date: Thu, 19 Nov 2020 14:51:51 +0000
+Message-ID: <97225.rc526947175@nixpkgs.nixlore.dev>
+In-Reply-To: <97225.patch.b9fc56839041@nixpkgs.nixlore.dev>
+References: <97225@nixpkgs.nixlore.dev> <97225.patch.b9fc56839041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97064#issuecomment-729892281
-X-GitHub-Login: rjpcasalino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97225#discussion_r526947175
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-confirming that `boot.kernelPackages = pkgs.linuxPackages_5_4` helped me work around this issue whereas the wiki still mentions: `boot.kernelPackages = pkgs.linuxPackages;`. I'm on a Pi 3. My machine would hang on 
-`Starting kernel ...`
+> diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +      };
+> +      port = lib.mkOption {
+> +        type = lib.types.int;
+> +        default = 9075;
+> +        description = "Port to listen on.";
+> +      };
+> +      passwordFile = lib.mkOption {
+> +        type = lib.types.str;
+
+`lib.types.path` is preferred for filesystem paths. https://nixos.org/manual/nixos/stable/index.html#sec-option-types-basic
