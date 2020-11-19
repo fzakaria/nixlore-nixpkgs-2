@@ -1,15 +1,18 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passExtensions.pass-genphrase: 0.2 -> 0.3
-Date: Thu, 19 Nov 2020 13:08:31 +0000
-Message-ID: <104270.c730363683@nixpkgs.nixlore.dev>
-In-Reply-To: <104270@nixpkgs.nixlore.dev>
-References: <104270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rippled: unbreak adding libnsl
+Date: Thu, 19 Nov 2020 13:09:23 +0000
+Message-ID: <104220.c730364108@nixpkgs.nixlore.dev>
+In-Reply-To: <104220@nixpkgs.nixlore.dev>
+References: <104220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104270#issuecomment-730363683
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104220#issuecomment-730364108
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+```
+    make[1]: /bin/sh: No such file or directory
+```
+Sandbox issue. hydra probably can build it.
