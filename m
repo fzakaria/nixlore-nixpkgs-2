@@ -1,22 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [20.09] firefox: 82.03 -> 83.0, firefox-esr: 78.4.1esr -> 78.5.0esr
-Date: Thu, 19 Nov 2020 17:17:26 +0000
-Message-ID: <104260.c730518111@nixpkgs.nixlore.dev>
-In-Reply-To: <104260@nixpkgs.nixlore.dev>
-References: <104260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] NixOS EC2 AMI: Support IMDSv2
+Date: Thu, 19 Nov 2020 17:19:25 +0000
+Message-ID: <104193.rc527062189@nixpkgs.nixlore.dev>
+In-Reply-To: <104193.rc527054540@nixpkgs.nixlore.dev>
+References: <104193@nixpkgs.nixlore.dev> <104193.rc527054540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104260#issuecomment-730518111
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104193#discussion_r527062189
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 06:12 19.11.20, Martin Weinelt wrote:
-> This file is missing.
-> 
-> ```
-> getting status of '/home/hexa/.cache/nixpkgs-review/pr-104260-1/nixpkgs/pkgs/development/tools/rust/cbindgen/0_15.nix': No such file or directory
-> ```
+> diff --git a/nixos/modules/virtualisation/ec2-metadata-fetcher.nix b/nixos/modules/virtualisation/ec2-metadata-fetcher.nix
+> @@ -1,23 +1,58 @@
+> [...]
+>    if ! [ -e "$metaDir/hostname" ]; then
+> -    wget ${wgetExtraOptions} -O "$metaDir/hostname" http://169.254.169.254/1.0/meta-data/hostname
+> +    wget ${wgetExtraOptions} --header "X-aws-ec2-metadata-token: $IMDS_TOKEN" -O "$metaDir/hostname" http://169.254.169.254/1.0/meta-data/hostname
+>    fi
+>  
+>    if ! [ -e "$metaDir/public-keys-0-openssh-key" ]; then
+> -    wget ${wgetExtraOptions} -O "$metaDir/public-keys-0-openssh-key" http://169.254.169.254/1.0/meta-data/public-keys/0/openssh-key
+> +    wget ${wgetExtraOptions} --header "X-aws-ec2-metadata-token: $IMDS_TOKEN" -O "$metaDir/public-keys-0-openssh-key" http://169.254.169.254/1.0/meta-data/public-keys/0/openssh-key
 
-Fixed
+Update: on the contrary, these paths  still continue to work. Researching with Amine.
