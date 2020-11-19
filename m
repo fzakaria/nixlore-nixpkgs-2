@@ -1,12 +1,12 @@
 From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/xserver: use modern video drivers
-Date: Thu, 19 Nov 2020 09:26:34 +0000
-Message-ID: <100402.rc526711406@nixpkgs.nixlore.dev>
-In-Reply-To: <100402.rc526317841@nixpkgs.nixlore.dev>
-References: <100402@nixpkgs.nixlore.dev> <100402.rc526317841@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2020 09:26:49 +0000
+Message-ID: <100402.rc526711549@nixpkgs.nixlore.dev>
+In-Reply-To: <100402.rc526318677@nixpkgs.nixlore.dev>
+References: <100402@nixpkgs.nixlore.dev> <100402.rc526318677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100402#discussion_r526711406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100402#discussion_r526711549
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,6 @@ Content-Transfer-Encoding: 8bit
 >          type = types.listOf types.str;
 > -        # !!! We'd like "nv" here, but it segfaults the X server.
 > -        default = [ "radeon" "cirrus" "vesa" "modesetting" ];
+> +        default = [ "amdgpu" "modesetting" ];
 
-Did you read the articles? Both cirrus and vesa are obsolete.
+xf86-video-amdgpu is a different DDX than modesetting so how would it be selected without it being installed?
