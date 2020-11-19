@@ -1,17 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.12.6 -> 4.13.0
-Date: Tue, 17 Nov 2020 21:09:31 +0000
-Message-ID: <99059.r532813447@nixpkgs.nixlore.dev>
-In-Reply-To: <99059@nixpkgs.nixlore.dev>
-References: <99059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rebar3: 3.12.0 -> 3.14.2
+Date: Thu, 19 Nov 2020 19:50:55 +0000
+Message-ID: <99372.c730599299@nixpkgs.nixlore.dev>
+In-Reply-To: <99372@nixpkgs.nixlore.dev>
+References: <99372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99059#pullrequestreview-532813447
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99372#issuecomment-730599299
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Version 4.13.2 is out with several bugfixes: https://www.samba.org/samba/history/samba-4.13.2.html
+Version 3.14.2 has been released
+- https://github.com/erlang/rebar3/releases/tag/3.14.2
+- https://github.com/erlang/rebar3/pull/2403
