@@ -1,22 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging] setup.sh: Support XDG_DATA_DIRS (bash completion in nix-shell)
-Date: Thu, 19 Nov 2020 22:20:25 +0000
-Message-ID: <103501.rc527242615@nixpkgs.nixlore.dev>
-In-Reply-To: <103501.rc526493658@nixpkgs.nixlore.dev>
-References: <103501@nixpkgs.nixlore.dev> <103501.rc526493658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/k3s: Update service to match upstream
+Date: Thu, 19 Nov 2020 23:23:02 +0000
+Message-ID: <103228.rc527270330@nixpkgs.nixlore.dev>
+In-Reply-To: <103228.rc523891550@nixpkgs.nixlore.dev>
+References: <103228@nixpkgs.nixlore.dev> <103228.rc523891550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103501#discussion_r527242615
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103228#discussion_r527270330
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -602,9 +606,11 @@ fi
+> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
+> @@ -78,7 +78,8 @@ in
 >  
->  PATH="${_PATH-}${_PATH:+${PATH:+:}}$PATH"
->  HOST_PATH="${_HOST_PATH-}${_HOST_PATH:+${HOST_PATH:+:}}$HOST_PATH"
-> +export XDG_DATA_DIRS="${_XDG_DATA_DIRS-}${_XDG_DATA_DIRS:+${XDG_DATA_DIRS:+:}}${XDG_DATA_DIRS-}"
+>      systemd.services.k3s = {
+>        description = "k3s service";
+> -      after = mkIf cfg.docker [ "docker.service" ];
+> +      after = [ "network-online.service" "firewall.service" ] ++ (if cfg.docker then [ "docker.service" ] else []);
 
-Oh, so being set in the build environment, but during fixup it shouldn't be?
+Right I had seen that before but forgot, thanks!
