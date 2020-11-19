@@ -1,111 +1,34 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_13/13]_ocamlPackages.cstruct:_4.0.0_=E2=86=92_5.0.0?=
-Date: Thu, 19 Nov 2020 06:44:50 +0000
-Message-ID: <104245.patch.30ceb31dc956@nixpkgs.nixlore.dev>
-In-Reply-To: <104245@nixpkgs.nixlore.dev>
-References: <104245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tubeup: unbreak
+Date: Thu, 19 Nov 2020 06:45:50 +0000
+Message-ID: <104222.rc526628492@nixpkgs.nixlore.dev>
+In-Reply-To: <104222.patch.6bc595771445@nixpkgs.nixlore.dev>
+References: <104222@nixpkgs.nixlore.dev> <104222.patch.6bc595771445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104245/commits/30ceb31dc956dddaf6907d13cc4f7a712e1a069e
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104222#discussion_r526628492
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/cstruct/default.nix | 12 +++++++++---
- pkgs/development/ocaml-modules/cstruct/lwt.nix     |  2 +-
- pkgs/development/ocaml-modules/cstruct/ppx.nix     |  6 +++---
- pkgs/development/ocaml-modules/cstruct/sexp.nix    |  2 +-
- pkgs/development/ocaml-modules/cstruct/unix.nix    |  2 +-
- 5 files changed, 15 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/development/python-modules/youtube-dlc/default.nix b/pkgs/development/python-modules/youtube-dlc/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  version = "2020.11.11.post3";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "WqoKpfvVPZrN+pW6s8JoApJusn5CXyPcg9VcsY8R0FM=";
+> +  };
+> +
+> +  outputs = [ "out" "dev" ];
 
-diff --git a/pkgs/development/ocaml-modules/cstruct/default.nix b/pkgs/development/ocaml-modules/cstruct/default.nix
-index 01a32fc09a20..acd5d83e4f1e 100644
---- a/pkgs/development/ocaml-modules/cstruct/default.nix
-+++ b/pkgs/development/ocaml-modules/cstruct/default.nix
-@@ -1,14 +1,20 @@
--{ lib, fetchurl, buildDunePackage }:
-+{ lib, fetchurl, buildDunePackage, bigarray-compat }:
- 
- buildDunePackage rec {
-   pname = "cstruct";
--  version = "4.0.0";
-+  version = "5.0.0";
-+
-+  useDune2 = true;
-+
-+  minimumOCamlVersion = "4.03";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/ocaml-cstruct/releases/download/v${version}/cstruct-v${version}.tbz";
--    sha256 = "1q4fsc2m6d96yf42g3wb3gcnhpnxw800df5mh3yr25pprj8y4m1a";
-+    sha256 = "1z403q2nkgz5x07j0ypy6q0mk2yxgqbp1jlqkngbajna7124x2pb";
-   };
- 
-+  propagatedBuildInputs = [ bigarray-compat ];
-+
-   meta = {
-     description = "Access C-like structures directly from OCaml";
-     license = lib.licenses.isc;
-diff --git a/pkgs/development/ocaml-modules/cstruct/lwt.nix b/pkgs/development/ocaml-modules/cstruct/lwt.nix
-index 5a10d7cae48d..f340bfcda25e 100644
---- a/pkgs/development/ocaml-modules/cstruct/lwt.nix
-+++ b/pkgs/development/ocaml-modules/cstruct/lwt.nix
-@@ -6,7 +6,7 @@ else
- 
- buildDunePackage {
- 	pname = "cstruct-lwt";
--	inherit (cstruct) version src meta;
-+	inherit (cstruct) version src useDune2 meta;
- 
-   minimumOCamlVersion = "4.02";
- 
-diff --git a/pkgs/development/ocaml-modules/cstruct/ppx.nix b/pkgs/development/ocaml-modules/cstruct/ppx.nix
-index 22fe4ac47cf3..feb8feac6b68 100644
---- a/pkgs/development/ocaml-modules/cstruct/ppx.nix
-+++ b/pkgs/development/ocaml-modules/cstruct/ppx.nix
-@@ -1,4 +1,4 @@
--{ lib, buildDunePackage, cstruct, sexplib, ppx_tools_versioned }:
-+{ lib, buildDunePackage, cstruct, sexplib, ppx_tools_versioned, ppxlib }:
- 
- if !lib.versionAtLeast (cstruct.version or "1") "3"
- then cstruct
-@@ -6,9 +6,9 @@ else
- 
- buildDunePackage {
- 	pname = "ppx_cstruct";
--	inherit (cstruct) version src meta;
-+	inherit (cstruct) version src useDune2 meta;
- 
- 	minimumOCamlVersion = "4.03";
- 
--	propagatedBuildInputs = [ cstruct ppx_tools_versioned sexplib ];
-+	propagatedBuildInputs = [ cstruct ppx_tools_versioned ppxlib sexplib ];
- }
-diff --git a/pkgs/development/ocaml-modules/cstruct/sexp.nix b/pkgs/development/ocaml-modules/cstruct/sexp.nix
-index d0df442013ff..04bb10d6f75e 100644
---- a/pkgs/development/ocaml-modules/cstruct/sexp.nix
-+++ b/pkgs/development/ocaml-modules/cstruct/sexp.nix
-@@ -6,7 +6,7 @@ else
- 
- buildDunePackage rec {
- 	pname = "cstruct-sexp";
--	inherit (cstruct) version src meta;
-+	inherit (cstruct) version src useDune2 meta;
- 
- 	doCheck = lib.versionAtLeast ocaml.version "4.03";
- 	checkInputs = lib.optional doCheck alcotest;
-diff --git a/pkgs/development/ocaml-modules/cstruct/unix.nix b/pkgs/development/ocaml-modules/cstruct/unix.nix
-index 7cb5d6658696..b7e0df0185c1 100644
---- a/pkgs/development/ocaml-modules/cstruct/unix.nix
-+++ b/pkgs/development/ocaml-modules/cstruct/unix.nix
-@@ -6,7 +6,7 @@ else
- 
- buildDunePackage {
- 	pname = "cstruct-unix";
--	inherit (cstruct) version src meta;
-+	inherit (cstruct) version src useDune2 meta;
- 
- 	minimumOCamlVersion = "4.06";
- 
+```suggestion
+```
+
+common for python packages to use this to pass runtime packages
+```
+cat ./result-dev/nix-support/propagated-build-inputs
+/nix/store/18656kvqazm74bj7k3mdkwmdlqfyf581-python3-3.8.6  /nix/store/wwsf5czpcmxbqzqv5p623cc40jdn6cg0-python3.8-youtube_dlc-2020.11.11.post3
+```
