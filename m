@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2020.11.12 -> 2020.11.19
-Date: Thu, 19 Nov 2020 10:13:17 +0000
-Message-ID: <104214.c730270284@nixpkgs.nixlore.dev>
-In-Reply-To: <104214@nixpkgs.nixlore.dev>
-References: <104214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: Mimic upstream install script
+Date: Thu, 19 Nov 2020 10:13:45 +0000
+Message-ID: <104190.rc526742867@nixpkgs.nixlore.dev>
+In-Reply-To: <104190.rc526671666@nixpkgs.nixlore.dev>
+References: <104190@nixpkgs.nixlore.dev> <104190.rc526671666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104214#issuecomment-730270284
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104190#discussion_r526742867
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Ported to stable as ae7f176f4f96e5058ab50d738ab69cad73a07c4f.
+> diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
+> @@ -14,22 +14,30 @@ stdenv.mkDerivation rec {
+> [...]
+> -      cp clojure-tools-${version}.jar $out/libexec
+> -      cp example-deps.edn $out
+> -      cp deps.edn $out
+> -      cp exec.jar $out
+> +      clojure_lib_dir=$out
+> +      bin_dir=$out/bin
+>  
+> +
+
+Yep, probably better only one empty line
