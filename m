@@ -1,27 +1,35 @@
-From: "georgewhewell" <georgewhewell@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pyro-ppl: fix build, unmark as broken
-Date: Thu, 19 Nov 2020 18:39:22 +0000
-Message-ID: <104269.rc527113432@nixpkgs.nixlore.dev>
-In-Reply-To: <104269.rc527087749@nixpkgs.nixlore.dev>
-References: <104269@nixpkgs.nixlore.dev> <104269.rc527087749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conftest: return to less ldflags
+Date: Thu, 19 Nov 2020 18:39:47 +0000
+Message-ID: <104293.c730562956@nixpkgs.nixlore.dev>
+In-Reply-To: <104293@nixpkgs.nixlore.dev>
+References: <104293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104269#discussion_r527113432
-X-GitHub-Login: georgewhewell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104293#issuecomment-730562956
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyro-api/default.nix b/pkgs/development/python-modules/pyro-api/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +    python -c 'import pyroapi'
-> +  '';
-> +
-> +  meta = {
-> +    description = "Generic API for dispatch to Pyro backends.";
-> +    homepage = "http://pyro.ai";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ georgewhewell ];
+`-s` is an ld flag to strip but the patch phase (or maybe a different phase) does that anyway. `-w` is a flag I've seen a lot but I wasn't super knowledgable about.
+Apparently the ldflag `-s` can strip a bit more thoroughly than `strip` so I guess it could be left in. `-w` apparently removes "DWARF generation" which would save a small amount too.
 
-added
+I'm mainly removing them because I was asked to document them but if they're not worth having may as well drop them
+
+I guess they could stay in...
+I'll try compare the two sizes with and without
+
+---
+Edit:
+
+with `-s -w`: `29.4 MB`
+without: `34.7 MB`
+
+I guess `5.3 MB` or a `15.3%` size reduction is nothing to stick your nose up at.
+
+Extra testing:
+with just `-s`: `29.4 MB`
+just `-w`: `34.7 MB`
+
+Seems like `-s` is the one doing the heavy lifting
