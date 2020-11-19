@@ -1,33 +1,33 @@
 From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] s6-linux-utils: 2.5.1.2 -> 2.5.1.3
-Date: Thu, 19 Nov 2020 08:34:42 +0000
-Message-ID: <104256.patch.e2f6816131b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] s6-portable-utils: 2.2.2.2 -> 2.2.3.0
+Date: Thu, 19 Nov 2020 08:34:43 +0000
+Message-ID: <104256.patch.673809605eb0@nixpkgs.nixlore.dev>
 In-Reply-To: <104256@nixpkgs.nixlore.dev>
 References: <104256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104256/commits/e2f6816131b51e1f00a7135c65c403edb3875581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104256/commits/673809605eb01099da96dde95d26ac28524a0769
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/s6-linux-utils/default.nix | 4 ++--
+ pkgs/tools/misc/s6-portable-utils/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/s6-linux-utils/default.nix b/pkgs/os-specific/linux/s6-linux-utils/default.nix
-index 74bf913df982..5c4fc7622453 100644
---- a/pkgs/os-specific/linux/s6-linux-utils/default.nix
-+++ b/pkgs/os-specific/linux/s6-linux-utils/default.nix
-@@ -4,8 +4,8 @@ with skawarePackages;
+diff --git a/pkgs/tools/misc/s6-portable-utils/default.nix b/pkgs/tools/misc/s6-portable-utils/default.nix
+index bc32489c588e..fee6ae14bbde 100644
+--- a/pkgs/tools/misc/s6-portable-utils/default.nix
++++ b/pkgs/tools/misc/s6-portable-utils/default.nix
+@@ -7,8 +7,8 @@ let
  
- buildPackage {
-   pname = "s6-linux-utils";
--  version = "2.5.1.2";
--  sha256 = "0w4jms9qyb5kx9zcyd3gzri60rrii2rbmh08s59ckg4awy27py86";
-+  version = "2.5.1.3";
-+  sha256 = "0wbv02zxaami88xbj2zg63kspz05bbplswg0c6ncb5g9khf52wa4";
+ in buildPackage {
+   pname = pname;
+-  version = "2.2.2.2";
+-  sha256 = "1k3la37q46n93vjwk9wm9ym4w87z6lqzv43f03qd0vqj9k94mpv3";
++  version = "2.2.3.0";
++  sha256 = "063zwifigg2b3wsixdcz4h9yvr6fkqssvx0iyfsprjfmm1yapfi9";
  
-   description = "A set of minimalistic Linux-specific system utilities";
-   platforms = stdenv.lib.platforms.linux;
+   description = "A set of tiny general Unix utilities optimized for simplicity and small size";
+ 
