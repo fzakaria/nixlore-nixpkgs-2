@@ -1,25 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python: Splice packages to better support cross
-Date: Thu, 19 Nov 2020 16:22:42 +0000
-Message-ID: <104201.c730485240@nixpkgs.nixlore.dev>
-In-Reply-To: <104201@nixpkgs.nixlore.dev>
-References: <104201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/lib/make-disk-image.nix: support content mode and ownership
+Date: Thu, 19 Nov 2020 16:22:50 +0000
+Message-ID: <104292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104201#issuecomment-730485240
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104292
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you mean what bigger changes might we do in addition, like making pythonXY and pythonXYPackages separately rather than having the latter just be an alias of pythonXY,pkgs, just as haskell.compiler.* and haskell.packages.* are built separately?
 
-Yes. The whole overriding is often considered confusing (it is) and different across package sets. If we're making changes that are (potentially) backwards-compatible, we should try to implement what we really want.
+###### Motivation for this change
 
-> Graal the JVM thing? Shouldn't we do that in a separate PR?
+Annoyance 1 in #23052
 
-It uses the same `passthru` function. See `pkgs/interpreters/python/default.nix`.
+###### Things done
 
-> But I think rather land this and then try a few other makeScope invocations and then decide what to abstract. 
+* [x] Tested by building a custom image with additional contents
 
-Okay. See also for Qt https://github.com/NixOS/nixpkgs/pull/102168.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104292
+base-commit: a333985d59dd190f7b3dd96c862962fc8a09c5fd
