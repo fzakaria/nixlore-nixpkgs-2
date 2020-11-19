@@ -1,15 +1,33 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hakyll: unbreak
-Date: Thu, 19 Nov 2020 16:38:17 +0000
-Message-ID: <104273.c730494576@nixpkgs.nixlore.dev>
-In-Reply-To: <104273@nixpkgs.nixlore.dev>
-References: <104273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openxray: replace fix with proper patch
+Date: Thu, 19 Nov 2020 16:39:50 +0000
+Message-ID: <104294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104273#issuecomment-730494576
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104294
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maralorn that wouldn't have worked in this case, since the commit includes changes to files that aren't in the released package. Thanks for letting me know though!
+###### Motivation for this change
+
+сс @Ma27 #95089
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104294
+base-commit: 82cf3b9317af9ef14961f082d624fb94b0226d74
