@@ -1,34 +1,46 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.zigpy-zigate: 0.6.2 -> 0.7.2
-Date: Thu, 19 Nov 2020 14:17:20 +0000
-Message-ID: <104280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.zigpy-zigate: 0.6.2 -> 0.7.2
+Date: Thu, 19 Nov 2020 14:17:21 +0000
+Message-ID: <104280.patch.a296b76d025f@nixpkgs.nixlore.dev>
+In-Reply-To: <104280@nixpkgs.nixlore.dev>
+References: <104280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104280/commits/a296b76d025fcd23eb4a133f439b4440f1234888
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 The src hash update was missing in d480d9336d56385a3c6cd5cda74c4473469b3dd3.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104280
-base-commit: 6f4bd3959f1a78219134f405ee3b429af655a8ff
+ pkgs/development/python-modules/zigpy-zigate/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/zigpy-zigate/default.nix b/pkgs/development/python-modules/zigpy-zigate/default.nix
+index b1f881fd2aa3..e07451c26334 100644
+--- a/pkgs/development/python-modules/zigpy-zigate/default.nix
++++ b/pkgs/development/python-modules/zigpy-zigate/default.nix
+@@ -4,6 +4,7 @@
+ , fetchFromGitHub
+ , pyserial
+ , pyserial-asyncio
++, pyusb
+ , pytest-asyncio
+ , pytestCheckHook
+ , pythonOlder
+@@ -21,12 +22,13 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zigpy-zigate";
+     rev = "v${version}";
+-    sha256 = "EV6DV+BytUcPMtzYVKDnq/Uv2efg3stjL5uVlL62II4=";
++    sha256 = "0ycrsmp3n3awiyj0gbq6xnaa2s9mpc5l7mlmfc00rfnx7rr2z4ha";
+   };
+ 
+   buildInputs = [
+     pyserial
+     pyserial-asyncio
++    pyusb
+     zigpy
+   ];
+ 
