@@ -1,30 +1,31 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pythonPackages.dulwich: Tests segfault on master
-Date: Thu, 19 Nov 2020 13:48:48 +0000
-Message-ID: <104275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lambda-delta: init at 0.98.3
+Date: Thu, 19 Nov 2020 13:50:47 +0000
+Message-ID: <104276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104275
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104276
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+I don't know how to use the software, but it builds.
 
-From https://hydra.nixos.org/build/130281889:
+###### Things done
 
-```
-test_three_way_merge_lca (dulwich.tests.test_graph.FindMergeBaseTests) ... ok
-test_finder (dulwich.tests.test_greenthreads.TestGreenThreadsMissingObjectFinder) ... /nix/store/bpjmywpnw8bvwlbmzbg6gyvj2a2k1b3l-setuptools-check-hook/nix-support/setup-hook: line 4:   297 Segmentation fault      (core dumped) /nix/store/18656kvqazm74bj7k3mdkwmdlqfyf581-python3-3.8.6/bin/python3.8 nix_run_setup test
-builder for '/nix/store/yhzwwhbcfw8vrm1cnqgsfa3xv1hh0s4p-python3.8-dulwich-0.20.11.drv' failed with exit code 139
-```
-
-This currently breaks at least mercurial and haskell-language-server.
-
-**Notify maintainers**
-
-@k0ral @FRidh @jonringer
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/104275
+GitHub: https://github.com/NixOS/nixpkgs/pull/104276
+base-commit: ac963ef717ecdf383d70e8001ea928aa18d20e1c
