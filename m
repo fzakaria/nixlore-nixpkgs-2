@@ -1,19 +1,22 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aerc: 0.4.0 -> 0.5.2
-Date: Thu, 19 Nov 2020 23:28:04 +0000
-Message-ID: <103472.c730701605@nixpkgs.nixlore.dev>
-In-Reply-To: <103472@nixpkgs.nixlore.dev>
-References: <103472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging] setup.sh: Support XDG_DATA_DIRS (bash completion in nix-shell)
+Date: Thu, 19 Nov 2020 23:59:32 +0000
+Message-ID: <103501.rc527283131@nixpkgs.nixlore.dev>
+In-Reply-To: <103501.rc526493658@nixpkgs.nixlore.dev>
+References: <103501@nixpkgs.nixlore.dev> <103501.rc526493658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103472#issuecomment-730701605
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103501#discussion_r527283131
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With commit 42469047d73f5cb631d6a22a676d1e95ff73654c and an empty config directory I'm still getting:
-```
-$ aerc
-Failed to load config: Unable to load default styleset: Can't find styleset "default" in any of [@SHAREDIR@/stylesets/]
-```
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -602,9 +606,11 @@ fi
+>  
+>  PATH="${_PATH-}${_PATH:+${PATH:+:}}$PATH"
+>  HOST_PATH="${_HOST_PATH-}${_HOST_PATH:+${HOST_PATH:+:}}$HOST_PATH"
+> +export XDG_DATA_DIRS="${_XDG_DATA_DIRS-}${_XDG_DATA_DIRS:+${XDG_DATA_DIRS:+:}}${XDG_DATA_DIRS-}"
+
+Well it's still set during `fixupPhase` but it doesn't affect the wrapper writing functions. Although, it can affect call sites if they are like `wrapProgram --set XDG_DATA_DIRS $XDG_DATA_DIRS`, so expanding `$XDG_DATA_DIRS` before invoking `wrapProgram`, but I don't think we have that?
