@@ -1,33 +1,69 @@
-From: "meatcar" <meatcar@users.noreply.github.com>
+From: "Denys Pavlov" <me@denys.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.sqlite-utils: depend on sqlite-fts4
-Date: Thu, 19 Nov 2020 08:16:53 +0000
-Message-ID: <104253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.sqlite-fts4: init at 1.0.1
+Date: Thu, 19 Nov 2020 08:16:54 +0000
+Message-ID: <104253.patch.d6d2281f358d@nixpkgs.nixlore.dev>
+In-Reply-To: <104253@nixpkgs.nixlore.dev>
+References: <104253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104253/commits/d6d2281f358d2f2e87e6312c12a81a0da342563c
 X-GitHub-Login: meatcar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding `sqlite-fts4` as a dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104253
-base-commit: 046f8835dcb9082beb75bb471c28c832e1b067b6
+ .../python-modules/sqlite-fts4/default.nix    | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sqlite-fts4/default.nix
+
+diff --git a/pkgs/development/python-modules/sqlite-fts4/default.nix b/pkgs/development/python-modules/sqlite-fts4/default.nix
+new file mode 100644
+index 000000000000..4342eb6e206a
+--- /dev/null
++++ b/pkgs/development/python-modules/sqlite-fts4/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, isPy3k
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "sqlite-fts4";
++  version = "1.0.1";
++  disabled = !isPy3k;
++
++  src = fetchFromGitHub {
++    owner = "simonw";
++    repo = pname;
++    rev = version;
++    sha256 = "15r1mijk306fpm61viry5wjhqyxlbqqdk4nfcd901qarx7vqypgy";
++  };
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "Custom Python functions for working with SQLite FTS4";
++    homepage = "https://github.com/simonw/sqlite-fts4";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ meatcar ];
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index eeed74d4cad5..135968ed7456 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7030,6 +7030,7 @@ in {
+ 
+   sqlitedict = callPackage ../development/python-modules/sqlitedict { };
+ 
++  sqlite-fts4 = callPackage ../development/python-modules/sqlite-fts4 { };
+   sqlite-utils = callPackage ../development/python-modules/sqlite-utils { };
+ 
+   sqlmap = callPackage ../development/python-modules/sqlmap { };
