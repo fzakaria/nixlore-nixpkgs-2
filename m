@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php73Extensions.blackfire: 1.43.0 -> 1.44.0
-Date: Thu, 19 Nov 2020 15:41:30 +0000
-Message-ID: <104286.patch.5761927e8a53@nixpkgs.nixlore.dev>
-In-Reply-To: <104286@nixpkgs.nixlore.dev>
-References: <104286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python: Splice packages to better support cross
+Date: Thu, 19 Nov 2020 15:45:48 +0000
+Message-ID: <104201.c730462087@nixpkgs.nixlore.dev>
+In-Reply-To: <104201@nixpkgs.nixlore.dev>
+References: <104201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104286/commits/5761927e8a536feae51431f3c899feaf0ae2ae59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104201#issuecomment-730462087
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/blackfire/php-probe.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@FRidh 
 
-diff --git a/pkgs/development/tools/misc/blackfire/php-probe.nix b/pkgs/development/tools/misc/blackfire/php-probe.nix
-index a14f5b0edb6b..8a02f6157304 100644
---- a/pkgs/development/tools/misc/blackfire/php-probe.nix
-+++ b/pkgs/development/tools/misc/blackfire/php-probe.nix
-@@ -17,11 +17,11 @@ let
-   }.${lib.versions.majorMinor php.version} or (throw "Unsupported PHP version.");
- in stdenv.mkDerivation rec {
-   pname = "php-blackfire";
--  version = "1.43.0";
-+  version = "1.44.0";
- 
-   src = fetchurl {
-     url = "https://packages.blackfire.io/debian/pool/any/main/b/blackfire-php/blackfire-php_${version}_amd64.deb";
--    sha256 = "1038qbpqkamd51ip25z6fbbz69faggahhdw75lnsd8prrwjcpli7";
-+    sha256 = "15y1244bbs07i7rg6cy8kynp1may4mbkmmwbxgq8q5zma3ldc8ci";
-   };
- 
-   nativeBuildInputs = [
+> If we don't have the current legacy, how would the interpreter + package set could look then. Like Haskell? E.g., create the package set directly, instead of via the interpreter.
+
+Do you mean what bigger changes might we do in addition, like making `pythonXY` and `pythonXYPackages` separately rather than having the latter just be an alias of `pythonXY,pkgs`, just as `haskell.compiler.*` and `haskell.packages.*` are built separately?
+
+>  Would that solve any issues? It should make overriding easier I think, because you no longer need to bother with self.
+
+I'm not sure what you mean. I do think the `.override { overrides = ... }` thing is not as easy to use as the overriding the makeScopes alone allow, so perhaps we could get rid of that `callPackage` and change the docs accordingly. But I didn't want to get into these breaking changes on my own.
+
+> The same fix as for PyPy should be done for Graal.
+
+Graal the JVM thing? Shouldn't we do that in a separate PR?
+
+> In other places of Nixpkgs this will also need to be done eventually. Maybe its better having a single attribute that consists of the 6 `pkgs{theirHost}{theirTarget}` sets? That could be constructed already in `stage.nix`.
+
+Yes that sounds reasonable. But I think rather land this and then try a few other `makeScope` invocations and *then* decide what to abstract. Haskell, python, and xorg (the three examples today) are more different than I'd like, so I'd like to firmly establish the pattern first.
