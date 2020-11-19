@@ -1,29 +1,35 @@
-From: "xvuko" <xvuko@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `crrcsim` doesn't start
-Date: Thu, 19 Nov 2020 14:30:40 +0000
-Message-ID: <104066.c730412709@nixpkgs.nixlore.dev>
-In-Reply-To: <104066@nixpkgs.nixlore.dev>
-References: <104066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libosip: 5.1.2 -> 5.2.0
+Date: Thu, 19 Nov 2020 14:37:08 +0000
+Message-ID: <104258.r534508613@nixpkgs.nixlore.dev>
+In-Reply-To: <104258@nixpkgs.nixlore.dev>
+References: <104258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104066#issuecomment-730412709
-X-GitHub-Login: xvuko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104258#pullrequestreview-534508613
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-crrcsim is saving full path in user configuration file:
-```
-<location name="/nix/store/krj2agnnwsrzryf4k261ff2b7mxp1p3a-crrcsim-0.9.13/share/crrcsim/scenery/davis-orig.xml" />
-```
-Steps to reproduce:
-1. open crrcsim
-2. change location to other than default
-3. save settings
-4. close crrcsim
-5. run nix-store --delete on crcsim store path
-6. run crrcsim binary from different build (store path)
+Result of `nixpkgs-review pr 104258` [1](https://github.com/Mic92/nixpkgs-review)
 
-This can be "fixed" by deleting / modifying config in: $home/.crrcsim/crrcsim.xml
+  1 package marked as broken and skipped:
 
-Handling of missing files needs to be fixed in upstream.
+- sipwitch
+
+  5 packages built:
+
+- libexosip
+- liblinphone
+- libosip
+- linphone
+- siproxd
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.155-1.pvops.qubes.x86_64, Fedora, 32 (Thirty Two)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20201118_79aa7d9`
+ - channels(user): `"nixpkgs-21.03pre252431.4f3475b113c"`
+ - nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`
