@@ -1,17 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jshholland" <jshholland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [staging] setup.sh: Support XDG_DATA_DIRS (bash completion in nix-shell)
-Date: Thu, 19 Nov 2020 16:07:51 +0000
-Message-ID: <103501.c730476187@nixpkgs.nixlore.dev>
-In-Reply-To: <103501@nixpkgs.nixlore.dev>
-References: <103501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerc: 0.4.0 -> 0.5.2
+Date: Thu, 19 Nov 2020 17:41:09 +0000
+Message-ID: <103472.rc527076692@nixpkgs.nixlore.dev>
+In-Reply-To: <103472.rc523771254@nixpkgs.nixlore.dev>
+References: <103472@nixpkgs.nixlore.dev> <103472.rc523771254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103501#issuecomment-730476187
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103472#discussion_r527076692
+X-GitHub-Login: jshholland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer Yeah, we've never found a sane way to flip the `strictDeps` switch without breaking the world. This PR to me says "fine, but *new* functionality should be strictDeps-style". I think this is a rather clever way to "nudge not shove" the ecosystem in the right direction --- nothing will be broken, per se, but the incentive to switch will compound over time.
+> diff --git a/pkgs/applications/networking/mailreaders/aerc/runtime-sharedir.patch b/pkgs/applications/networking/mailreaders/aerc/runtime-sharedir.patch
+> @@ -26,31 +26,32 @@ index d1c755d..1185a96 100644
+> [...]
+>  +++ b/config/config.go
+> -@@ -355,6 +355,11 @@ func LoadConfigFromFile(root *string, sharedir string) (*AercConfig, error) {
+> +@@ -467,6 +467,11 @@ func LoadConfigFromFile(root *string, sharedir string) (*AercConfig, error) {
+>   			return nil, err
+>   		}
+>   	}
+>  +	if sec, err := file.GetSection("templates"); err == nil {
+> -+		if key, err := sec.GetKey("template-dirs"); err == nil {
 
-I like it a lot!
+No reason - I think I must have had my editor misconfigured when I was remaking the patch.
