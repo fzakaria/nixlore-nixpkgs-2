@@ -1,22 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python: Splice packages to better support cross
-Date: Thu, 19 Nov 2020 09:52:35 +0000
-Message-ID: <104201.rc526729189@nixpkgs.nixlore.dev>
-In-Reply-To: <104201.patch.b57c5d44569e@nixpkgs.nixlore.dev>
-References: <104201@nixpkgs.nixlore.dev> <104201.patch.b57c5d44569e@nixpkgs.nixlore.dev>
+Subject: Re: systemd unit doesn't report IP traffic
+Date: Thu, 19 Nov 2020 09:57:51 +0000
+Message-ID: <104070.c730260622@nixpkgs.nixlore.dev>
+In-Reply-To: <104070@nixpkgs.nixlore.dev>
+References: <104070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104201#discussion_r526729189
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104070#issuecomment-730260622
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-> @@ -19,6 +19,10 @@
->  # For the Python package set
->  , packageOverrides ? (self: super: {})
->  , buildPackages
-> +, pkgsBuildBuild
+> Just for completeness sake. I assume you did set `IPAccounting=yes` on the respective unit or set `DefaultIPAccounting=yes` in `systemd.conf`?
 
-In other places of Nixpkgs this will also need to be done eventually. Maybe its better having a single attribute that consists of the 6 `pkgs{theirHost}{theirTarget}` sets? That could be constructed already in `stage.nix`.
+No I did not but @flokli assured me it should be the default on our systems.
