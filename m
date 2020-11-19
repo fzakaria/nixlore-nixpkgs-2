@@ -1,39 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.batchspawner: 1.0.0 -> 1.0.1
-Date: Thu, 19 Nov 2020 23:50:37 +0000
-Message-ID: <104328.patch.6a8a6eae8bc6@nixpkgs.nixlore.dev>
-In-Reply-To: <104328@nixpkgs.nixlore.dev>
-References: <104328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] c-ares: 1.15.0 -> 1.17.1
+Date: Thu, 19 Nov 2020 23:51:18 +0000
+Message-ID: <104329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104328/commits/6a8a6eae8bc66a02736cf7882030ae99f291aa79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104329
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/batchspawner/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/batchspawner/default.nix b/pkgs/development/python-modules/batchspawner/default.nix
-index 29109a2e0914..2acfa5ecd171 100644
---- a/pkgs/development/python-modules/batchspawner/default.nix
-+++ b/pkgs/development/python-modules/batchspawner/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "batchspawner";
--  version = "1.0.0";
-+  version = "1.0.1";
-   disabled = isPy27;
- 
-   src = fetchFromGitHub {
-     owner = "jupyterhub";
-     repo = "batchspawner";
-     rev = "v${version}";
--    sha256 = "0yn312sjfjpjjfciagbczfmqprk2fj4lbb3vsbzj17p948acq5w2";
-+    sha256 = "0vqf3qc2yp52441s6xwgixgl37976qqgpd9sshbgh924j314v1yv";
-   };
- 
-   propagatedBuildInputs = [
+Fixes:
+  - CVE-2020-14354 (in 1.16.1)
+  - CVE-2020-8277 (in 1.17.1) https://github.com/c-ares/c-ares/issues/371
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+```
+❯ nix-build -A c-ares
+/nix/store/s0gcc9zqnyyd0c8h32qr0g68f4crcvy2-c-ares-1.17.1
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104329
+base-commit: f8716c6d5a50dd1afb488ed935f7f9ff6605a61d
