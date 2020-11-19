@@ -1,79 +1,136 @@
-From: "supersven" <supersven@users.noreply.github.com>
+From: "timstott" <timstott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MIPS cross GCC fails to build
-Date: Thu, 19 Nov 2020 09:06:02 +0000
-Message-ID: <103959.c730232050@nixpkgs.nixlore.dev>
-In-Reply-To: <103959@nixpkgs.nixlore.dev>
-References: <103959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] terraform-providers: build automated providers with Go module
+Date: Thu, 19 Nov 2020 09:19:49 +0000
+Message-ID: <103822.c730240046@nixpkgs.nixlore.dev>
+In-Reply-To: <103822@nixpkgs.nixlore.dev>
+References: <103822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103959#issuecomment-730232050
-X-GitHub-Login: supersven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103822#issuecomment-730240046
+X-GitHub-Login: timstott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even though I've updated the `binutils` version to `version = "2.35.1";` the wrapper still contains a `2.31.1` version. 🤔 
+:heavy_check_mark: Successful provider initialization with
+- terraform_0_11
+- terraform_0_12
+- terraform_0_13
 
-`config.log`:
 
-```
-configure:3513: $? = 0
-configure:3502: /build/build/./gcc/xgcc -B/build/build/./gcc/     -v >&5
-Reading specs from /build/build/./gcc/specs
-COLLECT_GCC=/build/build/./gcc/xgcc
-COLLECT_LTO_WRAPPER=/build/build/./gcc/lto-wrapper
-Target: mipsel-linux-gnueabihf
-Configured with: 
-Thread model: single
-gcc version 9.3.0 (GCC) 
-configure:3513: $? = 0
-configure:3502: /build/build/./gcc/xgcc -B/build/build/./gcc/     -V >&5
-xgcc: error: unrecognized command line option '-V'
-xgcc: fatal error: no input files
-compilation terminated.
-configure:3513: $? = 1
-configure:3502: /build/build/./gcc/xgcc -B/build/build/./gcc/     -qversion >&5
-xgcc: error: unrecognized command line option '-qversion'; did you mean '--version'?
-xgcc: fatal error: no input files
-compilation terminated.
-configure:3513: $? = 1
-configure:3529: /build/build/./gcc/xgcc -B/build/build/./gcc/     -o conftest    conftest.c  >&5
-/nix/store/bh59g1xryhkpzycl89c2kihgwnp2xql4-mipsel-linux-gnueabihf-binutils-wrapper-2.35.1/bin/mipsel-linux-gnueabihf-as: unrecognized option '-mloongson-mmi'
-configure:3532: $? = 1
-configure:3745: checking for suffix of object files
-configure:3767: /build/build/./gcc/xgcc -B/build/build/./gcc/     -c   conftest.c >&5
-/nix/store/bh59g1xryhkpzycl89c2kihgwnp2xql4-mipsel-linux-gnueabihf-binutils-wrapper-2.35.1/bin/mipsel-linux-gnueabihf-as: unrecognized option '-mloongson-mmi'
-configure:3771: $? = 1
-configure: failed program was:
-| /* confdefs.h */
-| #define PACKAGE_NAME "GNU C Runtime Library"
-| #define PACKAGE_TARNAME "libgcc"
-| #define PACKAGE_VERSION "1.0"
-| #define PACKAGE_STRING "GNU C Runtime Library 1.0"
-| #define PACKAGE_BUGREPORT ""
-| #define PACKAGE_URL "http://www.gnu.org/software/libgcc/"
-| /* end confdefs.h.  */
-| 
-| int
-| main ()
-| {
-| 
-|   ;
-|   return 0;
-| }
-configure:3785: error: in `/build/build/mipsel-linux-gnueabihf/libgcc':
-configure:3787: error: cannot compute suffix of object files: cannot compile
-See `config.log' for more details
+```hcl
+# main.tf
+terraform {
+  required_providers {
+    ibm = {
+      source = "IBM-Cloud/ibm"
+    }
+    digitalocean = {
+      source = "digitalocean/digitalocean"
+    }
+  }
+}
+
+provider "aws" {}
+provider "dns" {}
+provider "random" {}
+provider "null" {}
+provider "tls" {}
+provider "template" {}
+provider "local" {}
+provider "http" {}
+provider "archive" {}
+provider "external" {}
+provider "google" {}
+provider "google-beta" {}
+provider "digitalocean" {}
+provider "ibm" {}
+provider "helm" {}
 ```
 
-```
-[sven@colossus:~/src/nixpkgs]$ /nix/store/bh59g1xryhkpzycl89c2kihgwnp2xql4-mipsel-linux-gnueabihf-binutils-wrapper-2.35.1/bin/mipsel-linux-gnueabihf-as --version
-GNU assembler (GNU Binutils) 2.31.1
-Copyright (C) 2018 Free Software Foundation, Inc.
-This program is free software; you may redistribute it under the terms of
-the GNU General Public License version 3 or later.
-This program has absolutely no warranty.
-This assembler was configured for a target of `mipsel-linux-gnueabihf'.
-```
+```sh
+$ nix-shell -I nixpkgs=$PWD -p 'terraform_0_13.withPlugins (p : with p; [aws dns random tls template local http archive external google google-beta digitalocean ibm helm] ++ [p.null])'
+$ terraform init
 
-So, using a newer `binutils` / `gas` version looks still (or again) most promising...
+Initializing the backend...
+
+Initializing provider plugins...
+- Finding latest version of hashicorp/external...
+- Finding latest version of hashicorp/local...
+- Finding latest version of ibm-cloud/ibm...
+- Finding latest version of hashicorp/aws...
+- Finding latest version of hashicorp/http...
+- Finding latest version of hashicorp/null...
+- Finding latest version of digitalocean/digitalocean...
+- Finding latest version of hashicorp/tls...
+- Finding latest version of hashicorp/archive...
+- Finding latest version of hashicorp/random...
+- Finding latest version of hashicorp/dns...
+- Finding latest version of hashicorp/google-beta...
+- Finding latest version of hashicorp/helm...
+- Finding latest version of hashicorp/template...
+- Finding latest version of hashicorp/google...
+- Installing digitalocean/digitalocean v2.2.0...
+- Installed digitalocean/digitalocean v2.2.0 (unauthenticated)
+- Installing hashicorp/local v2.0.0...
+- Installed hashicorp/local v2.0.0 (unauthenticated)
+- Installing hashicorp/aws v3.15.0...
+- Installed hashicorp/aws v3.15.0 (unauthenticated)
+- Installing hashicorp/random v3.0.0...
+- Installed hashicorp/random v3.0.0 (unauthenticated)
+- Installing hashicorp/http v2.0.0...
+- Installed hashicorp/http v2.0.0 (unauthenticated)
+- Installing hashicorp/archive v2.0.0...
+- Installed hashicorp/archive v2.0.0 (unauthenticated)
+- Installing hashicorp/dns v3.0.0...
+- Installed hashicorp/dns v3.0.0 (unauthenticated)
+- Installing hashicorp/template v2.2.0...
+- Installed hashicorp/template v2.2.0 (unauthenticated)
+- Installing hashicorp/google v3.47.0...
+- Installed hashicorp/google v3.47.0 (unauthenticated)
+- Installing ibm-cloud/ibm v1.14.0...
+- Installed ibm-cloud/ibm v1.14.0 (unauthenticated)
+- Installing hashicorp/tls v3.0.0...
+- Installed hashicorp/tls v3.0.0 (unauthenticated)
+- Installing hashicorp/google-beta v3.47.0...
+- Installed hashicorp/google-beta v3.47.0 (unauthenticated)
+- Installing hashicorp/helm v1.3.2...
+- Installed hashicorp/helm v1.3.2 (unauthenticated)
+- Installing hashicorp/external v2.0.0...
+- Installed hashicorp/external v2.0.0 (unauthenticated)
+- Installing hashicorp/null v3.0.0...
+- Installed hashicorp/null v3.0.0 (unauthenticated)
+
+The following providers do not have any version constraints in configuration,
+so the latest version was installed.
+
+To prevent automatic upgrades to new major versions that may contain breaking
+changes, we recommend adding version constraints in a required_providers block
+in your configuration, with the constraint strings suggested below.
+
+* digitalocean/digitalocean: version = "~> 2.2.0"
+* hashicorp/archive: version = "~> 2.0.0"
+* hashicorp/aws: version = "~> 3.15.0"
+* hashicorp/dns: version = "~> 3.0.0"
+* hashicorp/external: version = "~> 2.0.0"
+* hashicorp/google: version = "~> 3.47.0"
+* hashicorp/google-beta: version = "~> 3.47.0"
+* hashicorp/helm: version = "~> 1.3.2"
+* hashicorp/http: version = "~> 2.0.0"
+* hashicorp/local: version = "~> 2.0.0"
+* hashicorp/null: version = "~> 3.0.0"
+* hashicorp/random: version = "~> 3.0.0"
+* hashicorp/template: version = "~> 2.2.0"
+* hashicorp/tls: version = "~> 3.0.0"
+* ibm-cloud/ibm: version = "~> 1.14.0"
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+```
