@@ -1,22 +1,21 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: password-store forces to use dmenu.
-Date: Thu, 19 Nov 2020 07:29:14 +0000
-Message-ID: <104249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2Packages.bayesian-optimization: disable for py2
+Date: Thu, 19 Nov 2020 07:36:53 +0000
+Message-ID: <104186.r534146305@nixpkgs.nixlore.dev>
+In-Reply-To: <104186@nixpkgs.nixlore.dev>
+References: <104186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104249
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104186#pullrequestreview-534146305
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/security/pass/default.nix#L15-L17
+Approved.
 
-Dmenu must be a dependency with x11support here, but someone who use xmonad or other tools won't want this. Could it seperate to a different package like rofi-pass?
+LGTM
 
-**Notify maintainers**
-cc: @lovek323 @fpletz  @tadfisher @globin @Ma27
+Result of nixpkgs-review pr 104186 [1](https://github.com/Mic92/nixpkgs-review)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/104249
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
