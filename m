@@ -1,29 +1,38 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.streamly: fix build
-Date: Thu, 19 Nov 2020 02:09:34 +0000
-Message-ID: <104232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.streamly: fix build
+Date: Thu, 19 Nov 2020 02:09:35 +0000
+Message-ID: <104232.patch.79968d761d10@nixpkgs.nixlore.dev>
+In-Reply-To: <104232@nixpkgs.nixlore.dev>
+References: <104232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104232/commits/79968d761d10dbe588f05f58251b9909afc951e9
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
+The build was broken because our `primitive` version was too high.
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Using the patch from https://github.com/composewell/streamly/pull/565
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104232
-base-commit: f133f71eaa99554865131511bba2d4c650b9e3ed
+ pkgs/development/haskell-modules/configuration-common.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 233857525942..5a72eae58ed8 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1486,4 +1486,12 @@ self: super: {
+   stan = doJailbreak (dontCheck super.stan);
+   # 2020-11-19: Disabling tests with this issue: https://github.com/cchalmers/pcg-random/issues/10
+   pcg-random = dontCheck super.pcg-random;
++
++  # Use an already merged upstream patch fixing the build with primitive >= 0.7.2
++  # The version bounds were correctly specified before, so we need to jailbreak as well
++  streamly = appendPatch (doJailbreak super.streamly) (pkgs.fetchpatch {
++    url = "https://github.com/composewell/streamly/commit/2c88cb631fdcb5c0d3a8bc936e1e63835800be9b.patch";
++    sha256 = "0g2m0y46zr3xs9fswkm4h9adhsg6gzl5zwgidshsjh3k3rq4h7b1";
++  });
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
