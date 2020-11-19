@@ -1,39 +1,33 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ansible 2.10 fails to parse existing playbook
-Date: Thu, 19 Nov 2020 16:57:05 +0000
-Message-ID: <104295@nixpkgs.nixlore.dev>
+Subject: webcamoid: can't create virtual webcam
+Date: Thu, 19 Nov 2020 16:58:11 +0000
+Message-ID: <104296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104295
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104296
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
 
-It seems somehow the 2.10 package has regressed and stopped to parse an existing playbook. Reverting back to 2.9 "fixes" the issue.
+start the program
 
-**Error**
+can't create virtual webcam
 
-```
-ERROR! couldn't resolve module/action 'authorized_key'. This often indicates a misspelling, missing collection, or incorrect module path.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix run nixpkgs#webcamoid`
+2. In the gui, create a virtual webcam, you get an error
 
-The error appears to be in '/home/otavio/src/yocto-aws-ec2-provisioning/provisioners/ansible/playbook.yml': line 9, column 7, but may
-be elsewhere in the file depending on the exact syntax problem.
+**Expected behavior**
 
-The offending line appears to be:
+get a virtual webacm
 
+**Notify maintainers**
 
-    - name: set authorized keys for "ubuntu" user
-      ^ here
-```
-
-**Maintainers**
-
-- @joamaki 
-- @costrouc  
-- @hexa
+@robaca
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/104295
+GitHub: https://github.com/NixOS/nixpkgs/issues/104296
