@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] petsc: 3.14.0 -> 3.14.1
-Date: Thu, 19 Nov 2020 19:51:48 +0000
-Message-ID: <104305.patch.a1d06b98cea4@nixpkgs.nixlore.dev>
-In-Reply-To: <104305@nixpkgs.nixlore.dev>
-References: <104305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] NixOS EC2 AMI: Support IMDSv2
+Date: Thu, 19 Nov 2020 19:51:52 +0000
+Message-ID: <104193.rc527157125@nixpkgs.nixlore.dev>
+In-Reply-To: <104193.patch.21339b41bf60@nixpkgs.nixlore.dev>
+References: <104193@nixpkgs.nixlore.dev> <104193.patch.21339b41bf60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104305/commits/a1d06b98cea4c5cfd9b8db7f255758f22eaa6e56
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104193#discussion_r527157125
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/petsc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/virtualisation/openstack-metadata-fetcher.nix b/nixos/modules/virtualisation/openstack-metadata-fetcher.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  fi
+> +
+> +  if ! [ -e "$metaDir/hostname" ]; then
+> +    wget ${wgetExtraOptions} -O "$metaDir/hostname" http://169.254.169.254/1.0/meta-data/hostname
+> +  fi
+> +
+> +  if ! [ -e "$metaDir/public-keys-0-openssh-key" ]; then
+> +    wget ${wgetExtraOptions} -O "$metaDir/public-keys-0-openssh-key" http://169.254.169.254/1.0/meta-data/public-keys/0/openssh-key
 
-diff --git a/pkgs/development/libraries/science/math/petsc/default.nix b/pkgs/development/libraries/science/math/petsc/default.nix
-index 0946f8f2f66b..608064353ca7 100644
---- a/pkgs/development/libraries/science/math/petsc/default.nix
-+++ b/pkgs/development/libraries/science/math/petsc/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "petsc";
--  version = "3.14.0";
-+  version = "3.14.1";
- 
-   src = fetchurl {
-     url = "http://ftp.mcs.anl.gov/pub/petsc/release-snapshots/petsc-${version}.tar.gz";
--    sha256 = "1hq3igm90bnl44vyjdbkpqmqk7496pakcswzc2vq57l8d27nhdxz";
-+    sha256 = "1y3fhg0l69qp9qn6vjyqdhqhhbvsa7jp8g7zcm0pwzm7gkcldqnx";
-   };
- 
-   nativeBuildInputs = [ blas gfortran gfortran.cc.lib lapack python ];
+Can you please start using `http://169.254.169.254/2009-04-04` and download the public IPv4 address? This is a version that openstack and ec2 both support (I checked the docs), and supports the `http://169.254.169.254/2009-04-04/public-ipv4` endpoint which i need for some other stuff.
