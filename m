@@ -1,60 +1,50 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ndjson: init at 0.3.1
-Date: Thu, 19 Nov 2020 00:11:19 +0000
-Message-ID: <104229.patch.eb23eb693476@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.labelbox: unbreak deps
+Date: Thu, 19 Nov 2020 00:11:20 +0000
+Message-ID: <104229.patch.585ce6f95a40@nixpkgs.nixlore.dev>
 In-Reply-To: <104229@nixpkgs.nixlore.dev>
 References: <104229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104229/commits/eb23eb6934761e97c51ff3da0634e117dad25759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104229/commits/585ce6f95a4088b1f1e26696ef57a11a92eaab36
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ndjson/default.nix         | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/ndjson/default.nix
+ pkgs/development/python-modules/labelbox/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/ndjson/default.nix b/pkgs/development/python-modules/ndjson/default.nix
-new file mode 100644
-index 000000000000..175b04d31074
---- /dev/null
-+++ b/pkgs/development/python-modules/ndjson/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildPythonPackage, fetchPypi, wheel, watchdog, flake8
-+, pytest, pytestrunner, coverage, sphinx, twine }:
-+
-+buildPythonPackage rec {
-+  pname = "ndjson";
-+  version = "0.3.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "v5dGy2uxy1PRcs2n8VTAfHhtZl/yg0Hk5om3lrIp5dY=";
-+  };
-+
-+  checkInputs = [ pytest pytestrunner flake8 twine sphinx coverage watchdog ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/rhgrant10/ndjson";
-+    description = "JsonDecoder";
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ freezeboy ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 988f3fc886f1..d71f7df9245e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4020,6 +4020,8 @@ in {
+diff --git a/pkgs/development/python-modules/labelbox/default.nix b/pkgs/development/python-modules/labelbox/default.nix
+index b761b7168533..063a223cbd5a 100644
+--- a/pkgs/development/python-modules/labelbox/default.nix
++++ b/pkgs/development/python-modules/labelbox/default.nix
+@@ -6,6 +6,9 @@
+ , pillow
+ , rasterio
+ , shapely
++, ndjson
++, backoff
++, google_api_core
+ }:
  
-   ndg-httpsclient = callPackage ../development/python-modules/ndg-httpsclient { };
+ buildPythonPackage rec {
+@@ -17,11 +20,16 @@ buildPythonPackage rec {
+     sha256 = "2be6c03dafce0a786cfab5d120196efccaf300cab5aee4d2fdad644b7bee1aef";
+   };
  
-+  ndjson = callPackage ../development/python-modules/ndjson { };
+-  propagatedBuildInputs = [ jinja2 requests pillow rasterio shapely ];
++  propagatedBuildInputs = [
++    jinja2 requests pillow rasterio shapely ndjson backoff
++    google_api_core
++  ];
+ 
+   # Test cases are not running on pypi or GitHub
+   doCheck = false;
+ 
++  pythonImportsCheck = [ "labelbox" ];
 +
-   ndtypes = callPackage ../development/python-modules/ndtypes { };
- 
-   neo = callPackage ../development/python-modules/neo { };
+   meta = with lib; {
+     homepage = "https://github.com/Labelbox/Labelbox";
+     description = "Platform API for LabelBox";
