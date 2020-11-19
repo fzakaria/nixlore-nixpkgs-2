@@ -1,15 +1,15 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MuPDF thinks it wasn't built with a new-enough FreeGLUT, yet there doesn't appear to exist a new-enough FreeGLUT for it
-Date: Thu, 19 Nov 2020 18:17:35 +0000
-Message-ID: <104017.reopened.1605809855@nixpkgs.nixlore.dev>
-In-Reply-To: <104017@nixpkgs.nixlore.dev>
-References: <104017@nixpkgs.nixlore.dev>
+Subject: Re: Clojure install possibly incorrect placement of exec.jar
+Date: Thu, 19 Nov 2020 18:17:53 +0000
+Message-ID: <103972.closed.1605809873@nixpkgs.nixlore.dev>
+In-Reply-To: <103972@nixpkgs.nixlore.dev>
+References: <103972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104017
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103972
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.
