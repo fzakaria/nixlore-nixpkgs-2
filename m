@@ -1,26 +1,17 @@
-From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcodeIntel: 20201112 -> 20201118
-Date: Thu, 19 Nov 2020 21:08:42 +0000
-Message-ID: <104303.c730638178@nixpkgs.nixlore.dev>
-In-Reply-To: <104303@nixpkgs.nixlore.dev>
-References: <104303@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.dulwich: Tests segfault on master
+Date: Thu, 19 Nov 2020 21:09:36 +0000
+Message-ID: <104275.c730638572@nixpkgs.nixlore.dev>
+In-Reply-To: <104275@nixpkgs.nixlore.dev>
+References: <104275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104303#issuecomment-730638178
-X-GitHub-Login: mitchmindtree
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104275#issuecomment-730638572
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After testing this locally on my Dell XPS 13 9310 I can confirm that this appears to fix #104301.
+well, it doesn't fix the underlying problem. Just removes it.
 
-To test, I cloned this branch and did something along these lines:
-
-```bash
-$ export NIXPKGS=/path/to/this/branch
-$ sudo nixos-rebuild -I $NIXPKGS switch
-```
-
-I waited for the build to complete, then rebooted, and the system now appears to boot correctly.
-
-Thanks for the speedy PR!
+I tried building dulwich from source, but it doesn't seem to fix the issue. At the beginning of the tests, it mentions "there may be some abi incompatibility" then proceeds to segfault. But I couldn't even locate where the `greenlet.greenlet` module was coming from.
