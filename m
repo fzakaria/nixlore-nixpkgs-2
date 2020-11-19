@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Treewide: change all occurrences of "name" to "pname-version"
-Date: Thu, 19 Nov 2020 10:06:20 +0000
-Message-ID: <104045.c730266195@nixpkgs.nixlore.dev>
-In-Reply-To: <104045@nixpkgs.nixlore.dev>
-References: <104045@nixpkgs.nixlore.dev>
+Subject: Re: MuPDF thinks it wasn't built with a new-enough FreeGLUT, yet there doesn't appear to exist a new-enough FreeGLUT for it
+Date: Thu, 19 Nov 2020 11:53:31 +0000
+Message-ID: <104017.c730323605@nixpkgs.nixlore.dev>
+In-Reply-To: <104017@nixpkgs.nixlore.dev>
+References: <104017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104045#issuecomment-730266195
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104017#issuecomment-730323605
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's impossible for this to not trigger rebuilds since even in the simplest case, the builder gets after this change the new environment variable `pname` and `version` which weren't there before and unfortunately (without structuredAttrs I suppose) it's a change in the inputs.
+According to https://git.ghostscript.com/?p=mupdf.git;a=commit;h=06c999fec01863a90824ba2f9f3ce98ea1a967d3, they bundle a modified version of FreeGLUT. They probably bumped the `GLUT_API_VERSION` in that bundled version..
