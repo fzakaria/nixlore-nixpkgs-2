@@ -1,36 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.arpeggio: 1.9.2 -> 1.10.1
-Date: Thu, 19 Nov 2020 20:33:45 +0000
-Message-ID: <104306.patch.ef9b5530d1aa@nixpkgs.nixlore.dev>
-In-Reply-To: <104306@nixpkgs.nixlore.dev>
-References: <104306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-move-transition: init at 2.0.2
+Date: Thu, 19 Nov 2020 20:39:43 +0000
+Message-ID: <104104.rc527183806@nixpkgs.nixlore.dev>
+In-Reply-To: <104104.patch.161a78037bd5@nixpkgs.nixlore.dev>
+References: <104104@nixpkgs.nixlore.dev> <104104.patch.161a78037bd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104306/commits/ef9b5530d1aa3afa8aa88f88b4308ebc10f4664f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104104#discussion_r527183806
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/arpeggio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/video/obs-studio/obs-move-transition.nix b/pkgs/applications/video/obs-studio/obs-move-transition.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +, fetchurl
+> +, cmake
+> +, obs-studio
+> +}:
+> +
+> +let
+> +  findlibobs = fetchurl {
+> +    url = "https://raw.githubusercontent.com/obsproject/obs-studio/master/cmake/external/FindLibobs.cmake";
 
-diff --git a/pkgs/development/python-modules/arpeggio/default.nix b/pkgs/development/python-modules/arpeggio/default.nix
-index 42d1ce0a219a..29c5e4381036 100644
---- a/pkgs/development/python-modules/arpeggio/default.nix
-+++ b/pkgs/development/python-modules/arpeggio/default.nix
-@@ -8,11 +8,11 @@
- 
- buildPythonPackage rec {
-   pname = "Arpeggio";
--  version = "1.9.2";
-+  version = "1.10.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "948ce06163a48a72c97f4fe79ad3d1c1330b6fec4f22ece182fb60ef60bd022b";
-+    sha256 = "920d12cc762edb2eb56daae64a14c93e43dc181b481c88fc79314c0df6ee639e";
-   };
- 
-   # Shall not be needed for next release
+this url is not stable and the hash will soon be invalidated.
+
+You can probably fetch this file as `${obs-studo.src}/cmake/external/FindLibobs.cmake`, or even better, install this file in `postInstall` in obs-studio and then cmake might find it by itself?
