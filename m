@@ -1,34 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libosip: 5.1.2 -> 5.2.0
-Date: Thu, 19 Nov 2020 09:32:33 +0000
-Message-ID: <104258.patch.d24081103851@nixpkgs.nixlore.dev>
-In-Reply-To: <104258@nixpkgs.nixlore.dev>
-References: <104258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.haskell-language-server: Enable tests
+Date: Thu, 19 Nov 2020 09:34:17 +0000
+Message-ID: <104215.rc526716581@nixpkgs.nixlore.dev>
+In-Reply-To: <104215.rc526521155@nixpkgs.nixlore.dev>
+References: <104215@nixpkgs.nixlore.dev> <104215.rc526521155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104258/commits/d2408110385157e11b619411851975c0952464c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104215#discussion_r526716581
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/osip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -823,5 +823,12 @@ self: super: builtins.intersectAttrs super {
+> [...]
+>          ln -s $out/bin/haskell-language-server $out/bin/haskell-language-server-${ghc_major_version}
+>         '';
+> +    testToolDepends = [ self.cabal-install pkgs.git ];
+> +    testTarget = "func-test"; # wrapper test accesses internet
+> +    preCheck = ''
+> +      export PATH=$PATH:$(pwd)/dist/build/haskell-language-server:$(pwd)/dist/build/haskell-language-server-wrapper
+> +      mkdir home
+> +      export HOME=$(pwd)/home
 
-diff --git a/pkgs/development/libraries/osip/default.nix b/pkgs/development/libraries/osip/default.nix
-index ed854e8a4609..8b2dce1d950f 100644
---- a/pkgs/development/libraries/osip/default.nix
-+++ b/pkgs/development/libraries/osip/default.nix
-@@ -1,9 +1,9 @@
- {stdenv, fetchurl}:
- stdenv.mkDerivation rec {
--  version = "5.1.2";
-+  version = "5.2.0";
-   src = fetchurl {
-     url = "mirror://gnu/osip/libosip2-${version}.tar.gz";
--    sha256 = "148j1i0zkwf09qdpk3nc5sssj1dvppw7p0n9rgrg8k56447l1h1b";
-+    sha256 = "0xdk3cszkzb8nb757gl47slrr13mf6xz43ab4k343fv8llp8pd2g";
-   };
-   pname = "libosip2";
- 
+Well, it's a function call less, so I'll go with that.
