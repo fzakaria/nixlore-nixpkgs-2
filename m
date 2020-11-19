@@ -1,27 +1,28 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: Mimic upstream install script
-Date: Thu, 19 Nov 2020 10:13:45 +0000
-Message-ID: <104190.rc526742867@nixpkgs.nixlore.dev>
-In-Reply-To: <104190.rc526671666@nixpkgs.nixlore.dev>
-References: <104190@nixpkgs.nixlore.dev> <104190.rc526671666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] [20.09] firefox: 82.03 -> 83.0, firefox-esr: 78.4.1esr -> 78.5.0esr
+Date: Thu, 19 Nov 2020 10:17:29 +0000
+Message-ID: <104260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104190#discussion_r526742867
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104260
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
-> @@ -14,22 +14,30 @@ stdenv.mkDerivation rec {
-> [...]
-> -      cp clojure-tools-${version}.jar $out/libexec
-> -      cp example-deps.edn $out
-> -      cp deps.edn $out
-> -      cp exec.jar $out
-> +      clojure_lib_dir=$out
-> +      bin_dir=$out/bin
->  
-> +
+###### Motivation for this change
 
-Yep, probably better only one empty line
+Backport of #104176
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104260
+base-commit: 9a8ee5568d5479b0c38b40eabbcc1340047b8abe
