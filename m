@@ -1,55 +1,41 @@
-From: "roybatty2019" <roybatty2019@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: x2goserver does not function: missing dependency?
-Date: Thu, 19 Nov 2020 11:39:52 +0000
-Message-ID: <104266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amdvlk: 2020.Q4.4 -> 2020.Q4.5
+Date: Thu, 19 Nov 2020 11:48:24 +0000
+Message-ID: <104267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104266
-X-GitHub-Login: roybatty2019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104267
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just install nixos for the first time.
+###### Motivation for this change
+2020.Q4.4 didn’t age well, here goes 2020.Q4.5 with RX 6800 support: https://github.com/GPUOpen-Drivers/AMDVLK/releases/tag/v-2020.Q4.5
 
-I added x2goserver to environment.systemPackages in /etc/nixos/desktop.nix and ran "nixos-rebuild switch"
+Closure size compared to 2020.Q4.3 (which I still have installed):
+/nix/store/nbvkmav524q20z0j1gm49xkda3yzl54d-amdvlk-2020.Q4.3      103230952 (~98.4 MiB)
+/nix/store/da87cbkih1r856b96x3il2mgq9kkgym7-amdvlk-2020.Q4.5      104152552 (~99.3 MiB)
 
-This completed apparently successfully, however attempting to connect to the x2goserver failed with an error: "Connection failed. bash: x2golistdesktops: command not found"
+i686 version
+/nix/store/64xxlxvy64fm59x96s6nka1xslxidp62-amdvlk-2020.Q4.3      108721400 (~103.7 MiB)
+/nix/store/ziiyvi9xvl06yxdyh3xjh02fvqq4yvyr-amdvlk-2020.Q4.5      109737208 (~104.7 MiB)
 
-As a test I ran x2golistdesktops locally on the nixos system. It fails like this:
-[robb@novena:~]$ x2golistdesktops
-unknown backend  at /nix/store/65x7c4dnd8yzn5i37knhiwqxfa95jyv8-perl-5.32.0-env/lib/perl5/site_perl/5.32.0/X2Go/Server/DB.pm line 63.
-Compilation failed in require at /nix/store/lhp2ip489v8qm8mcpf31hm6rgkjdbkdz-x2goserver-4.1.0.3/bin/.x2golistsessions-wrapped line 26.
-BEGIN failed--compilation aborted at /nix/store/lhp2ip489v8qm8mcpf31hm6rgkjdbkdz-x2goserver-4.1.0.3/bin/.x2golistsessions-wrapped line 26.
+###### Things done
 
-It seems that some Perl database backend access module is expected but not found.
-This may also be the cause of the failure to connect.
-
-**Notify maintainers**
-
-Not sure what the above means, I should send email or what? Doesn't the defect tracking system contact them automatically? According to a nixos package search the maintainer is:
-averelld <averell+nixos@rxd4.com>
-
-This is on an ARM architecture system (novena laptop), as you can see below.
-
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"armv7l-linux"`
- - host os: `Linux 5.7.0-rc2, NixOS, 21.03pre-git (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-FYI "nix-channel --list" returns:
-nixos https://nixos.org/channels/nixos-unstable
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested vkcube and Dota 2
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/104266
+GitHub: https://github.com/NixOS/nixpkgs/pull/104267
+base-commit: 15fb3be1c0e2ffde6cbf298203210cf56e79e95c
