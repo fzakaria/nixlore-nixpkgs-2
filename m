@@ -1,27 +1,29 @@
-From: "remunds" <remunds@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pop-os-shell: init at 1.1.0
-Date: Thu, 19 Nov 2020 23:32:59 +0000
-Message-ID: <104160.rc527274019@nixpkgs.nixlore.dev>
-In-Reply-To: <104160.rc526915681@nixpkgs.nixlore.dev>
-References: <104160@nixpkgs.nixlore.dev> <104160.rc526915681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] systemd: switch to unified cgroup hierarchy by default
+Date: Thu, 19 Nov 2020 23:36:30 +0000
+Message-ID: <104094.rc527275208@nixpkgs.nixlore.dev>
+In-Reply-To: <104094.rc527273004@nixpkgs.nixlore.dev>
+References: <104094@nixpkgs.nixlore.dev> <104094.rc527273004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104160#discussion_r527274019
-X-GitHub-Login: remunds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104094#discussion_r527275208
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/extensions/pop-os-shell/default.nix b/pkgs/desktops/gnome-3/extensions/pop-os-shell/default.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/nixos/tests/podman.nix b/nixos/tests/podman.nix
+> @@ -53,22 +53,11 @@ import ./make-test-python.nix (
 > [...]
-> +
-> +  nativeBuildInputs = [ glib nodePackages.typescript ];
-> +
-> +  makeFlags = [ "INSTALLBASE=$(out)/share/gnome-shell/extensions" ];
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Keyboard-driven layer for GNOME Shell";
-> +    license = licenses.gpl3;
+> -          podman.succeed(su_cmd("podman rm sleeping"))
+> -
+> -      with subtest("Run container rootless with crun"):
+> -          podman.succeed(su_cmd("tar cv --files-from /dev/null | podman import - scratchimg"))
+> -          podman.succeed(
+> -              su_cmd(
+> -                  "podman run --runtime=crun -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
+> +                  "podman run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
 
-I'm not entirely sure, which version to use. The license can be found here: https://github.com/pop-os/shell/blob/master/LICENSE. Also on the web i could not really identify what the difference is between gpl3-only and gpl3+. Can you tell me what we have here? @jtojnar
+Can you elaborate on why? `podman` seems to default to it with cgroupsv2, and if we view this test from a user perspective, they just want to `podman run` as non-root, without explicitly configuring a specific runtime.
+
+also cc @adisbladis
