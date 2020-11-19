@@ -1,24 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: 0.117.6 -> 0.118.0
-Date: Thu, 19 Nov 2020 23:43:38 +0000
-Message-ID: <104202.rc527277734@nixpkgs.nixlore.dev>
-In-Reply-To: <104202.rc526921999@nixpkgs.nixlore.dev>
-References: <104202@nixpkgs.nixlore.dev> <104202.rc526921999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release-small: add amazonImage
+Date: Thu, 19 Nov 2020 23:45:07 +0000
+Message-ID: <104322.merged.1605829507@nixpkgs.nixlore.dev>
+In-Reply-To: <104322@nixpkgs.nixlore.dev>
+References: <104322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104202#discussion_r527277734
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104322
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zigpy-zigate/default.nix b/pkgs/development/python-modules/zigpy-zigate/default.nix
-> @@ -20,7 +20,7 @@ buildPythonPackage rec {
->    src = fetchFromGitHub {
->      owner = "zigpy";
->      repo = "zigpy-zigate";
-> -    rev = version;
-> +    rev = "v${version}";
->      sha256 = "EV6DV+BytUcPMtzYVKDnq/Uv2efg3stjL5uVlL62II4=";
-
-Pretty sure It was my fault. Anyway, happens. No harm done.
+Merged into master as 1115df837e28bb4bd6df9c9e0fcf90a75c996eed.
