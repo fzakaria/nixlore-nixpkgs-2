@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.haskell-language-server: Enable tests
-Date: Thu, 19 Nov 2020 10:54:57 +0000
-Message-ID: <104215.merged.1605783297@nixpkgs.nixlore.dev>
-In-Reply-To: <104215@nixpkgs.nixlore.dev>
-References: <104215@nixpkgs.nixlore.dev>
+Subject: Re: systemd unit doesn't report IP traffic
+Date: Thu, 19 Nov 2020 10:55:50 +0000
+Message-ID: <104070.c730293419@nixpkgs.nixlore.dev>
+In-Reply-To: <104070@nixpkgs.nixlore.dev>
+References: <104070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104215
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104070#issuecomment-730293419
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 8f885d1ef9a116f834c8816ddc06ecf0fe8ecae3.
+Can you try the updated VM test from https://github.com/NixOS/nixpkgs/pull/104094, but with non-unified cgroup hierarchy (so without the systemd changes introduced there)?
+
+With cgroupsv2, IPAccounting should certainly work on a per-unit basis, and that test proves this.
