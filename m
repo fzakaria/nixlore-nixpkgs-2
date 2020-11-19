@@ -1,20 +1,15 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Skaware: several package updates
-Date: Thu, 19 Nov 2020 08:35:28 +0000
-Message-ID: <104256.c730216147@nixpkgs.nixlore.dev>
-In-Reply-To: <104256@nixpkgs.nixlore.dev>
-References: <104256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zha-quirks: 0.0.45 -> 0.0.46
+Date: Thu, 19 Nov 2020 08:41:53 +0000
+Message-ID: <104227.c730219325@nixpkgs.nixlore.dev>
+In-Reply-To: <104227@nixpkgs.nixlore.dev>
+References: <104227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104256#issuecomment-730216147
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104227#issuecomment-730219325
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build skalibs
-@GrahamcOfBorg build s6
-@GrahamcOfBorg build execline
-@GrahamcOfBorg build s6-rc
-@GrahamcOfBorg build s6-portable-utils
-@GrahamcOfBorg build s6-linux-utils
+Looks like it also needs `pytest-aiohttp pytest-asyncio` in checkInputs to get rid of the last warnings.
