@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kaggle: unbreak, removing useless slugify dep
-Date: Thu, 19 Nov 2020 04:48:05 +0000
-Message-ID: <104178.r534079105@nixpkgs.nixlore.dev>
-In-Reply-To: <104178@nixpkgs.nixlore.dev>
-References: <104178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Unbreak xhtml2pdf
+Date: Thu, 19 Nov 2020 04:50:00 +0000
+Message-ID: <104226.r534079649@nixpkgs.nixlore.dev>
+In-Reply-To: <104226@nixpkgs.nixlore.dev>
+References: <104226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104178#pullrequestreview-534079105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104226#pullrequestreview-534079649
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,16 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 104178 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+Result of nixpkgs-review pr 104226 [1](https://github.com/Mic92/nixpkgs-review)  9 packages built:
 
-- kaggle (python38Packages.kaggle)
-- python27Packages.kaggle
-- python37Packages.kaggle
+- python27Packages.arabic-reshaper
+- python27Packages.python-bidi
+- python27Packages.xhtml2pdf
+- python37Packages.arabic-reshaper
+- python37Packages.python-bidi
+- python37Packages.xhtml2pdf
+- python38Packages.arabic-reshaper
+- python38Packages.python-bidi
+- python38Packages.xhtml2pdf
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
