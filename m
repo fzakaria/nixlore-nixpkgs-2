@@ -1,24 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.alerta-server: 8.0.3 -> 8.1.0
-Date: Thu, 19 Nov 2020 23:42:56 +0000
-Message-ID: <104277.r534946816@nixpkgs.nixlore.dev>
-In-Reply-To: <104277@nixpkgs.nixlore.dev>
-References: <104277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: 0.117.6 -> 0.118.0
+Date: Thu, 19 Nov 2020 23:43:38 +0000
+Message-ID: <104202.rc527277734@nixpkgs.nixlore.dev>
+In-Reply-To: <104202.rc526921999@nixpkgs.nixlore.dev>
+References: <104202@nixpkgs.nixlore.dev> <104202.rc526921999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104277#pullrequestreview-534946816
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104202#discussion_r527277734
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/zigpy-zigate/default.nix b/pkgs/development/python-modules/zigpy-zigate/default.nix
+> @@ -20,7 +20,7 @@ buildPythonPackage rec {
+>    src = fetchFromGitHub {
+>      owner = "zigpy";
+>      repo = "zigpy-zigate";
+> -    rev = version;
+> +    rev = "v${version}";
+>      sha256 = "EV6DV+BytUcPMtzYVKDnq/Uv2efg3stjL5uVlL62II4=";
 
-LGTM
-
-Result of nixpkgs-review pr 104277 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python37Packages.alerta-server
-- python38Packages.alerta-server
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Pretty sure It was my fault. Anyway, happens. No harm done.
