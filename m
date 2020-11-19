@@ -1,31 +1,45 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nuspell: 4.0.1 -> 4.2.0
-Date: Thu, 19 Nov 2020 16:17:23 +0000
-Message-ID: <104291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nuspell: 4.0.1 -> 4.2.0
+Date: Thu, 19 Nov 2020 16:17:24 +0000
+Message-ID: <104291.patch.ffb10aa887b7@nixpkgs.nixlore.dev>
+In-Reply-To: <104291@nixpkgs.nixlore.dev>
+References: <104291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104291/commits/ffb10aa887b7ea329a9cc3bd6f2adcd28e7dac0c
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104291
-base-commit: 93a4baf5a6675fe18fc6eda9b9ef1f632ccd8f5b
+ pkgs/development/libraries/nuspell/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/nuspell/default.nix b/pkgs/development/libraries/nuspell/default.nix
+index 3fac1421899a..e9939ad17013 100644
+--- a/pkgs/development/libraries/nuspell/default.nix
++++ b/pkgs/development/libraries/nuspell/default.nix
+@@ -1,18 +1,18 @@
+-{ stdenv, fetchFromGitHub, cmake, pkgconfig, boost, icu, catch2, pandoc }:
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, icu, catch2, pandoc }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "nuspell";
+-  version = "4.0.1";
++  version = "4.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nuspell";
+     repo = "nuspell";
+     rev = "v${version}";
+-    sha256 = "1p90a3wv4b8m5fdpbnr9cyd1x3a504q9rc4cghq02xff63h5gclf";
++    sha256 = "sha256-sQ3Q2+FOf2bXCKcgd6XvEb+QZzzDccs/4+CpJbEd1PQ=";
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig pandoc ];
+-  buildInputs = [ boost icu ];
++  buildInputs = [ icu ];
+ 
+   outputs = [ "out" "lib" "dev" "man" ];
+ 
