@@ -1,31 +1,59 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Multiple update
-Date: Thu, 19 Nov 2020 22:06:16 +0000
-Message-ID: <104316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] berry: 0.1.5 -> 0.1.7
+Date: Thu, 19 Nov 2020 22:06:17 +0000
+Message-ID: <104316.patch.bd36a2da980c@nixpkgs.nixlore.dev>
+In-Reply-To: <104316@nixpkgs.nixlore.dev>
+References: <104316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104316/commits/bd36a2da980cb11deb8fbd10b3c25701b6628ddf
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104316
-base-commit: 48c25e5dc9b00397feae456c607b33d68dbcaa7f
+ .../window-managers/berry/default.nix         | 24 ++++++++++++++-----
+ 1 file changed, 18 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/berry/default.nix b/pkgs/applications/window-managers/berry/default.nix
+index 2a41a3d3c073..367d0214129c 100644
+--- a/pkgs/applications/window-managers/berry/default.nix
++++ b/pkgs/applications/window-managers/berry/default.nix
+@@ -1,18 +1,30 @@
+-{ stdenv, fetchFromGitHub
+-, libX11, libXft, libXinerama, fontconfig, freetype }:
++{ stdenv
++, fetchFromGitHub
++, libX11
++, libXft
++, libXinerama
++, fontconfig
++, freetype
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "berry";
+-  version = "0.1.5";
++  version = "0.1.7";
+ 
+   src = fetchFromGitHub {
+     owner = "JLErvin";
+-    repo = "berry";
++    repo = pname;
+     rev = version;
+-    sha256 = "1wxbjzpwqb9x7vd7kb095fiqj271rki980dnwcxjxpqlmmrmjzyl";
++    sha256 = "sha256-2kFVOE5l1KQvDb5KDL7y0p4M7awJLrxJF871cyc0YZ8=";
+   };
+ 
+-  buildInputs = [ libX11 libXft libXinerama fontconfig freetype ];
++  buildInputs =[
++    libX11
++    libXft
++    libXinerama
++    fontconfig
++    freetype
++  ];
+ 
+   preBuild = ''
+     makeFlagsArray+=( PREFIX="${placeholder "out"}"
