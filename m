@@ -1,22 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: introduce -frandom-seed
-Date: Thu, 19 Nov 2020 00:07:50 +0000
-Message-ID: <102251.rc526505413@nixpkgs.nixlore.dev>
-In-Reply-To: <102251.rc526502141@nixpkgs.nixlore.dev>
-References: <102251@nixpkgs.nixlore.dev> <102251.rc526502141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python3Packages.pyobjc: Reinit
+Date: Thu, 19 Nov 2020 00:16:24 +0000
+Message-ID: <102306.c730038989@nixpkgs.nixlore.dev>
+In-Reply-To: <102306@nixpkgs.nixlore.dev>
+References: <102306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102251#discussion_r526505413
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102306#issuecomment-730038989
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/reproducible-builds.sh b/pkgs/build-support/setup-hooks/reproducible-builds.sh
-> @@ -0,0 +1,4 @@
-> +# Use the last part of the out path as hash input for the build.
-> +# This should ensure that it is deterministic across rebuilds of the same
-> +# derivation and not easily collide with other builds.
-> +export NIX_CFLAGS_COMPILE+=" -frandom-seed=${out##*/}"
+@thefloweringash How are darwin-stubs supposed to work when I need to add new frameworks. The source file here https://github.com/NixOS/nixpkgs/commit/3456ef6f300d3882890d09f1fd91d39baaf986c4?w=1#diff-c4d8bbc3261c329aad6d37bf66765868a01dcf4b838d8622d16959d8597ebed8R111 does not exist and I am not sure if I handled this correct with my change.
 
-Confirmed on IRC it was just for the PR and not a request for change of the comment.
+Also this python package does not work correctly with tbd I think and requires the line removed here https://github.com/NixOS/nixpkgs/commit/3456ef6f300d3882890d09f1fd91d39baaf986c4?w=1#diff-c4d8bbc3261c329aad6d37bf66765868a01dcf4b838d8622d16959d8597ebed8L97. Any advice How to fix that correct?
