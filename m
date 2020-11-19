@@ -1,31 +1,27 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conftest: return to less ldflags
-Date: Thu, 19 Nov 2020 16:32:17 +0000
-Message-ID: <104293.patch.5e26fc3f81fb@nixpkgs.nixlore.dev>
-In-Reply-To: <104293@nixpkgs.nixlore.dev>
-References: <104293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python: Splice packages to better support cross
+Date: Thu, 19 Nov 2020 16:33:32 +0000
+Message-ID: <104201.rc527027360@nixpkgs.nixlore.dev>
+In-Reply-To: <104201.patch.b57c5d44569e@nixpkgs.nixlore.dev>
+References: <104201@nixpkgs.nixlore.dev> <104201.patch.b57c5d44569e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104293/commits/5e26fc3f81fbfbe5d2e01602b7d8d998d4ab5754
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104201#discussion_r527027360
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/conftest/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+> @@ -14,13 +14,70 @@ with pkgs;
+> [...]
+> +            selfBuildBuild = pythonPackagesBuildBuild;
+> +            selfBuildHost = pythonForBuild.pkgs;
+> +            selfBuildTarget = pythonPackagesBuildTarget;
+> +            selfHostHost = pythonPackagesHostHost;
+> +            selfTargetTarget = pythonPackagesTargetTarget;
+> +          };
+> +          keep = self: {
+> +            # TODO maybe only define these here so nothing is needed to be kept in sync.
 
-diff --git a/pkgs/development/tools/conftest/default.nix b/pkgs/development/tools/conftest/default.nix
-index 1f12afe3f748..c9431993a1f9 100644
---- a/pkgs/development/tools/conftest/default.nix
-+++ b/pkgs/development/tools/conftest/default.nix
-@@ -17,8 +17,6 @@ buildGoModule rec {
- 
-   buildFlagsArray = [
-     "-ldflags="
--    "-s"
--    "-w"
-     "-X github.com/open-policy-agent/conftest/internal/commands.version=${version}"
-   ];
- 
+Why are these copied here?
