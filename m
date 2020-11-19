@@ -1,36 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix: 3.5.7 -> 3.5.8
-Date: Thu, 19 Nov 2020 18:07:49 +0000
-Message-ID: <104299.patch.47ee51869f3f@nixpkgs.nixlore.dev>
-In-Reply-To: <104299@nixpkgs.nixlore.dev>
-References: <104299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: Mimic upstream install script
+Date: Thu, 19 Nov 2020 18:17:38 +0000
+Message-ID: <104190.r534724718@nixpkgs.nixlore.dev>
+In-Reply-To: <104190@nixpkgs.nixlore.dev>
+References: <104190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104299/commits/47ee51869f3f0058d16f49b540415d201f04f19e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104190#pullrequestreview-534724718
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/postfix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
-index a4346bdbd2b1..694d7044b8a2 100644
---- a/pkgs/servers/mail/postfix/default.nix
-+++ b/pkgs/servers/mail/postfix/default.nix
-@@ -26,11 +26,11 @@ in stdenv.mkDerivation rec {
- 
-   pname = "postfix";
- 
--  version = "3.5.7";
-+  version = "3.5.8";
- 
-   src = fetchurl {
-     url = "ftp://ftp.cs.uu.nl/mirror/postfix/postfix-release/official/${pname}-${version}.tar.gz";
--    sha256 = "0q89iwan5yd84yrzdv3sqg1zanmw56bl2f5gyv5wfg8m9vqp995p";
-+    sha256 = "0vs50z5p5xcrdbbkb0dnbx1sk5fx8d2z97sw2p2iip1yrwl2cn12";
-   };
- 
-   nativeBuildInputs = [ makeWrapper m4 ];
+Thank you for the reviews @bennyandresen @SuperSandro2000. Looks good.
+
+Reviewed-by: timokau <timokau@users.noreply.github.com>
