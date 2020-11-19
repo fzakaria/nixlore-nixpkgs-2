@@ -1,21 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] systemd: switch to unified cgroup hierarchy by default
-Date: Thu, 19 Nov 2020 00:15:40 +0000
-Message-ID: <104094.c730038726@nixpkgs.nixlore.dev>
-In-Reply-To: <104094@nixpkgs.nixlore.dev>
-References: <104094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sourceInputCompletionHook: init
+Date: Thu, 19 Nov 2020 00:20:35 +0000
+Message-ID: <104225.c730040516@nixpkgs.nixlore.dev>
+In-Reply-To: <104225@nixpkgs.nixlore.dev>
+References: <104225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104094#issuecomment-730038726
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104225#issuecomment-730040516
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also did some more experiments:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
- - cri-o works fine with unified cgroups.
- - k3s with docker as container runtime obviously still needs unified cgroups disabled
- - k3s with their bundled containerd doesn't work with cgroupsv2 either
-
-I made sure the unified cgroup hierarchy is disabled in these cases and the tests succeed again.
+https://discourse.nixos.org/t/setup-bash-completion-when-running-under-nix-shell-on-macosx/5216/6
