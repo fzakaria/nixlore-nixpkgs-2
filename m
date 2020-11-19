@@ -1,12 +1,12 @@
 From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca
-Date: Thu, 19 Nov 2020 14:55:35 +0000
-Message-ID: <97225.rc526950257@nixpkgs.nixlore.dev>
+Date: Thu, 19 Nov 2020 14:58:43 +0000
+Message-ID: <97225.rc526952881@nixpkgs.nixlore.dev>
 In-Reply-To: <97225.patch.b9fc56839041@nixpkgs.nixlore.dev>
 References: <97225@nixpkgs.nixlore.dev> <97225.patch.b9fc56839041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97225#discussion_r526950257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97225#discussion_r526952881
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
 > @@ -0,0 +1,76 @@
 > [...]
-> +        default = "localhost";
-> +        description = "Hostname/FQDN of your CA.";
-> +
+> +      dataDir = lib.mkOption {
+> +        type = lib.types.path;
+> +        default = "/var/lib/step-ca";
+> +        description = "Directory to store Step CA Service data";
 > +      };
-> +      address = lib.mkOption {
+> +      name = lib.mkOption {
 > +        type = lib.types.str;
-> +        default = "";
-> +        description = "Address to listen at, defaults to all interfaces.";
+> +        default = "SmallStep CA";
 
-An example should be added here to indicate the expected format:
-
-```
-example = "localhost";
-```
+A nitpick, but I think the "CA" part should be left out of the name because the resulting certificates would be named "Smallstep CA Root CA" and "Smallstep CA intermediate CA" otherwise.
