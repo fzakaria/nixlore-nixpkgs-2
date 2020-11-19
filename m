@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fribidi: 1.0.7 -> 1.0.10
-Date: Wed, 18 Nov 2020 14:55:57 +0000
-Message-ID: <101205.merged.1605711357@nixpkgs.nixlore.dev>
-In-Reply-To: <101205@nixpkgs.nixlore.dev>
-References: <101205@nixpkgs.nixlore.dev>
+Subject: Re: Update macOS SDK
+Date: Thu, 19 Nov 2020 07:12:22 +0000
+Message-ID: <101229.c730178043@nixpkgs.nixlore.dev>
+In-Reply-To: <101229@nixpkgs.nixlore.dev>
+References: <101229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101205
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101229#issuecomment-730178043
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0f05f224fa0cb4ecacb2ea209b62736a4b4bd2d1.
+10.13 is being EOL'd soon, as during the last decade Apple generally ends support for an OS (and thus its SDK) three years later. https://en.wikipedia.org/wiki/MacOS_version_history#Releases . Should we update to 10.14 SDK instead?
