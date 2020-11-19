@@ -1,35 +1,35 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] postgresql_12: 12.4 -> 12.5
-Date: Thu, 19 Nov 2020 02:19:50 +0000
-Message-ID: <104234.patch.a8dd453b7922@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] postgresql_13: 13.0 -> 13.1
+Date: Thu, 19 Nov 2020 02:19:51 +0000
+Message-ID: <104234.patch.0bfc1c734ba6@nixpkgs.nixlore.dev>
 In-Reply-To: <104234@nixpkgs.nixlore.dev>
 References: <104234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104234/commits/a8dd453b79223a3a57f214b86c543e897fca35e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104234/commits/0bfc1c734ba6f96d8ab7d85d9adf7a6a27467737
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://www.postgresql.org/docs/12/release-12-5.html
+Release notes: https://www.postgresql.org/docs/13/release-13-1.html
 ---
  pkgs/servers/sql/postgresql/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 737847ac81ae..49764af2e1c7 100644
+index 49764af2e1c7..c38541c4e9d0 100644
 --- a/pkgs/servers/sql/postgresql/default.nix
 +++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -215,9 +215,9 @@ in self: {
+@@ -223,9 +223,9 @@ in self: {
    };
  
-   postgresql_12 = self.callPackage generic {
--    version = "12.4";
-+    version = "12.5";
-     psqlSchema = "12";
--    sha256 = "1k06wryy8p4s1fim9qafcjlak3f58l0wqaqnrccr9x9j5jz3zsdy";
-+    sha256 = "15gzg778da23sbfmy7sqg443f9ny480301lm7i3vay4m3ls2a3dx";
-     this = self.postgresql_12;
+   postgresql_13 = self.callPackage generic {
+-    version = "13.0";
++    version = "13.1";
+     psqlSchema = "13";
+-    sha256 = "15i2b7m9a9430idqdgvrcyx66cpxz0v2d81nfqcm8ss3inz51rw0";
++    sha256 = "07z6zwr58dckaa97yl9ml240z83d1lhgaxw9aq49i8lsp21mqd0j";
+     this = self.postgresql_13;
      inherit self;
    };
