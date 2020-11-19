@@ -1,38 +1,76 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.breezy: remove dulwich optional dependency
-Date: Thu, 19 Nov 2020 21:14:43 +0000
-Message-ID: <104309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.breezy: remove dulwich optional dependency
+Date: Thu, 19 Nov 2020 21:14:44 +0000
+Message-ID: <104309.patch.e8dcac7e5249@nixpkgs.nixlore.dev>
+In-Reply-To: <104309@nixpkgs.nixlore.dev>
+References: <104309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104309/commits/e8dcac7e52498efbe8d066d8b6dc735b9bc0252d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-related: https://github.com/NixOS/nixpkgs/issues/104275
-
-they mention:
->         # Technically, Breezy works without these two dependencies too. But there's
->         # no way to enable them by default and let users opt out.
-
-So, I just removed it for them since dulwich likes to fall on the segfault sword.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104309
-base-commit: bd540a3104f8232941002f0533da885b507ea4f4
+ .../python-modules/breezy/default.nix         |  8 +++++--
+ .../breezy/remove-dulwich.patch               | 21 +++++++++++++++++++
+ 2 files changed, 27 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/python-modules/breezy/remove-dulwich.patch
+
+diff --git a/pkgs/development/python-modules/breezy/default.nix b/pkgs/development/python-modules/breezy/default.nix
+index 79a80451d028..674ce170c685 100644
+--- a/pkgs/development/python-modules/breezy/default.nix
++++ b/pkgs/development/python-modules/breezy/default.nix
+@@ -4,7 +4,6 @@
+ , configobj
+ , six
+ , fastimport
+-, dulwich
+ , launchpadlib
+ , testtools
+ }:
+@@ -18,10 +17,15 @@ buildPythonPackage rec {
+     sha256 = "50f16bc7faf299f98fe58573da55b0664078f94b1a0e7f0ce9e1e6a0d47e68e0";
+   };
+ 
+-  propagatedBuildInputs = [ configobj six fastimport dulwich launchpadlib ];
++  propagatedBuildInputs = [ configobj six fastimport launchpadlib ];
+ 
+   checkInputs = [ testtools ];
+ 
++  # breezy works without dulwich, and it's failing to build
++  patches = [
++    ./remove-dulwich.patch
++  ];
++
+   # There is a conflict with their `lazy_import` and plugin tests
+   doCheck = false;
+ 
+diff --git a/pkgs/development/python-modules/breezy/remove-dulwich.patch b/pkgs/development/python-modules/breezy/remove-dulwich.patch
+new file mode 100644
+index 000000000000..874c56c9dabf
+--- /dev/null
++++ b/pkgs/development/python-modules/breezy/remove-dulwich.patch
+@@ -0,0 +1,21 @@
++diff --git a/setup.py b/setup.py
++index 2662fc7..5909207 100755
++--- a/setup.py
+++++ b/setup.py
++@@ -68,7 +68,6 @@ META_INFO = {
++         # Technically, Breezy works without these two dependencies too. But there's
++         # no way to enable them by default and let users opt out.
++         'fastimport>=0.9.8',
++-        'dulwich>=0.19.11',
++         ],
++     'extras_require': {
++         'fastimport': [],
++@@ -481,7 +480,7 @@ def get_svn_py2exe_info(includes, excludes, packages):
++ 
++ 
++ def get_git_py2exe_info(includes, excludes, packages):
++-    packages.append('dulwich')
+++    return
++ 
++ 
++ def get_fastimport_py2exe_info(includes, excludes, packages):
