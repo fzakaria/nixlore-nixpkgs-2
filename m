@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "bennyandresen" <bennyandresen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_ocamlPackages.metrics:_0.1.0_=E2=86=92_0.2.0?=
-Date: Thu, 19 Nov 2020 06:12:07 +0000
-Message-ID: <103566.merged.1605766327@nixpkgs.nixlore.dev>
-In-Reply-To: <103566@nixpkgs.nixlore.dev>
-References: <103566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: move exec.jar to libexec
+Date: Thu, 19 Nov 2020 07:05:29 +0000
+Message-ID: <103982.c730174971@nixpkgs.nixlore.dev>
+In-Reply-To: <103982@nixpkgs.nixlore.dev>
+References: <103982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103566
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103982#issuecomment-730174971
+X-GitHub-Login: bennyandresen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 229060146d3347788bb07c640721c2e29584fb68.
+closing in favor of #104190
