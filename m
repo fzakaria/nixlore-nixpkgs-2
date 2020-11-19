@@ -1,32 +1,40 @@
-From: "rguevara84" <rguevara84@users.noreply.github.com>
+From: "Ricardo G" <fuzztkd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-providers.datadog: 2.7.0 -> 3.2.0
-Date: Thu, 19 Nov 2020 21:19:52 +0000
-Message-ID: <104310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-providers.datadog: 2.7.0 -> 3.2.0
+Date: Thu, 19 Nov 2020 21:19:53 +0000
+Message-ID: <104310.patch.3356b5e26239@nixpkgs.nixlore.dev>
+In-Reply-To: <104310@nixpkgs.nixlore.dev>
+References: <104310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104310/commits/3356b5e262393853b9f37008aa51a7d3c0d9ed32
 X-GitHub-Login: rguevara84
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update Datadog provider since it is several versions behind, make the provider to be updated through the `./update-provider` script by adding the owner and `provider-source-address`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104310
-base-commit: 743a80755051680d4b305d52809e7b8cc71630d2
+ .../cluster/terraform-providers/providers.json         | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 7569f572b60d..0c4ef9972b8e 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -244,11 +244,13 @@
+     "version": "0.8.0"
+   },
+   "datadog": {
+-    "owner": "terraform-providers",
++    "owner": "DataDog",
++    "provider-source-address": "registry.terraform.io/DataDog/datadog",
+     "repo": "terraform-provider-datadog",
+-    "rev": "v2.7.0",
+-    "sha256": "0cq11cjcm2nlszqhsrj425mk8dp0h5ljrrn7jplrbffp8g6wvadd",
+-    "version": "2.7.0"
++    "rev": "v3.2.0",
++    "sha256": "1qrk40w81qzcmm52gr3ysrh077417cxyh4xy7igwdjfzl85z22mx",
++    "vendorSha256": "0iphsz6y9gajwmw5rj4yq65azx02ki093agqbqw49rnzdhc6jahr",
++    "version": "3.2.0"
+   },
+   "digitalocean": {
+     "owner": "digitalocean",
