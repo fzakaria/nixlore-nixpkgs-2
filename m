@@ -1,27 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Openafs 1.9 init and 1.6 deprecation
-Date: Thu, 19 Nov 2020 09:51:15 +0000
-Message-ID: <104105.rc526728253@nixpkgs.nixlore.dev>
-In-Reply-To: <104105.patch.1e97f1d45528@nixpkgs.nixlore.dev>
-References: <104105@nixpkgs.nixlore.dev> <104105.patch.1e97f1d45528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python: Splice packages to better support cross
+Date: Thu, 19 Nov 2020 09:52:35 +0000
+Message-ID: <104201.rc526729189@nixpkgs.nixlore.dev>
+In-Reply-To: <104201.patch.b57c5d44569e@nixpkgs.nixlore.dev>
+References: <104201@nixpkgs.nixlore.dev> <104201.patch.b57c5d44569e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104105#discussion_r526728253
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104201#discussion_r526729189
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/openafs/1.9/module.nix b/pkgs/servers/openafs/1.9/module.nix
-> @@ -11,33 +13,20 @@ in stdenv.mkDerivation {
-> [...]
-> -  ];
-> -  nativeBuildInputs = [ autoconf automake flex perl bison which ] ++ kernel.moduleBuildDependencies;
-> +  nativeBuildInputs = [ autoconf automake flex libtool_2 perl which yacc ]
-> +    ++ kernel.moduleBuildDependencies;
-> +
-> +  buildInputs = [ kerberos ];
-> +
-> +  patches = [];
+> diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+> @@ -19,6 +19,10 @@
+>  # For the Python package set
+>  , packageOverrides ? (self: super: {})
+>  , buildPackages
+> +, pkgsBuildBuild
 
-Do you want to leave this in place for easier overriding?
+In other places of Nixpkgs this will also need to be done eventually. Maybe its better having a single attribute that consists of the 6 `pkgs{theirHost}{theirTarget}` sets? That could be constructed already in `stage.nix`.
