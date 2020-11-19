@@ -1,15 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] selinux: 2.9 -> 3.0
-Date: Thu, 19 Nov 2020 09:27:40 +0000
-Message-ID: <104087.c730244552@nixpkgs.nixlore.dev>
-In-Reply-To: <104087@nixpkgs.nixlore.dev>
-References: <104087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] systemd: switch to unified cgroup hierarchy by default
+Date: Thu, 19 Nov 2020 09:28:46 +0000
+Message-ID: <104094.c730245153@nixpkgs.nixlore.dev>
+In-Reply-To: <104094@nixpkgs.nixlore.dev>
+References: <104094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104087#issuecomment-730244552
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104094#issuecomment-730245153
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested by cherry-picking this patch on top of nixpkgs-unstable (2deeb58f49480f468adca6b08291322de4dbce6b) on my desktop machine, with the exception of firefox (which failed to build but that's probably just due to resource exhaustion). I haven't tested any selinux features explicitly, but didn't notice problems either.
+> nixosTests.docker should probably be enough to verify basic functionality, and once that works, people could take a more closer look in that new PR :-)
+
+KVM does not want to work with nix tests on my machine. Not sure why.
