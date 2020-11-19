@@ -1,36 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] microcodeIntel: 20201112 -> 20201118
-Date: Thu, 19 Nov 2020 19:32:17 +0000
-Message-ID: <104303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microcodeIntel: 20201112 -> 20201118
+Date: Thu, 19 Nov 2020 19:32:18 +0000
+Message-ID: <104303.patch.5928d6670439@nixpkgs.nixlore.dev>
+In-Reply-To: <104303@nixpkgs.nixlore.dev>
+References: <104303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104303/commits/5928d667043949e3532dce3e60b05ad2d2007d51
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Fixes a regression on some "OEM platforms".
 
 Relates to #104301
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104303
-base-commit: c81c3c3daff4a96980da2fce2d80a9e57f9db953
+ pkgs/os-specific/linux/microcode/intel.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
+index 19487fb70587..50055102dbbe 100644
+--- a/pkgs/os-specific/linux/microcode/intel.nix
++++ b/pkgs/os-specific/linux/microcode/intel.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "microcode-intel";
+-  version = "20201112";
++  version = "20201118";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "Intel-Linux-Processor-Microcode-Data-Files";
+     rev = "microcode-${version}";
+-    sha256 = "104l3py5z6405wpa2fscqpc5r9dgrf1ckaf27hrswivi32gvp7f2";
++    sha256 = "1xs3f2rbfqnpz9qs7a1kl363qdyb8fybmmyd37v573clqf7l4lgg";
+   };
+ 
+   nativeBuildInputs = [ iucode-tool libarchive ];
