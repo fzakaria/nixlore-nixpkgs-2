@@ -1,36 +1,29 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mercurial: 5.4.2 -> 5.6
-Date: Thu, 19 Nov 2020 20:43:05 +0000
-Message-ID: <104307.patch.81d1cea1c0be@nixpkgs.nixlore.dev>
-In-Reply-To: <104307@nixpkgs.nixlore.dev>
-References: <104307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-move-transition: init at 2.0.2
+Date: Thu, 19 Nov 2020 20:43:37 +0000
+Message-ID: <104104.rc527185740@nixpkgs.nixlore.dev>
+In-Reply-To: <104104.patch.161a78037bd5@nixpkgs.nixlore.dev>
+References: <104104@nixpkgs.nixlore.dev> <104104.patch.161a78037bd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104307/commits/81d1cea1c0be2d01a0f1382e3365c5a9b20057f1
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104104#discussion_r527185740
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/mercurial/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/video/obs-studio/obs-move-transition.nix b/pkgs/applications/video/obs-studio/obs-move-transition.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    ln -s $out/lib/obs-plugins/move-transition.so $out/share/obs/obs-plugins/move-transition/${pluginPath}
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Plugin for OBS Studio to move source to a new position during scene transition";
+> +    homepage = "https://github.com/exeldro/obs-move-transition";
+> +    maintainers = with maintainers; [ starcraft66 ];
+> +    license = licenses.gpl2;
 
-diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index 88ce129b449f..e0400fd46c65 100644
---- a/pkgs/applications/version-management/mercurial/default.nix
-+++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -8,11 +8,11 @@ let
- 
- in python3Packages.buildPythonApplication rec {
-   pname = "mercurial";
--  version = "5.4.2";
-+  version = "5.6";
- 
-   src = fetchurl {
-     url = "https://mercurial-scm.org/release/mercurial-${version}.tar.gz";
--    sha256 = "0ls8nwx3nz26pibphw54fg8pxqb365zmmqx95lqrxqqyf3d972sw";
-+    sha256 = "1hk2y30zzdnlv8f71kabvh0xi9c7qhp28ksh20vpd0r712sv79yz";
-   };
- 
-   format = "other";
+Please use the precise attributes `gpl2Only` or `gpl2Plus`. But the license is unclear: https://github.com/exeldro/obs-move-transition/blob/master/easing.c#L7-L10
+
+Maybe ask upstream for clarification ?
