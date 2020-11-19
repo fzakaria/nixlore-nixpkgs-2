@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lbonn" <lbonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ilspy: init at 7.0-rc2
-Date: Wed, 18 Nov 2020 03:28:20 +0000
-Message-ID: <91255.rc525732499@nixpkgs.nixlore.dev>
-In-Reply-To: <91255.patch.606e41f37a9c@nixpkgs.nixlore.dev>
-References: <91255@nixpkgs.nixlore.dev> <91255.patch.606e41f37a9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/hostapd: Disable insecure TKIP, enable 802.11n/ac, usability
+Date: Thu, 19 Nov 2020 19:53:56 +0000
+Message-ID: <91188.c730600858@nixpkgs.nixlore.dev>
+In-Reply-To: <91188@nixpkgs.nixlore.dev>
+References: <91188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91255#discussion_r525732499
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91188#issuecomment-730600858
+X-GitHub-Login: lbonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ilspy/default.nix b/pkgs/development/tools/ilspy/default.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +  installPhase = ''
-> +    chmod a+x ILSpy
-> +    mkdir -p \
-> +      $out/bin \
-> +      $out/share/applications \
-> +      $out/share/pixmaps
-> +    ln -s ${icon} $out/share/pixmaps/ILSpy.ico
-> +    mv * $out/bin
+@aanderse @gloaming To consider if you want to replace `extraConfig` with `settings`, fields such as `ssid` or `bss` can appear multiple times in hostapd.conf: [example](https://wiki.gentoo.org/wiki/Hostapd#802.11b.2Fg.2Fn_triple_AP).
 
-Are there so many executables? Maybe also use install to remove the chmod.
+In this case, merging is undesirable, so it could be quite complicated  to transition.
