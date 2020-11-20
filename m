@@ -1,27 +1,43 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] staticjinja: enable tests; lift to top level
-Date: Fri, 20 Nov 2020 19:58:56 +0000
-Message-ID: <104401.rc527940063@nixpkgs.nixlore.dev>
-In-Reply-To: <104401.patch.47ae218d9e88@nixpkgs.nixlore.dev>
-References: <104401@nixpkgs.nixlore.dev> <104401.patch.47ae218d9e88@nixpkgs.nixlore.dev>
+Subject: Steam-run: can't use MIT shared memory
+Date: Fri, 20 Nov 2020 19:59:03 +0000
+Message-ID: <104412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104401#discussion_r527940063
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104412
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/staticjinja/default.nix b/pkgs/development/python-modules/staticjinja/default.nix
-> @@ -8,17 +8,18 @@
-> [...]
-> -
-> -  # There are no tests on pypi
-> -  doCheck = false;
-> +  propagatedBuildInputs = [
-> +    jinja2
-> +    docopt
-> +    easywatch
-> +  ];
+**Describe the bug**
+It seems to be impossible to use shared memory inside steam-run environment. I'd expect to be able to allow some programs to use MIT shared memory.
 
-If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors. Please see [pythonImportsCheck documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck) for more information.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Download Natron (it uses shared memory) [here](https://github.com/NatronGitHub/Natron/releases/download/v2.3.15/Natron-2.3.15-Linux-64-no-installer.tar.xz)
+2. Unpack and go to the created directory
+3. Install steam-run
+4. Run `steam-run ./Natron`
+
+You should get an error:
+```
+ steam-run ./Natron
+Natron Version 2.3.15
+Copyright (C) 2013-2018 INRIA and Alexandre Gauthier-Foichat
+>>>Use the --help or -h option to print usage.<<<
+X Error of failed request:  BadAccess (attempt to access private resource denied)
+  Major opcode of failed request:  130 (MIT-SHM)
+  Minor opcode of failed request:  1 (X_ShmAttach)
+  Serial number of failed request:  270
+  Current serial number in output stream:  271
+```
+**Workaround**
+I can force QT not to use MITSHM using:
+```
+QT_X11_NO_MITSHM=1 steam-run ./Natron
+```
+but it may be less efficient since it just disable shared memory.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/104412
