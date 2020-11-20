@@ -1,36 +1,85 @@
 From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainer-list: add otavio
-Date: Fri, 20 Nov 2020 21:28:35 +0000
-Message-ID: <104419.patch.c95a08d73856@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] shellhub-agent: initial expression at 0.4.2
+Date: Fri, 20 Nov 2020 21:28:36 +0000
+Message-ID: <104419.patch.f5d54c88ed26@nixpkgs.nixlore.dev>
 In-Reply-To: <104419@nixpkgs.nixlore.dev>
 References: <104419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104419/commits/c95a08d738560a08a561063043c6b11226d80a2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104419/commits/f5d54c88ed26b4f6bf1cbf690cd27e464a18c83e
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ShellHub is a modern SSH server for remotely accessing Linux devices via
+command line (using any SSH client) or web-based user interface,
+designed as an alternative to _sshd_.
+
+Think ShellHub as centralized SSH for the the edge and cloud computing.
+
+More information about the project in:
+
+ - https://shellhub.io
+ - https://github.com/shellhub-io/shellhub
+
 Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../networking/shellhub-agent/default.nix     | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/applications/networking/shellhub-agent/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index cef2e8f4de4b..e88e6d4fabb3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6677,6 +6677,12 @@
-     githubId = 111265;
-     name = "Ozan Sener";
-   };
-+  otavio = {
-+    email = "otavio.salvador@ossystems.com.br";
-+    github = "otavio";
-+    githubId = 25278;
-+    name = "Otavio Salvador";
+diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
+new file mode 100644
+index 000000000000..b8ee60e57138
+--- /dev/null
++++ b/pkgs/applications/networking/shellhub-agent/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "shellhub-agent";
++  version = "0.4.2";
++
++  src = fetchFromGitHub {
++    owner = "shellhub-io";
++    repo = "shellhub";
++    rev = "v${version}";
++    sha256 = "0cd41ing1pcf1bdaaq00w5h7lih5j2kcaa0m41g3ikm3vd1w5qna";
 +  };
-   otwieracz = {
-     email = "slawek@otwiera.cz";
-     github = "otwieracz";
++
++  modRoot = "./agent";
++
++  vendorSha256 = "19gsfhh6idqysdxhpq45sq35gw19adz9lp83krjlhzj1vqm59qma";
++
++  buildFlagsArray = [ "-ldflags=-s -w -X main.AgentVersion=v${version}" ];
++
++  meta = with stdenv.lib; {
++    description =
++      "Enables easy access any Linux device behind firewall and NAT";
++    longDescription = ''
++      ShellHub is a modern SSH server for remotely accessing Linux devices via
++      command line (using any SSH client) or web-based user interface, designed
++      as an alternative to _sshd_. Think ShellHub as centralized SSH for the the
++      edge and cloud computing.
++    '';
++    homepage = "https://shellhub.io/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ otavio ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 12ecc6e4e2c2..66bdcbeaca24 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2587,6 +2587,8 @@ in
+ 
+   shell-hist = callPackage ../tools/misc/shell-hist { };
+ 
++  shellhub-agent = callPackage ../applications/networking/shellhub-agent { };
++
+   simdjson = callPackage ../development/libraries/simdjson { };
+ 
+   simg2img = callPackage ../tools/filesystems/simg2img { };
