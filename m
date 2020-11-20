@@ -1,31 +1,33 @@
-From: "jkachmar" <jkachmar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell builds do not always build/source test dependencies
-Date: Fri, 20 Nov 2020 17:50:17 +0000
-Message-ID: <104349.c731313723@nixpkgs.nixlore.dev>
-In-Reply-To: <104349@nixpkgs.nixlore.dev>
-References: <104349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] ctrlr: init at 5.3.201
+Date: Fri, 20 Nov 2020 17:50:27 +0000
+Message-ID: <104396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104349#issuecomment-731313723
-X-GitHub-Login: jkachmar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104396
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First off thanks for getting around to this so quickly, and I appreciate all of the elucidation in this thread (and elsewhere)!
+###### Motivation for this change
 
-Having slept on it, I think what I _really_ want (and what might be more generally useful) is closer to what @expipiplus1 is saying (https://github.com/NixOS/nixpkgs/issues/104349#issuecomment-731154475).
+Control your MIDI life (MIDI editor for all your hardware)
 
-Specifically, it seems like there should be some attributes for the fake package that's used to construct the shell environment which allow us to include these sorts of other dependencies irrespective to `doCheck` (etc.).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-
-It seems reasonable that local developers would want Nix to manage all of their dependencies (i.e. `cabal test`, `cabal bench`, and `cabal run` shouldn't have to access Hackage at all).
-
-However it _also_ seems reasonable that the compilation/inclusion of these dependencies in the `nix-shell`'s exposed `pkgdb` isn't coupled with whether or not the test/bench suite is actually run when the environment is constructed. It's often very useful to drop into a `cabal repl` (or even plain `ghci`) session to muck around with some dependencies that are used within the project, even if I don't intend to build it at all.
-
----
-
-The counterargument to the behavior described above is that changing `mkDerivation` is cache-invalidating, and I imagine most people are either pulling from the Nix binary cache or some hosted build cache fed from a CI process (which can probably run test/benchmark suites without issue).
-
-Does that make sense, and do you know if there's a way that the Haskell build framework could be updated to support this kind of exposure?
+GitHub: https://github.com/NixOS/nixpkgs/pull/104396
+base-commit: 8585991bfb629edda1e42c191bef935d9d70d690
