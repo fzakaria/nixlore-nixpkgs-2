@@ -1,36 +1,33 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuspell: 4.0.1 -> 4.2.0
-Date: Fri, 20 Nov 2020 00:37:20 +0000
-Message-ID: <104291.r534990369@nixpkgs.nixlore.dev>
-In-Reply-To: <104291@nixpkgs.nixlore.dev>
-References: <104291@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_nixos:_release-combined:_only_build_the_amazon_imag?= =?utf-8?q?e_for_x86=5F64,aarch=E2=80=A6?=
+Date: Fri, 20 Nov 2020 00:39:18 +0000
+Message-ID: <104335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104291#pullrequestreview-534990369
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104335
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+…64-linux -- exclude i686
 
-Result of `nix path-info -S`
-```
-/nix/store/kp07g7dikb9my3x67l43zqpp1z4w2jp6-nuspell-4.0.1	   92477088
-/nix/store/6sq7cx9vzdxzjppsnpkl4w7c9w32irhc-nuspell-4.1.0	   92504448
-```
-Result of `nixpkgs-review pr 104291` [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+###### Things done
 
-- nuspell
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.155-1.pvops.qubes.x86_64, Fedora, 32 (Thirty Two)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201118_79aa7d9`
- - channels(user): `"nixpkgs-21.03pre252431.4f3475b113c"`
- - nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`
-
-Reviewed-by: omasanori <omasanori@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104335
+base-commit: 854f78d1555e55d4f623b46b528d180a5c2a5008
