@@ -1,15 +1,29 @@
 From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cre2: 0.3.0 -> 0.3.6
-Date: Fri, 20 Nov 2020 14:04:57 +0000
-Message-ID: <104127.c731189140@nixpkgs.nixlore.dev>
-In-Reply-To: <104127@nixpkgs.nixlore.dev>
-References: <104127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unit: 1.20.0 -> 1.21.0
+Date: Fri, 20 Nov 2020 14:10:26 +0000
+Message-ID: <104363.rc527714744@nixpkgs.nixlore.dev>
+In-Reply-To: <104363.patch.d78ef1f3b5ce@nixpkgs.nixlore.dev>
+References: <104363@nixpkgs.nixlore.dev> <104363.patch.d78ef1f3b5ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104127#issuecomment-731189140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104363#discussion_r527714744
 X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are right, but interestingly the hash didn't change with 0.3.6 - continues to build locally too, but I'll wait for OfBorg as a sanity check
+> diff --git a/pkgs/servers/http/unit/default.nix b/pkgs/servers/http/unit/default.nix
+> @@ -30,19 +31,19 @@ let
+> [...]
+>  in stdenv.mkDerivation rec {
+> -  version = "1.20.0";
+> +  version = "1.21.0";
+>    pname = "unit";
+>  
+>    src = fetchFromGitHub {
+>      owner = "nginx";
+>      repo = "unit";
+
+```suggestion
+    repo = pname;
+```
