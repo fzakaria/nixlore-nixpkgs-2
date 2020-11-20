@@ -1,53 +1,59 @@
 From: "Robert Djubek" <envy1988@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/23] haskellPackages.glirc: unbreak
-Date: Fri, 20 Nov 2020 21:52:04 +0000
-Message-ID: <104424.patch.30c00260776e@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/23] haskellPackages.matterhorn: unbreak
+Date: Fri, 20 Nov 2020 21:52:05 +0000
+Message-ID: <104424.patch.6d32709b2497@nixpkgs.nixlore.dev>
 In-Reply-To: <104424@nixpkgs.nixlore.dev>
 References: <104424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104424/commits/30c00260776e2c0aaf7565469939d08debe0ed2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104424/commits/6d32709b2497316ad44bce185fc01828ac48babf
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+haskellPackages.mattermost-api: unbreak
+haskellPackages.mattermost-api-qc: unbreak
 ---
- pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
- .../development/haskell-modules/configuration-hackage2nix.yaml | 2 +-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix   | 3 ++-
+ .../haskell-modules/configuration-hackage2nix.yaml          | 6 +++---
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index cda3504f04eb..885ea2dde701 100644
+index 885ea2dde701..44af72af1cf7 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -295,6 +295,9 @@ self: super: {
-   github-rest = dontCheck super.github-rest;  # test suite needs the network
-   gitlib-cmdline = dontCheck super.gitlib-cmdline;
-   GLFW-b = dontCheck super.GLFW-b;                      # https://github.com/bsl/GLFW-b/issues/50
-+  #next release supports random 1.1; jailbroken because i didn't know about vty when glguy was updating the bounds
-+  #should be fixed soon. maybe even before this is merged. currently glirc is 2.37
-+  glirc = doJailbreak (super.glirc.override { random = self.random_1_2_0; });
-   hackport = dontCheck super.hackport;
-   hadoop-formats = dontCheck super.hadoop-formats;
-   haeredes = dontCheck super.haeredes;
+@@ -338,7 +338,8 @@ self: super: {
+     then dontCheck super.math-functions # "erf table" test fails on Darwin https://github.com/bos/math-functions/issues/63
+     else super.math-functions;
+   matplotlib = dontCheck super.matplotlib;
+-
++  # https://github.com/matterhorn-chat/matterhorn/issues/679 they do not want to be on stackage
++  matterhorn = doJailbreak super.matterhorn; # this is needed until the end of time :')
+   memcache = dontCheck super.memcache;
+   metrics = dontCheck super.metrics;
+   milena = dontCheck super.milena;
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index a53ceb4e12db..479dfb1374d7 100644
+index 479dfb1374d7..b34826bf309b 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2696,6 +2696,7 @@ package-maintainers:
-   kiwi:
-     - config-schema
+@@ -2698,6 +2698,9 @@ package-maintainers:
      - config-value
-+    - glirc
+     - glirc
      - irc-core
++    - matterhorn
++    - mattermost-api
++    - mattermost-api-qc
      - QuickCheck_2_14_2
      - random_1_2_0
-@@ -5533,7 +5534,6 @@ broken-packages:
-   - gli
-   - glicko
-   - glider-nlp
--  - glirc
-   - GLMatrix
-   - glob-posix
-   - global
+     - Unique
+@@ -7739,9 +7742,6 @@ broken-packages:
+   - matrix-market
+   - matrix-sized
+   - matsuri
+-  - matterhorn
+-  - mattermost-api
+-  - mattermost-api-qc
+   - maude
+   - maxent
+   - maxent-learner-hw
