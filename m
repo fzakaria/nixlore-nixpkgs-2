@@ -1,52 +1,33 @@
-From: "Gregory Rudolph" <rudi@nightmare.haus>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Why is pam_unix required, even if unixAuth = false
-Date: Fri, 20 Nov 2020 03:21:53 +0000
-Message-ID: <104346.patch.4283a9df9d65@nixpkgs.nixlore.dev>
-In-Reply-To: <104346@nixpkgs.nixlore.dev>
-References: <104346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] topgrade: 5.9.1 -> 6.0.0
+Date: Fri, 20 Nov 2020 03:37:18 +0000
+Message-ID: <104347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104346/commits/4283a9df9d6522d05733eb0ba98e0db7235df63e
-X-GitHub-Login: Rudi9719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104347
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/security/pam.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-index a517f9e51ce1..a45b8d2058c8 100644
---- a/nixos/modules/security/pam.nix
-+++ b/nixos/modules/security/pam.nix
-@@ -372,7 +372,8 @@ let
-       text = mkDefault
-         (''
-           # Account management.
--          account required pam_unix.so
-+          ${optionalString unixAuth
-+            "account required pam_unix.so"}
-           ${optionalString use_ldap
-               "account sufficient ${pam_ldap}/lib/security/pam_ldap.so"}
-           ${optionalString (config.services.sssd.enable && cfg.sssdStrictAccess==false)
-@@ -424,7 +425,8 @@ let
-             || cfg.googleAuthenticator.enable
-             || cfg.gnupg.enable
-             || cfg.duoSecurity.enable)) ''
--              auth required pam_unix.so ${optionalString cfg.allowNullPassword "nullok"} ${optionalString cfg.nodelay "nodelay"} likeauth
-+              ${optionalString unixAuth
-+                  "auth required pam_unix.so ${optionalString cfg.allowNullPassword "nullok"} ${optionalString cfg.nodelay "nodelay"} likeauth"}
-               ${optionalString config.security.pam.enableEcryptfs
-                 "auth optional ${pkgs.ecryptfs}/lib/security/pam_ecryptfs.so unwrap"}
-               ${optionalString cfg.pamMount
-@@ -477,7 +479,8 @@ let
-           ${optionalString cfg.setEnvironment ''
-             session required pam_env.so conffile=${config.system.build.pamEnvironment} readenv=0
-           ''}
--          session required pam_unix.so
-+          ${optionalString unixAuth 
-+            "session required pam_unix.so"}
-           ${optionalString cfg.setLoginUid
-               "session ${
-                 if config.boot.isContainer then "optional" else "required"
+https://github.com/r-darwish/topgrade/releases/tag/v6.0.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104347
+base-commit: a44993447728f8f5d897894f5d158aad2305db5e
