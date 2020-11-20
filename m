@@ -1,19 +1,23 @@
-From: "supersven" <supersven@users.noreply.github.com>
+From: "timstott" <timstott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MIPS cross GCC fails to build
-Date: Fri, 20 Nov 2020 07:18:16 +0000
-Message-ID: <103959.c730956465@nixpkgs.nixlore.dev>
-In-Reply-To: <103959@nixpkgs.nixlore.dev>
-References: <103959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] terraform-providers: build automated providers with Go module
+Date: Fri, 20 Nov 2020 07:45:22 +0000
+Message-ID: <103822.rc527495391@nixpkgs.nixlore.dev>
+In-Reply-To: <103822.rc527280270@nixpkgs.nixlore.dev>
+References: <103822@nixpkgs.nixlore.dev> <103822.rc527280270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103959#issuecomment-730956465
-X-GitHub-Login: supersven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103822#discussion_r527495391
+X-GitHub-Login: timstott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this issue is really related to the `binutils` version. My mistake in my previous attempt was that I forgot to update the hash of the `binutils` source package.
+> diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+> @@ -7,7 +8,23 @@
+>  let
+>    list = lib.importJSON ./providers.json;
+>  
+> -  toDrv = name: data:
+> +  buildWithGoModule = name: data:
 
-Unfortunate there's now another error: https://gist.github.com/supersven/3c55d054baf800ee0e4bd8f2910965ba
-
-I commented out some patches, because some didn't apply to the newer `binutils` version.  Have to check if that relates somehow.
+Excellent spot, fixed in both `buildWithGoModule` and `buildWithGoPackage` :bow:
