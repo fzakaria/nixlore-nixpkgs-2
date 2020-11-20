@@ -1,40 +1,33 @@
-From: "Michiel Leenaars" <ml.software@leenaa.rs>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Sylk: 2.9.2 -> 2.9.3
-Date: Fri, 20 Nov 2020 08:56:38 +0000
-Message-ID: <104366.patch.4a0aa9fb7996@nixpkgs.nixlore.dev>
-In-Reply-To: <104366@nixpkgs.nixlore.dev>
-References: <104366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.poor-mans-t-sql-formatter-cli: init at 1.6.10
+Date: Fri, 20 Nov 2020 08:59:54 +0000
+Message-ID: <104367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104366/commits/4a0aa9fb7996d236fb7234fa814fa1ee1a222552
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104367
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/Sylk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/Sylk/default.nix b/pkgs/applications/networking/Sylk/default.nix
-index 3ba91b6abc55..9f5378d761aa 100644
---- a/pkgs/applications/networking/Sylk/default.nix
-+++ b/pkgs/applications/networking/Sylk/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "Sylk";
--  version = "2.9.2";
-+  version = "2.9.3";
- in
- 
- appimageTools.wrapType2 rec {
-@@ -10,7 +10,7 @@ appimageTools.wrapType2 rec {
- 
-   src = fetchurl {
-     url = "http://download.ag-projects.com/Sylk/Sylk-${version}-x86_64.AppImage";
--    hash = "sha256-pfzTeKxY2fs98mgvhzaI/uBbYYkxfnQ+6jQ+gTSeEkA=";
-+    hash = "sha256-JH/TUGAYZTIb/L926CoYb5yzPtbOKVmnWRmHO6DxDyY=";
-   };
- 
-   profile = ''
+I needed it.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104367
+base-commit: 729ed5ce6af08f8f2c414da7018d2997742e2f9c
