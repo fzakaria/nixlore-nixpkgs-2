@@ -1,30 +1,32 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.cassandra-driver: mark broken
-Date: Fri, 20 Nov 2020 01:28:40 +0000
-Message-ID: <104338.patch.6327cdc20d85@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.gipc: mark broken
+Date: Fri, 20 Nov 2020 01:28:41 +0000
+Message-ID: <104338.patch.cca955ba31b0@nixpkgs.nixlore.dev>
 In-Reply-To: <104338@nixpkgs.nixlore.dev>
 References: <104338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104338/commits/6327cdc20d85badea16b6cf363d0882be881163f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104338/commits/cca955ba31b0dc6bfac000e7ef55c6bfa90cdc46
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-geomet doesn't exist in nixpkgs
+no longer compatible with a recent version of gevent
 ---
- pkgs/development/python-modules/cassandra-driver/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/gipc/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cassandra-driver/default.nix b/pkgs/development/python-modules/cassandra-driver/default.nix
-index ecb1edf5958a..32cf844cf00c 100644
---- a/pkgs/development/python-modules/cassandra-driver/default.nix
-+++ b/pkgs/development/python-modules/cassandra-driver/default.nix
-@@ -42,5 +42,6 @@ buildPythonPackage rec {
-     description = "A Python client driver for Apache Cassandra";
-     homepage = "http://datastax.github.io/python-driver";
-     license = licenses.asl20;
-+    broken = true; # geomet doesn't exist
+diff --git a/pkgs/development/python-modules/gipc/default.nix b/pkgs/development/python-modules/gipc/default.nix
+index 3fe26f4a934b..04dc8b0c068d 100644
+--- a/pkgs/development/python-modules/gipc/default.nix
++++ b/pkgs/development/python-modules/gipc/default.nix
+@@ -27,6 +27,8 @@ buildPythonPackage rec {
+     '';
+     homepage = "http://gehrcke.de/gipc";
+     license = licenses.mit;
++    # gipc only has support for older versions of gevent
++    broken = versionOlder "1.6" gevent.version;
    };
+ 
  }
