@@ -1,15 +1,17 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-extension-layer: 2020-08-25 -> 2020-11-20
-Date: Fri, 20 Nov 2020 12:43:39 +0000
-Message-ID: <104380.c731148928@nixpkgs.nixlore.dev>
-In-Reply-To: <104380@nixpkgs.nixlore.dev>
-References: <104380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] tor: 0.4.3.6 -> 0.4.4.6
+Date: Fri, 20 Nov 2020 12:49:19 +0000
+Message-ID: <104365.c731151400@nixpkgs.nixlore.dev>
+In-Reply-To: <104365@nixpkgs.nixlore.dev>
+References: <104365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104380#issuecomment-731148928
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104365#issuecomment-731151400
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @doronbehar
+> You should probably just pick these three commits as they happend on master: [c1ed88e](https://github.com/NixOS/nixpkgs/commit/c1ed88eaee31fa90bcd10fc5c3259a769e29d0db), [b1c4352](https://github.com/NixOS/nixpkgs/commit/b1c43525d0da90263ab564932d6ec4b4ed3f8ac2) and [4c0678c](https://github.com/NixOS/nixpkgs/commit/4c0678ca9a4ba96eccceba80856581ef80cc1a3e).
+
+Updated the PR
