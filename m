@@ -1,15 +1,15 @@
-From: "jficz" <jficz@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client 3.0.3 crashes
-Date: Fri, 20 Nov 2020 13:35:17 +0000
-Message-ID: <103680.c731173461@nixpkgs.nixlore.dev>
-In-Reply-To: <103680@nixpkgs.nixlore.dev>
-References: <103680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.gitlab: 2.9.0 -> 3.1.0
+Date: Fri, 20 Nov 2020 13:39:14 +0000
+Message-ID: <103632.reopened.1605879554@nixpkgs.nixlore.dev>
+In-Reply-To: <103632@nixpkgs.nixlore.dev>
+References: <103632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103680#issuecomment-731173461
-X-GitHub-Login: jficz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103632
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's just what it spews to the stdout :) I was kind of surprised I didn't see that information anywhere above, that's why I posted it. I can try to do the actual backtrace if it may be beneficial.
+Reopened.
