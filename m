@@ -1,32 +1,40 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.astropy: fix build
-Date: Fri, 20 Nov 2020 21:00:45 +0000
-Message-ID: <104418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.astropy: fix build
+Date: Fri, 20 Nov 2020 21:00:46 +0000
+Message-ID: <104418.patch.6c397d5dc782@nixpkgs.nixlore.dev>
+In-Reply-To: <104418@nixpkgs.nixlore.dev>
+References: <104418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104418/commits/6c397d5dc782f56bbd264ce53e90a64200c6ee15
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-noticed it was failing reviewing another PR
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104418
-base-commit: 51fa5bbda966acc29b225d90ecaf070d6c7638ff
+ pkgs/development/python-modules/astropy/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/astropy/default.nix b/pkgs/development/python-modules/astropy/default.nix
+index 1affa4b50538..2658ba99b1f9 100644
+--- a/pkgs/development/python-modules/astropy/default.nix
++++ b/pkgs/development/python-modules/astropy/default.nix
+@@ -2,6 +2,8 @@
+ , fetchPypi
+ , buildPythonPackage
+ , isPy3k
++, cython
++, jinja2
+ , numpy
+ , pytest
+ , pytest-astropy
+@@ -19,7 +21,7 @@ buildPythonPackage rec {
+     sha256 = "cf69d1a3f140ca8fe1664202072201395495a73c334a69fc965fab6a6e1d281a";
+   };
+ 
+-  nativeBuildInputs = [ astropy-helpers ];
++  nativeBuildInputs = [ astropy-helpers cython jinja2 ];
+ 
+   propagatedBuildInputs = [ numpy pytest ]; # yes it really has pytest in install_requires
+ 
