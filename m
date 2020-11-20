@@ -1,15 +1,37 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell builds do not always build/source test dependencies
-Date: Fri, 20 Nov 2020 04:10:04 +0000
-Message-ID: <104349.c730832421@nixpkgs.nixlore.dev>
-In-Reply-To: <104349@nixpkgs.nixlore.dev>
-References: <104349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python2Packages.locustio: remove, unmaintained
+Date: Fri, 20 Nov 2020 04:19:56 +0000
+Message-ID: <104351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104349#issuecomment-730832421
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104351
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @expipiplus1, who I think touched the `shellFor` stuff recently and may be able to spot the bug sooner than I'll be able to take a good look at this.
+###### Motivation for this change
+it was last manually updated 30+ months ago. It's currently broken, and I would rather remove time-wasting packages, then try to polish something no one seems to care about.
+
+- no maintainer
+- no license
+
+It seems to be popular https://github.com/locustio/locust but it's not usable in it's current state.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104351
+base-commit: 14b3445b684d9d85a28ce789502abd32371a4db7
