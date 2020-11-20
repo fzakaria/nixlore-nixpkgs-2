@@ -1,27 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackage.python-crontab: init at 2.5.1
-Date: Fri, 20 Nov 2020 05:02:43 +0000
-Message-ID: <103970.rc527399100@nixpkgs.nixlore.dev>
-In-Reply-To: <103970.rc527335645@nixpkgs.nixlore.dev>
-References: <103970@nixpkgs.nixlore.dev> <103970.rc527335645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] batik: 1.6 -> 1.13
+Date: Fri, 20 Nov 2020 05:20:23 +0000
+Message-ID: <103838.c730857209@nixpkgs.nixlore.dev>
+In-Reply-To: <103838@nixpkgs.nixlore.dev>
+References: <103838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103970#discussion_r527399100
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103838#issuecomment-730857209
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-crontab/default.nix b/pkgs/development/python-modules/python-crontab/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "4bbe7e720753a132ca4ca9d4094915f40e9d9dc8a807a4564007651018ce8c31";
-> +  };
-> +
-> +  checkInputs = [ pytest ];
-> +  checkPhase = "pytest --deselect=tests/test_compatibility.py::CompatTestCase::test_07_non_posix_shell";
+**Reminder: Please review!**
 
-that's fair, but i would say the average test suite isn't likely to have that happen
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
