@@ -1,37 +1,24 @@
-From: "juselius" <juselius@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] nixos/kubernetes: add extraSANs to kubelet TLS cert.
-Date: Fri, 20 Nov 2020 19:35:07 +0000
-Message-ID: <104408@nixpkgs.nixlore.dev>
+Subject: Improve the minizinc and minizincide package
+Date: Fri, 20 Nov 2020 19:35:23 +0000
+Message-ID: <104409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104408
-X-GitHub-Login: juselius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104409
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Prerequisite: https://github.com/NixOS/nixpkgs/issues/104331
 
-###### Motivation for this change
+Issues:
+- [ ] The extent of disabled extensions needs research, but for example minizinc needs to be compiled with gecode "built in" to be able to handle some constraints such as the `regular(array [int] of var int: x, string: r)` predicate. So there should probably be optional flags for each solver that should be supported
+- [ ] The IDE as built currently is missing all default configuration and I'm not sure why or how to fix it yet
+- [ ] Not strictly a minizinc issue but Gecode needs a version where the executables are wrapped with the Qt infrastructure to allow using things like the GUI" GIST" search space explorer. This is probably also relevant to other solvers.
+- [ ] I'm not sure how it relates to the GIST stuff, but the CP Profiler integration should also be checked out
 
-Allow adding extra (IP) SANs to the kubelet TLS cert. Running services
-like metrics-server in secure mode tries to access kubelet over https
-using the node IP. If the the certificate does not contain the correct
-IP SANs, metrics server fails (unless started with--kubelet-insecure-tls).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+@Dekker1 sadly this isn't any sort of guarantee that I'll ever get around to fixing these issues in our distribution, but if you have any advice for functionality that I should check, I would appreciate the input. You can more or less assume that anything that depends on standard FHS and isn't handled by standard tooling like `--prefix=` will need to be fixed. All dependencies are passed in a sense explicitly, etc.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104408
-base-commit: 0ecf2a99ddbfef2ddb541c0afbfbb27a54c8a8cb
+GitHub: https://github.com/NixOS/nixpkgs/issues/104409
