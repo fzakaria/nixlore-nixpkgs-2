@@ -1,36 +1,39 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vulkan-extension-layer: 2020-08-25 -> 2020-11-20
-Date: Fri, 20 Nov 2020 12:42:49 +0000
-Message-ID: <104380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vulkan-extension-layer: 2020-08-25 -> 2020-11-20
+Date: Fri, 20 Nov 2020 12:42:50 +0000
+Message-ID: <104380.patch.768b1c3c2681@nixpkgs.nixlore.dev>
+In-Reply-To: <104380@nixpkgs.nixlore.dev>
+References: <104380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104380/commits/768b1c3c268144f06c0ab00a28d99e5cb16e85a6
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Includes a couple of important fixes:
-
-https://github.com/KhronosGroup/Vulkan-ExtensionLayer/pull/41
-https://github.com/KhronosGroup/Vulkan-ExtensionLayer/pull/38
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104380
-base-commit: af6dbe82b41fe1f07682623c8b99630b210f11d6
+ pkgs/tools/graphics/vulkan-extension-layer/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/graphics/vulkan-extension-layer/default.nix b/pkgs/tools/graphics/vulkan-extension-layer/default.nix
+index cea582851e49..3a7473530d60 100644
+--- a/pkgs/tools/graphics/vulkan-extension-layer/default.nix
++++ b/pkgs/tools/graphics/vulkan-extension-layer/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vulkan-extension-layer";
+-  version = "2020-08-25";
++  version = "2020-11-20";
+ 
+   src = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "Vulkan-ExtensionLayer";
+-    rev = "352f8e3e269ff2c650da50ce36313547c2a1fbb6";
+-    sha256 = "1503z1zj1xvjpry2h7fpg1frx7lcm54zs3azcgiv5i3ar4wqfkz9";
++    rev = "7474cb8e1f70e9f4a8bf382708a7f15465453af5";
++    sha256 = "1lxkgcnv32wqk4hlckv13xy84g38jzgc4qxp9vsbkrgz87hkdvwj";
+   };
+ 
+   nativeBuildInputs = [ cmake jq ];
