@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [20.03] mutt: 1.14.6 -> 2.0.2
-Date: Fri, 20 Nov 2020 23:06:46 +0000
-Message-ID: <104423.c731452547@nixpkgs.nixlore.dev>
-In-Reply-To: <104423@nixpkgs.nixlore.dev>
-References: <104423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] ctrlr: init at 5.3.201
+Date: Fri, 20 Nov 2020 23:08:56 +0000
+Message-ID: <104396.rc528017526@nixpkgs.nixlore.dev>
+In-Reply-To: <104396.patch.2d47131a3fec@nixpkgs.nixlore.dev>
+References: <104396@nixpkgs.nixlore.dev> <104396.patch.2d47131a3fec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104423#issuecomment-731452547
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104396#discussion_r528017526
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds reasonable. The patch didn't seem to hard (in case of `neomutt`) to apply, so I already did this on 20.03 for `neomutt`: https://github.com/NixOS/nixpkgs/commit/c2967aeb05a986966c34923c69f9ade325b2b1eb
+> diff --git a/pkgs/applications/audio/ctrlr/default.nix b/pkgs/applications/audio/ctrlr/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  pname = "ctrlr";
+> +  version = "5.3.201";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "RomanKubiak";
+> +    repo = "ctrlr";
+> +    # Scripts/git-revision.sh
+> +    rev = "179e457a5280566df65645b49bebf6b424c3f4ca";
+
+Please track the 6.0 release except if there is a good reason not to.
