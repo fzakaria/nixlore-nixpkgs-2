@@ -1,38 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thonny: 3.2.7 -> 3.3.0
-Date: Fri, 20 Nov 2020 17:24:13 +0000
-Message-ID: <104391.patch.11672f2d5629@nixpkgs.nixlore.dev>
-In-Reply-To: <104391@nixpkgs.nixlore.dev>
-References: <104391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.glom: 20.8.0 -> 20.11.0
+Date: Fri, 20 Nov 2020 17:25:27 +0000
+Message-ID: <104387.r535631051@nixpkgs.nixlore.dev>
+In-Reply-To: <104387@nixpkgs.nixlore.dev>
+References: <104387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104391/commits/11672f2d562997f47f1fc98c439ef67d3db45081
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104387#pullrequestreview-535631051
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/thonny/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/thonny/default.nix b/pkgs/applications/editors/thonny/default.nix
-index 706d3fd71763..c3710cf5b22b 100644
---- a/pkgs/applications/editors/thonny/default.nix
-+++ b/pkgs/applications/editors/thonny/default.nix
-@@ -4,13 +4,13 @@ with python3.pkgs;
- 
- buildPythonApplication rec {
-   pname = "thonny";
--  version = "3.2.7";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0gzvdgg5l4j0wgkh7lp4wjabrpxvvs5m7mnpszqixxijdffjd4cj";
-+    sha256 = "1k1iy01az65w463j6id7iyrbinjbjd220i100mrnxyn569dxmf34";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+LGTM
+
+Result of nixpkgs-review pr 104387 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- python27Packages.glom
+- python37Packages.glom
+- python38Packages.glom
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
