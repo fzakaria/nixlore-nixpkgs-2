@@ -1,53 +1,44 @@
-From: "jasom" <jasom@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Emoji presentations not working in GTK applications
-Date: Fri, 20 Nov 2020 19:44:01 +0000
-Message-ID: <104410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] python3.pkgs.pipInstallHook: don't warn on script installation
+Date: Fri, 20 Nov 2020 19:45:50 +0000
+Message-ID: <104411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104410
-X-GitHub-Login: jasom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104411
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-GTK applications do not appear to render emojis at all.  Some render it as a blank space, some render with no width at all.  I have confirmed that font-fallback in general works, so it's an emoji specific issue.  On Ubuntu 18 the same applications will display the emoji
+###### Motivation for this change
+we don't have `$out/bin` on the PATH when installing scripts, so pip will issue a warning:
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Open any of Dino, Gajim, Evolution, gvim with GTK support.  Other GTK applications are likely to show the same behavior
-2. Paste 🕹️ 🕹 anywhere input is accepted (e.g. a new e-mail in evolution)
-3. Observe that only the second (text presentation) emoji appears, not the first.
-4. To confirm that pasting both characters works in general, paste into any KDE application (e.g. kate)
-
-**Expected behavior**
-Both characters should appear
-
-**Additional context**
-I suspect pango because I think that's what GTK uses for font rendering, so I've tagged raskin.
-
-**Notify maintainers**
-@7c6f434c 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.72, NixOS, 20.09.1758.3090c650411 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(aidenn): `""`
- - channels(root): `"nixos-20.09.1758.3090c650411"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
+master:
 ```
+Installing collected packages: pip
+  WARNING: The scripts pip, pip3 and pip3.8 are installed in '/nix/store/kv23pa2s08mljd4fyl6gl8hdhgfpkgjg-python3.8-pip-20.2.4/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Successfully installed pip-20.2.4
+```
+this PR:
+```
+Installing collected packages: pip
+Successfully installed pip-20.2.4
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/104410
+GitHub: https://github.com/NixOS/nixpkgs/pull/104411
+base-commit: 70ecb218f1d12ee4825d1c511573be51038af70b
