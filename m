@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ceph build broken in unstable
-Date: Fri, 20 Nov 2020 17:21:23 +0000
-Message-ID: <104047.c731297198@nixpkgs.nixlore.dev>
-In-Reply-To: <104047@nixpkgs.nixlore.dev>
-References: <104047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-slicer: 2.2.54.2 -> 2.3.55.2
+Date: Fri, 20 Nov 2020 17:52:55 +0000
+Message-ID: <103769.c731316474@nixpkgs.nixlore.dev>
+In-Reply-To: <103769@nixpkgs.nixlore.dev>
+References: <103769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104047#issuecomment-731297198
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103769#issuecomment-731316474
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yea, that's what I ended up doing for https://github.com/NixOS/nixpkgs/pull/104225 , is just using `find`
+@cab404 updated to 2.3.55.1 now, see how this version works for you?
