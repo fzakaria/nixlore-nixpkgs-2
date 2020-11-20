@@ -1,24 +1,17 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.tensorflow_2: 2.3.0 -> 2.3.1
-Date: Fri, 20 Nov 2020 19:52:43 +0000
-Message-ID: <104400.r535733368@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2020 19:55:58 +0000
+Message-ID: <104400.c731377640@nixpkgs.nixlore.dev>
 In-Reply-To: <104400@nixpkgs.nixlore.dev>
 References: <104400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104400#pullrequestreview-535733368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104400#issuecomment-731377640
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To comply with [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes) please have the commit message name be of the format
-```
-<pkg-name>: <subject-line>
-```
-for more examples, please look at https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes
+> Because ML software in nix is currently in an awful state, I fully expect everything to break on this point release update, because of course it will.
 
-in your case, the commit message should be:
-```
-python3Packages.tensorflow_2: 2.3.0 -> 2.3.1
-```
+ML software in general is in an awful state. There's reasons why Anaconda is a multi-million dollar company, and it's main focus is attempting to make ML not suck.
