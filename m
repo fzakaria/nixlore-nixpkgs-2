@@ -1,17 +1,27 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flood: init at 3.1.0
-Date: Fri, 20 Nov 2020 11:20:33 +0000
-Message-ID: <102552.c731110726@nixpkgs.nixlore.dev>
-In-Reply-To: <102552@nixpkgs.nixlore.dev>
-References: <102552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclear: init at 0.6.6
+Date: Fri, 20 Nov 2020 11:42:36 +0000
+Message-ID: <102497.rc527636497@nixpkgs.nixlore.dev>
+In-Reply-To: <102497.rc525737593@nixpkgs.nixlore.dev>
+References: <102497@nixpkgs.nixlore.dev> <102497.rc525737593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102552#issuecomment-731110726
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102497#discussion_r527636497
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/pkgs/applications/audio/nuclear/default.nix b/pkgs/applications/audio/nuclear/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    cp -r ${appimageContents}/usr/share/icons $out/share
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Streaming music player that finds free music for you";
+> +    homepage = "https://nuclear.js.org/";
+> +    license = licenses.agpl3Plus;
+> +    maintainers = [ maintainers.ivar ];
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
+Well yes, but a second maintainer can also make that change when it is actually useful.
