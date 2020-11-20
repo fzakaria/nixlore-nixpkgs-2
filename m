@@ -1,16 +1,23 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3altlayout: init at 0.3
-Date: Fri, 20 Nov 2020 20:39:40 +0000
-Message-ID: <104321.c731396343@nixpkgs.nixlore.dev>
-In-Reply-To: <104321@nixpkgs.nixlore.dev>
-References: <104321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] asciidoctor: add revealjs support
+Date: Fri, 20 Nov 2020 20:40:38 +0000
+Message-ID: <104404.c731396758@nixpkgs.nixlore.dev>
+In-Reply-To: <104404@nixpkgs.nixlore.dev>
+References: <104404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104321#issuecomment-731396343
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104404#issuecomment-731396758
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien Thanks for the feedback.
-All done!
+since this change causes over 500 rebuilds, do you mind targeting the staging branch
+
+```
+git rebase --onto=staging HEAD~1
+git push .. ... --force
+```
+then change the base branch in the github PR from `master` -> `staging`
+
+See https://nixos.org/nixpkgs/manual/#submitting-changes-staging-branch for more details on staging branch
