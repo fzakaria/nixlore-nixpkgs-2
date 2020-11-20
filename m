@@ -1,23 +1,35 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "Rudi9719" <Rudi9719@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install: don't prompt for passwords when mutableUsers = false
-Date: Fri, 20 Nov 2020 03:19:14 +0000
-Message-ID: <104343.rc527368075@nixpkgs.nixlore.dev>
-In-Reply-To: <104343.patch.0b36e652a9be@nixpkgs.nixlore.dev>
-References: <104343@nixpkgs.nixlore.dev> <104343.patch.0b36e652a9be@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Why is pam_unix required, even if unixAuth = false
+Date: Fri, 20 Nov 2020 03:21:52 +0000
+Message-ID: <104346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104343#discussion_r527368075
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104346
+X-GitHub-Login: Rudi9719
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -200,7 +200,7 @@ fi
->  # Ask the user to set a root password, but only if the passwd command
->  # exists (i.e. when mutable user accounts are enabled).
->  if [[ -z $noRootPasswd ]] && [ -t 0 ]; then
-> -    if nixos-enter --root "$mountPoint" -c 'test -e /nix/var/nix/profiles/system/sw/bin/passwd'; then
-> +    if jq -e '.mutableUsers' "$system/users-groups.json" > /dev/null; then
+This is more of a proposal/question than an actual pull request. Not sure how to actually test it!
 
-this should also have a fallback to cover when the json file doesnt exist, for users installing an old nixpkgs with a new nixos-install
+###### Motivation for this change
+I was unable to set security.pam.services.sshd.unixAuth to false, and was having issues with SDDM/SSSD previously #94744 then I noticed no matter what, pam_unix.so was marked as required. Even if unixAuth = false.
+
+###### Things done
+Wrapped all * required pam_unix.so in optionalString's based on other lines I saw in this file. Not sure if that would fix my problem or not, hoping someone who knows more about NixOS could weigh in. I'd also like to note that SSSD worked with SSH/Console log in out of the box when I opened #94744 and are now both borked for some reason.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104346
+base-commit: a44993447728f8f5d897894f5d158aad2305db5e
