@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Merge staging-20.03 into release-20.03
-Date: Fri, 20 Nov 2020 07:07:21 +0000
-Message-ID: <104362.c730952176@nixpkgs.nixlore.dev>
-In-Reply-To: <104362@nixpkgs.nixlore.dev>
-References: <104362@nixpkgs.nixlore.dev>
+Subject: Re: Haskell builds do not always build/source test dependencies
+Date: Fri, 20 Nov 2020 07:13:44 +0000
+Message-ID: <104349.c730954774@nixpkgs.nixlore.dev>
+In-Reply-To: <104349@nixpkgs.nixlore.dev>
+References: <104349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104362#issuecomment-730952176
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104349#issuecomment-730954774
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt so there was nothing on staging-20.03 after all.
+I sent a PR with an example of getting this to work: https://github.com/jkachmar/haskell-nix-repro/pull/1.  I left some commentary there.
