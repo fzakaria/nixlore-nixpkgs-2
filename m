@@ -1,34 +1,44 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Merge staging-20.03 into release-20.03
-Date: Fri, 20 Nov 2020 07:06:34 +0000
-Message-ID: <104362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] openldap: add patch to fix unauthenticated nullptr dereference in slapd
+Date: Fri, 20 Nov 2020 07:06:35 +0000
+Message-ID: <104362.patch.3b3b0d5ba7b3@nixpkgs.nixlore.dev>
+In-Reply-To: <104362@nixpkgs.nixlore.dev>
+References: <104362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104362/commits/3b3b0d5ba7b355eaf2a49f7ab362516c463ee559
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This vulnerability does not have a CVE yet.
 
-Metrics job is failing on release-20.03 and staging-20.03, blocking any channel advance.
-https://hydra.nixos.org/job/nixpkgs/staging-20.03/unstable#tabs-constituents
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://security-tracker.debian.org/tracker/TEMP-0000000-DD4835
+https://bugs.openldap.org/show_bug.cgi?id=9370
+(cherry picked from commit 307abd9eae0d02de7a517a309145d0d9f162706f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104362
-base-commit: d488daf8504ef1838c6b89f7add9bf370757afe4
+ pkgs/development/libraries/openldap/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index d73713546027..5236f227741e 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -8,6 +8,16 @@ stdenv.mkDerivation rec {
+     sha256 = "1f46nlfwmys110j36sifm7ah8m8f3s10c3vaiikmmigmifapvdaw";
+   };
+ 
++  patches = [
++    (fetchurl {
++      # Fix a null-ptr dereference for unauthenticated packet in slapd
++      # NO CVE yet
++      # https://bugs.openldap.org/show_bug.cgi?id=9370
++      url = "https://git.openldap.org/openldap/openldap/-/commit/4c774220a752bf8e3284984890dc0931fe73165d.patch";
++      sha256 = "1vkbb6szscnhch5zzf6iq104l3dkwd50rih8jk9y0s2vgyz76mil";
++    })
++  ];
++
+   # TODO: separate "out" and "bin"
+   outputs = [ "out" "dev" "man" "devdoc" ];
+ 
