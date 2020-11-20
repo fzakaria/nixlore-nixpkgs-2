@@ -1,23 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 0.12.0 -> 0.12.1
-Date: Fri, 20 Nov 2020 06:41:01 +0000
-Message-ID: <104146.r535149142@nixpkgs.nixlore.dev>
-In-Reply-To: <104146@nixpkgs.nixlore.dev>
-References: <104146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: enable security hardening flags
+Date: Fri, 20 Nov 2020 06:49:38 +0000
+Message-ID: <104091.c730933390@nixpkgs.nixlore.dev>
+In-Reply-To: <104091@nixpkgs.nixlore.dev>
+References: <104091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104146#pullrequestreview-535149142
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104091#issuecomment-730933390
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for responding.
 
-LGTM
+>I've quite possibly missed conversation on this elsewhere
 
-Result of nixpkgs-review pr 104146 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+You did not.
 
-- gleam
+>But the first round of compiling hscolour would be in the bootstrap, using an 8.10.2 binary compiled for debian/ubuntu, so it would probably need to be compiling without pie in that phase.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+That is the problem. I am unsure how to disable it because `hardeningDisable = [ "pie" ];` is not respected in https://github.com/NixOS/nixpkgs/tree/staging/pkgs/development/compilers/ghc or https://github.com/NixOS/nixpkgs/tree/staging/pkgs/development/haskell-modules.
