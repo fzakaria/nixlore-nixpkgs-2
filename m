@@ -1,19 +1,17 @@
-From: "Loyalsoldier" <Loyalsoldier@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray: 4.31.0 -> 4.32.1
-Date: Fri, 20 Nov 2020 09:31:20 +0000
-Message-ID: <103220.c731055179@nixpkgs.nixlore.dev>
-In-Reply-To: <103220@nixpkgs.nixlore.dev>
-References: <103220@nixpkgs.nixlore.dev>
+Subject: Re: pkgsStatic.wayland does not compile
+Date: Fri, 20 Nov 2020 13:53:06 +0000
+Message-ID: <103193.c731182756@nixpkgs.nixlore.dev>
+In-Reply-To: <103193@nixpkgs.nixlore.dev>
+References: <103193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103220#issuecomment-731055179
-X-GitHub-Login: Loyalsoldier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103193#issuecomment-731182756
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-V2Ray v4.33.0 has removed XTLS, so it still be licensed under MIT.
+> Thoughts after a quick chat on #wayland, does it even make sense to be linking against libwayland statically considering it's linked dynamically by mesa?
 
-https://github.com/v2fly/v2ray-core/releases/tag/v4.33.0
-
-And BTW, you can change the official website of V2Ray to https://www.v2fly.org
+You might want to build mesa statically (if that's possible)?
