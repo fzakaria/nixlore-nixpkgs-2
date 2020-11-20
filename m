@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.elasticsearch-dsl: 7.2.1 -> 7.3.0
-Date: Fri, 20 Nov 2020 05:02:48 +0000
-Message-ID: <104339.r535090641@nixpkgs.nixlore.dev>
-In-Reply-To: <104339@nixpkgs.nixlore.dev>
-References: <104339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.devpi-common: 3.5.0 -> 3.6.0
+Date: Fri, 20 Nov 2020 05:03:18 +0000
+Message-ID: <104344.r535091494@nixpkgs.nixlore.dev>
+In-Reply-To: <104344@nixpkgs.nixlore.dev>
+References: <104344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104339#pullrequestreview-535090641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104344#pullrequestreview-535091494
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,12 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 104339 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+Result of nixpkgs-review pr 104344 [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
 
-- python27Packages.elasticsearchdsl (python27Packages.elasticsearch-dsl)
-- python37Packages.elasticsearchdsl (python37Packages.elasticsearch-dsl)
-- python38Packages.elasticsearchdsl (python38Packages.elasticsearch-dsl)
+- devpi-client
+- devpi-server
+- python27Packages.devpi-common
+- python37Packages.devpi-common
+- python38Packages.devpi-common
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
