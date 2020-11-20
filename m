@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.lightgbm: 3.0.0 -> 3.1.0
-Date: Fri, 20 Nov 2020 12:42:26 +0000
-Message-ID: <104379.patch.c1c1937a3ca3@nixpkgs.nixlore.dev>
-In-Reply-To: <104379@nixpkgs.nixlore.dev>
-References: <104379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vulkan-extension-layer: 2020-08-25 -> 2020-11-20
+Date: Fri, 20 Nov 2020 12:42:49 +0000
+Message-ID: <104380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104379/commits/c1c1937a3ca33fe90e96a634664b8f30269bc25a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104380
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/lightgbm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/lightgbm/default.nix b/pkgs/development/python-modules/lightgbm/default.nix
-index 27b2e9487764..e9bcd0ed895e 100644
---- a/pkgs/development/python-modules/lightgbm/default.nix
-+++ b/pkgs/development/python-modules/lightgbm/default.nix
-@@ -10,11 +10,11 @@
- 
- buildPythonPackage rec {
-   pname = "lightgbm";
--  version = "3.0.0";
-+  version = "3.1.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "05f5b358469a679dbf27521d926750ca53ff1e61a6c0293d49af30094ebd9d4a";
-+    sha256 = "0d0abcb1035a7f50226412a78993d61830621e16fd6fa685bbf178c97b0d6e82";
-   };
- 
-   nativeBuildInputs = [
+Includes a couple of important fixes:
+
+https://github.com/KhronosGroup/Vulkan-ExtensionLayer/pull/41
+https://github.com/KhronosGroup/Vulkan-ExtensionLayer/pull/38
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104380
+base-commit: af6dbe82b41fe1f07682623c8b99630b210f11d6
