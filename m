@@ -1,35 +1,38 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [20.03] mutt: 1.14.6 -> 2.0.2
-Date: Fri, 20 Nov 2020 21:50:47 +0000
-Message-ID: <104423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mutt: 1.14.6 -> 1.14.7
+Date: Fri, 20 Nov 2020 21:50:48 +0000
+Message-ID: <104423.patch.bacb3fac0f0d@nixpkgs.nixlore.dev>
+In-Reply-To: <104423@nixpkgs.nixlore.dev>
+References: <104423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104423/commits/bacb3fac0f0dfb1762afd62b36b5837b163f3fe5
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of #104399, fixes CVE-2020-28896
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Cc: @matthiasbeyer
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
+(cherry picked from commit 91116f2c937768585ee4ef5c3bc9aa16f1efbbcb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104423
-base-commit: 6d27bb8d759a16829f8bbf9a07637b7eec01e464
+ pkgs/applications/networking/mailreaders/mutt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
+index 220dd01a80df..9017c2098b77 100644
+--- a/pkgs/applications/networking/mailreaders/mutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
+@@ -27,11 +27,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "mutt";
+-  version = "1.14.6";
++  version = "1.14.7";
+ 
+   src = fetchurl {
+     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
+-    sha256 = "0i0q6vwhnb1grimsrpmz8maw255rh9k0laijzxkry6xqa80jm5s7";
++    sha256 = "0r58xnjgkw0kmnnzhb32mk5gkkani5kbi5krybpbag156fqhgxg4";
+   };
+ 
+   patches = optional smimeSupport (fetchpatch {
