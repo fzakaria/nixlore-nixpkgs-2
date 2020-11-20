@@ -1,35 +1,32 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[20.09]_nixos:_release-combined:_only_build_the_ama?= =?utf-8?q?zon_image_for_x86=5F64,aarch=E2=80=A6?=
-Date: Fri, 20 Nov 2020 00:39:50 +0000
-Message-ID: <104336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: release-combined: only build the amazon image for x86_64,aarch64-linux -- exclude i686
+Date: Fri, 20 Nov 2020 00:39:51 +0000
+Message-ID: <104336.patch.3968796e8edb@nixpkgs.nixlore.dev>
+In-Reply-To: <104336@nixpkgs.nixlore.dev>
+References: <104336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104336/commits/3968796e8edb7937ad4645c684bf98d3a80e122e
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…64-linux -- exclude i686
-
 (cherry picked from commit b339462460e7930553eacf9df9d11cea52bd4b24)
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104336
-base-commit: 9192f08f8c7defc96e3f9e2c3a74c8e64f7e570a
+ nixos/release-combined.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index baad0841c448..152dd604aeac 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -49,7 +49,7 @@ in rec {
+         [ "nixos.channel" ]
+         (onFullSupported "nixos.dummy")
+         (onAllSupported "nixos.iso_minimal")
+-        (onAllSupported "nixos.amazonImage")
++        (onSystems ["x86_64-linux" "aarch64-linux"] "nixos.amazonImage")
+         (onSystems ["x86_64-linux"] "nixos.iso_plasma5")
+         (onSystems ["x86_64-linux"] "nixos.iso_gnome")
+         (onFullSupported "nixos.manual")
