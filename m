@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nuclear: init at 0.6.6
-Date: Fri, 20 Nov 2020 11:52:43 +0000
-Message-ID: <102497.rc527641429@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2020 13:17:56 +0000
+Message-ID: <102497.rc527684009@nixpkgs.nixlore.dev>
 In-Reply-To: <102497.rc525737593@nixpkgs.nixlore.dev>
 References: <102497@nixpkgs.nixlore.dev> <102497.rc525737593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102497#discussion_r527641429
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102497#discussion_r527684009
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.agpl3Plus;
 > +    maintainers = [ maintainers.ivar ];
 
-You can also be nice and do it in the beginning. 🙃
+In my opinion this looks way nicer than your proposed solution, which as of now has no functional advantage. 
+
+There is no guideline on this (as far as I'm aware), so I think this should be fine.
