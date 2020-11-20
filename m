@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclear: init at 0.6.6
-Date: Fri, 20 Nov 2020 02:43:33 +0000
-Message-ID: <102497.rc527358292@nixpkgs.nixlore.dev>
-In-Reply-To: <102497.rc525737593@nixpkgs.nixlore.dev>
-References: <102497@nixpkgs.nixlore.dev> <102497.rc525737593@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_emacs:_make_ImageMagick_dependency_optional_in_?= =?utf-8?q?Emacs=E2=89=A527?=
+Date: Fri, 20 Nov 2020 02:58:17 +0000
+Message-ID: <102241.merged.1605841097@nixpkgs.nixlore.dev>
+In-Reply-To: <102241@nixpkgs.nixlore.dev>
+References: <102241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102497#discussion_r527358292
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102241
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/nuclear/default.nix b/pkgs/applications/audio/nuclear/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    cp -r ${appimageContents}/usr/share/icons $out/share
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Streaming music player that finds free music for you";
-> +    homepage = "https://nuclear.js.org/";
-> +    license = licenses.agpl3Plus;
-> +    maintainers = [ maintainers.ivar ];
-
-It makes adding new maintainers easier.
+Merged into master as a44993447728f8f5d897894f5d158aad2305db5e.
