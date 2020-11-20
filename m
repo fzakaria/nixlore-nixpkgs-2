@@ -1,23 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] asciidoctor: add revealjs support
-Date: Fri, 20 Nov 2020 20:40:38 +0000
-Message-ID: <104404.c731396758@nixpkgs.nixlore.dev>
-In-Reply-To: <104404@nixpkgs.nixlore.dev>
-References: <104404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt: 2.0.1 -> 2.0.2
+Date: Fri, 20 Nov 2020 20:40:43 +0000
+Message-ID: <104399.r535761601@nixpkgs.nixlore.dev>
+In-Reply-To: <104399@nixpkgs.nixlore.dev>
+References: <104399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104404#issuecomment-731396758
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104399#pullrequestreview-535761601
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since this change causes over 500 rebuilds, do you mind targeting the staging branch
+Approved.
 
-```
-git rebase --onto=staging HEAD~1
-git push .. ... --force
-```
-then change the base branch in the github PR from `master` -> `staging`
+Looks good: it's just a security bug fix.
 
-See https://nixos.org/nixpkgs/manual/#submitting-changes-staging-branch for more details on staging branch
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
