@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinsane: 1.0.7 -> 1.0.8
-Date: Fri, 20 Nov 2020 05:39:19 +0000
-Message-ID: <104172.r535128297@nixpkgs.nixlore.dev>
-In-Reply-To: <104172@nixpkgs.nixlore.dev>
-References: <104172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leftwm: 0.2.4 -> 0.2.5
+Date: Fri, 20 Nov 2020 05:39:41 +0000
+Message-ID: <104165.r535128417@nixpkgs.nixlore.dev>
+In-Reply-To: <104165@nixpkgs.nixlore.dev>
+References: <104165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104172#pullrequestreview-535128297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104165#pullrequestreview-535128417
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 104172 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+Result of nixpkgs-review pr 104165 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- libinsane
-- paperwork
-- python37Packages.paperwork-backend
-- python38Packages.paperwork-backend
+- leftwm
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
