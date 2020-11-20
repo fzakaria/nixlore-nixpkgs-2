@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.bitarray: 1.6.0 -> 1.6.1
-Date: Fri, 20 Nov 2020 02:47:42 +0000
-Message-ID: <104342.patch.ed9317fa15de@nixpkgs.nixlore.dev>
-In-Reply-To: <104342@nixpkgs.nixlore.dev>
-References: <104342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-install: don't prompt for passwords when mutableUsers = false
+Date: Fri, 20 Nov 2020 02:57:48 +0000
+Message-ID: <104343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104342/commits/ed9317fa15de5f0ccdb3d3cc9034ad965f89be07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104343
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bitarray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This fixes a regression reported in #95778, caused by #16703.
 
-diff --git a/pkgs/development/python-modules/bitarray/default.nix b/pkgs/development/python-modules/bitarray/default.nix
-index fe4e442e3084..08e81476ba6f 100644
---- a/pkgs/development/python-modules/bitarray/default.nix
-+++ b/pkgs/development/python-modules/bitarray/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "bitarray";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ba157ddebddc723fe021fc80595b3c70924d69ee58286b62bfca21da48edfc9d";
-+    sha256 = "ab85b38365dd9956264226b30dababa02161ed49bb36c7ee82cc6545e07b1599";
-   };
- 
-   meta = with lib; {
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104343
+base-commit: af6dbe82b41fe1f07682623c8b99630b210f11d6
