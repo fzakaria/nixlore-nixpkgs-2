@@ -1,16 +1,53 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [20.03] mutt: 1.14.6 -> 2.0.2
-Date: Fri, 20 Nov 2020 23:04:02 +0000
-Message-ID: <104423.c731451564@nixpkgs.nixlore.dev>
-In-Reply-To: <104423@nixpkgs.nixlore.dev>
-References: <104423@nixpkgs.nixlore.dev>
+Subject: bolt: doesn't pass tests after latest version bump
+Date: Fri, 20 Nov 2020 23:06:27 +0000
+Message-ID: <104429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104423#issuecomment-731451564
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104429
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it's a good idea to backport 2.0: it has enough breaking changes that it has been added to the 21.03 release notes.
-If possible, I'd look into patching it with just this bug fix instead.
+**Describe the bug**
+bolt 0.9 appears to have broken/flaky tests. As of #103213 I cannot rebuild my system. Hydra fails in the same way: https://hydra.nixos.org/build/130437438
+
+**To Reproduce**
+Build bolt-0.9, (hopefully) observe test failure.
+
+**Expected behavior**
+Bolt passes tests/has tests disabled.
+
+**Screenshots**
+N/A
+
+**Additional context**
+N/A
+
+**Notify maintainers**
+@callahad
+
+**Metadata**
+```
+ nix-shell -p nix-info --run "nix-info -m"                                                 
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.9.8, NixOS, 21.03pre-git (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.8`
+ - channels(root): `"nixpkgs-maxine, home-manager"`
+ - channels(maxine): `"home-manager"`
+ - nixpkgs: `/var/run/current-system/systems/nixpkgs`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/104429
