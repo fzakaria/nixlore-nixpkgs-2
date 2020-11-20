@@ -1,22 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass: separate dmenu from x11Support
-Date: Fri, 20 Nov 2020 22:22:38 +0000
-Message-ID: <104262.rc528002455@nixpkgs.nixlore.dev>
-In-Reply-To: <104262.patch.118695a3500a@nixpkgs.nixlore.dev>
-References: <104262@nixpkgs.nixlore.dev> <104262.patch.118695a3500a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [staging] python3Packages.jaraco*: fix namespace issues, fix ceph
+Date: Fri, 20 Nov 2020 22:26:00 +0000
+Message-ID: <104405.c731438898@nixpkgs.nixlore.dev>
+In-Reply-To: <104405@nixpkgs.nixlore.dev>
+References: <104405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104262#discussion_r528002455
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104405#issuecomment-731438898
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1251,6 +1251,8 @@ in
->  
->    pass = callPackage ../tools/security/pass { };
->  
-> +  pass-nodmenu = callPackage ../tools/security/pass { dmenuSupport = false; };
-
-you most likely want to do `pass = pass-nodmenu` as it's done for `pass-wayland`: otherwise, you'll use the wrong pass again when doing `pass-nodmenu.withExtensions`.
+I was able to build ceph
+```
+[14:20:44] jon@nixos ~/projects/nixpkgs (fix-jaraco-pkgs)
+$ nix-build -A ceph
+/nix/store/hfm0nvysyp9am0c2fjxpfzpqjcd6bv1y-ceph-15.2.5
+[14:20:47] jon@nixos ~/projects/nixpkgs (fix-jaraco-pkgs)
+```
