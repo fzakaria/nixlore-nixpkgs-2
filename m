@@ -1,27 +1,18 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] directx-shader-compiler: init at 1.5.2010
-Date: Fri, 20 Nov 2020 12:59:22 +0000
-Message-ID: <104377.rc527674739@nixpkgs.nixlore.dev>
-In-Reply-To: <104377.rc527672882@nixpkgs.nixlore.dev>
-References: <104377@nixpkgs.nixlore.dev> <104377.rc527672882@nixpkgs.nixlore.dev>
+Subject: Re: Kicad does not appear in the GNOME 3 application menu
+Date: Fri, 20 Nov 2020 13:00:31 +0000
+Message-ID: <104381.c731156398@nixpkgs.nixlore.dev>
+In-Reply-To: <104381@nixpkgs.nixlore.dev>
+References: <104381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104377#discussion_r527674739
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104381#issuecomment-731156398
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/directx-shader-compiler/default.nix b/pkgs/tools/graphics/directx-shader-compiler/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  outputs = [ "out" "dev" ];
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Microsoft";
-> +    repo = "DirectXShaderCompiler";
-> +    rev = "b640fa4ba4afb8eb9f15b4a34ab5187c7d94de97";
-> +    sha256 = "0ccfy1bfp0cm0pq63ri4yl1sr3fdn1a526bsnakg4bl6z4fwrnnj";
-> +    fetchSubmodules = true;
+as i don't use a desktop environment, i never got around to linking through the `${base}/share/applications/*.desktop` files
+this would probably be done by #88923 implicitly if i ever got around to finishing that...
 
-possibly, although the versions use here are known-good.
+i think if you can try installing that PR (maybe rebase onto current nixos-unstable to avoid rebuilding the base) it should work, but i'm not currently set up to try that
