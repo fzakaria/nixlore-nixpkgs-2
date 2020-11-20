@@ -1,36 +1,17 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "lostnet" <lostnet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.mirage-clock: 3.0.1 -> 3.1.0
-Date: Fri, 20 Nov 2020 11:37:12 +0000
-Message-ID: <104372.patch.42fadb96c697@nixpkgs.nixlore.dev>
-In-Reply-To: <104372@nixpkgs.nixlore.dev>
-References: <104372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: enable security hardening flags
+Date: Fri, 20 Nov 2020 11:40:04 +0000
+Message-ID: <104091.c731119708@nixpkgs.nixlore.dev>
+In-Reply-To: <104091@nixpkgs.nixlore.dev>
+References: <104091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104372/commits/42fadb96c697bb2cbb257498b80795c3098ad089
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104091#issuecomment-731119708
+X-GitHub-Login: lostnet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/mirage-clock/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> That is the problem. I am unsure how to disable it because hardeningDisable = [ "pie" ]; is not respected in https://github.com/NixOS/nixpkgs/tree/staging/pkgs/development/compilers/ghc or https://github.com/NixOS/nixpkgs/tree/staging/pkgs/development/haskell-modules.
 
-diff --git a/pkgs/development/ocaml-modules/mirage-clock/default.nix b/pkgs/development/ocaml-modules/mirage-clock/default.nix
-index c5f0b1fc93c1..77d6b4ef7788 100644
---- a/pkgs/development/ocaml-modules/mirage-clock/default.nix
-+++ b/pkgs/development/ocaml-modules/mirage-clock/default.nix
-@@ -2,11 +2,11 @@
- 
- buildDunePackage rec {
-   pname = "mirage-clock";
--  version = "3.0.1";
-+  version = "3.1.0";
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/mirage-clock/releases/download/v${version}/mirage-clock-v${version}.tbz";
--    sha256 = "12m2dph69r843clrbcgfjj2gcxmq2kdb7g5d91kfj16g13b0vsa3";
-+    sha256 = "0cqa07aqkamw0dvis1fl46brvk81zvb92iy5076ik62gv9n5a0mn";
-   };
- 
-   meta = {
+Booting the stage1 of the real ghc is probably going to need these settings for ghc itself not to fail as a PIE with the binary libraries(?), but before, when the bootstrap ghc is setting up its bootPkgs (and then after the real ghc is built and is building its package set) I think you need to override the haskell-modules side, which should go from [make-package-set.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/haskell-modules/make-package-set.nix) to [generic-builder](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/haskell-modules/generic-builder.nix)
