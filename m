@@ -1,23 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install: don't prompt for passwords when mutableUsers = false
-Date: Fri, 20 Nov 2020 12:56:18 +0000
-Message-ID: <104343.rc527673108@nixpkgs.nixlore.dev>
-In-Reply-To: <104343.rc527368075@nixpkgs.nixlore.dev>
-References: <104343@nixpkgs.nixlore.dev> <104343.rc527368075@nixpkgs.nixlore.dev>
+Subject: Re: Haskell builds do not always build/source test dependencies
+Date: Fri, 20 Nov 2020 12:56:27 +0000
+Message-ID: <104349.c731154475@nixpkgs.nixlore.dev>
+In-Reply-To: <104349@nixpkgs.nixlore.dev>
+References: <104349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104343#discussion_r527673108
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104349#issuecomment-731154475
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -200,7 +200,7 @@ fi
->  # Ask the user to set a root password, but only if the passwd command
->  # exists (i.e. when mutable user accounts are enabled).
->  if [[ -z $noRootPasswd ]] && [ -t 0 ]; then
-> -    if nixos-enter --root "$mountPoint" -c 'test -e /nix/var/nix/profiles/system/sw/bin/passwd'; then
-> +    if jq -e '.mutableUsers' "$system/users-groups.json" > /dev/null; then
+defaulting these to `true` does feel slightly weird because: the action we want to tell `mkDerivation` isn't "enable the tests and benchmarks" but instead "make sure you include every dependency I give you". Setting `doCheck` and `doBench` to `true` accomplishes this, but only because of the indirect action.
 
-Great point, thanks Clever. I made the logic here a bit more robust against that.
+Perhaps an alternative would be to, after zipping the attrs, just pile all the dependencies together in `buildDepends`? (Again it's not quite the right thing to do though, but maybe a little better?)
