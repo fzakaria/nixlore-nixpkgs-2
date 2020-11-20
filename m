@@ -1,19 +1,21 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[20.09]_nixos:_release-combined:_only_build_the?= =?utf-8?q?_amazon_image_for_x86=5F64,aarch=E2=80=A6?=
-Date: Fri, 20 Nov 2020 00:45:57 +0000
-Message-ID: <104336.r534993455@nixpkgs.nixlore.dev>
-In-Reply-To: <104336@nixpkgs.nixlore.dev>
-References: <104336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hakyll: unbreak
+Date: Fri, 20 Nov 2020 00:47:13 +0000
+Message-ID: <104273.rc527318036@nixpkgs.nixlore.dev>
+In-Reply-To: <104273.patch.b6f17bfc11a0@nixpkgs.nixlore.dev>
+References: <104273@nixpkgs.nixlore.dev> <104273.patch.b6f17bfc11a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104336#pullrequestreview-534993455
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104273#discussion_r527318036
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -112530,7 +112530,6 @@ self: {
+>         description = "A static website compiler library";
+>         license = stdenv.lib.licenses.bsd3;
+>         hydraPlatforms = stdenv.lib.platforms.none;
 
-Diff LGTM. `instantiate`s fine.
-
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+@vaibhavsagar Could you send a follow-up PR removing this `hydraPlatforms =` line as well?  If you don't remove this, then Hydra won't build and distribute `haskellPackages.hakyll`.
