@@ -1,15 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-extension-layer: 2020-08-25 -> 2020-11-20
-Date: Fri, 20 Nov 2020 13:56:04 +0000
-Message-ID: <104380.c731184395@nixpkgs.nixlore.dev>
-In-Reply-To: <104380@nixpkgs.nixlore.dev>
-References: <104380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: Always cross compile for another arch in the cross example
+Date: Fri, 20 Nov 2020 13:57:26 +0000
+Message-ID: <104374.merged.1605880646@nixpkgs.nixlore.dev>
+In-Reply-To: <104374@nixpkgs.nixlore.dev>
+References: <104374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104380#issuecomment-731184395
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104374
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks!
+Merged into master as da3516f694217cc183c93f661a815ff7222e911c.
