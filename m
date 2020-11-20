@@ -1,15 +1,15 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "flyfloh" <flyfloh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue for Qt/KDE issues on 20.09
-Date: Fri, 20 Nov 2020 09:03:35 +0000
-Message-ID: <102340.c731039495@nixpkgs.nixlore.dev>
-In-Reply-To: <102340@nixpkgs.nixlore.dev>
-References: <102340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] python-miio: fix
+Date: Fri, 20 Nov 2020 10:54:38 +0000
+Message-ID: <102210.c731098193@nixpkgs.nixlore.dev>
+In-Reply-To: <102210@nixpkgs.nixlore.dev>
+References: <102210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102340#issuecomment-731039495
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102210#issuecomment-731098193
+X-GitHub-Login: flyfloh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar Indeed, when I disable kmymoney, it works (thanks for pointing that out). Would it be possible to merge quickly that branch? I tried again today and I still can't build kmymoney. Also, I'm a bit surprised, isn't Hydra supposed to detect and report automatically these build failures?
+I've rebased and added a commit that removes the 'broken = true'. Is is okay to add the commit here or should I have that merged to master and then include it here?
