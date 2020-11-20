@@ -1,33 +1,33 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] systemd: switch to unified cgroup hierarchy by default
-Date: Fri, 20 Nov 2020 11:29:39 +0000
-Message-ID: <104094.rc527630122@nixpkgs.nixlore.dev>
-In-Reply-To: <104094.rc527273004@nixpkgs.nixlore.dev>
-References: <104094@nixpkgs.nixlore.dev> <104094.rc527273004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.mirage-clock: 3.0.1 -> 3.1.0
+Date: Fri, 20 Nov 2020 11:37:11 +0000
+Message-ID: <104372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104094#discussion_r527630122
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104372
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/podman.nix b/nixos/tests/podman.nix
-> @@ -53,22 +53,11 @@ import ./make-test-python.nix (
-> [...]
-> -          podman.succeed(su_cmd("podman rm sleeping"))
-> -
-> -      with subtest("Run container rootless with crun"):
-> -          podman.succeed(su_cmd("tar cv --files-from /dev/null | podman import - scratchimg"))
-> -          podman.succeed(
-> -              su_cmd(
-> -                  "podman run --runtime=crun -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
-> +                  "podman run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
+###### Motivation for this change
 
-> I don't think our test should suddenly fail if podmans runc backend starts working in rootless scenarios again.
-> 
-> I'm fine adding a test for the default backend in as-root scenarios, but made the rootless runc subtest a comment, which we can re-add once it gets implemented.
+Build system housekeeping: <https://github.com/mirage/mirage-clock/releases/tag/v3.1.0>
 
-All of these packages have `passthru.tests` so the failure will be noticed when it does start working.
+###### Things done
 
-Can you move the default tests after the explict runtime tests please? If it does fail because of a runtime problem having it fail on the explict test would be clearer.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104372
+base-commit: 6e6bd19f73b1cf1b986ea88ea7e58c5bf520e730
