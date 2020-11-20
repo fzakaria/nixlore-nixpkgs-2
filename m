@@ -1,13 +1,13 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nuclear: init at 0.6.6
-Date: Fri, 20 Nov 2020 11:42:36 +0000
-Message-ID: <102497.rc527636497@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2020 11:52:43 +0000
+Message-ID: <102497.rc527641429@nixpkgs.nixlore.dev>
 In-Reply-To: <102497.rc525737593@nixpkgs.nixlore.dev>
 References: <102497@nixpkgs.nixlore.dev> <102497.rc525737593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102497#discussion_r527636497
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102497#discussion_r527641429
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.agpl3Plus;
 > +    maintainers = [ maintainers.ivar ];
 
-Well yes, but a second maintainer can also make that change when it is actually useful.
+You can also be nice and do it in the beginning. 🙃
