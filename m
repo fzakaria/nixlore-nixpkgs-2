@@ -1,27 +1,27 @@
-From: "starcraft66" <starcraft66@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-move-transition: init at 2.0.2
-Date: Fri, 20 Nov 2020 07:25:07 +0000
-Message-ID: <104104.rc527487345@nixpkgs.nixlore.dev>
-In-Reply-To: <104104.rc527185740@nixpkgs.nixlore.dev>
-References: <104104@nixpkgs.nixlore.dev> <104104.rc527185740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-extension-layer: init at 2020-08-25
+Date: Fri, 20 Nov 2020 07:25:36 +0000
+Message-ID: <104298.rc527487569@nixpkgs.nixlore.dev>
+In-Reply-To: <104298.rc527485789@nixpkgs.nixlore.dev>
+References: <104298@nixpkgs.nixlore.dev> <104298.rc527485789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104104#discussion_r527487345
-X-GitHub-Login: starcraft66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104298#discussion_r527487569
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/obs-move-transition.nix b/pkgs/applications/video/obs-studio/obs-move-transition.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/tools/graphics/vulkan-extension-layer/default.nix b/pkgs/tools/graphics/vulkan-extension-layer/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +    ln -s $out/lib/obs-plugins/move-transition.so $out/share/obs/obs-plugins/move-transition/${pluginPath}
-> +  '';
+> +    sha256 = "1503z1zj1xvjpry2h7fpg1frx7lcm54zs3azcgiv5i3ar4wqfkz9";
+> +  };
 > +
-> +  meta = with lib; {
-> +    description = "Plugin for OBS Studio to move source to a new position during scene transition";
-> +    homepage = "https://github.com/exeldro/obs-move-transition";
-> +    maintainers = with maintainers; [ starcraft66 ];
-> +    license = licenses.gpl2;
+> +  nativeBuildInputs = [ cmake jq ];
+> +
+> +  buildInputs = [ vulkan-headers ];
+> +
+> +  enableParallelBuilding = true;
 
-The author clarified that it is GPL v2+
+Fixed, thanks!
