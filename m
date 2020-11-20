@@ -1,23 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musl: patch CVE-2020-28928
-Date: Fri, 20 Nov 2020 23:41:16 +0000
-Message-ID: <104385.rc528026610@nixpkgs.nixlore.dev>
-In-Reply-To: <104385.rc527925667@nixpkgs.nixlore.dev>
-References: <104385@nixpkgs.nixlore.dev> <104385.rc527925667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: 1.31.1 -> 1.32.0
+Date: Fri, 20 Nov 2020 23:44:47 +0000
+Message-ID: <104433.c731463459@nixpkgs.nixlore.dev>
+In-Reply-To: <104433@nixpkgs.nixlore.dev>
+References: <104433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104385#discussion_r528026610
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104433#issuecomment-731463459
+X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
-> @@ -62,6 +62,8 @@ stdenv.mkDerivation rec {
->        url = "https://raw.githubusercontent.com/openwrt/openwrt/87606e25afac6776d1bbc67ed284434ec5a832b4/toolchain/musl/patches/300-relative.patch";
->        sha256 = "0hfadrycb60sm6hb6by4ycgaqc9sgrhh42k39v8xpmcvdzxrsq2n";
->      })
-> +    # wcsnrtombs destination buffer overflow, remove >= 1.2.2
-> +    ./CVE-2020-28928.patch
-
-Used fetchurl, as it was already imported.
+@TethysSvensson
