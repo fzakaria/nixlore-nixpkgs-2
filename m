@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vim_configurable: feature request: Install plugins only for (or not for) certain users
-Date: Wed, 18 Nov 2020 11:40:35 +0000
-Message-ID: <95128.c729624245@nixpkgs.nixlore.dev>
-In-Reply-To: <95128@nixpkgs.nixlore.dev>
-References: <95128@nixpkgs.nixlore.dev>
+Subject: Re: 20.09 Feature freeze items
+Date: Fri, 20 Nov 2020 03:48:23 +0000
+Message-ID: <95475.c730827137@nixpkgs.nixlore.dev>
+In-Reply-To: <95475@nixpkgs.nixlore.dev>
+References: <95475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95128#issuecomment-729624245
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95475#issuecomment-730827137
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure for vim but for neovim, you can use neovimUtils to write a per-user init.vim .
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/procedure-for-adding-haskell-hackage-package-to-nixpkgs/10106/4
