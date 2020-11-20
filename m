@@ -1,47 +1,52 @@
-From: "Yurii Rashkovskii" <yrashk@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] framac: 21.1 -> 22.0
-Date: Fri, 20 Nov 2020 18:33:47 +0000
-Message-ID: <104403.patch.851bd8b06436@nixpkgs.nixlore.dev>
-In-Reply-To: <104403@nixpkgs.nixlore.dev>
-References: <104403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] asciidoctor: add revealjs support
+Date: Fri, 20 Nov 2020 18:55:54 +0000
+Message-ID: <104404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104403/commits/851bd8b064362345a48c8f14582de526a1308f9e
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104404
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/frama-c/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This allows creating HTML presentations with
+`asciidoctor-revealjs presentation.adoc`.
 
-diff --git a/pkgs/development/tools/analysis/frama-c/default.nix b/pkgs/development/tools/analysis/frama-c/default.nix
-index 4638427b3ed9..94012ce7ff68 100644
---- a/pkgs/development/tools/analysis/frama-c/default.nix
-+++ b/pkgs/development/tools/analysis/frama-c/default.nix
-@@ -7,7 +7,7 @@
- let
-   mkocamlpath = p: "${p}/lib/ocaml/${ocamlPackages.ocaml.version}/site-lib";
-   runtimeDeps = with ocamlPackages; [
--    apron
-+    apron.dev
-     biniou
-     camlzip
-     easy-format
-@@ -24,12 +24,12 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "frama-c";
--  version = "21.1";
--  slang   = "Scandium";
-+  version = "22.0";
-+  slang   = "Titanium";
- 
-   src = fetchurl {
-     url    = "http://frama-c.com/download/frama-c-${version}-${slang}.tar.gz";
--    sha256 = "0qq0d08dzr0dmdjysiimdqmwlzgnn932vp5kf8lfn3nl45ai09dy";
-+    sha256 = "1mq1fijka95ydrla486yr4w6wdl9l7vmp512s1q00b0p6lmfwmkh";
-   };
- 
-   preConfigure = lib.optionalString stdenv.cc.isClang "configureFlagsArray=(\"--with-cpp=clang -E -C\")";
+NOTE: The generated HTML file implicitly depend on reveal.js (and I see
+no good way to bundle it with Nix). Either provide reveal.js in a local
+path next to the generated HTML file[1], or override the revealjsdir
+attribute, for example by pointing to an URL (can also be a path):
+
+  asciidoctor-revealjs -a revealjsdir=https://cdn.jsdelivr.net/npm/reveal.js@3.9.2 [..]
+
+Implementation details:
+1. Added "gem 'asciidoctor-revealjs' to the Gemfile.
+2. Ran "nix-shell -p bundler --run 'bundle lock --update'"
+   from pkgs/tools/typesetting/asciidoctor/.
+3. Hand edited Gemfile.lock to remove all but the asciidoctor-revealjs
+   changes. (Rationale: allow backporting to release-20.09.)
+4. Finish off with "nix-shell -p bundix --run 'bundix'".
+
+[1] Of course Nix can help with _that_, but that's external to the
+asciidoctor-revealjs program.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after). Result: 323.0M -> 329.6M.
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104404
+base-commit: 8d210e2ea42f5a6ef10320800355ecd4b49fb428
