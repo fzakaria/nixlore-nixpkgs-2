@@ -1,17 +1,17 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "servalcatty" <servalcatty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsStatic.wayland does not compile
-Date: Fri, 20 Nov 2020 13:53:06 +0000
-Message-ID: <103193.c731182756@nixpkgs.nixlore.dev>
-In-Reply-To: <103193@nixpkgs.nixlore.dev>
-References: <103193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray: 4.31.0 -> 4.32.1
+Date: Fri, 20 Nov 2020 16:07:20 +0000
+Message-ID: <103220.c731257763@nixpkgs.nixlore.dev>
+In-Reply-To: <103220@nixpkgs.nixlore.dev>
+References: <103220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103193#issuecomment-731182756
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103220#issuecomment-731257763
+X-GitHub-Login: servalcatty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thoughts after a quick chat on #wayland, does it even make sense to be linking against libwayland statically considering it's linked dynamically by mesa?
+> V2Ray v4.33.0 has removed XTLS
 
-You might want to build mesa statically (if that's possible)?
+It's still a pre-release currenly. I'll look into it later.
