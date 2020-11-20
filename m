@@ -1,36 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.eradicate: 1.0 -> 2.0.0
-Date: Fri, 20 Nov 2020 00:10:36 +0000
-Message-ID: <104330.patch.ad3f4d8f5546@nixpkgs.nixlore.dev>
-In-Reply-To: <104330@nixpkgs.nixlore.dev>
-References: <104330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lambda-delta: init at 0.98.3
+Date: Fri, 20 Nov 2020 00:10:48 +0000
+Message-ID: <104276.rc527287006@nixpkgs.nixlore.dev>
+In-Reply-To: <104276.patch.07d2079c1a30@nixpkgs.nixlore.dev>
+References: <104276@nixpkgs.nixlore.dev> <104276.patch.07d2079c1a30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104330/commits/ad3f4d8f554696f9acdfc2d8fddff430c90aba23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104276#discussion_r527287006
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/eradicate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -22028,6 +22028,8 @@ julia_15 = callPackage ../development/compilers/julia/1.5.nix {
+>  
+>    kvirc = libsForQt514.callPackage ../applications/networking/irc/kvirc { };
+>  
+> +  lambda-delta = callPackage ../development/misc/emulators/lambda-delta { };
 
-diff --git a/pkgs/development/python-modules/eradicate/default.nix b/pkgs/development/python-modules/eradicate/default.nix
-index 18a7a9ab27f1..45f0599ea2d7 100644
---- a/pkgs/development/python-modules/eradicate/default.nix
-+++ b/pkgs/development/python-modules/eradicate/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "eradicate";
--  version = "1.0";
-+  version = "2.0.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "06nhs8wml5f5k96gbq7jl417bmsqnxy8aykpzbzrvm3gmqmaizag";
-+    sha256 = "27434596f2c5314cc9b31410c93d8f7e8885747399773cd088d3adea647a60c8";
-   };
- 
-   meta = with lib; {
+Path is incorrect.
