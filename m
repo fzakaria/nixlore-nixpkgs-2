@@ -1,30 +1,36 @@
-From: "flyfloh" <flyfloh@users.noreply.github.com>
+From: "Florian Pester" <florian.pester@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python-miio: 0.5.3 -> 0.5.4
-Date: Fri, 20 Nov 2020 18:29:51 +0000
-Message-ID: <104402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.python-miio: 0.5.3 -> 0.5.4
+Date: Fri, 20 Nov 2020 18:29:52 +0000
+Message-ID: <104402.patch.2300ab46d6fb@nixpkgs.nixlore.dev>
+In-Reply-To: <104402@nixpkgs.nixlore.dev>
+References: <104402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104402/commits/2300ab46d6fb8afeb658a773e5b15cdb19274e14
 X-GitHub-Login: flyfloh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104402
-base-commit: 947f27fd0f1597c257a28fe9992abce1baa8fc84
+ pkgs/development/python-modules/python-miio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-miio/default.nix b/pkgs/development/python-modules/python-miio/default.nix
+index 6bd140ae5b4c..1d3203cc548d 100644
+--- a/pkgs/development/python-modules/python-miio/default.nix
++++ b/pkgs/development/python-modules/python-miio/default.nix
+@@ -19,11 +19,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "python-miio";
+-  version = "0.5.3";
++  version = "0.5.4";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "3be5275b569844dfa267c80a1e23dc0957411dd501cae0ed3cccf43467031ceb";
++    sha256 = "0fdx4ygyjimi9hw3prfnml44s50qljjkcgv7wpgmrxy25jxx6vss";
+   };
+ 
+   postPatch = ''
