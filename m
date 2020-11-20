@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "cizra" <cizra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] [20.09] mate: update stable packages
-Date: Fri, 20 Nov 2020 00:41:34 +0000
-Message-ID: <98867.merged.1605832894@nixpkgs.nixlore.dev>
-In-Reply-To: <98867@nixpkgs.nixlore.dev>
-References: <98867@nixpkgs.nixlore.dev>
+Subject: Re: tdm: The Dark Mod fails to start on NixOS 20.09
+Date: Fri, 20 Nov 2020 12:38:26 +0000
+Message-ID: <98936.c731146560@nixpkgs.nixlore.dev>
+In-Reply-To: <98936@nixpkgs.nixlore.dev>
+References: <98936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98867
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98936#issuecomment-731146560
+X-GitHub-Login: cizra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as f3d7da62c438a1d03e640be38077fd2d8b96fca8.
+I poked around - and I don't have any ideas why OpenAL might not be finding hardware.
+Right now, it seems that the best course of action is to remove TDM from repos (to avoid creating false expectations), and run it with steam-run.
+@tomfitzhenry and @marius851000 do you agree?
