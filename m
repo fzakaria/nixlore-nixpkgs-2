@@ -1,33 +1,31 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] massif-visualizer: migrate to Qt5.15
-Date: Fri, 20 Nov 2020 22:56:57 +0000
-Message-ID: <104428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] massif-visualizer: migrate to Qt5.15
+Date: Fri, 20 Nov 2020 22:56:58 +0000
+Message-ID: <104428.patch.033f4ca888d4@nixpkgs.nixlore.dev>
+In-Reply-To: <104428@nixpkgs.nixlore.dev>
+References: <104428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104428/commits/033f4ca888d45a1a9313ad09c8555b5be2bfc84d
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Unpin massif-visualiser from Qt5.14 to Qt5.15
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104428
-base-commit: 5c9e2ff98990c6e004610c8980f09a9b5d013691
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f2b3d51431f5..e9225edf94c0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11546,7 +11546,7 @@ in
+ 
+   lttv = callPackage ../development/tools/misc/lttv { };
+ 
+-  massif-visualizer = libsForQt514.callPackage ../development/tools/analysis/massif-visualizer { };
++  massif-visualizer = libsForQt5.callPackage ../development/tools/analysis/massif-visualizer { };
+ 
+   maven = maven3;
+   maven3 = callPackage ../development/tools/build-managers/apache-maven {
