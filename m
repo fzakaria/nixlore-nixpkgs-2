@@ -1,83 +1,31 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] systemd: switch to unified cgroup hierarchy by default
-Date: Fri, 20 Nov 2020 00:24:58 +0000
-Message-ID: <104094.rc527298289@nixpkgs.nixlore.dev>
-In-Reply-To: <104094.rc527273004@nixpkgs.nixlore.dev>
-References: <104094@nixpkgs.nixlore.dev> <104094.rc527273004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mmv-go: init at 0.1.2
+Date: Fri, 20 Nov 2020 00:25:18 +0000
+Message-ID: <104333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104094#discussion_r527298289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104333
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/podman.nix b/nixos/tests/podman.nix
-> @@ -53,22 +53,11 @@ import ./make-test-python.nix (
-> [...]
-> -          podman.succeed(su_cmd("podman rm sleeping"))
-> -
-> -      with subtest("Run container rootless with crun"):
-> -          podman.succeed(su_cmd("tar cv --files-from /dev/null | podman import - scratchimg"))
-> -          podman.succeed(
-> -              su_cmd(
-> -                  "podman run --runtime=crun -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
-> +                  "podman run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
+###### Motivation for this change
 
-Can we do this instead?
+###### Things done
 
-Edit: just realised that the original diff was incomplete.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```diff
-diff --git a/nixos/tests/podman.nix b/nixos/tests/podman.nix
-index cd8c2b4308c..3b54d793b1b 100644
---- a/nixos/tests/podman.nix
-+++ b/nixos/tests/podman.nix
-@@ -53,15 +53,24 @@ import ./make-test-python.nix (
-           podman.succeed("podman stop sleeping")
-           podman.succeed("podman rm sleeping")
- 
-+      with subtest("Run container as root with default runtime"):
-+          podman.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
-+          podman.succeed(
-+              "podman run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
-+          )
-+          podman.succeed("podman ps | grep sleeping")
-+          podman.succeed("podman stop sleeping")
-+          podman.succeed("podman rm sleeping")
-+
-       with subtest("Run container rootless with runc"):
-           podman.succeed(su_cmd("tar cv --files-from /dev/null | podman import - scratchimg"))
--          podman.succeed(
-+          podman.fail(
-               su_cmd(
-                   "podman run --runtime=runc -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
-               )
-           )
--          podman.succeed(su_cmd("podman ps | grep sleeping"))
--          podman.succeed(su_cmd("podman stop sleeping"))
-+          podman.fail(su_cmd("podman ps | grep sleeping"))
-+          podman.fail(su_cmd("podman stop sleeping"))
-           podman.succeed(su_cmd("podman rm sleeping"))
- 
-       with subtest("Run container rootless with crun"):
-@@ -74,6 +83,17 @@ import ./make-test-python.nix (
-           podman.succeed(su_cmd("podman ps | grep sleeping"))
-           podman.succeed(su_cmd("podman stop sleeping"))
-           podman.succeed(su_cmd("podman rm sleeping"))
-+
-+      with subtest("Run container rootless with default runtime"):
-+          podman.succeed(su_cmd("tar cv --files-from /dev/null | podman import - scratchimg"))
-+          podman.succeed(
-+              su_cmd(
-+                  "podman run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
-+              )
-+          )
-+          podman.succeed(su_cmd("podman ps | grep sleeping"))
-+          podman.succeed(su_cmd("podman stop sleeping"))
-+          podman.succeed(su_cmd("podman rm sleeping"))
-     '';
-   }
- )
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104333
+base-commit: 854f78d1555e55d4f623b46b528d180a5c2a5008
