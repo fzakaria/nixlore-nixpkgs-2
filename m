@@ -1,19 +1,17 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell builds do not always build/source test dependencies
-Date: Fri, 20 Nov 2020 08:04:23 +0000
-Message-ID: <104349.c731006865@nixpkgs.nixlore.dev>
-In-Reply-To: <104349@nixpkgs.nixlore.dev>
-References: <104349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-extension-layer: init at 2020-08-25
+Date: Fri, 20 Nov 2020 08:30:07 +0000
+Message-ID: <104298.r535211365@nixpkgs.nixlore.dev>
+In-Reply-To: <104298@nixpkgs.nixlore.dev>
+References: <104298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104349#issuecomment-731006865
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104298#pullrequestreview-535211365
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with that all! Sorry for the communication mishap!
+Approved.
 
-> I defaulted `doBenchmarks` to `false` so that the hash wouldn't change for anyone currently using `shellFor`
-
-I had not considered this, makes sense!
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
