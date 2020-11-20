@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] musl: patch CVE-2020-28928
-Date: Fri, 20 Nov 2020 23:37:47 +0000
-Message-ID: <104385.rc528025695@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2020 23:41:16 +0000
+Message-ID: <104385.rc528026610@nixpkgs.nixlore.dev>
 In-Reply-To: <104385.rc527925667@nixpkgs.nixlore.dev>
 References: <104385@nixpkgs.nixlore.dev> <104385.rc527925667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104385#discussion_r528025695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104385#discussion_r528026610
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    # wcsnrtombs destination buffer overflow, remove >= 1.2.2
 > +    ./CVE-2020-28928.patch
 
-No reason in particular. Will swap it out.
+Used fetchurl, as it was already imported.
