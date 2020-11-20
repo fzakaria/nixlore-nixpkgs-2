@@ -1,27 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jkachmar" <jkachmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-sam-cli: 1.6.2 -> 1.11.0
-Date: Fri, 20 Nov 2020 17:47:19 +0000
-Message-ID: <104383.rc527865611@nixpkgs.nixlore.dev>
-In-Reply-To: <104383.patch.65c41ff9fa58@nixpkgs.nixlore.dev>
-References: <104383@nixpkgs.nixlore.dev> <104383.patch.65c41ff9fa58@nixpkgs.nixlore.dev>
+Subject: Re: Haskell builds do not always build/source test dependencies
+Date: Fri, 20 Nov 2020 17:50:17 +0000
+Message-ID: <104349.c731313723@nixpkgs.nixlore.dev>
+In-Reply-To: <104349@nixpkgs.nixlore.dev>
+References: <104349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104383#discussion_r527865611
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104349#issuecomment-731313723
+X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aws-sam-translator/default.nix b/pkgs/development/python-modules/aws-sam-translator/default.nix
-> @@ -10,11 +10,11 @@
-> [...]
->    pname = "aws-sam-translator";
-> -  version = "1.27.0";
-> +  version = "1.30.1";
->  
->    src = fetchPypi {
->      inherit pname version;
-> -    sha256 = "0m24cdiry8p74s5ysyriy6wks4ic8782sf21q4yvlwfn9hpi4n1j";
-> +    sha256 = "0d9ppd94x2kw404m49ajswmmxgdngbs4p5ajyrdvnlivfzqbv7dx";
+First off thanks for getting around to this so quickly, and I appreciate all of the elucidation in this thread (and elsewhere)!
 
-this should be a separate commit
+Having slept on it, I think what I _really_ want (and what might be more generally useful) is closer to what @expipiplus1 is saying (https://github.com/NixOS/nixpkgs/issues/104349#issuecomment-731154475).
+
+Specifically, it seems like there should be some attributes for the fake package that's used to construct the shell environment which allow us to include these sorts of other dependencies irrespective to `doCheck` (etc.).
+
+---
+
+It seems reasonable that local developers would want Nix to manage all of their dependencies (i.e. `cabal test`, `cabal bench`, and `cabal run` shouldn't have to access Hackage at all).
+
+However it _also_ seems reasonable that the compilation/inclusion of these dependencies in the `nix-shell`'s exposed `pkgdb` isn't coupled with whether or not the test/bench suite is actually run when the environment is constructed. It's often very useful to drop into a `cabal repl` (or even plain `ghci`) session to muck around with some dependencies that are used within the project, even if I don't intend to build it at all.
+
+---
+
+The counterargument to the behavior described above is that changing `mkDerivation` is cache-invalidating, and I imagine most people are either pulling from the Nix binary cache or some hosted build cache fed from a CI process (which can probably run test/benchmark suites without issue).
+
+Does that make sense, and do you know if there's a way that the Haskell build framework could be updated to support this kind of exposure?
