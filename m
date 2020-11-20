@@ -1,25 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell builds do not always build/source test dependencies
-Date: Fri, 20 Nov 2020 07:24:46 +0000
-Message-ID: <104349.c730958996@nixpkgs.nixlore.dev>
-In-Reply-To: <104349@nixpkgs.nixlore.dev>
-References: <104349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-move-transition: init at 2.0.2
+Date: Fri, 20 Nov 2020 07:25:07 +0000
+Message-ID: <104104.rc527487345@nixpkgs.nixlore.dev>
+In-Reply-To: <104104.rc527185740@nixpkgs.nixlore.dev>
+References: <104104@nixpkgs.nixlore.dev> <104104.rc527185740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104349#issuecomment-730958996
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104104#discussion_r527487345
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@expipiplus1 Thanks for the suggestion with the order of overriding `args`.  That turned out to make the difference.  I agree this is pretty tricky.
+> diff --git a/pkgs/applications/video/obs-studio/obs-move-transition.nix b/pkgs/applications/video/obs-studio/obs-move-transition.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    ln -s $out/lib/obs-plugins/move-transition.so $out/share/obs/obs-plugins/move-transition/${pluginPath}
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Plugin for OBS Studio to move source to a new position during scene transition";
+> +    homepage = "https://github.com/exeldro/obs-move-transition";
+> +    maintainers = with maintainers; [ starcraft66 ];
+> +    license = licenses.gpl2;
 
-> Why isn't `doBenchmark` always turned on like I suggest `doCheck` is above, would it make any difference to always enable it?
-
-This is a good question.
-
-I think it depends on how we want `shellFor` to be used.  If we want `shellFor` to be able to explicitly ignore deps for benchmarks and tests, then we really need `shellFor` to have the option to disable/enable `doBenchmark` and `doCheck`.
-
-If we want `shellFor` to be dumb and just take all the transitive deps of its packages, then we could just always set `doCheck` and `doBenchmark` to `true`.  But in this case, the user would always have to do something like this `mkDerivation` override to control  whether tests and benchmarks are enabled for all the packages in the Haskell package set.
-
-I don't think there is a "correct" answer here, we just need to think about what would be easier for the most end-users.
+The author clarified that it is GPL v2+
