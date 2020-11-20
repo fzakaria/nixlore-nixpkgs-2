@@ -1,32 +1,21 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.gipc: mark broken
-Date: Fri, 20 Nov 2020 01:28:41 +0000
-Message-ID: <104338.patch.cca955ba31b0@nixpkgs.nixlore.dev>
-In-Reply-To: <104338@nixpkgs.nixlore.dev>
-References: <104338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hakyll: unbreak
+Date: Fri, 20 Nov 2020 01:31:00 +0000
+Message-ID: <104273.rc527336524@nixpkgs.nixlore.dev>
+In-Reply-To: <104273.rc527318036@nixpkgs.nixlore.dev>
+References: <104273@nixpkgs.nixlore.dev> <104273.rc527318036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104338/commits/cca955ba31b0dc6bfac000e7ef55c6bfa90cdc46
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104273#discussion_r527336524
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no longer compatible with a recent version of gevent
----
- pkgs/development/python-modules/gipc/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+> @@ -112530,7 +112530,6 @@ self: {
+>         description = "A static website compiler library";
+>         license = stdenv.lib.licenses.bsd3;
+>         hydraPlatforms = stdenv.lib.platforms.none;
 
-diff --git a/pkgs/development/python-modules/gipc/default.nix b/pkgs/development/python-modules/gipc/default.nix
-index 3fe26f4a934b..04dc8b0c068d 100644
---- a/pkgs/development/python-modules/gipc/default.nix
-+++ b/pkgs/development/python-modules/gipc/default.nix
-@@ -27,6 +27,8 @@ buildPythonPackage rec {
-     '';
-     homepage = "http://gehrcke.de/gipc";
-     license = licenses.mit;
-+    # gipc only has support for older versions of gevent
-+    broken = versionOlder "1.6" gevent.version;
-   };
- 
- }
+Don't worry about it!  I often miss this as well.
