@@ -1,21 +1,35 @@
-From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow_2: 2.3.0 -> 2.3.1
-Date: Fri, 20 Nov 2020 21:49:51 +0000
-Message-ID: <104400.c731425144@nixpkgs.nixlore.dev>
-In-Reply-To: <104400@nixpkgs.nixlore.dev>
-References: <104400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [20.03] mutt: 1.14.6 -> 2.0.2
+Date: Fri, 20 Nov 2020 21:50:47 +0000
+Message-ID: <104423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104400#issuecomment-731425144
-X-GitHub-Login: OmnipotentEntity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104423
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> in your case, the commit message should be:
-> 
-> ```
-> python3Packages.tensorflow_2: 2.3.0 -> 2.3.1
-> ```
+###### Motivation for this change
 
-d'oh.  Fixed.
+Backport of #104399, fixes CVE-2020-28896
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Cc: @matthiasbeyer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104423
+base-commit: 6d27bb8d759a16829f8bbf9a07637b7eec01e464
