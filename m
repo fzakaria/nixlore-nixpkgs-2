@@ -1,17 +1,29 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [20.09] tor: 0.4.3.6 -> 0.4.4.6
-Date: Fri, 20 Nov 2020 12:49:19 +0000
-Message-ID: <104365.c731151400@nixpkgs.nixlore.dev>
-In-Reply-To: <104365@nixpkgs.nixlore.dev>
-References: <104365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] directx-shader-compiler: init at 1.5.2010
+Date: Fri, 20 Nov 2020 12:51:26 +0000
+Message-ID: <104377.rc527670740@nixpkgs.nixlore.dev>
+In-Reply-To: <104377.patch.cb43266d22d6@nixpkgs.nixlore.dev>
+References: <104377@nixpkgs.nixlore.dev> <104377.patch.cb43266d22d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104365#issuecomment-731151400
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104377#discussion_r527670740
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You should probably just pick these three commits as they happend on master: [c1ed88e](https://github.com/NixOS/nixpkgs/commit/c1ed88eaee31fa90bcd10fc5c3259a769e29d0db), [b1c4352](https://github.com/NixOS/nixpkgs/commit/b1c43525d0da90263ab564932d6ec4b4ed3f8ac2) and [4c0678c](https://github.com/NixOS/nixpkgs/commit/4c0678ca9a4ba96eccceba80856581ef80cc1a3e).
+> diff --git a/pkgs/tools/graphics/directx-shader-compiler/default.nix b/pkgs/tools/graphics/directx-shader-compiler/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  version = "1.5.2010";
+> +
+> +  # Put headers in dev, there are lot of them which aren't necessary for
+> +  # using the compiler binary.
+> +  outputs = [ "out" "dev" ];
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Microsoft";
 
-Updated the PR
+```suggestion
+    owner = "microsoft";
+```
