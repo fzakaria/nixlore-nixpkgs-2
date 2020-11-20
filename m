@@ -1,29 +1,40 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Sylk: 2.9.2 -> 2.9.3
-Date: Fri, 20 Nov 2020 08:56:37 +0000
-Message-ID: <104366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Sylk: 2.9.2 -> 2.9.3
+Date: Fri, 20 Nov 2020 08:56:38 +0000
+Message-ID: <104366.patch.4a0aa9fb7996@nixpkgs.nixlore.dev>
+In-Reply-To: <104366@nixpkgs.nixlore.dev>
+References: <104366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104366/commits/4a0aa9fb7996d236fb7234fa814fa1ee1a222552
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Simple version bump.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104366
-base-commit: 729ed5ce6af08f8f2c414da7018d2997742e2f9c
+ pkgs/applications/networking/Sylk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/Sylk/default.nix b/pkgs/applications/networking/Sylk/default.nix
+index 3ba91b6abc55..9f5378d761aa 100644
+--- a/pkgs/applications/networking/Sylk/default.nix
++++ b/pkgs/applications/networking/Sylk/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   pname = "Sylk";
+-  version = "2.9.2";
++  version = "2.9.3";
+ in
+ 
+ appimageTools.wrapType2 rec {
+@@ -10,7 +10,7 @@ appimageTools.wrapType2 rec {
+ 
+   src = fetchurl {
+     url = "http://download.ag-projects.com/Sylk/Sylk-${version}-x86_64.AppImage";
+-    hash = "sha256-pfzTeKxY2fs98mgvhzaI/uBbYYkxfnQ+6jQ+gTSeEkA=";
++    hash = "sha256-JH/TUGAYZTIb/L926CoYb5yzPtbOKVmnWRmHO6DxDyY=";
+   };
+ 
+   profile = ''
