@@ -1,25 +1,27 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install: don't prompt for passwords when mutableUsers = false
-Date: Fri, 20 Nov 2020 13:10:56 +0000
-Message-ID: <104343.rc527680559@nixpkgs.nixlore.dev>
-In-Reply-To: <104343.rc527500215@nixpkgs.nixlore.dev>
-References: <104343@nixpkgs.nixlore.dev> <104343.rc527500215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] directx-shader-compiler: init at 1.5.2010
+Date: Fri, 20 Nov 2020 13:24:06 +0000
+Message-ID: <104377.rc527687354@nixpkgs.nixlore.dev>
+In-Reply-To: <104377.rc527672329@nixpkgs.nixlore.dev>
+References: <104377@nixpkgs.nixlore.dev> <104377.rc527672329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104343#discussion_r527680559
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104377#discussion_r527687354
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -200,7 +200,7 @@ fi
->  # Ask the user to set a root password, but only if the passwd command
->  # exists (i.e. when mutable user accounts are enabled).
->  if [[ -z $noRootPasswd ]] && [ -t 0 ]; then
-> -    if nixos-enter --root "$mountPoint" -c 'test -e /nix/var/nix/profiles/system/sw/bin/passwd'; then
-> +    if jq -e '.mutableUsers' "$system/users-groups.json" > /dev/null; then
->          set +e
->          nixos-enter --root "$mountPoint" -c 'echo "setting root password..." && /nix/var/nix/profiles/system/sw/bin/passwd'
+> diff --git a/pkgs/tools/graphics/directx-shader-compiler/default.nix b/pkgs/tools/graphics/directx-shader-compiler/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake git python3 ];
+> +
+> +  configurePhase = ''
+> +    # Requires some additional flags to cmake from a file in the repo
+> +    additionalCMakeFlags=$(< utils/cmake-predefined-config-params)
 
-It only asks password for root. You have to log in as root on tty to set user password after installation.
+(or builtins.readFile I suppose, but that would still require fetching the source at instantiation time.
