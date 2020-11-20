@@ -1,13 +1,13 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "KyleOndy" <KyleOndy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-fzf: init at unstable-2020-11-12
-Date: Fri, 20 Nov 2020 08:01:26 +0000
-Message-ID: <95275.rc527502712@nixpkgs.nixlore.dev>
-In-Reply-To: <95275.patch.b6340e5030cd@nixpkgs.nixlore.dev>
-References: <95275@nixpkgs.nixlore.dev> <95275.patch.b6340e5030cd@nixpkgs.nixlore.dev>
+Date: Fri, 20 Nov 2020 12:32:39 +0000
+Message-ID: <95275.rc527661088@nixpkgs.nixlore.dev>
+In-Reply-To: <95275.rc527502712@nixpkgs.nixlore.dev>
+References: <95275@nixpkgs.nixlore.dev> <95275.rc527502712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95275#discussion_r527502712
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95275#discussion_r527661088
+X-GitHub-Login: KyleOndy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -      sed -i -e 's|sed |${pkgs.gnused}/bin/sed |g' $target/main.sh
 > +      find $target -type f -print0 | xargs -0 sed -i -e 's|fzf |${pkgs.fzf}/bin/fzf |g'
 
-I would recommend you take a look at existing substitute functions `nixpkgs` offers https://nixos.org/manual/nixpkgs/stable/#ssec-stdenv-functions. Perhaps `substituteInPlace` could be a good fit here.
+Very cool. Thanks for that link. That seems like a much better way to go.
