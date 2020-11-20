@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] asciidoctor: add revealjs support
-Date: Fri, 20 Nov 2020 21:54:37 +0000
-Message-ID: <104404.c731427000@nixpkgs.nixlore.dev>
-In-Reply-To: <104404@nixpkgs.nixlore.dev>
-References: <104404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] notmuch: add vim plugin
+Date: Fri, 20 Nov 2020 22:20:59 +0000
+Message-ID: <104407.c731437109@nixpkgs.nixlore.dev>
+In-Reply-To: <104407@nixpkgs.nixlore.dev>
+References: <104407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104404#issuecomment-731427000
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104407#issuecomment-731437109
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> since this change causes over 500 rebuilds, do you mind targeting the staging branch
-
-Done. (Wow, I didn't expect this to be a mass-rebuild.)
+Can you update the title to something like ``notmuch: add vim plugin``?
