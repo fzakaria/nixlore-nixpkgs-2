@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] directx-shader-compiler: init at 1.5.2010
-Date: Fri, 20 Nov 2020 12:55:51 +0000
-Message-ID: <104377.rc527672882@nixpkgs.nixlore.dev>
-In-Reply-To: <104377.patch.cb43266d22d6@nixpkgs.nixlore.dev>
-References: <104377@nixpkgs.nixlore.dev> <104377.patch.cb43266d22d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-install: don't prompt for passwords when mutableUsers = false
+Date: Fri, 20 Nov 2020 12:56:18 +0000
+Message-ID: <104343.rc527673108@nixpkgs.nixlore.dev>
+In-Reply-To: <104343.rc527368075@nixpkgs.nixlore.dev>
+References: <104343@nixpkgs.nixlore.dev> <104343.rc527368075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104377#discussion_r527672882
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104343#discussion_r527673108
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/directx-shader-compiler/default.nix b/pkgs/tools/graphics/directx-shader-compiler/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  outputs = [ "out" "dev" ];
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Microsoft";
-> +    repo = "DirectXShaderCompiler";
-> +    rev = "b640fa4ba4afb8eb9f15b4a34ab5187c7d94de97";
-> +    sha256 = "0ccfy1bfp0cm0pq63ri4yl1sr3fdn1a526bsnakg4bl6z4fwrnnj";
-> +    fetchSubmodules = true;
+> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+> @@ -200,7 +200,7 @@ fi
+>  # Ask the user to set a root password, but only if the passwd command
+>  # exists (i.e. when mutable user accounts are enabled).
+>  if [[ -z $noRootPasswd ]] && [ -t 0 ]; then
+> -    if nixos-enter --root "$mountPoint" -c 'test -e /nix/var/nix/profiles/system/sw/bin/passwd'; then
+> +    if jq -e '.mutableUsers' "$system/users-groups.json" > /dev/null; then
 
-Is it an option to use the nix versions of the submodules?
+Great point, thanks Clever. I made the logic here a bit more robust against that.
