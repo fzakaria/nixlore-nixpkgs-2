@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.ijson: 3.1.1 -> 3.1.2.post0
-Date: Fri, 20 Nov 2020 16:06:03 +0000
-Message-ID: <104388.patch.4c5b031d7ce0@nixpkgs.nixlore.dev>
-In-Reply-To: <104388@nixpkgs.nixlore.dev>
-References: <104388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unit: 1.20.0 -> 1.21.0
+Date: Fri, 20 Nov 2020 16:28:48 +0000
+Message-ID: <104363.rc527808303@nixpkgs.nixlore.dev>
+In-Reply-To: <104363.rc527714744@nixpkgs.nixlore.dev>
+References: <104363@nixpkgs.nixlore.dev> <104363.rc527714744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104388/commits/4c5b031d7ce0927f4a193a6626267602ae0a0e61
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104363#discussion_r527808303
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ijson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/http/unit/default.nix b/pkgs/servers/http/unit/default.nix
+> @@ -30,19 +31,19 @@ let
+> [...]
+>  in stdenv.mkDerivation rec {
+> -  version = "1.20.0";
+> +  version = "1.21.0";
+>    pname = "unit";
+>  
+>    src = fetchFromGitHub {
+>      owner = "nginx";
+>      repo = "unit";
 
-diff --git a/pkgs/development/python-modules/ijson/default.nix b/pkgs/development/python-modules/ijson/default.nix
-index d877c0983540..a09fb7b1eff0 100644
---- a/pkgs/development/python-modules/ijson/default.nix
-+++ b/pkgs/development/python-modules/ijson/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "ijson";
--  version = "3.1.1";
-+  version = "3.1.2.post0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "815e9ce9d2de7ddd58ba01834d8f55790b7daddbac6c844cba0fc459b7d5005a";
-+    sha256 = "04fd8ebb8edb39db81f49b75b101d1e2a4d0728460e253fd9c98e3e17f9caa16";
-   };
- 
-   doCheck = false; # something about yajl
+Thanks, fixed.
