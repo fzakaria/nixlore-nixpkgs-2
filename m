@@ -1,20 +1,21 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cre2: 0.3.0 -> 0.3.6
-Date: Fri, 20 Nov 2020 14:38:22 +0000
-Message-ID: <104127.c731207763@nixpkgs.nixlore.dev>
-In-Reply-To: <104127@nixpkgs.nixlore.dev>
-References: <104127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27Packages.lightgbm: 3.0.0 -> 3.1.0
+Date: Fri, 20 Nov 2020 14:39:54 +0000
+Message-ID: <104379.r535484067@nixpkgs.nixlore.dev>
+In-Reply-To: <104379@nixpkgs.nixlore.dev>
+References: <104379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104127#issuecomment-731207763
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104379#pullrequestreview-535484067
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You are right, but interestingly the hash didn't change with 0.3.6
+Approved.
 
-That's because you did not change the hash and nix used the old sources (because they were sources already downloaded matching the hash you specified).
+optuna already failing before this update (https://hydra.nixos.org/build/130804647)
 
-1. Replace all digits in hash with "0" (you can also use `sha256 = stdenv.lib.fakeSha256`)
-2. Run the build again to obtain the new hash.
+Maybe @costrouc can have a look, or I can at some point.
+
+Reviewed-by: teh <teh@users.noreply.github.com>
