@@ -1,21 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hakyll: unbreak
-Date: Fri, 20 Nov 2020 01:31:00 +0000
-Message-ID: <104273.rc527336524@nixpkgs.nixlore.dev>
-In-Reply-To: <104273.rc527318036@nixpkgs.nixlore.dev>
-References: <104273@nixpkgs.nixlore.dev> <104273.rc527318036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.gevent: 20.5.2 -> 20.9.0
+Date: Fri, 20 Nov 2020 01:31:12 +0000
+Message-ID: <104338.c730787008@nixpkgs.nixlore.dev>
+In-Reply-To: <104338@nixpkgs.nixlore.dev>
+References: <104338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104273#discussion_r527336524
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104338#issuecomment-730787008
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-> @@ -112530,7 +112530,6 @@ self: {
->         description = "A static website compiler library";
->         license = stdenv.lib.licenses.bsd3;
->         hydraPlatforms = stdenv.lib.platforms.none;
-
-Don't worry about it!  I often miss this as well.
+this causes less than 100 rebuilds, switching back to targeting master
