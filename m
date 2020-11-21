@@ -1,31 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb2: init at v2.0.2
-Date: Sat, 21 Nov 2020 14:55:22 +0000
-Message-ID: <104484.rc528204843@nixpkgs.nixlore.dev>
-In-Reply-To: <104484.patch.7c996889fbc9@nixpkgs.nixlore.dev>
-References: <104484@nixpkgs.nixlore.dev> <104484.patch.7c996889fbc9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firejail: fixing the 'xdg-dbus-proxy' dependency
+Date: Sat, 21 Nov 2020 14:56:58 +0000
+Message-ID: <104487.rc528205005@nixpkgs.nixlore.dev>
+In-Reply-To: <104487.patch.ffeb2af9209b@nixpkgs.nixlore.dev>
+References: <104487@nixpkgs.nixlore.dev> <104487.patch.ffeb2af9209b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104484#discussion_r528204843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104487#discussion_r528205005
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/influxdb2/default.nix b/pkgs/servers/nosql/influxdb2/default.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +  # that ends up running a ton of non-hermetic stuff. Instead, we find
-> +  # the relevant go:generate directives, and run them by hand without
-> +  # breaking hermeticity.
-> +  preBuild = ''
-> +    ln -s ${ui} ui/build
-> +    grep -RI -e 'go:generate.*go-bindata' | cut -f1 -d: | while read -r filename; do
-> +      sed -i -e 's/go:generate.*go-bindata/go:generate go-bindata/' $filename
-> +      (cd $(dirname $filename) && go generate)
+> diff --git a/pkgs/os-specific/linux/firejail/default.nix b/pkgs/os-specific/linux/firejail/default.nix
+> @@ -25,6 +25,11 @@ stdenv.mkDerivation {
+>      substituteInPlace etc/firejail.config --replace \
+>        '# follow-symlink-as-user yes' \
+>        'follow-symlink-as-user no'
+> +
+> +    # Fix the path to 'xdg-dbus-proxy' hardcoded in the 'common.h' file
+> +    substituteInPlace src/include/common.h --replace \
+> +      '/usr/bin/xdg-dbus-proxy' \
+> +      '${xdg-dbus-proxy}/bin/xdg-dbus-proxy'
 
 ```suggestion
-      pushd $(dirname $filename)
-      go generate
-      popd
+    substituteInPlace src/include/common.h \
+      --replace '/usr/bin/xdg-dbus-proxy' '${xdg-dbus-proxy}/bin/xdg-dbus-proxy'
 ```
+
+Just a minor nitpick. Otherwise LGTM.
