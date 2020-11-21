@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "snicket2100" <snicket2100@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.oauthenticator: 0.12.0 -> 0.12.1
-Date: Sat, 21 Nov 2020 12:13:10 +0000
-Message-ID: <104486.patch.6a907b33af78@nixpkgs.nixlore.dev>
-In-Reply-To: <104486@nixpkgs.nixlore.dev>
-References: <104486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firejail: fixing the 'xdg-dbus-proxy' dependency
+Date: Sat, 21 Nov 2020 12:19:38 +0000
+Message-ID: <104487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104486/commits/6a907b33af7808093a43e41a1a48e57314ec8995
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104487
+X-GitHub-Login: snicket2100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oauthenticator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/oauthenticator/default.nix b/pkgs/development/python-modules/oauthenticator/default.nix
-index 6caaacd963bf..6fc9f24a63a7 100644
---- a/pkgs/development/python-modules/oauthenticator/default.nix
-+++ b/pkgs/development/python-modules/oauthenticator/default.nix
-@@ -16,11 +16,11 @@
- 
- buildPythonPackage rec {
-   pname = "oauthenticator";
--  version = "0.12.0";
-+  version = "0.12.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0bc5a4a0ee22689a863090993e0054485030847d0e9884afa1592ca388cccf4a";
-+    sha256 = "f4a048e329766a6023768c9fefd77c859a9726bdf2029c62ec78de410ec876cd";
-   };
- 
-   checkPhase = ''
+`xdg-dbus-proxy` path is hardcoded in the `common.h` file in the firejail
+source code. if this binary is not found, dbus filtering capabilities
+of firejail get limited i.e. you can only entirely disable or entirely
+enable dbus communication.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104487
+base-commit: 938335142e1157514098662c92689771f20cf711
