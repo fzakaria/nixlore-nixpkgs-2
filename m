@@ -1,37 +1,34 @@
-From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] public-inbox: unstable-2022-04-05 -> 1.8.0
-Date: Sat, 21 Nov 2020 05:42:56 +0000
-Message-ID: <104457.patch.fd2616c92c81@nixpkgs.nixlore.dev>
-In-Reply-To: <104457@nixpkgs.nixlore.dev>
-References: <104457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] botan2: update 2.7.0 -> 2.9.0
+Date: Sat, 21 Nov 2020 05:47:05 +0000
+Message-ID: <104458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104457/commits/fd2616c92c81ba72ac72e433b2e3a055e324a97d
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104458
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/public-inbox/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/mail/public-inbox/default.nix b/pkgs/servers/mail/public-inbox/default.nix
-index 7455159de9c9..8ffbab1eac19 100644
---- a/pkgs/servers/mail/public-inbox/default.nix
-+++ b/pkgs/servers/mail/public-inbox/default.nix
-@@ -76,11 +76,11 @@ in
- 
- buildPerlPackage rec {
-   pname = "public-inbox";
--  version = "unstable-2022-04-05";
-+  version = "1.8.0";
- 
-   src = fetchurl {
--    url = "https://public-inbox.org/public-inbox.git/snapshot/public-inbox-961690bae47c90a4a6960952587c6f4463fb4b19.tar.gz";
--    sha256 = "sha256-dvo+0kCZZQlXudtWyv8Npf3KhSC8pg95CmP7fMFqgww=";
-+    url = "https://public-inbox.org/public-inbox.git/snapshot/public-inbox-${version}.tar.gz";
-+    sha256 = "sha256-laJOOCk5NecIGWesv4D30cLGfijQHVkeo55eNqNKzew=";
-   };
- 
-   outputs = [ "out" "devdoc" "sa_config" ];
+###### Motivation for this change
+
+Addresses #90758 - CVE-2018-12435 CVE-2018-20187
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104458
+base-commit: c2419b55f932e6be960e042ce90289444c28fea8
