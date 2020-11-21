@@ -1,12 +1,12 @@
 From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] directx-shader-compiler: init at 1.5.2010
-Date: Sat, 21 Nov 2020 02:38:01 +0000
-Message-ID: <104377.rc528057630@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2020 02:38:17 +0000
+Message-ID: <104377.rc528057653@nixpkgs.nixlore.dev>
 In-Reply-To: <104377.rc527672882@nixpkgs.nixlore.dev>
 References: <104377@nixpkgs.nixlore.dev> <104377.rc527672882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104377#discussion_r528057630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104377#discussion_r528057653
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "0ccfy1bfp0cm0pq63ri4yl1sr3fdn1a526bsnakg4bl6z4fwrnnj";
 > +    fetchSubmodules = true;
 
-GoogleTest is years old
-
-none of them are tracking tags
+perhaps an issue for a future PR!
