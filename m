@@ -1,40 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] consul: 1.8.5 -> 1.8.6
-Date: Sat, 21 Nov 2020 18:39:27 +0000
-Message-ID: <104516.patch.4e3003827c42@nixpkgs.nixlore.dev>
-In-Reply-To: <104516@nixpkgs.nixlore.dev>
-References: <104516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb2: init at v2.0.2
+Date: Sat, 21 Nov 2020 18:40:11 +0000
+Message-ID: <104484.rc528228679@nixpkgs.nixlore.dev>
+In-Reply-To: <104484.rc528204391@nixpkgs.nixlore.dev>
+References: <104484@nixpkgs.nixlore.dev> <104484.rc528204391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104516/commits/4e3003827c425f2ee8d50ad6c0ce5c13dbf331c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104484#discussion_r528228679
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/consul/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/nosql/influxdb2/default.nix b/pkgs/servers/nosql/influxdb2/default.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +  libflux_version = "0.95.0";
+> +
+> +  src = fetchFromGitHub {
+> +    rev = "v${version}";
+> +    owner = "influxdata";
+> +    repo = "influxdb";
+> +    sha256 = "1vv0f5zpxl7s6rsadhsj25zxk04m7a0jzghrbzynjv7xv7ml90r7";
+> +    # The build process requires `git rev-parse HEAD` to work, so we
 
-diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
-index 8912ce847883..eef9054ae701 100644
---- a/pkgs/servers/consul/default.nix
-+++ b/pkgs/servers/consul/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "consul";
--  version = "1.8.5";
-+  version = "1.8.6";
-   rev = "v${version}";
- 
-   # Note: Currently only release tags are supported, because they have the Consul UI
-@@ -17,7 +17,7 @@ buildGoModule rec {
-     owner = "hashicorp";
-     repo = pname;
-     inherit rev;
--    sha256 = "1cf3zvb3xh97hz5hav9f1q3b22lwryw6a7gcmm7cphk6bdrdiva5";
-+    sha256 = "1jrvh4khxr12dzmsyfn8ch26rlk4cd65fqafsr7prjjbbjnpmgck";
-   };
- 
-   passthru.tests.consul = nixosTests.consul;
+Or another way is to provide a fake `git` binary that outputs the $rev when called.
