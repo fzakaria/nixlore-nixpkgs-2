@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuspell: 4.0.1 -> 4.2.0
-Date: Sat, 21 Nov 2020 21:39:31 +0000
-Message-ID: <104291.c731640732@nixpkgs.nixlore.dev>
-In-Reply-To: <104291@nixpkgs.nixlore.dev>
-References: <104291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pop-os-shell: init at 1.1.0
+Date: Sat, 21 Nov 2020 21:50:08 +0000
+Message-ID: <104160.c731642024@nixpkgs.nixlore.dev>
+In-Reply-To: <104160@nixpkgs.nixlore.dev>
+References: <104160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104291#issuecomment-731640732
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104160#issuecomment-731642024
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@remunds Oh, I guess uuid is obsolete now? 🤷‍♀️ Fair enough.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/291
+@jtojnar I had problems with the schema being missing and the extension not working correctly otherwise, but I cannot reproduce right now. Soz, what I said can be ignored on that.
