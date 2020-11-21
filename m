@@ -1,17 +1,22 @@
-From: "MarekPasnikowski" <MarekPasnikowski@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failure of LLVM build from source (missing zlib module)
-Date: Sat, 21 Nov 2020 13:20:26 +0000
-Message-ID: <102195.c731578663@nixpkgs.nixlore.dev>
-In-Reply-To: <102195@nixpkgs.nixlore.dev>
-References: <102195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flood: init at 3.1.0
+Date: Sat, 21 Nov 2020 15:06:30 +0000
+Message-ID: <102552.rc528206040@nixpkgs.nixlore.dev>
+In-Reply-To: <102552.patch.4440ec391994@nixpkgs.nixlore.dev>
+References: <102552@nixpkgs.nixlore.dev> <102552.patch.4440ec391994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102195#issuecomment-731578663
-X-GitHub-Login: MarekPasnikowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102552#discussion_r528206040
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After spending hours on experimentation and research, I have concluded that this issue is caused by a deeper bug.
+> diff --git a/pkgs/applications/networking/flood/default.nix b/pkgs/applications/networking/flood/default.nix
+> @@ -0,0 +1,17 @@
+> +{ pkgs, nodejs, nodePackages, stdenv, lib, ... }:
+> +
+> +let
+> +  nodePackagesLocal = import ./node-composition.nix {
 
-When I start the python shell, I am able to import zlib. Zlib is not packaged by itself. From this I deduct that zlib is built as part of python package. However, it is not propagated. Because of that. packages which depend on the python environment receive just the interpreter, without its built in modules.
+Can this reuse the shared node packages in nixpkgs? 9000 lines for one package is a bit much.
