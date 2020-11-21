@@ -1,28 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.google_cloud_storage: 1.32.0 -> 1.33.0
-Date: Sat, 21 Nov 2020 00:09:03 +0000
-Message-ID: <104434.r535852435@nixpkgs.nixlore.dev>
-In-Reply-To: <104434@nixpkgs.nixlore.dev>
-References: <104434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ccache: 3.7.12 -> 4.0
+Date: Sat, 21 Nov 2020 00:09:55 +0000
+Message-ID: <104425.c731469763@nixpkgs.nixlore.dev>
+In-Reply-To: <104425@nixpkgs.nixlore.dev>
+References: <104425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104434#pullrequestreview-535852435
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104425#issuecomment-731469763
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@r-burns Thanks again!
 
-LGTM
+- `test.nocpp2`: I'm not sure why this is failing. It's expecting file compression, but maybe the mac build doesn't support compression?
+- `test.debug_prefix_map`: It looks like this can be fixed by adding `objdump`.
+- `test.modules`: Hmm, it looks like there is a problem trying to link the C++ standard library, I'll look into this more.
+- `test.upgrade`: It actually looks like it uses the correct path (`/home/user/Library/Caches/ccache`), but it's failing because it's expecting `/home/user/.cache/ccache`
 
-Result of nixpkgs-review pr 104434 [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
-
-- dvc-with-remotes
-- python37Packages.google_cloud_automl
-- python37Packages.google_cloud_storage
-- python38Packages.google_cloud_automl
-- python38Packages.google_cloud_storage
-- wal_e
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I think we can just add `objdump` and then disable the other 3 tests for now.
