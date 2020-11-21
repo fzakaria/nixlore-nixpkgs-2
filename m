@@ -1,25 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.sshtunnel: 0.2.2 -> 0.3.1
-Date: Sat, 21 Nov 2020 00:13:50 +0000
-Message-ID: <104435.r535853538@nixpkgs.nixlore.dev>
-In-Reply-To: <104435@nixpkgs.nixlore.dev>
-References: <104435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shellhub-agent: Add service and package expressions
+Date: Sat, 21 Nov 2020 00:22:46 +0000
+Message-ID: <104419.rc528036400@nixpkgs.nixlore.dev>
+In-Reply-To: <104419.rc528019667@nixpkgs.nixlore.dev>
+References: <104419@nixpkgs.nixlore.dev> <104419.rc528019667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104435#pullrequestreview-535853538
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104419#discussion_r528036400
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  vendorSha256 = "1k4i6jvf7xivk3ahsd7a1lj3s6rzdanig50qpc6rx4swvcidi2pa";
+> +
+> +  preConfigure = "cd agent";
+> +
+> +  buildFlagsArray = [ "-ldflags=-s -w -X main.AgentVersion=v${version}" ];
+> +
+> +  meta = with stdenv.lib; {
+> +    description =
 
-LGTM
-
-Result of nixpkgs-review pr 104435 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- python27Packages.sshtunnel
-- python37Packages.sshtunnel
-- python38Packages.sshtunnel
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Sure; I'll rework it.
