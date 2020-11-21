@@ -1,15 +1,35 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.aioextensions: 20.11.1517005 -> 20.11.1621472
-Date: Sat, 21 Nov 2020 14:11:14 +0000
-Message-ID: <104464.merged.1605967874@nixpkgs.nixlore.dev>
-In-Reply-To: <104464@nixpkgs.nixlore.dev>
-References: <104464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] droopy: remove macpath to migrate to py3.8
+Date: Sat, 21 Nov 2020 14:13:05 +0000
+Message-ID: <104491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104464
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104491
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecf9cd6a9ad88e75d07488c3588eb8271fa3d2a0.
+###### Motivation for this change
+
+Fix proposed by upstream, but no patch is proposed:
+
+https://github.com/stackp/Droopy/issues/27
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104491
+base-commit: 3716bb5e6cc562aa4a9c1b66463ac950e961d009
