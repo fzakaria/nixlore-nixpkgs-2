@@ -1,32 +1,69 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wsdd: init at 0.6.2
-Date: Sat, 21 Nov 2020 19:39:24 +0000
-Message-ID: <104520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wsdd: init at 0.6.2
+Date: Sat, 21 Nov 2020 19:39:25 +0000
+Message-ID: <104520.patch.e10ce84e27a0@nixpkgs.nixlore.dev>
+In-Reply-To: <104520@nixpkgs.nixlore.dev>
+References: <104520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104520/commits/e10ce84e27a0ef42b885102d61e2f1831cede091
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add wsdd package. This package implements a Web Service Discovery host daemon. This enables (Samba) hosts, like your local NAS device, to be found by Web Service Discovery Clients like Windows.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104520
-base-commit: 4c0e73053bea0357c9fc99a25e34db1072944827
+ pkgs/servers/wsdd/default.nix   | 30 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/servers/wsdd/default.nix
+
+diff --git a/pkgs/servers/wsdd/default.nix b/pkgs/servers/wsdd/default.nix
+new file mode 100644
+index 000000000000..059c401deadc
+--- /dev/null
++++ b/pkgs/servers/wsdd/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchFromGitHub, makeWrapper, python3 }:
++
++stdenv.mkDerivation rec {
++  pname = "wsdd";
++  version = "0.6.2";
++
++  src = fetchFromGitHub {
++    owner = "christgau";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0444xh1r5wd0zfch1hg1f9s4cw68srrm87hqx16qvlgx6jmz5j0p";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildInputs = [ python3 ];
++
++  installPhase = ''
++    install -Dm0755 src/wsdd.py $out/bin/wsdd
++    wrapProgram $out/bin/wsdd --prefix PYTHONPATH : "$PYTHONPATH"
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/christgau/wsdd";
++    description = "A Web Service Discovery (WSD) host daemon for SMB/Samba";
++    maintainers = with maintainers; [ izorkin ];
++    license = licenses.mit;
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 43ced1f6b2e5..dff3f86497b4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17581,6 +17581,8 @@ in
+ 
+   webmetro = callPackage ../servers/webmetro { };
+ 
++  wsdd = callPackage ../servers/wsdd { };
++
+   webhook = callPackage ../servers/http/webhook { };
+ 
+   winstone = throw "Winstone is not supported anymore. Alternatives are Jetty or Tomcat.";
