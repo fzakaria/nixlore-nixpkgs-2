@@ -1,27 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SenchoPens" <SenchoPens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shellhub-agent: Add service and package expressions
-Date: Sat, 21 Nov 2020 23:50:56 +0000
-Message-ID: <104419.rc528258030@nixpkgs.nixlore.dev>
-In-Reply-To: <104419.patch.f5d54c88ed26@nixpkgs.nixlore.dev>
-References: <104419@nixpkgs.nixlore.dev> <104419.patch.f5d54c88ed26@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.tart: unmark as broken
+Date: Sat, 21 Nov 2020 23:52:21 +0000
+Message-ID: <104541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104419#discussion_r528258030
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104541
+X-GitHub-Login: SenchoPens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +      command line (using any SSH client) or web-based user interface, designed
-> +      as an alternative to _sshd_. Think ShellHub as centralized SSH for the the
-> +      edge and cloud computing.
-> +    '';
-> +    homepage = "https://shellhub.io/";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ otavio ];
-> +    platforms = platforms.unix;
+###### Motivation for this change
+Dependency issues for this package have been fixed in the latest release.
+See jtdaugherty/tart#12
 
-This is automatically set to ``linux ++ darwin`` in https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/go-modules/generic/default.nix#L239. This should be removed here and only be set if only linux or darwin is supported.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I can not understand how I can test the package using sandboxing or just with `nix build .#haskellPackages.tart` without running `hackage2nix` (which I did not do), but for the record I succesfully built the new release manually and run the program.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104541
+base-commit: 1c0e3ed40d6a1a0ba5a2488f576d5ba714056a08
