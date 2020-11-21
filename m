@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 93: ark-19.12.3: 1 advisory [3.3]
-Date: Fri, 20 Nov 2020 16:00:05 +0000
-Message-ID: <99732.closed.1605888005@nixpkgs.nixlore.dev>
-In-Reply-To: <99732@nixpkgs.nixlore.dev>
-References: <99732@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: keycloak-10.0.2: 1 advisory [7.5]
+Date: Sat, 21 Nov 2020 04:32:29 +0000
+Message-ID: <99794.c731507164@nixpkgs.nixlore.dev>
+In-Reply-To: <99794@nixpkgs.nixlore.dev>
+References: <99794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99732
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99794#issuecomment-731507164
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Given this, let me take a look to see if it's possible to pull the fix out of 11.x into 10.x cleaning.  Probably not - but we can check.
