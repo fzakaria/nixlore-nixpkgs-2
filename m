@@ -1,19 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: STAR WARS Battlefront II don't start from Steam
-Date: Sat, 21 Nov 2020 06:08:44 +0000
-Message-ID: <103547.c731515212@nixpkgs.nixlore.dev>
-In-Reply-To: <103547@nixpkgs.nixlore.dev>
-References: <103547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: support alsa
+Date: Sat, 21 Nov 2020 08:17:51 +0000
+Message-ID: <103485.merged.1605946671@nixpkgs.nixlore.dev>
+In-Reply-To: <103485@nixpkgs.nixlore.dev>
+References: <103485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103547#issuecomment-731515212
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103485
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fabianhjr yes, there is a general issue with proton 5.13 on NixOS https://github.com/NixOS/nixpkgs/issues/100655
-
-as said earlier, the game does not work with proton earlier than 5.13
-
-so i would just wait for that to be fixed until further investigation here
+Merged into master as 7bea3c7976aa6cb4f9c3614bda2dbbe6dd18dc9b.
