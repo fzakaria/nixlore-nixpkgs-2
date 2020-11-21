@@ -1,35 +1,21 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ccache: 3.7.12 -> 4.0
-Date: Sat, 21 Nov 2020 01:06:53 +0000
-Message-ID: <104425.r535864115@nixpkgs.nixlore.dev>
-In-Reply-To: <104425@nixpkgs.nixlore.dev>
-References: <104425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.psycopg2cffi: init at 2.8.1
+Date: Sat, 21 Nov 2020 01:13:23 +0000
+Message-ID: <104439.c731482126@nixpkgs.nixlore.dev>
+In-Reply-To: <104439@nixpkgs.nixlore.dev>
+References: <104439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104425#pullrequestreview-535864115
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104439#issuecomment-731482126
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 104425` [1](https://github.com/Mic92/nixpkgs-review) on x86_64-darwin
+Result of `nixpkgs-review pr 104439` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   3 packages built:
 
-- ccache
-- ccacheStdenv
-- ccacheWrapper
-
-Result of `nixpkgs-review pr 104425` [1](https://github.com/Mic92/nixpkgs-review) on x86_64-linux (non-NixOS)
-
-  5 packages built:
-
-- baresip
-- ccache
-- ccacheStdenv
-- ccacheWrapper
-- webbrowser
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+- python27Packages.psycopg2cffi
+- python37Packages.psycopg2cffi
+- python38Packages.psycopg2cffi
