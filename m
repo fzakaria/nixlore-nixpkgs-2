@@ -1,15 +1,31 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] notmuch: add vim plugin
-Date: Sat, 21 Nov 2020 14:16:01 +0000
-Message-ID: <104407.c731585499@nixpkgs.nixlore.dev>
-In-Reply-To: <104407@nixpkgs.nixlore.dev>
-References: <104407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust: 1.47 -> 1.48
+Date: Sat, 21 Nov 2020 14:16:22 +0000
+Message-ID: <104492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104407#issuecomment-731585499
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104492
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, so vim's ruby support just takes packages from the environment? Sounds impure but can be taken care of with a wrapper, so not a bug per se, just an inconvenience (or a convenient feature, depending on your point of view)
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104492
+base-commit: ecf9cd6a9ad88e75d07488c3588eb8271fa3d2a0
