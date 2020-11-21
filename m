@@ -1,31 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb2: init at v2.0.2
-Date: Sat, 21 Nov 2020 14:52:26 +0000
-Message-ID: <104484.rc528204573@nixpkgs.nixlore.dev>
-In-Reply-To: <104484.patch.7c996889fbc9@nixpkgs.nixlore.dev>
-References: <104484@nixpkgs.nixlore.dev> <104484.patch.7c996889fbc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tautulli: 2.2.4 -> 2.6.1
+Date: Sat, 21 Nov 2020 14:52:30 +0000
+Message-ID: <104496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104484#discussion_r528204573
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104496
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/influxdb2/default.nix b/pkgs/servers/nosql/influxdb2/default.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +    yarnLock = "${src}/ui/yarn.lock";
-> +    extraBuildInputs = [ git ];
-> +    configurePhase = ''
-> +      cp -r $node_modules ui/node_modules
-> +      rsync -r $node_modules/../deps/chronograf-ui/node_modules/ ui/node_modules
-> +    '';
-> +    buildPhase = ''
-> +      (cd ui && yarn build:ci)
+###### Motivation for this change
 
-```suggestion
-      pushd ui
-      yarn build:ci
-      popd
-```
+Upstream update, cleanup of the code to reduce the size of the closure (it contained stuff to build rpm and windows launcher), and migration to python3
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104496
+base-commit: cb6b28f87e3a51195d2a94618d012bcd2fb0c718
