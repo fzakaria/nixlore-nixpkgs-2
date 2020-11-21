@@ -1,17 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: STAR WARS Battlefront II don't start from Steam
-Date: Fri, 20 Nov 2020 23:58:57 +0000
-Message-ID: <103547.c731466917@nixpkgs.nixlore.dev>
-In-Reply-To: <103547@nixpkgs.nixlore.dev>
-References: <103547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] glibc: 2.31 -> 2.31-somethingIKnowNotWhatYet [20.09]
+Date: Sat, 21 Nov 2020 00:44:55 +0000
+Message-ID: <103539.c731476935@nixpkgs.nixlore.dev>
+In-Reply-To: <103539@nixpkgs.nixlore.dev>
+References: <103539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103547#issuecomment-731466917
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103539#issuecomment-731476935
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey davidak, could you launch the steam client from a terminal, clear the terminal before launching the game and capturing the logging of why the game is crashing?
+> Sounds good @vcunat - I can take a stab at it but honestly I'm probably not the best person to do it.
 
-There are some issues of missing libraries.
+Okay - so I'm the one doing it :-)
+
+Marking as WIP and firing up my hydra instance
