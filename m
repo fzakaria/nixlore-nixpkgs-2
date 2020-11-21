@@ -1,31 +1,46 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vault: 1.5.5 -> 1.6.0
-Date: Sat, 21 Nov 2020 20:41:57 +0000
-Message-ID: <104525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vault: 1.5.5 -> 1.6.0
+Date: Sat, 21 Nov 2020 20:41:58 +0000
+Message-ID: <104525.patch.91340f2aee4a@nixpkgs.nixlore.dev>
+In-Reply-To: <104525@nixpkgs.nixlore.dev>
+References: <104525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104525/commits/91340f2aee4a1fe2dc4444fddc23eac17c6400b9
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104525
-base-commit: 0e5158fa9da6ebc4ad4d2872eb43b78b3bbaba6e
+ pkgs/tools/security/vault/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
+index b51542a8edde..4b460e74024b 100644
+--- a/pkgs/tools/security/vault/default.nix
++++ b/pkgs/tools/security/vault/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoPackage rec {
+   pname = "vault";
+-  version = "1.5.5";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+     repo = "vault";
+     rev = "v${version}";
+-    sha256 = "144v7vmp2amv29y6d50jzc21zrcw0g6qlwks16mvqy2hnbsnzdwa";
++    sha256 = "13fasdiijxy87m33wfyd8gylyz556i0bdd7xp706ip2fcckrmz7a";
+   };
+ 
+   goPackagePath = "github.com/hashicorp/vault";
+@@ -29,6 +29,7 @@ buildGoPackage rec {
+   meta = with stdenv.lib; {
+     homepage = "https://www.vaultproject.io/";
+     description = "A tool for managing secrets";
++    changelog = "https://github.com/hashicorp/vault/blob/v${version}/CHANGELOG.md";
+     platforms = platforms.linux ++ platforms.darwin;
+     license = licenses.mpl20;
+     maintainers = with maintainers; [ rushmorem lnl7 offline pradeepchhetri ];
