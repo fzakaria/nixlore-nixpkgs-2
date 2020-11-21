@@ -1,17 +1,17 @@
-From: "Julow" <Julow@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] notmuch: add vim plugin
-Date: Sat, 21 Nov 2020 13:11:01 +0000
-Message-ID: <104407.c731577532@nixpkgs.nixlore.dev>
-In-Reply-To: <104407@nixpkgs.nixlore.dev>
-References: <104407@nixpkgs.nixlore.dev>
+Subject: Re: nixos test-driver fails on master
+Date: Sat, 21 Nov 2020 13:11:18 +0000
+Message-ID: <104467.c731577574@nixpkgs.nixlore.dev>
+In-Reply-To: <104467@nixpkgs.nixlore.dev>
+References: <104467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104407#issuecomment-731577532
-X-GitHub-Login: Julow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104467#issuecomment-731577574
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the broken title.
+We want to have a common style, so we use a tool. If a tool like Black has this type of "bug", there is no way around it, and it becomes your new style. If the "bug" is then resolved, you need to update your code.
 
-@kisik21 The mail gem is in nixpkgs already: `pkgs.rubyPackages.mail` and can be added to your user env or to a shell's `buildInputs`.
+I think this is annoying, but we should not make a too big of a deal out of it. Unless this of course becomes a regular thing.
