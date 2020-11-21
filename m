@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Julow" <Julow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.google_api_python_client: 1.12.5 -> 1.12.8
-Date: Sat, 21 Nov 2020 16:41:14 +0000
-Message-ID: <104451.merged.1605976874@nixpkgs.nixlore.dev>
-In-Reply-To: <104451@nixpkgs.nixlore.dev>
-References: <104451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] notmuch: add vim plugin
+Date: Sat, 21 Nov 2020 16:56:19 +0000
+Message-ID: <104407.c731604941@nixpkgs.nixlore.dev>
+In-Reply-To: <104407@nixpkgs.nixlore.dev>
+References: <104407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104451
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104407#issuecomment-731604941
+X-GitHub-Login: Julow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1caa04c96273aaa21ac320d4463f71174fff2835.
+It's searching in paths (`RUBYLIB`) so indeed it's impure but wrapping solves that entirely.
