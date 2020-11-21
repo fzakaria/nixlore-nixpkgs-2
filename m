@@ -1,27 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb2: init at v2.0.2
-Date: Sat, 21 Nov 2020 18:40:11 +0000
-Message-ID: <104484.rc528228679@nixpkgs.nixlore.dev>
-In-Reply-To: <104484.rc528204391@nixpkgs.nixlore.dev>
-References: <104484@nixpkgs.nixlore.dev> <104484.rc528204391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: Fix screen sharing with Chromium
+Date: Sat, 21 Nov 2020 18:50:38 +0000
+Message-ID: <104504.c731620478@nixpkgs.nixlore.dev>
+In-Reply-To: <104504@nixpkgs.nixlore.dev>
+References: <104504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104484#discussion_r528228679
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104504#issuecomment-731620478
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/influxdb2/default.nix b/pkgs/servers/nosql/influxdb2/default.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +  libflux_version = "0.95.0";
-> +
-> +  src = fetchFromGitHub {
-> +    rev = "v${version}";
-> +    owner = "influxdata";
-> +    repo = "influxdb";
-> +    sha256 = "1vv0f5zpxl7s6rsadhsj25zxk04m7a0jzghrbzynjv7xv7ml90r7";
-> +    # The build process requires `git rev-parse HEAD` to work, so we
+Cannot work on this at the moment.
 
-Or another way is to provide a fake `git` binary that outputs the $rev when called.
+For the systemd service, I would just move them to a separate derivation output and add it to the systemd option in the module optionally.
