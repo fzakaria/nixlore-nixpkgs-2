@@ -1,345 +1,621 @@
 From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] public-inbox: 1.2.0 -> 1.6.1
-Date: Sat, 21 Nov 2020 05:42:50 +0000
-Message-ID: <104457.patch.9b6223d1fa2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] nixos/public-inbox: init
+Date: Sat, 21 Nov 2020 05:42:51 +0000
+Message-ID: <104457.patch.8514800c42a2@nixpkgs.nixlore.dev>
 In-Reply-To: <104457@nixpkgs.nixlore.dev>
 References: <104457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104457/commits/9b6223d1fa2dcb23462a8451d7fafcff8616f16a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104457/commits/8514800c42a2d292fcc81b6ecc9f0f10eef60868
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...-msgtime-drop-Date-Parse-for-RFC2822.patch | 172 ------------------
- pkgs/servers/mail/public-inbox/default.nix    | 103 ++++++++---
- 2 files changed, 76 insertions(+), 199 deletions(-)
- delete mode 100644 pkgs/servers/mail/public-inbox/0002-msgtime-drop-Date-Parse-for-RFC2822.patch
+ nixos/modules/module-list.nix                |   1 +
+ nixos/modules/services/mail/public-inbox.nix | 560 +++++++++++++++++++
+ pkgs/pkgs-lib/formats.nix                    |  11 +
+ 3 files changed, 572 insertions(+)
+ create mode 100644 nixos/modules/services/mail/public-inbox.nix
 
-diff --git a/pkgs/servers/mail/public-inbox/0002-msgtime-drop-Date-Parse-for-RFC2822.patch b/pkgs/servers/mail/public-inbox/0002-msgtime-drop-Date-Parse-for-RFC2822.patch
-deleted file mode 100644
-index ebc9a6f22379..000000000000
---- a/pkgs/servers/mail/public-inbox/0002-msgtime-drop-Date-Parse-for-RFC2822.patch
-+++ /dev/null
-@@ -1,172 +0,0 @@
--From c9b5164c954cd0de80d971f1c4ced16bf41ea81b Mon Sep 17 00:00:00 2001
--From: Eric Wong <e@80x24.org>
--Date: Fri, 29 Nov 2019 12:25:07 +0000
--Subject: [PATCH 2/2] msgtime: drop Date::Parse for RFC2822
--
--Date::Parse is not optimized for RFC2822 dates and isn't
--packaged on OpenBSD.  It's still useful for historical
--email when email clients were less conformant, but is
--less relevant for new emails.
-----
-- lib/PublicInbox/MsgTime.pm | 115 ++++++++++++++++++++++++++++++++-----
-- t/msgtime.t                |   6 ++
-- 2 files changed, 107 insertions(+), 14 deletions(-)
--
--diff --git a/lib/PublicInbox/MsgTime.pm b/lib/PublicInbox/MsgTime.pm
--index 58e11d72..e9b27a49 100644
----- a/lib/PublicInbox/MsgTime.pm
--+++ b/lib/PublicInbox/MsgTime.pm
--@@ -7,24 +7,114 @@ use strict;
-- use warnings;
-- use base qw(Exporter);
-- our @EXPORT_OK = qw(msg_timestamp msg_datestamp);
---use Date::Parse qw(str2time strptime);
--+use Time::Local qw(timegm);
--+my @MoY = qw(january february march april may june
--+		july august september october november december);
--+my %MoY;
--+@MoY{@MoY} = (0..11);
--+@MoY{map { substr($_, 0, 3) } @MoY} = (0..11);
--+
--+my %OBSOLETE_TZ = ( # RFC2822 4.3 (Obsolete Date and Time)
--+	EST => '-0500', EDT => '-0400',
--+	CST => '-0600', CDT => '-0500',
--+	MST => '-0700', MDT => '-0600',
--+	PST => '-0800', PDT => '-0700',
--+	UT => '+0000', GMT => '+0000', Z => '+0000',
--+
--+	# RFC2822 states:
--+	#   The 1 character military time zones were defined in a non-standard
--+	#   way in [RFC822] and are therefore unpredictable in their meaning.
--+);
--+my $OBSOLETE_TZ = join('|', keys %OBSOLETE_TZ);
-- 
-- sub str2date_zone ($) {
-- 	my ($date) = @_;
--+	my ($ts, $zone);
--+
--+	# RFC822 is most likely for email, but we can tolerate an extra comma
--+	# or punctuation as long as all the data is there.
--+	# We'll use '\s' since Unicode spaces won't affect our parsing.
--+	# SpamAssassin ignores commas and redundant spaces, too.
--+	if ($date =~ /(?:[A-Za-z]+,?\s+)? # day-of-week
--+			([0-9]+),?\s+  # dd
--+			([A-Za-z]+)\s+ # mon
--+			([0-9]{2,})\s+ # YYYY or YY (or YYY :P)
--+			([0-9]+)[:\.] # HH:
--+				((?:[0-9]{2})|(?:\s?[0-9])) # MM
--+				(?:[:\.]((?:[0-9]{2})|(?:\s?[0-9])))? # :SS
--+			\s+	# a TZ offset is required:
--+				([\+\-])? # TZ sign
--+				[\+\-]* # I've seen extra "-" e.g. "--500"
--+				([0-9]+|$OBSOLETE_TZ)(?:\s|$) # TZ offset
--+			/xo) {
--+		my ($dd, $m, $yyyy, $hh, $mm, $ss, $sign, $tz) =
--+					($1, $2, $3, $4, $5, $6, $7, $8);
--+		# don't accept non-English months
--+		defined(my $mon = $MoY{lc($m)}) or return;
--+
--+		if (defined(my $off = $OBSOLETE_TZ{$tz})) {
--+			$sign = substr($off, 0, 1);
--+			$tz = substr($off, 1);
--+		}
--+
--+		# Y2K problems: 3-digit years, follow RFC2822
--+		if (length($yyyy) <= 3) {
--+			$yyyy += 1900;
--+
--+			# and 2-digit years from '09 (2009) (0..49)
--+			$yyyy += 100 if $yyyy < 1950;
--+		}
--+
--+		$ts = timegm($ss // 0, $mm, $hh, $dd, $mon, $yyyy);
-- 
---	my $ts = str2time($date);
---	return undef unless(defined $ts);
--+		# Compute the time offset from [+-]HHMM
--+		$tz //= 0;
--+		my ($tz_hh, $tz_mm);
--+		if (length($tz) == 1) {
--+			$tz_hh = $tz;
--+			$tz_mm = 0;
--+		} elsif (length($tz) == 2) {
--+			$tz_hh = 0;
--+			$tz_mm = $tz;
--+		} else {
--+			$tz_hh = $tz;
--+			$tz_hh =~ s/([0-9]{2})\z//;
--+			$tz_mm = $1;
--+		}
--+		while ($tz_mm >= 60) {
--+			$tz_mm -= 60;
--+			$tz_hh += 1;
--+		}
--+		$sign //= '+';
--+		my $off = $sign . ($tz_mm * 60 + ($tz_hh * 60 * 60));
--+		$ts -= $off;
--+		$sign = '+' if $off == 0;
--+		$zone = sprintf('%s%02d%02d', $sign, $tz_hh, $tz_mm);
-- 
---	# off is the time zone offset in seconds from GMT
---	my ($ss,$mm,$hh,$day,$month,$year,$off) = strptime($date);
---	return undef unless(defined $off);
--+	# Time::Zone and Date::Parse are part of the same distibution,
--+	# and we need Time::Zone to deal with tz names like "EDT"
--+	} elsif (eval { require Date::Parse }) {
--+		$ts = Date::Parse::str2time($date);
--+		return undef unless(defined $ts);
-- 
---	# Compute the time zone from offset
---	my $sign = ($off < 0) ? '-' : '+';
---	my $hour = abs(int($off / 3600));
---	my $min  = ($off / 60) % 60;
---	my $zone = sprintf('%s%02d%02d', $sign, $hour, $min);
--+		# off is the time zone offset in seconds from GMT
--+		my ($ss,$mm,$hh,$day,$month,$year,$off) =
--+					Date::Parse::strptime($date);
--+		return undef unless(defined $off);
--+
--+		# Compute the time zone from offset
--+		my $sign = ($off < 0) ? '-' : '+';
--+		my $hour = abs(int($off / 3600));
--+		my $min  = ($off / 60) % 60;
--+
--+		$zone = sprintf('%s%02d%02d', $sign, $hour, $min);
--+	} else {
--+		warn "Date::Parse missing for non-RFC822 date: $date\n";
--+		return undef;
--+	}
-- 
--+	# Note: we've already applied the offset to $ts at this point,
--+	# but we want to keep "git fsck" happy.
-- 	# "-1200" is the furthest westermost zone offset,
-- 	# but git fast-import is liberal so we use "-1400"
-- 	if ($zone >= 1400 || $zone <= -1400) {
--@@ -59,9 +149,6 @@ sub msg_date_only ($) {
-- 	my @date = $hdr->header_raw('Date');
-- 	my ($ts);
-- 	foreach my $d (@date) {
---		# Y2K problems: 3-digit years
---		$d =~ s!([A-Za-z]{3}) ([0-9]{3}) ([0-9]{2}:[0-9]{2}:[0-9]{2})!
---			my $yyyy = $2 + 1900; "$1 $yyyy $3"!e;
-- 		$ts = eval { str2date_zone($d) } and return $ts;
-- 		if ($@) {
-- 			my $mid = $hdr->header_raw('Message-ID');
--diff --git a/t/msgtime.t b/t/msgtime.t
--index 6b396602..d9643b65 100644
----- a/t/msgtime.t
--+++ b/t/msgtime.t
--@@ -84,4 +84,10 @@ is_deeply(datestamp('Fri, 28 Jun 2002 12:54:40 -700'), [1025294080, '-0700']);
-- is_deeply(datestamp('Sat, 12 Jan 2002 12:52:57 -200'), [1010847177, '-0200']);
-- is_deeply(datestamp('Mon, 05 Nov 2001 10:36:16 -800'), [1004985376, '-0800']);
-- 
--+# obsolete formats described in RFC2822
--+for (qw(UT GMT Z)) {
--+	is_deeply(datestamp('Fri, 02 Oct 1993 00:00:00 '.$_), [ 749520000, '+0000']);
--+}
--+is_deeply(datestamp('Fri, 02 Oct 1993 00:00:00 EDT'), [ 749534400, '-0400']);
--+
-- done_testing();
---- 
--2.24.1
--
-diff --git a/pkgs/servers/mail/public-inbox/default.nix b/pkgs/servers/mail/public-inbox/default.nix
-index affcb0e8b237..7d33984709b4 100644
---- a/pkgs/servers/mail/public-inbox/default.nix
-+++ b/pkgs/servers/mail/public-inbox/default.nix
-@@ -1,19 +1,57 @@
--{ buildPerlPackage, lib, fetchurl, fetchpatch, makeWrapper
--, DBDSQLite, EmailMIME, IOSocketSSL, IPCRun, Plack, PlackMiddlewareReverseProxy
--, SearchXapian, TimeDate, URI
--, git, highlight, openssl, xapian
-+{ stdenv, lib, fetchurl, makeWrapper
-+, gcc, git, gnumake, openssl, xapian
-+, buildPerlPackage
-+, coreutils
-+, curl
-+, git
-+, gnumake
-+, highlight
-+, libgit2
-+, man
-+, openssl
-+, pkg-config
-+, sqlite
-+, xapian
-+, AnyURIEscape
-+, DBDSQLite
-+, DBI
-+, EmailAddressXS
-+, EmailMIME
-+, highlight
-+, IOSocketSSL
-+, IPCRun
-+, Inline
-+, InlineC
-+, ParseRecDescent
-+, Plack
-+, PlackMiddlewareReverseProxy
-+, SearchXapian
-+, TimeDate
-+, URI
- }:
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 4b2cb803e20e..6e6cc9879ac6 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -490,6 +490,7 @@
+   ./services/mail/postfixadmin.nix
+   ./services/mail/postsrsd.nix
+   ./services/mail/postgrey.nix
++  ./services/mail/public-inbox.nix
+   ./services/mail/spamassassin.nix
+   ./services/mail/rspamd.nix
+   ./services/mail/rss2email.nix
+diff --git a/nixos/modules/services/mail/public-inbox.nix b/nixos/modules/services/mail/public-inbox.nix
+new file mode 100644
+index 000000000000..039eae5670af
+--- /dev/null
++++ b/nixos/modules/services/mail/public-inbox.nix
+@@ -0,0 +1,560 @@
++{ lib, pkgs, config, ... }:
++
++with lib;
++
++let
++  cfg = config.services.public-inbox;
++  stateDir = "/var/lib/public-inbox";
++
++  manref = name: vol: "<citerefentry><refentrytitle>${name}</refentrytitle><manvolnum>${toString vol}</manvolnum></citerefentry>";
++
++  gitIni = pkgs.formats.gitIni { listsAsDuplicateKeys = true; };
++  iniAtom = elemAt gitIni.type/*attrsOf*/.functor.wrapped/*attrsOf*/.functor.wrapped/*either*/.functor.wrapped 0;
++
++  useSpamAssassin = cfg.settings.publicinboxmda.spamcheck == "spamc" ||
++                    cfg.settings.publicinboxwatch.spamcheck == "spamc";
++
++  publicInboxDaemonOptions = proto: defaultPort: {
++    args = mkOption {
++      type = with types; listOf str;
++      default = [];
++      description = "Command-line arguments to pass to ${manref "public-inbox-${proto}d" 1}.";
++    };
++    port = mkOption {
++      type = with types; nullOr (either str port);
++      default = defaultPort;
++      description = ''
++        Listening port.
++        Beware that public-inbox uses well-known ports number to decide whether to enable TLS or not.
++        Set to null and use <code>systemd.sockets.public-inbox-${proto}d.listenStreams</code>
++        if you need a more advanced listening.
++      '';
++    };
++    cert = mkOption {
++      type = with types; nullOr str;
++      default = null;
++      example = "/path/to/fullchain.pem";
++      description = "Path to TLS certificate to use for connections to ${manref "public-inbox-${proto}d" 1}.";
++    };
++    key = mkOption {
++      type = with types; nullOr str;
++      default = null;
++      example = "/path/to/key.pem";
++      description = "Path to TLS key to use for connections to ${manref "public-inbox-${proto}d" 1}.";
++    };
++  };
++
++  serviceConfig = srv:
++    let proto = removeSuffix "d" srv;
++        needNetwork = builtins.hasAttr proto cfg && cfg.${proto}.port == null;
++    in {
++    # Enable JIT-compiled C (via Inline::C)
++    Environment = [ "PERL_INLINE_DIRECTORY=/run/public-inbox-${srv}/perl-inline" ];
++    # NonBlocking is REQUIRED to avoid a race condition
++    # if running simultaneous services.
++    NonBlocking = true;
++    #LimitNOFILE = 30000;
++    User = config.users.users."public-inbox".name;
++    Group = config.users.groups."public-inbox".name;
++    RuntimeDirectory = [
++      "public-inbox-${srv}/perl-inline"
++      # Create RootDirectory= in the host's mount namespace.
++      "public-inbox-${srv}/root"
++    ];
++    RuntimeDirectoryMode = "700";
++    # Avoid mounting RootDirectory= in the own RootDirectory= of ExecStart='s mount namespace.
++    InaccessiblePaths = ["-+/run/public-inbox-${srv}/root"];
++    # This is for BindPaths= and BindReadOnlyPaths=
++    # to allow traversal of directories they create in RootDirectory=.
++    UMask = "0066";
++    RootDirectory = "/run/public-inbox-${srv}/root";
++    RootDirectoryStartOnly = true;
++    WorkingDirectory = stateDir;
++    MountAPIVFS = true;
++    BindReadOnlyPaths = [
++      builtins.storeDir
++      "/etc"
++      "/run"
++      # For Inline::C
++      "/bin/sh"
++    ];
++    BindPaths = [
++      stateDir
++    ];
++    # The following options are only for optimizing:
++    # systemd-analyze security public-inbox-'*'
++    AmbientCapabilities = "";
++    CapabilityBoundingSet = "";
++    # ProtectClock= adds DeviceAllow=char-rtc r
++    DeviceAllow = "";
++    LockPersonality = true;
++    MemoryDenyWriteExecute = true;
++    NoNewPrivileges = true;
++    PrivateDevices = true;
++    PrivateMounts = true;
++    PrivateNetwork = mkDefault (!needNetwork);
++    PrivateTmp = true;
++    PrivateUsers = true;
++    ProcSubset = "pid";
++    ProtectClock = true;
++    ProtectControlGroups = true;
++    ProtectHome = mkDefault true;
++    ProtectHostname = true;
++    ProtectKernelLogs = true;
++    ProtectKernelModules = true;
++    ProtectKernelTunables = true;
++    ProtectProc = "invisible";
++    ProtectSystem = "strict";
++    RemoveIPC = true;
++    RestrictAddressFamilies = [ "AF_UNIX" ]
++      ++ optionals needNetwork [ "AF_INET" "AF_INET6" ];
++    RestrictNamespaces = true;
++    RestrictRealtime = true;
++    RestrictSUIDSGID = true;
++    SystemCallFilter = [
++      "@system-service"
++      "~@aio" "~@chown" "~@keyring" "~@memlock" "~@resources"
++      # Not removing @setuid and @privileged
++      # because Inline::C needs them.
++      # Not removing @timer
++      # because git upload-pack needs it.
++    ];
++    SystemCallArchitectures = "native";
++  };
++in
++
++{
++  options.services.public-inbox = {
++    enable = mkEnableOption "the public-inbox mail archiver";
++    package = mkOption {
++      type = types.package;
++      default = pkgs.public-inbox;
++      defaultText = literalExpression "pkgs.public-inbox";
++      description = "public-inbox package to use.";
++    };
++    path = mkOption {
++      type = with types; listOf package;
++      default = [];
++      example = literalExpression "with pkgs; [ spamassassin ]";
++      description = ''
++        Additional packages to place in the path of public-inbox-mda,
++        public-inbox-watch, etc.
++      '';
++    };
++    inboxes = mkOption {
++      description = ''
++        Inboxes to configure, where attribute names are inbox names.
++      '';
++      default = {};
++      type = types.attrsOf (types.submodule ({name, ...}: {
++        freeformType = types.attrsOf iniAtom;
++        options.inboxdir = mkOption {
++          type = types.str;
++          default = "${stateDir}/inboxes/${name}";
++          description = "The absolute path to the directory which hosts the public-inbox.";
++        };
++        options.address = mkOption {
++          type = with types; listOf str;
++          example = "example-discuss@example.org";
++          description = "The email addresses of the public-inbox.";
++        };
++        options.url = mkOption {
++          type = with types; nullOr str;
++          default = null;
++          example = "https://example.org/lists/example-discuss";
++          description = "URL where this inbox can be accessed over HTTP.";
++        };
++        options.description = mkOption {
++          type = types.str;
++          example = "user/dev discussion of public-inbox itself";
++          description = "User-visible description for the repository.";
++        };
++        options.newsgroup = mkOption {
++          type = with types; nullOr str;
++          default = null;
++          description = "NNTP group name for the inbox.";
++        };
++        options.watch = mkOption {
++          type = with types; listOf str;
++          default = [];
++          description = "Paths for ${manref "public-inbox-watch" 1} to monitor for new mail.";
++          example = [ "maildir:/path/to/test.example.com.git" ];
++        };
++        options.watchheader = mkOption {
++          type = with types; nullOr str;
++          default = null;
++          example = "List-Id:<test@example.com>";
++          description = ''
++            If specified, ${manref "public-inbox-watch" 1} will only process
++            mail containing a matching header.
++          '';
++        };
++        options.coderepo = mkOption {
++          type = (types.listOf (types.enum (attrNames cfg.settings.coderepo))) // {
++            description = "list of coderepo names";
++          };
++          default = [];
++          description = "Nicknames of a 'coderepo' section associated with the inbox.";
++        };
++      }));
++    };
++    imap = {
++      enable = mkEnableOption "the public-inbox IMAP server";
++    } // publicInboxDaemonOptions "imap" 993;
++    http = {
++      enable = mkEnableOption "the public-inbox HTTP server";
++      mounts = mkOption {
++        type = with types; listOf str;
++        default = [ "/" ];
++        example = [ "/lists/archives" ];
++        description = ''
++          Root paths or URLs that public-inbox will be served on.
++          If domain parts are present, only requests to those
++          domains will be accepted.
++        '';
++      };
++      args = (publicInboxDaemonOptions "http" 80).args;
++      port = mkOption {
++        type = with types; nullOr (either str port);
++        default = 80;
++        example = "/run/public-inbox-httpd.sock";
++        description = ''
++          Listening port or systemd's ListenStream= entry
++          to be used as a reverse proxy, eg. in nginx:
++          <code>locations."/inbox".proxyPass = "http://unix:''${config.services.public-inbox.http.port}:/inbox";</code>
++          Set to null and use <code>systemd.sockets.public-inbox-httpd.listenStreams</code>
++          if you need a more advanced listening.
++        '';
++      };
++    };
++    mda = {
++      enable = mkEnableOption "the public-inbox Mail Delivery Agent";
++      args = mkOption {
++        type = with types; listOf str;
++        default = [];
++        description = "Command-line arguments to pass to ${manref "public-inbox-mda" 1}.";
++      };
++    };
++    postfix.enable = mkEnableOption "the integration into Postfix";
++    nntp = {
++      enable = mkEnableOption "the public-inbox NNTP server";
++    } // publicInboxDaemonOptions "nntp" 563;
++    spamAssassinRules = mkOption {
++      type = with types; nullOr path;
++      default = "${cfg.package.sa_config}/user/.spamassassin/user_prefs";
++      defaultText = literalExpression "\${cfg.package.sa_config}/user/.spamassassin/user_prefs";
++      description = "SpamAssassin configuration specific to public-inbox.";
++    };
++    settings = mkOption {
++      description = ''
++        Settings for the <link xlink:href="https://public-inbox.org/public-inbox-config.html">public-inbox config file</link>.
++      '';
++      default = {};
++      type = types.submodule {
++        freeformType = gitIni.type;
++        options.publicinbox = mkOption {
++          default = {};
++          description = "public inboxes";
++          type = types.submodule {
++            freeformType = with types; /*inbox name*/attrsOf (/*inbox option name*/attrsOf /*inbox option value*/iniAtom);
++            options.css = mkOption {
++              type = with types; listOf str;
++              default = [];
++              description = "The local path name of a CSS file for the PSGI web interface.";
++            };
++            options.nntpserver = mkOption {
++              type = with types; listOf str;
++              default = [];
++              example = [ "nntp://news.public-inbox.org" "nntps://news.public-inbox.org" ];
++              description = "NNTP URLs to this public-inbox instance";
++            };
++            options.wwwlisting = mkOption {
++              type = with types; enum [ "all" "404" "match=domain" ];
++              default = "404";
++              description = ''
++                Controls which lists (if any) are listed for when the root
++                public-inbox URL is accessed over HTTP.
++              '';
++            };
++          };
++        };
++        options.publicinboxmda.spamcheck = mkOption {
++          type = with types; enum [ "spamc" "none" ];
++          default = "none";
++          description = ''
++            If set to spamc, ${manref "public-inbox-watch" 1} will filter spam
++            using SpamAssassin.
++          '';
++        };
++        options.publicinboxwatch.spamcheck = mkOption {
++          type = with types; enum [ "spamc" "none" ];
++          default = "none";
++          description = ''
++            If set to spamc, ${manref "public-inbox-watch" 1} will filter spam
++            using SpamAssassin.
++          '';
++        };
++        options.publicinboxwatch.watchspam = mkOption {
++          type = with types; nullOr str;
++          default = null;
++          example = "maildir:/path/to/spam";
++          description = ''
++            If set, mail in this maildir will be trained as spam and
++            deleted from all watched inboxes
++          '';
++        };
++        options.coderepo = mkOption {
++          default = {};
++          description = "code repositories";
++          type = types.attrsOf (types.submodule {
++            freeformType = types.attrsOf iniAtom;
++            options.cgitUrl = mkOption {
++              type = types.str;
++              description = "URL of a cgit instance";
++            };
++            options.dir = mkOption {
++              type = types.str;
++              description = "Path to a git repository";
++            };
++          });
++        };
++      };
++    };
++    openFirewall = mkEnableOption "opening the firewall when using a port option";
++  };
++  config = mkIf cfg.enable {
++    assertions = [
++      { assertion = config.services.spamassassin.enable || !useSpamAssassin;
++        message = ''
++          public-inbox is configured to use SpamAssassin, but
++          services.spamassassin.enable is false.  If you don't need
++          spam checking, set `services.public-inbox.settings.publicinboxmda.spamcheck' and
++          `services.public-inbox.settings.publicinboxwatch.spamcheck' to null.
++        '';
++      }
++      { assertion = cfg.path != [] || !useSpamAssassin;
++        message = ''
++          public-inbox is configured to use SpamAssassin, but there is
++          no spamc executable in services.public-inbox.path.  If you
++          don't need spam checking, set
++          `services.public-inbox.settings.publicinboxmda.spamcheck' and
++          `services.public-inbox.settings.publicinboxwatch.spamcheck' to null.
++        '';
++      }
++    ];
++    services.public-inbox.settings =
++      filterAttrsRecursive (n: v: v != null) {
++        publicinbox = mapAttrs (n: filterAttrs (n: v: n != "description")) cfg.inboxes;
++    };
++    users = {
++      users.public-inbox = {
++        home = stateDir;
++        group = "public-inbox";
++        isSystemUser = true;
++      };
++      groups.public-inbox = {};
++    };
++    networking.firewall = mkIf cfg.openFirewall
++      { allowedTCPPorts = mkMerge (map (proto:
++          (mkIf (cfg.${proto}.enable && types.port.check cfg.proto.port) [ cfg.proto.port ])
++        ["imap" "http" "nntp"]));
++      };
++    services.postfix = mkIf (cfg.postfix.enable && cfg.mda.enable) {
++      # Not sure limiting to 1 is necessary, but better safe than sorry.
++      config.public-inbox_destination_recipient_limit = "1";
++
++      # Register the addresses as existing
++      virtual =
++        concatStringsSep "\n" (mapAttrsToList (_: inbox:
++          concatMapStringsSep "\n" (address:
++            "${address} ${address}"
++          ) inbox.address
++        ) cfg.inboxes);
++
++      # Deliver the addresses with the public-inbox transport
++      transport =
++        concatStringsSep "\n" (mapAttrsToList (_: inbox:
++          concatMapStringsSep "\n" (address:
++            "${address} public-inbox:${address}"
++          ) inbox.address
++        ) cfg.inboxes);
++
++      # The public-inbox transport
++      masterConfig.public-inbox = {
++        type = "unix";
++        privileged = true; # Required for user=
++        command = "pipe";
++        args = [
++          "flags=X" # Report as a final delivery
++          "user=${with config.users; users."public-inbox".name + ":" + groups."public-inbox".name}"
++          # Specifying a nexthop when using the transport
++          # (eg. test public-inbox:test) allows to
++          # receive mails with an extension (eg. test+foo).
++          "argv=${pkgs.writeShellScript "public-inbox-transport" ''
++            export HOME="${stateDir}"
++            export ORIGINAL_RECIPIENT="''${2:-1}"
++            export PATH="${makeBinPath cfg.path}:$PATH"
++            exec ${cfg.package}/bin/public-inbox-mda ${escapeShellArgs cfg.mda.args}
++          ''} \${original_recipient} \${nexthop}"
++        ];
++      };
++    };
++    systemd.sockets = mkMerge (map (proto:
++      mkIf (cfg.${proto}.enable && cfg.${proto}.port != null)
++        { "public-inbox-${proto}d" = {
++            listenStreams = [ (toString cfg.${proto}.port) ];
++            wantedBy = [ "sockets.target" ];
++          };
++        }
++      ) [ "imap" "http" "nntp" ]);
++    systemd.services = mkMerge [
++      (mkIf cfg.imap.enable
++        { public-inbox-imapd = {
++          after = [ "public-inbox-init.service" "public-inbox-watch.service" ];
++          requires = [ "public-inbox-init.service" ];
++          serviceConfig = mkMerge [(serviceConfig "imapd") {
++            ExecStart = escapeShellArgs (
++              [ "${cfg.package}/bin/public-inbox-imapd" ] ++
++              cfg.imap.args ++
++              optionals (cfg.imap.cert != null) [ "--cert" cfg.imap.cert ] ++
++              optionals (cfg.imap.key != null) [ "--key" cfg.imap.key ]
++            );
++          }];
++        };
++      })
++      (mkIf cfg.http.enable
++        { public-inbox-httpd = {
++          after = [ "public-inbox-init.service" "public-inbox-watch.service" ];
++          requires = [ "public-inbox-init.service" ];
++          serviceConfig = mkMerge [(serviceConfig "httpd") {
++            ExecStart = escapeShellArgs (
++              [ "${cfg.package}/bin/public-inbox-httpd" ] ++
++              cfg.http.args ++
++              # See https://public-inbox.org/public-inbox.git/tree/examples/public-inbox.psgi
++              # for upstream's example.
++              [ (pkgs.writeText "public-inbox.psgi" ''
++                #!${cfg.package.fullperl} -w
++                use strict;
++                use warnings;
++                use Plack::Builder;
++                use PublicInbox::WWW;
++
++                my $www = PublicInbox::WWW->new;
++                $www->preload;
++
++                builder {
++                  # If reached through a reverse proxy,
++                  # make it transparent by resetting some HTTP headers
++                  # used by public-inbox to generate URIs.
++                  enable 'ReverseProxy';
++
++                  # No need to send a response body if it's an HTTP HEAD requests.
++                  enable 'Head';
++
++                  # Route according to configured domains and root paths.
++                  ${concatMapStrings (path: ''
++                  mount q(${path}) => sub { $www->call(@_); };
++                  '') cfg.http.mounts}
++                }
++              '') ]
++            );
++          }];
++        };
++      })
++      (mkIf cfg.nntp.enable
++        { public-inbox-nntpd = {
++          after = [ "public-inbox-init.service" "public-inbox-watch.service" ];
++          requires = [ "public-inbox-init.service" ];
++          serviceConfig = mkMerge [(serviceConfig "nntpd") {
++            ExecStart = escapeShellArgs (
++              [ "${cfg.package}/bin/public-inbox-nntpd" ] ++
++              cfg.nntp.args ++
++              optionals (cfg.nntp.cert != null) [ "--cert" cfg.nntp.cert ] ++
++              optionals (cfg.nntp.key != null) [ "--key" cfg.nntp.key ]
++            );
++          }];
++        };
++      })
++      (mkIf (any (inbox: inbox.watch != []) (attrValues cfg.inboxes)
++        || cfg.settings.publicinboxwatch.watchspam != null)
++        { public-inbox-watch = {
++          inherit (cfg) path;
++          wants = [ "public-inbox-init.service" ];
++          requires = [ "public-inbox-init.service" ] ++
++            optional (cfg.settings.publicinboxwatch.spamcheck == "spamc") "spamassassin.service";
++          wantedBy = [ "multi-user.target" ];
++          serviceConfig = mkMerge [(serviceConfig "watch") {
++            ExecStart = "${cfg.package}/bin/public-inbox-watch";
++            ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
++          }];
++        };
++      })
++      ({ public-inbox-init = let
++          PI_CONFIG = gitIni.generate "public-inbox.ini"
++            (filterAttrsRecursive (n: v: v != null) cfg.settings);
++          in {
++          wantedBy = [ "multi-user.target" ];
++          restartIfChanged = true;
++          restartTriggers = [ PI_CONFIG ];
++          script = ''
++            set -ux
++            install -D -p ${PI_CONFIG} ${stateDir}/.public-inbox/config
++            '' + optionalString useSpamAssassin ''
++              install -m 0700 -o spamd -d ${stateDir}/.spamassassin
++              ${optionalString (cfg.spamAssassinRules != null) ''
++                ln -sf ${cfg.spamAssassinRules} ${stateDir}/.spamassassin/user_prefs
++              ''}
++            '' + concatStrings (mapAttrsToList (name: inbox: ''
++              if [ ! -e ${stateDir}/inboxes/${escapeShellArg name} ]; then
++                # public-inbox-init creates an inbox and adds it to a config file.
++                # It tries to atomically write the config file by creating
++                # another file in the same directory, and renaming it.
++                # This has the sad consequence that we can't use
++                # /dev/null, or it would try to create a file in /dev.
++                conf_dir="$(mktemp -d)"
++
++                PI_CONFIG=$conf_dir/conf \
++                ${cfg.package}/bin/public-inbox-init -V2 \
++                  ${escapeShellArgs ([ name "${stateDir}/inboxes/${name}" inbox.url ] ++ inbox.address)}
++
++                rm -rf $conf_dir
++              fi
++
++              ln -sf ${pkgs.writeText "description" inbox.description} \
++                ${stateDir}/inboxes/${escapeShellArg name}/description
++
++              export GIT_DIR=${stateDir}/inboxes/${escapeShellArg name}/all.git
++              if test -d "$GIT_DIR"; then
++                # Config is inherited by each epoch repository,
++                # so just needs to be set for all.git.
++                ${pkgs.git}/bin/git config core.sharedRepository 0640
++              fi
++            '') cfg.inboxes
++            ) + ''
++            shopt -s nullglob
++            for inbox in ${stateDir}/inboxes/*/; do
++              # This should be idempotent, but only do it for new
++              # inboxes anyway because it's only needed once, and could
++              # be slow for large pre-existing inboxes.
++              ls -1 "$inbox" | grep -q '^xap' ||
++              ${cfg.package}/bin/public-inbox-index "$inbox"
++            done
++          '';
++          serviceConfig = mkMerge [(serviceConfig "init") {
++            Type = "oneshot";
++            RemainAfterExit = true;
++            StateDirectory = [
++              "public-inbox"
++              "public-inbox/.public-inbox"
++              "public-inbox/.public-inbox/emergency"
++              "public-inbox/inboxes"
++            ];
++            StateDirectoryMode = "0750";
++          }];
++        };
++      })
++    ];
++    environment.systemPackages = with pkgs; [ cfg.package ];
++  };
++  meta.maintainers = with lib.maintainers; [ julm qyliss ];
++}
+diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+index 5e17519d4ce1..e6e6a95c1f4a 100644
+--- a/pkgs/pkgs-lib/formats.nix
++++ b/pkgs/pkgs-lib/formats.nix
+@@ -123,6 +123,17 @@ rec {
  
- let
- 
--  # These tests would fail, and produce "Operation not permitted"
--  # errors from git, because they use git init --shared.  This tries
--  # to set the setgid bit, which isn't permitted inside build
--  # sandboxes.
--  #
--  # These tests were indentified with
--  #     grep -r shared t/
--  skippedTests = [ "convert-compact" "search" "v2writable" "www_listing" ];
-+  skippedTests = [
-+    # These tests would fail, and produce "Operation not permitted"
-+    # errors from git, because they use git init --shared.  This tries
-+    # to set the setgid bit, which isn't permitted inside build
-+    # sandboxes.
-+    #
-+    # These tests were indentified with
-+    #     grep -r shared t/
-+    "convert-compact" "search" "v2writable" "www_listing"
-+    # perl5.32.0-public-inbox> t/eml.t ...................... 1/? Cannot parse parameter '=?ISO-8859-1?Q?=20charset=3D=1BOF?=' at t/eml.t line 270.
-+    # perl5.32.0-public-inbox> #   Failed test 'got wide character by assuming utf-8'
-+    # perl5.32.0-public-inbox> #   at t/eml.t line 272.
-+    # perl5.32.0-public-inbox> Wide character in print at /nix/store/38vxlxrvg3yji3jms44qn94lxdysbj5j-perl-5.32.0/lib/perl5/5.32.0/Test2/Formatter/TAP.pm line 125.
-+    "eml"
-+    # Failed test 'Makefile OK'
-+    # at t/hl_mod.t line 19.
-+    #        got: 'makefile'
-+    #   expected: 'make'
-+    "hl_mod"
-+  ];
- 
-   testConditions = with lib;
-     concatMapStringsSep " " (n: "! -name ${escapeShellArg n}.t") skippedTests;
-@@ -22,21 +60,13 @@ in
- 
- buildPerlPackage rec {
-   pname = "public-inbox";
--  version = "1.2.0";
-+  version = "1.6.1";
- 
-   src = fetchurl {
--    url = "https://public-inbox.org/releases/public-inbox-${version}.tar.gz";
--    sha256 = "0sa2m4f2x7kfg3mi4im7maxqmqvawafma8f7g92nyfgybid77g6s";
-+    url = "https://public-inbox.org/public-inbox.git/snapshot/public-inbox-${version}.tar.gz";
-+    sha256 = "0mr8f8qv15l0lx94im9084lmsw1qh8lzyb7mj1s5yhpw48k25709";
    };
  
--  patches = [
--    (fetchpatch {
--      url = "https://public-inbox.org/meta/20200101032822.GA13063@dcvr/raw";
--      sha256 = "0ncxqqkvi5lwi8zaa7lk7l8mf8h278raxsvbvllh3z7jhfb48r3l";
--    })
--    ./0002-msgtime-drop-Date-Parse-for-RFC2822.patch
--  ];
--
-   outputs = [ "out" "devdoc" "sa_config" ];
- 
-   postConfigure = ''
-@@ -47,8 +77,22 @@ buildPerlPackage rec {
-   nativeBuildInputs = [ makeWrapper ];
- 
-   buildInputs = [
--    DBDSQLite EmailMIME IOSocketSSL IPCRun Plack PlackMiddlewareReverseProxy
--    SearchXapian TimeDate URI highlight
-+    AnyURIEscape
-+    DBDSQLite
-+    DBI
-+    EmailAddressXS
-+    EmailMIME
-+    highlight
-+    IOSocketSSL
-+    IPCRun
-+    Inline
-+    InlineC
-+    ParseRecDescent
-+    Plack
-+    PlackMiddlewareReverseProxy
-+    SearchXapian
-+    TimeDate
-+    URI
-   ];
- 
-   checkInputs = [ git openssl xapian ];
-@@ -59,7 +103,12 @@ buildPerlPackage rec {
-   installTargets = [ "install" ];
-   postInstall = ''
-     for prog in $out/bin/*; do
--        wrapProgram $prog --prefix PATH : ${lib.makeBinPath [ git ]}
-+        wrapProgram $prog --prefix PATH : ${lib.makeBinPath [
-+          git
-+          /* for InlineC */
-+          gnumake
-+          stdenv.cc.cc
-+        ]}
-     done
- 
-     mv sa_config $sa_config
-@@ -68,7 +117,7 @@ buildPerlPackage rec {
-   meta = with lib; {
-     homepage = "https://public-inbox.org/";
-     license = licenses.agpl3Plus;
--    maintainers = with maintainers; [ qyliss ];
-+    maintainers = with maintainers; [ qyliss julm ];
-     platforms = platforms.all;
-   };
- }
++  gitIni = { listsAsDuplicateKeys ? false, ... }@args: {
++
++    type = with lib.types; let
++
++      iniAtom = (ini args).type/*attrsOf*/.functor.wrapped/*attrsOf*/.functor.wrapped;
++
++    in attrsOf (attrsOf (either iniAtom (attrsOf iniAtom)));
++
++    generate = name: value: pkgs.writeText name (lib.generators.toGitINI value);
++  };
++
+   toml = {}: json {} // {
+     type = with lib.types; let
+       valueType = oneOf [
