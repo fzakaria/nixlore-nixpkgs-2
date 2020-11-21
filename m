@@ -1,15 +1,27 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum: 4.0.4 -> 4.0.5
-Date: Sat, 21 Nov 2020 14:33:04 +0000
-Message-ID: <104211.merged.1605969184@nixpkgs.nixlore.dev>
-In-Reply-To: <104211@nixpkgs.nixlore.dev>
-References: <104211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add freeciv service
+Date: Sat, 21 Nov 2020 14:43:16 +0000
+Message-ID: <104460.rc528203679@nixpkgs.nixlore.dev>
+In-Reply-To: <104460.patch.c4514aa554e8@nixpkgs.nixlore.dev>
+References: <104460@nixpkgs.nixlore.dev> <104460.patch.c4514aa554e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104211
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104460#discussion_r528203679
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bbe4fc39f8f81663e5149f3b69de9e8145a23af.
+> diff --git a/nixos/modules/services/games/freeciv.nix b/nixos/modules/services/games/freeciv.nix
+> @@ -0,0 +1,190 @@
+> [...]
+> +  inherit (config.users) groups;
+> +  rootDir = "/run/freeciv";
+> +  settingsFormat = {
+> +    type = with lib.types; let
+> +      valueType = nullOr (oneOf [
+> +        bool int float str
+> +        (listOf valueType)
+> +        #(attrsOf valueType)
+
+Can this be removed?
