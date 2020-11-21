@@ -1,37 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.pytest-html: 2.1.1 -> 3.0.0
-Date: Sat, 21 Nov 2020 08:24:09 +0000
-Message-ID: <104468.patch.a829cdd31405@nixpkgs.nixlore.dev>
-In-Reply-To: <104468@nixpkgs.nixlore.dev>
-References: <104468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python27Packages: no longer build and prefer
+Date: Sat, 21 Nov 2020 08:29:42 +0000
+Message-ID: <104469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104468/commits/a829cdd3140533b6856b8b9f9ed618206d1b84a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104469
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-html/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The Python 2 packages set will remain available, however, it will not be
+built by Hydra or ofBorg.
 
-diff --git a/pkgs/development/python-modules/pytest-html/default.nix b/pkgs/development/python-modules/pytest-html/default.nix
-index 2c0c23ebdca1..3ad238f553d1 100644
---- a/pkgs/development/python-modules/pytest-html/default.nix
-+++ b/pkgs/development/python-modules/pytest-html/default.nix
-@@ -3,12 +3,12 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-html";
--  version = "2.1.1";
-+  version = "3.0.0";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1iap9rzxx9pkvz6im3px8xj37pb098lvvf9yiqh93qq5w68w6jka";
-+    sha256 = "407adfe8c748a6bb7e68a430ebe3766ffe51e43fc5442f78b261229c03078be4";
-   };
- 
-   nativeBuildInputs = [ setuptools_scm ];
+While some have expressed their desire to have a Python2  set around,
+there has hardly been any effort to keep it working.
+
+Not building Python 2 allows us to build an additional Python 3 set
+(currently Python 3.9), which is important since Python switched
+to a yearly release cadence.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104469
+base-commit: 7bea3c7976aa6cb4f9c3614bda2dbbe6dd18dc9b
