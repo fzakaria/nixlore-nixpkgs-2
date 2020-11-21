@@ -1,40 +1,53 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goconst: 1.3.2 -> 1.4.0
-Date: Sat, 21 Nov 2020 22:45:56 +0000
-Message-ID: <104536.patch.e489a8bcfe97@nixpkgs.nixlore.dev>
-In-Reply-To: <104536@nixpkgs.nixlore.dev>
-References: <104536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dns-over-https: init at 2.2.2
+Date: Sat, 21 Nov 2020 22:48:09 +0000
+Message-ID: <104530.rc528252417@nixpkgs.nixlore.dev>
+In-Reply-To: <104530.patch.7c45821d4c56@nixpkgs.nixlore.dev>
+References: <104530@nixpkgs.nixlore.dev> <104530.patch.7c45821d4c56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104536/commits/e489a8bcfe974bf7ac19b33c953f9e644eba76fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104530#discussion_r528252417
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/goconst/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/dns-over-https/default.nix b/pkgs/tools/networking/dns-over-https/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  goDeps = ./deps.nix;
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/m13253/dns-over-https";
+> +    description = "High performance DNS over HTTPS client & server";
+> +    platforms = platforms.unix;
+> +    maintainers = with maintainers; [ dwoffinden ];
+> +    license = licenses.mit;
+> +  };
 
-diff --git a/pkgs/development/tools/goconst/default.nix b/pkgs/development/tools/goconst/default.nix
-index 50574923e49a..987a3285f8be 100644
---- a/pkgs/development/tools/goconst/default.nix
-+++ b/pkgs/development/tools/goconst/default.nix
-@@ -5,7 +5,7 @@
- 
- buildGoPackage rec {
-   pname = "goconst";
--  version = "1.3.2";
-+  version = "1.4.0";
- 
-   goPackagePath = "github.com/jgautheron/goconst";
- 
-@@ -15,7 +15,7 @@ buildGoPackage rec {
-     owner = "jgautheron";
-     repo = "goconst";
-     rev = version;
--    sha256 = "0bfiblp1498ic5jbdsm6mnc8s9drhasbqsw0asi6kmcz2kmslp9s";
-+    sha256 = "0jp9vg5l4wcvnf653h3d8ay2n7y717l9z34rls1vrsaf0qdf1r6v";
-   };
- 
-   meta = with lib; {
+```suggestion
+  pname = "dns-over-https";
+  version = "2.2.2";
+
+  src = fetchFromGitHub {
+    owner = "m13253";
+    repo = pname;
+    rev = "v${version}";
+    sha256 = "12xklf7k07vlqbd7xv9p4c6385h874k8g5sagpcg891lib174bad";
+  };
+  
+  goPackagePath = "github.com/m13253/dns-over-https";
+
+  vendorSha256 = "07jnrhrn45diw7mgscsiwagsdqbh0p69dnwx5bi10v2jrc66zkjd";
+
+  subPackages = [ "doh-client" "doh-server" ];
+
+  meta = with stdenv.lib; {
+    homepage = "https://github.com/m13253/dns-over-https";
+    description = "High performance DNS over HTTPS client & server";
+    platforms = platforms.unix;
+    maintainers = with maintainers; [ dwoffinden ];
+    license = licenses.mit;
+  };
+```
+
+Go module does not use deps.nix. Please remove that.
