@@ -1,12 +1,12 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eduke32: 20190330 -> 20200907
-Date: Sat, 21 Nov 2020 11:31:23 +0000
-Message-ID: <103797.rc528185333@nixpkgs.nixlore.dev>
-In-Reply-To: <103797.patch.71f63b8070fd@nixpkgs.nixlore.dev>
-References: <103797@nixpkgs.nixlore.dev> <103797.patch.71f63b8070fd@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2020 11:32:08 +0000
+Message-ID: <103797.rc528185430@nixpkgs.nixlore.dev>
+In-Reply-To: <103797.rc528185333@nixpkgs.nixlore.dev>
+References: <103797@nixpkgs.nixlore.dev> <103797.rc528185333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103797#discussion_r528185333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103797#discussion_r528185430
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "09a7l23i6sygicc82w1in9hjw0jvivlf7q0vw8kcx9j98lm23mkn";
 > +    url = "http://dukeworld.duke4.net/eduke32/synthesis/latest/eduke32_src_20200907-9257-93f62bbad.tar.xz"; # Good
 
-Shouldn't this be interpolated as before?
+```nix
+ url = "http://dukeworld.duke4.net/eduke32/synthesis/latest/eduke32_src_${version}-${rev}-${revExtra}.tar.xz";
+```
