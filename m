@@ -1,15 +1,27 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: Fix screen sharing with Chromium
-Date: Sat, 21 Nov 2020 17:48:50 +0000
-Message-ID: <104504.c731612114@nixpkgs.nixlore.dev>
-In-Reply-To: <104504@nixpkgs.nixlore.dev>
-References: <104504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rehex: init at 0.3.1
+Date: Sat, 21 Nov 2020 17:53:00 +0000
+Message-ID: <104510.rc528223558@nixpkgs.nixlore.dev>
+In-Reply-To: <104510.patch.cdb23e9abda8@nixpkgs.nixlore.dev>
+References: <104510@nixpkgs.nixlore.dev> <104510.patch.cdb23e9abda8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104504#issuecomment-731612114
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104510#discussion_r528223558
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like this patch is part of 0.3.16 so I'd rather see the pipewire package updated to that instead of adding a temporary patch.
+> diff --git a/pkgs/applications/editors/rehex/default.nix b/pkgs/applications/editors/rehex/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +, wxGTK30
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "rehex";
+> +  version = "0.3.1";
+> +
+> +  buildInputs = [
+
+Nit pick: this is normally put behind the source fetch.
