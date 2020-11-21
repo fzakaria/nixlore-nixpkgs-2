@@ -1,19 +1,15 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coreutils, findutils, gnutls: fix build on 32-bit ARM
-Date: Sat, 21 Nov 2020 10:25:39 +0000
-Message-ID: <103925.r535956473@nixpkgs.nixlore.dev>
-In-Reply-To: <103925@nixpkgs.nixlore.dev>
-References: <103925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] slack: 4.8.0 -> 4.10.3
+Date: Sat, 21 Nov 2020 10:32:25 +0000
+Message-ID: <103789.merged.1605954745@nixpkgs.nixlore.dev>
+In-Reply-To: <103789@nixpkgs.nixlore.dev>
+References: <103789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103925#pullrequestreview-535956473
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103789
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built ok on armv7l-linux. This is a backport of an upstream change that's preventing building almost anything on armv7l-linux. LGTM.
-
-Reviewed-by: thefloweringash <thefloweringash@users.noreply.github.com>
+Merged into release-20.09 as c35916e2719e38541aadab548beca0d4f09fff95.
