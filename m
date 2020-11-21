@@ -1,15 +1,29 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cachix: Fix building on hydra and reenable
-Date: Sat, 21 Nov 2020 19:27:59 +0000
-Message-ID: <104503.merged.1605986879@nixpkgs.nixlore.dev>
-In-Reply-To: <104503@nixpkgs.nixlore.dev>
-References: <104503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packet-sd: init at 0.0.3
+Date: Sat, 21 Nov 2020 19:31:20 +0000
+Message-ID: <104500.rc528233756@nixpkgs.nixlore.dev>
+In-Reply-To: <104500.patch.2bfa21205afc@nixpkgs.nixlore.dev>
+References: <104500@nixpkgs.nixlore.dev> <104500.patch.2bfa21205afc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104503
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104500#discussion_r528233756
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7886d7c6deea2e8d6fd7a420666e45f6fcac885d.
+> diff --git a/pkgs/development/tools/packet-sd/default.nix b/pkgs/development/tools/packet-sd/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  };
+> +
+> +  vendorSha256 = null;
+> +
+> +  subPackages = [ "." ];
+> +
+> +  meta = with lib; {
+> +    description = "Prometheus service discovery for Packet.";
+
+```suggestion
+    description = "Prometheus service discovery for Equinix Metal";
+```
