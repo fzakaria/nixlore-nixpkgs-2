@@ -1,32 +1,33 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add freeciv service
-Date: Sat, 21 Nov 2020 16:00:58 +0000
-Message-ID: <104460.rc528211731@nixpkgs.nixlore.dev>
-In-Reply-To: <104460.rc528203893@nixpkgs.nixlore.dev>
-References: <104460@nixpkgs.nixlore.dev> <104460.rc528203893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.ledgerwallet: init at 0.1.2
+Date: Sat, 21 Nov 2020 16:25:12 +0000
+Message-ID: <104506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104460#discussion_r528211731
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104506
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/freeciv.nix b/nixos/modules/services/games/freeciv.nix
-> @@ -0,0 +1,190 @@
-> [...]
-> +      description = "Freeciv Service";
-> +      after = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      environment.HOME = "/var/lib/freeciv";
-> +      serviceConfig = {
-> +        Restart = "on-failure";
-> +        RestartSec = "5s";
-> +        #StandardInput = "fd:freeciv.socket";
+###### Motivation for this change
 
-Reading the [manual](https://www.freedesktop.org/software/systemd/man/systemd.exec.html), `StandardInput = "fd:freeciv.socket"` looks more correct than `StandardInput = "socket"` which is said to be "_valid in socket-activated services only_", but works nonetheless.
-At some point I hit the error mentionned [here](https://blogs.gentoo.org/marecki/2020/09/16/console-bound-systemd-services-the-right-way/), and maybe using `"socket"` somehow fixed it like said in this blog post, but I don't remember well enough:
+adds the [ledgerwallet](https://pypi.org/project/ledgerwallet) python package.
 
-> Failed to load a named file descriptor: No such file or directory
+###### Things done
 
-Now I am unable to reproduce it, maybe this was a remnant socket file, I don't know, but if this happens again `"socket"` should be tried.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104506
+base-commit: 645a14016804af2860344d40864f098e0a21f5de
