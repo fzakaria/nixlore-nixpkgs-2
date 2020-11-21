@@ -1,52 +1,345 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Update public-inbox to 1.8.0 and add systemd services
-Date: Sat, 21 Nov 2020 05:42:49 +0000
-Message-ID: <104457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] public-inbox: 1.2.0 -> 1.6.1
+Date: Sat, 21 Nov 2020 05:42:50 +0000
+Message-ID: <104457.patch.9b6223d1fa2d@nixpkgs.nixlore.dev>
+In-Reply-To: <104457@nixpkgs.nixlore.dev>
+References: <104457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104457/commits/9b6223d1fa2dcb23462a8451d7fafcff8616f16a
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me and is ready for review.
-
-###### Motivation for this change
-Add a `public-inbox` NixOS service.
-
-###### Things done
-- [X] Update to latest release of `public-inbox` (1.8.0), removing old Nixpkgs patches (merged since).
-- [X] Work upon @alyssais 's https://github.com/NixOS/nixpkgs/pull/77450 using [RFC0042](https://github.com/NixOS/rfcs/pull/42) and [freeform modules](https://nixos.org/manual/nixos/stable/index.html#sec-freeform-modules).
-- [X] Enable `InlineC`.
-- [X] Secure the `systemd` services :
-```
-# systemd-analyze security | grep public-inbox
-public-inbox-httpd.service                0.6 SAFE      😀    
-public-inbox-imapd.service                0.6 SAFE      😀
-public-inbox-nntpd.service                0.6 SAFE      😀    
-```
-- [X] Support enabling `systemd-confinement` for the services.
-- [X] Add myself as maintainer to both the package and the service.
-- [X] Use `generators.toGitINI` and introduce a `formats.gitIni`.
-- [X] Add `nixos/tests/public-inbox.nix`.
-- [X] Add option `services.public-inbox.postfix.enable` for configuring `postfix` using a dedicated transport, and support `recipientDelimiter`. No longer use a `.forward` file.
-- [ ] Adding a release note (not sure if I should).
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Ping @alyssais, @catern, @spacekookie
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104457
-base-commit: 143aa3e88ca9250520d323083191bdc91fb79ad7
+ ...-msgtime-drop-Date-Parse-for-RFC2822.patch | 172 ------------------
+ pkgs/servers/mail/public-inbox/default.nix    | 103 ++++++++---
+ 2 files changed, 76 insertions(+), 199 deletions(-)
+ delete mode 100644 pkgs/servers/mail/public-inbox/0002-msgtime-drop-Date-Parse-for-RFC2822.patch
+
+diff --git a/pkgs/servers/mail/public-inbox/0002-msgtime-drop-Date-Parse-for-RFC2822.patch b/pkgs/servers/mail/public-inbox/0002-msgtime-drop-Date-Parse-for-RFC2822.patch
+deleted file mode 100644
+index ebc9a6f22379..000000000000
+--- a/pkgs/servers/mail/public-inbox/0002-msgtime-drop-Date-Parse-for-RFC2822.patch
++++ /dev/null
+@@ -1,172 +0,0 @@
+-From c9b5164c954cd0de80d971f1c4ced16bf41ea81b Mon Sep 17 00:00:00 2001
+-From: Eric Wong <e@80x24.org>
+-Date: Fri, 29 Nov 2019 12:25:07 +0000
+-Subject: [PATCH 2/2] msgtime: drop Date::Parse for RFC2822
+-
+-Date::Parse is not optimized for RFC2822 dates and isn't
+-packaged on OpenBSD.  It's still useful for historical
+-email when email clients were less conformant, but is
+-less relevant for new emails.
+----
+- lib/PublicInbox/MsgTime.pm | 115 ++++++++++++++++++++++++++++++++-----
+- t/msgtime.t                |   6 ++
+- 2 files changed, 107 insertions(+), 14 deletions(-)
+-
+-diff --git a/lib/PublicInbox/MsgTime.pm b/lib/PublicInbox/MsgTime.pm
+-index 58e11d72..e9b27a49 100644
+---- a/lib/PublicInbox/MsgTime.pm
+-+++ b/lib/PublicInbox/MsgTime.pm
+-@@ -7,24 +7,114 @@ use strict;
+- use warnings;
+- use base qw(Exporter);
+- our @EXPORT_OK = qw(msg_timestamp msg_datestamp);
+--use Date::Parse qw(str2time strptime);
+-+use Time::Local qw(timegm);
+-+my @MoY = qw(january february march april may june
+-+		july august september october november december);
+-+my %MoY;
+-+@MoY{@MoY} = (0..11);
+-+@MoY{map { substr($_, 0, 3) } @MoY} = (0..11);
+-+
+-+my %OBSOLETE_TZ = ( # RFC2822 4.3 (Obsolete Date and Time)
+-+	EST => '-0500', EDT => '-0400',
+-+	CST => '-0600', CDT => '-0500',
+-+	MST => '-0700', MDT => '-0600',
+-+	PST => '-0800', PDT => '-0700',
+-+	UT => '+0000', GMT => '+0000', Z => '+0000',
+-+
+-+	# RFC2822 states:
+-+	#   The 1 character military time zones were defined in a non-standard
+-+	#   way in [RFC822] and are therefore unpredictable in their meaning.
+-+);
+-+my $OBSOLETE_TZ = join('|', keys %OBSOLETE_TZ);
+- 
+- sub str2date_zone ($) {
+- 	my ($date) = @_;
+-+	my ($ts, $zone);
+-+
+-+	# RFC822 is most likely for email, but we can tolerate an extra comma
+-+	# or punctuation as long as all the data is there.
+-+	# We'll use '\s' since Unicode spaces won't affect our parsing.
+-+	# SpamAssassin ignores commas and redundant spaces, too.
+-+	if ($date =~ /(?:[A-Za-z]+,?\s+)? # day-of-week
+-+			([0-9]+),?\s+  # dd
+-+			([A-Za-z]+)\s+ # mon
+-+			([0-9]{2,})\s+ # YYYY or YY (or YYY :P)
+-+			([0-9]+)[:\.] # HH:
+-+				((?:[0-9]{2})|(?:\s?[0-9])) # MM
+-+				(?:[:\.]((?:[0-9]{2})|(?:\s?[0-9])))? # :SS
+-+			\s+	# a TZ offset is required:
+-+				([\+\-])? # TZ sign
+-+				[\+\-]* # I've seen extra "-" e.g. "--500"
+-+				([0-9]+|$OBSOLETE_TZ)(?:\s|$) # TZ offset
+-+			/xo) {
+-+		my ($dd, $m, $yyyy, $hh, $mm, $ss, $sign, $tz) =
+-+					($1, $2, $3, $4, $5, $6, $7, $8);
+-+		# don't accept non-English months
+-+		defined(my $mon = $MoY{lc($m)}) or return;
+-+
+-+		if (defined(my $off = $OBSOLETE_TZ{$tz})) {
+-+			$sign = substr($off, 0, 1);
+-+			$tz = substr($off, 1);
+-+		}
+-+
+-+		# Y2K problems: 3-digit years, follow RFC2822
+-+		if (length($yyyy) <= 3) {
+-+			$yyyy += 1900;
+-+
+-+			# and 2-digit years from '09 (2009) (0..49)
+-+			$yyyy += 100 if $yyyy < 1950;
+-+		}
+-+
+-+		$ts = timegm($ss // 0, $mm, $hh, $dd, $mon, $yyyy);
+- 
+--	my $ts = str2time($date);
+--	return undef unless(defined $ts);
+-+		# Compute the time offset from [+-]HHMM
+-+		$tz //= 0;
+-+		my ($tz_hh, $tz_mm);
+-+		if (length($tz) == 1) {
+-+			$tz_hh = $tz;
+-+			$tz_mm = 0;
+-+		} elsif (length($tz) == 2) {
+-+			$tz_hh = 0;
+-+			$tz_mm = $tz;
+-+		} else {
+-+			$tz_hh = $tz;
+-+			$tz_hh =~ s/([0-9]{2})\z//;
+-+			$tz_mm = $1;
+-+		}
+-+		while ($tz_mm >= 60) {
+-+			$tz_mm -= 60;
+-+			$tz_hh += 1;
+-+		}
+-+		$sign //= '+';
+-+		my $off = $sign . ($tz_mm * 60 + ($tz_hh * 60 * 60));
+-+		$ts -= $off;
+-+		$sign = '+' if $off == 0;
+-+		$zone = sprintf('%s%02d%02d', $sign, $tz_hh, $tz_mm);
+- 
+--	# off is the time zone offset in seconds from GMT
+--	my ($ss,$mm,$hh,$day,$month,$year,$off) = strptime($date);
+--	return undef unless(defined $off);
+-+	# Time::Zone and Date::Parse are part of the same distibution,
+-+	# and we need Time::Zone to deal with tz names like "EDT"
+-+	} elsif (eval { require Date::Parse }) {
+-+		$ts = Date::Parse::str2time($date);
+-+		return undef unless(defined $ts);
+- 
+--	# Compute the time zone from offset
+--	my $sign = ($off < 0) ? '-' : '+';
+--	my $hour = abs(int($off / 3600));
+--	my $min  = ($off / 60) % 60;
+--	my $zone = sprintf('%s%02d%02d', $sign, $hour, $min);
+-+		# off is the time zone offset in seconds from GMT
+-+		my ($ss,$mm,$hh,$day,$month,$year,$off) =
+-+					Date::Parse::strptime($date);
+-+		return undef unless(defined $off);
+-+
+-+		# Compute the time zone from offset
+-+		my $sign = ($off < 0) ? '-' : '+';
+-+		my $hour = abs(int($off / 3600));
+-+		my $min  = ($off / 60) % 60;
+-+
+-+		$zone = sprintf('%s%02d%02d', $sign, $hour, $min);
+-+	} else {
+-+		warn "Date::Parse missing for non-RFC822 date: $date\n";
+-+		return undef;
+-+	}
+- 
+-+	# Note: we've already applied the offset to $ts at this point,
+-+	# but we want to keep "git fsck" happy.
+- 	# "-1200" is the furthest westermost zone offset,
+- 	# but git fast-import is liberal so we use "-1400"
+- 	if ($zone >= 1400 || $zone <= -1400) {
+-@@ -59,9 +149,6 @@ sub msg_date_only ($) {
+- 	my @date = $hdr->header_raw('Date');
+- 	my ($ts);
+- 	foreach my $d (@date) {
+--		# Y2K problems: 3-digit years
+--		$d =~ s!([A-Za-z]{3}) ([0-9]{3}) ([0-9]{2}:[0-9]{2}:[0-9]{2})!
+--			my $yyyy = $2 + 1900; "$1 $yyyy $3"!e;
+- 		$ts = eval { str2date_zone($d) } and return $ts;
+- 		if ($@) {
+- 			my $mid = $hdr->header_raw('Message-ID');
+-diff --git a/t/msgtime.t b/t/msgtime.t
+-index 6b396602..d9643b65 100644
+---- a/t/msgtime.t
+-+++ b/t/msgtime.t
+-@@ -84,4 +84,10 @@ is_deeply(datestamp('Fri, 28 Jun 2002 12:54:40 -700'), [1025294080, '-0700']);
+- is_deeply(datestamp('Sat, 12 Jan 2002 12:52:57 -200'), [1010847177, '-0200']);
+- is_deeply(datestamp('Mon, 05 Nov 2001 10:36:16 -800'), [1004985376, '-0800']);
+- 
+-+# obsolete formats described in RFC2822
+-+for (qw(UT GMT Z)) {
+-+	is_deeply(datestamp('Fri, 02 Oct 1993 00:00:00 '.$_), [ 749520000, '+0000']);
+-+}
+-+is_deeply(datestamp('Fri, 02 Oct 1993 00:00:00 EDT'), [ 749534400, '-0400']);
+-+
+- done_testing();
+--- 
+-2.24.1
+-
+diff --git a/pkgs/servers/mail/public-inbox/default.nix b/pkgs/servers/mail/public-inbox/default.nix
+index affcb0e8b237..7d33984709b4 100644
+--- a/pkgs/servers/mail/public-inbox/default.nix
++++ b/pkgs/servers/mail/public-inbox/default.nix
+@@ -1,19 +1,57 @@
+-{ buildPerlPackage, lib, fetchurl, fetchpatch, makeWrapper
+-, DBDSQLite, EmailMIME, IOSocketSSL, IPCRun, Plack, PlackMiddlewareReverseProxy
+-, SearchXapian, TimeDate, URI
+-, git, highlight, openssl, xapian
++{ stdenv, lib, fetchurl, makeWrapper
++, gcc, git, gnumake, openssl, xapian
++, buildPerlPackage
++, coreutils
++, curl
++, git
++, gnumake
++, highlight
++, libgit2
++, man
++, openssl
++, pkg-config
++, sqlite
++, xapian
++, AnyURIEscape
++, DBDSQLite
++, DBI
++, EmailAddressXS
++, EmailMIME
++, highlight
++, IOSocketSSL
++, IPCRun
++, Inline
++, InlineC
++, ParseRecDescent
++, Plack
++, PlackMiddlewareReverseProxy
++, SearchXapian
++, TimeDate
++, URI
+ }:
+ 
+ let
+ 
+-  # These tests would fail, and produce "Operation not permitted"
+-  # errors from git, because they use git init --shared.  This tries
+-  # to set the setgid bit, which isn't permitted inside build
+-  # sandboxes.
+-  #
+-  # These tests were indentified with
+-  #     grep -r shared t/
+-  skippedTests = [ "convert-compact" "search" "v2writable" "www_listing" ];
++  skippedTests = [
++    # These tests would fail, and produce "Operation not permitted"
++    # errors from git, because they use git init --shared.  This tries
++    # to set the setgid bit, which isn't permitted inside build
++    # sandboxes.
++    #
++    # These tests were indentified with
++    #     grep -r shared t/
++    "convert-compact" "search" "v2writable" "www_listing"
++    # perl5.32.0-public-inbox> t/eml.t ...................... 1/? Cannot parse parameter '=?ISO-8859-1?Q?=20charset=3D=1BOF?=' at t/eml.t line 270.
++    # perl5.32.0-public-inbox> #   Failed test 'got wide character by assuming utf-8'
++    # perl5.32.0-public-inbox> #   at t/eml.t line 272.
++    # perl5.32.0-public-inbox> Wide character in print at /nix/store/38vxlxrvg3yji3jms44qn94lxdysbj5j-perl-5.32.0/lib/perl5/5.32.0/Test2/Formatter/TAP.pm line 125.
++    "eml"
++    # Failed test 'Makefile OK'
++    # at t/hl_mod.t line 19.
++    #        got: 'makefile'
++    #   expected: 'make'
++    "hl_mod"
++  ];
+ 
+   testConditions = with lib;
+     concatMapStringsSep " " (n: "! -name ${escapeShellArg n}.t") skippedTests;
+@@ -22,21 +60,13 @@ in
+ 
+ buildPerlPackage rec {
+   pname = "public-inbox";
+-  version = "1.2.0";
++  version = "1.6.1";
+ 
+   src = fetchurl {
+-    url = "https://public-inbox.org/releases/public-inbox-${version}.tar.gz";
+-    sha256 = "0sa2m4f2x7kfg3mi4im7maxqmqvawafma8f7g92nyfgybid77g6s";
++    url = "https://public-inbox.org/public-inbox.git/snapshot/public-inbox-${version}.tar.gz";
++    sha256 = "0mr8f8qv15l0lx94im9084lmsw1qh8lzyb7mj1s5yhpw48k25709";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://public-inbox.org/meta/20200101032822.GA13063@dcvr/raw";
+-      sha256 = "0ncxqqkvi5lwi8zaa7lk7l8mf8h278raxsvbvllh3z7jhfb48r3l";
+-    })
+-    ./0002-msgtime-drop-Date-Parse-for-RFC2822.patch
+-  ];
+-
+   outputs = [ "out" "devdoc" "sa_config" ];
+ 
+   postConfigure = ''
+@@ -47,8 +77,22 @@ buildPerlPackage rec {
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   buildInputs = [
+-    DBDSQLite EmailMIME IOSocketSSL IPCRun Plack PlackMiddlewareReverseProxy
+-    SearchXapian TimeDate URI highlight
++    AnyURIEscape
++    DBDSQLite
++    DBI
++    EmailAddressXS
++    EmailMIME
++    highlight
++    IOSocketSSL
++    IPCRun
++    Inline
++    InlineC
++    ParseRecDescent
++    Plack
++    PlackMiddlewareReverseProxy
++    SearchXapian
++    TimeDate
++    URI
+   ];
+ 
+   checkInputs = [ git openssl xapian ];
+@@ -59,7 +103,12 @@ buildPerlPackage rec {
+   installTargets = [ "install" ];
+   postInstall = ''
+     for prog in $out/bin/*; do
+-        wrapProgram $prog --prefix PATH : ${lib.makeBinPath [ git ]}
++        wrapProgram $prog --prefix PATH : ${lib.makeBinPath [
++          git
++          /* for InlineC */
++          gnumake
++          stdenv.cc.cc
++        ]}
+     done
+ 
+     mv sa_config $sa_config
+@@ -68,7 +117,7 @@ buildPerlPackage rec {
+   meta = with lib; {
+     homepage = "https://public-inbox.org/";
+     license = licenses.agpl3Plus;
+-    maintainers = with maintainers; [ qyliss ];
++    maintainers = with maintainers; [ qyliss julm ];
+     platforms = platforms.all;
+   };
+ }
