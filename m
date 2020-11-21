@@ -1,27 +1,27 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shellhub-agent: Add service and package expressions
-Date: Sat, 21 Nov 2020 00:26:45 +0000
-Message-ID: <104419.rc528037214@nixpkgs.nixlore.dev>
-In-Reply-To: <104419.rc528020724@nixpkgs.nixlore.dev>
-References: <104419@nixpkgs.nixlore.dev> <104419.rc528020724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pyro-ppl: fix build, unmark as broken
+Date: Sat, 21 Nov 2020 00:27:35 +0000
+Message-ID: <104269.rc528037401@nixpkgs.nixlore.dev>
+In-Reply-To: <104269.rc527087616@nixpkgs.nixlore.dev>
+References: <104269@nixpkgs.nixlore.dev> <104269.rc527087616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104419#discussion_r528037214
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104269#discussion_r528037401
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/shellhub-agent.nix b/nixos/modules/services/networking/shellhub-agent.nix
-> @@ -0,0 +1,88 @@
+> diff --git a/pkgs/development/python-modules/pyro-api/default.nix b/pkgs/development/python-modules/pyro-api/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
-> +          Whether to enable the ShellHub Agent daemon, which allows
-> +          secure remote logins.
-> +        '';
-> +      };
+> +  src = fetchPypi {
+> +    inherit version pname;
+> +    sha256 = "0rhd7p61pf2vvflbdixp7sygblvvl9qbqavxj27910lr79vl4fdz";
+> +  };
 > +
-> +      tenantId = mkOption {
-> +        type = types.str;
-> +        example = "ba0a880c-2ada-11eb-a35e-17266ef329d6";
+> +  checkPhase = ''
+> +    python -c 'import pyroapi'
+> +  '';
 
-The server provides this, so if you use an invalid tenant Id, it won't connect on the server-side.
+you also want to do `doCheck = false;` and leave a comment as to why they are not enabled
