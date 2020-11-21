@@ -1,68 +1,34 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] packet-sd: init at 0.0.3
-Date: Sat, 21 Nov 2020 14:59:37 +0000
-Message-ID: <104500.patch.2bfa21205afc@nixpkgs.nixlore.dev>
-In-Reply-To: <104500@nixpkgs.nixlore.dev>
-References: <104500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] packet-sd: init at 0.0.3
+Date: Sat, 21 Nov 2020 14:59:39 +0000
+Message-ID: <104501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104500/commits/2bfa21205afc1cf75271b4bcf32bb209b6e19bff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104501
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+###### Motivation for this change
+
+Backport of #104500
 
 This is currently being used as part of the NixOS.org infrastructure [1]
 and should probably be included here and not just "downstream" (in the
 nixops configs).
 
 [1] https://github.com/NixOS/nixos-org-configurations/blob/26105e7afac604d3e02f68e3985830dce21c405d/delft/prometheus/packet-sd.nix
----
- pkgs/development/tools/packet-sd/default.nix | 24 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/tools/packet-sd/default.nix
 
-diff --git a/pkgs/development/tools/packet-sd/default.nix b/pkgs/development/tools/packet-sd/default.nix
-new file mode 100644
-index 000000000000..33d61eca718a
---- /dev/null
-+++ b/pkgs/development/tools/packet-sd/default.nix
-@@ -0,0 +1,24 @@
-+{ buildGoModule, fetchFromGitHub, lib }:
-+buildGoModule rec {
-+  pname = "prometheus-packet-sd";
-+  version = "0.0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "packethost";
-+    repo = "prometheus-packet-sd";
-+    rev = "v${version}";
-+    sha256 = "sha256-2k8AsmyhQNNZCzpVt6JdgvI8IFb5pRi4ic6Yn2NqHMM=";
-+  };
-+
-+  vendorSha256 = null;
-+
-+  subPackages = [ "." ];
-+
-+  meta = with lib; {
-+    description = "Prometheus service discovery for Equinix Metal";
-+    homepage = "https://github.com/packethost/prometheus-packet-sd";
-+    license = licenses.asl20;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.andir ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f9dfa61291ae..e73e0dd05b5e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22978,6 +22978,8 @@ julia_15 = callPackage ../development/compilers/julia/1.5.nix {
- 
-   packet = callPackage ../development/tools/packet { };
- 
-+  packet-sd = callPackage ../development/tools/packet-sd { };
-+
-   packet-cli = callPackage ../development/tools/packet-cli { };
- 
-   pb_cli = callPackage ../tools/misc/pb_cli {};
+cc @grahamc
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104501
+base-commit: 7bf4729c5b940b1e2efd308606f35a27fc436be3
