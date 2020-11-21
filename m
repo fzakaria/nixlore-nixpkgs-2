@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.0.149 -> 0.0.150
-Date: Sat, 21 Nov 2020 20:52:49 +0000
-Message-ID: <104527.patch.783b1c491a6c@nixpkgs.nixlore.dev>
-In-Reply-To: <104527@nixpkgs.nixlore.dev>
-References: <104527@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.coapthon3: init at 1.0.1
+Date: Sat, 21 Nov 2020 21:18:44 +0000
+Message-ID: <104528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104527/commits/783b1c491a6ccc54d11359dad189909415a35a0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104528
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/flyctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index 0ba7784ab2ff..9ac8a2cc2a31 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.0.149";
-+  version = "0.0.150";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    sha256 = "0wscyakl415504yzqb93mysi2n4gqrbfzg20mdj316r9krqcbzpg";
-+    sha256 = "1wj3l32f9xpmqq91nzlxy8zgh1zkx4ckhc9r487agmv80bfjnzj2";
-   };
- 
-   preBuild = ''
+The `coapthon3` Python package is not yet packaged.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after) init at 452.2K
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104528
+base-commit: 186c1e760b5498962872b303d60856a17fc1b0b1
