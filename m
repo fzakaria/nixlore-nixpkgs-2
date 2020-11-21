@@ -1,15 +1,17 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 92: ark-19.12.3: 1 advisory [3.3]
-Date: Fri, 20 Nov 2020 16:00:33 +0000
-Message-ID: <96788.closed.1605888033@nixpkgs.nixlore.dev>
-In-Reply-To: <96788@nixpkgs.nixlore.dev>
-References: <96788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] transmission: use freeformType on settings and various fixes
+Date: Sat, 21 Nov 2020 06:07:14 +0000
+Message-ID: <96655.c731515098@nixpkgs.nixlore.dev>
+In-Reply-To: <96655@nixpkgs.nixlore.dev>
+References: <96655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96788
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96655#issuecomment-731515098
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/379
