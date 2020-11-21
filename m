@@ -1,34 +1,42 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "Red Davies" <red@infect.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] botan2: update 2.7.0 -> 2.9.0
-Date: Sat, 21 Nov 2020 05:47:05 +0000
-Message-ID: <104458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] botan2: update 2.7.0 -> 2.9.0
+Date: Sat, 21 Nov 2020 05:47:06 +0000
+Message-ID: <104458.patch.93b523d030aa@nixpkgs.nixlore.dev>
+In-Reply-To: <104458@nixpkgs.nixlore.dev>
+References: <104458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104458/commits/93b523d030aa03b954ac9c42f62e8dc458c376b6
 X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes:
+CVE-2018-12435: requires >= 2.7.0 (NVD extry is incorrect)
+"Bug introduced in 2.5.0, fixed in 2.7.0. The 1.10 branch is not affected."
+A side channel in the ECDSA signature operation could allow a local attacker to recover the secret key.
 
-###### Motivation for this change
-
-Addresses #90758 - CVE-2018-12435 CVE-2018-20187
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+CVE-2018-20187: requires >= 2.9.0
+"Introduced in 1.11.20, fixed in 2.8.0."
+A timing side channel during ECC key generation could leak information about the high bits of the secret scalar. Such information allows an attacker to perform a brute force attack on the key somewhat more efficiently than they would otherwise.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104458
-base-commit: c2419b55f932e6be960e042ce90289444c28fea8
+ pkgs/development/libraries/botan/2.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/botan/2.0.nix b/pkgs/development/libraries/botan/2.0.nix
+index 91f7f6647304..22ddb76b29bd 100644
+--- a/pkgs/development/libraries/botan/2.0.nix
++++ b/pkgs/development/libraries/botan/2.0.nix
+@@ -1,9 +1,9 @@
+ { callPackage, ... } @ args:
+ 
+ callPackage ./generic.nix (args // {
+-  baseVersion = "2.7";
++  baseVersion = "2.9";
+   revision = "0";
+-  sha256 = "142aqabwc266jxn8wrp0f1ffrmcvdxwvyh8frb38hx9iaqazjbg4";
++  sha256 = "06fiyalvc68p11qqh953azx2vrbav5vr00yvcfp67p9l4csn8m9h";
+   postPatch = ''
+     sed -e 's@lang_flags "@&--std=c++11 @' -i src/build-data/cc/{gcc,clang}.txt
+   '';
