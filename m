@@ -1,38 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Terin Stock" <terinjokes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] ocamlPackages.ppx_tools_versioned: 5.3.0 -> 5.4.0
-Date: Sat, 21 Nov 2020 02:29:27 +0000
-Message-ID: <104448.patch.3f5f10a7b1a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] doc/firefox: correct manual generation
+Date: Sat, 21 Nov 2020 02:29:28 +0000
+Message-ID: <104448.patch.edfe388d1e04@nixpkgs.nixlore.dev>
 In-Reply-To: <104448@nixpkgs.nixlore.dev>
 References: <104448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104448/commits/3f5f10a7b1a02905bbc707396ec40a1f8d3370e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104448/commits/edfe388d1e04da72348ce5cefb523122a68acbd9
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Corrects the level of the "Troubleshooting" section, and adds an anchor
+for Firefox.
 ---
- .../development/ocaml-modules/ppx_tools_versioned/default.nix | 4 ++--
+ doc/builders/packages/firefox.section.md | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ppx_tools_versioned/default.nix b/pkgs/development/ocaml-modules/ppx_tools_versioned/default.nix
-index 7fd939e58ec2..958c088cd6a2 100644
---- a/pkgs/development/ocaml-modules/ppx_tools_versioned/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_tools_versioned/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/doc/builders/packages/firefox.section.md b/doc/builders/packages/firefox.section.md
+index 734b1839a3e6..28fa3f0dbd7c 100644
+--- a/doc/builders/packages/firefox.section.md
++++ b/doc/builders/packages/firefox.section.md
+@@ -1,4 +1,4 @@
+-# Firefox
++# Firefox {#sec-firefox}
  
- buildDunePackage rec {
-   pname = "ppx_tools_versioned";
--  version = "5.3.0";
-+  version = "5.4.0";
+ ## Build wrapped Firefox with extensions and policies
  
-   src = fetchFromGitHub {
-     owner = "ocaml-ppx";
-     repo = pname;
-     rev = version;
--    sha256 = "0c735w9mq49dmvkdw9ahfwh0icsk2sbhnfwmdhpibj86phfm17yj";
-+    sha256 = "07lnj4yzwvwyh5fhpp1dxrys4ddih15jhgqjn59pmgxinbnddi66";
-   };
+@@ -44,6 +44,6 @@ To view available enterprise policies visit [enterprise policies](https://github
+ or type into the Firefox url bar: `about:policies#documentation`.
+ Nix installed addons do not have a valid signature, which is why signature verification is disabled. This does not compromise security because downloaded addons are checksumed and manual addons can't be installed.
  
-   propagatedBuildInputs = [ ocaml-migrate-parsetree ];
+-# Troubleshooting
++## Troubleshooting {#sec-firefox-troubleshooting}
+ If addons do not appear installed although they have been defined in your nix configuration file reset the local addon state of your Firefox profile by clicking `help -> restart with addons disabled -> restart -> refresh firefox`. This can happen if you switch from manual addon mode to nix addon mode and then back to manual mode and then again to nix addon mode.
+ 
