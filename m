@@ -1,43 +1,40 @@
-From: "snicket2100" <57048005+snicket2100@users.noreply.github.com>
+From: "aij" <aij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firejail: fixing the 'xdg-dbus-proxy' dependency
-Date: Sat, 21 Nov 2020 12:19:39 +0000
-Message-ID: <104487.patch.ffeb2af9209b@nixpkgs.nixlore.dev>
-In-Reply-To: <104487@nixpkgs.nixlore.dev>
-References: <104487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [staging] python3Packages.jaraco*: fix namespace issues, fix ceph
+Date: Sat, 21 Nov 2020 12:45:05 +0000
+Message-ID: <104405.rc528192428@nixpkgs.nixlore.dev>
+In-Reply-To: <104405.patch.e35421db41c2@nixpkgs.nixlore.dev>
+References: <104405@nixpkgs.nixlore.dev> <104405.patch.e35421db41c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104487/commits/ffeb2af9209b25c367fd39a7f693188e3715e51b
-X-GitHub-Login: snicket2100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104405#discussion_r528192428
+X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xdg-dbus-proxy path is hardcoded in the common.h file in the firejail
-source code. if this binary is not found, dbus filtering capabilities
-of firejail get limited i.e. you can only entirely disable or entirely
-enable dbus communication.
----
- pkgs/os-specific/linux/firejail/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/interpreters/python/hooks/python-namespaces-hook.sh b/pkgs/development/interpreters/python/hooks/python-namespaces-hook.sh
+> @@ -17,16 +17,19 @@ pythonNamespacesHook() {
+> [...]
+> -                echo "Removing $pycachePath"
+> -                rm "$pycachePath"
+> +            if [ -d "$pycachePath" ]; then
+> +                # can be interpreter specific. E.g. __init__.cpython-38.pyc
+> +                for f in $(@findutils@/bin/find $pycachePath -name '__init__*'); do
+> +                    echo "Removing $f"
+> +                    rm "$f"
+> +                done
 
-diff --git a/pkgs/os-specific/linux/firejail/default.nix b/pkgs/os-specific/linux/firejail/default.nix
-index 497314a6d44a..fadf5df7140a 100644
---- a/pkgs/os-specific/linux/firejail/default.nix
-+++ b/pkgs/os-specific/linux/firejail/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, fetchpatch, which, nixosTests}:
-+{stdenv, fetchurl, fetchpatch, which, xdg-dbus-proxy, nixosTests}:
- let
-   s = # Generated upstream information
-   rec {
-@@ -25,6 +25,10 @@ stdenv.mkDerivation {
-     substituteInPlace etc/firejail.config --replace \
-       '# follow-symlink-as-user yes' \
-       'follow-symlink-as-user no'
-+
-+    # Fix the path to 'xdg-dbus-proxy' hardcoded in the 'common.h' file
-+    substituteInPlace src/include/common.h \
-+      --replace '/usr/bin/xdg-dbus-proxy' '${xdg-dbus-proxy}/bin/xdg-dbus-proxy'
-   '';
- 
-   preConfigure = ''
+Perhaps
+
+```suggestion
+                $(@findutils@/bin/find $pycachePath -name '__init__*' -print0 | xargs -0 rm -v
+
+```
+
+Another option would be to use
+```
+                    -exec echo Removing '{}' ';' \
+                    -exec rm '{}' ';'
+```
+
+The only way I can think of that it would matter is if someone has spaces (or other whitespace) in their `NIX_STORE_DIR` which I suspect we wouldn't handle correctly in general.
