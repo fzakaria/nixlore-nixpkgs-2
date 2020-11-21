@@ -1,16 +1,16 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pt2-clone,ft2-clone: only build on little-endian systems
-Date: Sat, 21 Nov 2020 15:10:49 +0000
-Message-ID: <99381.c731591931@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2020 15:10:51 +0000
+Message-ID: <99381.c731591936@nixpkgs.nixlore.dev>
 In-Reply-To: <99381@nixpkgs.nixlore.dev>
 References: <99381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99381#issuecomment-731591931
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99381#issuecomment-731591936
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/marvin opt-in
-/status needs_reviewer
+
+Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
