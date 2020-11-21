@@ -1,60 +1,57 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] kstars: use mkDerivation instead of wrapQtAppsHook
-Date: Sat, 21 Nov 2020 00:41:54 +0000
-Message-ID: <104438.patch.d63dc152e936@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] kstars: add optional dependencies
+Date: Sat, 21 Nov 2020 00:41:55 +0000
+Message-ID: <104438.patch.8db56b45250c@nixpkgs.nixlore.dev>
 In-Reply-To: <104438@nixpkgs.nixlore.dev>
 References: <104438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104438/commits/d63dc152e9366923f89b87ea29e4365560715d1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104438/commits/8db56b45250cac5f509b14746a7312284298b195
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/astronomy/kstars/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../science/astronomy/kstars/default.nix            | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/applications/science/astronomy/kstars/default.nix b/pkgs/applications/science/astronomy/kstars/default.nix
-index fde8df610485..411a462597de 100644
+index 411a462597de..66fc3ec600f8 100644
 --- a/pkgs/applications/science/astronomy/kstars/default.nix
 +++ b/pkgs/applications/science/astronomy/kstars/default.nix
-@@ -1,8 +1,8 @@
- {
--  stdenv, extra-cmake-modules, fetchurl,
-+  lib, mkDerivation, extra-cmake-modules, fetchurl,
+@@ -2,13 +2,14 @@
+   lib, mkDerivation, extra-cmake-modules, fetchurl,
  
    kconfig, kdoctools, kguiaddons, ki18n, kinit, kiconthemes, kio,
--  knewstuff, kplotting, kwidgetsaddons, kxmlgui, wrapQtAppsHook,
-+  knewstuff, kplotting, kwidgetsaddons, kxmlgui,
+-  knewstuff, kplotting, kwidgetsaddons, kxmlgui,
++  knewstuff, kplotting, kwidgetsaddons, kxmlgui, knotifyconfig,
  
-   qtx11extras, qtwebsockets,
+-  qtx11extras, qtwebsockets,
++
++  qtx11extras, qtwebsockets, qtkeychain, libsecret,
  
-@@ -11,7 +11,7 @@
-   cfitsio, indilib, xplanet, libnova, gsl
+   eigen, zlib,
+ 
+-  cfitsio, indilib, xplanet, libnova, gsl
++  cfitsio, indilib, xplanet, libnova, libraw, gsl, wcslib
  }:
  
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   pname = "kstars";
-   version = "3.4.3";
- 
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     ./indi-fix.patch
-   ];
- 
--  nativeBuildInputs = [ extra-cmake-modules kdoctools wrapQtAppsHook ];
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+ mkDerivation rec {
+@@ -27,13 +28,13 @@ mkDerivation rec {
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
    buildInputs = [
      kconfig kdoctools kguiaddons ki18n kinit kiconthemes kio
-     knewstuff kplotting kwidgetsaddons kxmlgui
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
-     "-DINDI_NIX_ROOT=${indilib}"
+-    knewstuff kplotting kwidgetsaddons kxmlgui
++    knewstuff kplotting kwidgetsaddons kxmlgui knotifyconfig
+ 
+-    qtx11extras qtwebsockets
++    qtx11extras qtwebsockets qtkeychain libsecret
+ 
+     eigen zlib
+ 
+-    cfitsio indilib xplanet libnova gsl
++    cfitsio indilib xplanet libnova libraw gsl wcslib
    ];
  
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "Virtual planetarium astronomy software";
-     homepage = "https://kde.org/applications/education/org.kde.kstars";
-     longDescription = ''
+   cmakeFlags = [
