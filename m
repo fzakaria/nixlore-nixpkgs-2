@@ -1,17 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pt2-clone: 1.23 -> 1.24
-Date: Sat, 21 Nov 2020 15:00:23 +0000
-Message-ID: <103508.r535971857@nixpkgs.nixlore.dev>
-In-Reply-To: <103508@nixpkgs.nixlore.dev>
-References: <103508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] asterisk: Bump all packages
+Date: Sat, 21 Nov 2020 18:39:47 +0000
+Message-ID: <103224.closed.1605983987@nixpkgs.nixlore.dev>
+In-Reply-To: <103224@nixpkgs.nixlore.dev>
+References: <103224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103508#pullrequestreview-535971857
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103224
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fgaz <fgaz@users.noreply.github.com>
+Closed without merging.
