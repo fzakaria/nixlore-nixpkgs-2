@@ -1,33 +1,35 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "Matej Urbas" <matej.urbas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.coapthon3: init at 1.0.1
-Date: Sat, 21 Nov 2020 21:18:44 +0000
-Message-ID: <104528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add urbas
+Date: Sat, 21 Nov 2020 21:18:45 +0000
+Message-ID: <104528.patch.7a9f6e18d542@nixpkgs.nixlore.dev>
+In-Reply-To: <104528@nixpkgs.nixlore.dev>
+References: <104528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104528/commits/7a9f6e18d542831ce4934389f10bb4290745ec28
 X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `coapthon3` Python package is not yet packaged.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after) init at 452.2K
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104528
-base-commit: 186c1e760b5498962872b303d60856a17fc1b0b1
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e273e90c2956..313c4a33e1f2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9041,6 +9041,12 @@
+     githubId = 619015;
+     name = "Svintsov Dmitry";
+   };
++  urbas = {
++    email = "matej.urbas@gmail.com";
++    github = "urbas";
++    githubId = 771193;
++    name = "Matej Urbas";
++  };
+   uri-canva = {
+     email = "uri@canva.com";
+     github = "uri-canva";
