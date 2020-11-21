@@ -1,17 +1,15 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please add the input method Fcitx5.
-Date: Sat, 21 Nov 2020 04:57:00 +0000
-Message-ID: <102626.c731509066@nixpkgs.nixlore.dev>
-In-Reply-To: <102626@nixpkgs.nixlore.dev>
-References: <102626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qtcurve, kde2-decoration: fix for Qt 5.15
+Date: Sat, 21 Nov 2020 05:30:07 +0000
+Message-ID: <102727.c731511985@nixpkgs.nixlore.dev>
+In-Reply-To: <102727@nixpkgs.nixlore.dev>
+References: <102727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102626#issuecomment-731509066
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102727#issuecomment-731511985
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we keep fcitx4 in nixpkgs or update it into 5? 
-
-In my opinion, it is not too difficult for second case because fcitx is based on cmake and the nixos module need not  modify too much.
+Closing since #102840 got merged
