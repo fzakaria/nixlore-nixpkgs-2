@@ -1,16 +1,15 @@
-From: "remunds" <remunds@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pop-os-shell: init at 1.1.0
-Date: Sat, 21 Nov 2020 21:30:05 +0000
-Message-ID: <104160.c731639607@nixpkgs.nixlore.dev>
-In-Reply-To: <104160@nixpkgs.nixlore.dev>
-References: <104160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: enable security hardening flags
+Date: Sat, 21 Nov 2020 21:32:04 +0000
+Message-ID: <104091.c731639847@nixpkgs.nixlore.dev>
+In-Reply-To: <104091@nixpkgs.nixlore.dev>
+References: <104091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104160#issuecomment-731639607
-X-GitHub-Login: remunds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104091#issuecomment-731639847
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maxeaubrey I had uuid set first, but i was advised to remove it if it is unnecessary.
-Regarding pop-shell-shortcuts: I haven't had the problem with the website opening up and currently am using the package without shell-shortcuts. But maybe it's a good thing. Maybe putting it up as a second package is a good idea.
+Upon further investigation, I have determined that GHC's support for PIC and PIE is bad. I have it working with PIE totally disabled for Haskell; will push later with additional security hardening enabled.
