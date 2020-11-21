@@ -1,29 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packet-sd: init at 0.0.3
-Date: Sat, 21 Nov 2020 19:31:20 +0000
-Message-ID: <104500.rc528233756@nixpkgs.nixlore.dev>
-In-Reply-To: <104500.patch.2bfa21205afc@nixpkgs.nixlore.dev>
-References: <104500@nixpkgs.nixlore.dev> <104500.patch.2bfa21205afc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] wsdd: init at 0.6.2
+Date: Sat, 21 Nov 2020 19:39:24 +0000
+Message-ID: <104520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104500#discussion_r528233756
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104520
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/packet-sd/default.nix b/pkgs/development/tools/packet-sd/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  };
-> +
-> +  vendorSha256 = null;
-> +
-> +  subPackages = [ "." ];
-> +
-> +  meta = with lib; {
-> +    description = "Prometheus service discovery for Packet.";
+###### Motivation for this change
+Add wsdd package. This package implements a Web Service Discovery host daemon. This enables (Samba) hosts, like your local NAS device, to be found by Web Service Discovery Clients like Windows.
 
-```suggestion
-    description = "Prometheus service discovery for Equinix Metal";
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104520
+base-commit: 4c0e73053bea0357c9fc99a25e34db1072944827
