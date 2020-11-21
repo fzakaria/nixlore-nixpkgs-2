@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix on darwin fails a test on master
-Date: Sat, 21 Nov 2020 22:40:55 +0000
-Message-ID: <104465.c731647475@nixpkgs.nixlore.dev>
-In-Reply-To: <104465@nixpkgs.nixlore.dev>
-References: <104465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: http -> https
+Date: Sat, 21 Nov 2020 22:41:54 +0000
+Message-ID: <104507.c731647574@nixpkgs.nixlore.dev>
+In-Reply-To: <104507@nixpkgs.nixlore.dev>
+References: <104507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104465#issuecomment-731647475
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104507#issuecomment-731647574
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/job/nixpkgs/trunk/nix.x86_64-darwin
-
-Looks like it is building now?
+Oh that's fair, I guess I was just thinking from a MITM mitigation standpoint. And since this is proprietary, users will be downloading it themselves.
