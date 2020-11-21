@@ -1,27 +1,27 @@
 From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] shellhub-agent: Add service and package expressions
-Date: Sat, 21 Nov 2020 00:23:52 +0000
-Message-ID: <104419.rc528036594@nixpkgs.nixlore.dev>
-In-Reply-To: <104419.rc528019902@nixpkgs.nixlore.dev>
-References: <104419@nixpkgs.nixlore.dev> <104419.rc528019902@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2020 00:26:45 +0000
+Message-ID: <104419.rc528037214@nixpkgs.nixlore.dev>
+In-Reply-To: <104419.rc528020724@nixpkgs.nixlore.dev>
+References: <104419@nixpkgs.nixlore.dev> <104419.rc528020724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104419#discussion_r528036594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104419#discussion_r528037214
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/nixos/modules/services/networking/shellhub-agent.nix b/nixos/modules/services/networking/shellhub-agent.nix
+> @@ -0,0 +1,88 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    rev = "v${version}";
-> +    owner = "shellhub-io";
-> +    repo = "shellhub";
-> +    sha256 = "0cd41ing1pcf1bdaaq00w5h7lih5j2kcaa0m41g3ikm3vd1w5qna";
-> +  };
+> +          Whether to enable the ShellHub Agent daemon, which allows
+> +          secure remote logins.
+> +        '';
+> +      };
 > +
-> +  patches = [ ./go-mod-tidy.patch ];
+> +      tenantId = mkOption {
+> +        type = types.str;
+> +        example = "ba0a880c-2ada-11eb-a35e-17266ef329d6";
 
-We are working on the 0.5.0 release and I'll update it once it is released, dropping this patch.
+The server provides this, so if you use an invalid tenant Id, it won't connect on the server-side.
