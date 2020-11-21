@@ -1,31 +1,39 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "VanCoding" <VanCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb2: init at v2.0.2
-Date: Sat, 21 Nov 2020 18:36:49 +0000
-Message-ID: <104484.rc528228353@nixpkgs.nixlore.dev>
-In-Reply-To: <104484.patch.7c996889fbc9@nixpkgs.nixlore.dev>
-References: <104484@nixpkgs.nixlore.dev> <104484.patch.7c996889fbc9@nixpkgs.nixlore.dev>
+Subject: Replace insync-portable 1.x with insync-headless 3.x
+Date: Sat, 21 Nov 2020 18:37:36 +0000
+Message-ID: <104515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104484#discussion_r528228353
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104515
+X-GitHub-Login: VanCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/influxdb2/default.nix b/pkgs/servers/nosql/influxdb2/default.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +    # ask for submodules (to force the use of fetchGit) and tell it to
-> +    # leave .git in place. A shallow clone is fine though.
-> +    fetchSubmodules = true;
-> +    leaveDotGit = true;
-> +  };
-> +
-> +  ui = mkYarnPackage {
-> +    src = src;
+###### Checklist
 
-If the ui folder is self-contained, you could use:
-```suggestion
-    src = "${src}/ui";
-```
-and avoid a bunch of complexity below
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name:
+
+current version: 1.5.7.37371
+desired version: 3.0.4.10602
+
+###### Notify maintainers
+
+maintainers: @benley @aristidb
+
+###### Note for maintainers
+
+Insync-headless 3.x was released recently to replace the ancient insync-portable. I've already tried to package it here:
+https://github.com/VanCoding/nix-insync-portable/blob/master/default.nix
+
+But sadly, even though it says it's started, the CLI does not detect it as started. I've documented that in the repository and also notified the Insync devs here: https://forums.insynchq.com/t/nixos-portable-insync/15499
+
+If anyone of you guys know why it's not working that'd would be great. Otherwise we'll have to close this until we get from the insync devs or someone else figures out why it does not work.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/104515
