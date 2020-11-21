@@ -1,27 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] domination: init at 1.2.3
-Date: Sat, 21 Nov 2020 15:26:17 +0000
-Message-ID: <104499.rc528208065@nixpkgs.nixlore.dev>
-In-Reply-To: <104499.rc528206609@nixpkgs.nixlore.dev>
-References: <104499@nixpkgs.nixlore.dev> <104499.rc528206609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: Fix screen sharing with Chromium
+Date: Sat, 21 Nov 2020 15:38:24 +0000
+Message-ID: <104504.r535974419@nixpkgs.nixlore.dev>
+In-Reply-To: <104504@nixpkgs.nixlore.dev>
+References: <104504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104499#discussion_r528208065
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104504#pullrequestreview-535974419
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/domination/default.nix b/pkgs/games/domination/default.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +in stdenv.mkDerivation {
-> +  pname = "domination";
-> +  version = "1.2.3";
-> +
-> +  # The .zip releases do not contain the build.xml file
-> +  src = fetchsvn {
-> +    url = "https://svn.code.sf.net/p/domination/code/Domination";
-> +    rev = "1964";
+Approved.
 
-Added a comment
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
