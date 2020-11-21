@@ -1,27 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add freeciv service
-Date: Sat, 21 Nov 2020 14:45:18 +0000
-Message-ID: <104460.rc528203893@nixpkgs.nixlore.dev>
-In-Reply-To: <104460.patch.c4514aa554e8@nixpkgs.nixlore.dev>
-References: <104460@nixpkgs.nixlore.dev> <104460.patch.c4514aa554e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb2: init at v2.0.2
+Date: Sat, 21 Nov 2020 14:49:47 +0000
+Message-ID: <104484.rc528204288@nixpkgs.nixlore.dev>
+In-Reply-To: <104484.patch.7c996889fbc9@nixpkgs.nixlore.dev>
+References: <104484@nixpkgs.nixlore.dev> <104484.patch.7c996889fbc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104460#discussion_r528203893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104484#discussion_r528204288
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/games/freeciv.nix b/nixos/modules/services/games/freeciv.nix
-> @@ -0,0 +1,190 @@
+> diff --git a/pkgs/servers/nosql/influxdb2/default.nix b/pkgs/servers/nosql/influxdb2/default.nix
+> @@ -0,0 +1,125 @@
 > [...]
-> +      description = "Freeciv Service";
-> +      after = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      environment.HOME = "/var/lib/freeciv";
-> +      serviceConfig = {
-> +        Restart = "on-failure";
-> +        RestartSec = "5s";
-> +        #StandardInput = "fd:freeciv.socket";
+> +let
+> +  version = "2.0.2";
+> +  libflux_version = "0.95.0";
+> +
+> +  src = fetchFromGitHub {
+> +    rev = "v${version}";
+> +    owner = "influxdata";
+> +    repo = "influxdb";
 
-Which of the sockets is correct?
+```suggestion
+    owner = "influxdata";
+    repo = "influxdb";
+    rev = "v${version}";
+```
