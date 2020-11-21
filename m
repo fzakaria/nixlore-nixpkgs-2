@@ -1,31 +1,36 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_julia-mono:_0.022_=E2=86=92_0.027?=
-Date: Sat, 21 Nov 2020 09:06:54 +0000
-Message-ID: <104477@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_julia-mono_0.022_=E2=86=92_0.027?=
+Date: Sat, 21 Nov 2020 09:06:55 +0000
+Message-ID: <104477.patch.f9084a3051ae@nixpkgs.nixlore.dev>
+In-Reply-To: <104477@nixpkgs.nixlore.dev>
+References: <104477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104477/commits/f9084a3051aeae4095544321a5dbeb967f3a82bf
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104477
-base-commit: 8d8532cd32d05c0813db78db4b6043115bf06417
+ pkgs/data/fonts/julia-mono/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/julia-mono/default.nix b/pkgs/data/fonts/julia-mono/default.nix
+index 8774913c83cc..d6cdc7066b21 100644
+--- a/pkgs/data/fonts/julia-mono/default.nix
++++ b/pkgs/data/fonts/julia-mono/default.nix
+@@ -1,11 +1,11 @@
+ { lib, fetchzip }:
+ 
+ let
+-  version = "0.022";
++  version = "0.027";
+ in fetchzip {
+   name = "JuliaMono-${version}";
+   url = "https://github.com/cormullion/juliamono/releases/download/v${version}/JuliaMono.zip";
+-  sha256 = "sha256-/MVT6n842sSiuPZNYxN3q1vn6yvMvmcTEDyvAd2GikA=";
++  sha256 = "1ds7blvmf09rvkf7chfirjbnmcfq63av4dzv62kyynwd3km9cszb";
+ 
+   postFetch = ''
+     mkdir -p $out/share/fonts/truetype
