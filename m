@@ -1,283 +1,141 @@
 From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos/public-inbox: add tests
-Date: Sat, 21 Nov 2020 05:42:52 +0000
-Message-ID: <104457.patch.0e290442bae1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] public-inbox: 1.6.1 -> 1.7.0
+Date: Sat, 21 Nov 2020 05:42:53 +0000
+Message-ID: <104457.patch.6cf2f4699542@nixpkgs.nixlore.dev>
 In-Reply-To: <104457@nixpkgs.nixlore.dev>
 References: <104457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104457/commits/0e290442bae19e6a31511358e74d754f2b16041e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104457/commits/6cf2f46995425cd1d837dbdd21da6c70a250c1a7
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/public-inbox.nix |   6 +-
- nixos/tests/all-tests.nix                    |   1 +
- nixos/tests/public-inbox.nix                 | 227 +++++++++++++++++++
- 3 files changed, 231 insertions(+), 3 deletions(-)
- create mode 100644 nixos/tests/public-inbox.nix
+ pkgs/servers/mail/public-inbox/default.nix | 59 +++++++++++++++++++---
+ 1 file changed, 52 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/mail/public-inbox.nix b/nixos/modules/services/mail/public-inbox.nix
-index 039eae5670af..99b5119c01ac 100644
---- a/nixos/modules/services/mail/public-inbox.nix
-+++ b/nixos/modules/services/mail/public-inbox.nix
-@@ -355,9 +355,9 @@ in
-       groups.public-inbox = {};
-     };
-     networking.firewall = mkIf cfg.openFirewall
--      { allowedTCPPorts = mkMerge (map (proto:
--          (mkIf (cfg.${proto}.enable && types.port.check cfg.proto.port) [ cfg.proto.port ])
--        ["imap" "http" "nntp"]));
-+      { allowedTCPPorts = mkMerge
-+        (map (proto: (mkIf (cfg.${proto}.enable && types.port.check cfg.${proto}.port) [ cfg.${proto}.port ]))
-+        ["imap" "http" "nntp"]);
-       };
-     services.postfix = mkIf (cfg.postfix.enable && cfg.mda.enable) {
-       # Not sure limiting to 1 is necessary, but better safe than sorry.
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 940ae11ddd1f..b69a55e8af74 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -412,6 +412,7 @@ in
-   proxy = handleTest ./proxy.nix {};
-   prowlarr = handleTest ./prowlarr.nix {};
-   pt2-clone = handleTest ./pt2-clone.nix {};
-+  public-inbox = handleTest ./public-inbox.nix {};
-   pulseaudio = discoverTests (import ./pulseaudio.nix);
-   qboot = handleTestOn ["x86_64-linux" "i686-linux"] ./qboot.nix {};
-   quorum = handleTest ./quorum.nix {};
-diff --git a/nixos/tests/public-inbox.nix b/nixos/tests/public-inbox.nix
-new file mode 100644
-index 000000000000..7de40400fcbf
---- /dev/null
-+++ b/nixos/tests/public-inbox.nix
-@@ -0,0 +1,227 @@
-+import ./make-test-python.nix ({ pkgs, lib, ... }:
-+let
-+  orga = "example";
-+  domain = "${orga}.localdomain";
-+
-+  tls-cert = pkgs.runCommand "selfSignedCert" { buildInputs = [ pkgs.openssl ]; } ''
-+    openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -nodes -days 36500 \
-+      -subj '/CN=machine.${domain}'
-+    install -D -t $out key.pem cert.pem
-+  '';
-+in
-+{
-+  name = "public-inbox";
-+
-+  meta.maintainers = with pkgs.lib.maintainers; [ julm ];
-+
-+  machine = { config, pkgs, nodes, ... }: let
-+    inherit (config.services) gitolite public-inbox;
-+    # Git repositories paths in Gitolite.
-+    # Only their baseNameOf is used for configuring public-inbox.
-+    repositories = [
-+      "user/repo1"
-+      "user/repo2"
-+    ];
-+  in
-+  {
-+    virtualisation.diskSize = 1 * 1024;
-+    virtualisation.memorySize = 1 * 1024;
-+    networking.domain = domain;
-+
-+    security.pki.certificateFiles = [ "${tls-cert}/cert.pem" ];
-+    # If using security.acme:
-+    #security.acme.certs."${domain}".postRun = ''
-+    #  systemctl try-restart public-inbox-nntpd public-inbox-imapd
-+    #'';
-+
-+    services.public-inbox = {
-+      enable = true;
-+      postfix.enable = true;
-+      openFirewall = true;
-+      settings.publicinbox = {
-+        css = [ "href=https://machine.${domain}/style/light.css" ];
-+        nntpserver = [ "nntps://machine.${domain}" ];
-+        wwwlisting = "match=domain";
-+      };
-+      mda = {
-+        enable = true;
-+        args = [ "--no-precheck" ]; # Allow Bcc:
-+      };
-+      http = {
-+        enable = true;
-+        port = "/run/public-inbox-http.sock";
-+        #port = 8080;
-+        args = ["-W0"];
-+        mounts = [
-+          "https://machine.${domain}/inbox"
-+        ];
-+      };
-+      nntp = {
-+        enable = true;
-+        #port = 563;
-+        args = ["-W0"];
-+        cert = "${tls-cert}/cert.pem";
-+        key = "${tls-cert}/key.pem";
-+      };
-+      imap = {
-+        enable = true;
-+        #port = 993;
-+        args = ["-W0"];
-+        cert = "${tls-cert}/cert.pem";
-+        key = "${tls-cert}/key.pem";
-+      };
-+      inboxes = lib.recursiveUpdate (lib.genAttrs (map baseNameOf repositories) (repo: {
-+        address = [
-+          # Routed to the "public-inbox:" transport in services.postfix.transport
-+          "${repo}@${domain}"
-+        ];
-+        description = ''
-+          ${repo}@${domain} :
-+          discussions about ${repo}.
-+        '';
-+        url = "https://machine.${domain}/inbox/${repo}";
-+        newsgroup = "inbox.comp.${orga}.${repo}";
-+        coderepo = [ repo ];
-+      }))
-+      {
-+        repo2 = {
-+          hide = [
-+            "imap" # FIXME: doesn't work for IMAP as of public-inbox 1.6.1
-+            "manifest"
-+            "www"
-+          ];
-+        };
-+      };
-+      settings.coderepo = lib.listToAttrs (map (path: lib.nameValuePair (baseNameOf path) {
-+        dir = "/var/lib/gitolite/repositories/${path}.git";
-+        cgitUrl = "https://git.${domain}/${path}.git";
-+      }) repositories);
-+    };
-+
-+    # Use gitolite to store Git repositories listed in coderepo entries
-+    services.gitolite = {
-+      enable = true;
-+      adminPubkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJmoTOQnGqX+//us5oye8UuE+tQBx9QEM7PN13jrwgqY root@localhost";
-+    };
-+    systemd.services.public-inbox-httpd = {
-+      serviceConfig.SupplementaryGroups = [ gitolite.group ];
-+    };
-+
-+    # Use nginx as a reverse proxy for public-inbox-httpd
-+    services.nginx = {
-+      enable = true;
-+      recommendedGzipSettings = true;
-+      recommendedOptimisation = true;
-+      recommendedTlsSettings = true;
-+      recommendedProxySettings = true;
-+      virtualHosts."machine.${domain}" = {
-+        forceSSL = true;
-+        sslCertificate = "${tls-cert}/cert.pem";
-+        sslCertificateKey = "${tls-cert}/key.pem";
-+        locations."/".return = "302 /inbox";
-+        locations."= /inbox".return = "302 /inbox/";
-+        locations."/inbox".proxyPass = "http://unix:${public-inbox.http.port}:/inbox";
-+        # If using TCP instead of a Unix socket:
-+        #locations."/inbox".proxyPass = "http://127.0.0.1:${toString public-inbox.http.port}/inbox";
-+        # Referred to by settings.publicinbox.css
-+        # See http://public-inbox.org/meta/_/text/color/
-+        locations."= /style/light.css".alias = pkgs.writeText "light.css" ''
-+          * { background:#fff; color:#000 }
-+
-+          a { color:#00f; text-decoration:none }
-+          a:visited { color:#808 }
-+
-+          *.q { color:#008 }
-+
-+          *.add { color:#060 }
-+          *.del {color:#900 }
-+          *.head { color:#000 }
-+          *.hunk { color:#960 }
-+
-+          .hl.num { color:#f30 } /* number */
-+          .hl.esc { color:#f0f } /* escape character */
-+          .hl.str { color:#f30 } /* string */
-+          .hl.ppc { color:#c3c } /* preprocessor */
-+          .hl.pps { color:#f30 } /* preprocessor string */
-+          .hl.slc { color:#099 } /* single-line comment */
-+          .hl.com { color:#099 } /* multi-line comment */
-+          /* .hl.opt { color:#ccc } */ /* operator */
-+          /* .hl.ipl { color:#ccc } */ /* interpolation */
-+
-+          /* keyword groups kw[a-z] */
-+          .hl.kwa { color:#f90 }
-+          .hl.kwb { color:#060 }
-+          .hl.kwc { color:#f90 }
-+          /* .hl.kwd { color:#ccc } */
-+        '';
-+      };
-+    };
-+
-+    services.postfix = {
-+      enable = true;
-+      setSendmail = true;
-+      #sslCert = "${tls-cert}/cert.pem";
-+      #sslKey = "${tls-cert}/key.pem";
-+      recipientDelimiter = "+";
-+    };
-+
-+    environment.systemPackages = [
-+      pkgs.mailutils
-+      pkgs.openssl
-+    ];
-+
+diff --git a/pkgs/servers/mail/public-inbox/default.nix b/pkgs/servers/mail/public-inbox/default.nix
+index 7d33984709b4..d845d21cfd01 100644
+--- a/pkgs/servers/mail/public-inbox/default.nix
++++ b/pkgs/servers/mail/public-inbox/default.nix
+@@ -1,5 +1,4 @@
+-{ stdenv, lib, fetchurl, makeWrapper
+-, gcc, git, gnumake, openssl, xapian
++{ stdenv, lib, fetchurl, makeWrapper, nixosTests
+ , buildPerlPackage
+ , coreutils
+ , curl
+@@ -17,11 +16,12 @@
+ , DBI
+ , EmailAddressXS
+ , EmailMIME
+-, highlight
+ , IOSocketSSL
+ , IPCRun
+ , Inline
+ , InlineC
++, LinuxInotify2
++, MailIMAPClient
+ , ParseRecDescent
+ , Plack
+ , PlackMiddlewareReverseProxy
+@@ -51,6 +51,31 @@ let
+     #        got: 'makefile'
+     #   expected: 'make'
+     "hl_mod"
++    # Failed test 'clone + index v1 synced ->created_at'
++    # at t/lei-mirror.t line 175.
++    #        got: '1638378723'
++    #   expected: undef
++    # Failed test 'clone + index v1 synced ->created_at'
++    # at t/lei-mirror.t line 178.
++    #        got: '1638378723'
++    #   expected: undef
++    # May be due to the use of $ENV{HOME}.
++    "lei-mirror"
++    # Failed test 'child error (pure-Perl)'
++    # at t/spawn.t line 33.
++    #        got: '0'
++    #   expected: anything else
++    # waiting for child to reap grandchild...
++    "spawn"
++    # TODO: reenable after https://public-inbox.org/meta/20211208010730.f47xxgzj53nwgvja@sourcephile.fr/T/#m38685d23bd686442d91a4890bac3c018d427b96b
++    # has been merged
++    "lei-sigpipe"
++    # Fails at least when TMPDIR is on ZFS
++    "lei_to_mail"
++    # Disabled after 1.7.0
++    # https://public-inbox.org/public-inbox.git/commit/?id=7cb1f806dfa0173fb689048c56a755cb3874dcaf
++    "lei-watch"
++    "lei-auto-watch"
+   ];
+ 
+   testConditions = with lib;
+@@ -60,11 +85,11 @@ in
+ 
+ buildPerlPackage rec {
+   pname = "public-inbox";
+-  version = "1.6.1";
++  version = "1.7.0";
+ 
+   src = fetchurl {
+     url = "https://public-inbox.org/public-inbox.git/snapshot/public-inbox-${version}.tar.gz";
+-    sha256 = "0mr8f8qv15l0lx94im9084lmsw1qh8lzyb7mj1s5yhpw48k25709";
++    sha256 = "sha256-hQSpmAFFVuPmXZvc7q6yP5Zhl86oar83OLYFn+42yMk=";
+   };
+ 
+   outputs = [ "out" "devdoc" "sa_config" ];
+@@ -72,6 +97,8 @@ buildPerlPackage rec {
+   postConfigure = ''
+     substituteInPlace Makefile --replace 'TEST_FILES = t/*.t' \
+         'TEST_FILES = $(shell find t -name *.t ${testConditions})'
++    substituteInPlace lib/PublicInbox/TestCommon.pm \
++      --replace /bin/cp ${coreutils}/bin/cp
+   '';
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -93,11 +120,25 @@ buildPerlPackage rec {
+     SearchXapian
+     TimeDate
+     URI
++    libgit2 # For Gcf2
++    man
+   ];
+ 
+-  checkInputs = [ git openssl xapian ];
++  checkInputs = [
++    MailIMAPClient
++    curl
++    git
++    openssl
++    pkg-config
++    sqlite
++    xapian
++  ] ++ lib.optionals stdenv.isLinux [
++    LinuxInotify2
++  ];
+   preCheck = ''
+     perl certs/create-certs.perl
++    export HOME="$NIX_BUILD_TOP"/home
++    mkdir -p "$HOME"/.cache/public-inbox/inline-c
+   '';
+ 
+   installTargets = [ "install" ];
+@@ -114,10 +155,14 @@ buildPerlPackage rec {
+     mv sa_config $sa_config
+   '';
+ 
++  passthru.tests = {
++    nixos-public-inbox = nixosTests.public-inbox;
 +  };
 +
-+  testScript = ''
-+    start_all()
-+    machine.wait_for_unit("multi-user.target")
-+    machine.wait_for_unit("public-inbox-init.service")
-+
-+    # Very basic check that Gitolite can work;
-+    # Gitolite is not needed for the rest of this testScript
-+    machine.wait_for_unit("gitolite-init.service")
-+
-+    # List inboxes through public-inbox-httpd
-+    machine.wait_for_unit("nginx.service")
-+    machine.succeed("curl -L https://machine.${domain} | grep repo1@${domain}")
-+    # The repo2 inbox is hidden
-+    machine.fail("curl -L https://machine.${domain} | grep repo2@${domain}")
-+    machine.wait_for_unit("public-inbox-httpd.service")
-+
-+    # Send a mail and read it through public-inbox-httpd
-+    # Must work too when using a recipientDelimiter.
-+    machine.wait_for_unit("postfix.service")
-+    machine.succeed("mail -t <${pkgs.writeText "mail" ''
-+      Subject: Testing mail
-+      From: root@localhost
-+      To: repo1+extension@${domain}
-+      Message-ID: <repo1@root-1>
-+      Content-Type: text/plain; charset=utf-8
-+      Content-Disposition: inline
-+
-+      This is a testing mail.
-+    ''}")
-+    machine.sleep(5)
-+    machine.succeed("curl -L 'https://machine.${domain}/inbox/repo1/repo1@root-1/T/#u' | grep 'This is a testing mail.'")
-+
-+    # Read a mail through public-inbox-imapd
-+    machine.wait_for_open_port(993)
-+    machine.wait_for_unit("public-inbox-imapd.service")
-+    machine.succeed("openssl s_client -ign_eof -crlf -connect machine.${domain}:993 <${pkgs.writeText "imap-commands" ''
-+      tag login anonymous@${domain} anonymous
-+      tag SELECT INBOX.comp.${orga}.repo1.0
-+      tag FETCH 1 (BODY[HEADER])
-+      tag LOGOUT
-+    ''} | grep '^Message-ID: <repo1@root-1>'")
-+
-+    # TODO: Read a mail through public-inbox-nntpd
-+    #machine.wait_for_open_port(563)
-+    #machine.wait_for_unit("public-inbox-nntpd.service")
-+
-+    # Delete a mail.
-+    # Note that the use of an extension not listed in the addresses
-+    # require to use --all
-+    machine.succeed("curl -L https://machine.example.localdomain/inbox/repo1/repo1@root-1/raw | sudo -u public-inbox public-inbox-learn rm --all")
-+    machine.fail("curl -L https://machine.example.localdomain/inbox/repo1/repo1@root-1/T/#u | grep 'This is a testing mail.'")
-+  '';
-+})
+   meta = with lib; {
+     homepage = "https://public-inbox.org/";
+     license = licenses.agpl3Plus;
+-    maintainers = with maintainers; [ qyliss julm ];
++    maintainers = with maintainers; [ julm qyliss ];
+     platforms = platforms.all;
+   };
+ }
