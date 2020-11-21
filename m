@@ -1,31 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freeoffice: 978 -> 980
-Date: Sat, 21 Nov 2020 09:14:08 +0000
-Message-ID: <104479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeoffice: 978 -> 980
+Date: Sat, 21 Nov 2020 09:14:09 +0000
+Message-ID: <104479.patch.f5b1a0ae1a98@nixpkgs.nixlore.dev>
+In-Reply-To: <104479@nixpkgs.nixlore.dev>
+References: <104479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104479/commits/f5b1a0ae1a9833058ab9ff7afe2baf3e1d9ea156
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104479
-base-commit: e6c0c51ce8cce525094687ab9d1dfb374055615a
+ pkgs/applications/office/softmaker/freeoffice.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/softmaker/freeoffice.nix b/pkgs/applications/office/softmaker/freeoffice.nix
+index 2e12e6d3d43d..bdd90fecb8ee 100644
+--- a/pkgs/applications/office/softmaker/freeoffice.nix
++++ b/pkgs/applications/office/softmaker/freeoffice.nix
+@@ -5,9 +5,9 @@
+   # overridable. This is useful when the upstream archive was replaced
+   # and nixpkgs is not in sync yet.
+ , officeVersion ? {
+-  version = "978";
++  version = "980";
+   edition = "2018";
+-  sha256 = "1c5div1kbyyj48f89wkhc1i1759n70bsbp3w4a42cr0jmllyl60v";
++  sha256 = "19pgil86aagiz6z4kx22gd4cxbbmrx42ix42arkfb6p6hav1plby";
+ }
+ 
+ , ... } @ args:
