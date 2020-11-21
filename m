@@ -1,19 +1,17 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] glibc: 2.31 -> 2.31-somethingIKnowNotWhatYet [20.09]
-Date: Sat, 21 Nov 2020 00:44:55 +0000
-Message-ID: <103539.c731476935@nixpkgs.nixlore.dev>
-In-Reply-To: <103539@nixpkgs.nixlore.dev>
-References: <103539@nixpkgs.nixlore.dev>
+Subject: Re: STAR WARS Battlefront II don't start from Steam
+Date: Sat, 21 Nov 2020 02:21:24 +0000
+Message-ID: <103547.c731492357@nixpkgs.nixlore.dev>
+In-Reply-To: <103547@nixpkgs.nixlore.dev>
+References: <103547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103539#issuecomment-731476935
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103547#issuecomment-731492357
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sounds good @vcunat - I can take a stab at it but honestly I'm probably not the best person to do it.
+@fabianhjr i have already done exactly that
 
-Okay - so I'm the one doing it :-)
-
-Marking as WIP and firing up my hydra instance
+https://gist.github.com/davidak/148189f386065f76964629eaf3e86cb5#file-gistfile1-txt-L254-L423
