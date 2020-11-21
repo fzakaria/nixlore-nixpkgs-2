@@ -1,16 +1,19 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pt2-clone,ft2-clone: only build on little-endian systems
-Date: Sat, 21 Nov 2020 15:10:51 +0000
-Message-ID: <99381.c731591936@nixpkgs.nixlore.dev>
-In-Reply-To: <99381@nixpkgs.nixlore.dev>
-References: <99381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] GitLab 13.0.14 -> 13.6.0
+Date: Sat, 21 Nov 2020 19:49:19 +0000
+Message-ID: <99116.r536004433@nixpkgs.nixlore.dev>
+In-Reply-To: <99116@nixpkgs.nixlore.dev>
+References: <99116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99381#issuecomment-731591936
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99116#pullrequestreview-536004433
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+**Only used a test install** but the upgrade worked for me.
+
+Reviewed-by: mohe2015 <mohe2015@users.noreply.github.com>
