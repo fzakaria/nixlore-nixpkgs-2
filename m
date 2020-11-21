@@ -1,37 +1,33 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] directx-shader-compiler: init at 1.5.2010
-Date: Sat, 21 Nov 2020 02:35:08 +0000
-Message-ID: <104377.rc528057277@nixpkgs.nixlore.dev>
-In-Reply-To: <104377.rc527671928@nixpkgs.nixlore.dev>
-References: <104377@nixpkgs.nixlore.dev> <104377.rc527671928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lc3tools: init at 0.12
+Date: Sat, 21 Nov 2020 02:37:09 +0000
+Message-ID: <104450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104377#discussion_r528057277
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104450
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/directx-shader-compiler/default.nix b/pkgs/tools/graphics/directx-shader-compiler/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  #
-> +  # Upstream issue: https://github.com/microsoft/DirectXShaderCompiler/issues/3276
-> +  #
-> +  # The following is based on the CI script:
-> +  # https://github.com/microsoft/DirectXShaderCompiler/blob/master/appveyor.yml#L63-L66
-> +  installPhase = ''
-> +    mkdir -p "$out/bin"
-> +    mv bin/dxc* "$out/bin/"
+###### Motivation for this change
 
-> using install you don't need mkdir.
+Added the lc3tools toolchain and emulator for the LC-3 architecture.
 
-but I've already written `mkdir`...
+###### Things done
 
-> and you can make sure the permission are correct
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I should hope that the build system has already done that, writing them myself here would just be repeating that.
-
-Besides, install has poor support for copying directories recursively (as used with the "include" directory)
-
-I'll make the change if you both insist.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104450
+base-commit: b5620222e0bbf794e318ba195b19bd3543c1f94b
