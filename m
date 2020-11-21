@@ -1,13 +1,13 @@
-From: "onsails" <onsails@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terraform-ls: 0.7.0 -> 0.11.0, switch to buildGoModule
-Date: Fri, 20 Nov 2020 15:35:50 +0000
-Message-ID: <102563.rc527772895@nixpkgs.nixlore.dev>
+Date: Sat, 21 Nov 2020 01:12:57 +0000
+Message-ID: <102563.rc528045986@nixpkgs.nixlore.dev>
 In-Reply-To: <102563.rc527638794@nixpkgs.nixlore.dev>
 References: <102563@nixpkgs.nixlore.dev> <102563.rc527638794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102563#discussion_r527772895
-X-GitHub-Login: onsails
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102563#discussion_r528045986
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  doCheck = false;
 
-upstream has tests which fail in sandbox mode because they download stuff from releases.hashicorp.com
+Could you add this as a comment?
