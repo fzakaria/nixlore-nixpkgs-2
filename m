@@ -1,46 +1,67 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vault: 1.5.5 -> 1.6.0
-Date: Sat, 21 Nov 2020 20:41:58 +0000
-Message-ID: <104525.patch.91340f2aee4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vault-bin: 1.5.5 -> 1.6.0
+Date: Sat, 21 Nov 2020 20:41:59 +0000
+Message-ID: <104525.patch.4152fca69e6e@nixpkgs.nixlore.dev>
 In-Reply-To: <104525@nixpkgs.nixlore.dev>
 References: <104525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104525/commits/91340f2aee4a1fe2dc4444fddc23eac17c6400b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104525/commits/4152fca69e6ea7e7edb6cec58f4e4b1684c2a961
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/vault/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/tools/security/vault/vault-bin.nix | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-index b51542a8edde..4b460e74024b 100644
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/security/vault/vault-bin.nix b/pkgs/tools/security/vault/vault-bin.nix
+index 4960fe8fb018..580f6fc7b8ed 100644
+--- a/pkgs/tools/security/vault/vault-bin.nix
++++ b/pkgs/tools/security/vault/vault-bin.nix
+@@ -1,30 +1,26 @@
+ { stdenv, fetchurl, unzip, nixosTests }:
  
- buildGoPackage rec {
-   pname = "vault";
+ let
 -  version = "1.5.5";
 +  version = "1.6.0";
  
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "vault";
-     rev = "v${version}";
--    sha256 = "144v7vmp2amv29y6d50jzc21zrcw0g6qlwks16mvqy2hnbsnzdwa";
-+    sha256 = "13fasdiijxy87m33wfyd8gylyz556i0bdd7xp706ip2fcckrmz7a";
+   sources = let
+     base = "https://releases.hashicorp.com/vault/${version}";
+   in {
+     x86_64-linux = fetchurl {
+       url = "${base}/vault_${version}_linux_amd64.zip";
+-      sha256 = "1vg1c34d2ck2a96p800gblq06jakg29yzrczaa6nsmnnr3k5hs9a";
++      sha256 = "0fay6bw31x9kxmc52sh5qp63nfkwji74fbnlx8pj3smz3qnqw143";
+     };
+     i686-linux = fetchurl {
+       url = "${base}/vault_${version}_linux_386.zip";
+-      sha256 = "1hf46mm7shvq9gpi50b6hcp2cydhzbkwigqcnl527y4cvc9iv7in";
++      sha256 = "0bjks9lpgl39cq55c9cyc0glhmyxzs37a2an8ynzza94gv5mgcxa";
+     };
+     x86_64-darwin = fetchurl {
+       url = "${base}/vault_${version}_darwin_amd64.zip";
+-      sha256 = "1jna9rmdhqi7j8p67y9dzq716dv8fn4rjsn76mbvlgc5wylky6gz";
+-    };
+-    i686-darwin = fetchurl {
+-      url = "${base}/vault_${version}_darwin_386.zip";
+-      sha256 = "1qv02zd5dwaw1i52pnbyshbd8cy0x5nr3f2s9l3p9ci5rzad4rjn";
++      sha256 = "0hl1k35x78y0hi3y5xjnzby1ygisqjyvdak7s61m9f363nsr1shh";
+     };
+     aarch64-linux = fetchurl {
+       url = "${base}/vault_${version}_linux_arm64.zip";
+-      sha256 = "1y4i62qq5cx2bv18dnbgys2qa5xx0acn8j3hdh0dbsw0zyms4qv7";
++      sha256 = "018a5i14x6phhx1axvx0bvqn4ggsimfizs48xbmykgiyfmzkrwgz";
+     };
    };
  
-   goPackagePath = "github.com/hashicorp/vault";
-@@ -29,6 +29,7 @@ buildGoPackage rec {
+@@ -49,7 +45,7 @@ in stdenv.mkDerivation {
    meta = with stdenv.lib; {
-     homepage = "https://www.vaultproject.io/";
-     description = "A tool for managing secrets";
-+    changelog = "https://github.com/hashicorp/vault/blob/v${version}/CHANGELOG.md";
-     platforms = platforms.linux ++ platforms.darwin;
+     homepage = "https://www.vaultproject.io";
+     description = "A tool for managing secrets, this binary includes the UI";
+-    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" "aarch64-linux" "i686-darwin" ];
++    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" "aarch64-linux" ];
      license = licenses.mpl20;
-     maintainers = with maintainers; [ rushmorem lnl7 offline pradeepchhetri ];
+     maintainers = with maintainers; [ offline psyanticy mkaito ];
+   };
