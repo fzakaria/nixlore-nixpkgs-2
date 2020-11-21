@@ -1,22 +1,15 @@
-From: "lejonet" <lejonet@users.noreply.github.com>
+From: "Church-" <Church-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/packetbeat: Add packetbeat module
-Date: Thu, 19 Nov 2020 22:01:50 +0000
-Message-ID: <97152.rc527231456@nixpkgs.nixlore.dev>
-In-Reply-To: <97152.patch.e4fd8ffa5444@nixpkgs.nixlore.dev>
-References: <97152@nixpkgs.nixlore.dev> <97152.patch.e4fd8ffa5444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/step-ca: Adding module for step-ca
+Date: Sat, 21 Nov 2020 02:38:40 +0000
+Message-ID: <97225.c731494653@nixpkgs.nixlore.dev>
+In-Reply-To: <97225@nixpkgs.nixlore.dev>
+References: <97225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97152#discussion_r527231456
-X-GitHub-Login: lejonet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97225#issuecomment-731494653
+X-GitHub-Login: Church-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/logging/packetbeat.nix b/nixos/modules/services/logging/packetbeat.nix
-> @@ -5,6 +5,7 @@ with lib;
->  let
->    cfg = config.services.packetbeat;
->    format = pkgs.formats.yaml {};
-> +  attrsToList = attrSet: map (name: {"type" = name;} // attrSet.${name}) (builtins.attrNames attrSet);
-
-@Infinisil This is the commit I talked about on IRC, however, this seems to only work on the default values, I have no idea how to make it apply to the settings set by a user.
+@midchildan All good points thanks! Planning to spend a bit of time fixing these nits up tomorrow, just been swamped at work.
