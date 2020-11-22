@@ -1,19 +1,19 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] istioctl: 1.7.4 -> 1.7.5
-Date: Sun, 22 Nov 2020 10:21:01 +0000
-Message-ID: <104549.r536047290@nixpkgs.nixlore.dev>
-In-Reply-To: <104549@nixpkgs.nixlore.dev>
-References: <104549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] mutt: 1.14.7 -> 2.0.2
+Date: Sun, 22 Nov 2020 10:21:29 +0000
+Message-ID: <104422.c731726093@nixpkgs.nixlore.dev>
+In-Reply-To: <104422@nixpkgs.nixlore.dev>
+References: <104422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104549#pullrequestreview-536047290
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104422#issuecomment-731726093
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@mweinelt mutt probably shouldn't have been bumped, since 2.x introduces some breaking changes. (sorry, my mistake) 
 
-LGTM on macOS 10.15.7
+https://github.com/NixOS/nixpkgs/pull/104423#issuecomment-731451564
 
-Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
+Ok to revert the change and create a new PR apply the patch?
