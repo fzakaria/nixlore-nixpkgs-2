@@ -1,32 +1,39 @@
-From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
+From: "sevenfourk" <sevenfourk@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-providers.kubernetes: 1.11.3 -> 1.13.2
-Date: Sun, 22 Nov 2020 16:31:43 +0000
-Message-ID: <104618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-providers.kubernetes: 1.11.3 -> 1.13.2
+Date: Sun, 22 Nov 2020 16:31:44 +0000
+Message-ID: <104618.patch.82cb429ee776@nixpkgs.nixlore.dev>
+In-Reply-To: <104618@nixpkgs.nixlore.dev>
+References: <104618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104618/commits/82cb429ee7769a28fbf222db835359ed38f0afb1
 X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/99198#issuecomment-731772888
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104618
-base-commit: d006ea0663610c9b40f57a1220c45928a6dbf255
+ .../cluster/terraform-providers/providers.json           | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 3136529baed4..a31df93c1efd 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -468,11 +468,12 @@
+     "version": "1.0.0"
+   },
+   "kubernetes": {
+-    "owner": "terraform-providers",
++    "owner": "hashicorp",
++    "provider-source-address": "registry.terraform.io/hashicorp/kubernetes",
+     "repo": "terraform-provider-kubernetes",
+-    "rev": "v1.11.3",
+-    "sha256": "13j4xwibjgiqpzwbwd0d3z1idv0lwz78ip38khhmhwa78mjjb4zz",
+-    "version": "1.11.3"
++    "rev": "v1.13.3",
++    "sha256": "01hkbb81r3k630s3ww6379p66h1fsd5cd1dz14jm833nsr142c0i",
++    "version": "1.13.3"
+   },
+   "kubernetes-alpha": {
+     "owner": "hashicorp",
