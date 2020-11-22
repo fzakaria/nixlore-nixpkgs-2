@@ -1,29 +1,33 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yed: unmark broken
-Date: Sun, 22 Nov 2020 08:22:59 +0000
-Message-ID: <104572.patch.fa9850e975db@nixpkgs.nixlore.dev>
-In-Reply-To: <104572@nixpkgs.nixlore.dev>
-References: <104572@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.faraday:_0.7.0_=E2=86=92_0.7.2?=
+Date: Sun, 22 Nov 2020 08:45:02 +0000
+Message-ID: <104573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104572/commits/fa9850e975db8652e42bf0c10be791b4400effc8
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104573
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/yed/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/yed/default.nix b/pkgs/applications/graphics/yed/default.nix
-index fb74c3d2d1a7..d7c83704dca4 100644
---- a/pkgs/applications/graphics/yed/default.nix
-+++ b/pkgs/applications/graphics/yed/default.nix
-@@ -35,6 +35,5 @@ stdenv.mkDerivation rec {
-     description = "A powerful desktop application that can be used to quickly and effectively generate high-quality diagrams";
-     platforms = jre.meta.platforms;
-     maintainers = with maintainers; [ abbradar ];
--    broken = !("gtk3" ? jre);
-   };
- }
+Use Dune 2.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104573
+base-commit: e286f0cf3bcffd5c0f006bb1831563d63b281fb2
