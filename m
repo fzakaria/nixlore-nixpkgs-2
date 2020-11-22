@@ -1,23 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add python packages: pyensembl and its dependencies, gffutils
-Date: Fri, 20 Nov 2020 02:35:04 +0000
-Message-ID: <89213.c730807042@nixpkgs.nixlore.dev>
-In-Reply-To: <89213@nixpkgs.nixlore.dev>
-References: <89213@nixpkgs.nixlore.dev>
+Subject: Re: [20.03] Nautilus unable to open GVFS paths
+Date: Sun, 22 Nov 2020 18:59:19 +0000
+Message-ID: <89542.c731815771@nixpkgs.nixlore.dev>
+In-Reply-To: <89542@nixpkgs.nixlore.dev>
+References: <89542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89213#issuecomment-730807042
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89542#issuecomment-731815771
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general the preference is to have python packages available which enable an application, and less so to "just have the package". 
+I'm having the same problem with 3.36.3 on NixOS 20.09.
 
+```
+$ sudo nix-channel --list                                                                                                                                           😱  😱
+nixos https://nixos.org/channels/nixos-20.09
+```
 
+![image](https://user-images.githubusercontent.com/11145016/99914446-c0ec6d00-2cfd-11eb-8e66-9186a2ddc4c9.png)
 
-> However it is really cumbersome to build a derivation for each single python package, when you're working in a non-mainstream field.
-
-You can use nix with venv to bring in missing python packages. I got a video about it https://www.youtube.com/watch?v=jXd-hkP4xnU , and some docs here: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#how-to-consume-python-modules-using-pip-in-a-virtual-environment-like-i-am-used-to-on-other-operating-systems
-
-If you still want a pure nix way to do it, I would look at `mach-nix`https://github.com/DavHau/mach-nix
+The discourse link one post above does not apply to me, since I use the default shell for my user.
