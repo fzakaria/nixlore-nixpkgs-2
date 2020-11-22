@@ -1,15 +1,15 @@
-From: "SenchoPens" <SenchoPens@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.tart: unmark as broken
-Date: Sun, 22 Nov 2020 11:21:13 +0000
-Message-ID: <104541.c731732501@nixpkgs.nixlore.dev>
-In-Reply-To: <104541@nixpkgs.nixlore.dev>
-References: <104541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [20.09] mutt: 1.14.7 -> 2.0.2
+Date: Sun, 22 Nov 2020 11:33:54 +0000
+Message-ID: <104422.c731733941@nixpkgs.nixlore.dev>
+In-Reply-To: <104422@nixpkgs.nixlore.dev>
+References: <104422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104541#issuecomment-731732501
-X-GitHub-Login: SenchoPens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104422#issuecomment-731733941
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you guys! Next time I'll try to run hackage2nix myself, just was a little confused of the whole process as it's my first commit into nixpkgs.
+Uh yeah, I missed the major version bump. My bad!
