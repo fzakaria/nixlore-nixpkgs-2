@@ -1,17 +1,26 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bear fails to build
-Date: Sun, 22 Nov 2020 00:07:37 +0000
-Message-ID: <103929.c731655968@nixpkgs.nixlore.dev>
-In-Reply-To: <103929@nixpkgs.nixlore.dev>
-References: <103929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/spamassassin: Avoid network dependency on boot
+Date: Sun, 22 Nov 2020 01:08:16 +0000
+Message-ID: <103902.rc528264537@nixpkgs.nixlore.dev>
+In-Reply-To: <103902.patch.8854b8251177@nixpkgs.nixlore.dev>
+References: <103902@nixpkgs.nixlore.dev> <103902.patch.8854b8251177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103929#issuecomment-731655968
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103902#discussion_r528264537
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like this was fixed somewhere between commit 87e9b49fc785a6ff20080a1c80b35dfb95c8c222 and 7bea3c7976aa6cb4f9c3614bda2dbbe6dd18dc9b: https://hydra.nixos.org/build/131015808.
+> diff --git a/nixos/modules/services/mail/spamassassin.nix b/nixos/modules/services/mail/spamassassin.nix
+> @@ -126,6 +126,8 @@ in
+>      };
+>  
+>      systemd.services.sa-update = {
+> +      wants = [ "network-online.target "];
+> +      after = [ "network-online.target "];
 
-**EDIT**: After doing a git bisect I found it was fixed in commit ba322dcb497.
+```suggestion
+      wants = [ "network-online.target" ];
+      after = [ "network-online.target" ];
+```
