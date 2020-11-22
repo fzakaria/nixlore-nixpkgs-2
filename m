@@ -1,33 +1,45 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] navidrome: 0.29.0 -> 0.38.0
-Date: Sun, 22 Nov 2020 22:46:46 +0000
-Message-ID: <104639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] navidrome: 0.29.0 -> 0.38.0
+Date: Sun, 22 Nov 2020 22:46:47 +0000
+Message-ID: <104639.patch.221f8ae3a311@nixpkgs.nixlore.dev>
+In-Reply-To: <104639@nixpkgs.nixlore.dev>
+References: <104639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104639/commits/221f8ae3a311592d9930af4ac8e5ca1ad4c0768b
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Supersedes #97206
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104639
-base-commit: a82d8ca64df883bdad18cb20029faf87ac49e48f
+ pkgs/servers/misc/navidrome/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
+index a14a5039721d..a31d7a9c6d88 100644
+--- a/pkgs/servers/misc/navidrome/default.nix
++++ b/pkgs/servers/misc/navidrome/default.nix
+@@ -4,11 +4,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "navidrome";
+-  version = "0.29.0";
++  version = "0.38.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/deluan/navidrome/releases/download/v${version}/navidrome_${version}_Linux_x86_64.tar.gz";
+-    sha256 = "0dpv68wvrslgfgh18mb8ficji6k1i9jiid9bfw786andf4rwghyc";
++    sha256 = "01fkzsvdz1b43m8glxl01vw7d19w5fglk9x1rj5bab8fgrx149w8";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+     wrapProgram $out/bin/navidrome \
+       --prefix PATH : ${makeBinPath (optional ffmpegSupport ffmpeg)}
+   '';
+-  
++
+   meta = {
+     description = "Navidrome Music Server and Streamer compatible with Subsonic/Airsonic";
+     homepage = "https://www.navidrome.org/";
