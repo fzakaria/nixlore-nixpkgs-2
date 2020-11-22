@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clinfo: 2.2.18.04.06 -> 3.0.20.11.20
-Date: Sun, 22 Nov 2020 22:45:45 +0000
-Message-ID: <104638.patch.60d2f1a232c7@nixpkgs.nixlore.dev>
-In-Reply-To: <104638@nixpkgs.nixlore.dev>
-References: <104638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] navidrome: 0.29.0 -> 0.38.0
+Date: Sun, 22 Nov 2020 22:46:46 +0000
+Message-ID: <104639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104638/commits/60d2f1a232c7a9c7cd5b1cc938aab74b45a11778
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104639
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/clinfo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/clinfo/default.nix b/pkgs/tools/system/clinfo/default.nix
-index c50bfe4a0d04..9e9b4df80880 100644
---- a/pkgs/tools/system/clinfo/default.nix
-+++ b/pkgs/tools/system/clinfo/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clinfo";
--  version = "2.2.18.04.06";
-+  version = "3.0.20.11.20";
- 
-     src = fetchFromGitHub {
-       owner = "Oblomov";
-       repo = "clinfo";
-       rev = version;
--      sha256 = "0y2q0lz5yzxy970b7w7340vp4fl25vndahsyvvrywcrn51ipgplx";
-+      sha256 = "052xfkbmgfpalmhfwn0dj5114x2mzwz29y37qqhhsdpaxsz0y422";
-     };
- 
-   buildInputs = [ ocl-icd opencl-headers ];
+Supersedes #97206
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104639
+base-commit: a82d8ca64df883bdad18cb20029faf87ac49e48f
