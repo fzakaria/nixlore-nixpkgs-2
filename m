@@ -1,32 +1,90 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "Robert T. McGibbon" <rmcgibbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inchi: init at 1.05
-Date: Sun, 22 Nov 2020 22:08:39 +0000
-Message-ID: <104636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inchi: init at 1.05
+Date: Sun, 22 Nov 2020 22:08:40 +0000
+Message-ID: <104636.patch.35bab12ed08e@nixpkgs.nixlore.dev>
+In-Reply-To: <104636@nixpkgs.nixlore.dev>
+References: <104636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104636/commits/35bab12ed08e2b9d3d1f9f32b5b4ea7ed534256a
 X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds InChI library for cheminformations (https://www.inchi-trust.org/)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104636
-base-commit: 925b70cd964ceaedee26fde9b19cc4c4f081196a
+ pkgs/development/libraries/inchi/default.nix | 51 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/libraries/inchi/default.nix
+
+diff --git a/pkgs/development/libraries/inchi/default.nix b/pkgs/development/libraries/inchi/default.nix
+new file mode 100644
+index 000000000000..869011007599
+--- /dev/null
++++ b/pkgs/development/libraries/inchi/default.nix
+@@ -0,0 +1,51 @@
++{ pkgs, fetchurl, stdenv, unzip }:
++stdenv.mkDerivation {
++  pname = "inchi";
++  version = "1.05";
++  src = fetchurl {
++    url = "http://www.inchi-trust.org/download/105/INCHI-1-SRC.zip";
++    sha1 = "e3872a46d58cb321a98f4fd4b93a989fb6920b9c";
++  };
++
++  nativeBuildInputs = [ pkgs.unzip ];
++  outputs = [ "out" "doc" ];
++
++  enableParallelBuilding = true;
++
++  preBuild = ''
++    cd ./INCHI_API/libinchi/gcc
++  '';
++  installPhase = ''
++    cd ../../..
++    mkdir -p $out/lib
++    mkdir -p $out/include/inchi
++    mkdir -p $doc/share/
++
++    install -m 755 INCHI_API/bin/Linux/libinchi.so.1.05.00 $out/lib
++    ln -s $out/lib/libinchi.so.1.05.00 $out/lib/libinchi.so.1
++    ln -s $out/lib/libinchi.so.1.05.00 $out/lib/libinchi.so
++    install -m 644 INCHI_BASE/src/*.h $out/include/inchi
++
++    runHook postInstall
++  '';
++
++  postInstall =
++    let
++      src-doc = fetchurl {
++        url = "http://www.inchi-trust.org/download/105/INCHI-1-DOC.zip";
++        sha1 = "2f54y0san34v01c215kk0cigzsn76js5";
++      };
++    in
++    ''
++      unzip '${src-doc}'
++      install -m 644 INCHI-1-DOC/*.pdf $doc/share
++    '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://www.inchi-trust.org/";
++    description = "IUPAC International Chemical Identifier library";
++    license = licenses.lgpl2Plus;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ rmcgibbo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e198d3ca5d16..cab1f9500485 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2312,6 +2312,8 @@ in
+ 
+   icdiff = callPackage ../tools/text/icdiff {};
+ 
++  inchi = callPackage ../development/libraries/inchi {};
++
+   ifm = callPackage ../tools/graphics/ifm {};
+ 
+   ink = callPackage ../tools/misc/ink { };
