@@ -1,15 +1,25 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdvlk: 2020.Q4.4 -> 2020.Q4.5
-Date: Sun, 22 Nov 2020 10:49:37 +0000
-Message-ID: <104267.merged.1606042177@nixpkgs.nixlore.dev>
-In-Reply-To: <104267@nixpkgs.nixlore.dev>
-References: <104267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.coapthon3: init at 1.0.1
+Date: Sun, 22 Nov 2020 10:50:45 +0000
+Message-ID: <104528.rc528316993@nixpkgs.nixlore.dev>
+In-Reply-To: <104528.patch.f85ea6e08d00@nixpkgs.nixlore.dev>
+References: <104528@nixpkgs.nixlore.dev> <104528.patch.f85ea6e08d00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104267
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104528#discussion_r528316993
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b653e00b8dafbda1fd43e5e84e26c94ede4fd9e5.
+> diff --git a/pkgs/development/python-modules/coapthon3/default.nix b/pkgs/development/python-modules/coapthon3/default.nix
+> @@ -0,0 +1,22 @@
+> +{ fetchFromGitHub
+> +, lib
+> +, pythonPackages }:
+
+`fetchFromGitHub` is unused. Will remove.
+```suggestion
+{ lib
+, pythonPackages }:
+```
