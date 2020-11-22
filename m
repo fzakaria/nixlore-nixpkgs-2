@@ -1,17 +1,33 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Maxwell-lt" <Maxwell-lt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpx: 2.5.2 -> 2.6.7
-Date: Sun, 22 Nov 2020 00:32:42 +0000
-Message-ID: <104538.c731658167@nixpkgs.nixlore.dev>
-In-Reply-To: <104538@nixpkgs.nixlore.dev>
-References: <104538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mullvad-vpn: 2020.6 -> 2020.7
+Date: Sun, 22 Nov 2020 00:32:50 +0000
+Message-ID: <104544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104538#issuecomment-731658167
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104544
+X-GitHub-Login: Maxwell-lt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm no longer using gpx. Is there a process for handling unmaintained packages?
+Updating mullvad-vpn to latest version.
 
-Not that I know of. You are free to submit a PR to remove yourself as maintainer. Alternatively, you can make a PR that removes the package.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104544
+base-commit: 3bea94027167951474fbdf0569ce26d176260139
