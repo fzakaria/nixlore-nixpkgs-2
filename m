@@ -1,27 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] u9fs: 20110513 -> unstable-2020-11-21
-Date: Sun, 22 Nov 2020 19:38:44 +0000
-Message-ID: <104576.rc528393865@nixpkgs.nixlore.dev>
-In-Reply-To: <104576.rc528364946@nixpkgs.nixlore.dev>
-References: <104576@nixpkgs.nixlore.dev> <104576.rc528364946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thunar: fix wrapper build
+Date: Sun, 22 Nov 2020 19:39:44 +0000
+Message-ID: <104627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104576#discussion_r528393865
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104627
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/u9fs/default.nix b/pkgs/servers/u9fs/default.nix
-> @@ -1,24 +1,26 @@
-> [...]
-> -      maintainers = [ maintainers.ehmry ];
-> -      platforms = platforms.unix;
-> -    };
-> +  meta = with stdenv.lib; {
-> +    description = "Serve 9P from Unix";
-> +    homepage = "http://plan9.bell-labs.com/magic/man2html/4/u9fs";
-> +    license = licenses.free;
-> +    maintainers = [ maintainers.ehmry ];
+###### Motivation for this change
 
-it makes changing maintainers easier. I prefer it.
+Fix #101647.
+
+The issue was that we were trying to remove the target `thunar.service` file rather than the symlinked directory pointing to it.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104627
+base-commit: 894ea3fb8eac25aa3952819b8e900acdb0f825dd
