@@ -1,47 +1,27 @@
-From: "Kira Bruneau" <kira.bruneau@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.xpadneo: 0.8.4 -> 0.9
-Date: Sun, 22 Nov 2020 17:15:02 +0000
-Message-ID: <104620.patch.04d7cf763526@nixpkgs.nixlore.dev>
-In-Reply-To: <104620@nixpkgs.nixlore.dev>
-References: <104620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u9fs: 20110513 -> unstable-2020-11-21
+Date: Sun, 22 Nov 2020 17:17:01 +0000
+Message-ID: <104576.rc528364892@nixpkgs.nixlore.dev>
+In-Reply-To: <104576.patch.a85d7edd489c@nixpkgs.nixlore.dev>
+References: <104576@nixpkgs.nixlore.dev> <104576.patch.a85d7edd489c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104620/commits/04d7cf7635261cbdf10ab108bb3f122050b32eba
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104576#discussion_r528364892
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/xpadneo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/servers/u9fs/default.nix b/pkgs/servers/u9fs/default.nix
+> @@ -1,24 +1,26 @@
+> [...]
+> +  pname = "u9fs";
+> +  version = "unstable-2020-11-21";
+> +
+>    src = fetchhg {
+> -    url = "https://bitbucket.org/plan9-from-bell-labs/u9fs";
+> -    rev = "9474edb23b11";
+> +    url = "https://code.9front.org/hg/plan9front";
+> +    rev = "6eef4d6a9bce";
 
-diff --git a/pkgs/os-specific/linux/xpadneo/default.nix b/pkgs/os-specific/linux/xpadneo/default.nix
-index e0e2bcc21d9b..f921a7647a8a 100644
---- a/pkgs/os-specific/linux/xpadneo/default.nix
-+++ b/pkgs/os-specific/linux/xpadneo/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xpadneo";
--  version = "0.8.4";
-+  version = "0.9";
- 
-   src = fetchFromGitHub {
-     owner = "atar-axis";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "113xa2mxs2hc4fpjdk3jhhchy81kli6jxdd6vib7zz61n10cjb85";
-+    sha256 = "1f146snbjkr3dgg3g1dav4q2621560zg5ixsip2wsvp7wfvahnhy";
-   };
- 
-   setSourceRoot = ''
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     # Set kernel module version
--    substituteInPlace hid-xpadneo.c \
-+    substituteInPlace version.h \
-       --subst-var-by DO_NOT_CHANGE ${version}
-   '';
- 
+Can you use the full hash? Making this hash ambiguous is quite easy.
