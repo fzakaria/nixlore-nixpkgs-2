@@ -1,38 +1,44 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tpm2-tss: 3.0.1 -> 3.0.2
-Date: Sun, 22 Nov 2020 14:22:59 +0000
-Message-ID: <104606.patch.f9d14ca7b44b@nixpkgs.nixlore.dev>
-In-Reply-To: <104606@nixpkgs.nixlore.dev>
-References: <104606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perldevel: 5.33.3 -> 5.33.4, perl-cross: 65e06e2 -> 6c11560
+Date: Sun, 22 Nov 2020 14:26:29 +0000
+Message-ID: <104607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104606/commits/f9d14ca7b44b2b38e367fd5ab57a9b700cf10446
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104607
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tpm2-tss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
-index c9160083d60f..6b83b5c051d6 100644
---- a/pkgs/development/libraries/tpm2-tss/default.nix
-+++ b/pkgs/development/libraries/tpm2-tss/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tpm2-tss";
--  version = "3.0.1";
-+  version = "3.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "tpm2-software";
-     repo = pname;
-     rev = version;
--    sha256 = "10wayqk7h1v3hdyd09rkjjs9989r968dpgf8m0xjqgn7q3y78n61";
-+    sha256 = "07yz459xnj7cs99mfhnq8wr9cvkrnbd479scqyxz55nlimrg8dc9";
-   };
- 
-   nativeBuildInputs = [
+https://metacpan.org/changes/release/TOMHUKINS/perl-5.33.4
+
+dependencies:
+perl-cross: https://github.com/arsv/perl-cross/commit/65e06e238ccb949e8399bdebc6d7fd798c34127b -> https://github.com/arsv/perl-cross/commit/6c115604fcbf01ceb3c6d7c13206a7590abf6c21
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Tested OK on `linux x64` and `darwin x64`
+
+Result of `nixpkgs-review pr 104607` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- perldevel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104607
+base-commit: f015d212e81d7553781430473e4e6a3e209ddf66
