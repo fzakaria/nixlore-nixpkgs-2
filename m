@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wsdd: init at 0.6.2
-Date: Sun, 22 Nov 2020 12:46:17 +0000
-Message-ID: <104520.c731742677@nixpkgs.nixlore.dev>
-In-Reply-To: <104520@nixpkgs.nixlore.dev>
-References: <104520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 0.3.15 -> 0.3.16
+Date: Sun, 22 Nov 2020 12:57:16 +0000
+Message-ID: <104553.c731744170@nixpkgs.nixlore.dev>
+In-Reply-To: <104553@nixpkgs.nixlore.dev>
+References: <104553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104520#issuecomment-731742677
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104553#issuecomment-731744170
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @flokli @aanderse @Mic92
+Removed bluetooth option for now to make this mergeable sooner.
