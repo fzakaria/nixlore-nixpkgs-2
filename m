@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_elmPackages.{elm-language-server,create-elm-app?= =?utf-8?q?,elm-optimize-level-2}=E2=80=A6?=
-Date: Sun, 22 Nov 2020 15:26:06 +0000
-Message-ID: <103990.merged.1606058766@nixpkgs.nixlore.dev>
-In-Reply-To: <103990@nixpkgs.nixlore.dev>
-References: <103990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs: properly include source code when withCsrc is true
+Date: Sun, 22 Nov 2020 16:37:40 +0000
+Message-ID: <103913.merged.1606063060@nixpkgs.nixlore.dev>
+In-Reply-To: <103913@nixpkgs.nixlore.dev>
+References: <103913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103990
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103913
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cdb41ce5bcc151e0037e390968284df091483dd7.
+Merged into master as eee54dba7957df080044e7164243d2fba9e3dda3.
