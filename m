@@ -1,24 +1,19 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: 0.3.15 -> 0.3.16
-Date: Sun, 22 Nov 2020 10:57:01 +0000
-Message-ID: <104553.rc528317729@nixpkgs.nixlore.dev>
-In-Reply-To: <104553.rc528314147@nixpkgs.nixlore.dev>
-References: <104553@nixpkgs.nixlore.dev> <104553.rc528314147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.0.54 -> 2.1.3
+Date: Sun, 22 Nov 2020 10:57:21 +0000
+Message-ID: <104453.r536050087@nixpkgs.nixlore.dev>
+In-Reply-To: <104453@nixpkgs.nixlore.dev>
+References: <104453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104553#discussion_r528317729
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104453#pullrequestreview-536050087
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
-> @@ -49,8 +45,13 @@ in {
->          enable = mkEnableOption "JACK audio emulation";
->        };
->  
-> -      pulse = {
-> -        enable = mkEnableOption "PulseAudio emulation";
-> +      pulse-server = {
+Approved.
 
-Fair enough.
+Eval error seems unrelated.
+
+Reviewed-by: flokli <flokli@users.noreply.github.com>
