@@ -1,21 +1,17 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/release-notes: Warn on wpa_supplicant changes
-Date: Sun, 22 Nov 2020 11:46:24 +0000
-Message-ID: <104589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] mutt: apply patch for CVE-2020-28896
+Date: Sun, 22 Nov 2020 11:46:25 +0000
+Message-ID: <104583.c731735340@nixpkgs.nixlore.dev>
+In-Reply-To: <104583@nixpkgs.nixlore.dev>
+References: <104583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104589
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104583#issuecomment-731735340
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Warning about the changes as discussed in #102457 
+> Please cherry-pick this change according to https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md from release-20.09.
 
-
-If this is merged it obviously should be backported to be visible in the 20.09 release notes.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/104589
-base-commit: 904f124247b94744a1f780f5ecef22a53f41c9a9
+The commit in 23db21e3138f02f5318ef7539bbf164868199351 (from #104584) was cherry picked from the commit in this PR 4586b2f0d0cce2916766dfcd1b717c0940d865ef. Wouldn't that break the reference in 23db21e3138f02f5318ef7539bbf164868199351? I'm not quite sure how to proceed :)
