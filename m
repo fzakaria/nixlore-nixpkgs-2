@@ -1,17 +1,17 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mackerel-agent: 0.69.3 -> 0.70.2
-Date: Sun, 22 Nov 2020 08:40:02 +0000
-Message-ID: <104552.r536040225@nixpkgs.nixlore.dev>
-In-Reply-To: <104552@nixpkgs.nixlore.dev>
-References: <104552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ft2-clone: 1.40 -> 1.41_fix
+Date: Sun, 22 Nov 2020 09:08:10 +0000
+Message-ID: <104534.r536042104@nixpkgs.nixlore.dev>
+In-Reply-To: <104534@nixpkgs.nixlore.dev>
+References: <104534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104552#pullrequestreview-536040225
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104534#pullrequestreview-536042104
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: midchildan <midchildan@users.noreply.github.com>
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
