@@ -1,15 +1,24 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash: 1.2.0 -> 1.3.0
-Date: Sun, 22 Nov 2020 10:24:12 +0000
-Message-ID: <104513.merged.1606040652@nixpkgs.nixlore.dev>
-In-Reply-To: <104513@nixpkgs.nixlore.dev>
-References: <104513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 0.3.15 -> 0.3.16
+Date: Sun, 22 Nov 2020 10:25:44 +0000
+Message-ID: <104553.rc528314147@nixpkgs.nixlore.dev>
+In-Reply-To: <104553.patch.aca97840da9a@nixpkgs.nixlore.dev>
+References: <104553@nixpkgs.nixlore.dev> <104553.patch.aca97840da9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104513
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104553#discussion_r528314147
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c282ca50cedd6002e2a3bad3f5b5d709d762264.
+> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
+> @@ -49,8 +45,13 @@ in {
+>          enable = mkEnableOption "JACK audio emulation";
+>        };
+>  
+> -      pulse = {
+> -        enable = mkEnableOption "PulseAudio emulation";
+> +      pulse-server = {
+
+I might be missing something but I don't think we need to / should rename this option.
