@@ -1,34 +1,40 @@
-From: "seppeljordan" <seppeljordan@users.noreply.github.com>
+From: "Sebastian Jordan" <sebastian.jordan.mail@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.class-registry: Add typing as propagatedBuildInput when python2
-Date: Sun, 22 Nov 2020 20:26:01 +0000
-Message-ID: <104630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.class-registry: Add typing propagatedBuildInput when using python2
+Date: Sun, 22 Nov 2020 20:26:02 +0000
+Message-ID: <104630.patch.d3ed9f7aa7fd@nixpkgs.nixlore.dev>
+In-Reply-To: <104630@nixpkgs.nixlore.dev>
+References: <104630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104630/commits/d3ed9f7aa7fd064db971c6557b147e5536d11934
 X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-When using python2 the package `class-registry` expects the dependency `typing`. This PR addresses this fact.
-
-Reference: https://github.com/lenddoefl/class-registry/blob/master/setup.py#L32
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104630
-base-commit: ddb17aae1db440c37130ae086d66584b3db331ff
+ pkgs/development/python-modules/class-registry/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/class-registry/default.nix b/pkgs/development/python-modules/class-registry/default.nix
+index 9a3650bceb8b..93c41cadea6e 100644
+--- a/pkgs/development/python-modules/class-registry/default.nix
++++ b/pkgs/development/python-modules/class-registry/default.nix
+@@ -4,6 +4,8 @@
+   lib,
+   nose,
+   six,
++  typing,
++  isPy27,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -15,7 +17,7 @@ buildPythonPackage rec {
+     sha256 = "0zjf9nczl1ifzj07bgs6mwxsfd5xck9l0lchv2j0fv2n481xp2v7";
+   };
+ 
+-  propagatedBuildInputs = [ six ];
++  propagatedBuildInputs = [ six ] ++ lib.optional isPy27 typing;
+   checkInputs = [ nose ];
+ 
+   # Tests currently failing.
