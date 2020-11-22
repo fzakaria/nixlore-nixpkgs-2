@@ -1,41 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traefik: 2.3.2 -> 2.3.3
-Date: Sun, 22 Nov 2020 14:34:36 +0000
-Message-ID: <104608.patch.d0d86fc5dd8a@nixpkgs.nixlore.dev>
-In-Reply-To: <104608@nixpkgs.nixlore.dev>
-References: <104608@nixpkgs.nixlore.dev>
+Subject: HDMI display stucks on `Starting Kernel ...` on Raspberry Pi 3 Model B V1.2
+Date: Sun, 22 Nov 2020 14:51:28 +0000
+Message-ID: <104609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104608/commits/d0d86fc5dd8afdc2165ade3bf0bb1f2558d0c6f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104609
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/traefik/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+HDMI display stucks on `Starting Kernel ...`
 
-diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
-index dffb92326b88..dbc59e982d8f 100644
---- a/pkgs/servers/traefik/default.nix
-+++ b/pkgs/servers/traefik/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "traefik";
--  version = "2.3.2";
-+  version = "2.3.3";
- 
-   src = fetchzip {
-     url = "https://github.com/traefik/traefik/releases/download/v${version}/traefik-v${version}.src.tar.gz";
--    sha256 = "1h8wflkzjzz0nr81d99f8vksihqa6q4vmkqq40170a8js06fgizx";
-+    sha256 = "0hzw4ahwl8hjd1qzv8fzls9m8pivyzrdcmchbqpjlwn83r8ywm0l";
-     stripRoot = false;
-   };
- 
--  vendorSha256 = "16y6cyw4xipadwz7wlzl55sn81by9hc37crf143dfb4c3kmwb581";
-+  vendorSha256 = "0y0yw648a6wm0da5x58xwa7k95ff3iddqhfwshhlb5phlnsiqllj";
- 
-   doCheck = false;
- 
+**To Reproduce**
+I have two Raspberry Pi 3 Model B V1.2 :
+* the first, with a black case
+* the second, with a white case
+
+I have two micro SD card :
+* the first, 4Go, i used since few months
+* the second, 32Go, i just burned from this image https://hydra.nixos.org/build/130467108
+
+| | Raspberry Pi 3 Model B V1.2 (black case) | Raspberry Pi 3 Model B V1.2 (white case) |
+| :-- | :-- | :-- |
+| micro SD 4Go | works well, did many generations together | HDMI display stucks on `Starting Kernel ...` but SystemD's services work (SSH, PulseAudio, SpotifyD ...) |
+| micro SD 32Go | works well, display the initial prompt | HDMI display stucks on `Starting Kernel ...` |
+
+**Expected behavior**
+The HDMI display should not be stuck whichever which Raspberry Pi I use
+
+**Screenshots**
+![Raspberry_Pi_3_Model_B_V1 2_black_case](https://user-images.githubusercontent.com/6325757/99906454-8cfe5100-2cd7-11eb-9ec2-40ec99ab4675.jpg)
+![Raspberry_Pi_3_Model_B_V1 2_white_case](https://user-images.githubusercontent.com/6325757/99906455-8e2f7e00-2cd7-11eb-9805-fb988d7c17af.jpg)
+
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+I don't know, it should be related to this : https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/installer/cd-dvd/sd-image-aarch64.nix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/104609
