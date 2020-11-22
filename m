@@ -1,25 +1,15 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.coapthon3: init at 1.0.1
-Date: Sun, 22 Nov 2020 10:50:45 +0000
-Message-ID: <104528.rc528316993@nixpkgs.nixlore.dev>
-In-Reply-To: <104528.patch.f85ea6e08d00@nixpkgs.nixlore.dev>
-References: <104528@nixpkgs.nixlore.dev> <104528.patch.f85ea6e08d00@nixpkgs.nixlore.dev>
+Subject: Re: split dns with systemd-resolved + tailscale stop working after a deploy
+Date: Sun, 22 Nov 2020 10:53:31 +0000
+Message-ID: <104414.c731729364@nixpkgs.nixlore.dev>
+In-Reply-To: <104414@nixpkgs.nixlore.dev>
+References: <104414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104528#discussion_r528316993
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104414#issuecomment-731729364
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/coapthon3/default.nix b/pkgs/development/python-modules/coapthon3/default.nix
-> @@ -0,0 +1,22 @@
-> +{ fetchFromGitHub
-> +, lib
-> +, pythonPackages }:
-
-`fetchFromGitHub` is unused. Will remove.
-```suggestion
-{ lib
-, pythonPackages }:
-```
+Can you extend the description with some more bits of your configuration, so this can be reproduced?
