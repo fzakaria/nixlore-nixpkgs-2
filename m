@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aarch64: missing packages binary cache
-Date: Sun, 22 Nov 2020 07:31:35 +0000
-Message-ID: <104550.c731710226@nixpkgs.nixlore.dev>
-In-Reply-To: <104550@nixpkgs.nixlore.dev>
-References: <104550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "haskellPackages.trifecta: dontCheck on darwin"
+Date: Sun, 22 Nov 2020 07:33:12 +0000
+Message-ID: <104535.c731710345@nixpkgs.nixlore.dev>
+In-Reply-To: <104535@nixpkgs.nixlore.dev>
+References: <104535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104550#issuecomment-731710226
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104535#issuecomment-731710345
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We currently lack aarch64-builders on Hydra.
+Hmm, the ofborg darwin job does not seem to be starting :-\
 
-To clarify, there is building happening, just very few. Too few.
+@zowoq I trust that you actually built this on Darwin, so I'll go ahead and merge it in.  Thanks for updating this!
