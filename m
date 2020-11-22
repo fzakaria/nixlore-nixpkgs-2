@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [20.09] systemd: 246.4 -> 246.6
-Date: Sun, 22 Nov 2020 18:25:47 +0000
-Message-ID: <104621.merged.1606069547@nixpkgs.nixlore.dev>
-In-Reply-To: <104621@nixpkgs.nixlore.dev>
-References: <104621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packet-sd: enable build on unix
+Date: Sun, 22 Nov 2020 18:33:46 +0000
+Message-ID: <104604.c731808020@nixpkgs.nixlore.dev>
+In-Reply-To: <104604@nixpkgs.nixlore.dev>
+References: <104604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104621
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104604#issuecomment-731808020
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-20.09 as 3423d0f31ad0a15a8233c7bf5d47681a40dca136.
+Can you add a motivation on this PR and the commit? Why is this required / a good idea?
