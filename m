@@ -1,15 +1,24 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone: 1.53.2 -> 1.53.3
-Date: Sun, 22 Nov 2020 02:12:06 +0000
-Message-ID: <104524.merged.1606011126@nixpkgs.nixlore.dev>
-In-Reply-To: <104524@nixpkgs.nixlore.dev>
-References: <104524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Refresh instance metadata on boot
+Date: Sun, 22 Nov 2020 02:13:40 +0000
+Message-ID: <104456.rc528269894@nixpkgs.nixlore.dev>
+In-Reply-To: <104456.rc528266939@nixpkgs.nixlore.dev>
+References: <104456@nixpkgs.nixlore.dev> <104456.rc528266939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104524
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104456#discussion_r528269894
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c803117b8e0d3bbc8b14ae7b8641514f34463f3.
+> diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
+> @@ -211,6 +211,11 @@
+>        and <literal>slaptest</literal> is buggy with schemas directly in the config file.
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +     <para>
+> +       AWS EC2 and OpenStack compute images now re-fetch instance meta data and user data on each boot. For example: stopping an EC2 instance, changing its user data, and restarting the instance will cause it to fetch and apply the new user data instead of the old.
+
+Done
