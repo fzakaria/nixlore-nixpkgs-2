@@ -1,27 +1,24 @@
 From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pipewire: 0.3.15 -> 0.3.16
-Date: Sun, 22 Nov 2020 10:56:00 +0000
-Message-ID: <104553.rc528317616@nixpkgs.nixlore.dev>
-In-Reply-To: <104553.rc528315497@nixpkgs.nixlore.dev>
-References: <104553@nixpkgs.nixlore.dev> <104553.rc528315497@nixpkgs.nixlore.dev>
+Date: Sun, 22 Nov 2020 10:57:01 +0000
+Message-ID: <104553.rc528317729@nixpkgs.nixlore.dev>
+In-Reply-To: <104553.rc528314147@nixpkgs.nixlore.dev>
+References: <104553@nixpkgs.nixlore.dev> <104553.rc528314147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104553#discussion_r528317616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104553#discussion_r528317729
 X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
-> @@ -60,28 +61,26 @@ in {
-> [...]
-> -    systemd.packages = [ pkgs.pipewire ];
-> +    systemd.packages = [ pkgs.pipewire ] ++ lib.optional cfg.pulse-server.enable [ pkgs.pipewire.pulse-service ];
+> @@ -49,8 +45,13 @@ in {
+>          enable = mkEnableOption "JACK audio emulation";
+>        };
 >  
->      # PipeWire depends on DBUS but doesn't list it. Without this booting
->      # into a terminal results in the service crashing with an error.
->      systemd.user.sockets.pipewire.wantedBy = lib.mkIf cfg.socketActivation [ "sockets.target" ];
-> -    systemd.user.services.pipewire.bindsTo = [ "dbus.service" ];
-> -    services.udev.packages = [ pkgs.pipewire ];
+> -      pulse = {
+> -        enable = mkEnableOption "PulseAudio emulation";
+> +      pulse-server = {
 
-Uhh yea thats not supposed to be there.
+Fair enough.
