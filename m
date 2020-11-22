@@ -1,38 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hstr: 2.2 -> 2.3
-Date: Sat, 21 Nov 2020 23:57:32 +0000
-Message-ID: <104542.patch.233e7d1a0f57@nixpkgs.nixlore.dev>
-In-Reply-To: <104542@nixpkgs.nixlore.dev>
-References: <104542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/sshd: Option to set the sftp server executable
+Date: Sun, 22 Nov 2020 00:14:23 +0000
+Message-ID: <104543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104542/commits/233e7d1a0f57a4f9bcbca0dc710b8357035a742e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104543
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hstr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Make it possible to use `internal-sftp` without ugly workarounds like
+`allowSFTP = false; extraConfig = "Subsystem sftp internal-sftp ${concatStringsSep " " cfg.sftpFlags}";`
 
-diff --git a/pkgs/applications/misc/hstr/default.nix b/pkgs/applications/misc/hstr/default.nix
-index 81f931b11f8e..421d02e97b91 100644
---- a/pkgs/applications/misc/hstr/default.nix
-+++ b/pkgs/applications/misc/hstr/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hstr";
--  version = "2.2";
-+  version = "2.3";
- 
-   src = fetchFromGitHub {
-     owner  = "dvorka";
-     repo   = "hstr";
-     rev    = version;
--    sha256 = "07fkilqlkpygvf9kvxyvl58g3lfq0bwwdp3wczy4hk8qlbhmgihn";
-+    sha256 = "1chmfdi1dwg3sarzd01nqa82g65q7wdr6hrnj96l75vikwsg986y";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104543
+base-commit: 3bea94027167951474fbdf0569ce26d176260139
