@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdrangel: 4.21.1 -> 6.0.2
-Date: Sun, 22 Nov 2020 11:19:42 +0000
-Message-ID: <104586.patch.80692373154d@nixpkgs.nixlore.dev>
-In-Reply-To: <104586@nixpkgs.nixlore.dev>
-References: <104586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [20.09] gitlab: 13.0.14 -> 13.6.0
+Date: Sun, 22 Nov 2020 11:23:53 +0000
+Message-ID: <104587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104586/commits/80692373154dab418649204168f28b5d725d1c4b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104587
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/sdrangel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/radio/sdrangel/default.nix b/pkgs/applications/radio/sdrangel/default.nix
-index dd8c56610c28..e001f9555410 100644
---- a/pkgs/applications/radio/sdrangel/default.nix
-+++ b/pkgs/applications/radio/sdrangel/default.nix
-@@ -31,13 +31,13 @@ uhd
- 
- mkDerivation rec {
-   pname = "sdrangel";
--  version = "4.21.1";
-+  version = "6.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "f4exb";
-     repo = "sdrangel";
-     rev = "v${version}";
--    sha256 = "y6BVwnSJXiapgm9pAuby1DLLeU5MSyB4uqEa3oS35/U=";
-+    sha256 = "1vnalzlhvw6ngyg6rbf3h5ph6llf9637208g7fzbki27wxkbfbpm";
-     fetchSubmodules = false;
-   };
- 
+Backport of https://github.com/NixOS/nixpkgs/pull/99116
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104587
+base-commit: 4e27628af50c13658f478a47cb1fc635a4beceef
