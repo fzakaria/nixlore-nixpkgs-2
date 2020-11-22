@@ -1,38 +1,56 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "TinHead" <TinHead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ptcollab: 0.3.5 -> 0.3.5.1
-Date: Sun, 22 Nov 2020 09:08:41 +0000
-Message-ID: <104574.patch.4d9367330e0c@nixpkgs.nixlore.dev>
-In-Reply-To: <104574@nixpkgs.nixlore.dev>
-References: <104574@nixpkgs.nixlore.dev>
+Subject: google-chrome-stable fails to start with missing libxkbcommon.so.0
+Date: Sun, 22 Nov 2020 09:16:24 +0000
+Message-ID: <104575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104574/commits/4d9367330e0c1c2278c3171a9b28efe1424d03bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104575
+X-GitHub-Login: TinHead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ptcollab/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+After last nixos stable ubptate google-chrome-stable fails to start with error:
+```sh
+/nix/store/q7q6i1pjnii80flg4a0k38fh4kychsvd-google-chrome-87.0.4280.66/share/google/chrome/google-chrome: error while loading shared libraries: libxkbcommon.so.0: cannot open shared object file: No such file or directory
+```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Start a shell `$ nix-shell -p google-chrome --pure`
+2. Run it: `[nix-shell:~]$ google-chrome-stable`
+3. Profit: `/nix/store/q7q6i1pjnii80flg4a0k38fh4kychsvd-google-chrome-87.0.4280.66/share/google/chrome/google-chrome: error while loading shared libraries: libxkbcommon.so.0: cannot open shared object file: No such file or directory`
 
-diff --git a/pkgs/applications/audio/ptcollab/default.nix b/pkgs/applications/audio/ptcollab/default.nix
-index da4db5f159a5..ff190fdcdd36 100644
---- a/pkgs/applications/audio/ptcollab/default.nix
-+++ b/pkgs/applications/audio/ptcollab/default.nix
-@@ -9,13 +9,13 @@
- 
- mkDerivation rec {
-   pname = "ptcollab";
--  version = "0.3.5";
-+  version = "0.3.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "yuxshao";
-     repo = "ptcollab";
-     rev = "v${version}";
--    sha256 = "0mgn7lkpgj72hsybnnj0kpfyls4aha1qvv4nhdyclqdfbb6mldxg";
-+    sha256 = "1ahfxjm1chz8k65rs7rgn4s2bgippq58fjcxl8fr21pzn718wqf1";
-   };
- 
-   nativeBuildInputs = [ qmake ];
+**Expected behavior**
+Should start without errors
+
+**Screenshots**
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+**Metadata**
+```
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.8.18, NixOS, 20.09.1889.58f9c4c7d3a (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(root): `"nixos-20.09.1889.58f9c4c7d3a"`
+ - channels(razvan): `"home-manager, unstable-21.03pre252083.2deeb58f494"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+Issue seems related to https://github.com/NixOS/nixpkgs/issues/101782
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/104575
