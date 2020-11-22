@@ -1,15 +1,19 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-vpn: 2020.6 -> 2020.7
-Date: Sun, 22 Nov 2020 10:25:57 +0000
-Message-ID: <104544.merged.1606040757@nixpkgs.nixlore.dev>
-In-Reply-To: <104544@nixpkgs.nixlore.dev>
-References: <104544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Sylk: 2.9.2 -> 2.9.3
+Date: Sun, 22 Nov 2020 10:26:18 +0000
+Message-ID: <104366.c731726579@nixpkgs.nixlore.dev>
+In-Reply-To: <104366@nixpkgs.nixlore.dev>
+References: <104366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104544
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104366#issuecomment-731726579
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4b76dd497684f7e5177c344774dff893b0581d8.
+Result of `nixpkgs-review pr 104366` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- Sylk
