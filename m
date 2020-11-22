@@ -1,27 +1,15 @@
-From: "lejonet" <lejonet@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/packetbeat: Add packetbeat module
-Date: Sat, 21 Nov 2020 17:10:13 +0000
-Message-ID: <97152.rc528219101@nixpkgs.nixlore.dev>
-In-Reply-To: <97152.rc528208630@nixpkgs.nixlore.dev>
-References: <97152@nixpkgs.nixlore.dev> <97152.rc528208630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pdoc3: init at 0.9.1
+Date: Sun, 22 Nov 2020 16:38:50 +0000
+Message-ID: <97155.merged.1606063130@nixpkgs.nixlore.dev>
+In-Reply-To: <97155@nixpkgs.nixlore.dev>
+References: <97155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97152#discussion_r528219101
-X-GitHub-Login: lejonet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97155
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/logging/packetbeat.nix b/nixos/modules/services/logging/packetbeat.nix
-> @@ -0,0 +1,269 @@
-> [...]
-> +          processors =  [
-> +            '''
-> +              if.contains.tags: forwarded
-> +              then:
-> +                - drop_fields:
-> +                  fields: [host]
-> +              else:
-> +                - add_host_metadata: ~
-
-This should be solved now, made them into nested attrsets
+Merged into master as 6b813c7d4b6fd5df1a802db41483eb1026e79003.
