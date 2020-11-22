@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.mirage-clock: 3.0.1 -> 3.1.0
-Date: Sun, 22 Nov 2020 10:38:00 +0000
-Message-ID: <104372.merged.1606041480@nixpkgs.nixlore.dev>
-In-Reply-To: <104372@nixpkgs.nixlore.dev>
-References: <104372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 0.3.15 -> 0.3.16
+Date: Sun, 22 Nov 2020 10:40:23 +0000
+Message-ID: <104553.rc528315786@nixpkgs.nixlore.dev>
+In-Reply-To: <104553.patch.aca97840da9a@nixpkgs.nixlore.dev>
+References: <104553@nixpkgs.nixlore.dev> <104553.patch.aca97840da9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104372
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104553#discussion_r528315786
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a7992fbc844613cbc0138dba864399e457560af.
+> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
+> @@ -49,8 +45,13 @@ in {
+> [...]
+> -        enable = mkEnableOption "PulseAudio emulation";
+> +      pulse-server = {
+> +        enable = mkEnableOption "Act as a PulseAudio server";
+> +      };
+> +
+> +      bluetooth = {
+> +        # TODO: add "-e bluez5" to 'exec pipewire-media-session' in pipewire.conf
+> +        enable = mkEnableOption "Load bluez5 module";
+
+Seems difficult to achieve with the current module. We could also ignore this for now if you want.
