@@ -1,38 +1,20 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strawberry: 0.8.3 -> 0.8.4
-Date: Sun, 22 Nov 2020 12:06:33 +0000
-Message-ID: <104590.patch.811dcb170f85@nixpkgs.nixlore.dev>
-In-Reply-To: <104590@nixpkgs.nixlore.dev>
-References: <104590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] mutt: apply patch for CVE-2020-28896
+Date: Sun, 22 Nov 2020 12:12:35 +0000
+Message-ID: <104583.c731738420@nixpkgs.nixlore.dev>
+In-Reply-To: <104583@nixpkgs.nixlore.dev>
+References: <104583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104590/commits/811dcb170f85dadf494e1ed0df3ed37d4d77e8a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104583#issuecomment-731738420
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/strawberry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I apparently missed this, but [4586b2f](https://github.com/NixOS/nixpkgs/commit/4586b2f0d0cce2916766dfcd1b717c0940d865ef) is not pointing to any commit in nixpkgs, so the reference isn't very helpful.
+> If [23db21e](https://github.com/NixOS/nixpkgs/commit/23db21e3138f02f5318ef7539bbf164868199351) was originally only commited to release-20.09, then it the backport to release-20.03 IMO should originate from there.
 
-diff --git a/pkgs/applications/audio/strawberry/default.nix b/pkgs/applications/audio/strawberry/default.nix
-index 9243bc66544e..712a3e37a476 100644
---- a/pkgs/applications/audio/strawberry/default.nix
-+++ b/pkgs/applications/audio/strawberry/default.nix
-@@ -35,13 +35,13 @@
- 
- mkDerivation rec {
-   pname = "strawberry";
--  version = "0.8.3";
-+  version = "0.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "jonaski";
-     repo = pname;
-     rev = version;
--    sha256 = "0v3rbpaz6pqkam0cj86ydq8gc2rhas8mhwgvy31djvxng9nv3h5j";
-+    sha256 = "145djlfvbkx2b1wqipk51mz82dhm27vmh9x00lkn24q1xz1y6h5n";
-   };
- 
-   buildInputs = [
+If this PR (which contains 4586b2f0d0cce2916766dfcd1b717c0940d865ef) is merged into nixpkgs, then the reference from 23db21e3138f02f5318ef7539bbf164868199351 to 4586b2f0d0cce2916766dfcd1b717c0940d865ef would resolve?
+
+I agree that it would probably be best to port from 20.09 to 20.03, and not from 20.03 to 20.09. Sorry about that.
