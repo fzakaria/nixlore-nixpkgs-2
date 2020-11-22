@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python3Packages.pytest-testmon: 1.0.2 -> 1.0.3"
-Date: Sun, 22 Nov 2020 16:55:21 +0000
-Message-ID: <103958.c731776628@nixpkgs.nixlore.dev>
-In-Reply-To: <103958@nixpkgs.nixlore.dev>
-References: <103958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Treewide: change all occurrences of "name" to "pname-version"
+Date: Sun, 22 Nov 2020 19:03:29 +0000
+Message-ID: <104045.c731817079@nixpkgs.nixlore.dev>
+In-Reply-To: <104045@nixpkgs.nixlore.dev>
+References: <104045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103958#issuecomment-731776628
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104045#issuecomment-731817079
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is on its way into master, but was targeted for staging first. The title states this is a revert of the upgrade from 1.0.2 to 1.0.3.
+GH thinks you force-pushed to a commit already in master and, since that means there are no changes, won't let you open the PR.
+
+Should work again if you push another commit.
+
+Would probably also not be a bad idea to simply push commits and then squash them up once they're ready. Following changes between force-pushes isn't really something you can do very well in git.
