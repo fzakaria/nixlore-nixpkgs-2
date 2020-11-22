@@ -1,15 +1,27 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GitHub Actions needed for in Nixpkgs
-Date: Sun, 22 Nov 2020 19:28:02 +0000
-Message-ID: <104594.c731828681@nixpkgs.nixlore.dev>
-In-Reply-To: <104594@nixpkgs.nixlore.dev>
-References: <104594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u9fs: 20110513 -> unstable-2020-11-21
+Date: Sun, 22 Nov 2020 19:38:25 +0000
+Message-ID: <104576.rc528393833@nixpkgs.nixlore.dev>
+In-Reply-To: <104576.rc528364892@nixpkgs.nixlore.dev>
+References: <104576@nixpkgs.nixlore.dev> <104576.rc528364892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104594#issuecomment-731828681
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104576#discussion_r528393833
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel I should note, before more GitHub Actions start being added, that, at least to my understanding, Actions configured with the default `GITHUB_TOKEN`, as seems common (e.g., all the Actions linked above say to use this token), have the equivalent of full push access (see, e.g., [(1)](https://docs.github.com/en/free-pro-team@latest/actions/reference/authentication-in-a-workflow#permissions-for-the-github_token), [(2)](https://docs.github.com/en/free-pro-team@latest/rest/reference/permissions-required-for-github-apps#permission-on-contents), [(3)](https://docs.github.com/en/free-pro-team@latest/rest/reference/git#update-a-reference)), which most or all of these tasks shouldn't need. Per (1), one should be able to use a custom, more restricted token instead.
+> diff --git a/pkgs/servers/u9fs/default.nix b/pkgs/servers/u9fs/default.nix
+> @@ -1,24 +1,26 @@
+> [...]
+> +  pname = "u9fs";
+> +  version = "unstable-2020-11-21";
+> +
+>    src = fetchhg {
+> -    url = "https://bitbucket.org/plan9-from-bell-labs/u9fs";
+> -    rev = "9474edb23b11";
+> +    url = "https://code.9front.org/hg/plan9front";
+> +    rev = "6eef4d6a9bce";
+
+Just use git ™️
