@@ -1,27 +1,27 @@
-From: "dwoffinden" <dwoffinden@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dns-over-https: init at 2.2.2
-Date: Sun, 22 Nov 2020 10:54:21 +0000
-Message-ID: <104530.rc528317389@nixpkgs.nixlore.dev>
-In-Reply-To: <104530.rc528249988@nixpkgs.nixlore.dev>
-References: <104530@nixpkgs.nixlore.dev> <104530.rc528249988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 0.3.15 -> 0.3.16
+Date: Sun, 22 Nov 2020 10:56:00 +0000
+Message-ID: <104553.rc528317616@nixpkgs.nixlore.dev>
+In-Reply-To: <104553.rc528315497@nixpkgs.nixlore.dev>
+References: <104553@nixpkgs.nixlore.dev> <104553.rc528315497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104530#discussion_r528317389
-X-GitHub-Login: dwoffinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104553#discussion_r528317616
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dns-over-https.nix b/nixos/modules/services/networking/dns-over-https.nix
-> @@ -0,0 +1,193 @@
+> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
+> @@ -60,28 +61,26 @@ in {
 > [...]
-> +        "msftconnecttest.com",
-> +        "nmcheck.gnome.org",
-> +        "pool.ntp.org",
-> +        "time.apple.com",
-> +        "time.asia.apple.com",
-> +        "time.euro.apple.com",
-> +        "time.nist.gov",
-> +        "time.windows.com",
+> -    systemd.packages = [ pkgs.pipewire ];
+> +    systemd.packages = [ pkgs.pipewire ] ++ lib.optional cfg.pulse-server.enable [ pkgs.pipewire.pulse-service ];
+>  
+>      # PipeWire depends on DBUS but doesn't list it. Without this booting
+>      # into a terminal results in the service crashing with an error.
+>      systemd.user.sockets.pipewire.wantedBy = lib.mkIf cfg.socketActivation [ "sockets.target" ];
+> -    systemd.user.services.pipewire.bindsTo = [ "dbus.service" ];
+> -    services.udev.packages = [ pkgs.pipewire ];
 
-Made it an option
+Uhh yea thats not supposed to be there.
