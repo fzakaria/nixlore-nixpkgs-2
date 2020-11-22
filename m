@@ -1,27 +1,29 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "dwoffinden" <dwoffinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: 0.3.15 -> 0.3.16
-Date: Sun, 22 Nov 2020 10:59:15 +0000
-Message-ID: <104553.rc528317951@nixpkgs.nixlore.dev>
-In-Reply-To: <104553.rc528315786@nixpkgs.nixlore.dev>
-References: <104553@nixpkgs.nixlore.dev> <104553.rc528315786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dns-over-https: init at 2.2.2
+Date: Sun, 22 Nov 2020 11:03:43 +0000
+Message-ID: <104530.c731730481@nixpkgs.nixlore.dev>
+In-Reply-To: <104530@nixpkgs.nixlore.dev>
+References: <104530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104553#discussion_r528317951
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104530#issuecomment-731730481
+X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
-> @@ -49,8 +45,13 @@ in {
-> [...]
-> -        enable = mkEnableOption "PulseAudio emulation";
-> +      pulse-server = {
-> +        enable = mkEnableOption "Act as a PulseAudio server";
-> +      };
-> +
-> +      bluetooth = {
-> +        # TODO: add "-e bluez5" to 'exec pipewire-media-session' in pipewire.conf
-> +        enable = mkEnableOption "Load bluez5 module";
+> As a note, knot-resolver (cc @vcunat) can do DoH. Which IMO is a protocol that really didn't need to be invented, but that's besides the point.
 
-Since upstream supports bluetooth I'd very much like to have the option to use it, I just have no idea how to do it.
+Thanks. knot-resolver does seem pretty powerful. And don't get me wrong, I'm not DoH's biggest fan either :)
+
+> Unbound also supports serving DoH directly now (maybe not nicely in Unbound's NixOS module yet), and perhaps dnsdist is of note.
+
+Nice, thanks, I didn't see that. If I can use Unbound directly, that'd remove my need for this package, and perhaps the PR should be withdrawn if nobody else needs it.
+
+> BTW, the chain Unbound - DoH proxy - nginx feels a bit too long for my personal taste. And encrypting communication inside localhost doesn't really feel useful
+
+In this case the nginx->doh localhost hop is unencrypted http, with nginx handling the TLS. This is actually the recommended setup: https://github.com/m13253/dns-over-https/blob/4f46b89febf08ad906be51765b1703cb61e2f90a/doh-server/doh-server.conf#L16
+
+>  Perhaps it's just a bit weird to call a package exactly like the protocol itself, especially as DoH seems to be a highly competitive space.
+
+Yep, I agree 100%, I was just following the upstream repo. I actually also found https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/dns/doh-proxy/default.nix and https://github.com/jedisct1/doh-server (no nixpkg), the SEO is really terrible in this space :)
