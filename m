@@ -1,15 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/unbound: add settings option, deprecate extraConfig
-Date: Sun, 22 Nov 2020 16:18:06 +0000
-Message-ID: <89572.c731771642@nixpkgs.nixlore.dev>
-In-Reply-To: <89572@nixpkgs.nixlore.dev>
-References: <89572@nixpkgs.nixlore.dev>
+Date: Sun, 22 Nov 2020 20:50:04 +0000
+Message-ID: <89572.rc528402401@nixpkgs.nixlore.dev>
+In-Reply-To: <89572.rc528355917@nixpkgs.nixlore.dev>
+References: <89572@nixpkgs.nixlore.dev> <89572.rc528355917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#issuecomment-731771642
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#discussion_r528402401
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test should be failing as this line isn't really doing what it should anymore: https://github.com/NixOS/nixpkgs/pull/89572/files#diff-86138e3965f58677a4f62dadc7dd5a42fc8054f1a5edab23f3745d8aa21506fbR255
+> diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
+> @@ -106,62 +88,150 @@ in
+> [...]
+> +        ${optionalString cfg.settings.remote-control.control-enable ''
+> +          ${cfg.package}/bin/unbound-control-setup -d ${cfg.stateDir}
+> +        ''}
+>        '';
+> 
+>        restartTriggers = [
+> -        confFile
+> +        "/etc/unbound/unbound.conf"
+
+Well, the file is linked to `/etc/unbound/unbound.conf`, so it will work either way. However, we can consider making it `/etc/unbound` for extra manual configuration.
