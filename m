@@ -1,55 +1,43 @@
 From: "Jeff Slight" <jslight90@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] [20.09] nixos/gitlab: add changes for gitlab 13.4.x
-Date: Sun, 22 Nov 2020 11:23:55 +0000
-Message-ID: <104587.patch.ffa5619b7f8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] [20.09] gitlab: add new line to end of data.json file
+Date: Sun, 22 Nov 2020 11:23:56 +0000
+Message-ID: <104587.patch.5be5433384ed@nixpkgs.nixlore.dev>
 In-Reply-To: <104587@nixpkgs.nixlore.dev>
 References: <104587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104587/commits/ffa5619b7f8c5c891897f8532ced08bee1bb1b55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104587/commits/5be5433384edb9e4a4cbe70b9f209e8509badd03
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry-picked from commit f98a6322e6c91aabb56f909d961b0977b221c290)
+(cherry-picked from commit 2cf524c825855b22c9870bb273f38424172af968)
 ---
- nixos/modules/services/misc/gitlab.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/applications/version-management/gitlab/data.json | 2 +-
+ pkgs/applications/version-management/gitlab/update.py | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 9896b8023e44..b4f46da9f1f9 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -43,9 +43,13 @@ let
+diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
+index 0c6f40550f96..ca7ea78e4f7c 100644
+--- a/pkgs/applications/version-management/gitlab/data.json
++++ b/pkgs/applications/version-management/gitlab/data.json
+@@ -10,4 +10,4 @@
+     "GITLAB_SHELL_VERSION": "13.7.0",
+     "GITLAB_WORKHORSE_VERSION": "8.46.0"
+   }
+-}
+\ No newline at end of file
++}
+diff --git a/pkgs/applications/version-management/gitlab/update.py b/pkgs/applications/version-management/gitlab/update.py
+index 3db5099598a7..98d994f00038 100755
+--- a/pkgs/applications/version-management/gitlab/update.py
++++ b/pkgs/applications/version-management/gitlab/update.py
+@@ -117,6 +117,7 @@ def update_data(rev: str):
  
-     [gitlab-shell]
-     dir = "${cfg.packages.gitlab-shell}"
-+
-+    [gitlab]
-     secret_file = "${cfg.statePath}/gitlab_shell_secret"
--    gitlab_url = "http+unix://${pathUrlQuote gitlabSocket}"
--    http_settings = { self_signed_cert = false }
-+    url = "http+unix://${pathUrlQuote gitlabSocket}"
-+
-+    [gitlab.http-settings]
-+    self_signed_cert = false
+     with open(data_file_path.as_posix(), 'w') as f:
+         json.dump(data, f, indent=2)
++        f.write("\n")
  
-     ${concatStringsSep "\n" (attrValues (mapAttrs (k: v: ''
-     [[storage]]
-@@ -114,6 +118,7 @@ let
-         receive_pack = true;
-       };
-       workhorse.secret_file = "${cfg.statePath}/.gitlab_workhorse_secret";
-+      gitlab_kas.secret_file = "${cfg.statePath}/.gitlab_kas_secret";
-       git.bin_path = "git";
-       monitoring = {
-         ip_whitelist = [ "127.0.0.0/8" "::1/128" ];
-@@ -650,6 +655,7 @@ in {
-             rm "${config.services.postgresql.dataDir}/.reassigning_${cfg.databaseName}"
-         fi
-         $PSQL '${cfg.databaseName}' -tAc "CREATE EXTENSION IF NOT EXISTS pg_trgm"
-+        $PSQL '${cfg.databaseName}' -tAc "CREATE EXTENSION IF NOT EXISTS btree_gist;"
-       '';
  
-       serviceConfig = {
+ @cli.command('update-rubyenv')
