@@ -1,17 +1,15 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please add the packages group `agdaPackages.*`
-Date: Sun, 22 Nov 2020 21:13:28 +0000
-Message-ID: <102630.c731848041@nixpkgs.nixlore.dev>
-In-Reply-To: <102630@nixpkgs.nixlore.dev>
-References: <102630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Move some qt5 style packages to qt5-packages.nix
+Date: Sun, 22 Nov 2020 21:38:42 +0000
+Message-ID: <102594.c731851239@nixpkgs.nixlore.dev>
+In-Reply-To: <102594@nixpkgs.nixlore.dev>
+References: <102594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102630#issuecomment-731848041
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102594#issuecomment-731851239
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To add to veprbl's comment, for instance (for providing the [Agdapad](https://agdapad.quasicoherent.io/)) I use the following:
-
-    environment.systemPackages = [ ... (pkgs.agda.withPackages (p: [ p.standard-library p.cubical p.agda-categories ])) ... ];
+After https://github.com/NixOS/nixpkgs/pull/104474, I foresee that we'd have <~20 packages that have to use qt514. After that will be done, It'll be easier to think of a more sophisticated way to handle the qt versions of the styles handled in this module.
