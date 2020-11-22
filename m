@@ -1,12 +1,12 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] u9fs: 20110513 -> unstable-2020-11-21
-Date: Sun, 22 Nov 2020 17:20:26 +0000
-Message-ID: <104576.rc528365331@nixpkgs.nixlore.dev>
-In-Reply-To: <104576.rc528364892@nixpkgs.nixlore.dev>
-References: <104576@nixpkgs.nixlore.dev> <104576.rc528364892@nixpkgs.nixlore.dev>
+Date: Sun, 22 Nov 2020 17:20:51 +0000
+Message-ID: <104576.rc528365383@nixpkgs.nixlore.dev>
+In-Reply-To: <104576.rc528364946@nixpkgs.nixlore.dev>
+References: <104576@nixpkgs.nixlore.dev> <104576.rc528364946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104576#discussion_r528365331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104576#discussion_r528365383
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/servers/u9fs/default.nix b/pkgs/servers/u9fs/default.nix
 > @@ -1,24 +1,26 @@
 > [...]
-> +  pname = "u9fs";
-> +  version = "unstable-2020-11-21";
-> +
->    src = fetchhg {
-> -    url = "https://bitbucket.org/plan9-from-bell-labs/u9fs";
-> -    rev = "9474edb23b11";
-> +    url = "https://code.9front.org/hg/plan9front";
-> +    rev = "6eef4d6a9bce";
+> -      maintainers = [ maintainers.ehmry ];
+> -      platforms = platforms.unix;
+> -    };
+> +  meta = with stdenv.lib; {
+> +    description = "Serve 9P from Unix";
+> +    homepage = "http://plan9.bell-labs.com/magic/man2html/4/u9fs";
+> +    license = licenses.free;
+> +    maintainers = [ maintainers.ehmry ];
 
-This is the full hash, hg doesn't have a longer one.
+Is this preferred?
