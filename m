@@ -1,24 +1,15 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Refresh instance metadata on boot
-Date: Sun, 22 Nov 2020 02:13:40 +0000
-Message-ID: <104456.rc528269894@nixpkgs.nixlore.dev>
-In-Reply-To: <104456.rc528266939@nixpkgs.nixlore.dev>
-References: <104456@nixpkgs.nixlore.dev> <104456.rc528266939@nixpkgs.nixlore.dev>
+Subject: Re: Replace insync-portable 1.x with insync-headless 3.x
+Date: Sun, 22 Nov 2020 02:16:31 +0000
+Message-ID: <104515.c731671301@nixpkgs.nixlore.dev>
+In-Reply-To: <104515@nixpkgs.nixlore.dev>
+References: <104515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104456#discussion_r528269894
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104515#issuecomment-731671301
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
-> @@ -211,6 +211,11 @@
->        and <literal>slaptest</literal> is buggy with schemas directly in the config file.
->      </para>
->     </listitem>
-> +   <listitem>
-> +     <para>
-> +       AWS EC2 and OpenStack compute images now re-fetch instance meta data and user data on each boot. For example: stopping an EC2 instance, changing its user data, and restarting the instance will cause it to fetch and apply the new user data instead of the old.
-
-Done
+I'm not sure about the headless version, but I've got a working derivation for the GUI version of insync 3.0 that I need to push to nixpkgs.  Would that work for you?
