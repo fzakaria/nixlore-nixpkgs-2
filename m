@@ -1,15 +1,16 @@
-From: "georgewhewell" <georgewhewell@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.python-miio: fix build
-Date: Sat, 21 Nov 2020 23:02:02 +0000
-Message-ID: <99585.closed.1605999722@nixpkgs.nixlore.dev>
-In-Reply-To: <99585@nixpkgs.nixlore.dev>
-References: <99585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kube3d: increase discoverability
+Date: Mon, 23 Nov 2020 14:37:55 +0000
+Message-ID: <99563.c732202442@nixpkgs.nixlore.dev>
+In-Reply-To: <99563@nixpkgs.nixlore.dev>
+References: <99563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99585
-X-GitHub-Login: georgewhewell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99563#issuecomment-732202442
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I tested the executable and all looks good.
+/status needs_merger
