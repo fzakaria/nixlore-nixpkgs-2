@@ -1,33 +1,36 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.hcloud: 1.9.1 -> 1.10.0
-Date: Mon, 23 Nov 2020 18:02:14 +0000
-Message-ID: <104693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.hcloud: 1.9.1 -> 1.10.0
+Date: Mon, 23 Nov 2020 18:02:15 +0000
+Message-ID: <104693.patch.84150e5c4879@nixpkgs.nixlore.dev>
+In-Reply-To: <104693@nixpkgs.nixlore.dev>
+References: <104693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104693/commits/84150e5c4879945b13d6ce94b336f940ddb78a9d
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release [v1.10.0](https://github.com/hetznercloud/hcloud-python/releases/tag/v1.10.0).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104693
-base-commit: 31487784f9ae66e715b2df1e7727119890d05a39
+ pkgs/development/python-modules/hcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hcloud/default.nix b/pkgs/development/python-modules/hcloud/default.nix
+index 9a99fb0953a2..8f9d69a8941d 100644
+--- a/pkgs/development/python-modules/hcloud/default.nix
++++ b/pkgs/development/python-modules/hcloud/default.nix
+@@ -12,11 +12,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "hcloud";
+-  version = "1.9.1";
++  version = "1.10.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "069bf78a3c6cd642aae0b1a562b443d2670e6d73d507ce77cbf8a2c16974ca29";
++    sha256 = "11sdyays90lmkbdxhllc8ccx0xhrafb7dknqgjlrfpzq04v67vyy";
+   };
+ 
+   propagatedBuildInputs = [ future requests python-dateutil ];
