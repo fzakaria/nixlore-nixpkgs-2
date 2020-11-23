@@ -1,19 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: STAR WARS Battlefront II don't start from Steam
-Date: Mon, 23 Nov 2020 20:49:18 +0000
-Message-ID: <103547.c732418062@nixpkgs.nixlore.dev>
-In-Reply-To: <103547@nixpkgs.nixlore.dev>
-References: <103547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] fastd: 19 -> 21
+Date: Mon, 23 Nov 2020 21:14:46 +0000
+Message-ID: <103530.c732430158@nixpkgs.nixlore.dev>
+In-Reply-To: <103530@nixpkgs.nixlore.dev>
+References: <103530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103547#issuecomment-732418062
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103530#issuecomment-732430158
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bonkmaykrQ this specific game needs 5.13 to work at all! 5.13 don't work at all on NixOS. That might also solve this issue.
+Result of `nixpkgs-review pr 103530` [1](https://github.com/Mic92/nixpkgs-review)
 
->Proton GE (third-party fork of Proton) got a 5.21 update lately and it seems to run fine, have you tried it?
+  1 package built:
 
-you mean this specific game runs with it? how would i use it on NixOS?
+- fastd
