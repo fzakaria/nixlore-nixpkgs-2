@@ -1,36 +1,31 @@
-From: "Fuseteam" <Fuseteam@users.noreply.github.com>
+From: "timstott" <timstott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc8102: bootstrap with ghc8102BinaryMinimal on aarch32
-Date: Mon, 23 Nov 2020 18:11:08 +0000
-Message-ID: <104683.c732334670@nixpkgs.nixlore.dev>
-In-Reply-To: <104683@nixpkgs.nixlore.dev>
-References: <104683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers: update script with Go module support
+Date: Mon, 23 Nov 2020 18:11:19 +0000
+Message-ID: <104696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104683#issuecomment-732334670
-X-GitHub-Login: Fuseteam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104696
+X-GitHub-Login: timstott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi @maralorn the issue is that i cannot build any packages on armv7 i always run into this error:
-```
-error: Package ‘ghc-8.8.4’ in /nix/store/6qa9pjalsk76va40b5amagwii3gcxyqj-source/pkgs/development/compilers/ghc/8.8.4.nix:251 is not supported
-on ‘armv7l-linux’, refusing to evaluate.
+###### Motivation for this change
 
-a) To temporarily allow packages that are unsupported for this system, you can use an environment variable
-   for a single invocation of the nix tools.
+###### Things done
 
-     $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-b) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-(use '--show-trace' to show detailed location information)
-```
-it should be noted that ghc does provide armv binaries
-....huh weird why is it pulling ghc 8.8.4
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104696
+base-commit: 31487784f9ae66e715b2df1e7727119890d05a39
