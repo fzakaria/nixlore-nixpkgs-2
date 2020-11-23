@@ -1,60 +1,34 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Postfix module adds smtp to master.cf even if services.postfix.enableSmtp is set to false
-Date: Mon, 23 Nov 2020 22:55:33 +0000
-Message-ID: <104715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpv: 0.32.0 -> 0.33.0
+Date: Mon, 23 Nov 2020 22:56:42 +0000
+Message-ID: <104716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104715
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104716
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The postfix module keeps adding a smtp entry to master.cf even though I have set `services.postfix.enableSmtp = false`.
-I would like to overwrite the default smtp service in master.cf, but postfix uses the last entry in the file (which is always the default one).
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. enable postfix: `services.postfix.enable = true`
-2. disable smtp : `services.postfix.enableSmtp = false`
-3. check in `/etc/postfix/master.cf`
+###### Motivation for this change
 
-**Expected behavior**
-following line should be excluded from /etc/postfix/master.cf:
-```
-smtp                       inet  n        -       -       -        -        smtpd
-```
-**Additional context**
-Here's the resulting master.cf file with double entries:
-```
-[...]
-smtp                       inet  n        -       y       -        1        smtpd 
-  -o smtpd_sasl_auth_enable=no
-smtp                       inet  n        -       -       -        -        smtpd
-[...]
-```
-**Notify maintainers**
+https://github.com/mpv-player/mpv/releases/tag/v0.33.0
 
-@vkleen @qknight it looks like you wrote this part a while ago. Have you heard of this issue?
+###### Things done
 
-**Metadata**
-```
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.8.18, NixOS, 20.09.1870.14cf906f33c (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.7`
- - channels(ymarkus): `""`
- - channels(root): `"home-manager-20.09, nixos-20.09.1984.9da0758c1cd, nixos-hardware, nixos-unstable-21.03pre253060.a322b32e9d7, release-20.09.tar.gz-20.09"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixos modules affected by the problem
-module:
-  - services/mail/postfix.nix
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/104715
+GitHub: https://github.com/NixOS/nixpkgs/pull/104716
+base-commit: 9d4d20316eb6c202b2ba3724d447c5683505d18d
