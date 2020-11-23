@@ -1,18 +1,18 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] snallygaster: init at 0.0.9
-Date: Mon, 23 Nov 2020 11:27:18 +0000
-Message-ID: <104126.c732101514@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2020 11:27:21 +0000
+Message-ID: <104126.c732101535@nixpkgs.nixlore.dev>
 In-Reply-To: <104126@nixpkgs.nixlore.dev>
 References: <104126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104126#issuecomment-732101514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104126#issuecomment-732101535
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104126` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 104126` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
