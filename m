@@ -1,35 +1,54 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] toybox: Add option to enable shell support
-Date: Mon, 23 Nov 2020 15:23:45 +0000
-Message-ID: <104673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] toybox: Add option to enable shell support
+Date: Mon, 23 Nov 2020 15:23:46 +0000
+Message-ID: <104673.patch.6051055dfefc@nixpkgs.nixlore.dev>
+In-Reply-To: <104673@nixpkgs.nixlore.dev>
+References: <104673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104673/commits/6051055dfefc80141522714adbca2f880c29fad6
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`toybox` can provide a shell, which has to be enabled specifically via compile time config.
-This settings can be enabled via `override`, but `NixOS` uses `passthrugh.shell` to advertise that a package provides a shell, which has footguns when used with `override` and `overrideAttr`.
-Therefore it makes sense to expose an option to do this correctly.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104673
-base-commit: 0c07eab0e3e2ba54347449038877b28e8b8b7c01
+ pkgs/tools/misc/toybox/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/toybox/default.nix b/pkgs/tools/misc/toybox/default.nix
+index 23fdc2f7135c..a201c0c3315b 100644
+--- a/pkgs/tools/misc/toybox/default.nix
++++ b/pkgs/tools/misc/toybox/default.nix
+@@ -2,6 +2,7 @@
+   stdenv, lib, fetchFromGitHub, which,
+   enableStatic ? false,
+   enableMinimal ? false,
++  enableShell ? false,
+   extraConfig ? ""
+ }:
+ 
+@@ -36,7 +37,11 @@ stdenv.mkDerivation rec {
+           "defconfig"
+     }
+ 
+-    cat $extraConfigPath .config > .config-
++    ${lib.optionalString enableShell ''
++      echo "CONFIG_SH=y" >> .config-
++    ''}
++    cat $extraConfigPath .config >> .config-
++
+     mv .config- .config
+ 
+     make oldconfig
+@@ -55,6 +60,10 @@ stdenv.mkDerivation rec {
+ 
+   NIX_CFLAGS_COMPILE = "-Wno-error";
+ 
++  passthru = lib.mkIf enableShell ({
++    shellPath = "/bin/bash";
++  });
++
+   meta = with stdenv.lib; {
+     description = "Lightweight implementation of some Unix command line utilities";
+     homepage = "https://landley.net/toybox/";
