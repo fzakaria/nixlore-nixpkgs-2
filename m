@@ -1,20 +1,20 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {gmic,digikam}: upgrade opencv
-Date: Mon, 23 Nov 2020 15:33:56 +0000
-Message-ID: <104478.c732236186@nixpkgs.nixlore.dev>
-In-Reply-To: <104478@nixpkgs.nixlore.dev>
-References: <104478@nixpkgs.nixlore.dev>
+Subject: Re: spidermonkey_78 fails to build on staging
+Date: Mon, 23 Nov 2020 15:36:12 +0000
+Message-ID: <104483.c732237578@nixpkgs.nixlore.dev>
+In-Reply-To: <104483@nixpkgs.nixlore.dev>
+References: <104483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104478#issuecomment-732236186
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104483#issuecomment-732237578
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104478` [1](https://github.com/Mic92/nixpkgs-review)
+On 07:29 23.11.20, Frederik Rietdijk wrote:
+> reverted the revert in 6100bc29f72b85332014bb4362721eda379e0e03
+> spidermonkey_78 builds, cross-compiling numpy and cffi still works, and `python3.tests` also succeeds.
 
-  2 packages built:
-
-- digikam
-- gmic
+If cross-compilation still works what was the point of the actual patch?
+Wasn't that also just added for cross compilation support?
