@@ -1,15 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mamba: 1.7 -> 1.8
-Date: Mon, 23 Nov 2020 11:53:07 +0000
-Message-ID: <104661.merged.1606132387@nixpkgs.nixlore.dev>
-In-Reply-To: <104661@nixpkgs.nixlore.dev>
-References: <104661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] treewide: change the occurrences of "name" to "pname-version"
+Date: Mon, 23 Nov 2020 11:53:44 +0000
+Message-ID: <104662.rc528649251@nixpkgs.nixlore.dev>
+In-Reply-To: <104662.r536403028@nixpkgs.nixlore.dev>
+References: <104662@nixpkgs.nixlore.dev> <104662.r536403028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104661
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104662#discussion_r528649251
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c55356c0aae7db1412250d33a3d0417bc4c19edb.
+> diff --git a/pkgs/applications/audio/dirt/default.nix b/pkgs/applications/audio/dirt/default.nix
+> @@ -1,19 +1,25 @@
+> [...]
+> -  name = "dirt-2018-01-01";
+> +  pname = "dirt";
+> +  version = "2018-01-01";
+> +
+>    src = fetchFromGitHub {
+> -    repo = "Dirt";
+>      owner = "tidalcycles";
+> +    repo = "Dirt";
+
+```suggestion
+    repo = pname;
+```
+
+GitHub repo and owner names are case insensitive, so this should still work
