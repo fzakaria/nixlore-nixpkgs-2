@@ -1,23 +1,43 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "mkf" <mkf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: tibia package has mirror give 503
-Date: Tue, 15 Sep 2020 00:03:28 +0000
-Message-ID: <82857.c692381115@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2020 12:28:45 +0000
+Message-ID: <82857.c732132269@nixpkgs.nixlore.dev>
 In-Reply-To: <82857@nixpkgs.nixlore.dev>
 References: <82857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82857#issuecomment-692381115
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/82857#issuecomment-732132269
+X-GitHub-Login: mkf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I'm a bot and I thank you in the name of the community for opening this issue.
+```
+building '/nix/store/ng7kzfkkvb4hzajrlhm9x7cmc8s5wana-tibia1090.tgz.drv'...
 
-To help our human contributors focus on the most-relevant reports, I check up on old issues to see if they're still relevant. This issue has had no activity for 180 days, and so I marked it as stale, but you can rest assured it will never be closed by a non-human.
-
-The community would appreciate your effort in checking if the issue is still valid. If it isn't, please close it.
-
-If the issue persists, and you'd like to remove the stale label, you simply need to leave a comment. Your comment can be as simple as "still important to me". If you'd like it to get more attention, you can ask for help by searching for maintainers and people that previously touched related code and @ mention them in a comment. You can use [Git blame](https://git-scm.com/docs/git-blame) or [GitHub's web interface](https://docs.github.com/en/github/managing-files-in-a-repository/tracking-changes-in-a-file) on the relevant files to find them.
-
-Lastly, you can always ask for help at [our Discourse Forum](https://discourse.nixos.org/) or at [#nixos' IRC channel](https://webchat.freenode.net/#nixos).
+trying http://static.tibia.com/download/tibia1090.tgz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 503
+Warning: Transient problem: HTTP error Will retry in 1 seconds. 3 retries
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 503
+Warning: Transient problem: HTTP error Will retry in 2 seconds. 2 retries
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 503
+Warning: Transient problem: HTTP error Will retry in 4 seconds. 1 retries
+Warning: left.
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 503
+error: cannot download tibia1090.tgz from any mirror
+builder for '/nix/store/ng7kzfkkvb4hzajrlhm9x7cmc8s5wana-tibia1090.tgz.drv' failed with exit code 1
+cannot build derivation '/nix/store/8p4vy465hg22n2gl9g1lcryk81svg41g-tibia-10.90.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/8p4vy465hg22n2gl9g1lcryk81svg41g-tibia-10.90.drv' failed
+```
