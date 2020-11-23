@@ -1,21 +1,19 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.coapthon3: init at 1.0.1
-Date: Mon, 23 Nov 2020 10:29:38 +0000
-Message-ID: <104528.rc528603154@nixpkgs.nixlore.dev>
-In-Reply-To: <104528.rc528524400@nixpkgs.nixlore.dev>
-References: <104528@nixpkgs.nixlore.dev> <104528.rc528524400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meme: 2017-09-10 -> 2020-05-28
+Date: Mon, 23 Nov 2020 10:30:34 +0000
+Message-ID: <104398.c732071104@nixpkgs.nixlore.dev>
+In-Reply-To: <104398@nixpkgs.nixlore.dev>
+References: <104398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104528#discussion_r528603154
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104398#issuecomment-732071104
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/coapthon3/default.nix b/pkgs/development/python-modules/coapthon3/default.nix
-> @@ -0,0 +1,20 @@
-> +{ lib, pythonPackages }:
-> +
-> +pythonPackages.buildPythonPackage (with pythonPackages; rec {
+Result of `nixpkgs-review pr 104398` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done. I did the same with `fetchPypi` and `buildPythonPackages`. Also removed the `)`.
+  1 package built:
+
+- meme
