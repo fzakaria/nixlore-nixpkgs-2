@@ -1,25 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat: 0.16.0 -> 0.17.0
-Date: Mon, 23 Nov 2020 17:13:57 +0000
-Message-ID: <104688.c732300512@nixpkgs.nixlore.dev>
-In-Reply-To: <104688@nixpkgs.nixlore.dev>
-References: <104688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextpnr: fix build on Darwin
+Date: Mon, 23 Nov 2020 17:14:25 +0000
+Message-ID: <104682.c732300829@nixpkgs.nixlore.dev>
+In-Reply-To: <104682@nixpkgs.nixlore.dev>
+References: <104682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104688#issuecomment-732300512
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104682#issuecomment-732300829
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104688` [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- bat
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batwatch
-- bat-extras.prettybat
-- neuron-notes
+I wanted to change the branch name since it was no longer accurate but unfortunately that's not possible, so I made a new PR.
