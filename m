@@ -1,37 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtube-dl: 2020.11.21.1 -> 2020.11.24
-Date: Mon, 23 Nov 2020 22:03:13 +0000
-Message-ID: <104710.patch.5e2e5d0dafdc@nixpkgs.nixlore.dev>
-In-Reply-To: <104710@nixpkgs.nixlore.dev>
-References: <104710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bat: 0.16.0 -> 0.17.0
+Date: Mon, 23 Nov 2020 22:04:00 +0000
+Message-ID: <104688.merged.1606169040@nixpkgs.nixlore.dev>
+In-Reply-To: <104688@nixpkgs.nixlore.dev>
+References: <104688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104710/commits/5e2e5d0dafdc9179336a63b20ef64d4e42749139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104688
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ytdl-org/youtube-dl/releases/tag/2020.11.24
----
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index c56862e5f09f..739de18c5c9f 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -18,11 +18,11 @@ buildPythonPackage rec {
-   # The websites youtube-dl deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2020.11.21.1";
-+  version = "2020.11.24";
- 
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
--    sha256 = "0a9livib328z5j3kfndxys2193dvfs4hh38krx0idg0k26xp7cfl";
-+    sha256 = "0yjkzv47vspl3hgz0dpvyikjv0w9bk6l91s1iaa7qbdlsvig4w3x";
-   };
- 
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
+Merged into master as f7876c6bbffa47b2471c12c8889851aedf71155f.
