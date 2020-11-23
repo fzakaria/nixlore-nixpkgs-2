@@ -1,29 +1,17 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-fzf: init at unstable-2020-11-12
-Date: Mon, 23 Nov 2020 14:44:37 +0000
-Message-ID: <95275.rc528753080@nixpkgs.nixlore.dev>
-In-Reply-To: <95275.rc528624820@nixpkgs.nixlore.dev>
-References: <95275@nixpkgs.nixlore.dev> <95275.rc528624820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zope_i18n: remove due to prolonged breakage
+Date: Mon, 23 Nov 2020 16:32:00 +0000
+Message-ID: <95351.c732274567@nixpkgs.nixlore.dev>
+In-Reply-To: <95351@nixpkgs.nixlore.dev>
+References: <95351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95275#discussion_r528753080
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95351#issuecomment-732274567
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -377,6 +377,40 @@ in rec {
-> [...]
-> +        * Search commands and append to command prompt.
-> +        * Search key bindings and execute.
-> +        * User menu.
-> +        * Popup window support.
-> +      '';
-> +      license = stdenv.lib.licenses.mit;
-> +      platforms = stdenv.lib.platforms.unix;
-> +      maintainers = with stdenv.lib.maintainers; [ kyleondy ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Which you can find [here](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix) and should be updated in its own commit with the message `maintainers: add kyleondy`.
-
-You can find your `githubId` with `curl -s https://api.github.com/users/kyleondy | jq '.id'`
+https://discourse.nixos.org/t/misuse-of-commit-permissions/10071/43
