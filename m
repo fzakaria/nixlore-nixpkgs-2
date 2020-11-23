@@ -1,35 +1,32 @@
-From: "Fuseteam" <Fuseteam@users.noreply.github.com>
+From: "Merkhad Luigton" <fusekai@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghc8102: bootstrap with ghc8102BinaryMinimal on aarch32
-Date: Mon, 23 Nov 2020 16:38:51 +0000
-Message-ID: <104683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghc8102: bootstrap with ghc8102BinaryMinimal on aarch32
+Date: Mon, 23 Nov 2020 16:38:52 +0000
+Message-ID: <104683.patch.3ebd278b2eb6@nixpkgs.nixlore.dev>
+In-Reply-To: <104683@nixpkgs.nixlore.dev>
+References: <104683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104683/commits/3ebd278b2eb63c916d8569df0cd604faa34a0ee3
 X-GitHub-Login: Fuseteam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ghc refuses to evaluate on armhf even tho ghc does provide binaries for the arch
-hi @sorki as discussed i have now proposed the change
-
-###### Motivation for this change
-compilation on armv7 fails because ghc fails to evaluate
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104683
-base-commit: a0f0927013eff2ac41b7a306978e1421c7d5721d
+ pkgs/top-level/haskell-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index e613b931d631..2d25ea149a92 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -96,7 +96,7 @@ in {
+     };
+     ghc8102 = callPackage ../development/compilers/ghc/8.10.2.nix {
+       # aarch64 ghc865Binary gets SEGVs due to haskell#15449 or similar
+-      bootPkgs = if stdenv.isAarch64 then
++      bootPkgs = if stdenv.isAarch64 || stdenv.isAarch32 then
+           packages.ghc8102BinaryMinimal
+         else
+           packages.ghc865Binary;
