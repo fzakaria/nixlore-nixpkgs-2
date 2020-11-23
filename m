@@ -1,88 +1,27 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musl: 1.2.0 -> 1.2.1
-Date: Mon, 23 Nov 2020 16:19:41 +0000
-Message-ID: <104039.c732266847@nixpkgs.nixlore.dev>
-In-Reply-To: <104039@nixpkgs.nixlore.dev>
-References: <104039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] terraform-providers: build automated providers with Go module
+Date: Mon, 23 Nov 2020 17:15:37 +0000
+Message-ID: <103822.rc528867658@nixpkgs.nixlore.dev>
+In-Reply-To: <103822.patch.61ebe1f9f603@nixpkgs.nixlore.dev>
+References: <103822@nixpkgs.nixlore.dev> <103822.patch.61ebe1f9f603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104039#issuecomment-732266847
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103822#discussion_r528867658
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104039` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+> @@ -66,12 +67,13 @@
+> [...]
+>      "provider-source-address": "registry.terraform.io/hashicorp/aws",
+>      "repo": "terraform-provider-aws",
+> -    "rev": "v2.65.0",
+> -    "sha256": "005vs1qd6payicxldc9lr4w6kzr58xw9b930j52g1q7hlddl5mbb",
+> -    "version": "2.65.0"
+> +    "rev": "v3.15.0",
+> +    "sha256": "0rxpdxg5p478sipbhq2x347gs5wrlwz4ggy9z007cbp34yhb2wka",
+> +    "vendorSha256": "0vapfnd4c8jb15pdjnnb97vgsvfakjvl1czccbfy0znhdk2ynz02",
 
-  2 packages blacklisted:
-
-- tests.nixos-functions.nixos-test
-- tests.nixos-functions.nixosTest-test
-
-  5 packages failed to build:
-
-- fusionInventory
-- haskellPackages.hercules-ci-agent
-- hercules-ci-agent
-- nix-exec
-- python37Packages.nixpkgs
-
-  57 packages built:
-
-- bundix
-- busybox-sandbox-shell
-- cabal2nix
-- cachix
-- common-updater-scripts
-- crystal2nix
-- dep2nix
-- disnix
-- disnixos
-- go2nix
-- haskellPackages.cachix
-- haskellPackages.hocker
-- haskellPackages.nix-paths
-- haskellPackages.update-nix-fetchgit
-- hydra-unstable
-- lispPackages.quicklisp-to-nix
-- lispPackages.quicklisp-to-nix-system-info
-- musl
-- nix (nixStable)
-- nix-bundle
-- nix-direnv
-- nix-doc
-- nix-du
-- nix-index
-- nix-pin
-- nix-plugins
-- nix-prefetch
-- nix-prefetch-bzr
-- nix-prefetch-cvs
-- nix-prefetch-docker
-- nix-prefetch-git
-- nix-prefetch-hg
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-serve
-- nix-update
-- nix-update-source
-- nixFlakes (nixUnstable)
-- nixos-generators
-- nixos-shell
-- nixpkgs-review
-- nixui
-- pkgsMusl.stdenv
-- pkgsStatic.stdenv
-- python37Packages.nassl
-- python37Packages.nix-kernel
-- python37Packages.pythonix
-- python37Packages.sslyze
-- python38Packages.nassl
-- python38Packages.nix-kernel
-- python38Packages.nixpkgs
-- python38Packages.pythonix
-- sslyze (python38Packages.sslyze)
-- update-nix-fetchgit
-- vgo2nix
-- vscode-extensions.ms-python.python
-- vulnix
+How would one update this? Shouldn't the update-provider script be updated to take care of that?
