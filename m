@@ -1,17 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: http -> https
-Date: Mon, 23 Nov 2020 05:11:48 +0000
-Message-ID: <104507.c731929981@nixpkgs.nixlore.dev>
-In-Reply-To: <104507@nixpkgs.nixlore.dev>
-References: <104507@nixpkgs.nixlore.dev>
+Subject: Re: kcm-wacomtablet not working
+Date: Mon, 23 Nov 2020 05:31:32 +0000
+Message-ID: <104384.c731935475@nixpkgs.nixlore.dev>
+In-Reply-To: <104384@nixpkgs.nixlore.dev>
+References: <104384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104507#issuecomment-731929981
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104384#issuecomment-731935475
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fetchurl` ignores certificate errors. It relies on the supplied sha256 hash for validation.
-
-That being said, I still prefer https by default. Http links lying around are, at best, basically the same, and at worst, a footgun.
+not sure if this is related to #102253
