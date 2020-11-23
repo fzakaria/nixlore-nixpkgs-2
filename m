@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nico202" <nico202@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circleci-cli: 0.1.11458 -> 0.1.11508
-Date: Mon, 23 Nov 2020 12:48:51 +0000
-Message-ID: <104512.merged.1606135731@nixpkgs.nixlore.dev>
-In-Reply-To: <104512@nixpkgs.nixlore.dev>
-References: <104512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iannix: 2016-01-31 -> 0.9.20-b
+Date: Mon, 23 Nov 2020 12:49:25 +0000
+Message-ID: <104447.c732141877@nixpkgs.nixlore.dev>
+In-Reply-To: <104447@nixpkgs.nixlore.dev>
+References: <104447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104512
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104447#issuecomment-732141877
+X-GitHub-Login: nico202
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69ce64f1d5dae48e4570d96a02873dc051df7894.
+@freezeboy Would you mind maintaining this package? I'm running NixOS only on an headless server now
