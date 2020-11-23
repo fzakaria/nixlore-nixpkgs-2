@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wezterm: initial package
-Date: Mon, 23 Nov 2020 20:35:42 +0000
-Message-ID: <104704.rc528980096@nixpkgs.nixlore.dev>
-In-Reply-To: <104704.patch.9957c0e18aba@nixpkgs.nixlore.dev>
-References: <104704@nixpkgs.nixlore.dev> <104704.patch.9957c0e18aba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.kivy: init at 2.0.0
+Date: Mon, 23 Nov 2020 20:36:01 +0000
+Message-ID: <104694.rc528980228@nixpkgs.nixlore.dev>
+In-Reply-To: <104694.rc528975326@nixpkgs.nixlore.dev>
+References: <104694@nixpkgs.nixlore.dev> <104694.rc528975326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104704#discussion_r528980096
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104694#discussion_r528980228
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
-> @@ -0,0 +1,87 @@
+> diff --git a/pkgs/development/python-modules/kivy/default.nix b/pkgs/development/python-modules/kivy/default.nix
+> @@ -0,0 +1,60 @@
 > [...]
-> +    rev = "${version}";
-> +    fetchSubmodules = true;
-> +    sha256 = "13xf3685kir4p159hsxrqkj9p2lwgfp0n13h9zadslrd44l8b8j8";
-> +  };
-> +  cargoSha256 = "0ri79aiipy93dabiwp1jgsy1pgwrdr38n6wrp5j568m7cqbdrmwn";
+> +    cython
+> +  ];
 > +
-> +  nativeBuildInputs = [
-> +    pkgconfig
+> +  buildInputs = [
+> +    kivy-garden
+> +    requests
+> +    docutils
+> +    pygments
 
-```suggestion
-    pkg-config
-```
+Fixed as well. I left it like this because there was some previous discussion as to whether `pygments` are actually a runtime dependency for kivy. I think it is though.
