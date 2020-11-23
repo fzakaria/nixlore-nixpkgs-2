@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iannix: 2016-01-31 -> 0.9.20-b
-Date: Mon, 23 Nov 2020 10:15:53 +0000
-Message-ID: <104447.r536331128@nixpkgs.nixlore.dev>
-In-Reply-To: <104447@nixpkgs.nixlore.dev>
-References: <104447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dua: 2.10.3 -> 2.10.5
+Date: Mon, 23 Nov 2020 10:16:17 +0000
+Message-ID: <104521.r536331505@nixpkgs.nixlore.dev>
+In-Reply-To: <104521@nixpkgs.nixlore.dev>
+References: <104521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104447#pullrequestreview-536331128
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104521#pullrequestreview-536331505
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Can you rebase this branch on master to fix the eval error?
+LGTM
+
+Tested OK on `linux x64`
+
+Result of `nixpkgs-review pr 104521` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dua
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
