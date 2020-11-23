@@ -1,17 +1,27 @@
 From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.kivy: init at 2.0.0
-Date: Mon, 23 Nov 2020 20:38:42 +0000
-Message-ID: <104694.c732413193@nixpkgs.nixlore.dev>
-In-Reply-To: <104694@nixpkgs.nixlore.dev>
-References: <104694@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2020 20:49:33 +0000
+Message-ID: <104694.rc528987233@nixpkgs.nixlore.dev>
+In-Reply-To: <104694.patch.4d27c0ebf7ae@nixpkgs.nixlore.dev>
+References: <104694@nixpkgs.nixlore.dev> <104694.patch.4d27c0ebf7ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104694#issuecomment-732413193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104694#discussion_r528987233
 X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> you may have to do some heavy patching for kivy to work well with nix (as in, patch all the locations, and potentially have to regenerate that patch every package update) as normal dll calls will not work.
+> diff --git a/pkgs/development/python-modules/kivy/default.nix b/pkgs/development/python-modules/kivy/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    # NOTE: The degree to which gstreamer actually works is unclear
+> +    gst_all_1.gstreamer
+> +    gst_all_1.gst-plugins-base
+> +    gst_all_1.gst-plugins-good
+> +    gst_all_1.gst-plugins-bad
+> +  ];
+> +
+> +  KIVY_HOME = "/build";
 
-As far as I tested with a friend's project using this, it seems to work. It probably doesn't use all of Kivy's features though, so some stuff might be broken, but we can always open fixup PRs later on as we discover features that do not work.
+I think there's something like `KIVY_NO_CONFIG` which sounds less hacky.
