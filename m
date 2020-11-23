@@ -1,47 +1,33 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webkitgtk: 2.30.2 -> 2.30.3
-Date: Mon, 23 Nov 2020 18:00:40 +0000
-Message-ID: <104692.patch.48ba279287e5@nixpkgs.nixlore.dev>
-In-Reply-To: <104692@nixpkgs.nixlore.dev>
-References: <104692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.hcloud: 1.9.1 -> 1.10.0
+Date: Mon, 23 Nov 2020 18:02:14 +0000
+Message-ID: <104693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104692/commits/48ba279287e544f77fb908c80e169ff9ea6e4148
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104693
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes processing of malicousliy crafted web content which could lead to
-- CVE-2020-13584: arbitrary code execution due to a use after free issue
-- CVE-2020-9983: code execution due to an out-of-bounds write issue
+###### Motivation for this change
 
-Advisory at https://webkitgtk.org/security/WSA-2020-0008.html
+New release [v1.10.0](https://github.com/hetznercloud/hcloud-python/releases/tag/v1.10.0).
 
-Fixes: CVE-2090-13584, CVE-2020-9983
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 8d52e8703a94..a3412e1b0b72 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -59,7 +59,7 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "webkitgtk";
--  version = "2.30.2";
-+  version = "2.30.3";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "0ak8slddg7gpk6m096xzkiqw9bfsrrizvqr815bw44665fyf0ry4";
-+    sha256 = "0zsy3say94d9bhaan0l6mfr59z03a5x4kngyy8b2i20n77q19skd";
-   };
- 
-   patches = optionals stdenv.isLinux [
+GitHub: https://github.com/NixOS/nixpkgs/pull/104693
+base-commit: 31487784f9ae66e715b2df1e7727119890d05a39
