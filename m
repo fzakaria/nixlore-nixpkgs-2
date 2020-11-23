@@ -1,29 +1,23 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] terraform-providers: build automated providers with Go module
-Date: Mon, 23 Nov 2020 18:14:43 +0000
-Message-ID: <103822.rc528903747@nixpkgs.nixlore.dev>
-In-Reply-To: <103822.rc528867658@nixpkgs.nixlore.dev>
-References: <103822@nixpkgs.nixlore.dev> <103822.rc528867658@nixpkgs.nixlore.dev>
+Subject: Re: Ceph build broken in unstable
+Date: Mon, 23 Nov 2020 18:35:20 +0000
+Message-ID: <104047.c732348590@nixpkgs.nixlore.dev>
+In-Reply-To: <104047@nixpkgs.nixlore.dev>
+References: <104047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103822#discussion_r528903747
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104047#issuecomment-732348590
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-> @@ -66,12 +67,13 @@
-> [...]
->      "provider-source-address": "registry.terraform.io/hashicorp/aws",
->      "repo": "terraform-provider-aws",
-> -    "rev": "v2.65.0",
-> -    "sha256": "005vs1qd6payicxldc9lr4w6kzr58xw9b930j52g1q7hlddl5mbb",
-> -    "version": "2.65.0"
-> +    "rev": "v3.15.0",
-> +    "sha256": "0rxpdxg5p478sipbhq2x347gs5wrlwz4ggy9z007cbp34yhb2wka",
-> +    "vendorSha256": "0vapfnd4c8jb15pdjnnb97vgsvfakjvl1czccbfy0znhdk2ynz02",
+staging is fixed:
 
-Indeed, that is the intention, I have a PR that needs a little more work  https://github.com/NixOS/nixpkgs/pull/104696.
-
-The aim is to hook it up to `updateScript`
+```
+[10:35:01] jon@nixos ~/projects/nixpkgs (fix-jaraco-pkgs)
+$ nix-build -A ceph
+/nix/store/8r5a0i155mjzsdhk6wgzxhps40kvncqy-ceph-15.2.5
+[10:35:03] jon@nixos ~/projects/nixpkgs (fix-jaraco-pkgs)
+```
+should we close?
