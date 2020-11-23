@@ -1,15 +1,30 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kcm-wacomtablet not working
-Date: Mon, 23 Nov 2020 05:31:32 +0000
-Message-ID: <104384.c731935475@nixpkgs.nixlore.dev>
-In-Reply-To: <104384@nixpkgs.nixlore.dev>
-References: <104384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 0.3.15 -> 0.3.16
+Date: Mon, 23 Nov 2020 06:22:35 +0000
+Message-ID: <104553.rc528489393@nixpkgs.nixlore.dev>
+In-Reply-To: <104553.patch.aca97840da9a@nixpkgs.nixlore.dev>
+References: <104553@nixpkgs.nixlore.dev> <104553.patch.aca97840da9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104384#issuecomment-731935475
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104553#discussion_r528489393
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure if this is related to #102253
+> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
+> @@ -61,27 +57,26 @@ in {
+> [...]
+>  
+>      environment.systemPackages = [ pkgs.pipewire ]
+> -                                 ++ lib.optional cfg.jack.enable jack-libs
+> -                                 ++ lib.optional cfg.pulse.enable pulse-libs;
+> +                                 ++ lib.optional cfg.jack.enable jack-libs;
+>  
+> -    systemd.packages = [ pkgs.pipewire ];
+> +    systemd.packages = [ pkgs.pipewire ] ++ lib.optional cfg.pulse.enable [ pkgs.pipewire.pulse ];
+
+```suggestion
+    systemd.packages = [ pkgs.pipewire ] ++ lib.optional cfg.pulse.enable pkgs.pipewire.pulse;
+```
+the `++` operator expects a list item, not a list
