@@ -1,21 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: http -> https
-Date: Mon, 23 Nov 2020 14:58:17 +0000
-Message-ID: <104507.r536552175@nixpkgs.nixlore.dev>
-In-Reply-To: <104507@nixpkgs.nixlore.dev>
-References: <104507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.gevent: 20.5.2 -> 20.9.0
+Date: Mon, 23 Nov 2020 14:59:51 +0000
+Message-ID: <104338.c732215450@nixpkgs.nixlore.dev>
+In-Reply-To: <104338@nixpkgs.nixlore.dev>
+References: <104338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104507#pullrequestreview-536552175
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104338#issuecomment-732215450
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM
-
-Result of nixpkgs-review pr 104507 [1](https://github.com/Mic92/nixpkgs-review)
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+https://discourse.nixos.org/t/nixos-unstable-rebuild-segfault/10158/4
