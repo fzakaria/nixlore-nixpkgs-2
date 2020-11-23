@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "caugner" <caugner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reattach-to-user-namespace: 2.8 -> 2.9
-Date: Mon, 23 Nov 2020 11:49:41 +0000
-Message-ID: <104021.merged.1606132181@nixpkgs.nixlore.dev>
-In-Reply-To: <104021@nixpkgs.nixlore.dev>
-References: <104021@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-client 3.0.3 crashes
+Date: Mon, 23 Nov 2020 11:53:45 +0000
+Message-ID: <103680.c732115055@nixpkgs.nixlore.dev>
+In-Reply-To: <103680@nixpkgs.nixlore.dev>
+References: <103680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104021
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103680#issuecomment-732115055
+X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4b8b0adab0ee14611fe8d9b58d432825d4a5bdf.
+> I can try to do the actual backtrace if it may be beneficial.
+
+@cptMikky Yes, that would help a lot. I didn't manage to create a debug build of the package.
