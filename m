@@ -1,27 +1,15 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lc3tools: init at 0.12
-Date: Mon, 23 Nov 2020 20:08:13 +0000
-Message-ID: <104450.rc528966207@nixpkgs.nixlore.dev>
-In-Reply-To: <104450.rc528527784@nixpkgs.nixlore.dev>
-References: <104450@nixpkgs.nixlore.dev> <104450.rc528527784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb2: init at v2.0.2
+Date: Mon, 23 Nov 2020 20:20:59 +0000
+Message-ID: <104484.c732404258@nixpkgs.nixlore.dev>
+In-Reply-To: <104484@nixpkgs.nixlore.dev>
+References: <104484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104450#discussion_r528966207
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104484#issuecomment-732404258
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/lc3tools/default.nix b/pkgs/development/tools/lc3tools/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  # it doesn't take `--prefix`
-> +  prefixKey = "--installdir ";
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Toolchain and emulator for the LC-3 architecture";
-> +    license = licenses.gpl2;
-> +    maintainers = [ maintainers.anna328p ];
-
-Done.
+Thanks, will submit again. As I said further up, I need help understanding why this fails on ofborg, as it builds perfectly from scratch (no cached anything) in my local sandboxed nix, and the ofborg failure has zero information.
