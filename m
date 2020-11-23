@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add fcitx5
-Date: Mon, 23 Nov 2020 09:18:46 +0000
-Message-ID: <104658.r536282516@nixpkgs.nixlore.dev>
-In-Reply-To: <104658@nixpkgs.nixlore.dev>
-References: <104658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xteddy: fix src
+Date: Mon, 23 Nov 2020 09:24:18 +0000
+Message-ID: <104657.merged.1606123458@nixpkgs.nixlore.dev>
+In-Reply-To: <104657@nixpkgs.nixlore.dev>
+References: <104657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104658#pullrequestreview-536282516
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104657
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and you are missing the meta infos.
+Merged into master as 7a0a539f568f4f1df761726b424805ba6d32b44f.
