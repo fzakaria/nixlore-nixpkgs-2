@@ -1,23 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gitlab: 13.6.0 -> 13.6.1
-Date: Mon, 23 Nov 2020 17:48:34 +0000
-Message-ID: <104689.c732321379@nixpkgs.nixlore.dev>
-In-Reply-To: <104689@nixpkgs.nixlore.dev>
-References: <104689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freac: init 1.1.3
+Date: Mon, 23 Nov 2020 17:49:03 +0000
+Message-ID: <104690.rc528888704@nixpkgs.nixlore.dev>
+In-Reply-To: <104690.patch.1080893ca75a@nixpkgs.nixlore.dev>
+References: <104690@nixpkgs.nixlore.dev> <104690.patch.1080893ca75a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104689#issuecomment-732321379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104690#discussion_r528888704
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104689` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/audio/freac/default.nix b/pkgs/applications/audio/freac/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    "prefix=$(out)"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "The fre:ac audio converter project";
+> +    license = licenses.gpl2Plus;
+> +    homepage = "https://www.freac.org/";
+> +    maintainers = [ maintainers.shamilton ];
 
-  5 packages built:
-
-- gitaly
-- gitlab
-- gitlab-ee
-- gitlab-shell
-- gitlab-workhorse
+```suggestion
+    maintainers = with maintainers; [ shamilton ];
+```
