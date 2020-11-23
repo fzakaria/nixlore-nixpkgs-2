@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg: fix update generation
-Date: Mon, 23 Nov 2020 21:03:05 +0000
-Message-ID: <103710.c732424463@nixpkgs.nixlore.dev>
-In-Reply-To: <103710@nixpkgs.nixlore.dev>
-References: <103710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypoint: init at 0.1.5
+Date: Mon, 23 Nov 2020 21:07:05 +0000
+Message-ID: <103754.c732426313@nixpkgs.nixlore.dev>
+In-Reply-To: <103754@nixpkgs.nixlore.dev>
+References: <103754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103710#issuecomment-732424463
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103754#issuecomment-732426313
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-actually, i was able to build it the second time. not sure anymore
+Result of `nixpkgs-review pr 103754` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- waypoint
