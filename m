@@ -1,15 +1,19 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "bjpbakker" <bjpbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Melt is missing in `bin` directory of Shotcut
-Date: Mon, 23 Nov 2020 14:31:53 +0000
-Message-ID: <104666.c732198881@nixpkgs.nixlore.dev>
-In-Reply-To: <104666@nixpkgs.nixlore.dev>
-References: <104666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-wrapper: prevent duplicate path entries
+Date: Mon, 23 Nov 2020 14:43:42 +0000
+Message-ID: <104665.c732205828@nixpkgs.nixlore.dev>
+In-Reply-To: <104665@nixpkgs.nixlore.dev>
+References: <104665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104666#issuecomment-732198881
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104665#issuecomment-732205828
+X-GitHub-Login: bjpbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your report, you are right, export is broken. But `melt` was also not included in $out/bin in older versions, so I guess there is a path to mlt missing somewhere, so shotcut does not find melt. We have to find out where.
+> So will this have quadratic runtime in the length of `PATH` then?
+
+All this patch does is prevent duplicate entries on any of the path variables (`PATH`, `XDG_DATA_DIRS`, etc) used with the wrapper. It doesn't strictly limit the length of any of these paths, but at least in my testing getting rid of the duplicates fixes the length issues I've experienced (mainly with firejail).
+
+Also it's quite harmless to remove duplicate entries from the path.
