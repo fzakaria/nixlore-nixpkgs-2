@@ -1,17 +1,15 @@
-From: "baracoder" <baracoder@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11: 455.38 -> 455.45.01
-Date: Mon, 23 Nov 2020 12:17:34 +0000
-Message-ID: <104244.r536419353@nixpkgs.nixlore.dev>
-In-Reply-To: <104244@nixpkgs.nixlore.dev>
-References: <104244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poedit: 2.4.1 -> 2.4.2
+Date: Mon, 23 Nov 2020 12:20:48 +0000
+Message-ID: <104282.merged.1606134048@nixpkgs.nixlore.dev>
+In-Reply-To: <104282@nixpkgs.nixlore.dev>
+References: <104282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104244#pullrequestreview-536419353
-X-GitHub-Login: baracoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104282
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: baracoder <baracoder@users.noreply.github.com>
+Merged into master as bb2839f5fcf6bde147c440e2531bca13609d11bc.
