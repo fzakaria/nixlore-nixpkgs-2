@@ -1,19 +1,27 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heaptrack: migrate to Qt5.15
-Date: Mon, 23 Nov 2020 13:48:21 +0000
-Message-ID: <104442.c732172784@nixpkgs.nixlore.dev>
-In-Reply-To: <104442@nixpkgs.nixlore.dev>
-References: <104442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wsdd: init at 0.6.2
+Date: Mon, 23 Nov 2020 13:53:22 +0000
+Message-ID: <104520.rc528717880@nixpkgs.nixlore.dev>
+In-Reply-To: <104520.rc528701076@nixpkgs.nixlore.dev>
+References: <104520@nixpkgs.nixlore.dev> <104520.rc528701076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104442#issuecomment-732172784
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104520#discussion_r528717880
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104442` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/tests/samba.nix b/nixos/tests/samba.nix
+> @@ -5,34 +5,52 @@ import ./make-test-python.nix ({ pkgs, ... }:
+> [...]
+> +    client = { pkgs, ... }: {
+> +      services.samba-wsdd = {
+> +        enable = true;
+> +        interface = "eth1";
+> +        workgroup = "WORKGROUP";
+> +        hostname = "CLIENT-WSDD";
+> +        discovery = true;
+> +        extraOptions = [ "--verbose" "--no-host" ];
 
-  1 package built:
-
-- heaptrack
+If this drop line - the test freezing. Needed options `"--no-host"`
