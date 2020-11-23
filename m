@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] octant: 0.16.0 -> 0.16.2 -> 0.16.3
-Date: Mon, 23 Nov 2020 10:59:59 +0000
-Message-ID: <104371.c732087457@nixpkgs.nixlore.dev>
-In-Reply-To: <104371@nixpkgs.nixlore.dev>
-References: <104371@nixpkgs.nixlore.dev>
+Subject: Re: webcamoid: can't create virtual webcam
+Date: Mon, 23 Nov 2020 11:16:06 +0000
+Message-ID: <104296.c732096069@nixpkgs.nixlore.dev>
+In-Reply-To: <104296@nixpkgs.nixlore.dev>
+References: <104296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104371#issuecomment-732087457
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104296#issuecomment-732096069
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you rebase and force push the branch to give ofborg a nudge?
+Fixed with akvcam, currently, the config file is not cleanly generated but just written.
