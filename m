@@ -1,64 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/wireless: fix failure with no interfaces
-Date: Mon, 23 Nov 2020 23:49:13 +0000
-Message-ID: <104722.patch.8f177612b140@nixpkgs.nixlore.dev>
-In-Reply-To: <104722@nixpkgs.nixlore.dev>
-References: <104722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages: add elm-graphql and elm-review
+Date: Mon, 23 Nov 2020 23:52:04 +0000
+Message-ID: <104709.r536934920@nixpkgs.nixlore.dev>
+In-Reply-To: <104709@nixpkgs.nixlore.dev>
+References: <104709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104722/commits/8f177612b14063b644288a5a1058bf47f44b43a5
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104709#pullrequestreview-536934920
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This resolves issue #101963.
+please fix `elm-review`
 
-When the service is started and no interface is ready yet, wpa_supplicant
-is being exec'd with no `-i` flags, thus failing. Once the interfaces
-are ready, the udev rule would fire but wouldn't restart the unit because
-it wasn't currently running (see systemctl(1) try-restart).
+```
+$ nix build --no-link --keep-going --option build-use-sandbox relaxed -f /home/jon/.cache/nixpkgs-review/pr-104709/build.nix
+builder for '/nix/store/i332wx2jskb78m01g9k8lrj8ykd8fyrw-node_elm-review-2.3.3.drv' failed with exit code 1; last 10 log lines:
+  npm WARN optional SKIPPING OPTIONAL DEPENDENCY: xo@^0.33.0 (node_modules/xo):
+  npm WARN optional SKIPPING OPTIONAL DEPENDENCY: request to https://registry.npmjs.org/xo failed: cache mode is 'only-if-cached' but no cached response available.
 
-The solution is to exit (with a clear error message) but always restart
-wpa_supplicant when the interfaces are modified.
----
- nixos/modules/services/networking/wpa_supplicant.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+  up to date in 0.73s
 
-diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index 395139879036..3cfcb535ef5b 100644
---- a/nixos/modules/services/networking/wpa_supplicant.nix
-+++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -233,9 +233,10 @@ in {
-       path = [ pkgs.wpa_supplicant ];
- 
-       script = ''
--        if [ -f /etc/wpa_supplicant.conf -a "/etc/wpa_supplicant.conf" != "${configFile}" ]
--        then echo >&2 "<3>/etc/wpa_supplicant.conf present but ignored. Generated ${configFile} is used instead."
-+        if [ -f /etc/wpa_supplicant.conf -a "/etc/wpa_supplicant.conf" != "${configFile}" ]; then
-+          echo >&2 "<3>/etc/wpa_supplicant.conf present but ignored. Generated ${configFile} is used instead."
-         fi
-+
-         iface_args="-s -u -D${cfg.driver} -c ${configFile}"
-         ${if ifaces == [] then ''
-           for i in $(cd /sys/class/net && echo *); do
-@@ -248,6 +249,10 @@ in {
-               fi
-             fi
-           done
-+          if [ -z "$args" ]; then
-+            echo >&2 "<3>No wireless interfaces detected (yet)."
-+            exit 1
-+          fi
-         '' else ''
-           args="${concatMapStringsSep " -N " (i: "-i${i} $iface_args") ifaces}"
-         ''}
-@@ -261,7 +266,7 @@ in {
- 
-     # Restart wpa_supplicant when a wlan device appears or disappears.
-     services.udev.extraRules = ''
--      ACTION=="add|remove", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", RUN+="/run/current-system/systemd/bin/systemctl try-restart wpa_supplicant.service"
-+      ACTION=="add|remove", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", RUN+="/run/current-system/systemd/bin/systemctl restart wpa_supplicant.service"
-     '';
-   };
- 
+  19 packages are looking for funding
+    run `npm fund` for details
+
+  linking elmi-to-json
+  ln: failed to create symbolic link 'node_modules/elmi-to-json/bin/elmi-to-json': No such file or directory
+cannot build derivation '/nix/store/p71p98n0qf5qszjmdfp286i3s1rfswp1-env.drv': 1 dependencies couldn't be built
+[36 built (1 failed), 3 copied (294.7 MiB), 36.9 MiB DL]
+error: build of '/nix/store/p71p98n0qf5qszjmdfp286i3s1rfswp1-env.drv' failed
+https://github.com/NixOS/nixpkgs/pull/104709
+1 package failed to build:
+elmPackages.elm-review
+```
