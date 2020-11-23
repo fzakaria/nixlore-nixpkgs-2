@@ -1,33 +1,43 @@
-From: "dpaetzel" <dpaetzel@users.noreply.github.com>
+From: =?utf-8?q?David_P=C3=A4tzel?= <david.paetzel@informatik.uni-augsburg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.mesa: unstable-2019-12-09 -> 0.8.7
-Date: Mon, 23 Nov 2020 15:05:08 +0000
-Message-ID: <104672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.mesa: unstable-2019-12-09 -> 0.8.7
+Date: Mon, 23 Nov 2020 15:05:09 +0000
+Message-ID: <104672.patch.cfc3d44ccd60@nixpkgs.nixlore.dev>
+In-Reply-To: <104672@nixpkgs.nixlore.dev>
+References: <104672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104672/commits/cfc3d44ccd602fc3ab4d7d2b475f5378eda2abae
 X-GitHub-Login: dpaetzel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Using unstable (the version currently in nixpkgs) fixed some problems. By now, there exists a working stable (which fixes additional issues and, I think, stable releases are generally preferred(?)).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104672
-base-commit: b543ade35062a3455b24dfcf2b15ef9a3638306c
+ pkgs/development/python-modules/mesa/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mesa/default.nix b/pkgs/development/python-modules/mesa/default.nix
+index f8fc43808fb3..78c0f1656a3c 100644
+--- a/pkgs/development/python-modules/mesa/default.nix
++++ b/pkgs/development/python-modules/mesa/default.nix
+@@ -4,8 +4,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "mesa";
+-  # contains several fixes for networkx 2.4 bump
+-  version = "unstable-2019-12-09";
++  version = "0.8.7";
+ 
+   # According to their docs, this library is for Python 3+.
+   disabled = isPy27;
+@@ -13,8 +12,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "projectmesa";
+     repo = "mesa";
+-    rev = "86b343b42630e94d939029ff2cc609ff04ed40e9";
+-    sha256 = "1y41s1vd89vcsm4aia18ayfff4w2af98lwn5l9fcwp157li985vw";
++    rev = "v${version}";
++    sha256 = "0i1bpdqjrx4avgrzyqxpwxx86j11yhrq1j4kca854xahvhmwis19";
+   };
+ 
+   checkInputs = [ pytest ];
