@@ -1,52 +1,33 @@
-From: "danderson" <danderson@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: flakes: cannot reference a github branch with a '/' in the name
-Date: Mon, 23 Nov 2020 03:55:10 +0000
-Message-ID: <104649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ccache: 4.0 -> 4.1
+Date: Mon, 23 Nov 2020 04:23:08 +0000
+Message-ID: <104650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104649
-X-GitHub-Login: danderson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104650
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+Upgrade to the latest version & remove the upstream patches: https://github.com/ccache/ccache/releases/tag/v4.1
 
-I want to add `github.com/danderson/nixpkgs` as a flake input, using the branch `danderson/influxdb2-svc`. Nix refuses to, presumably because there are too many slashes in the URL portion:
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-error: --- BadURL -------------------------------------------------- nix
-URL 'github:danderson/nixpkgs/danderson/influxdb2-svc' is invalid
-```
-
-**To Reproduce**
-
-Add to a flake.nix:
-
-```
-inputs.borked.url = github:danderson/nixpkgs/danderson/influxdb2-svc
-```
-
-Run `nix flake update`, observe it rejects the new input URL.
-
-**Expected behavior**
-
-Git branch names with slashes are legal, I would expect to be able to point nix at one.
-
-**Notify maintainers**
-
-@edolstra is the only person I know related to flakes.
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.8.16, NixOS, 20.09.20201116.f41c0fc (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20201102_550e11f`
- - channels(root): `""`
- - channels(dave): `"nixos-unstable-21.03pre250878.a52e974cff8, nixpkgs-20.09.1693.d12178b1c4a"`
- - nixpkgs: `/home/dave/.nix-defexpr/channels/nixpkgs`
+@r-burns
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/104649
+GitHub: https://github.com/NixOS/nixpkgs/pull/104650
+base-commit: a9f8357e2e9a3a203243a2be924c374b700a77e0
