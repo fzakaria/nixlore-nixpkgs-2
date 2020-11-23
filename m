@@ -1,34 +1,33 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "jaredramirez" <jaredramirez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: graphviz: dot2gxl.1.gz symlink target is not consistent
-Date: Mon, 23 Nov 2020 21:45:51 +0000
-Message-ID: <104708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elmPackages: add elm-graphql and elm-review
+Date: Mon, 23 Nov 2020 21:46:32 +0000
+Message-ID: <104709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104708
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104709
+X-GitHub-Login: jaredramirez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-When building `graphviz` multiple times, `man/man1/dot2gxl.1.gz` may point to either `gv2gxl.1.gz` or `gxl2gv.1.gz`.
+###### Things done
 
-This is not a very important distinction, because `gv2gxl.1.gz` in turn symlinks to `gxl2gv.1.gz`. However, it would be nice to be consistent about that because it makes auditing a nixpkgs cache for unexpected data harder (see 'reproducible builds').
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-build <nixpkgs> -A graphviz --check`
-
-**Expected behavior**
-
-This should produce the same output as hydra every time, but doesn't.
-
-**Additional context**
-
-The non-gzipped manpages are replaced by symlinks in the `install-data-hook` target of `cmd/tools/Makefile`.
-
-I guess this could be some race condition between the process that runs the `install-data-hook` and the process that replaced the manpages with their gzipped counterparts. However, it is unclear to me how/where the latter happens.
+Pinging @jonringer since he reviewed my last PR related to Elm!
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/104708
+GitHub: https://github.com/NixOS/nixpkgs/pull/104709
+base-commit: 213cf1aaea732bc430851fd80403cf74f80c2707
