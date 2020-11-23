@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.postgis: 3.0.2 -> 3.0.3
-Date: Mon, 23 Nov 2020 12:14:57 +0000
-Message-ID: <104522.merged.1606133697@nixpkgs.nixlore.dev>
-In-Reply-To: <104522@nixpkgs.nixlore.dev>
-References: <104522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] svt-av1: init at 0.8.6 // ffmpeg-full: enable svt-av1
+Date: Mon, 23 Nov 2020 12:15:22 +0000
+Message-ID: <104195.r536416960@nixpkgs.nixlore.dev>
+In-Reply-To: <104195@nixpkgs.nixlore.dev>
+References: <104195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104522
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104195#pullrequestreview-536416960
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c6b2baf64aeb96c058deae451f001414f0bb7e7.
+I would prefer to wait until the next release before adding this. They might find more bugs and fix them.
