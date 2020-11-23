@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/rspamd: add sandbox
-Date: Sat, 21 Nov 2020 23:16:52 +0000
-Message-ID: <93293.c731651125@nixpkgs.nixlore.dev>
-In-Reply-To: <93293@nixpkgs.nixlore.dev>
-References: <93293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacevim: init at v1.5.0
+Date: Mon, 23 Nov 2020 07:03:54 +0000
+Message-ID: <93365.c731968740@nixpkgs.nixlore.dev>
+In-Reply-To: <93365@nixpkgs.nixlore.dev>
+References: <93365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93293#issuecomment-731651125
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93365#issuecomment-731968740
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the upstream seems unwilling to move forward, what needs to be resolved to merger this downstream?
+hope this PR doesn't die, I'm interested in SpaceVim.
