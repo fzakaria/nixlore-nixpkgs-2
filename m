@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] petsc: 3.14.0 -> 3.14.1
-Date: Mon, 23 Nov 2020 12:51:26 +0000
-Message-ID: <104305.c732142745@nixpkgs.nixlore.dev>
-In-Reply-To: <104305@nixpkgs.nixlore.dev>
-References: <104305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oil: 0.8.3 -> 0.8.4
+Date: Mon, 23 Nov 2020 12:53:31 +0000
+Message-ID: <104252.merged.1606136011@nixpkgs.nixlore.dev>
+In-Reply-To: <104252@nixpkgs.nixlore.dev>
+References: <104252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104305#issuecomment-732142745
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104252
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104305` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- petsc
+Merged into master as 84a92c3ac4a3472bebe075e18b563919f26f26df.
