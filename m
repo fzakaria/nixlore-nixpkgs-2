@@ -1,39 +1,21 @@
-From: "sevenfourk" <sevenfourk@protonmail.ch>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.aws: 2.65.0 -> 3.16.0
-Date: Mon, 23 Nov 2020 08:23:09 +0000
-Message-ID: <104656.patch.a7db7e653e40@nixpkgs.nixlore.dev>
-In-Reply-To: <104656@nixpkgs.nixlore.dev>
-References: <104656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add pgweb, a light and fast web-based PostgreSQL database browser
+Date: Mon, 23 Nov 2020 08:24:27 +0000
+Message-ID: <104597.rc528531352@nixpkgs.nixlore.dev>
+In-Reply-To: <104597.rc528424180@nixpkgs.nixlore.dev>
+References: <104597@nixpkgs.nixlore.dev> <104597.rc528424180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104656/commits/a7db7e653e4031347cf2a0727677bc25dfb2a11d
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104597#discussion_r528531352
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/tools/database/pgweb/default.nix b/pkgs/development/tools/database/pgweb/default.nix
+> @@ -0,0 +1,26 @@
+> +{ buildGoPackage, fetchFromGitHub, lib }:
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index a31df93c1efd..eb540e666d07 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -66,12 +66,12 @@
-     "version": "2.14.1"
-   },
-   "aws": {
--    "owner": "terraform-providers",
-+    "owner": "hashicorp",
-     "provider-source-address": "registry.terraform.io/hashicorp/aws",
-     "repo": "terraform-provider-aws",
--    "rev": "v2.65.0",
--    "sha256": "005vs1qd6payicxldc9lr4w6kzr58xw9b930j52g1q7hlddl5mbb",
--    "version": "2.65.0"
-+    "rev": "v3.16.0",
-+    "sha256": "0r8d3388gjailrwpj6l7n9ii5wjh31ljbxwyhdbai3bmpshvb0bl",
-+    "version": "3.16.0"
-   },
-   "azuread": {
-     "owner": "terraform-providers",
+lib is exposed as a top-level "package" so injection will work for it, maintainers, platforms and so on are nested fields, so they can't be injected by callPackage.
+
+So yes you inject lib, and then you use it to build the meta field (and potentially to call other functions)
