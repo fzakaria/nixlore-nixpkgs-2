@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] MIDIVisualizer: 5.1 -> 5.2
-Date: Mon, 23 Nov 2020 02:52:47 +0000
-Message-ID: <101006.merged.1606099967@nixpkgs.nixlore.dev>
-In-Reply-To: <101006@nixpkgs.nixlore.dev>
-References: <101006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Startx improvements
+Date: Mon, 23 Nov 2020 04:49:19 +0000
+Message-ID: <100774.c731924416@nixpkgs.nixlore.dev>
+In-Reply-To: <100774@nixpkgs.nixlore.dev>
+References: <100774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101006
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100774#issuecomment-731924416
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9f8357e2e9a3a203243a2be924c374b700a77e0.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
