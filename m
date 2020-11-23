@@ -1,55 +1,37 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2020.11.21.1 -> 2020.11.24
-Date: Mon, 23 Nov 2020 23:22:22 +0000
-Message-ID: <104710.c732483381@nixpkgs.nixlore.dev>
-In-Reply-To: <104710@nixpkgs.nixlore.dev>
-References: <104710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Wine update
+Date: Mon, 23 Nov 2020 23:26:43 +0000
+Message-ID: <104719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104710#issuecomment-732483381
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104719
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104710` [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  37 packages failed to build:
+Update wine to current 5.22.
+Includes commits from #103233
+Tested it on couple games -- have some regressions, but most stuff works.
 
-- bomi
-- catt
-- celluloid (gnome-mpv)
-- curseradio
-- jellyfin-mpv-shim
-- jftui
-- kodi-cli
-- lollypop
-- minitube
-- mkchromecast
-- mopidy-youtube
-- mpc-qt
-- mps-youtube
-- mpv (mpv-with-scripts)
-- mpvScripts.mpris
-- persepolis
-- plex-media-player
-- plex-mpv-shim
-- python27Packages.pafy
-- python27Packages.youtube-dl
-- python27Packages.youtube-dl-light
-- python37Packages.mpv
-- python37Packages.pafy
-- python37Packages.tubeup
-- python37Packages.youtube-dl
-- python37Packages.youtube-dl-light
-- python38Packages.mpv
-- python38Packages.pafy
-- python38Packages.tubeup
-- youtubeDL (youtube-dl)
-- youtube-dl-light (python38Packages.youtube-dl-light)
-- qimgv
-- somafm-cli
-- sublime-music
-- tartube
-- tuijam
-- ytcc
+/cc @pstn @dasJ (please review cert-path.patch with care)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104719
+base-commit: c9a919707814d483a19dc143070c709941ec544f
