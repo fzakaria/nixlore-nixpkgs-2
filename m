@@ -1,17 +1,40 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toybox: 0.8.3 -> 0.8.4
-Date: Mon, 23 Nov 2020 20:46:05 +0000
-Message-ID: <104037.c732416625@nixpkgs.nixlore.dev>
-In-Reply-To: <104037@nixpkgs.nixlore.dev>
-References: <104037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg: fix update generation
+Date: Mon, 23 Nov 2020 20:58:06 +0000
+Message-ID: <103710.c732422093@nixpkgs.nixlore.dev>
+In-Reply-To: <103710@nixpkgs.nixlore.dev>
+References: <103710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104037#issuecomment-732416625
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103710#issuecomment-732422093
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 sorry, I cannot debug Darwin issues, but looking at the toybox code, the errors in question have been present in the codebase for up to six years now.
-
-Maybe someone from @NixOS/darwin-maintainers can take a look at this?
+getting this failure:
+```
+builder for '/nix/store/qv6b521sdqv8xpv0mscb0k7vcy59ygds-xf86-video-openchrome-0.6.0.drv' failed with exit code 2; last 10 log lines:
+  compilation terminated.
+  make[4]: *** [Makefile:424: libchromeXvMC_la-viaLowLevel.lo] Error 1
+  make[4]: Leaving directory '/build/xf86-video-openchrome-0.6.0/src/xvmc'
+  make[3]: *** [Makefile:503: all-recursive] Error 1
+  make[3]: Leaving directory '/build/xf86-video-openchrome-0.6.0/src'
+  make[2]: *** [Makefile:368: all] Error 2
+  make[2]: Leaving directory '/build/xf86-video-openchrome-0.6.0/src'
+  make[1]: *** [Makefile:347: all-recursive] Error 1
+  make[1]: Leaving directory '/build/xf86-video-openchrome-0.6.0'
+  make: *** [Makefile:278: all] Error 2
+builder for '/nix/store/qq727k1dm56y91lqk14lf8p2v9990xa0-xflr5-6.47.drv' failed with exit code 2; last 10 log lines:
+        |                ^
+  ../xflr5-engine/objects/objects3d/vector3d.h:79:10: note: because 'Vector3d' has user-provided 'void Vector3d::operator=(const Vector3d&)'
+     79 |     void operator =(Vector3d const &T)
+        |          ^~~~~~~~
+  g++ -Wl,-O1 -Wl,-rpath,/nix/store/sbnzhrb8gkf29si255cmfm8knc6fga6k-qtbase-5.15.0/lib -o xflr5 objects/afoil.o objects/afoiltabledlg.o objects/foiltabledelegate.o objects/gridsettingsdlg.o objects/lecircledlg.o objects/splinectrlsdlg.o objects/glrenderwindow.o objects/view3dtestdlg.o objects/globals.o objects/main.o objects/mainframe.o objects/xflr5application.o objects/curve.o objects/graph.o objects/graph_globals.o objects/graphdlg.o objects/spline5.o objects/splinefoil.o objects/aerodatadlg.o objects/ctrltabledelegate.o objects/editpolardefdlg.o objects/lltanalysisdlg.o objects/panelanalysisdlg.o objects/stabpolardlg.o objects/wadvanceddlg.o objects/wpolardlg.o objects/bodygriddlg.o objects/bodyscaledlg.o objects/bodytabledelegate.o objects/bodytransdlg.o objects/editbodydlg.o objects/editobjectdelegate.o objects/editplanedlg.o objects/gl3dbodydlg.o objects/gl3dwingdlg.o objects/inertiadlg.o objects/planedlg.o objects/wingdelegate.o objects/wingscaledlg.o objects/wingseldlg.o objects/importobjectdlg.o objects/manageplanesdlg.o objects/planetabledelegate.o objects/xmlplanereader.o objects/xmlplanewriter.o objects/xmlwpolarreader.o objects/xmlwpolarwriter.o objects/miarex.o objects/objects3d.o objects/gl3dscales.o objects/gllightdlg.o objects/stabviewdlg.o objects/targetcurvedlg.o objects/w3dprefsdlg.o objects/aboutq5.o objects/colorbutton.o objects/editplrdlg.o objects/exponentialslider.o objects/lengthunitdlg.o objects/linebtn.o objects/linecbbox.o objects/linedelegate.o objects/linepickerdlg.o objects/moddlg.o objects/newnamedlg.o objects/objectpropsdlg.o objects/languagewt.o objects/preferencesdlg.o objects/saveoptions.o objects/settings.o objects/units.o objects/polarfilterdlg.o objects/popup.o objects/progressdlg.o objects/renamedlg.o objects/stlexportdialog.o objects/doubleedit.o objects/floateditdelegate.o objects/intedit.o objects/mintextedit.o objects/textclrbtn.o objects/updater.o objects/voidwidget.o objects/waitdlg.o objects/xflscriptexec.o objects/xflscriptreader.o objects/bodyframewt.o objects/bodylinewt.o objects/foildesignwt.o objects/arcball.o objects/gl3dbodyview.o objects/gl3dmiarexview.o objects/gl3dplaneview.o objects/gl3dtestview.o objects/gl3dview.o objects/gl3dwingview.o objects/graphtilewidget.o objects/graphwidget.o objects/inverseviewwidget.o objects/legendwidget.o objects/miarextilewidget.o objects/oppointwidget.o objects/section2dwidget.o objects/wingwidget.o objects/xdirecttilewidget.o objects/batchdlg.o objects/batchthreaddlg.o objects/foilpolardlg.o objects/relistdlg.o objects/xfoiladvanceddlg.o objects/xfoilanalysisdlg.o objects/xfoiltask.o objects/cadddlg.o objects/flapdlg.o objects/foilcoorddlg.o objects/foilgeomdlg.o objects/interpolatefoilsdlg.o objects/ledlg.o objects/nacafoildlg.o objects/tegapdlg.o objects/twodpaneldlg.o objects/managefoilsdlg.o objects/objects2d.o objects/xdirect.o objects/xdirectstyledlg.o objects/xmlpolarreader.o objects/xmlpolarwriter.o objects/foilselectiondlg.o objects/inverseoptionsdlg.o objects/pertdlg.o objects/xinverse.o objects/qrc_scripts.o objects/qrc_images.o objects/qrc_shaders.o objects/qrc_textures.o objects/moc_afoil.o objects/moc_afoiltabledlg.o objects/moc_foiltabledelegate.o objects/moc_gridsettingsdlg.o objects/moc_lecircledlg.o objects/moc_splinectrlsdlg.o objects/moc_glrenderwindow.o objects/moc_view3dtestdlg.o objects/moc_mainframe.o objects/moc_xflr5application.o objects/moc_graphdlg.o objects/moc_aerodatadlg.o objects/moc_ctrltabledelegate.o objects/moc_editpolardefdlg.o objects/moc_lltanalysisdlg.o objects/moc_panelanalysisdlg.o objects/moc_stabpolardlg.o objects/moc_wadvanceddlg.o objects/moc_wpolardlg.o objects/moc_bodygriddlg.o objects/moc_bodyscaledlg.o objects/moc_bodytabledelegate.o objects/moc_bodytransdlg.o objects/moc_editbodydlg.o objects/moc_editplanedlg.o objects/moc_gl3dbodydlg.o objects/moc_gl3dwingdlg.o objects/moc_inertiadlg.o objects/moc_planedlg.o objects/moc_wingdelegate.o objects/moc_wingscaledlg.o objects/moc_wingseldlg.o objects/moc_importobjectdlg.o objects/moc_manageplanesdlg.o objects/moc_planetabledelegate.o objects/moc_miarex.o objects/moc_gl3dscales.o objects/moc_gllightdlg.o objects/moc_stabviewdlg.o objects/moc_targetcurvedlg.o objects/moc_w3drefsdlg.o objects/moc_aboutq5.o objects/moc_editplrdlg.o objects/moc_lengthunitdlg.o objects/moc_linebtn.o objects/moc_linedelegate.o objects/moc_linepickerdlg.o objects/moc_moddlg.o objects/moc_newnamedlg.o objects/moc_objectpropsdlg.o objects/moc_languagewt.o objects/moc_preferencesdlg.o objects/moc_saveoptions.o objects/moc_settings.o objects/moc_units.o objects/moc_polarfilterdlg.o objects/moc_popup.o objects/moc_progressdlg.o objects/moc_renamedlg.o objects/moc_stlexportdialog.o objects/moc_floatrditdelegate.o objects/moc_textclrbtn.o objects/moc_updater.o objects/moc_voidwidget.o objects/moc_waitdlg.o objects/moc_bodyframewt.o objects/moc_bodylinewt.o objects/moc_gl3dtestview.o objects/moc_gl3dview.o objects/moc_graphtilewidget.o objects/moc_graphwidget.o objects/moc_inverseviewwidget.o objects/moc_legendwidget.o objects/moc_miarextilewidget.o objects/moc_oppointwidget.o objects/moc_section2dwidget.o objects/moc_wingwidget.o objects/moc_xdirecttilewidget.o objects/moc_batchdlg.o objects/moc_batchthreaddlg.o objects/moc_foilpolardlg.o objects/moc_relistdlg.o objects/moc_xfoiladvanceddlg.o objects/moc_xfoilanalysisdlg.o objects/moc_cadddlg.o objects/moc_flapdlg.o objects/moc_foilcoorddlg.o objects/moc_foilgeomdlg.o objects/moc_interpolatefoilsdlg.o objects/moc_ledlg.o objects/moc_nacafoildlg.o objects/moc_tegapdlg.o objects/moc_twodpaneldlg.o objects/moc_managefoilsdlg.o objects/moc_xdirect.o objects/moc_xdirectstyleDlg.o objects/moc_foilselectiondlg.o objects/moc_inverseoptionsdlg.o objects/moc_pertdlg.o objects/moc_xinverse.o   -L/nix/store/glkkam5pww4p86x4ksgqfibaazpypmpx-libGL-1.3.2/lib -L../xflr5-engine -lxflr5-engine -L../XFoil-lib -lXFoil /nix/store/sbnzhrb8gkf29si255cmfm8knc6fga6k-qtbase-5.15.0/lib/libQt5OpenGL.so /nix/store/sbnzhrb8gkf29si255cmfm8knc6fga6k-qtbase-5.15.0/lib/libQt5Widgets.so /nix/store/sbnzhrb8gkf29si255cmfm8knc6fga6k-qtbase-5.15.0/lib/libQt5Gui.so /nix/store/sbnzhrb8gkf29si255cmfm8knc6fga6k-qtbase-5.15.0/lib/libQt5Network.so /nix/store/sbnzhrb8gkf29si255cmfm8knc6fga6k-qtbase-5.15.0/lib/libQt5Xml.so /nix/store/sbnzhrb8gkf29si255cmfm8knc6fga6k-qtbase-5.15.0/lib/libQt5Core.so -L/nix/store/7dhs1zj6ll760r8nqf7kxni8p69lwnyp-libglvnd-1.3.2/lib -lGL -lpthread
+  /nix/store/cwx9j6ylwfibwdr3zn0y42ckyqfzfsrn-binutils-2.31.1/bin/ld: cannot find -lXFoil
+  collect2: error: ld returned 1 exit status
+  make[1]: *** [Makefile:896: xflr5] Error 1
+  make[1]: Leaving directory '/build/xflr5/xflr5-gui'
+  make: *** [Makefile:99: sub-xflr5-gui-make_first] Error 2
+```
+not sure what was failing to build on staging. But there was ~100 or so build failures (but I've also had issues with my high core count causing some builds to fail)
