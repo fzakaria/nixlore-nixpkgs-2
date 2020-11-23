@@ -1,51 +1,51 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] poetry2nix: cross override fixes
-Date: Mon, 23 Nov 2020 21:37:53 +0000
-Message-ID: <104707.patch.1bc9524e1b9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] poetry2nix: exclude build python from poetry dependencies
+Date: Mon, 23 Nov 2020 21:37:54 +0000
+Message-ID: <104707.patch.2240f37a107f@nixpkgs.nixlore.dev>
 In-Reply-To: <104707@nixpkgs.nixlore.dev>
 References: <104707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104707/commits/1bc9524e1b9dcda4c0bbc449f86456524e2b0259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104707/commits/2240f37a107fbb9e24c8508d604010027dc5d21d
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+While building PYTHONPATH includes pythonForBuild which can only be used
+during the build.  Just tracking propagated inputs here should be enough.
 ---
- .../development/tools/poetry2nix/poetry2nix/overrides.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/tools/poetry2nix/poetry2nix/overrides.nix    | 4 ++--
+ .../tools/poetry2nix/poetry2nix/pkgs/poetry/default.nix       | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides.nix b/pkgs/development/tools/poetry2nix/poetry2nix/overrides.nix
-index ca6c0c7cc49b..2b6721d8925b 100644
+index 2b6721d8925b..5ca76cf26819 100644
 --- a/pkgs/development/tools/poetry2nix/poetry2nix/overrides.nix
 +++ b/pkgs/development/tools/poetry2nix/poetry2nix/overrides.nix
-@@ -93,7 +93,7 @@ self: super:
-     (
-       super.cffi.overridePythonAttrs (
-         old: {
--          buildInputs = old.buildInputs ++ [ pkgs.libffi ];
-+          buildInputs = old.buildInputs or [] ++ [ pkgs.libffi ];
-         }
-       )
-     );
-@@ -120,6 +120,8 @@ self: super:
+@@ -604,8 +604,8 @@ self: super:
+     # "Vendor" dependencies (for build-system support)
+     postPatch = ''
+       echo "import sys" >> poetry/__init__.py
+-      for path in ''${PYTHONPATH//:/ }; do echo $path; done | uniq | while read path; do
+-        echo "sys.path.insert(0, \"$path\")" >> poetry/__init__.py
++      for path in $propagatedBuildInputs; do
++          echo "sys.path.insert(0, \"$path\")" >> poetry/__init__.py
+       done
+     '';
  
-   cryptography = super.cryptography.overridePythonAttrs (
-     old: {
-+      nativeBuildInputs = old.nativeBuildInputs or []
-+        ++ stdenv.lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) self.python.pythonForBuild.pkgs.cffi;
-       buildInputs = old.buildInputs ++ [ pkgs.openssl ];
-     }
-   );
-@@ -584,8 +586,8 @@ self: super:
-       withMysql = old.passthru.withMysql or false;
-     in
-     {
--      buildInputs = old.buildInputs ++ [ self.cython pkgs.sqlite ];
--      propagatedBuildInputs = old.propagatedBuildInputs
-+      buildInputs = old.buildInputs or [] ++ [ pkgs.sqlite ];
-+      propagatedBuildInputs = old.propagatedBuildInputs or []
-         ++ lib.optional withPostgres self.psycopg2
-         ++ lib.optional withMysql self.mysql-connector;
-     }
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/default.nix
+index f93eb119b20f..70470ba17222 100644
+--- a/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/default.nix
++++ b/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/default.nix
+@@ -15,8 +15,8 @@ poetry2nix.mkPoetryApplication {
+   # "Vendor" dependencies (for build-system support)
+   postPatch = ''
+     echo "import sys" >> poetry/__init__.py
+-    for path in ''${PYTHONPATH//:/ }; do echo $path; done | uniq | while read path; do
+-      echo "sys.path.insert(0, \"$path\")" >> poetry/__init__.py
++    for path in $propagatedBuildInputs; do
++        echo "sys.path.insert(0, \"$path\")" >> poetry/__init__.py
+     done
+   '';
+ 
