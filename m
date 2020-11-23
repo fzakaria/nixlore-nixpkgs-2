@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Use U-Boot for the Raspberry Pi 4-specific image
-Date: Mon, 23 Nov 2020 09:21:08 +0000
-Message-ID: <97883.c732034084@nixpkgs.nixlore.dev>
-In-Reply-To: <97883@nixpkgs.nixlore.dev>
-References: <97883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tor: improve type-checking and hardening
+Date: Mon, 23 Nov 2020 10:10:36 +0000
+Message-ID: <97740.c732060559@nixpkgs.nixlore.dev>
+In-Reply-To: <97740@nixpkgs.nixlore.dev>
+References: <97740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97883#issuecomment-732034084
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97740#issuecomment-732060559
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I rebased this PR locally on current master by dropping the raspberrypifw commit (master has a newer version) and fixing the conflict in all-packages.nix. SD image built fine & boots fine, installed system has been running fine afaict.
+Can you please fix the eval error?
