@@ -1,23 +1,19 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] terraform-providers: build automated providers with Go module
-Date: Mon, 23 Nov 2020 14:38:10 +0000
-Message-ID: <103822.rc528748565@nixpkgs.nixlore.dev>
-In-Reply-To: <103822.rc527280270@nixpkgs.nixlore.dev>
-References: <103822@nixpkgs.nixlore.dev> <103822.rc527280270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starboard-octant-plugin: init at 0.4.0
+Date: Mon, 23 Nov 2020 14:56:59 +0000
+Message-ID: <103745.c732213697@nixpkgs.nixlore.dev>
+In-Reply-To: <103745@nixpkgs.nixlore.dev>
+References: <103745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103822#discussion_r528748565
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103745#issuecomment-732213697
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-> @@ -7,7 +8,23 @@
->  let
->    list = lib.importJSON ./providers.json;
->  
-> -  toDrv = name: data:
-> +  buildWithGoModule = name: data:
+Result of `nixpkgs-review pr 103745` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@kalbasit would you be able to give this a once over. I've address all outstanding comments :bow:
+  1 package built:
+
+- starboard-octant-plugin
