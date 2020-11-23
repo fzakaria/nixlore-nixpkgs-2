@@ -2,14 +2,14 @@ From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] awscli2: 2.0.54 -> 2.0.61
 Date: Mon, 23 Nov 2020 14:25:21 +0000
-Message-ID: <102134.c732195079@nixpkgs.nixlore.dev>
+Message-ID: <102134.closed.1606141521@nixpkgs.nixlore.dev>
 In-Reply-To: <102134@nixpkgs.nixlore.dev>
 References: <102134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102134#issuecomment-732195079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102134
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #104453. Closing.
+Closed without merging.
