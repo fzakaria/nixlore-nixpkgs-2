@@ -1,31 +1,33 @@
-From: "Ilia Auerbach-Ziogas" <ilia.auerbach.ziogas@gmail.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dropbox: 83.4.152->111.3.447
-Date: Mon, 23 Nov 2020 05:16:40 +0000
-Message-ID: <104653.patch.74d0cdfd07bc@nixpkgs.nixlore.dev>
-In-Reply-To: <104653@nixpkgs.nixlore.dev>
-References: <104653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codeowners: Add RaghavSood to blockchains
+Date: Mon, 23 Nov 2020 05:21:56 +0000
+Message-ID: <104654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104653/commits/74d0cdfd07bc2eb51700a69eea86b58a9093d06a
-X-GitHub-Login: iliaaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104654
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/dropbox/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
-index b3655888e1d3..845d0f2779c2 100644
---- a/pkgs/applications/networking/dropbox/default.nix
-+++ b/pkgs/applications/networking/dropbox/default.nix
-@@ -7,7 +7,7 @@ assert lib.elem stdenv.hostPlatform.system platforms;
- # Dropbox client to bootstrap installation.
- # The client is self-updating, so the actual version may be newer.
- let
--  version = "83.4.152";
-+  version = "111.3.447";
- 
-   arch = {
-     x86_64-linux = "x86_64";
+Help ensure github tags me when there is a PR in the blockchain area
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104654
+base-commit: c476262dcd9109168c99f3de2e9e94504807c7c5
