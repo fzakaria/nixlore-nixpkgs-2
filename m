@@ -1,140 +1,225 @@
-From: "Pamplemousse" <xav.maso@gmail.com>
+From: "zseri" <zseri.devel@ytrizja.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] security-wordlists: Run `nixpkgs-fmt`
-Date: Mon, 23 Nov 2020 22:26:33 +0000
-Message-ID: <104712.patch.aae7e4d0fdf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] security-wordlists: Refactoring
+Date: Mon, 23 Nov 2020 22:26:34 +0000
+Message-ID: <104712.patch.0c0b84b48a64@nixpkgs.nixlore.dev>
 In-Reply-To: <104712@nixpkgs.nixlore.dev>
 References: <104712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712/commits/aae7e4d0fdf7b7fca3fbe08b5f7e90a9961e96d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712/commits/0c0b84b48a64c3b24f53410ac4e76326008a63c2
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Pamplemousse <xav.maso@gmail.com>
 ---
- pkgs/tools/security/wordlists/default.nix   | 29 +++++++++++----------
- pkgs/tools/security/wordlists/dirbuster.nix |  3 ++-
- pkgs/tools/security/wordlists/nmap.nix      | 13 ++++-----
- pkgs/tools/security/wordlists/rockyou.nix   | 15 ++++++-----
- 4 files changed, 32 insertions(+), 28 deletions(-)
+ pkgs/tools/security/wordlists/default.nix   | 98 +++++++++------------
+ pkgs/tools/security/wordlists/dirbuster.nix |  6 +-
+ pkgs/tools/security/wordlists/nmap.nix      |  4 +-
+ pkgs/tools/security/wordlists/rockyou.nix   |  4 +-
+ pkgs/tools/security/wordlists/seclists.nix  |  6 +-
+ pkgs/tools/security/wordlists/wfuzz.nix     |  1 -
+ 6 files changed, 50 insertions(+), 69 deletions(-)
+ delete mode 100644 pkgs/tools/security/wordlists/wfuzz.nix
 
 diff --git a/pkgs/tools/security/wordlists/default.nix b/pkgs/tools/security/wordlists/default.nix
-index 863e505d30f9..9561f6300f25 100644
+index 9561f6300f25..4a8a5f6605f5 100644
 --- a/pkgs/tools/security/wordlists/default.nix
 +++ b/pkgs/tools/security/wordlists/default.nix
-@@ -6,26 +6,26 @@
+@@ -1,69 +1,53 @@
+-{ lib
++{ callPackage
++, lib
+ , pkgs
+ , runtimeShell
+ , symlinkJoin
+ , tree
++, wfuzz
  }:
  
  let
--  _wordlistData =
--    [ { name = "dirbuster"; expressionPath = ./dirbuster.nix; }
--      { name = "nmap"; expressionPath = ./nmap.nix; needsPackage = true; }
--      { name = "rockyou"; expressionPath = ./rockyou.nix; }
--      { name = "seclists"; expressionPath = ./seclists.nix; }
--      { name = "wfuzz"; expressionPath = ./wfuzz.nix; needsPackage = true; }
--    ];
-+  _wordlistData = [
-+    { name = "dirbuster"; expressionPath = ./dirbuster.nix; }
-+    { name = "nmap"; expressionPath = ./nmap.nix; needsPackage = true; }
-+    { name = "rockyou"; expressionPath = ./rockyou.nix; }
-+    { name = "seclists"; expressionPath = ./seclists.nix; }
-+    { name = "wfuzz"; expressionPath = ./wfuzz.nix; needsPackage = true; }
-+  ];
- 
-   scopedWordlists = lib.makeScope pkgs.newScope (self: with self;
-     let _packageWithLinkCommandFrom = acc: datum:
-       # Some wordlists are based on an already existing `nixpkgs` package; Pass it as parameter of the expression.
--      let parameters = {}
-+      let parameters = { }
-         // lib.optionalAttrs ((builtins.elem "needsPackage" (builtins.attrNames datum)) && datum.needsPackage) { ${datum.name} = pkgs.${datum.name}; };
-       in
--        let p = callPackage datum.expressionPath parameters;
--        in acc // { ${datum.name} = p; };
--    in builtins.foldl' _packageWithLinkCommandFrom {} _wordlistData
-+      let p = callPackage datum.expressionPath parameters;
-+      in acc // { ${datum.name} = p; };
-+    in builtins.foldl' _packageWithLinkCommandFrom { } _wordlistData
-   );
+-  _wordlistData = [
+-    { name = "dirbuster"; expressionPath = ./dirbuster.nix; }
+-    { name = "nmap"; expressionPath = ./nmap.nix; needsPackage = true; }
+-    { name = "rockyou"; expressionPath = ./rockyou.nix; }
+-    { name = "seclists"; expressionPath = ./seclists.nix; }
+-    { name = "wfuzz"; expressionPath = ./wfuzz.nix; needsPackage = true; }
+-  ];
 -
--in let
-+in
-+let
-   packageConstructor = wordlistPackages:
-     symlinkJoin rec {
-       pname = "security-wordlists";
-@@ -62,7 +62,8 @@ in let
-         maintainers = with maintainers; [ pamplemousse ];
-       };
-     };
--in {
-+in
-+{
+-  scopedWordlists = lib.makeScope pkgs.newScope (self: with self;
+-    let _packageWithLinkCommandFrom = acc: datum:
+-      # Some wordlists are based on an already existing `nixpkgs` package; Pass it as parameter of the expression.
+-      let parameters = { }
+-        // lib.optionalAttrs ((builtins.elem "needsPackage" (builtins.attrNames datum)) && datum.needsPackage) { ${datum.name} = pkgs.${datum.name}; };
+-      in
+-      let p = callPackage datum.expressionPath parameters;
+-      in acc // { ${datum.name} = p; };
+-    in builtins.foldl' _packageWithLinkCommandFrom { } _wordlistData
++  scopedWordlists = lib.makeScope pkgs.newScope (_:
++    {
++      dirbuster = callPackage ./dirbuster.nix { };
++      nmap = callPackage ./nmap.nix { };
++      rockyou = callPackage ./rockyou.nix { };
++      seclists = callPackage ./seclists.nix { };
++      wfuzz = wfuzz.wordlists;
++    }
+   );
+ in
+-let
+-  packageConstructor = wordlistPackages:
+-    symlinkJoin rec {
+-      pname = "security-wordlists";
+-      version = "unstable-2020-11-23";
+-
+-      name = "${pname}-${version}";
+-
+-      paths = wordlistPackages;
+-
+-      dontUnpack = true;
+-
+-      propagatedBuildInputs = [ tree ];
+-
+-      postBuild = ''
+-        # Create a command to show the location of the links.
+-        mkdir -p $out/bin
+-        cat >> $out/bin/wordlists << __EOF__
+-          #!${runtimeShell}
+-          ${tree}/bin/tree $out/share
+-        __EOF__
+-        chmod +x $out/bin/wordlists
+-
+-        # Create a handy command for easy access to the wordlists.
+-        # e.g.: `cat "$(wordlists_path)/rockyou.txt"`, or `ls "$(wordlists_path)/dirbuster"`
+-        cat >> $out/bin/wordlists_path << __EOF__
+-          #!${runtimeShell}
+-          echo $out/share
+-        __EOF__
+-        chmod +x $out/bin/wordlists_path
+-      '';
+-
+-      meta = with lib; {
+-        description = "A collection of wordlists useful for security testing";
+-        maintainers = with maintainers; [ pamplemousse ];
+-      };
+-    };
+-in
+ {
    pkgs = scopedWordlists;
-   withLists = f: packageConstructor (f scopedWordlists);
+-  withLists = f: packageConstructor (f scopedWordlists);
++  withLists = f: symlinkJoin rec {
++    pname = "security-wordlists";
++    version = "unstable-2020-11-23";
++
++    name = "${pname}-${version}";
++    paths = f scopedWordlists;
++
++    postBuild = ''
++      # Create a command to show the location of the links.
++      mkdir -p $out/bin
++      cat >> $out/bin/wordlists << __EOF__
++      #!${runtimeShell}
++      ${tree}/bin/tree $out/share
++      __EOF__
++      chmod +x $out/bin/wordlists
++
++      # Create a handy command for easy access to the wordlists.
++      # e.g.: `cat "$(wordlists_path)/rockyou.txt"`, or `ls "$(wordlists_path)/dirbuster"`
++      cat >> $out/bin/wordlists_path << __EOF__
++      #!${runtimeShell}
++      echo $out/share
++      __EOF__
++      chmod +x $out/bin/wordlists_path
++    '';
++
++    meta = with lib; {
++      description = "A collection of wordlists useful for security testing";
++      maintainers = with maintainers; [ pamplemousse ];
++    };
++  };
  }
 diff --git a/pkgs/tools/security/wordlists/dirbuster.nix b/pkgs/tools/security/wordlists/dirbuster.nix
-index 0e7ee76a0a78..f1e8e3a01976 100644
+index f1e8e3a01976..aa801122300c 100644
 --- a/pkgs/tools/security/wordlists/dirbuster.nix
 +++ b/pkgs/tools/security/wordlists/dirbuster.nix
-@@ -5,7 +5,8 @@
+@@ -1,6 +1,4 @@
+-{ fetchzip
+-, lib
+-}:
++{ fetchzip, lib }:
+ 
  let
    version = "1.0-RC1";
- 
--in fetchzip rec {
-+in
-+fetchzip rec {
+@@ -10,7 +8,7 @@ fetchzip rec {
    name = "DirBuster-${version}";
  
    url = "mirror://sourceforge/dirbuster/DirBuster%20%28jar%20%2B%20lists%29/${version}/${name}.zip";
+-  sha256 = "sha256-nByEKfhJ5TsZjvL4dTcgrSw0kUUPPVQNJOywdlZwiTo=";
++  sha256 = "nByEKfhJ5TsZjvL4dTcgrSw0kUUPPVQNJOywdlZwiTo=";
+ 
+   postFetch = ''
+     mkdir -p $out/share/dirbuster
 diff --git a/pkgs/tools/security/wordlists/nmap.nix b/pkgs/tools/security/wordlists/nmap.nix
-index e551ccbf2f97..6fe14820988a 100644
+index 6fe14820988a..7ae2e34de689 100644
 --- a/pkgs/tools/security/wordlists/nmap.nix
 +++ b/pkgs/tools/security/wordlists/nmap.nix
-@@ -8,12 +8,13 @@ stdenv.mkDerivation {
+@@ -1,10 +1,10 @@
+ { fetchFromGitHub
+ , lib
+ , nmap
+-, stdenv
++, stdenvNoCC
+ }:
+ 
+-stdenv.mkDerivation {
++stdenvNoCC.mkDerivation {
    pname = "nmap";
    version = "unstable-2020-10-19";
  
--  src = fetchFromGitHub {
--    owner = "nmap";
--    repo = "nmap";
--    rev = "0b49f7f933577a1904f232bfc2d347553ed22860";
--    sha256 = "sha256-rA6cd9K2uX8EfByTJ2u2/48U4SqD9IGs+3CLlfgxHE0=";
--  } + "/nselib/data/passwords.lst";
-+  src = fetchFromGitHub
-+    {
-+      owner = "nmap";
-+      repo = "nmap";
-+      rev = "0b49f7f933577a1904f232bfc2d347553ed22860";
-+      sha256 = "sha256-rA6cd9K2uX8EfByTJ2u2/48U4SqD9IGs+3CLlfgxHE0=";
-+    } + "/nselib/data/passwords.lst";
- 
-   dontUnpack = true;
- 
 diff --git a/pkgs/tools/security/wordlists/rockyou.nix b/pkgs/tools/security/wordlists/rockyou.nix
-index 2c0098e3d75b..f4cd545fb228 100644
+index f4cd545fb228..ad485e363471 100644
 --- a/pkgs/tools/security/wordlists/rockyou.nix
 +++ b/pkgs/tools/security/wordlists/rockyou.nix
-@@ -7,13 +7,14 @@ stdenv.mkDerivation rec {
+@@ -1,9 +1,9 @@
+ { fetchFromGitLab
+ , lib
+-, stdenv
++, stdenvNoCC
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenvNoCC.mkDerivation rec {
    pname = "rockyou";
    version = "0.3-1kali3";
  
--  src = fetchFromGitLab {
--    group = "kalilinux";
--    owner = "packages";
--    repo = "wordlists";
--    rev = "debian/${version}";
--    sha256 = "sha256-viOd8iKLTiHrPF0azICp/F16JrPUfo4kbcGUPD2/cRs=";
--  } + "/rockyou.txt.gz";
-+  src = fetchFromGitLab
-+    {
-+      group = "kalilinux";
-+      owner = "packages";
-+      repo = "wordlists";
-+      rev = "debian/${version}";
-+      sha256 = "sha256-viOd8iKLTiHrPF0azICp/F16JrPUfo4kbcGUPD2/cRs=";
-+    } + "/rockyou.txt.gz";
+diff --git a/pkgs/tools/security/wordlists/seclists.nix b/pkgs/tools/security/wordlists/seclists.nix
+index ecad65c23995..7b637bfcc370 100644
+--- a/pkgs/tools/security/wordlists/seclists.nix
++++ b/pkgs/tools/security/wordlists/seclists.nix
+@@ -1,9 +1,9 @@
+ { fetchFromGitHub
+ , lib
+-, stdenv
++, stdenvNoCC
+ }:
  
-   unpackCmd = ''
-     mkdir src
+-stdenv.mkDerivation rec {
++stdenvNoCC.mkDerivation rec {
+   pname = "SecLists";
+   version = "unstable-2020-11-11";
+ 
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     owner = "danielmiessler";
+     repo = pname;
+     rev = "9f4d672e98a837fb1f3d59095df36b63af6987d1";
+-    sha256 = "sha256-EoLX4LmftkUZXbwGHLigbgC5bj23UL72k4li42YRzSs=";
++    sha256 = "EoLX4LmftkUZXbwGHLigbgC5bj23UL72k4li42YRzSs=";
+   };
+ 
+   installPhase = ''
+diff --git a/pkgs/tools/security/wordlists/wfuzz.nix b/pkgs/tools/security/wordlists/wfuzz.nix
+deleted file mode 100644
+index c57c9c8598da..000000000000
+--- a/pkgs/tools/security/wordlists/wfuzz.nix
++++ /dev/null
+@@ -1 +0,0 @@
+-{ wfuzz }: wfuzz.wordlists
