@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Provide libwpe for webkitgtk in Wayland
-Date: Mon, 23 Nov 2020 23:35:02 +0000
-Message-ID: <103728.rc529065239@nixpkgs.nixlore.dev>
-In-Reply-To: <103728.rc523163731@nixpkgs.nixlore.dev>
-References: <103728@nixpkgs.nixlore.dev> <103728.rc523163731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/factorio: add openFirewall option
+Date: Mon, 23 Nov 2020 23:35:13 +0000
+Message-ID: <103821.rc529065315@nixpkgs.nixlore.dev>
+In-Reply-To: <103821.patch.736d5e4be3be@nixpkgs.nixlore.dev>
+References: <103821@nixpkgs.nixlore.dev> <103821.patch.736d5e4be3be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103728#discussion_r529065239
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103821#discussion_r529065315
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libwpe/default.nix b/pkgs/development/libraries/libwpe/default.nix
-> @@ -0,0 +1,23 @@
+> diff --git a/nixos/modules/services/games/factorio.nix b/nixos/modules/services/games/factorio.nix
+> @@ -49,8 +49,13 @@ in
 > [...]
-> +  src = fetchurl {
-> +    url = "https://wpewebkit.org/releases/${pname}-${version}.tar.xz";
-> +    sha256 = "0h6kh8wy2b370y705pl2vp6vp18dkdsgdxh0243ji2v51kxbg157";
-> +  };
-> +
-> +  buildInputs = [ libxkbcommon libGL libX11 ];
-> +
-> +  nativeBuildInputs = [ pkgconfig meson ninja ];
+>            The port to which the service should bind.
+> -
+> -          This option will also open up the UDP port in the firewall configuration.
+> +        '';
+> +      };
+> +      openFirewall = mkOption {
+> +        type = types.bool;
+> +        default = true;
 
-Please switch to pkg-config. Normally we first list native and then buildInputs.
+Actually I'd even advocate for defaulting to false here. Imho the only module that should open ports opt-out is openssh. Maybe you could add a second commit defaulting to false, so we can backport only the first commit?
