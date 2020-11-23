@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mplayer: allow enabling v4l2 driver for e.g webcams
-Date: Mon, 23 Nov 2020 00:20:56 +0000
-Message-ID: <99210.c731872782@nixpkgs.nixlore.dev>
-In-Reply-To: <99210@nixpkgs.nixlore.dev>
-References: <99210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio3: jack dependency fixed
+Date: Mon, 23 Nov 2020 08:05:41 +0000
+Message-ID: <99193.merged.1606118741@nixpkgs.nixlore.dev>
+In-Reply-To: <99193@nixpkgs.nixlore.dev>
+References: <99193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99210#issuecomment-731872782
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99193
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/381
+Merged into master as deb0943ec6ee910c7a6d375f19467db7fb04b674.
