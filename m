@@ -1,15 +1,15 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: wezterm
-Date: Sun, 22 Nov 2020 01:09:42 +0000
-Message-ID: <90696.c731660973@nixpkgs.nixlore.dev>
-In-Reply-To: <90696@nixpkgs.nixlore.dev>
-References: <90696@nixpkgs.nixlore.dev>
+Subject: Re: nixos/pam: assemble via the module system
+Date: Mon, 23 Nov 2020 19:35:18 +0000
+Message-ID: <90640.c732380654@nixpkgs.nixlore.dev>
+In-Reply-To: <90640@nixpkgs.nixlore.dev>
+References: <90640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90696#issuecomment-731660973
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90640#issuecomment-732380654
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm in the process of packaging wezterm and have succeeded to build and run it from a nix-shell environment. However, packaging it is proving difficult due to issues with the dependency vendoring that `rustPlatform.buildRustPackage` entails. I reproduced this using `cargo vendor` alone and created a ticket upstream so we can get this resolved: https://github.com/wez/wezterm/issues/337
+@rissson I'd be interested in helping here - let me know if you run out of time to work on this or would like help with any part of it.
