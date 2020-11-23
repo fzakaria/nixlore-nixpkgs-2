@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [staging] python3Packages.jaraco*: fix namespace issues, fix ceph
-Date: Mon, 23 Nov 2020 14:44:56 +0000
-Message-ID: <104405.c732206605@nixpkgs.nixlore.dev>
-In-Reply-To: <104405@nixpkgs.nixlore.dev>
-References: <104405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blktrace: adding patch for CVE-2018-10689 from upstream.
+Date: Mon, 23 Nov 2020 14:49:12 +0000
+Message-ID: <104454.c732209091@nixpkgs.nixlore.dev>
+In-Reply-To: <104454@nixpkgs.nixlore.dev>
+References: <104454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104405#issuecomment-732206605
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104454#issuecomment-732209091
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-removed pytest-testmon revert, as this was added in #103958 . Rebased on latest staging. going to re-verify that ceph still builds, then merge
+Result of `nixpkgs-review pr 104454` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- blktrace
