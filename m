@@ -1,15 +1,15 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xteddy: fix src
-Date: Mon, 23 Nov 2020 09:24:18 +0000
-Message-ID: <104657.merged.1606123458@nixpkgs.nixlore.dev>
-In-Reply-To: <104657@nixpkgs.nixlore.dev>
-References: <104657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dropbox: 83.4.152->111.3.447
+Date: Mon, 23 Nov 2020 09:29:39 +0000
+Message-ID: <104653.c732038352@nixpkgs.nixlore.dev>
+In-Reply-To: <104653@nixpkgs.nixlore.dev>
+References: <104653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104653#issuecomment-732038352
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a0a539f568f4f1df761726b424805ba6d32b44f.
+@iliaaz https://www.dropbox.com/download?plat=lnx.x86_64 redirects to https://clientupdates.dropboxstatic.com/dbx-releng/client/dropbox-lnx.x86_64-110.4.458.tar.gz - are you sure that 111.3.447 is not some kind of beta release? how did you arrive at this version?
