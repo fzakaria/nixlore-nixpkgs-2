@@ -1,17 +1,16 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chroma: 0.8.1 -> 0.8.2
-Date: Mon, 23 Nov 2020 15:29:05 +0000
-Message-ID: <104494.r536582522@nixpkgs.nixlore.dev>
-In-Reply-To: <104494@nixpkgs.nixlore.dev>
-References: <104494@nixpkgs.nixlore.dev>
+Subject: Re: spidermonkey_78 fails to build on staging
+Date: Mon, 23 Nov 2020 15:29:26 +0000
+Message-ID: <104483.c732233582@nixpkgs.nixlore.dev>
+In-Reply-To: <104483@nixpkgs.nixlore.dev>
+References: <104483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104494#pullrequestreview-536582522
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104483#issuecomment-732233582
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: markus1189 <markus1189@users.noreply.github.com>
+reverted the revert and modified it in 6100bc29f72b85332014bb4362721eda379e0e03
+spidermonkey_78 builds, cross-compiling numpy and cffi still works, and `python3.tests` also succeeds.
