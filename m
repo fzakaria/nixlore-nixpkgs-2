@@ -1,30 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pykdl: fix build with latest SIP
-Date: Mon, 23 Nov 2020 07:57:04 +0000
-Message-ID: <104647.rc528518918@nixpkgs.nixlore.dev>
-In-Reply-To: <104647.patch.053c8d85f0a8@nixpkgs.nixlore.dev>
-References: <104647@nixpkgs.nixlore.dev> <104647.patch.053c8d85f0a8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.class-registry: Add typing as propagatedBuildInput when python2
+Date: Mon, 23 Nov 2020 07:59:10 +0000
+Message-ID: <104630.rc528519695@nixpkgs.nixlore.dev>
+In-Reply-To: <104630.patch.d3ed9f7aa7fd@nixpkgs.nixlore.dev>
+References: <104630@nixpkgs.nixlore.dev> <104630.patch.d3ed9f7aa7fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104647#discussion_r528518918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104630#discussion_r528519695
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pykdl/default.nix b/pkgs/development/python-modules/pykdl/default.nix
-> @@ -1,9 +1,19 @@
-> [...]
-> +{ lib, stdenv, toPythonModule, fetchpatch, cmake, orocos-kdl, python, sip }:
+> diff --git a/pkgs/development/python-modules/class-registry/default.nix b/pkgs/development/python-modules/class-registry/default.nix
+> @@ -15,7 +17,7 @@ buildPythonPackage rec {
+>      sha256 = "0zjf9nczl1ifzj07bgs6mwxsfd5xck9l0lchv2j0fv2n481xp2v7";
+>    };
 >  
->  toPythonModule (stdenv.mkDerivation {
->    pname = "pykdl";
->    inherit (orocos-kdl) version src;
->  
-> +  patches = [
-> +    # Fix build with SIP 4.19.23+
+> -  propagatedBuildInputs = [ six ];
+> +  propagatedBuildInputs = [ six ] ++ lib.optional (!isPy3k) typing;
 
 ```suggestion
-    # Fix build with SIP 4.19.23+. Can be removed with version 1.4.1.
+  propagatedBuildInputs = [ six ] ++ lib.optional (isPy27) typing;
 ```
-Not strictly required but I always think it is nice to have.
+
+Small nitpick: Also the arguments would need an update.
