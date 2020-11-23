@@ -1,34 +1,35 @@
-From: "Andreas" <hamburger1984@gmail.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Clarified the meaning of FILE
-Date: Mon, 23 Nov 2020 16:41:58 +0000
-Message-ID: <104684.patch.2c569589d24f@nixpkgs.nixlore.dev>
-In-Reply-To: <104684@nixpkgs.nixlore.dev>
-References: <104684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09, staging] glibc: fix CVE-2020-6096
+Date: Mon, 23 Nov 2020 16:42:51 +0000
+Message-ID: <104685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104684/commits/2c569589d24f461db6f418b2bc7bc77736457c7b
-X-GitHub-Login: hamburger1984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104685
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/fetch-kde-qt.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/maintainers/scripts/fetch-kde-qt.sh b/maintainers/scripts/fetch-kde-qt.sh
-index 19f925e7cf9c..5d16a7fd9839 100755
---- a/maintainers/scripts/fetch-kde-qt.sh
-+++ b/maintainers/scripts/fetch-kde-qt.sh
-@@ -5,9 +5,9 @@ set -efuo pipefail
- 
- print_usage() {
-     echo "Usage: $0 [PATH|FILE]"
--    echo "This file expects a file 'fetch.sh' containing"
-+    echo "This file expects a 'fetch.sh' containing"
-     echo "   WGET_ARGS=(<base url>)"
--    echo "in PATH or as a sibling of FILE. If fetches all *.tar.xz.(sig|mirrorlist|sha256) files"
-+    echo "in PATH or passed as FILE. If fetches all *.tar.xz.(sig|mirrorlist|sha256) files"
-     echo "from <base url> and constructs a 'srcs.nix' file from them."
-     echo ""
-     echo "Sample invocation: $0 pkgs/development/libraries/kde-frameworks/"
+Addresses: #93992 - CVE-2020-6092
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I do not own an arm7 system to test the build on - but my local x86_64 system continues to be happy.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104685
+base-commit: 3423d0f31ad0a15a8233c7bf5d47681a40dca136
