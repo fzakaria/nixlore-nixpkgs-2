@@ -1,31 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09, staging] glibc: fix CVE-2020-6096
-Date: Mon, 23 Nov 2020 16:52:38 +0000
-Message-ID: <104685.r536664700@nixpkgs.nixlore.dev>
-In-Reply-To: <104685@nixpkgs.nixlore.dev>
-References: <104685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextpnr: fix build on Darwin
+Date: Mon, 23 Nov 2020 16:53:26 +0000
+Message-ID: <104682.c732287572@nixpkgs.nixlore.dev>
+In-Reply-To: <104682@nixpkgs.nixlore.dev>
+References: <104682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104685#pullrequestreview-536664700
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104682#issuecomment-732287572
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The commit message needs some work, I'm sorry if I was not clear enough on what to put in.
-
-I think something like this is more helpful:
-
-```
-glibc: fix CVE-2020-6096
-
-Fixes a signed comparison vulnerability in the ARMv7 memcpy and memmove functions.
-
-https://sourceware.org/bugzilla/show_bug.cgi?id=25620
-
-Fixes: CVE-2020-6096
-```
-
-Attributes like `Fixes`, `Reviewed-by`, `Tested-by` et al. are usually put at the end of the commit message.
+Sorry about that, it's been a few weeks since I last checked, that it's actually broken on Darwin.
+I will update the title and commit description to be more accurate.
