@@ -1,17 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add bitbox02
-Date: Mon, 23 Nov 2020 12:19:17 +0000
-Message-ID: <89119.r536420543@nixpkgs.nixlore.dev>
-In-Reply-To: <89119@nixpkgs.nixlore.dev>
-References: <89119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inter: 3.11 -> 3.13
+Date: Mon, 23 Nov 2020 19:54:19 +0000
+Message-ID: <89133.closed.1606161259@nixpkgs.nixlore.dev>
+In-Reply-To: <89133@nixpkgs.nixlore.dev>
+References: <89133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89119#pullrequestreview-536420543
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89133
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-@reardencode Can you please rebase the PR, there are conflicts. While you are at it, please check whether some of the packages cannot be updated to even more recent versions. Finally, please prefix your commit messages with `python3Packages.`  so it reads `python3Packages.base58` instead of `base58`. Thanks!
+Closed without merging.
