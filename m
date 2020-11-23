@@ -1,34 +1,82 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] freac: init 1.1.3
-Date: Mon, 23 Nov 2020 17:38:49 +0000
-Message-ID: <104690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] smooth: init at 0.9.6
+Date: Mon, 23 Nov 2020 17:38:50 +0000
+Message-ID: <104690.patch.832faf8b7d14@nixpkgs.nixlore.dev>
+In-Reply-To: <104690@nixpkgs.nixlore.dev>
+References: <104690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104690/commits/832faf8b7d144fdc51c69ad1efc38805aeadcb3f
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes: https://github.com/NixOS/nixpkgs/issues/104671
-
-###### Things done
-Packaged fre:ac at 1.1.3, and deps.
-*I don't know if this is my configuration but running freac (which I've never used) had some weird rendering issues*
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104690
-base-commit: 44c56067920f64314fa49889321b852175ee13a1
+ pkgs/development/libraries/smooth/default.nix | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/libraries/smooth/default.nix
+
+diff --git a/pkgs/development/libraries/smooth/default.nix b/pkgs/development/libraries/smooth/default.nix
+new file mode 100644
+index 000000000000..f86862382112
+--- /dev/null
++++ b/pkgs/development/libraries/smooth/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, pkg-config
++
++, gtk3
++, curl
++, libxml2
++}:
++
++stdenv.mkDerivation rec {
++  pname = "smooth";
++  version = "0.9.6";
++
++  src = fetchFromGitHub {
++    owner = "enzo1982";
++    repo = "smooth";
++    rev = "v${version}";
++    sha256 = "05j5gk6kz2089x8bcq2l0kjspfiiymxn69jcxl4dh9lw96blbadr";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  makeFlags = [
++    "prefix=$(out)"
++  ];
++
++  buildInputs = [
++    gtk3
++    curl
++    libxml2
++  ];
++
++  meta = with lib; {
++    description = "The smooth Class Library";
++    license = licenses.artistic2;
++    homepage = "http://www.smooth-project.org/";
++    maintainers = with maintainers; [ shamilton ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c38af6eced2d..dbf76d875c29 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23006,6 +23006,8 @@ in
+ 
+   smallwm = callPackage ../applications/window-managers/smallwm { };
+ 
++  smooth = callPackage ../development/libraries/smooth { };
++
+   smos = callPackage ../applications/misc/smos { };
+ 
+   spectrwm = callPackage ../applications/window-managers/spectrwm { };
