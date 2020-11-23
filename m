@@ -1,19 +1,17 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer: 2020.1017.0 -> 2020.1121.0
-Date: Mon, 23 Nov 2020 14:20:24 +0000
-Message-ID: <104669.c732192001@nixpkgs.nixlore.dev>
-In-Reply-To: <104669@nixpkgs.nixlore.dev>
-References: <104669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OpenSSH HPN: Update sha256 checksum of the distribution file
+Date: Mon, 23 Nov 2020 14:26:16 +0000
+Message-ID: <104568.c732195585@nixpkgs.nixlore.dev>
+In-Reply-To: <104568@nixpkgs.nixlore.dev>
+References: <104568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104669#issuecomment-732192001
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104568#issuecomment-732195585
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104669` [1](https://github.com/Mic92/nixpkgs-review)
+Can you please fix the commit message to match [CONTRIBUTING.MD](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md)?
 
-  1 package built:
-
-- osu-lazer
+Also, might I ask if and why you use this instead of regular openssh?
