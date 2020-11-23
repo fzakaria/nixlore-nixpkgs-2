@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: 0.29.0 -> 0.38.0
-Date: Mon, 23 Nov 2020 16:07:16 +0000
-Message-ID: <104639.merged.1606147636@nixpkgs.nixlore.dev>
-In-Reply-To: <104639@nixpkgs.nixlore.dev>
-References: <104639@nixpkgs.nixlore.dev>
+Subject: Re: Melt is missing in `bin` directory of Shotcut
+Date: Mon, 23 Nov 2020 16:09:22 +0000
+Message-ID: <104666.c732260469@nixpkgs.nixlore.dev>
+In-Reply-To: <104666@nixpkgs.nixlore.dev>
+References: <104666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104639
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104666#issuecomment-732260469
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4915c0b674001478bb6057a5308c4712c3e6cdf4.
+I have to apologize for not testing the export after updating to shotcut-20.10.31
