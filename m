@@ -1,17 +1,19 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Startx improvements
-Date: Mon, 23 Nov 2020 04:49:19 +0000
-Message-ID: <100774.c731924416@nixpkgs.nixlore.dev>
-In-Reply-To: <100774@nixpkgs.nixlore.dev>
-References: <100774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] imgbrd-grabber: init at 7.3.2
+Date: Mon, 23 Nov 2020 16:12:01 +0000
+Message-ID: <101048.c732262154@nixpkgs.nixlore.dev>
+In-Reply-To: <101048@nixpkgs.nixlore.dev>
+References: <101048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100774#issuecomment-731924416
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101048#issuecomment-732262154
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Result of `nixpkgs-review pr 101048` [1](https://github.com/Mic92/nixpkgs-review)
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
+  1 package built:
+
+- imgbrd-grabber
