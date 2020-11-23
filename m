@@ -1,23 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ceph build broken in unstable
-Date: Mon, 23 Nov 2020 18:35:20 +0000
-Message-ID: <104047.c732348590@nixpkgs.nixlore.dev>
-In-Reply-To: <104047@nixpkgs.nixlore.dev>
-References: <104047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nice-dcv-client: init at 2020.2.1737-1
+Date: Mon, 23 Nov 2020 18:57:06 +0000
+Message-ID: <103939.rc528927331@nixpkgs.nixlore.dev>
+In-Reply-To: <103939.patch.7e8e71f73e37@nixpkgs.nixlore.dev>
+References: <103939@nixpkgs.nixlore.dev> <103939.patch.7e8e71f73e37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104047#issuecomment-732348590
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103939#discussion_r528927331
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-staging is fixed:
+> diff --git a/pkgs/applications/networking/remote/nice-dcv-client/default.nix b/pkgs/applications/networking/remote/nice-dcv-client/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "NICE DCV is a high-performance remote display protocol";
+> +    homepage = "https://aws.amazon.com/hpc/dcv/";
+> +    license = licenses.unfree;
+> +    platforms = stdenv.lib.platforms.linux;
+> +    maintainers = [ maintainers.rmcgibbo ];
 
+```suggestion
+  meta = with stdenv.lib; {
+    description = "NICE DCV is a high-performance remote display protocol";
+    homepage = "https://aws.amazon.com/hpc/dcv/";
+    license = licenses.unfree;
+    platforms = platforms.linux;
+    maintainers = with maintainers; [ rmcgibbo ];
 ```
-[10:35:01] jon@nixos ~/projects/nixpkgs (fix-jaraco-pkgs)
-$ nix-build -A ceph
-/nix/store/8r5a0i155mjzsdhk6wgzxhps40kvncqy-ceph-15.2.5
-[10:35:03] jon@nixos ~/projects/nixpkgs (fix-jaraco-pkgs)
-```
-should we close?
