@@ -1,10 +1,12 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release.nix: remove aarch64 as blocker, fixes #104550
-Date: Mon, 23 Nov 2020 16:19:43 +0000
-Message-ID: <104679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release.nix: remove aarch64 as blocker
+Date: Mon, 23 Nov 2020 16:19:44 +0000
+Message-ID: <104679.patch.654a1fa824d3@nixpkgs.nixlore.dev>
+In-Reply-To: <104679@nixpkgs.nixlore.dev>
+References: <104679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104679/commits/654a1fa824d3cff5146374b222f4c8862d1bb747
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,27 +19,20 @@ blocks the advancing of nixpkgs-unstable.
 At the time of writing, even though Hydra has hardly been occupied on
 other branches, the aarch64 part of nixpkgs:trunk is hardly progressing;
 only 3300 jobs have finished and still 28000 are queued.
-
-Closes https://github.com/NixOS/nixpkgs/issues/104550.
-
-https://hydra.nixos.org/job/nixpkgs/trunk/unstable#tabs-constituents
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104679
-base-commit: 0940abc5e8133c977963daca9e996facbcb380e4
+ pkgs/top-level/release.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index cacc77fea30d..071f95e36647 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -11,7 +11,7 @@
+ { nixpkgs ? { outPath = (import ../../lib).cleanSource ../..; revCount = 1234; shortRev = "abcdef"; revision = "0000000000000000000000000000000000000000"; }
+ , officialRelease ? false
+   # The platforms for which we build Nixpkgs.
+-, supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" ]
++, supportedSystems ? [ "x86_64-linux" "x86_64-darwin" ]
+ , limitedSupportedSystems ? [ "i686-linux" ]
+   # Strip most of attributes when evaluating to spare memory usage
+ , scrubJobs ? true
