@@ -1,17 +1,17 @@
-From: "caugner" <caugner@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client 3.0.3 crashes
-Date: Mon, 23 Nov 2020 11:53:45 +0000
-Message-ID: <103680.c732115055@nixpkgs.nixlore.dev>
-In-Reply-To: <103680@nixpkgs.nixlore.dev>
-References: <103680@nixpkgs.nixlore.dev>
+Subject: Re: nix-generate-from-perl failed for AnyEvent::AIO
+Date: Mon, 23 Nov 2020 11:57:34 +0000
+Message-ID: <103603.c732116905@nixpkgs.nixlore.dev>
+In-Reply-To: <103603@nixpkgs.nixlore.dev>
+References: <103603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103680#issuecomment-732115055
-X-GitHub-Login: caugner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103603#issuecomment-732116905
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can try to do the actual backtrace if it may be beneficial.
+@Vonfry I've packaged `AnyEvent::AIO` here: https://github.com/NixOS/nixpkgs/pull/104663
 
-@cptMikky Yes, that would help a lot. I didn't manage to create a debug build of the package.
+Closing this issue since it's an upstream + CPAN::Meta problem
