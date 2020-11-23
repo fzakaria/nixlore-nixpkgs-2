@@ -1,15 +1,26 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "CoelacanthusHex" <CoelacanthusHex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfdump: 1.6.21 -> 1.6.22
-Date: Mon, 23 Nov 2020 12:30:40 +0000
-Message-ID: <104560.merged.1606134640@nixpkgs.nixlore.dev>
-In-Reply-To: <104560@nixpkgs.nixlore.dev>
-References: <104560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add fcitx5
+Date: Mon, 23 Nov 2020 12:34:31 +0000
+Message-ID: <104658.rc528671486@nixpkgs.nixlore.dev>
+In-Reply-To: <104658.patch.ea1e46a232cc@nixpkgs.nixlore.dev>
+References: <104658@nixpkgs.nixlore.dev> <104658.patch.ea1e46a232cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104560
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104658#discussion_r528671486
+X-GitHub-Login: CoelacanthusHex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 894ea3fb8eac25aa3952819b8e900acdb0f825dd.
+> diff --git a/pkgs/development/libraries/libime/default.nix b/pkgs/development/libraries/libime/default.nix
+> @@ -0,0 +1,35 @@
+> +{ stdenv
+> +, fetchFromGitHub
+> +, cmake
+> +, extra-cmake-modules
+> +, boost
+> +, python3
+> +, fcitx5
+> +}:
+
+as in Fedora, it maybe need eigen3, zlib, liblzma, bzip2 or some of them (package in Fedora)
