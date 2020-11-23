@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: 0.9.5 -> 0.9.6
-Date: Mon, 23 Nov 2020 10:26:58 +0000
-Message-ID: <104393.merged.1606127218@nixpkgs.nixlore.dev>
-In-Reply-To: <104393@nixpkgs.nixlore.dev>
-References: <104393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.coapthon3: init at 1.0.1
+Date: Mon, 23 Nov 2020 10:29:38 +0000
+Message-ID: <104528.rc528603154@nixpkgs.nixlore.dev>
+In-Reply-To: <104528.rc528524400@nixpkgs.nixlore.dev>
+References: <104528@nixpkgs.nixlore.dev> <104528.rc528524400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104393
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104528#discussion_r528603154
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 186c1e760b5498962872b303d60856a17fc1b0b1.
+> diff --git a/pkgs/development/python-modules/coapthon3/default.nix b/pkgs/development/python-modules/coapthon3/default.nix
+> @@ -0,0 +1,20 @@
+> +{ lib, pythonPackages }:
+> +
+> +pythonPackages.buildPythonPackage (with pythonPackages; rec {
+
+Done. I did the same with `fetchPypi` and `buildPythonPackages`. Also removed the `)`.
