@@ -1,20 +1,22 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.cpupower-gui: init at 1.0.0
-Date: Sun, 22 Nov 2020 23:01:54 +0000
-Message-ID: <100120.c731862079@nixpkgs.nixlore.dev>
-In-Reply-To: <100120@nixpkgs.nixlore.dev>
-References: <100120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: add openjdk15
+Date: Mon, 23 Nov 2020 11:19:38 +0000
+Message-ID: <100403.c732097739@nixpkgs.nixlore.dev>
+In-Reply-To: <100403@nixpkgs.nixlore.dev>
+References: <100403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100120#issuecomment-731862079
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100403#issuecomment-732097739
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace would it make sense to backport `libhandy` following the same naming scheme used in `nixpkgs/master`?
-Making `libhandy` version 1 and `libhandy_0` the current one.
-Seems like all of the work of identifying which packages still need version 0.x and which are already 1.x compatible has already been done in `master`, some of your authorship :)
+Quick test:
 
-In nixos-20.03 `libhandy` also depended on `glade` which wasn't available so I didn't pursue this. In nixos-20.09 `glade` is available. Backporting the latest https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/libhandy/default.nix works.
-I'm happy to do this pull request while fixing also the reference for related/depending packages.
+- AWT Hello World: OK
+- Swing Hello World: OK
+- JFX Hello World: OK
+- JFX MediaPlayer: Failed
+
+Sample code: https://github.com/taku0/JavaSample/tree/4086d84efd8041d09f0075a9f7c6fe936553c130
