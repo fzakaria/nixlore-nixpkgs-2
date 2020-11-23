@@ -1,21 +1,27 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wafHook: use python3
-Date: Mon, 23 Nov 2020 20:34:42 +0000
-Message-ID: <104701.c732411188@nixpkgs.nixlore.dev>
-In-Reply-To: <104701@nixpkgs.nixlore.dev>
-References: <104701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.kivy: init at 2.0.0
+Date: Mon, 23 Nov 2020 20:35:06 +0000
+Message-ID: <104694.rc528979802@nixpkgs.nixlore.dev>
+In-Reply-To: <104694.rc528973391@nixpkgs.nixlore.dev>
+References: <104694@nixpkgs.nixlore.dev> <104694.rc528973391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104701#issuecomment-732411188
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104694#discussion_r528979802
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is it meant to achieve
+> diff --git a/pkgs/development/python-modules/kivy-garden/default.nix b/pkgs/development/python-modules/kivy-garden/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0wkcpr2zc1q5jb0bi7v2dgc0vs5h1y7j42mviyh764j2i0kz8mn2";
+> +  };
+> +
+> +  propagatedBuildInputs = [ requests ];
+> +
 
-My short-term goal was to remove python2 from the `talloc` derivation, in order to go in the direction of removing all references to python2 from the closure of the nixos_minimal derivation, which is a (admittedly somewhat arbitrary) milestone we're working towards for https://r13y.com/
-
-Currently one of the ways it still depends on python2 is via the use of `wafHook` while building `talloc`.
-
-Now of course I could just override the wafHook specifically for `talloc`, but it seemed more healthy to make python3 the norm rather than the exception.
+Yup, there are indeed no tests. I added a `pythonImportsCheck`.
