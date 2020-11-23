@@ -1,33 +1,49 @@
-From: "vkleen" <vkleen@users.noreply.github.com>
+From: "Viktor Kleen" <viktor@kleen.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos.postfix: make postfix.enableSmtp work again
-Date: Mon, 23 Nov 2020 23:47:37 +0000
-Message-ID: <104721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/postfix: make postfix.enableSmtp work again
+Date: Mon, 23 Nov 2020 23:47:38 +0000
+Message-ID: <104721.patch.6216c843ed79@nixpkgs.nixlore.dev>
+In-Reply-To: <104721@nixpkgs.nixlore.dev>
+References: <104721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104721/commits/6216c843ed79b5bc09a5f2cf522a0cfe7a21091b
 X-GitHub-Login: vkleen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This should fix issue #104715. This has been running on my mailserver for a year at least without issues.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This fixes issue #104715.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104721
-base-commit: c9a919707814d483a19dc143070c709941ec544f
+ nixos/modules/services/mail/postfix.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
+index fd4d16cdc37b..319b3b638444 100644
+--- a/nixos/modules/services/mail/postfix.nix
++++ b/nixos/modules/services/mail/postfix.nix
+@@ -834,12 +834,6 @@ in
+       };
+ 
+       services.postfix.masterConfig = {
+-        smtp_inet = {
+-          name = "smtp";
+-          type = "inet";
+-          private = false;
+-          command = "smtpd";
+-        };
+         pickup = {
+           private = false;
+           wakeup = 60;
+@@ -921,6 +915,12 @@ in
+           in concatLists (mapAttrsToList mkKeyVal cfg.submissionOptions);
+         };
+       } // optionalAttrs cfg.enableSmtp {
++        smtp_inet = {
++          name = "smtp";
++          type = "inet";
++          private = false;
++          command = "smtpd";
++        };
+         smtp = {};
+         relay = {
+           command = "smtp";
