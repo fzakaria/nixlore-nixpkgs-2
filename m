@@ -1,40 +1,33 @@
-From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] linux: 5.10-rc4 -> 5.10-rc5
-Date: Mon, 23 Nov 2020 05:02:02 +0000
-Message-ID: <104651.patch.cd7bd93f3d11@nixpkgs.nixlore.dev>
-In-Reply-To: <104651@nixpkgs.nixlore.dev>
-References: <104651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tmuxPlugins.dracula: init at unstable-2020-12-2
+Date: Mon, 23 Nov 2020 05:03:27 +0000
+Message-ID: <104652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104651/commits/cd7bd93f3d11063e956f4b9c01050690cf4b25e1
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104652
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-testing.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
-index 959d0f33d009..50c69deeb073 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
- 
- buildLinux (args // rec {
--  version = "5.10-rc4";
-+  version = "5.10-rc5";
-   extraMeta.branch = "5.10";
- 
-   # modDirVersion needs to be x.y.z, will always add .0
-@@ -11,7 +11,7 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
--    sha256 = "1fc68lka76n1dygyn914c4vhxqzwv951pp4kdkrr0jv5nvdnyplb";
-+    sha256 = "117yvvzdbf8garx484zdp75qgldj8xhr2sqk6mza6lgv4h7v3f4g";
-   };
- 
-   # Should the testing kernels ever be built on Hydra?
+Adding the tmux plugin Dracula, it is a theme among other things like cpu usage, ram usage, and battery percentage.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104652
+base-commit: 557d0c1cab0a7c4f59025beb78fc058a6cdf6a1b
