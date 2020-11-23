@@ -1,35 +1,30 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.nibabel: remove `platforms` from `meta`
-Date: Mon, 23 Nov 2020 19:24:36 +0000
-Message-ID: <104700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.nibabel: remove `platforms` from `meta` since Aarch64 is now supported
+Date: Mon, 23 Nov 2020 19:24:37 +0000
+Message-ID: <104700.patch.8864ea69c80a@nixpkgs.nixlore.dev>
+In-Reply-To: <104700@nixpkgs.nixlore.dev>
+References: <104700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104700/commits/8864ea69c80a58118923e5cf49cd994cf352f40c
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since Aarch64 is now supported
-
 - see https://github.com/nipy/nibabel/issues/861
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104700
-base-commit: eb8f06106dbcaf88d10a559257885932cd85cfca
+ pkgs/development/python-modules/nibabel/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/nibabel/default.nix b/pkgs/development/python-modules/nibabel/default.nix
+index dc56bf956b74..bcf9bff1d932 100644
+--- a/pkgs/development/python-modules/nibabel/default.nix
++++ b/pkgs/development/python-modules/nibabel/default.nix
+@@ -34,6 +34,5 @@ buildPythonPackage rec {
+     description = "Access a multitude of neuroimaging data formats";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ashgillman ];
+-    platforms = platforms.x86_64;  # https://github.com/nipy/nibabel/issues/861
+   };
+ }
