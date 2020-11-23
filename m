@@ -1,17 +1,19 @@
-From: "codyps" <codyps@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpa_supplicant service fails at boot, but starts fine after boot (with systemctl start wpa_supplicant)
-Date: Mon, 23 Nov 2020 18:37:31 +0000
-Message-ID: <101963.c732349666@nixpkgs.nixlore.dev>
-In-Reply-To: <101963@nixpkgs.nixlore.dev>
-References: <101963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextinspace: init at 1.0.6
+Date: Mon, 23 Nov 2020 19:08:13 +0000
+Message-ID: <101922.c732365215@nixpkgs.nixlore.dev>
+In-Reply-To: <101922@nixpkgs.nixlore.dev>
+References: <101922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101963#issuecomment-732349666
-X-GitHub-Login: codyps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101922#issuecomment-732365215
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I suspect that it's due to a delay in the wlan interface appearing. As I said in the issue itself:
+Result of `nixpkgs-review pr 101922` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-> I believe what is happening here is likely the wifi interface (wlan0) not showing up until after the wpa_supplicant-start script (which tries to enumerate the wifi interfaces) runs, resulting in a bad set of args being passed to wpa_supplicant.
+  1 package built:
+
+- nextinspace
