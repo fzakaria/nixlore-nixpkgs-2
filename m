@@ -1,27 +1,27 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.kivy: init at 2.0.0
-Date: Mon, 23 Nov 2020 20:35:06 +0000
-Message-ID: <104694.rc528979802@nixpkgs.nixlore.dev>
-In-Reply-To: <104694.rc528973391@nixpkgs.nixlore.dev>
-References: <104694@nixpkgs.nixlore.dev> <104694.rc528973391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wezterm: initial package
+Date: Mon, 23 Nov 2020 20:35:33 +0000
+Message-ID: <104704.rc528980039@nixpkgs.nixlore.dev>
+In-Reply-To: <104704.patch.9957c0e18aba@nixpkgs.nixlore.dev>
+References: <104704@nixpkgs.nixlore.dev> <104704.patch.9957c0e18aba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104694#discussion_r528979802
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104704#discussion_r528980039
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kivy-garden/default.nix b/pkgs/development/python-modules/kivy-garden/default.nix
-> @@ -0,0 +1,23 @@
+> diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
+> @@ -0,0 +1,87 @@
 > [...]
+> +  inherit pname;
+> +  inherit version;
 > +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0wkcpr2zc1q5jb0bi7v2dgc0vs5h1y7j42mviyh764j2i0kz8mn2";
-> +  };
-> +
-> +  propagatedBuildInputs = [ requests ];
-> +
+> +  src = fetchFromGitHub {
+> +    owner = "wez";
+> +    repo = pname;
+> +    rev = "${version}";
+> +    fetchSubmodules = true;
 
-Yup, there are indeed no tests. I added a `pythonImportsCheck`.
+I would prefer it if we would use the system libraries instead of the vendored ones.
