@@ -1,27 +1,22 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Pleroma-otp: init at 2.2.2
-Date: Sun, 22 Nov 2020 22:06:12 +0000
-Message-ID: <103138.rc528411963@nixpkgs.nixlore.dev>
-In-Reply-To: <103138.rc528387308@nixpkgs.nixlore.dev>
-References: <103138@nixpkgs.nixlore.dev> <103138.rc528387308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glibc: fix darwin -> linux cross compilation
+Date: Mon, 23 Nov 2020 02:17:18 +0000
+Message-ID: <103517.c731894307@nixpkgs.nixlore.dev>
+In-Reply-To: <103517@nixpkgs.nixlore.dev>
+References: <103517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103138#discussion_r528411963
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103517#issuecomment-731894307
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/pleroma.nix b/nixos/tests/pleroma.nix
-> @@ -0,0 +1,265 @@
-> [...]
-> +
-> +  tls-cert = pkgs.runCommandNoCC "selfSignedCerts" { buildInputs = [ pkgs.openssl ]; } ''
-> +    openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -nodes -subj '/CN=pleroma.nixos.test'
-> +    mkdir -p $out
-> +    cp key.pem cert.pem $out
-> +  '';
-> +
-> +  # Toot is preventing users from feeding login_cli a password non
+I was able to cross-compile from darwin to gnu64 using this PR.
 
-Done
+```
+$ helloCross="$(nix-build . --arg crossSystem '(import ./. {}).lib.systems.examples.gnu64' -A hello)"
+$ nix-copy-closure --to nix-linuxkit "$helloCross"
+$ ssh nix-linuxkit "$helloCross/bin/hello"
+Hello, world!
+```
