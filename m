@@ -1,12 +1,12 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] terraform-providers: handle go modules
-Date: Mon, 23 Nov 2020 13:49:18 +0000
-Message-ID: <104667.rc528715343@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2020 13:49:52 +0000
+Message-ID: <104667.rc528715690@nixpkgs.nixlore.dev>
 In-Reply-To: <104667.rc528694161@nixpkgs.nixlore.dev>
 References: <104667@nixpkgs.nixlore.dev> <104667.rc528694161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104667#discussion_r528715343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104667#discussion_r528715690
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Deal with nix unstable
 > +  if [[ $vendorSha256 = sha256-* ]]; then
 
-Does it change the semantic?
+shellcheck doesn't have an opinion on this
