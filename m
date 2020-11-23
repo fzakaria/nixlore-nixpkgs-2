@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_josm:_17084_=E2=86=92_17329?=
-Date: Mon, 23 Nov 2020 23:06:13 +0000
-Message-ID: <104711.c732477685@nixpkgs.nixlore.dev>
-In-Reply-To: <104711@nixpkgs.nixlore.dev>
-References: <104711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb2: init at v2.0.2
+Date: Mon, 23 Nov 2020 23:13:14 +0000
+Message-ID: <104717.c732480099@nixpkgs.nixlore.dev>
+In-Reply-To: <104717@nixpkgs.nixlore.dev>
+References: <104717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104711#issuecomment-732477685
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104717#issuecomment-732480099
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104711` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+For the record: the fix was to provide an explicit yarn.nix, to avoid import-from-derivation - which mkYarnPackage does by default, but nixpkgs disallows.
 
-  1 package built:
-
-- josm
+As a result, the derivation is now a bit more complicated, and comes with a shell script to update the generated yarn.nix.
