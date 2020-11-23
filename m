@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "hjones2199" <hjones2199@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nilearn: 0.6.2 -> 0.7.0
-Date: Mon, 23 Nov 2020 19:13:15 +0000
-Message-ID: <104101.c732367836@nixpkgs.nixlore.dev>
-In-Reply-To: <104101@nixpkgs.nixlore.dev>
-References: <104101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] indilib: 1.8.6 -> 1.8.7
+Date: Mon, 23 Nov 2020 19:29:04 +0000
+Message-ID: <104547.c732376950@nixpkgs.nixlore.dev>
+In-Reply-To: <104547@nixpkgs.nixlore.dev>
+References: <104547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104101#issuecomment-732367836
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104547#issuecomment-732376950
+X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 -- I have disabled the single failing test (`test_clean_confounds`) on all architectures as the upstream bug suggests it is quite possibly a numerical issue (https://github.com/nilearn/nilearn/issues/2608).
+Works fine for me. Cant test every binary in action due to the nature of indilib, but I tested the main indiserver binary with the telescope and guide cam ccd simulators and its all good. No reason to suspect any issues.
