@@ -1,44 +1,51 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] poetry2nix: always include setuptools in buildInputs
-Date: Mon, 23 Nov 2020 21:37:52 +0000
-Message-ID: <104707.patch.1d336f5482cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] poetry2nix: cross override fixes
+Date: Mon, 23 Nov 2020 21:37:53 +0000
+Message-ID: <104707.patch.1bc9524e1b9d@nixpkgs.nixlore.dev>
 In-Reply-To: <104707@nixpkgs.nixlore.dev>
 References: <104707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104707/commits/1d336f5482cda227ff5ee9b871d8f7ef74c2e46d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104707/commits/1bc9524e1b9dcda4c0bbc449f86456524e2b0259
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When cross compiling setuptools isn't available in the build environment
-but needed for eg. python setup.py egg_info.
 ---
- .../development/tools/poetry2nix/poetry2nix/mk-poetry-dep.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../development/tools/poetry2nix/poetry2nix/overrides.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/mk-poetry-dep.nix b/pkgs/development/tools/poetry2nix/poetry2nix/mk-poetry-dep.nix
-index 9619e3649379..f150c7c203ca 100644
---- a/pkgs/development/tools/poetry2nix/poetry2nix/mk-poetry-dep.nix
-+++ b/pkgs/development/tools/poetry2nix/poetry2nix/mk-poetry-dep.nix
-@@ -27,6 +27,7 @@ pythonPackages.callPackage
-     , ...
-     }@args:
-     let
-+      inherit (pkgs) stdenv;
-       inherit (poetryLib) isCompatible getManyLinuxDeps fetchFromPypi moduleName;
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides.nix b/pkgs/development/tools/poetry2nix/poetry2nix/overrides.nix
+index ca6c0c7cc49b..2b6721d8925b 100644
+--- a/pkgs/development/tools/poetry2nix/poetry2nix/overrides.nix
++++ b/pkgs/development/tools/poetry2nix/poetry2nix/overrides.nix
+@@ -93,7 +93,7 @@ self: super:
+     (
+       super.cffi.overridePythonAttrs (
+         old: {
+-          buildInputs = old.buildInputs ++ [ pkgs.libffi ];
++          buildInputs = old.buildInputs or [] ++ [ pkgs.libffi ];
+         }
+       )
+     );
+@@ -120,6 +120,8 @@ self: super:
  
-       inherit (import ./pep425.nix {
-@@ -113,9 +114,10 @@ pythonPackages.callPackage
- 
-       buildInputs = (
-         baseBuildInputs
-+        ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) pythonPackages.setuptools
-         ++ lib.optional (!isSource) (getManyLinuxDeps fileInfo.name).pkg
-         ++ lib.optional isLocal buildSystemPkgs
--        ++ lib.optional (!__isBootstrap) [ pythonPackages.poetry ]
-+        ++ lib.optional (!__isBootstrap) pythonPackages.poetry
-       );
- 
-       propagatedBuildInputs =
+   cryptography = super.cryptography.overridePythonAttrs (
+     old: {
++      nativeBuildInputs = old.nativeBuildInputs or []
++        ++ stdenv.lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) self.python.pythonForBuild.pkgs.cffi;
+       buildInputs = old.buildInputs ++ [ pkgs.openssl ];
+     }
+   );
+@@ -584,8 +586,8 @@ self: super:
+       withMysql = old.passthru.withMysql or false;
+     in
+     {
+-      buildInputs = old.buildInputs ++ [ self.cython pkgs.sqlite ];
+-      propagatedBuildInputs = old.propagatedBuildInputs
++      buildInputs = old.buildInputs or [] ++ [ pkgs.sqlite ];
++      propagatedBuildInputs = old.propagatedBuildInputs or []
+         ++ lib.optional withPostgres self.psycopg2
+         ++ lib.optional withMysql self.mysql-connector;
+     }
