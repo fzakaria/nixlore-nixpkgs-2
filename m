@@ -1,33 +1,42 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kube3d: 3.2.1 -> 3.3.0
-Date: Mon, 23 Nov 2020 16:30:54 +0000
-Message-ID: <104681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kube3d: 3.2.1 -> 3.3.0
+Date: Mon, 23 Nov 2020 16:30:55 +0000
+Message-ID: <104681.patch.4ef6aaef7dee@nixpkgs.nixlore.dev>
+In-Reply-To: <104681@nixpkgs.nixlore.dev>
+References: <104681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104681/commits/4ef6aaef7dee4af685b3a513f4e6997d623f3bec
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump kube3d/k3d to `3.3.0`, also bumped `k3sVersion` to match the official release
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS (x86_64)
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104681
-base-commit: 4194c6ea09122031e52eab42611efd5ff88fb464
+ pkgs/applications/networking/cluster/kube3d/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
+index 69119673f308..9421951547cc 100644
+--- a/pkgs/applications/networking/cluster/kube3d/default.nix
++++ b/pkgs/applications/networking/cluster/kube3d/default.nix
+@@ -2,8 +2,8 @@
+ 
+ buildGoModule rec {
+   pname = "kube3d";
+-  version = "3.2.1";
+-  k3sVersion = "1.18.9-k3s1";
++  version = "3.3.0";
++  k3sVersion = "1.19.3-k3s3";
+ 
+   excludedPackages = ''tools'';
+ 
+@@ -11,7 +11,7 @@ buildGoModule rec {
+     owner  = "rancher";
+     repo   = "k3d";
+     rev    = "v${version}";
+-    sha256 = "1910vir9yc3xvb23260xljnfpznyhnk4gddy752rrndz7rk1b5c3";
++    sha256 = "1pq5x4fyn98f01mzfjv335gx29c61zd85qc5vhx9rk27hi825ima";
+   };
+ 
+   buildFlagsArray = ''
