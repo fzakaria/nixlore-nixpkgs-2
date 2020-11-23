@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blktrace: adding patch for CVE-2018-10689 from upstream.
-Date: Mon, 23 Nov 2020 10:07:50 +0000
-Message-ID: <104454.c732059071@nixpkgs.nixlore.dev>
-In-Reply-To: <104454@nixpkgs.nixlore.dev>
-References: <104454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11.vulkan_beta: 450.56.11 -> 455.46.01
+Date: Mon, 23 Nov 2020 10:08:16 +0000
+Message-ID: <104455.c732059317@nixpkgs.nixlore.dev>
+In-Reply-To: <104455@nixpkgs.nixlore.dev>
+References: <104455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104454#issuecomment-732059071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104455#issuecomment-732059317
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
