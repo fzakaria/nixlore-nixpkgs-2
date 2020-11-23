@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] fastd: 19 -> 21
-Date: Mon, 23 Nov 2020 21:14:56 +0000
-Message-ID: <103530.merged.1606166096@nixpkgs.nixlore.dev>
-In-Reply-To: <103530@nixpkgs.nixlore.dev>
-References: <103530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/k3s: Update service to match upstream
+Date: Mon, 23 Nov 2020 21:14:58 +0000
+Message-ID: <103228.rc529000111@nixpkgs.nixlore.dev>
+In-Reply-To: <103228.rc523892718@nixpkgs.nixlore.dev>
+References: <103228@nixpkgs.nixlore.dev> <103228.rc523892718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103530
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103228#discussion_r529000111
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as 1875cf4dc8cc3cfcc7c9713dd8523e1de0e83030.
+> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
+> @@ -87,6 +88,10 @@ in
+>          Delegate = "yes";
+>          Restart = "always";
+>          RestartSec = "5s";
+> +        LimitNOFILE = 1048576;
+
+@nlewo any thoughts? I don't feel strongly about this either, so I'm fine with reverting that part.
