@@ -1,22 +1,19 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] acpica-tools: 20200430 -> 20200925 (and remove redundant iasl package)
-Date: Mon, 23 Nov 2020 10:20:30 +0000
-Message-ID: <101821.rc528597794@nixpkgs.nixlore.dev>
-In-Reply-To: <101821.rc528596246@nixpkgs.nixlore.dev>
-References: <101821@nixpkgs.nixlore.dev> <101821.rc528596246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eyewitness: init at v20201021.1
+Date: Mon, 23 Nov 2020 14:56:58 +0000
+Message-ID: <101893.c732213686@nixpkgs.nixlore.dev>
+In-Reply-To: <101893@nixpkgs.nixlore.dev>
+References: <101893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101821#discussion_r528597794
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101893#issuecomment-732213686
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -211,6 +211,7 @@ mapAliases ({
->    hicolor_icon_theme = hicolor-icon-theme; # added 2018-02-25
->    htmlTidy = html-tidy;  # added 2014-12-06
->    iana_etc = iana-etc;  # added 2017-03-08
-> +  iasl = acpica-tools;  # added 2020-10-27
+Result of `nixpkgs-review pr 101893` [1](https://github.com/Mic92/nixpkgs-review)
 
-Is there any documentation / guidance on when to use either of the two options (alias vs. error)? Intuitively I went with the alias solution since it's a drop-in replacement (acpica-tools is a superset of iasl) and we don't know how many references there are in users' configurations.
+  1 package built:
+
+- eyewitness
