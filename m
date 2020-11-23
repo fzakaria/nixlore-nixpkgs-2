@@ -1,17 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: STAR WARS Battlefront II don't start from Steam
-Date: Mon, 23 Nov 2020 21:38:42 +0000
-Message-ID: <103547.c732441688@nixpkgs.nixlore.dev>
-In-Reply-To: <103547@nixpkgs.nixlore.dev>
-References: <103547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] LAStools: init at 201003
+Date: Mon, 23 Nov 2020 21:41:12 +0000
+Message-ID: <103253.c732442782@nixpkgs.nixlore.dev>
+In-Reply-To: <103253@nixpkgs.nixlore.dev>
+References: <103253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103547#issuecomment-732441688
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103253#issuecomment-732442782
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi proton-5.21-ge is marked as having the same container/soldier/fhs issue as 5.13 on upstream, but proton-5.9-ge works great on many of my games. If you want to try it you have to download it from the releases here: https://github.com/GloriousEggroll/proton-ge-custom/releases and uncompress it into ~/.local/share/Steam/compatibilitytools.d/ if I remember correctly.
+Result of `nixpkgs-review pr 103253` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-It is relatively painless.
+  1 package built:
+
+- LAStools
