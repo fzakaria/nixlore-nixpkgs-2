@@ -1,15 +1,27 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add fcitx5
-Date: Mon, 23 Nov 2020 09:45:18 +0000
-Message-ID: <104658.c732046489@nixpkgs.nixlore.dev>
-In-Reply-To: <104658@nixpkgs.nixlore.dev>
-References: <104658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autorandr: 1.10.1 -> 1.11
+Date: Mon, 23 Nov 2020 09:46:12 +0000
+Message-ID: <104631.r536307567@nixpkgs.nixlore.dev>
+In-Reply-To: <104631@nixpkgs.nixlore.dev>
+References: <104631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104658#issuecomment-732046489
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104631#pullrequestreview-536307567
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-probably need to add a wrapped variant
+Approved.
+
+LGTM
+
+Basic test OK on `linux x64`
+
+Result of `nixpkgs-review pr 104631` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- autorandr
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
