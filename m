@@ -1,115 +1,57 @@
 From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] fcitx5-chinese-addons: Init at 5.0.2
-Date: Mon, 23 Nov 2020 09:12:50 +0000
-Message-ID: <104658.patch.3dbd3d11e33e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] fcitx5-with-addons: Init
+Date: Mon, 23 Nov 2020 09:12:51 +0000
+Message-ID: <104658.patch.1b06ca4b0d74@nixpkgs.nixlore.dev>
 In-Reply-To: <104658@nixpkgs.nixlore.dev>
 References: <104658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104658/commits/3dbd3d11e33e824ae6c9d59f6709d0dd838c6f27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104658/commits/1b06ca4b0d74a0d04e64896a7b38c95e2cfc77ac
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fcitx5/fcitx5-chinese-addons.nix          | 76 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 78 insertions(+)
- create mode 100644 pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix
+ pkgs/tools/inputmethods/fcitx5/with-addons.nix | 18 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix                |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/tools/inputmethods/fcitx5/with-addons.nix
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix
+diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
 new file mode 100644
-index 000000000000..2b8a07537b0b
+index 000000000000..854020effeaa
 --- /dev/null
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix
-@@ -0,0 +1,76 @@
-+{ stdenv
-+, mkDerivation
-+, fetchurl
-+, fetchFromGitHub
-+, cmake
-+, extra-cmake-modules
-+, boost
-+, libime
-+, fcitx5
-+, fcitx5-qt
-+, fcitx5-lua
-+, qtwebengine
-+, opencc
-+, curl
-+, fmt
-+, luaSupport ? true
-+}:
++++ b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
+@@ -0,0 +1,18 @@
++{ symlinkJoin, makeWrapper, fcitx5, fcitx5-lua, fcitx5-configtool, fcitx5-qt, fcitx5-gtk, addons ? [] }:
 +
-+let
-+  pyStrokeVer = "20121124";
-+  pyStroke = fetchurl {
-+    url = "http://download.fcitx-im.org/data/py_stroke-${pyStrokeVer}.tar.gz";
-+    sha256 = "0j72ckmza5d671n2zg0psg7z9iils4gyxz7jgkk54fd4pyljiccf";
-+  };
-+  pyTableVer = "20121124";
-+  pyTable = fetchurl {
-+    url = "http://download.fcitx-im.org/data/py_table-${pyTableVer}.tar.gz";
-+    sha256 = "011cg7wssssm6hm564cwkrrnck2zj5rxi7p9z5akvhg6gp4nl522";
-+  };
-+in
++symlinkJoin {
++  name = "fcitx5-with-addons-${fcitx5.version}";
 +
-+mkDerivation rec {
-+  pname = "fcitx5-chinese-addons";
-+  version = "5.0.2";
++  paths = [ fcitx5 fcitx5-configtool fcitx5-lua fcitx5-qt fcitx5-gtk ] ++ addons;
 +
-+  src = fetchFromGitHub {
-+    owner = "fcitx";
-+    repo = "fcitx5-chinese-addons";
-+    rev = version;
-+    sha256 = "11UIMrwzZqO8nrQx5oubeoQN8hspL1mvHw5Dc9sVOqQ=";
-+  };
++  buildInputs = [ makeWrapper ];
 +
-+  cmakeFlags = [
-+    "-DUSE_WEBKIT=off"
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+    boost
-+    fcitx5-lua
-+  ];
-+
-+  prePatch = ''
-+    ln -s ${pyStroke} modules/pinyinhelper/$(stripHash ${pyStroke})
-+    ln -s ${pyTable} modules/pinyinhelper/$(stripHash ${pyTable})
++  postBuild = ''
++    wrapProgram $out/bin/fcitx5 \
++      --prefix FCITX_ADDON_DIRS : "$out/lib/fcitx5" \
++      --suffix XDG_DATA_DIRS : "$out/share" \
++      --suffix PATH : "$out/bin"
 +  '';
 +
-+  buildInputs = [
-+    fcitx5
-+    fcitx5-qt
-+    libime
-+    curl
-+    opencc
-+    qtwebengine
-+    fmt
-+  ] ++ stdenv.lib.optional luaSupport fcitx5-lua;
-+
-+  meta = with stdenv.lib; {
-+    description = "Addons related to Chinese, including IME previous bundled inside fcitx4";
-+    homepage = "https://github.com/fcitx/fcitx5-chinese-addons";
-+    license = with licenses; [ gpl2Plus lgpl21Plus ];
-+    maintainers = with maintainers; [ poscat ];
-+    platforms = platforms.linux;
-+  };
++  meta = fcitx5.meta;
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fcf8bc31c263..5f7661f5852c 100644
+index 5f7661f5852c..1f9a3561f898 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -3934,6 +3934,8 @@ in
  
    fcitx5 = libsForQt5.callPackage ../tools/inputmethods/fcitx5 { };
  
-+  fcitx5-chinese-addons = libsForQt5.callPackage ../tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix { };
++  fcitx5-with-addons = libsForQt5.callPackage ../tools/inputmethods/fcitx5/with-addons.nix { };
 +
-   fcitx5-configtool = libsForQt5.callPackage ../tools/inputmethods/fcitx5/fcitx5-configtool.nix { };
+   fcitx5-chinese-addons = libsForQt5.callPackage ../tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix { };
  
-   fcitx5-lua = callPackage ../tools/inputmethods/fcitx5/fcitx5-lua.nix { };
+   fcitx5-configtool = libsForQt5.callPackage ../tools/inputmethods/fcitx5/fcitx5-configtool.nix { };
