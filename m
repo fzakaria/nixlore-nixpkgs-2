@@ -1,35 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] leo-editor: drop ramkromberg from maintainer
-Date: Mon, 23 Nov 2020 22:28:33 +0000
-Message-ID: <104713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] leo-editor: drop ramkromberg from maintainer
+Date: Mon, 23 Nov 2020 22:28:34 +0000
+Message-ID: <104713.patch.5e91712b3ff6@nixpkgs.nixlore.dev>
+In-Reply-To: <104713@nixpkgs.nixlore.dev>
+References: <104713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104713/commits/5e91712b3ff680e34baa6ee4032d540b5d710716
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 per https://github.com/NixOS/nixpkgs/pull/103444#issuecomment-727590668
-
-@RamKromberg
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104713
-base-commit: 0505cde31bc15df1b2073edd8c84ab97b9f05779
+ pkgs/applications/editors/leo-editor/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/leo-editor/default.nix b/pkgs/applications/editors/leo-editor/default.nix
+index f09fd2ec2779..e583671bcb40 100644
+--- a/pkgs/applications/editors/leo-editor/default.nix
++++ b/pkgs/applications/editors/leo-editor/default.nix
+@@ -62,6 +62,6 @@ mkDerivation rec {
+     description = "A powerful folding editor";
+     longDescription = "Leo is a PIM, IDE and outliner that accelerates the work flow of programmers, authors and web designers.";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ leonardoce ramkromberg ];
++    maintainers = with maintainers; [ leonardoce ];
+   };
+ }
