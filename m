@@ -1,12 +1,12 @@
 From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/unbound: add settings option, deprecate extraConfig
-Date: Sun, 22 Nov 2020 21:48:22 +0000
-Message-ID: <89572.rc528409743@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2020 00:07:54 +0000
+Message-ID: <89572.rc528427104@nixpkgs.nixlore.dev>
 In-Reply-To: <89572.rc528355917@nixpkgs.nixlore.dev>
 References: <89572@nixpkgs.nixlore.dev> <89572.rc528355917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#discussion_r528409743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#discussion_r528427104
 X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        confFile
 > +        "/etc/unbound/unbound.conf"
 
-Okay, thanks for that explanation!
+Should we maybe use `reloadIfChanged` then?
