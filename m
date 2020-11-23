@@ -1,84 +1,35 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpv: 0.32.0 -> 0.33.0
-Date: Mon, 23 Nov 2020 22:56:43 +0000
-Message-ID: <104716.patch.d1487097ef21@nixpkgs.nixlore.dev>
-In-Reply-To: <104716@nixpkgs.nixlore.dev>
-References: <104716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] influxdb2: init at v2.0.2
+Date: Mon, 23 Nov 2020 22:57:27 +0000
+Message-ID: <104717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104716/commits/d1487097ef215256ad886f041f9010c1529986ed
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104717
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mpv-player/mpv/releases/tag/v0.33.0
----
- pkgs/applications/video/mpv/default.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+Signed-off-by: David Anderson <dave@natulte.net>
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 4b7d78303b2f..22d34fb474c1 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -39,13 +39,8 @@
- , libpngSupport      ? true,           libpng        ? null
- , pulseSupport       ? config.pulseaudio or stdenv.isLinux, libpulseaudio ? null
- , rubberbandSupport  ? stdenv.isLinux, rubberband    ? null
--# NOTE: samba support should be removed on the next mpv release, see also:
--# https://github.com/NixOS/nixpkgs/pull/89145#issuecomment-636424362
--# Please remove this line on the next mpv release.
--, sambaSupport       ? false,          samba         ? null
- , screenSaverSupport ? true,           libXScrnSaver ? null
- , sdl2Support        ? true,           SDL2          ? null
--, sndioSupport       ? true,           sndio         ? null
- , speexSupport       ? true,           speex         ? null
- , swiftSupport       ? false,          swift         ? null
- , theoraSupport      ? true,           libtheora     ? null
-@@ -80,9 +75,7 @@ assert openalSupport      -> available openalSoft;
- assert pulseSupport       -> available libpulseaudio;
- assert rubberbandSupport  -> available rubberband;
- assert screenSaverSupport -> available libXScrnSaver;
--assert sambaSupport       -> available samba;
- assert sdl2Support        -> available SDL2;
--assert sndioSupport       -> available sndio;
- assert speexSupport       -> available speex;
- assert theoraSupport      -> available libtheora;
- assert vaapiSupport       -> available libva;
-@@ -100,13 +93,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "mpv";
--  version = "0.32.0";
-+  version = "0.33.0";
- 
-   src = fetchFromGitHub {
-     owner  = "mpv-player";
-     repo   = "mpv";
-     rev    = "v${version}";
--    sha256 = "0kmy1q0hp87vq4rpv7py04x8bpg1wmlzaibavmkf713jqp6qy596";
-+    sha256 = "sha256-3l32qQBpvWVjbLp5CZtO039oDQeH7C/cNAKtJxrzlRk=";
-   };
- 
-   postPatch = ''
-@@ -140,9 +133,7 @@ in stdenv.mkDerivation rec {
-     (enableFeature cddaSupport     "cdda")
-     (enableFeature dvdnavSupport   "dvdnav")
-     (enableFeature openalSupport   "openal")
--    (enableFeature sambaSupport    "libsmbclient")
-     (enableFeature sdl2Support     "sdl2")
--    (enableFeature sndioSupport    "sndio")
-     (enableFeature vaapiSupport    "vaapi")
-     (enableFeature waylandSupport  "wayland")
-     (enableFeature stdenv.isLinux  "dvbin")
-@@ -168,10 +159,8 @@ in stdenv.mkDerivation rec {
-     ++ optional openalSupport      openalSoft
-     ++ optional pulseSupport       libpulseaudio
-     ++ optional rubberbandSupport  rubberband
--    ++ optional sambaSupport       samba
-     ++ optional screenSaverSupport libXScrnSaver
-     ++ optional sdl2Support        SDL2
--    ++ optional sndioSupport       sndio
-     ++ optional speexSupport       speex
-     ++ optional theoraSupport      libtheora
-     ++ optional vaapiSupport       libva
+###### Motivation for this change
+
+InfluxDB 2.0 is GA upstream.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104717
+base-commit: 9f4cd47a0d19935c0c229b575e843dbc18309b87
