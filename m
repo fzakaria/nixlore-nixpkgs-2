@@ -1,15 +1,18 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release.nix: remove aarch64 as blocker, fixes #104550
-Date: Mon, 23 Nov 2020 16:28:34 +0000
-Message-ID: <104679.c732272454@nixpkgs.nixlore.dev>
-In-Reply-To: <104679@nixpkgs.nixlore.dev>
-References: <104679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] linux: update
+Date: Mon, 23 Nov 2020 16:29:07 +0000
+Message-ID: <104651.c732272806@nixpkgs.nixlore.dev>
+In-Reply-To: <104651@nixpkgs.nixlore.dev>
+References: <104651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104679#issuecomment-732272454
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104651#issuecomment-732272806
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I can commit some time to this today, please consider holding this PR for a few hours.
+Sorry, I just pushed these updates. My workflow is usually not GitHub-centric.
+I appreciate the PR!
+
+FYI, the commits have been cherry-picked into the stable branches as well.
