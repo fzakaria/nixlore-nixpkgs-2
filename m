@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.anyio: disable all socket-related tests on darwin
-Date: Mon, 23 Nov 2020 14:26:32 +0000
-Message-ID: <102193.merged.1606141592@nixpkgs.nixlore.dev>
-In-Reply-To: <102193@nixpkgs.nixlore.dev>
-References: <102193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] check-esxi-hardware: refactor from python2 to python3
+Date: Mon, 23 Nov 2020 14:33:47 +0000
+Message-ID: <102282.r536527523@nixpkgs.nixlore.dev>
+In-Reply-To: <102282@nixpkgs.nixlore.dev>
+References: <102282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102193
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102282#pullrequestreview-536527523
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb8ed2f9e81e001f053bb4d6f553b14fcbbfbba8.
+Approved.
+
+LGTM
+shows usage
+
+```
+https://github.com/NixOS/nixpkgs/pull/102282
+13 packages built:
+check-esxi-hardware python27Packages.nocasedict python27Packages.nocaselist python27Packages.pywbem python27Packages.yamlloader python37Packages.nocasedict python37Packages.nocaselist python37Packages.pywbem python37Packages.yamlloader python38Packages.nocasedict python38Packages.nocaselist python38Packages.pywbem python38Packages.yamlloader
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
