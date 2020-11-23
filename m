@@ -1,19 +1,36 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.faraday:_0.7.0_=E2=86=92_0.7.2?=
-Date: Mon, 23 Nov 2020 02:19:55 +0000
-Message-ID: <104573.r536148569@nixpkgs.nixlore.dev>
-In-Reply-To: <104573@nixpkgs.nixlore.dev>
-References: <104573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pykdl: fix build with latest SIP
+Date: Mon, 23 Nov 2020 02:55:23 +0000
+Message-ID: <104647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104573#pullrequestreview-536148569
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104647
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-Diff looks fine to me.
+###### Motivation for this change
 
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Backport https://github.com/orocos/orocos_kinematics_dynamics/pull/270 to fix the build with the latest version of SIP. Only needed to build the Python bindings, not orocos-kdl.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @jonringer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104647
+base-commit: 3b4fcbb5d1ddc1df28b57d2384bef70dd2d530c9
