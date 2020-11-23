@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python3Packages.greenlet: 0.4.16 -> 0.4.17"
-Date: Mon, 23 Nov 2020 14:42:13 +0000
-Message-ID: <104327.c732204987@nixpkgs.nixlore.dev>
-In-Reply-To: <104327@nixpkgs.nixlore.dev>
-References: <104327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [staging] python3Packages.jaraco*: fix namespace issues, fix ceph
+Date: Mon, 23 Nov 2020 14:44:56 +0000
+Message-ID: <104405.c732206605@nixpkgs.nixlore.dev>
+In-Reply-To: <104405@nixpkgs.nixlore.dev>
+References: <104405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104327#issuecomment-732204987
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104405#issuecomment-732206605
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixos-unstable-rebuild-segfault/10158/3
+removed pytest-testmon revert, as this was added in #103958 . Rebased on latest staging. going to re-verify that ceph still builds, then merge
