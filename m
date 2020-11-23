@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.notifymuch: Init at 0.1
-Date: Mon, 23 Nov 2020 15:46:34 +0000
-Message-ID: <92797.c732243694@nixpkgs.nixlore.dev>
-In-Reply-To: <92797@nixpkgs.nixlore.dev>
-References: <92797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] netdata: facilitate building netdata with cloud support
+Date: Mon, 23 Nov 2020 18:09:52 +0000
+Message-ID: <92782.rc528901098@nixpkgs.nixlore.dev>
+In-Reply-To: <92782.rc524325487@nixpkgs.nixlore.dev>
+References: <92782@nixpkgs.nixlore.dev> <92782.rc524325487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92797#issuecomment-732243694
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92782#discussion_r528901098
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@glittershark ping
+> diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+> @@ -57,18 +60,22 @@ in stdenv.mkDerivation rec {
+>      ''}
+>    '';
+>  
+> -  preConfigure = optionalString (!stdenv.isDarwin) ''
+> +  preConfigure = optionalString withCloud ''
+> +    mkdir -p externaldeps
+> +    cp -r "${mosquitto}/lib" externaldeps/mosquitto;
+> +    cp -r "${libwebsockets_3_2}/lib" externaldeps/libwebsockets;
+
+Let's just wait for `libwebsockets` though, which should be in release 1.27. If I understand correctly, it's not likely we will be able to use upstream `mosquitto`.
