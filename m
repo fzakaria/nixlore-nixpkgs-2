@@ -1,33 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.kivy: init at 2.0.0
-Date: Mon, 23 Nov 2020 18:33:46 +0000
-Message-ID: <104694.c732347760@nixpkgs.nixlore.dev>
-In-Reply-To: <104694@nixpkgs.nixlore.dev>
-References: <104694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yed: mark as broken if jre.gtk3 is not available
+Date: Mon, 23 Nov 2020 18:33:59 +0000
+Message-ID: <104698.c732347881@nixpkgs.nixlore.dev>
+In-Reply-To: <104698@nixpkgs.nixlore.dev>
+References: <104698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104694#issuecomment-732347760
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104698#issuecomment-732347881
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For Kivy itself I think you're likely to also need pkg-config:
-
-```
-WARNING: A problem occurred while running pkg-config --libs --cflags gstreamer-1.0 (code 127)
-
-b'/nix/store/516z50fm1jbpcl32qnzy7kynrh0vl22w-bash-4.4-p23/bin/sh: pkg-config: command not found\n'
-
-WARNING: A problem occurred while running pkg-config --libs --cflags sdl2 SDL2_ttf SDL2_image SDL2_mixer (code 127)
-
-b'/nix/store/516z50fm1jbpcl32qnzy7kynrh0vl22w-bash-4.4-p23/bin/sh: pkg-config: command not found\n'
-
-WARNING: A problem occurred while running pkg-config --libs --cflags pangoft2 (code 127)
-
-b'/nix/store/516z50fm1jbpcl32qnzy7kynrh0vl22w-bash-4.4-p23/bin/sh: pkg-config: command not found\n'
-
-ERROR: Dependency for context.pyx not resolved: config.pxi
-```
-
-(I think you want pkg-config, not pkgconfig in nativeBuildInputs?)
+When running nixpkgs-review 2.4.2 on this, it will report 128 new packages with names that start with letters "y" and "z" (basically everything that follows after "yed").
