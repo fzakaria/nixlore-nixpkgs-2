@@ -1,15 +1,20 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottom: 0.4.7 -> 0.5.1
-Date: Mon, 23 Nov 2020 10:39:53 +0000
-Message-ID: <104444.c732075737@nixpkgs.nixlore.dev>
-In-Reply-To: <104444@nixpkgs.nixlore.dev>
-References: <104444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update btcpayserver, nbxplorer
+Date: Mon, 23 Nov 2020 10:44:22 +0000
+Message-ID: <104313.c732078274@nixpkgs.nixlore.dev>
+In-Reply-To: <104313@nixpkgs.nixlore.dev>
+References: <104313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104444#issuecomment-732075737
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104313#issuecomment-732078274
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done, also upgraded to the new release.
+Result of `nixpkgs-review pr 104313` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- btcpayserver
+- nbxplorer
