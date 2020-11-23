@@ -1,15 +1,17 @@
-From: "ktor" <ktor@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timeular: 3.4.1 -> 3.5.1
-Date: Mon, 23 Nov 2020 13:26:55 +0000
-Message-ID: <101237.closed.1606138015@nixpkgs.nixlore.dev>
-In-Reply-To: <101237@nixpkgs.nixlore.dev>
-References: <101237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.hydrus: 413 -> 414
+Date: Mon, 23 Nov 2020 16:01:35 +0000
+Message-ID: <101506.c732253401@nixpkgs.nixlore.dev>
+In-Reply-To: <101506@nixpkgs.nixlore.dev>
+References: <101506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101237
-X-GitHub-Login: ktor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101506#issuecomment-732253401
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing as Hydrus is updated weekly, so this is several versions behind now.
+The newest version as of this post is [v418](https://github.com/hydrusnetwork/hydrus/releases/tag/v418).
+I am going to let @r-ryantm handle the updates for now and test/approve those as they come in.
