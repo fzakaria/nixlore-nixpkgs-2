@@ -1,39 +1,47 @@
 From: "Ethan Edwards" <ethancarteredwards@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add ethancedwards8
-Date: Mon, 23 Nov 2020 05:03:28 +0000
-Message-ID: <104652.patch.e68bef9c0ae8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tmuxPlugins.dracula: init at unstable-2020-12-2
+Date: Mon, 23 Nov 2020 05:03:29 +0000
+Message-ID: <104652.patch.4a636081ec9a@nixpkgs.nixlore.dev>
 In-Reply-To: <104652@nixpkgs.nixlore.dev>
 References: <104652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104652/commits/e68bef9c0ae872f79852f662265d60ebb13d55ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104652/commits/4a636081ec9ae5d3368b8813064fb807325f3a27
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/misc/tmux-plugins/default.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f2e33938e051..a5923e7af3d1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2749,6 +2749,16 @@
-     email = "adam.copp@gmail.com";
-     name = "Adam Copp";
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index d47ab09e3c56..a99e93f23422 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -127,6 +127,24 @@ in rec {
+     };
    };
-+  ethancedwards8 = {
-+    email = "ethancarteredwards@gmail.com";
-+    github = "ethancedwards8";
-+    githubId = 60861925;
-+    name = "Ethan Carter Edwards";
-+    keys = [{
-+      longkeyid = "rsa4096/0xF93DDAFA26EF2458";
-+      fingerprint = "0E69 0F46 3457 D812 3387  C978 F93D DAFA 26EF 2458";
-+    }];
+ 
++  dracula = mkDerivation rec {
++    pluginName = "dracula";
++    version = "unstable-2020-12-2";
++    src = fetchFromGitHub {
++      owner = "dracula";
++      repo = "tmux";
++      rev = "cc310e585acbeaf3304eda662476f7f657010b01";
++      sha256 = "003nbv2rz2ihyqf3ryvdwn43ly0gi5z2r0pnqr9s9vw8dmwx0r3x";
++    };
++    meta = with stdenv.lib; {
++      homepage = "https://draculatheme.com/tmux";
++      description = "A feature packed Dracula theme for tmux!";
++      license = licenses.mit;
++      platforms = platforms.unix;
++      maintainers = with maintainers; [ ethancedwards8 ];
++    };
 +  };
-   ethercrow = {
-     email = "ethercrow@gmail.com";
-     github = "ethercrow";
++
+   fingers = mkDerivation rec {
+     pluginName = "fingers";
+     rtpFilePath = "tmux-fingers.tmux";
