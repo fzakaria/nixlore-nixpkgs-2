@@ -1,29 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wezterm: initial package
-Date: Mon, 23 Nov 2020 20:34:37 +0000
-Message-ID: <104704.rc528979541@nixpkgs.nixlore.dev>
-In-Reply-To: <104704.patch.9957c0e18aba@nixpkgs.nixlore.dev>
-References: <104704@nixpkgs.nixlore.dev> <104704.patch.9957c0e18aba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wafHook: use python3
+Date: Mon, 23 Nov 2020 20:34:42 +0000
+Message-ID: <104701.c732411188@nixpkgs.nixlore.dev>
+In-Reply-To: <104701@nixpkgs.nixlore.dev>
+References: <104701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104704#discussion_r528979541
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104701#issuecomment-732411188
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +rustPlatform.buildRustPackage {
-> +  inherit pname;
-> +  inherit version;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "wez";
-> +    repo = pname;
-> +    rev = "${version}";
+> What is it meant to achieve
 
-```suggestion
-    rev = version;
-```
+My short-term goal was to remove python2 from the `talloc` derivation, in order to go in the direction of removing all references to python2 from the closure of the nixos_minimal derivation, which is a (admittedly somewhat arbitrary) milestone we're working towards for https://r13y.com/
+
+Currently one of the ways it still depends on python2 is via the use of `wafHook` while building `talloc`.
+
+Now of course I could just override the wafHook specifically for `talloc`, but it seemed more healthy to make python3 the norm rather than the exception.
