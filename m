@@ -1,81 +1,33 @@
-From: "iafuente" <iafuente@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixpkgs-unstable: error: attribute 'passthru' at nixpkgs-unstable-21.03pre253014.6625284c397 already defined at ...
-Date: Mon, 23 Nov 2020 16:30:04 +0000
-Message-ID: <104680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kube3d: 3.2.1 -> 3.3.0
+Date: Mon, 23 Nov 2020 16:30:54 +0000
+Message-ID: <104681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104680
-X-GitHub-Login: iafuente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104681
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-I'm usually using the unstable channel only as specific user on my nixos 19.03 system installation.
-For several weeks I have had a problem that updating packages from unstable channel does not work.
-So after update the channel with "nix-channel --update" I can't get list of updated packages or update any of them.
+###### Motivation for this change
 
-**To Reproduce**
+Bump kube3d/k3d to `3.3.0`, also bumped `k3sVersion` to match the official release
 
-[unstable-nix-user@nixos1903:~]$ nix-channel --update
-unpacking channels...
-created 2 symlinks in user environment
+###### Things done
 
-[unstable-nix-user@nixos1903:~]$ nix-env -qa  > unstable-packages.txt
-error: attribute 'passthru' at /nix/store/zsyp1295faf9158p1vpska6xz04zkwfb-nixpkgs-unstable-21.03pre253014.6625284c397/nixpkgs-unstable/pkgs/development/compilers/openjdk/default.nix:155:5 already defined at /nix/store/zsyp1295faf9158p1vpska6xz04zkwfb-nixpkgs-unstable-21.03pre253014.6625284c397/nixpkgs-unstable/pkgs/development/compilers/openjdk/default.nix:34:5
-
-Trying install any package throw the same error as well.
-[unstable-nix-user@nixos1903:~]$ nix-env -i hello
-error: attribute 'passthru' at /nix/store/zsyp1295faf9158p1vpska6xz04zkwfb-nixpkgs-unstable-21.03pre253014.6625284c397/nixpkgs-unstable/pkgs/development/compilers/openjdk/default.nix:155:5 already defined at /nix/store/zsyp1295faf9158p1vpska6xz04zkwfb-nixpkgs-unstable-21.03pre253014.6625284c397/nixpkgs-unstable/pkgs/development/compilers/openjdk/default.nix:34:5
-
-[unstable-nix-user@nixos1903:~]$ cat /etc/issue
-<<< Welcome to NixOS 19.03.172286.8ea36d73256 (\m) - \l >>>
-Run `nixos-help` for the NixOS manual.
-
-[unstable-nix-user@nixos1903:~]$ nix-channel --list
-nixpkgs-unstable https://nixos.org/channels/nixpkgs-unstable
-
-After unsuccessful attempts to update packages I also tried this commands without success:
-[unstable-nix-user@nixos1903:~]$ sudo nix-store --delete --ignore-liveness /nix/store/zsyp1295faf9158p1vpska6xz04zkwfb-nixpkgs-unstable-21.03pre253014.6625284c397
-
-We trust you have received the usual lecture from the local System
-Administrator. It usually boils down to these three things:
-
-    #1) Respect the privacy of others.
-    #2) Think before you type.
-    #3) With great power comes great responsibility.
-
-[sudo] password for unstable-nix-user:
-finding garbage collector roots...
-deleting '/nix/store/73yzs2nlnjqcaspi1j3h3vfc7pbh5cln-user-environment'
-deleting '/nix/store/ijziwjx1c2a1ywq4qrxxwzm7vl29kaqv-user-environment.drv'
-deleting '/nix/store/s4xpscbp94nfq1if2mhws9w46a5ybgfg-env-manifest.nix'
-deleting '/nix/store/zsyp1295faf9158p1vpska6xz04zkwfb-nixpkgs-unstable-21.03pre253014.6625284c397'
-deleting '/nix/store/trash'
-deleting unused links...
-note: currently hard linking saves 0.00 MiB
-4 store paths deleted, 136.07 MiB freed
-
-**Expected behavior**
-Upgrade installed packages after usual update from unstable channel.
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-[unstable-nix-user@nixos1903:~]$ nix-shell -p nix-info --run "nix-info -m"
-these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
-  /nix/store/9z1b1ldrhxh7brsi6fxnyjm7gk8kiynv-bash-interactive-4.4-p23-dev
-copying path '/nix/store/9z1b1ldrhxh7brsi6fxnyjm7gk8kiynv-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.35, NixOS, 19.03.172286.8ea36d73256 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2.2`
- - channels(root): `"nixos-19.03.172286.8ea36d73256"`
- - channels(nix2003unstable-nix-user): `"20.03-20.03beta695.b2935fbecea"`
- - channels(unstable-nix-user): `"nixpkgs-unstable-21.03pre253014.6625284c397"`
- - channels(nix1909-nix-user): `"19.09-19.09.2284.bf7c0f0461e"`
- - channels(nix2003-nix-user): `"20.03-20.03.1619.ab3adfe1c76"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS (x86_64)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/104680
+GitHub: https://github.com/NixOS/nixpkgs/pull/104681
+base-commit: 4194c6ea09122031e52eab42611efd5ff88fb464
