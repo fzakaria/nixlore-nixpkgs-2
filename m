@@ -1,16 +1,16 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] platforms.nix: Remove now unused kernelMajor
-Date: Mon, 23 Nov 2020 03:16:23 +0000
-Message-ID: <104648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] platforms.nix: Remove now unused kernelMajor
+Date: Mon, 23 Nov 2020 03:16:24 +0000
+Message-ID: <104648.patch.837fe2e49168@nixpkgs.nixlore.dev>
+In-Reply-To: <104648@nixpkgs.nixlore.dev>
+References: <104648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104648/commits/837fe2e49168efa07c8d0de54b72c7fefd9181dc
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 The last use of `kernelMajor` in Nixpkgs was removed in 2018.
 
@@ -18,27 +18,75 @@ Even then, I'm not positive it was actually in an exercised code path.
 
 AFAIUI this is now totally redundant and useless as it really was meant
 for the 2.4 -> 2.6 transition.
-
-Context:
-
- - https://logs.nix.samueldr.com/nixos/2020-11-23#1606100144-1606100762;
-
-If this is still in use, educate us :). I think it's simply that all parts using this were removed one by one, and we're left with this now-unused option.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104648
-base-commit: a9f8357e2e9a3a203243a2be924c374b700a77e0
+ lib/systems/platforms.nix | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+index ab3cf1d54301..b539af915b1c 100644
+--- a/lib/systems/platforms.nix
++++ b/lib/systems/platforms.nix
+@@ -47,7 +47,6 @@ rec {
+       arch = "armv5te";
+     };
+ 
+-    kernelMajor = "2.6";
+     kernelBaseConfig = "multi_v5_defconfig";
+     kernelArch = "arm";
+     kernelAutoModules = false;
+@@ -70,7 +69,6 @@ rec {
+ 
+   sheevaplug = {
+     name = "sheevaplug";
+-    kernelMajor = "2.6";
+     kernelBaseConfig = "multi_v5_defconfig";
+     kernelArch = "arm";
+     kernelAutoModules = false;
+@@ -182,7 +180,6 @@ rec {
+ 
+   raspberrypi = {
+     name = "raspberrypi";
+-    kernelMajor = "2.6";
+     kernelBaseConfig = "bcm2835_defconfig";
+     kernelDTB = true;
+     kernelArch = "arm";
+@@ -212,7 +209,6 @@ rec {
+ 
+   utilite = {
+     name = "utilite";
+-    kernelMajor = "2.6";
+     kernelBaseConfig = "multi_v7_defconfig";
+     kernelArch = "arm";
+     kernelAutoModules = false;
+@@ -265,7 +261,6 @@ rec {
+ 
+   armv7l-hf-multiplatform = {
+     name = "armv7l-hf-multiplatform";
+-    kernelMajor = "2.6"; # Using "2.6" enables 2.6 kernel syscalls in glibc.
+     kernelBaseConfig = "multi_v7_defconfig";
+     kernelArch = "arm";
+     kernelDTB = true;
+@@ -313,7 +308,6 @@ rec {
+ 
+   aarch64-multiplatform = {
+     name = "aarch64-multiplatform";
+-    kernelMajor = "2.6"; # Using "2.6" enables 2.6 kernel syscalls in glibc.
+     kernelBaseConfig = "defconfig";
+     kernelArch = "arm64";
+     kernelDTB = true;
+@@ -352,7 +346,6 @@ rec {
+ 
+   ben_nanonote = {
+     name = "ben_nanonote";
+-    kernelMajor = "2.6";
+     kernelArch = "mips";
+     gcc = {
+       arch = "mips32";
+@@ -362,7 +355,6 @@ rec {
+ 
+   fuloong2f_n32 = {
+     name = "fuloong2f_n32";
+-    kernelMajor = "2.6";
+     kernelBaseConfig = "lemote2f_defconfig";
+     kernelArch = "mips";
+     kernelAutoModules = false;
