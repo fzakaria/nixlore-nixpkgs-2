@@ -1,17 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OpenSSH HPN: Update sha256 checksum of the distribution file
-Date: Mon, 23 Nov 2020 14:26:16 +0000
-Message-ID: <104568.c732195585@nixpkgs.nixlore.dev>
-In-Reply-To: <104568@nixpkgs.nixlore.dev>
-References: <104568@nixpkgs.nixlore.dev>
+Subject: Re: Melt is missing in `bin` directory of Shotcut
+Date: Mon, 23 Nov 2020 14:31:53 +0000
+Message-ID: <104666.c732198881@nixpkgs.nixlore.dev>
+In-Reply-To: <104666@nixpkgs.nixlore.dev>
+References: <104666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104568#issuecomment-732195585
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104666#issuecomment-732198881
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please fix the commit message to match [CONTRIBUTING.MD](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md)?
-
-Also, might I ask if and why you use this instead of regular openssh?
+Thanks for your report, you are right, export is broken. But `melt` was also not included in $out/bin in older versions, so I guess there is a path to mlt missing somewhere, so shotcut does not find melt. We have to find out where.
