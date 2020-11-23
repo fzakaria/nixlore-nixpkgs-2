@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus: 2.22.1 -> 2.22.2
-Date: Mon, 23 Nov 2020 04:44:34 +0000
-Message-ID: <104213.c731923416@nixpkgs.nixlore.dev>
-In-Reply-To: <104213@nixpkgs.nixlore.dev>
-References: <104213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: http -> https
+Date: Mon, 23 Nov 2020 05:11:48 +0000
+Message-ID: <104507.c731929981@nixpkgs.nixlore.dev>
+In-Reply-To: <104507@nixpkgs.nixlore.dev>
+References: <104507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104213#issuecomment-731923416
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104507#issuecomment-731929981
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to build both revisions on another machine, so it might just be some non-deterministic tests or the hosts running out of resources.
+`fetchurl` ignores certificate errors. It relies on the supplied sha256 hash for validation.
+
+That being said, I still prefer https by default. Http links lying around are, at best, basically the same, and at worst, a footgun.
