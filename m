@@ -1,15 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adoptopenjdk: update to latest & add 14 & 15
-Date: Mon, 23 Nov 2020 09:36:14 +0000
-Message-ID: <102315.c732041734@nixpkgs.nixlore.dev>
-In-Reply-To: <102315@nixpkgs.nixlore.dev>
-References: <102315@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager fail since 20.09
+Date: Mon, 23 Nov 2020 09:41:59 +0000
+Message-ID: <102256.c732044768@nixpkgs.nixlore.dev>
+In-Reply-To: <102256@nixpkgs.nixlore.dev>
+References: <102256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102315#issuecomment-732041734
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102256#issuecomment-732044768
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged. Thank you!
+It might have started working now after having `nm-applet` running in the background.. Not quite sure though.. But perhaps I'll investigate this further and see if I can reproduce and identify the issues. Probably not related to this original report, so I'll open a new issue then.
