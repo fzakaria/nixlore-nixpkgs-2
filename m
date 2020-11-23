@@ -1,57 +1,85 @@
 From: "Poscat" <poscat@mail.poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] fcitx5-with-addons: Init
-Date: Mon, 23 Nov 2020 09:12:51 +0000
-Message-ID: <104658.patch.1b06ca4b0d74@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] nixos/input-methods: add fcitx5
+Date: Mon, 23 Nov 2020 09:12:52 +0000
+Message-ID: <104658.patch.14227a94b2a4@nixpkgs.nixlore.dev>
 In-Reply-To: <104658@nixpkgs.nixlore.dev>
 References: <104658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104658/commits/1b06ca4b0d74a0d04e64896a7b38c95e2cfc77ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104658/commits/14227a94b2a4b83151aae803adae6766af9f2b3f
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/fcitx5/with-addons.nix | 18 ++++++++++++++++++
- pkgs/top-level/all-packages.nix                |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/tools/inputmethods/fcitx5/with-addons.nix
+ nixos/modules/i18n/input-method/default.nix |  2 +-
+ nixos/modules/i18n/input-method/fcitx5.nix  | 33 +++++++++++++++++++++
+ nixos/modules/module-list.nix               |  1 +
+ 3 files changed, 35 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/i18n/input-method/fcitx5.nix
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
+diff --git a/nixos/modules/i18n/input-method/default.nix b/nixos/modules/i18n/input-method/default.nix
+index 0d6dd3399bfc..2e7cfaab7b7c 100644
+--- a/nixos/modules/i18n/input-method/default.nix
++++ b/nixos/modules/i18n/input-method/default.nix
+@@ -29,7 +29,7 @@ in
+   options.i18n = {
+     inputMethod = {
+       enabled = mkOption {
+-        type    = types.nullOr (types.enum [ "ibus" "fcitx" "nabi" "uim" "hime" ]);
++        type    = types.nullOr (types.enum [ "ibus" "fcitx" "fcitx5" "nabi" "uim" "hime" ]);
+         default = null;
+         example = "fcitx";
+         description = ''
+diff --git a/nixos/modules/i18n/input-method/fcitx5.nix b/nixos/modules/i18n/input-method/fcitx5.nix
 new file mode 100644
-index 000000000000..854020effeaa
+index 000000000000..44962d202fe1
 --- /dev/null
-+++ b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
-@@ -0,0 +1,18 @@
-+{ symlinkJoin, makeWrapper, fcitx5, fcitx5-lua, fcitx5-configtool, fcitx5-qt, fcitx5-gtk, addons ? [] }:
++++ b/nixos/modules/i18n/input-method/fcitx5.nix
+@@ -0,0 +1,33 @@
++{ config, pkgs, lib, ... }:
 +
-+symlinkJoin {
-+  name = "fcitx5-with-addons-${fcitx5.version}";
++with lib;
 +
-+  paths = [ fcitx5 fcitx5-configtool fcitx5-lua fcitx5-qt fcitx5-gtk ] ++ addons;
++let
++  im = config.i18n.inputMethod;
++  cfg = im.fcitx5;
++  fcitx5Package = pkgs.fcitx5-with-addons.override { inherit (cfg) addons; };
++in
++  {
++    options = {
++      i18n.inputMethod.fcitx5 = {
++        addons = mkOption {
++          type = with types; listOf package;
++          default = [];
++          example = with pkgs; [ fcitx5-rime ];
++          description = ''
++            Enabled Fcitx5 addons.
++          '';
++        };
++      };
++    };
 +
-+  buildInputs = [ makeWrapper ];
++    config = mkIf (im.enabled == "fcitx5") {
++      i18n.inputMethod.package = fcitx5Package;
 +
-+  postBuild = ''
-+    wrapProgram $out/bin/fcitx5 \
-+      --prefix FCITX_ADDON_DIRS : "$out/lib/fcitx5" \
-+      --suffix XDG_DATA_DIRS : "$out/share" \
-+      --suffix PATH : "$out/bin"
-+  '';
-+
-+  meta = fcitx5.meta;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5f7661f5852c..1f9a3561f898 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3934,6 +3934,8 @@ in
- 
-   fcitx5 = libsForQt5.callPackage ../tools/inputmethods/fcitx5 { };
- 
-+  fcitx5-with-addons = libsForQt5.callPackage ../tools/inputmethods/fcitx5/with-addons.nix { };
-+
-   fcitx5-chinese-addons = libsForQt5.callPackage ../tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix { };
- 
-   fcitx5-configtool = libsForQt5.callPackage ../tools/inputmethods/fcitx5/fcitx5-configtool.nix { };
++      environment.variables = {
++        GTK_IM_MODULE = "fcitx";
++        QT_IM_MODULE = "fcitx";
++        XMODIFIERS = "@im=fcitx";
++      };
++    };
++  }
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 8fd5d4519fdd..9cd27d50f184 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -82,6 +82,7 @@
+   ./hardware/xpadneo.nix
+   ./i18n/input-method/default.nix
+   ./i18n/input-method/fcitx.nix
++  ./i18n/input-method/fcitx5.nix
+   ./i18n/input-method/hime.nix
+   ./i18n/input-method/ibus.nix
+   ./i18n/input-method/nabi.nix
