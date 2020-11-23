@@ -1,109 +1,104 @@
 From: "Pamplemousse" <xav.maso@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] security-wordlists: Add documentation
-Date: Mon, 23 Nov 2020 22:26:29 +0000
-Message-ID: <104712.patch.d91815be5038@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] security-wordlists: Refactoring
+Date: Mon, 23 Nov 2020 22:26:30 +0000
+Message-ID: <104712.patch.3eb7d9e3b4f0@nixpkgs.nixlore.dev>
 In-Reply-To: <104712@nixpkgs.nixlore.dev>
 References: <104712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712/commits/d91815be5038b8a9b75e67791c57a0f244cfba8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712/commits/3eb7d9e3b4f0788e422effbd89e1ffb8078778f2
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Don't pass `pkgs` to expressions, but the relevant specific package.
+
 Signed-off-by: Pamplemousse <xav.maso@gmail.com>
 ---
- doc/builders/packages/index.xml               |  1 +
- .../packages/security-wordlists.section.md    | 70 +++++++++++++++++++
- 2 files changed, 71 insertions(+)
- create mode 100644 doc/builders/packages/security-wordlists.section.md
+ pkgs/tools/security/wordlists/default.nix | 10 +++++++---
+ pkgs/tools/security/wordlists/nmap.nix    |  4 ++--
+ pkgs/tools/security/wordlists/wfuzz.nix   |  8 ++++----
+ 3 files changed, 13 insertions(+), 9 deletions(-)
 
-diff --git a/doc/builders/packages/index.xml b/doc/builders/packages/index.xml
-index a2bcd4315311..c2336c370e30 100644
---- a/doc/builders/packages/index.xml
-+++ b/doc/builders/packages/index.xml
-@@ -21,6 +21,7 @@
-  <xi:include href="opengl.section.xml" />
-  <xi:include href="shell-helpers.section.xml" />
-  <xi:include href="steam.section.xml" />
-+ <xi:include href="security-wordlists.section.xml" />
-  <xi:include href="cataclysm-dda.section.xml" />
-  <xi:include href="urxvt.section.xml" />
-  <xi:include href="weechat.section.xml" />
-diff --git a/doc/builders/packages/security-wordlists.section.md b/doc/builders/packages/security-wordlists.section.md
-new file mode 100644
-index 000000000000..dfa43bc82ff4
---- /dev/null
-+++ b/doc/builders/packages/security-wordlists.section.md
-@@ -0,0 +1,70 @@
-+# Security Wordlists {#security-Wordlists}
-+
-+The `security-wordlists` package, defined in [pkgs/tools/security/wordlists/](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/security/wordlists/), allows to install and access popular security lists of words.
-+It can be configured to specify which ones to include.
-+
-+## Usage
-+
-+### In a shell
-+
-+Commonly, it can be used with the following:
-+
-+- Get a shell with the `security-wordlists` package including the `nmap` and `rockyou` wordlists.
-+```bash
-+nix-shell -p 'security-wordlists.withLists(ps: with ps; [ nmap rockyou ])'
-+```
-+- Two commands are available in this shell:
-+  - `wordlists`, to spell out the available wordlists and their location in the store
-+  ```bash
-+  [nix-shell:~]$ wordlists
-+  /nix/store/<HASH>-wordlists-unstable-2020-11-23/share
-+  └── nmap.lst -> /nix/store/<HASH>-nmap.lst-unstable-2020-10-19/share/nmap.lst
-+  └── rockyou.txt -> /nix/store/y1521i0h8pfkdkv1c91fdp76g49kwki8-rockyou-0.3-1kali3/share/rockyou.txt
-+
-+  0 directories, 2 files
-+  ```
-+  - `wordlists_path`, to print the store location where the included lists are bundled
-+  ```bash
-+  [nix-shell:~]$ wordlists_path
-+  /nix/store/<HASH>-wordlists-unstable-2020-11-23/share
-+
-+  [nix-shell:~]$ cat "$(wordlists_path)/nmap.lst"
-+  [... content of nmap.lst ...]
-+  ```
-+
-+### In an expression
-+
-+The different security wordlists available can themselves individually be imported inside a nix expression.
-+For example:
-+
-+```nix
-+with import <nixpkgs> { };
-+
-+stdenv.mkDerivation {
-+  name = "example";
-+
-+  buildInputs = with security-wordlists.pkgs; [ nmap rockyou ];
-+
-+  # [...]
-+}
-+```
-+
-+## Help
-+
-+### List the available wordlists
-+
-+```nix
-+# list_wordlists.nix
-+with import <nixpkgs> {};
-+
-+let
-+  scopeAttrs = builtins.attrNames (stdenv.lib.makeScope pkgs.newScope(_: {}));
-+in
-+  builtins.attrNames (
-+    builtins.removeAttrs pkgs.security-wordlists.pkgs scopeAttrs
-+  )
-+```
-+
-+```bash
-+nix-instantiate --eval list_wordlists.nix
-+```
+diff --git a/pkgs/tools/security/wordlists/default.nix b/pkgs/tools/security/wordlists/default.nix
+index b2fb19006922..738b9abc005c 100644
+--- a/pkgs/tools/security/wordlists/default.nix
++++ b/pkgs/tools/security/wordlists/default.nix
+@@ -8,15 +8,19 @@
+ let
+   _wordlistData =
+     [ { name = "dirbuster"; expressionPath = ./dirbuster.nix; }
+-      { name = "nmap"; expressionPath = ./nmap.nix; }
++      { name = "nmap"; expressionPath = ./nmap.nix; needsPackage = true; }
+       { name = "rockyou"; expressionPath = ./rockyou.nix; }
+       { name = "seclists"; expressionPath = ./seclists.nix; }
+-      { name = "wfuzz"; expressionPath = ./wfuzz.nix; }
++      { name = "wfuzz"; expressionPath = ./wfuzz.nix; needsPackage = true; }
+     ];
+ 
+   scopedWordlists = lib.makeScope pkgs.newScope (self: with self;
+     let _packageWithLinkCommandFrom = acc: datum:
+-        let p = callPackage datum.expressionPath {};
++      # Some wordlists are based on an already existing `nixpkgs` package; Pass it as parameter of the expression.
++      let parameters = {}
++        // lib.optionalAttrs ((builtins.elem "needsPackage" (builtins.attrNames datum)) && datum.needsPackage) { ${datum.name} = pkgs.${datum.name}; };
++      in
++        let p = callPackage datum.expressionPath parameters;
+         in acc // { ${datum.name} = p; };
+     in builtins.foldl' _packageWithLinkCommandFrom {} _wordlistData
+   );
+diff --git a/pkgs/tools/security/wordlists/nmap.nix b/pkgs/tools/security/wordlists/nmap.nix
+index 4b1e24bc6307..d7a698220eaa 100644
+--- a/pkgs/tools/security/wordlists/nmap.nix
++++ b/pkgs/tools/security/wordlists/nmap.nix
+@@ -1,6 +1,6 @@
+ { fetchFromGitHub
+ , lib
+-, pkgs
++, nmap
+ , stdenv
+ }:
+ 
+@@ -27,7 +27,7 @@ in stdenv.mkDerivation {
+   passthru = { inherit shared; };
+ 
+   meta = with lib; {
+-    inherit (pkgs.nmap.meta) homepage license;
++    inherit (nmap.meta) homepage license;
+     maintainers = with maintainers; [ pamplemousse ];
+   };
+ }
+diff --git a/pkgs/tools/security/wordlists/wfuzz.nix b/pkgs/tools/security/wordlists/wfuzz.nix
+index 1d42e91ef98e..78f9c95d28d9 100644
+--- a/pkgs/tools/security/wordlists/wfuzz.nix
++++ b/pkgs/tools/security/wordlists/wfuzz.nix
+@@ -1,6 +1,6 @@
+ { lib
+-, pkgs
+ , stdenv
++, wfuzz
+ }:
+ 
+ let
+@@ -8,9 +8,9 @@ let
+ 
+ in stdenv.mkDerivation {
+   pname = "wfuzz";
+-  version = pkgs.wfuzz.version;
++  inherit (wfuzz) version;
+ 
+-  src = pkgs.wfuzz.src + "/wordlist";
++  src = wfuzz.src + "/wordlist";
+ 
+   installPhase = ''
+     mkdir -p $out/share
+@@ -20,7 +20,7 @@ in stdenv.mkDerivation {
+   passthru = { inherit shared; };
+ 
+   meta = with lib; {
+-    inherit (pkgs.wfuzz.meta) license homepage;
++    inherit (wfuzz.meta) license homepage;
+     maintainers = with maintainers; [ pamplemousse ];
+   };
+ }
