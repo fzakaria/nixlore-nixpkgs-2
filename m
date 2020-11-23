@@ -1,27 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podcast: init at 0.17.5
-Date: Mon, 23 Nov 2020 17:01:45 +0000
-Message-ID: <103203.rc528858611@nixpkgs.nixlore.dev>
-In-Reply-To: <103203.patch.f9088f82e653@nixpkgs.nixlore.dev>
-References: <103203@nixpkgs.nixlore.dev> <103203.patch.f9088f82e653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chars: init at 0.5.0
+Date: Mon, 23 Nov 2020 18:18:02 +0000
+Message-ID: <103363.c732338631@nixpkgs.nixlore.dev>
+In-Reply-To: <103363@nixpkgs.nixlore.dev>
+References: <103363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103203#discussion_r528858611
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103363#issuecomment-732338631
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/podcast/default.nix b/pkgs/tools/networking/podcast/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "1g1a6yw0zxyc6vjlbycvwnm501b5hz1xkz2lnadscvmlhnld0cc2";
-> +  };
-> +
-> +  cargoSha256 = "0h97j6g988xjm0b2yv2cpzdcwzs1srznpl7h7ibqps8pbblfi5rs";
-> +
-> +  cargoPatches = [ ./cargo-lock.patch ];
+Result of `nixpkgs-review pr 103363` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Could you also try to send this upstream? The patch is quite large.
+  1 package built:
+
+- chars
