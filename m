@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] acpica-tools: 20200430 -> 20200925 (and remove redundant iasl package)
-Date: Mon, 23 Nov 2020 16:00:41 +0000
-Message-ID: <101821.rc528813022@nixpkgs.nixlore.dev>
+Date: Mon, 23 Nov 2020 16:27:35 +0000
+Message-ID: <101821.rc528834372@nixpkgs.nixlore.dev>
 In-Reply-To: <101821.rc528596246@nixpkgs.nixlore.dev>
 References: <101821@nixpkgs.nixlore.dev> <101821.rc528596246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101821#discussion_r528813022
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101821#discussion_r528834372
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,8 @@ Content-Transfer-Encoding: 8bit
 >    iana_etc = iana-etc;  # added 2017-03-08
 > +  iasl = acpica-tools;  # added 2020-10-27
 
-Generally an error is thrown when the package is removed to notify the user of the removal. Otherwise their configs could throw errors which can be hard to track down. I would write in the message that ``acpica-tools`` is a drop in replacement and should work without any changes. The problem is that we don't know if it works in every use case and people could be surprised by the sudden change they where not informed about.
+In this particular case I'd be hard stretched to think of a reason why the replacement wouldn't work.
+
+iasl and acpica-tools are literally the same thing, we used to have two derivations built from the same source, it's just that the iasl derivation only kept one of the multiple built binaries, whereas acpica-tools kept all of them except iasl. The ${pkg}/bin/iasl is exactly the same for pkg = iasl and pkg = acpica-tools.
+
+I won't push back any further if you don't think this explanation is convincing, I don't particularly feel strongly either way.
