@@ -1,24 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.gidgethub: 4.1.1 -> 4.2.0
-Date: Mon, 23 Nov 2020 14:30:57 +0000
-Message-ID: <104443.r536524801@nixpkgs.nixlore.dev>
-In-Reply-To: <104443@nixpkgs.nixlore.dev>
-References: <104443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.ledgerwallet: init at 0.1.2
+Date: Mon, 23 Nov 2020 14:39:14 +0000
+Message-ID: <104506.c732203271@nixpkgs.nixlore.dev>
+In-Reply-To: <104506@nixpkgs.nixlore.dev>
+References: <104506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104443#pullrequestreview-536524801
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104506#issuecomment-732203271
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+review comments addressed.
 
-LGTM
+> Also can you add a pythonImportsCheck? The package does not ship any tests so we make sure it can at least be imported.
 
-Result of nixpkgs-review pr 104443 [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python37Packages.gidgethub
-- python38Packages.gidgethub
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+This was already there I think, unless I'm not understanding what you meant?
