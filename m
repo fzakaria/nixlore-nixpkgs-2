@@ -1,27 +1,15 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wezterm: initial package
-Date: Mon, 23 Nov 2020 21:10:44 +0000
-Message-ID: <104704.rc528997483@nixpkgs.nixlore.dev>
-In-Reply-To: <104704.rc528979472@nixpkgs.nixlore.dev>
-References: <104704@nixpkgs.nixlore.dev> <104704.rc528979472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parted: build with python3
+Date: Mon, 23 Nov 2020 21:12:13 +0000
+Message-ID: <104703.c732428689@nixpkgs.nixlore.dev>
+In-Reply-To: <104703@nixpkgs.nixlore.dev>
+References: <104703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104704#discussion_r528997483
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104703#issuecomment-732428689
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +    libGLU
-> +    libGL
-> +    fontconfig
-> +    freetype
-> +  ];
-> +
-> +  pname = "wezterm";
-> +  version = "3bd8d8c84591f4d015ff9a47ddb478e55c231fda";
-
-I can't but I can certainly ask @wez to do so :-)
+Lets wait for ofborg but I think this is going to be a mass rebuild.
