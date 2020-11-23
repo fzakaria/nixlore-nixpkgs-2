@@ -1,15 +1,27 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] creddump: fix src
-Date: Mon, 23 Nov 2020 06:32:02 +0000
-Message-ID: <104128.merged.1606113122@nixpkgs.nixlore.dev>
-In-Reply-To: <104128@nixpkgs.nixlore.dev>
-References: <104128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 0.3.15 -> 0.3.16
+Date: Mon, 23 Nov 2020 06:33:57 +0000
+Message-ID: <104553.rc528492192@nixpkgs.nixlore.dev>
+In-Reply-To: <104553.rc528489393@nixpkgs.nixlore.dev>
+References: <104553@nixpkgs.nixlore.dev> <104553.rc528489393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104128
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104553#discussion_r528492192
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80cb81b294b5093c8cd2341322476426c0ca35f7.
+> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
+> @@ -61,27 +57,26 @@ in {
+> [...]
+>  
+>      environment.systemPackages = [ pkgs.pipewire ]
+> -                                 ++ lib.optional cfg.jack.enable jack-libs
+> -                                 ++ lib.optional cfg.pulse.enable pulse-libs;
+> +                                 ++ lib.optional cfg.jack.enable jack-libs;
+>  
+> -    systemd.packages = [ pkgs.pipewire ];
+> +    systemd.packages = [ pkgs.pipewire ] ++ lib.optional cfg.pulse.enable [ pkgs.pipewire.pulse ];
+
+Or rather, we could use `lib.optionals`
