@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] transmission: use freeformType on settings and various fixes
-Date: Sat, 21 Nov 2020 06:07:14 +0000
-Message-ID: <96655.c731515098@nixpkgs.nixlore.dev>
-In-Reply-To: <96655@nixpkgs.nixlore.dev>
-References: <96655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nss: add option to use p11-kit
+Date: Mon, 23 Nov 2020 12:09:52 +0000
+Message-ID: <96763.c732122915@nixpkgs.nixlore.dev>
+In-Reply-To: <96763@nixpkgs.nixlore.dev>
+References: <96763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96655#issuecomment-731515098
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96763#issuecomment-732122915
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/379
+Can you please target staging with the mass rebuild and fix the merge conflict?
