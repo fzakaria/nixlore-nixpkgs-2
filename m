@@ -1,26 +1,35 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] terraform-providers: handle go modules
-Date: Mon, 23 Nov 2020 19:24:10 +0000
-Message-ID: <104667.c732374055@nixpkgs.nixlore.dev>
-In-Reply-To: <104667@nixpkgs.nixlore.dev>
-References: <104667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nibabel: remove `platforms` from `meta`
+Date: Mon, 23 Nov 2020 19:24:36 +0000
+Message-ID: <104700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104667#issuecomment-732374055
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104700
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104667` [1](https://github.com/Mic92/nixpkgs-review)
+since Aarch64 is now supported
 
-  8 packages built:
+- see https://github.com/nipy/nibabel/issues/861
 
-- terraform-full
-- terraform-providers.aws
-- terraform-providers.cloudfoundry
-- terraform-providers.hcloud
-- terraform-providers.keycloak
-- terraform-providers.linuxbox
-- terraform-providers.shell
-- terraform_0_11-full
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104700
+base-commit: eb8f06106dbcaf88d10a559257885932cd85cfca
