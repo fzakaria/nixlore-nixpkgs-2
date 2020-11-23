@@ -1,15 +1,19 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Melt is missing in `bin` directory of Shotcut
-Date: Mon, 23 Nov 2020 16:09:22 +0000
-Message-ID: <104666.c732260469@nixpkgs.nixlore.dev>
-In-Reply-To: <104666@nixpkgs.nixlore.dev>
-References: <104666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.12.0 -> 0.13.0
+Date: Mon, 23 Nov 2020 16:09:53 +0000
+Message-ID: <104659.c732260789@nixpkgs.nixlore.dev>
+In-Reply-To: <104659@nixpkgs.nixlore.dev>
+References: <104659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104666#issuecomment-732260469
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104659#issuecomment-732260789
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have to apologize for not testing the export after updating to shotcut-20.10.31
+Result of `nixpkgs-review pr 104659` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- trivy
