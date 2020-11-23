@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oniguruma: 6.9.5_rev1 -> 6.9.6
-Date: Mon, 23 Nov 2020 22:21:38 +0000
-Message-ID: <104263.merged.1606170098@nixpkgs.nixlore.dev>
-In-Reply-To: <104263@nixpkgs.nixlore.dev>
-References: <104263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jamomacore: remove as unmaintained
+Date: Mon, 23 Nov 2020 22:39:59 +0000
+Message-ID: <104446.c732467490@nixpkgs.nixlore.dev>
+In-Reply-To: <104446@nixpkgs.nixlore.dev>
+References: <104446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104263
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104446#issuecomment-732467490
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 90bc70bbd2a1164f1dd98946f6732ac971fca102.
+> I am not sure what their "release" suffix a19 means, but from other tags I guess alpha, and the fetch phase doesn't work:
+
+In that case I think it's best to wait for the 3.0.0 stable
