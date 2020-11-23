@@ -1,17 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jamomacore: remove as unmaintained
-Date: Mon, 23 Nov 2020 22:39:59 +0000
-Message-ID: <104446.c732467490@nixpkgs.nixlore.dev>
-In-Reply-To: <104446@nixpkgs.nixlore.dev>
-References: <104446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] nixos/kubernetes: add extraSANs to kubelet TLS cert.
+Date: Mon, 23 Nov 2020 23:51:14 +0000
+Message-ID: <104408.c732492371@nixpkgs.nixlore.dev>
+In-Reply-To: <104408@nixpkgs.nixlore.dev>
+References: <104408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104446#issuecomment-732467490
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104408#issuecomment-732492371
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am not sure what their "release" suffix a19 means, but from other tags I guess alpha, and the fetch phase doesn't work:
-
-In that case I think it's best to wait for the 3.0.0 stable
+Looks good to me.
