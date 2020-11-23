@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] postgresql: add debug versions
-Date: Mon, 23 Nov 2020 07:53:37 +0000
-Message-ID: <103287.c731990573@nixpkgs.nixlore.dev>
-In-Reply-To: <103287@nixpkgs.nixlore.dev>
-References: <103287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dogdns: install shell completions and man page
+Date: Mon, 23 Nov 2020 08:20:35 +0000
+Message-ID: <103192.closed.1606119635@nixpkgs.nixlore.dev>
+In-Reply-To: <103192@nixpkgs.nixlore.dev>
+References: <103192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103287#issuecomment-731990573
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103192
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/382
+Closed without merging.
