@@ -1,27 +1,33 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] py-spy: init at 0.3.3
-Date: Mon, 23 Nov 2020 22:02:54 +0000
-Message-ID: <104695.rc529024794@nixpkgs.nixlore.dev>
-In-Reply-To: <104695.rc528911042@nixpkgs.nixlore.dev>
-References: <104695@nixpkgs.nixlore.dev> <104695.rc528911042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2020.11.21.1 -> 2020.11.24
+Date: Mon, 23 Nov 2020 22:03:12 +0000
+Message-ID: <104710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104695#discussion_r529024794
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104710
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/py-spy/default.nix b/pkgs/development/tools/py-spy/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  NIX_CFLAGS_COMPILE = "-L${libunwind}/lib";
-> +
-> +  # error: linker `arm-linux-gnueabihf-gcc` not found
-> +  preConfigure = stdenv.lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
-> +    export RUSTFLAGS="-Clinker=$CC"
-> +  '';
-> +
-> +  doCheck = false;
+https://github.com/ytdl-org/youtube-dl/releases/tag/2020.11.24
 
-I needed a cross build so didn't want to deal with the tests pulling in extra stuff, but turns out they just need a  python binary.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104710
+base-commit: 9d3ab08ce6f04b58a466018bed688a9c74db4455
