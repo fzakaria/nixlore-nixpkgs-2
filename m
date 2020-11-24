@@ -1,143 +1,72 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/90] selinux: 2.9 -> 3.0 (#104087)
-Date: Tue, 24 Nov 2020 16:21:31 +0000
-Message-ID: <104781.patch.70ecb218f1d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/90] nixosTests.podman: run default backends, don't run runc rootless
+Date: Tue, 24 Nov 2020 16:21:32 +0000
+Message-ID: <104781.patch.90d5bdb12fc4@nixpkgs.nixlore.dev>
 In-Reply-To: <104781@nixpkgs.nixlore.dev>
 References: <104781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/70ecb218f1d12ee4825d1c511573be51038af70b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/90d5bdb12fc4db671db9ec11043fe26f51c88404
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notably, Python 2 code is not be supported in this project anymore and
-new Python code should be written only for Python 3, which is no longer
-restricted to Python 3.7 (see 780fb563c74171aafc2fb802cfdebd56a68d0705,
-5dfd3c497540bb172ff0d04cc8eb5ecbeb59b938)
+The runc backend doesn't work with unified cgroup hierarchy, and it
+failing is a known issue.
 
-https://github.com/SELinuxProject/selinux/releases/tag/20191204
+However, the default backends should work in both rootless and as-root
+scenarios, so make sure we test these.
 ---
- pkgs/os-specific/linux/libselinux/default.nix | 20 +++++++++++--------
- pkgs/os-specific/linux/libsepol/default.nix   |  6 +++---
- pkgs/top-level/all-packages.nix               |  4 +---
- pkgs/top-level/python-packages.nix            |  4 ++--
- 4 files changed, 18 insertions(+), 16 deletions(-)
+ nixos/tests/podman.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/libselinux/default.nix b/pkgs/os-specific/linux/libselinux/default.nix
-index 741c51e2233b..4dfd6a3f2cd6 100644
---- a/pkgs/os-specific/linux/libselinux/default.nix
-+++ b/pkgs/os-specific/linux/libselinux/default.nix
-@@ -1,26 +1,26 @@
- { stdenv, fetchurl, pcre, pkgconfig, libsepol
--, enablePython ? true, swig ? null, python ? null
-+, enablePython ? true, swig ? null, python3 ? null
- , fts
- }:
+diff --git a/nixos/tests/podman.nix b/nixos/tests/podman.nix
+index cd8c2b4308c8..bccd2de7c9b9 100644
+--- a/nixos/tests/podman.nix
++++ b/nixos/tests/podman.nix
+@@ -34,7 +34,6 @@ import ./make-test-python.nix (
+       podman.wait_for_unit("sockets.target")
+       start_all()
  
--assert enablePython -> swig != null && python != null;
-+assert enablePython -> swig != null && python3 != null;
+-
+       with subtest("Run container as root with runc"):
+           podman.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
+           podman.succeed(
+@@ -53,22 +52,32 @@ import ./make-test-python.nix (
+           podman.succeed("podman stop sleeping")
+           podman.succeed("podman rm sleeping")
  
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "libselinux";
--  version = "2.9";
-+  version = "3.0";
-   inherit (libsepol) se_release se_url;
- 
-   outputs = [ "bin" "out" "dev" "man" ] ++ optional enablePython "py";
- 
-   src = fetchurl {
-     url = "${se_url}/${se_release}/libselinux-${version}.tar.gz";
--    sha256 = "14r69mgmz7najf9wbizvp68q56mqx4yjbkxjlbcqg5a47s3wik0v";
-+    sha256 = "0cr4p0qkr4qd5z1x677vwhz6mlz55kxyijwi2dmrvbhxcw7v78if";
-   };
- 
--  nativeBuildInputs = [ pkgconfig ] ++ optionals enablePython [ swig python ];
--  buildInputs = [ libsepol pcre fts ] ++ optionals enablePython [ python ];
-+  nativeBuildInputs = [ pkgconfig ] ++ optionals enablePython [ swig python3 ];
-+  buildInputs = [ libsepol pcre fts ] ++ optionals enablePython [ python3 ];
- 
-   # drop fortify here since package uses it by default, leading to compile error:
-   # command-line>:0:0: error: "_FORTIFY_SOURCE" redefined [-Werror]
-@@ -35,14 +35,18 @@ stdenv.mkDerivation rec {
-     "MAN3DIR=$(man)/share/man/man3"
-     "MAN5DIR=$(man)/share/man/man5"
-     "MAN8DIR=$(man)/share/man/man8"
--    "PYTHON=${python.pythonForBuild}/bin/python"
--    "PYTHONLIBDIR=$(py)/${python.sitePackages}"
-+    "PYTHON=${python3.pythonForBuild}/bin/python"
-+    "PYTHONLIBDIR=$(py)/${python3.sitePackages}"
-     "SBINDIR=$(bin)/sbin"
-     "SHLIBDIR=$(out)/lib"
- 
-     "LIBSEPOLA=${stdenv.lib.getLib libsepol}/lib/libsepol.a"
-   ];
- 
-+  preInstall = ''
-+    mkdir -p $py/${python3.sitePackages}/selinux
-+  '';
+-      with subtest("Run container rootless with runc"):
++      with subtest("Run container as root with the default backend"):
++          podman.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
++          podman.succeed(
++              "podman run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
++          )
++          podman.succeed("podman ps | grep sleeping")
++          podman.succeed("podman stop sleeping")
++          podman.succeed("podman rm sleeping")
 +
-   installTargets = [ "install" ] ++ optional enablePython "install-pywrap";
++      with subtest("Run container rootless with crun"):
+           podman.succeed(su_cmd("tar cv --files-from /dev/null | podman import - scratchimg"))
+           podman.succeed(
+               su_cmd(
+-                  "podman run --runtime=runc -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
++                  "podman run --runtime=crun -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
+               )
+           )
+           podman.succeed(su_cmd("podman ps | grep sleeping"))
+           podman.succeed(su_cmd("podman stop sleeping"))
+           podman.succeed(su_cmd("podman rm sleeping"))
++      # As of 2020-11-20, the runc backend doesn't work with cgroupsv2 yet, so we don't run that test.
  
-   meta = removeAttrs libsepol.meta ["outputsToInstall"] // {
-diff --git a/pkgs/os-specific/linux/libsepol/default.nix b/pkgs/os-specific/linux/libsepol/default.nix
-index 497961af11b4..3592ba1637c1 100644
---- a/pkgs/os-specific/linux/libsepol/default.nix
-+++ b/pkgs/os-specific/linux/libsepol/default.nix
-@@ -2,15 +2,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libsepol";
--  version = "2.9";
--  se_release = "20190315";
-+  version = "3.0";
-+  se_release = "20191204";
-   se_url = "https://github.com/SELinuxProject/selinux/releases/download";
- 
-   outputs = [ "bin" "out" "dev" "man" ];
- 
-   src = fetchurl {
-     url = "${se_url}/${se_release}/libsepol-${version}.tar.gz";
--    sha256 = "0p8x7w73jn1nysx1d7416wqrhbi0r6isrjxib7jf68fi72q14jx3";
-+    sha256 = "0ygb6dh5lng91xs6xiqf5v0nxa68qmjc787p0s5h9w89364f2yjv";
-   };
- 
-   nativeBuildInputs = [ flex ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 964ebcbe9779..4fbc808bdeb2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18505,9 +18505,7 @@ in
- 
-   keyutils = callPackage ../os-specific/linux/keyutils { };
- 
--  libselinux = callPackage ../os-specific/linux/libselinux {
--    python = python37;
--  };
-+  libselinux = callPackage ../os-specific/linux/libselinux { };
- 
-   libsemanage = callPackage ../os-specific/linux/libsemanage {
-     python = python3;
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c46cec5436e7..72a14222f252 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3447,13 +3447,13 @@ in {
-       p.overrideAttrs (super: {
-         meta = super.meta // {
-           outputsToInstall = [ "py" ];
--          broken = (super.meta.broken or false) || pythonAtLeast "3.8";
-+          broken = super.meta.broken or isPy27;
-         };
-       }))
-     (p:
-       p.override {
-         enablePython = true;
--        inherit python;
-+        python3 = python;
-       })
-     (p: p.py)
-   ];
+-      with subtest("Run container rootless with crun"):
++      with subtest("Run container rootless with the default backend"):
+           podman.succeed(su_cmd("tar cv --files-from /dev/null | podman import - scratchimg"))
+           podman.succeed(
+               su_cmd(
+-                  "podman run --runtime=crun -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
++                  "podman run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
+               )
+           )
+           podman.succeed(su_cmd("podman ps | grep sleeping"))
