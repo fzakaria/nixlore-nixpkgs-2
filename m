@@ -1,61 +1,15 @@
-From: "yoctocell" <yoctocell@disroot.org>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 83/90] [staging] openssh: Fix EOF: command not found
-Date: Tue, 24 Nov 2020 16:22:11 +0000
-Message-ID: <104781.patch.4c8c8d2ce514@nixpkgs.nixlore.dev>
+Subject: [PATCH 84/90] Merge staging into staging-next
+Date: Tue, 24 Nov 2020 16:22:12 +0000
+Message-ID: <104781.patch.d43e221a3d45@nixpkgs.nixlore.dev>
 In-Reply-To: <104781@nixpkgs.nixlore.dev>
 References: <104781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/4c8c8d2ce514b37816dbae0d79afd5a742fa7671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/d43e221a3d45cb2cda5d1a3cf2bc8768260a28ed
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/openssh/default.nix     |  3 +++
- .../openssh/ssh-copy-id-fix-eof.patch         | 21 +++++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/tools/networking/openssh/ssh-copy-id-fix-eof.patch
-
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index 1a96cc58d58a..ac40ad3f1fbb 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -53,6 +53,9 @@ stdenv.mkDerivation rec {
-       ./dont_create_privsep_path.patch
- 
-       ./ssh-keysign.patch
-+
-+      # See https://github.com/openssh/openssh-portable/pull/206
-+      ./ssh-copy-id-fix-eof.patch
-     ]
-     ++ optional withGssapiPatches (assert withKerberos; gssapiPatch);
- 
-diff --git a/pkgs/tools/networking/openssh/ssh-copy-id-fix-eof.patch b/pkgs/tools/networking/openssh/ssh-copy-id-fix-eof.patch
-new file mode 100644
-index 000000000000..4ba2b562f556
---- /dev/null
-+++ b/pkgs/tools/networking/openssh/ssh-copy-id-fix-eof.patch
-@@ -0,0 +1,21 @@
-+diff --git a/contrib/ssh-copy-id b/contrib/ssh-copy-id
-+index 392f64f..a769077 100644
-+--- a/contrib/ssh-copy-id
-++++ b/contrib/ssh-copy-id
-+@@ -247,7 +247,7 @@ installkeys_sh() {
-+   #    the -z `tail ...` checks for a trailing newline. The echo adds one if was missing
-+   #    the cat adds the keys we're getting via STDIN
-+   #    and if available restorecon is used to restore the SELinux context
-+-  INSTALLKEYS_SH=$(tr '\t\n' ' ' <<-EOF)
-++  INSTALLKEYS_SH=$(tr '\t\n' ' ' <<-EOF
-+ 	cd;
-+ 	umask 077;
-+ 	mkdir -p $(dirname "${AUTH_KEY_FILE}") &&
-+@@ -258,6 +258,7 @@ installkeys_sh() {
-+ 	  restorecon -F .ssh ${AUTH_KEY_FILE};
-+ 	fi
-+ EOF
-++  )
-+ 
-+   # to defend against quirky remote shells: use 'exec sh -c' to get POSIX;
-+   printf "exec sh -c '%s'" "${INSTALLKEYS_SH}"
+[nixlore: commit d43e221a3d45cb2cda5d1a3cf2bc8768260a28ed is a merge and has no patch of its own.]
