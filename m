@@ -1,15 +1,26 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat: 0.17.0 -> 0.17.1
-Date: Tue, 24 Nov 2020 21:39:55 +0000
-Message-ID: <104804.merged.1606253995@nixpkgs.nixlore.dev>
-In-Reply-To: <104804@nixpkgs.nixlore.dev>
-References: <104804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python37Packages.b2sdk: 1.1.4 -> 1.2.0, backblaze-b2: 2.0.2 -> 2.1.0
+Date: Tue, 24 Nov 2020 21:41:01 +0000
+Message-ID: <104807.c733249434@nixpkgs.nixlore.dev>
+In-Reply-To: <104807@nixpkgs.nixlore.dev>
+References: <104807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104804
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104807#issuecomment-733249434
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9da2428ad6fe016ad16dc98ee4daae52a508a5b8.
+Result of `nixpkgs-review pr 104807` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- backblaze-b2
+- deja-dup
+- duplicity
+- duply
+- python37Packages.b2sdk
+- python37Packages.phx-class-registry
+- python38Packages.b2sdk
+- python38Packages.phx-class-registry
