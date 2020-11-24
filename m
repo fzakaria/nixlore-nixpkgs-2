@@ -1,35 +1,37 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "timstott" <timstott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: fix broken rpath on Darwin
-Date: Tue, 24 Nov 2020 18:26:23 +0000
-Message-ID: <104593.rc529789865@nixpkgs.nixlore.dev>
-In-Reply-To: <104593.rc529771821@nixpkgs.nixlore.dev>
-References: <104593@nixpkgs.nixlore.dev> <104593.rc529771821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] terraform-providers: handle go modules
+Date: Tue, 24 Nov 2020 18:28:04 +0000
+Message-ID: <104667.rc529790828@nixpkgs.nixlore.dev>
+In-Reply-To: <104667.patch.071f99560451@nixpkgs.nixlore.dev>
+References: <104667@nixpkgs.nixlore.dev> <104667.patch.071f99560451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104593#discussion_r529789865
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104667#discussion_r529790828
+X-GitHub-Login: timstott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-> @@ -103,8 +103,11 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/networking/cluster/terraform-providers/update-provider b/pkgs/applications/networking/cluster/terraform-providers/update-provider
+> @@ -47,31 +88,62 @@ prefetch_github() {
 > [...]
->    '';
->  
-> +  # version string may have 3 elements; dynamic library naming only contains the first 2
-> +  dylib_version = lib.versions.majorMinor version;
->    preFixup = lib.optionalString stdenv.isDarwin ''
-> -    install_name_tool -change libgs.dylib.${version} $out/lib/libgs.dylib.${version} $out/bin/gs
-> +    install_name_tool -change libgs.dylib.$dylib_version $out/lib/libgs.dylib.$dylib_version $out/bin/gs
-> +    $out/bin/gs --version
+> -    "provider-source-address": "$provider_source_address"
+> -  }
+> -}
+> -EOF
+> -
+> -original_provider_list="$(mktemp)"
+> -cat providers.json > "$original_provider_list"
+> +if [[ $old_vendor_sha256 != "null" || "$vendor" = 1 ]]; then
 
-I understand what you mean!
+:raising_hand: When a Go module vendors its dependencies, the `buildGoModule` function expects `vendorSha256 = null`, otherwise the build fails with:
+```
+configuring
+building
+vendor folder exists, please set 'vendorSha256 = null;' in your expression
+```
 
-Unfortunately `postCheck` happens before `preFixup` ... my first attempt was to put it there but it was failing.
+Example
+The `terraform-providers.tls` is a Go module that vendors it dependencies. As specified by this script, the update should be run as `./update-provider --vendor tls`, which will error on build with the above message.
 
-I considered not including it, but then there is a silent build failure in the future if linkage issues change. So, in light of that I figured this would be the "lesser evil".
-
-The small consolation is that at least all of this Darwin linkage business is kept in one place, which makes it a bit neater I guess.
-
-Any advice on how to make this cleaner while still maintaining a sanity check? If you feel it's best not to bother I can remove it I suppose.
+I believe that when `--vendor` is specified, then `vendorSha256` needs to be assigned to `null`.
