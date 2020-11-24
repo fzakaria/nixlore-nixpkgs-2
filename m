@@ -1,17 +1,48 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] pythonPackages.pybind11: 2.5.0 -> 2.6.1
-Date: Tue, 24 Nov 2020 12:00:17 +0000
-Message-ID: <104764.c732914585@nixpkgs.nixlore.dev>
-In-Reply-To: <104764@nixpkgs.nixlore.dev>
-References: <104764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gitlab: 13.6.0 -> 13.6.1
+Date: Tue, 24 Nov 2020 12:11:30 +0000
+Message-ID: <104689.c732933035@nixpkgs.nixlore.dev>
+In-Reply-To: <104689@nixpkgs.nixlore.dev>
+References: <104689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104764#issuecomment-732914585
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104689#issuecomment-732933035
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ok. I tried to run the `nixpkgs-review` on this PR but wants to download 20GiB of data an build like 900 packages. Should this go into `staging` instead of `master`?
+Full patch from our config repo:
 
-Lets wait for ofborg. If he confirms this is a mass rebuild (500+) then it should go through staging.
+```patch
+diff --git a/4pkgs/gitlab/gitaly/default.nix b/4pkgs/gitlab/gitaly/default.nix
+index 309e9900..48271faa 100644
+--- a/4pkgs/gitlab/gitaly/default.nix
++++ b/4pkgs/gitlab/gitaly/default.nix
+@@ -1,5 +1,7 @@
+-{ stdenv, fetchFromGitLab, fetchFromGitHub, buildGoPackage, ruby,
+-  bundlerEnv, pkgconfig, libgit2_0_27 }:
++{ stdenv, fetchFromGitLab, fetchFromGitHub, buildGoPackage, ruby
++, bundlerEnv, pkgconfig
++# libgit2 + dependencies
++, libgit2, openssl, zlib, pcre, http-parser }:
+
+ let
+   rubyEnv = bundlerEnv rec {
+@@ -30,13 +32,14 @@ in buildGoPackage rec {
+   };
+
+   goPackagePath = "gitlab.com/gitlab-org/gitaly";
++  GOFLAGS = "-tags=static,system_libgit2";
+
+   passthru = {
+     inherit rubyEnv;
+   };
+
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ rubyEnv.wrappedRuby libgit2_0_27 ];
++  buildInputs = [ rubyEnv.wrappedRuby libgit2 openssl zlib pcre http-parser ];
+   goDeps = ./deps.nix;
+   preBuild = "rm -rf go/src/gitlab.com/gitlab-org/labkit/vendor";
+
+```
