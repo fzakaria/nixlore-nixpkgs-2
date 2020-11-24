@@ -1,15 +1,23 @@
-From: "Fuseteam" <Fuseteam@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc8102: bootstrap with ghc8102BinaryMinimal on aarch32
-Date: Tue, 24 Nov 2020 04:05:12 +0000
-Message-ID: <104683.c732639724@nixpkgs.nixlore.dev>
-In-Reply-To: <104683@nixpkgs.nixlore.dev>
-References: <104683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/network-interfaces: fix typo in udev rule syntax
+Date: Tue, 24 Nov 2020 04:09:40 +0000
+Message-ID: <104734.rc529189614@nixpkgs.nixlore.dev>
+In-Reply-To: <104734.patch.2263fa56988d@nixpkgs.nixlore.dev>
+References: <104734@nixpkgs.nixlore.dev> <104734.patch.2263fa56988d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104683#issuecomment-732639724
-X-GitHub-Login: Fuseteam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104734#discussion_r529189614
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maralorn your suspicion is right i have a low end device so i haven't been able to test it yet, do you have any tips on how i should test it? i do have a setup using github actions that does reproduce the error without the 'fix'
+> diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+> @@ -1246,7 +1246,7 @@ in
+>              '';
+>  
+>              # Udev attributes for systemd to name the device and to create a .device target.
+> -            systemdAttrs = n: ''NAME:="${n}", ENV{INTERFACE}:="${n}", ENV{SYSTEMD_ALIAS}:="/sys/subsystem/net/devices/${n}", TAG+="systemd"'';
+> +            systemdAttrs = n: ''NAME:="${n}", ENV{INTERFACE}="${n}", ENV{SYSTEMD_ALIAS}="/sys/subsystem/net/devices/${n}", TAG+="systemd"'';
+
+looks like maybe you didn't fix the first one?
