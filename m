@@ -1,30 +1,49 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/36] nixos/plasma5: install kirigami2 for SDDM theme
-Date: Tue, 24 Nov 2020 22:05:29 +0000
-Message-ID: <104810.patch.58fd813dafc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/36] kded: add gsettings-desktop-schemas to wrapper
+Date: Tue, 24 Nov 2020 22:05:30 +0000
+Message-ID: <104810.patch.e846a1538678@nixpkgs.nixlore.dev>
 In-Reply-To: <104810@nixpkgs.nixlore.dev>
 References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/58fd813dafc55d9cbbda3edd52e19a09927f0175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/e846a1538678f841adc7afe0ba7d00708fe425ac
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/desktop-managers/plasma5.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/kde-frameworks/kded.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index 8cc579af2ca0..a9b0b8dc23fb 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -238,6 +238,7 @@ in
-           kidletime
-           kimageformats
-           kinit
-+          kirigami2  # In system profile for SDDM theme. TODO: wrapper.
-           kio
-           kjobwidgets
-           knewstuff
+diff --git a/pkgs/development/libraries/kde-frameworks/kded.nix b/pkgs/development/libraries/kde-frameworks/kded.nix
+index 65377789582e..1b326e51de92 100644
+--- a/pkgs/development/libraries/kde-frameworks/kded.nix
++++ b/pkgs/development/libraries/kde-frameworks/kded.nix
+@@ -1,16 +1,22 @@
+ {
+-  mkDerivation, lib, propagate,
++  mkDerivation, lib, propagate, wrapGAppsHook,
+   extra-cmake-modules, kdoctools,
+-  kconfig, kcoreaddons, kcrash, kdbusaddons, kinit, kservice, qtbase,
++  gsettings-desktop-schemas, kconfig, kcoreaddons, kcrash, kdbusaddons, kinit,
++  kservice, qtbase,
+ }:
+ 
+ mkDerivation {
+   name = "kded";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+-  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
++  nativeBuildInputs = [ extra-cmake-modules kdoctools wrapGAppsHook ];
+   buildInputs = [
+-    kconfig kcoreaddons kcrash kdbusaddons kinit kservice qtbase
++    gsettings-desktop-schemas kconfig kcoreaddons kcrash kdbusaddons kinit
++    kservice qtbase
+   ];
+   outputs = [ "out" "dev" ];
+   setupHook = propagate "out";
++  dontWrapGApps = true;
++  preFixup = ''
++    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
+ }
