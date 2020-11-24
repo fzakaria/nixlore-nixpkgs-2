@@ -1,20 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RamKromberg" <RamKromberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] timescaledb: Move unfree library to separate package to fix the license
-Date: Tue, 24 Nov 2020 09:13:26 +0000
-Message-ID: <103507.c732762837@nixpkgs.nixlore.dev>
-In-Reply-To: <103507@nixpkgs.nixlore.dev>
-References: <103507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leo-editor: 6.2.1 -> 6.3
+Date: Tue, 24 Nov 2020 10:16:59 +0000
+Message-ID: <103444.c732800043@nixpkgs.nixlore.dev>
+In-Reply-To: <103444@nixpkgs.nixlore.dev>
+References: <103444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103507#issuecomment-732762837
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103444#issuecomment-732800043
+X-GitHub-Login: RamKromberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 103507` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+@SuperSandro2000 @jonringer thanks for dropping me.
 
-  2 packages built:
+> Can someone clear this up?
 
-- postgresqlPackages.timescaledb (postgresql11Packages.timescaledb)
-- postgresqlPackages.timescaledb-tsl (postgresql11Packages.timescaledb-tsl)
+I just took a screenshot of the error message regarding the missing meta package over here: https://gist.github.com/RamKromberg/262f6ab4ac54e504d697c4235f9b65e9
+
+it's on the bottom left textbox stating:
+```
+livecode.py: can not import meta
+you can install meta with 'pip install meta'
+```
+ my [original issue](https://github.com/NixOS/nixpkgs/issues/89534) also had a proposed solution I hacked together locally but since I don't use leo I didn't feel I should be the one doing it.
+
+anyhow, thanks again and goodluck :)
