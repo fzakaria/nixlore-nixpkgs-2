@@ -1,20 +1,15 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] awscli: 1.18.150 -> 1.18.181
-Date: Tue, 24 Nov 2020 13:04:26 +0000
-Message-ID: <104297.c732960730@nixpkgs.nixlore.dev>
-In-Reply-To: <104297@nixpkgs.nixlore.dev>
-References: <104297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: 1.31.1 -> 1.32.0
+Date: Tue, 24 Nov 2020 13:16:44 +0000
+Message-ID: <104433.c732967095@nixpkgs.nixlore.dev>
+In-Reply-To: <104433@nixpkgs.nixlore.dev>
+References: <104433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104297#issuecomment-732960730
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104433#issuecomment-732967095
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also got errors building awscli and had to downgrade the python package `rsa` as well. Since this awscli version seems to have a requirement on:
-```
-        rsa>=3.1.2,<=4.0.0; python_version=='3.4'
-        rsa>=3.1.2,<=4.5.0; python_version!='3.4'
-```
-https://github.com/aws/aws-cli/blob/1.18.181/setup.cfg
+It seems alright to merge though. @j4m3s-s do you have any time to look into why those few dependencies fail, if they weren't broken on master before?
