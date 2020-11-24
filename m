@@ -1,51 +1,33 @@
-From: "va1entin" <valh@mailbox.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devede: move to GitLab, 4.8.8 -> 4.16.0
-Date: Tue, 24 Nov 2020 21:36:33 +0000
-Message-ID: <104806.patch.edd823b713c6@nixpkgs.nixlore.dev>
-In-Reply-To: <104806@nixpkgs.nixlore.dev>
-References: <104806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python37Packages.b2sdk: 1.1.4 -> 1.2.0, backblaze-b2: 2.0.2 -> 2.1.0
+Date: Tue, 24 Nov 2020 21:37:39 +0000
+Message-ID: <104807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104806/commits/edd823b713c688151b421709130e900813261559
-X-GitHub-Login: va1entin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104807
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-devede: 4.8.8 -> 4.16.0
+###### Motivation for this change
 
-use pname and version
+Closes #103312
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/video/devede/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/applications/video/devede/default.nix b/pkgs/applications/video/devede/default.nix
-index 9bb5518e80f7..921548b5c08c 100644
---- a/pkgs/applications/video/devede/default.nix
-+++ b/pkgs/applications/video/devede/default.nix
-@@ -1,18 +1,18 @@
--{ stdenv, fetchFromGitHub, python3Packages, ffmpeg_3, mplayer, vcdimager, cdrkit, dvdauthor
-+{ stdenv, fetchFromGitLab, python3Packages, ffmpeg_3, mplayer, vcdimager, cdrkit, dvdauthor
- , gtk3, gettext, wrapGAppsHook, gdk-pixbuf, gobject-introspection }:
- 
- let
-   inherit (python3Packages) dbus-python buildPythonApplication pygobject3 urllib3 setuptools;
--
--in buildPythonApplication {
--  name = "devede-4.8.8";
-+in buildPythonApplication rec {
-+  pname = "devede";
-+  version = "4.16.0";
-   namePrefix = "";
- 
--  src = fetchFromGitHub {
-+  src = fetchFromGitLab {
-     owner = "rastersoft";
-     repo = "devedeng";
--    rev = "c518683fbcd793aa92249e4fecafc3c3fea7da68";
--    sha256 = "0ncb8nykchrjlllbzfjpvirmfvfaps9qhilc56kvcw3nzqrnkx8q";
-+    rev = version;
-+    sha256 = "1xb7acjphvn4ya8fgjsvag5gzi9a6c2famfl0ffr8nhb9y8ig9mg";
-   };
- 
-   # Temporary fix
+GitHub: https://github.com/NixOS/nixpkgs/pull/104807
+base-commit: 6f0c00907bbd81b47052eef59f7b284926a77289
