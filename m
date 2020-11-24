@@ -1,19 +1,15 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/tailscale: add package as an option
-Date: Tue, 24 Nov 2020 17:27:36 +0000
-Message-ID: <104785.r537746794@nixpkgs.nixlore.dev>
-In-Reply-To: <104785@nixpkgs.nixlore.dev>
-References: <104785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yed: unmark broken
+Date: Tue, 24 Nov 2020 17:29:09 +0000
+Message-ID: <104572.c733126409@nixpkgs.nixlore.dev>
+In-Reply-To: <104572@nixpkgs.nixlore.dev>
+References: <104572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104785#pullrequestreview-537746794
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104572#issuecomment-733126409
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Why don't we have this for every service by default, I wonder? :smiley_cat:
-
-Reviewed-by: vikanezrimaya <vikanezrimaya@users.noreply.github.com>
+Apparently the gtk3 input isn't needed on darwin, if I unmark it as broken it just works 🤷
