@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dosemu2: init at git 2020-11-04
-Date: Tue, 24 Nov 2020 22:49:01 +0000
-Message-ID: <102819.rc529963855@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2020 22:49:21 +0000
+Message-ID: <102819.rc529964158@nixpkgs.nixlore.dev>
 In-Reply-To: <102819.patch.dc2e34075dbc@nixpkgs.nixlore.dev>
 References: <102819@nixpkgs.nixlore.dev> <102819.patch.dc2e34075dbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102819#discussion_r529963855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102819#discussion_r529964158
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,12 +19,11 @@ Content-Transfer-Encoding: 8bit
 > +pkg-config, libbsd, hexdump, slang, xorg, readline, libao,
 > +gpm, munt, libieee1284 }:
 > +stdenv.mkDerivation {
+> +  name = "dosemu2";
 
 ```suggestion
-{ stdenv, fetchFromGitHub, fetchurl
-, bison, flex, SDL2, udev, libslirp, json_c, autoconf, automake
-, pkg-config, libbsd, hexdump, slang, xorg, readline, libao
-, gpm, munt, libieee1284 }:
-
-stdenv.mkDerivation {
+  pname = "dosemu2";
+  version = "X.X.X"
 ```
+
+Please specify a version.
