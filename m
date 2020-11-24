@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pawn: init at 4.0.5749
-Date: Tue, 24 Nov 2020 16:07:44 +0000
-Message-ID: <100531.c733076364@nixpkgs.nixlore.dev>
-In-Reply-To: <100531@nixpkgs.nixlore.dev>
-References: <100531@nixpkgs.nixlore.dev>
+Subject: Re: chromium build fails, No space left on device
+Date: Tue, 24 Nov 2020 19:09:32 +0000
+Message-ID: <100281.c733177023@nixpkgs.nixlore.dev>
+In-Reply-To: <100281@nixpkgs.nixlore.dev>
+References: <100281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100531#issuecomment-733076364
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100281#issuecomment-733177023
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/384
+See https://github.com/NixOS/nixpkgs/issues/54707#issuecomment-733175648 - this might be fixed in the meantime.
