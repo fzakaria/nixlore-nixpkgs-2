@@ -1,31 +1,31 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] referencesByPopularity: Fix cross compilation
-Date: Tue, 24 Nov 2020 01:06:40 +0000
-Message-ID: <104729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] referencesByPopularity: Fix cross compilation
+Date: Tue, 24 Nov 2020 01:06:41 +0000
+Message-ID: <104729.patch.c3e79669db69@nixpkgs.nixlore.dev>
+In-Reply-To: <104729@nixpkgs.nixlore.dev>
+References: <104729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104729/commits/c3e79669db693d9d468af1cd0c68fe4f9f41d06d
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104729
-base-commit: d60ce0c8c8d49d05389fb5ba0a2074aa774eba44
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 92e68417e479..d01c7d662c9b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -511,7 +511,7 @@ in
+ 
+   nukeReferences = callPackage ../build-support/nuke-references { };
+ 
+-  referencesByPopularity = callPackage ../build-support/references-by-popularity { };
++  referencesByPopularity = buildPackages.callPackage ../build-support/references-by-popularity { };
+ 
+   removeReferencesTo = callPackage ../build-support/remove-references-to { };
+ 
