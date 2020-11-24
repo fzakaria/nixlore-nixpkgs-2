@@ -1,17 +1,25 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] inkscape: add inkcut extension
-Date: Tue, 24 Nov 2020 18:00:10 +0000
-Message-ID: <98491.r537770314@nixpkgs.nixlore.dev>
-In-Reply-To: <98491@nixpkgs.nixlore.dev>
-References: <98491@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2020 18:43:46 +0000
+Message-ID: <98491.rc529800128@nixpkgs.nixlore.dev>
+In-Reply-To: <98491.rc529771141@nixpkgs.nixlore.dev>
+References: <98491@nixpkgs.nixlore.dev> <98491.rc529771141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98491#pullrequestreview-537770314
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98491#discussion_r529800128
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/misc/inkcut/default.nix b/pkgs/applications/misc/inkcut/default.nix
+> @@ -49,6 +55,16 @@ buildPythonApplication rec {
+>    dontWrapQtApps = true;
+>    makeWrapperArgs = [ "\${qtWrapperArgs[@]}" ];
+>  
+> +  postInstall = ''
+> +    mkdir -p $out/share/inkscape/extensions
+> +
+> +    ls plugins/inkscape/*
 
-Nearly done, just found a debugging leftover.
+Ha caught red-handed! :smile:
