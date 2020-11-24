@@ -1,21 +1,19 @@
-From: "chpio" <chpio@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: system.autoUpgrade: run when shutting down
-Date: Tue, 24 Nov 2020 09:50:45 +0000
-Message-ID: <102745.c732784061@nixpkgs.nixlore.dev>
-In-Reply-To: <102745@nixpkgs.nixlore.dev>
-References: <102745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] introduce patch(.diff) to slstatus and dmenu
+Date: Tue, 24 Nov 2020 13:50:05 +0000
+Message-ID: <102559.rc529558625@nixpkgs.nixlore.dev>
+In-Reply-To: <102559.patch.03300fbd902e@nixpkgs.nixlore.dev>
+References: <102559@nixpkgs.nixlore.dev> <102559.patch.03300fbd902e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102745#issuecomment-732784061
-X-GitHub-Login: chpio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102559#discussion_r529558625
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-definitely +1 for this. nixGc and autoUpgrade are set to run at 3-4 oclock in the night, a time my pc is **never** on.
+> diff --git a/pkgs/applications/misc/dmenu/default.nix b/pkgs/applications/misc/dmenu/default.nix
+> @@ -1,4 +1,4 @@
+> -{ stdenv, fetchurl, libX11, libXinerama, libXft, zlib, patches ? [ ./xim.patch ] }:
 
-I would prefer the systemds `Persistent` config, and running those scripts in the background, but any way of getting them to run reliably would be welcomed by me.
-
-----
-
-just made it run at a more sane (for a pc) time.
+This became obsolete after #98267 landed. Thus, the PR should be rebased.
