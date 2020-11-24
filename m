@@ -1,19 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dosemu2: init at git 2020-11-04
-Date: Tue, 24 Nov 2020 22:51:31 +0000
-Message-ID: <102819.c733278889@nixpkgs.nixlore.dev>
-In-Reply-To: <102819@nixpkgs.nixlore.dev>
-References: <102819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onlykey-cli: init 1.2.2
+Date: Tue, 24 Nov 2020 22:58:18 +0000
+Message-ID: <102674.rc529973394@nixpkgs.nixlore.dev>
+In-Reply-To: <102674.rc517035708@nixpkgs.nixlore.dev>
+References: <102674@nixpkgs.nixlore.dev> <102674.rc517035708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102819#issuecomment-733278889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102674#discussion_r529973394
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102819` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7107,6 +7107,10 @@
+>      githubId = 14829269;
+>      name = "Ram Kromberg";
+>    };
+> +  ranfdev = {
+> +    email = "ranfdev@gmail.com";
+> +    name = "Lorenzo Miglietta";
 
-  1 package built:
-
-- dosemu2
+Please format your message like ``maintainers: add name``.
