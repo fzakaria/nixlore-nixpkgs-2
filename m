@@ -1,33 +1,44 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/36] kdecoration: broken with Qt < 5.15
-Date: Tue, 24 Nov 2020 22:05:00 +0000
-Message-ID: <104810.patch.4358ab6eac48@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/36] bluedevil: broken with Qt < 5.15
+Date: Tue, 24 Nov 2020 22:05:01 +0000
+Message-ID: <104810.patch.a5838aa233e9@nixpkgs.nixlore.dev>
 In-Reply-To: <104810@nixpkgs.nixlore.dev>
 References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/4358ab6eac48fc4b322f662b95fffc222df19268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/a5838aa233e9d783e816baf71df7d374956336bf
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/kdecoration.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/desktops/plasma-5/bluedevil.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/kdecoration.nix b/pkgs/desktops/plasma-5/kdecoration.nix
-index 569da3c70349..9a09ce30f4c9 100644
---- a/pkgs/desktops/plasma-5/kdecoration.nix
-+++ b/pkgs/desktops/plasma-5/kdecoration.nix
-@@ -1,8 +1,9 @@
--{ mkDerivation, extra-cmake-modules, qtbase, ki18n }:
-+{ mkDerivation, lib, extra-cmake-modules, qtbase, ki18n }:
+diff --git a/pkgs/desktops/plasma-5/bluedevil.nix b/pkgs/desktops/plasma-5/bluedevil.nix
+index b5ff3f5dd05d..e234398429d2 100644
+--- a/pkgs/desktops/plasma-5/bluedevil.nix
++++ b/pkgs/desktops/plasma-5/bluedevil.nix
+@@ -1,14 +1,17 @@
+ {
+   mkDerivation, extra-cmake-modules, shared-mime-info,
+-  bluez-qt, kcoreaddons, kdbusaddons, kded, ki18n, kiconthemes, kio,
+-  knotifications, kwidgetsaddons, kwindowsystem, plasma-framework, qtdeclarative
++  qtbase, qtdeclarative, bluez-qt,
++  kcoreaddons, kdbusaddons, kded, ki18n, kiconthemes, kio, knotifications,
++  kwidgetsaddons, kwindowsystem, plasma-framework
+ }:
  
  mkDerivation {
-   name = "kdecoration";
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [ qtbase ki18n ];
-   outputs = [ "out" "dev" ];
+   name = "bluedevil";
+   nativeBuildInputs = [ extra-cmake-modules shared-mime-info ];
+   buildInputs = [
+-    bluez-qt ki18n kio kwindowsystem plasma-framework qtdeclarative kcoreaddons
+-    kdbusaddons kded kiconthemes knotifications kwidgetsaddons
++    qtbase qtdeclarative bluez-qt
++    ki18n kio kwindowsystem plasma-framework kcoreaddons kdbusaddons kded
++    kiconthemes knotifications kwidgetsaddons
+   ];
 +  meta.broken = lib.versionOlder qtbase.version "5.15.0";
  }
