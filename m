@@ -1,32 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mandrean" <mandrean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bumpver: init at 2020.1107 + python.pkgs.lexid
-Date: Tue, 24 Nov 2020 15:35:42 +0000
-Message-ID: <104761.rc529645616@nixpkgs.nixlore.dev>
-In-Reply-To: <104761@nixpkgs.nixlore.dev>
-References: <104761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] svtplay-dl: 2.7 -> 2.8
+Date: Tue, 24 Nov 2020 15:41:35 +0000
+Message-ID: <104777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104761#discussion_r529645616
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104777
+X-GitHub-Login: mandrean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/pycalver/default.nix b/pkgs/applications/version-management/pycalver/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Bump version numbers in project files";
-> +    homepage = "https://pypi.org/project/pycalver/";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ kfollesdal ];
-> +  };
-> +}
+- svtplay-dl: 2.7 -> 2.8
+- svtplay-dl: Enable on macOS as well
 
-```suggestion
-}
+###### Motivation for this change
+This PR updates `svtplay-dl` to the latest release, and enables it on macOS as well.
 
-```
+###### Things done
 
-Missing final new line.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104777
+base-commit: f95afaf4378a16702781fad6621a42fbbb9e2cf3
