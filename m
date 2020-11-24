@@ -1,39 +1,40 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/36] libkgapi: broken with Qt < 5.14
-Date: Tue, 24 Nov 2020 22:05:16 +0000
-Message-ID: <104810.patch.2f391f917dfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/36] libksysguard: broken with Qt < 5.14
+Date: Tue, 24 Nov 2020 22:05:17 +0000
+Message-ID: <104810.patch.cb86f0d983cf@nixpkgs.nixlore.dev>
 In-Reply-To: <104810@nixpkgs.nixlore.dev>
 References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/2f391f917dfe6690f54dc8f5e9e88ca7b4094c77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/cb86f0d983cff67e35484b22b21e56cef6a88d12
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/libkgapi.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/desktops/plasma-5/libksysguard/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/kde/libkgapi.nix b/pkgs/applications/kde/libkgapi.nix
-index 9d2d41c41d7f..0e1d71d2745f 100644
---- a/pkgs/applications/kde/libkgapi.nix
-+++ b/pkgs/applications/kde/libkgapi.nix
-@@ -1,7 +1,7 @@
+diff --git a/pkgs/desktops/plasma-5/libksysguard/default.nix b/pkgs/desktops/plasma-5/libksysguard/default.nix
+index 40f223dd100c..8178d4079500 100644
+--- a/pkgs/desktops/plasma-5/libksysguard/default.nix
++++ b/pkgs/desktops/plasma-5/libksysguard/default.nix
+@@ -1,13 +1,14 @@
  {
-   mkDerivation, lib, kdepimTeam,
-   extra-cmake-modules, kdoctools,
--  qtwebengine, kio, kcalendarcore, kcontacts,
-+  qtbase, qtwebengine, kio, kcalendarcore, kcontacts,
-   cyrus_sasl
+-  mkDerivation,
++  mkDerivation, lib,
+   extra-cmake-modules,
+   kauth, kcompletion, kconfig, kconfigwidgets, kcoreaddons, ki18n, kiconthemes,
+-  kservice, kwidgetsaddons, kwindowsystem, plasma-framework, qtscript, qtwebengine,
+-  qtx11extras, knewstuff
++  knewstuff, kservice, kwidgetsaddons, kwindowsystem, plasma-framework,
++  qtbase, qtscript, qtwebengine, qtx11extras
  }:
  
-@@ -10,6 +10,7 @@ mkDerivation {
-   meta = {
-     license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
-     maintainers = kdepimTeam;
-+    broken = lib.versionOlder qtbase.version "5.14.0";
-   };
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [ qtwebengine kio kcalendarcore kcontacts cyrus_sasl ];
+ mkDerivation {
+   name = "libksysguard";
++  meta.broken = lib.versionOlder qtbase.version "5.14.0";
+   patches = [
+     ./0001-qdiriterator-follow-symlinks.patch
+   ];
