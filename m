@@ -1,10 +1,12 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sssd: fix build on glibc-2.32
-Date: Tue, 24 Nov 2020 14:55:27 +0000
-Message-ID: <104774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sssd: fix build on glibc-2.32
+Date: Tue, 24 Nov 2020 14:55:28 +0000
+Message-ID: <104774.patch.22965d84d5e5@nixpkgs.nixlore.dev>
+In-Reply-To: <104774@nixpkgs.nixlore.dev>
+References: <104774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104774/commits/22965d84d5e57307d4f6f02d32b50adac2cbb6bb
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,23 +28,28 @@ For https://hydra.nixos.org/build/128488320 which errored with:
     make[1]: *** [Makefile:33824: all-recursive] Error 1
     make[1]: Leaving directory '/build/sssd-1.16.4'
     make: *** [Makefile:10123: all] Error 2
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104774
-base-commit: 79086e5d55e037b994c839c2894a3667ae72547b
+ pkgs/os-specific/linux/sssd/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
+index 22e2da79c8cd..537764e0c734 100644
+--- a/pkgs/os-specific/linux/sssd/default.nix
++++ b/pkgs/os-specific/linux/sssd/default.nix
+@@ -54,6 +54,16 @@ stdenv.mkDerivation rec {
+     configureFlagsArray+=("--with-sudo")
+   '';
+ 
++  preBuild = ''
++    # glibc-2.32 includes a full set of NSS stub module declarations
++    # that conflict with the ones in sssd source. Define _NSS_H to
++    # prevent them from breaking the compilation, but just for this
++    # one file.
++    cat >> Makefile <<EOF
++      src/responder/nss/nss_cmd.\$(OBJEXT) : DEFS = -DHAVE_CONFIG_H -D_NSS_H
++    EOF
++  '';
++
+   enableParallelBuilding = true;
+   buildInputs = [ augeas dnsutils c-ares curl cyrus_sasl ding-libs libnl libunistring nss
+                   samba nfs-utils doxygen python python3 popt
