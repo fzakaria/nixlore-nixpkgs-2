@@ -1,42 +1,39 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/36] plasma-nm: broken with Qt < 5.15
-Date: Tue, 24 Nov 2020 22:05:21 +0000
-Message-ID: <104810.patch.a8ad805f566e@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/36] ksysguard: broken with Qt < 5.15
+Date: Tue, 24 Nov 2020 22:05:22 +0000
+Message-ID: <104810.patch.af777b8507f9@nixpkgs.nixlore.dev>
 In-Reply-To: <104810@nixpkgs.nixlore.dev>
 References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/a8ad805f566e47602ebc69c8ecfc49f77a7ae7d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/af777b8507f907d2aad3f2fabb88ab093dc1a381
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/plasma-nm/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/desktops/plasma-5/ksysguard.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/plasma-nm/default.nix b/pkgs/desktops/plasma-5/plasma-nm/default.nix
-index 8296d549782f..31fd35589577 100644
---- a/pkgs/desktops/plasma-5/plasma-nm/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-nm/default.nix
-@@ -1,15 +1,17 @@
+diff --git a/pkgs/desktops/plasma-5/ksysguard.nix b/pkgs/desktops/plasma-5/ksysguard.nix
+index 72793fdf0838..0581b8bde74a 100644
+--- a/pkgs/desktops/plasma-5/ksysguard.nix
++++ b/pkgs/desktops/plasma-5/ksysguard.nix
+@@ -1,13 +1,14 @@
  {
--  mkDerivation, substituteAll,
-+  mkDerivation, lib, substituteAll,
+-  mkDerivation,
++  mkDerivation, lib,
    extra-cmake-modules, kdoctools,
-   kcompletion, kconfigwidgets, kcoreaddons, kdbusaddons, kdeclarative,
-   kdelibs4support, ki18n, kiconthemes, kinit, kio, kitemviews, knotifications,
-   kservice, kwallet, kwidgetsaddons, kwindowsystem, kxmlgui,
-   mobile-broadband-provider-info, modemmanager-qt, networkmanager-qt,
--  openconnect, openvpn, plasma-framework, qca-qt5, qtdeclarative, qttools, solid
-+  openconnect, openvpn, plasma-framework, qca-qt5, qtbase, qtdeclarative,
-+  qttools, solid
+   libcap, libpcap, lm_sensors,
+   kconfig, kcoreaddons, kdelibs4support, ki18n, kiconthemes, kitemviews,
+-  knewstuff, libksysguard
++  knewstuff, libksysguard, qtbase
  }:
  
  mkDerivation {
-   name = "plasma-nm";
+   name = "ksysguard";
 +  meta.broken = lib.versionOlder qtbase.version "5.15.0";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools qttools ];
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
    buildInputs = [
-     kdeclarative kdelibs4support ki18n kio kwindowsystem plasma-framework
+     kconfig kcoreaddons kitemviews knewstuff kiconthemes libksysguard
