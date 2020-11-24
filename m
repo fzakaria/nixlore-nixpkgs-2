@@ -1,29 +1,42 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/36] bluedevil: fix evaluation
-Date: Tue, 24 Nov 2020 22:05:20 +0000
-Message-ID: <104810.patch.6d54c6803109@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/36] plasma-nm: broken with Qt < 5.15
+Date: Tue, 24 Nov 2020 22:05:21 +0000
+Message-ID: <104810.patch.a8ad805f566e@nixpkgs.nixlore.dev>
 In-Reply-To: <104810@nixpkgs.nixlore.dev>
 References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/6d54c68031091ae3c6906514efa5052bcd3737e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/a8ad805f566e47602ebc69c8ecfc49f77a7ae7d4
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/bluedevil.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/desktops/plasma-5/plasma-nm/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/bluedevil.nix b/pkgs/desktops/plasma-5/bluedevil.nix
-index e234398429d2..7500dda7e3f2 100644
---- a/pkgs/desktops/plasma-5/bluedevil.nix
-+++ b/pkgs/desktops/plasma-5/bluedevil.nix
-@@ -1,5 +1,5 @@
+diff --git a/pkgs/desktops/plasma-5/plasma-nm/default.nix b/pkgs/desktops/plasma-5/plasma-nm/default.nix
+index 8296d549782f..31fd35589577 100644
+--- a/pkgs/desktops/plasma-5/plasma-nm/default.nix
++++ b/pkgs/desktops/plasma-5/plasma-nm/default.nix
+@@ -1,15 +1,17 @@
  {
--  mkDerivation, extra-cmake-modules, shared-mime-info,
-+  mkDerivation, lib, extra-cmake-modules, shared-mime-info,
-   qtbase, qtdeclarative, bluez-qt,
-   kcoreaddons, kdbusaddons, kded, ki18n, kiconthemes, kio, knotifications,
-   kwidgetsaddons, kwindowsystem, plasma-framework
+-  mkDerivation, substituteAll,
++  mkDerivation, lib, substituteAll,
+   extra-cmake-modules, kdoctools,
+   kcompletion, kconfigwidgets, kcoreaddons, kdbusaddons, kdeclarative,
+   kdelibs4support, ki18n, kiconthemes, kinit, kio, kitemviews, knotifications,
+   kservice, kwallet, kwidgetsaddons, kwindowsystem, kxmlgui,
+   mobile-broadband-provider-info, modemmanager-qt, networkmanager-qt,
+-  openconnect, openvpn, plasma-framework, qca-qt5, qtdeclarative, qttools, solid
++  openconnect, openvpn, plasma-framework, qca-qt5, qtbase, qtdeclarative,
++  qttools, solid
+ }:
+ 
+ mkDerivation {
+   name = "plasma-nm";
++  meta.broken = lib.versionOlder qtbase.version "5.15.0";
+   nativeBuildInputs = [ extra-cmake-modules kdoctools qttools ];
+   buildInputs = [
+     kdeclarative kdelibs4support ki18n kio kwindowsystem plasma-framework
