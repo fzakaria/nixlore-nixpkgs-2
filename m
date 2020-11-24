@@ -1,33 +1,15 @@
-From: "Kiwi" <Kiwi@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] haskellPackages.*: unbreak glirc/matterhorn/QuickCheck/etc
-Date: Tue, 24 Nov 2020 14:31:02 +0000
-Message-ID: <104770.rc529588315@nixpkgs.nixlore.dev>
-In-Reply-To: <104770.rc529580398@nixpkgs.nixlore.dev>
-References: <104770@nixpkgs.nixlore.dev> <104770.rc529580398@nixpkgs.nixlore.dev>
+Subject: Re: buildGoSubmodule with runVend gets stuck in a loop and eats all my disk space when trying to package Filecoin
+Date: Tue, 24 Nov 2020 14:32:32 +0000
+Message-ID: <104691.c733011643@nixpkgs.nixlore.dev>
+In-Reply-To: <104691@nixpkgs.nixlore.dev>
+References: <104691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104770#discussion_r529588315
-X-GitHub-Login: Kiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104691#issuecomment-733011643
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -826,6 +832,17 @@ self: super: {
-> [...]
-> +    buildTools = [
-> +      (super.callHackageDirect
-> +        {
-> +          pkg = "happy";
-> +          ver = "1.19.12";
-> +          sha256 = "0n1ri85hf1h9q5pwvfnddc79ahr9bk7hz8kirzrlyb81qzc3lpc9";
-> +        }
-> +        { })
-
-yeah I thought maybe I wasn't allowed to use that in nixpkgs. :( I suspected the extra-packages is what I should use. too. (I asked on IRC but didn't get a reply *shrug*)
-
-```
-  build-tool-depends:
-    alex:alex   ^>= 3.2.4,
-    happy:happy ^>= 1.19,
-```
+Applying a patch to remove the offending replace directive from go.mod does allow the build to proceed - I will open tickets with both vend and the filecoin project
