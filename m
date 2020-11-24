@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.kaggle: 1.5.6 -> 1.5.9
-Date: Tue, 24 Nov 2020 21:53:49 +0000
-Message-ID: <103204.closed.1606254829@nixpkgs.nixlore.dev>
-In-Reply-To: <103204@nixpkgs.nixlore.dev>
-References: <103204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libunwind: Add devman output
+Date: Tue, 24 Nov 2020 21:55:08 +0000
+Message-ID: <103250.r537997896@nixpkgs.nixlore.dev>
+In-Reply-To: <103250@nixpkgs.nixlore.dev>
+References: <103250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103250#pullrequestreview-537997896
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
