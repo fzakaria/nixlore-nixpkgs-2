@@ -1,15 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Convert remaining python2 applications over to python3
-Date: Tue, 24 Nov 2020 18:46:00 +0000
-Message-ID: <101964.c733165444@nixpkgs.nixlore.dev>
-In-Reply-To: <101964@nixpkgs.nixlore.dev>
-References: <101964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pcb2gcode: init at 2.1.0
+Date: Tue, 24 Nov 2020 20:22:57 +0000
+Message-ID: <101976.rc529855374@nixpkgs.nixlore.dev>
+In-Reply-To: <101976.patch.91efec3c7b70@nixpkgs.nixlore.dev>
+References: <101976@nixpkgs.nixlore.dev> <101976.patch.91efec3c7b70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101964#issuecomment-733165444
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101976#discussion_r529855374
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everyone for helping :)
+> diff --git a/pkgs/tools/misc/pcb2gcode/default.nix b/pkgs/tools/misc/pcb2gcode/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "pcb2gcode";
+> +    repo = "pcb2gcode";
+> +    rev = "v${version}";
+> +    sha256 = "0nzglcyh6ban27cc73j4l7w7r9k38qivq0jz8iwnci02pfalw4ry";
+> +  };
+> +
+> +  nativeBuildInputs = [ autoreconfHook pkgconfig bash ];
+
+```suggestion
+  nativeBuildInputs = [ autoreconfHook pkg-config bash ];
+```
