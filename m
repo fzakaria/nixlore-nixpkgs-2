@@ -1,42 +1,15 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vscode-extensions: use recursiveExtends
-Date: Tue, 24 Nov 2020 23:12:34 +0000
-Message-ID: <104817.patch.3542f118f1aa@nixpkgs.nixlore.dev>
-In-Reply-To: <104817@nixpkgs.nixlore.dev>
-References: <104817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxPlugins.dracula: init at unstable-2020-12-2
+Date: Tue, 24 Nov 2020 23:13:44 +0000
+Message-ID: <104652.c733286699@nixpkgs.nixlore.dev>
+In-Reply-To: <104652@nixpkgs.nixlore.dev>
+References: <104652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104817/commits/3542f118f1aa61f25ac9fc4edeef007cf885bd3c
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104652#issuecomment-733286699
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index bc00f82f19b7..b1b72bd88d22 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -247,9 +247,10 @@ let
-       WakaTime.vscode-wakatime = callPackage ./wakatime {};
-     };
- 
-+    # overlays
-     aliases = self: super: {
-       # aliases
--      ms-vscode = lib.recursiveUpdate super.ms-vscode { inherit (super.golang) Go; };
-+      ms-vscode.Go = super.golang.Go;
-     };
- 
-     # TODO: add overrides overlay, so that we can have a generated.nix
-@@ -258,6 +259,6 @@ let
-     # overlays will be applied left to right, overrides should come after aliases.
-     overlays = lib.optionals (config.allowAliases or true) [ aliases ];
- 
--    toFix = lib.foldl' (lib.flip lib.extends) baseExtensions overlays;
-+    toFix = lib.foldl' (lib.flip lib.fixedPoints.recursiveExtends) baseExtensions overlays;
- in
-   lib.fix toFix
+Also, this is my first nixpkgs PR so if I'm doing anything else wrong let me know and I'll be sure to fix it.
