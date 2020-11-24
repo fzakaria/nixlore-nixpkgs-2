@@ -1,62 +1,33 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscode-extensions.ms-vscode.cpptools is missing
-Date: Tue, 24 Nov 2020 16:39:56 +0000
-Message-ID: <104783@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] awscli: 1.18.150 -> 1.18.184
+Date: Tue, 24 Nov 2020 16:58:19 +0000
+Message-ID: <104784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104783
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104784
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-`vscode-extensions.ms-vscode.cpptools` no longer exists on unstable channel.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-```
-$ nix-shell -p vscode-extensions.ms-vscode.cpptools 
-error: attribute 'cpptools' missing, at (string):1:94
-```
-**Expected behavior**
-nix shell is spawned
+awscli was broken
 
-**Additional context**
-Commit 5931f86 is where it started. Moving `Go` appears to have clobbered the rest of the set.
-```
-$ git checkout 9bc146db92e615cbb92362d8ac2390edfccab03b
-$ nix repl .
-nix-repl> builtins.attrNames vscode-extensions.ms-vscode
-[ "Go" "cpptools" "recurseForDerivations" ]
-```
-```
-$ git checkout 5931f86233c0285e23249d01cd4c51b14991b95e
-$ nix repl .
-nix-repl> builtins.attrNames vscode-extensions.ms-vscode
-[ "Go" ]
-```
-**Notify maintainers**
+###### Things done
 
-@priegger @jonringer
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 5.9.8, NixOS, 21.03pre253060.a322b32e9d7 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.8`
- - channels(root): `"sconfig, nixos-21.03pre253635.2247d824fe0"`
- - channels(sean): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-    vscode-extensions.ms-vscode
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/104783
+GitHub: https://github.com/NixOS/nixpkgs/pull/104784
+base-commit: 715cd2273e06317540c62be45859fc4d7e23aa18
