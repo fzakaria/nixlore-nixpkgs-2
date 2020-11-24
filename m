@@ -1,17 +1,33 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OpenSSH HPN: Update sha256 checksum of the distribution file
-Date: Tue, 24 Nov 2020 00:21:25 +0000
-Message-ID: <104568.c732502641@nixpkgs.nixlore.dev>
-In-Reply-To: <104568@nixpkgs.nixlore.dev>
-References: <104568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio-experimental, factorio-headless-experimental: 1.0.0 -> 1.1.0
+Date: Tue, 24 Nov 2020 00:22:55 +0000
+Message-ID: <104725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104568#issuecomment-732502641
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104725
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this is a duplicate of #103803. Sorry I didn't notice earlier.
+###### Motivation for this change
 
-Did you benchmark the difference between regular ssh and hpn?
+Update experimental branch (https://forums.factorio.com/viewtopic.php?f=3&t=91657)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104725
+base-commit: cde89e3ecf8f8361707c61f6b796f7c497e04f89
