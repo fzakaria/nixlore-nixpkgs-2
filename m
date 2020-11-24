@@ -1,38 +1,40 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/36] sddm-kcm: broken with Qt < 5.15
-Date: Tue, 24 Nov 2020 22:05:24 +0000
-Message-ID: <104810.patch.9ff903326d9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/36] xdg-desktop-portal-kde: broken with Qt < 5.15
+Date: Tue, 24 Nov 2020 22:05:25 +0000
+Message-ID: <104810.patch.716218a2b7ac@nixpkgs.nixlore.dev>
 In-Reply-To: <104810@nixpkgs.nixlore.dev>
 References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/9ff903326d9fdf0b0f7dc583db0f7e085661d50b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/716218a2b7ac49634f00f5958c691052db7826b0
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/sddm-kcm.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/sddm-kcm.nix b/pkgs/desktops/plasma-5/sddm-kcm.nix
-index 6becf3bf420b..a9f51e50a268 100644
---- a/pkgs/desktops/plasma-5/sddm-kcm.nix
-+++ b/pkgs/desktops/plasma-5/sddm-kcm.nix
-@@ -1,12 +1,13 @@
+diff --git a/pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix b/pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix
+index 0c060f19ac99..2b0450928f5a 100644
+--- a/pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix
++++ b/pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix
+@@ -1,13 +1,15 @@
  {
--  mkDerivation, extra-cmake-modules, shared-mime-info,
-+  mkDerivation, lib, extra-cmake-modules, shared-mime-info,
-   libpthreadstubs, libXcursor, libXdmcp,
--  qtquickcontrols2, qtx11extras,
-+  qtbase, qtquickcontrols2, qtx11extras,
-   karchive, ki18n, kio, knewstuff
+-  mkDerivation,
++  mkDerivation, lib,
+   extra-cmake-modules, gettext, kdoctools, python,
+   cups, epoxy, mesa, pcre, pipewire, wayland, wayland-protocols,
+   kcoreaddons, knotifications, kwayland, kwidgetsaddons, kwindowsystem,
+-  kirigami2, kdeclarative, plasma-framework, plasma-wayland-protocols, kio
++  kirigami2, kdeclarative, plasma-framework, plasma-wayland-protocols, kio,
++  qtbase
  }:
  
  mkDerivation {
-   name = "sddm-kcm";
+   name = "xdg-desktop-portal-kde";
 +  meta.broken = lib.versionOlder qtbase.version "5.15.0";
-   nativeBuildInputs = [ extra-cmake-modules shared-mime-info ];
+   nativeBuildInputs = [ extra-cmake-modules gettext kdoctools python ];
    buildInputs = [
-     libpthreadstubs libXcursor libXdmcp
+     cups epoxy mesa pcre pipewire wayland wayland-protocols
