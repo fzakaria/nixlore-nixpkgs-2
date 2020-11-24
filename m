@@ -1,116 +1,88 @@
-From: "Alvar Penning" <post@0x21.biz>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] platformio: 5.0.2 -> 5.0.3
-Date: Tue, 24 Nov 2020 13:39:19 +0000
-Message-ID: <104767.patch.160c5e93766a@nixpkgs.nixlore.dev>
-In-Reply-To: <104767@nixpkgs.nixlore.dev>
-References: <104767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libconfuse: 3.2.2 -> 3.3
+Date: Tue, 24 Nov 2020 13:42:31 +0000
+Message-ID: <104749.c732980406@nixpkgs.nixlore.dev>
+In-Reply-To: <104749@nixpkgs.nixlore.dev>
+References: <104749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104767/commits/160c5e93766a67d41452eb248d0d6f848d30f03b
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104749#issuecomment-732980406
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In addition to the version change, the source is managed in a central
-location, since previously the same change had to be made in two places.
----
- pkgs/development/arduino/platformio/chrootenv.nix | 12 ++----------
- pkgs/development/arduino/platformio/core.nix      | 13 +++----------
- pkgs/development/arduino/platformio/default.nix   | 14 ++++++++++++--
- 3 files changed, 17 insertions(+), 22 deletions(-)
+Result of `nixpkgs-review pr 104749` [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/arduino/platformio/chrootenv.nix b/pkgs/development/arduino/platformio/chrootenv.nix
-index 81cc8f371f4f..72384c0994a2 100644
---- a/pkgs/development/arduino/platformio/chrootenv.nix
-+++ b/pkgs/development/arduino/platformio/chrootenv.nix
-@@ -1,11 +1,11 @@
--{ lib, buildFHSUserEnv, fetchFromGitHub }:
-+{ lib, buildFHSUserEnv, version, src }:
- 
- let
-   pio-pkgs = pkgs:
-     let
-       python = pkgs.python3.override {
-         packageOverrides = self: super: {
--          platformio = self.callPackage ./core.nix { };
-+          platformio = self.callPackage ./core.nix { inherit version src; };
-         };
-       };
-     in (with pkgs; [
-@@ -19,14 +19,6 @@ let
-       platformio
-     ]);
- 
--  src = fetchFromGitHub {
--    owner = "platformio";
--    repo = "platformio-core";
--    rev = "v5.0.2";
--    sha256 = "1hbw8nbllyj0xyx1rz2chx9vyqf9949dcdx4v9hnfbsjwwpcfi0a";
--  };
--
--
- in buildFHSUserEnv {
-   name = "platformio";
- 
-diff --git a/pkgs/development/arduino/platformio/core.nix b/pkgs/development/arduino/platformio/core.nix
-index 42e1e49b41fb..a039314d753d 100644
---- a/pkgs/development/arduino/platformio/core.nix
-+++ b/pkgs/development/arduino/platformio/core.nix
-@@ -1,9 +1,10 @@
--{ stdenv, lib, buildPythonApplication, fetchFromGitHub, fetchpatch
-+{ stdenv, lib, buildPythonApplication, fetchpatch
- , bottle, click, colorama, semantic-version
- , lockfile, pyserial, requests
- , tabulate, pyelftools, marshmallow
- , pytest, tox, jsondiff
- , git, spdx-license-list-data
-+, version, src
- }:
- 
- let
-@@ -75,15 +76,7 @@ let
- 
- in buildPythonApplication rec {
-   pname = "platformio";
--  version = "5.0.2";
--
--  # pypi tarballs don't contain tests - https://github.com/platformio/platformio-core/issues/1964
--  src = fetchFromGitHub {
--    owner = "platformio";
--    repo = "platformio-core";
--    rev = "v${version}";
--    sha256 = "1hbw8nbllyj0xyx1rz2chx9vyqf9949dcdx4v9hnfbsjwwpcfi0a";
--  };
-+  inherit version src;
- 
-   propagatedBuildInputs =  [
-     bottle click colorama git lockfile
-diff --git a/pkgs/development/arduino/platformio/default.nix b/pkgs/development/arduino/platformio/default.nix
-index 280fd496650c..248d07adf6e1 100644
---- a/pkgs/development/arduino/platformio/default.nix
-+++ b/pkgs/development/arduino/platformio/default.nix
-@@ -1,11 +1,21 @@
- 
--{ newScope }:
-+{ newScope, fetchFromGitHub }:
- 
- let
-   callPackage = newScope self;
- 
-+  version = "5.0.3";
-+
-+  # pypi tarballs don't contain tests - https://github.com/platformio/platformio-core/issues/1964
-+  src = fetchFromGitHub {
-+    owner = "platformio";
-+    repo = "platformio-core";
-+    rev = "v${version}";
-+    sha256 = "0sf5dy0cmhy66rmk0hq1by7nrmf7qz0a99hrk55dpbp6r6vnk3hw";
-+  };
-+
-   self = {
--      platformio-chrootenv = callPackage ./chrootenv.nix { };
-+    platformio-chrootenv = callPackage ./chrootenv.nix { inherit version src; };
-   };
- 
- in self
+  70 packages built:
+
+- arachne-pnr
+- audacious (audaciousQt5)
+- avrdude
+- avrdudess
+- blackmagic
+- bmon
+- cadence
+- collectd
+- collectd-data
+- dispad
+- dvdstyler
+- fbida
+- fgallery
+- flashrom
+- fujprog
+- fwup
+- geeqie
+- genimage
+- gjay
+- glasgow (python38Packages.glasgow)
+- i3status
+- icestorm
+- inadyn
+- ino
+- kodi
+- kodi-gbm
+- kodi-wayland
+- kodiGBM
+- kodiPlain (kodiPlugins.kodi)
+- kodiPlainWayland
+- kodiPlugins.inputstream-adaptive
+- kodiPlugins.joystick
+- kodiPlugins.kodi-platform
+- kodiPlugins.pvr-hdhomerun
+- kodiPlugins.pvr-hts
+- kodiPlugins.pvr-iptvsimple
+- kodiPlugins.steam-controller
+- kodiPlugins.vfs-libarchive
+- kodiPlugins.vfs-sftp
+- libconfuse
+- libftdi1
+- libite
+- libsigrok
+- libsigrok-0-3-0
+- libsigrokdecode
+- lirc (python38Packages.lirc)
+- nextpnr
+- openocd
+- opentx
+- paprefs
+- pommed_light
+- pulseaudio-hsphfpd
+- pulseaudio-modules-bt
+- pulseaudioFull
+- pulseview
+- python27Packages.pylibftdi
+- python37Packages.glasgow
+- python37Packages.lirc
+- python37Packages.pylibftdi
+- python38Packages.pylibftdi
+- qlcplus
+- rosegarden
+- scanbd
+- sd-mux-ctrl
+- sigrok-cli
+- tilda
+- tinygo
+- urjtag
+- xbursttools
+- xineUI
