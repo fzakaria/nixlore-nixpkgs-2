@@ -1,29 +1,31 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] terraform-providers: handle go modules
-Date: Tue, 24 Nov 2020 18:24:20 +0000
-Message-ID: <104667.rc529788569@nixpkgs.nixlore.dev>
-In-Reply-To: <104667.patch.071f99560451@nixpkgs.nixlore.dev>
-References: <104667@nixpkgs.nixlore.dev> <104667.patch.071f99560451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa: 20.2.2 -> 20.2.3
+Date: Tue, 24 Nov 2020 18:24:56 +0000
+Message-ID: <104789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104667#discussion_r529788569
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104789
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/update-provider b/pkgs/applications/networking/cluster/terraform-providers/update-provider
-> @@ -47,31 +88,62 @@ prefetch_github() {
-> [...]
-> -original_provider_list="$(mktemp)"
-> -cat providers.json > "$original_provider_list"
-> +if [[ $old_vendor_sha256 != "null" || "$vendor" = 1 ]]; then
-> +  update_attr vendorSha256 "0000000000000000000000000000000000000000000000000000000000000000"
-> +  # Hackish way to find out the desired sha256. First build, then extract the
-> +  # error message from the logs.
-> +  logs=$(nix-build "$repo_root" -A "terraform-providers.$provider_name.go-modules" 2>&1 || true)
-> +  [[ $logs =~ got:\ +([^\ ]+) ]]
+###### Motivation for this change
 
-:tipping_hand_person: When the match fails it causes the script to exit. Since we don't output `logs` anywhere we have no information to debug.
+###### Things done
 
-Could we let the script run till the end which will execute ` nix-build "$repo_root" -A "terraform-providers.$provider_name"` and display the build error. Alternatively, output `logs` when the match fails.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104789
+base-commit: 4c8c8d2ce514b37816dbae0d79afd5a742fa7671
