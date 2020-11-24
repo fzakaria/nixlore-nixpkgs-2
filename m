@@ -1,29 +1,17 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flashrom: mark broken on darwin
-Date: Tue, 24 Nov 2020 09:03:09 +0000
-Message-ID: <104752.patch.96321c63f075@nixpkgs.nixlore.dev>
-In-Reply-To: <104752@nixpkgs.nixlore.dev>
-References: <104752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux bootstrap tools: fix tests on ppc64
+Date: Tue, 24 Nov 2020 09:06:38 +0000
+Message-ID: <104742.c732758969@nixpkgs.nixlore.dev>
+In-Reply-To: <104742@nixpkgs.nixlore.dev>
+References: <104742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104752/commits/96321c63f0753e35934ec493cdbbfd7720d18726
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104742#issuecomment-732758969
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/flashrom/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> Alternatively we could refactor [bintools-wrapper dynamicLinker](https://github.com/NixOS/nixpkgs/blob/da12fc683846f3dcac07eb353cf0ec69e907ccd0/pkgs/build-support/bintools-wrapper/default.nix#L50-L66) a bit so it could be used here as well. This would have the benefit of fixing some other platforms we may wish to bootstrap to in the future.
 
-diff --git a/pkgs/tools/misc/flashrom/default.nix b/pkgs/tools/misc/flashrom/default.nix
-index 2f92dc6d9bf2..47d4fd127575 100644
---- a/pkgs/tools/misc/flashrom/default.nix
-+++ b/pkgs/tools/misc/flashrom/default.nix
-@@ -28,5 +28,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ funfunctor fpletz ];
-     platforms = platforms.all;
-+    broken = stdenv.isDarwin; # requires DirectHW
-   };
- }
+The binutils-wrapper should probable be aware of this detail as otherwise a bunch of packages that rely on that information will not work. I am not sure if you can already us it for the bootstrap tool tho..
