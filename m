@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpa_supplicant service fails at boot, but starts fine after boot (with systemctl start wpa_supplicant)
-Date: Mon, 23 Nov 2020 21:36:14 +0000
-Message-ID: <101963.c732440651@nixpkgs.nixlore.dev>
-In-Reply-To: <101963@nixpkgs.nixlore.dev>
-References: <101963@nixpkgs.nixlore.dev>
+Subject: Re: Convert remaining python2 applications over to python3
+Date: Tue, 24 Nov 2020 00:28:30 +0000
+Message-ID: <101964.c732505032@nixpkgs.nixlore.dev>
+In-Reply-To: <101964@nixpkgs.nixlore.dev>
+References: <101964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101963#issuecomment-732440651
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101964#issuecomment-732505032
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm the suspicion: I ran the script with `set -x` at boot and indeed no card was found, which resulted in wpa_supplicant being started without `-i` and the usage error.
-Technically, this shouldn't be a problem because the module also adds a udev rule to restart wpa_supplicant when an interface appears, but it doesn't look like it's working.
-Until I figure this out, a workaround is to specify the interface with `wireless.interfaces`: this should configure a dependency on the unit file.
+most of these changes should be backported, assuming they don't cause regressions (most of them just had python2 as a build dependency)
