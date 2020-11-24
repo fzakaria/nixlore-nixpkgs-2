@@ -1,38 +1,35 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/36] polkit-kde-agent: broken with Qt < 5.15
-Date: Tue, 24 Nov 2020 22:05:08 +0000
-Message-ID: <104810.patch.fc03e9f15811@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/36] kwayland-integration: broken with Qt < 5.15
+Date: Tue, 24 Nov 2020 22:05:09 +0000
+Message-ID: <104810.patch.f288e1872556@nixpkgs.nixlore.dev>
 In-Reply-To: <104810@nixpkgs.nixlore.dev>
 References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/fc03e9f15811a73c754ba71660aa483d6c5c5dcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/f288e18725565d2b7153f7459b25c924e21f9efb
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/polkit-kde-agent.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/desktops/plasma-5/kwayland-integration.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/plasma-5/polkit-kde-agent.nix b/pkgs/desktops/plasma-5/polkit-kde-agent.nix
-index c25b3d2744b7..27f03e2d931e 100644
---- a/pkgs/desktops/plasma-5/polkit-kde-agent.nix
-+++ b/pkgs/desktops/plasma-5/polkit-kde-agent.nix
-@@ -1,7 +1,7 @@
+diff --git a/pkgs/desktops/plasma-5/kwayland-integration.nix b/pkgs/desktops/plasma-5/kwayland-integration.nix
+index 667d3ead1768..2e923094dc54 100644
+--- a/pkgs/desktops/plasma-5/kwayland-integration.nix
++++ b/pkgs/desktops/plasma-5/kwayland-integration.nix
+@@ -1,5 +1,5 @@
  {
--  mkDerivation, extra-cmake-modules,
-+  mkDerivation, lib, extra-cmake-modules,
-   kcoreaddons, kconfig, kcrash, kdbusaddons, ki18n, kiconthemes, knotifications,
--  kwidgetsaddons, kwindowsystem, polkit-qt
-+  kwidgetsaddons, kwindowsystem, polkit-qt, qtbase
+-  mkDerivation,
++  mkDerivation, lib,
+   extra-cmake-modules,
+   kguiaddons, kidletime, kwayland, kwindowsystem, qtbase,
  }:
- 
- mkDerivation {
-@@ -12,4 +12,5 @@ mkDerivation {
-     knotifications kwindowsystem polkit-qt
-   ];
-   outputs = [ "out" "dev" ];
+@@ -8,4 +8,5 @@ mkDerivation {
+   name = "kwayland-integration";
+   nativeBuildInputs = [ extra-cmake-modules ];
+   buildInputs = [ kguiaddons kidletime kwindowsystem kwayland qtbase ];
 +  meta.broken = lib.versionOlder qtbase.version "5.15.0";
  }
