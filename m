@@ -1,20 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.asyncssh: Switch PyTestCheckHook, disable failing tests
-Date: Tue, 24 Nov 2020 00:18:46 +0000
-Message-ID: <104724.c732501717@nixpkgs.nixlore.dev>
-In-Reply-To: <104724@nixpkgs.nixlore.dev>
-References: <104724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyspark: Fix out of date postPatch
+Date: Tue, 24 Nov 2020 00:19:10 +0000
+Message-ID: <104723.r536945608@nixpkgs.nixlore.dev>
+In-Reply-To: <104723@nixpkgs.nixlore.dev>
+References: <104723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104724#issuecomment-732501717
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104723#pullrequestreview-536945608
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104724` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+LGTM
 
-- python37Packages.asyncssh
-- python38Packages.asyncssh
+Result of nixpkgs-review pr 104723 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- python27Packages.pyspark
+- python37Packages.pyspark
+- python38Packages.pyspark
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
