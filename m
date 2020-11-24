@@ -1,19 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] img-cat: init at 1.2.0
-Date: Tue, 24 Nov 2020 01:11:55 +0000
-Message-ID: <101937.c732518127@nixpkgs.nixlore.dev>
-In-Reply-To: <101937@nixpkgs.nixlore.dev>
-References: <101937@nixpkgs.nixlore.dev>
+Subject: Re: 20.03 EOL on November 27th
+Date: Tue, 24 Nov 2020 08:44:14 +0000
+Message-ID: <101975.c732746778@nixpkgs.nixlore.dev>
+In-Reply-To: <101975@nixpkgs.nixlore.dev>
+References: <101975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101937#issuecomment-732518127
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101975#issuecomment-732746778
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 101937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> @roberth My wish is that 20.03 EOL is postponed until #102340 is resolved.
+> Reason is that I had a bunch of KDE Apps not instilling on 20.09 with errors that breeze is marked broken. This has gotten much better in the time since the release.
 
-  1 package built:
+I am sympathize with the wish but I think that is not going to work. Someone (potentially one of the KDE users has to do the work to improve the situation). We are unlikely to hold everything else back (now that 20.09 has been released). Maintaining 20.03 in addition to 20.09 and unstable is more work than we can probably afford to do in the long run.
 
-- img-cat
+> My feeling is that potential new users who trigger the KDE bugs will run away and never come back. Maybe even dis-recommend NixOS to their friends. I think that would be bad.
+
+How will new users end up on the "better" release aka 20.03? The downloads on the website are already pointing towards 20.09. The way you reason about this is more suitable for a release blocker - before the release not after.
