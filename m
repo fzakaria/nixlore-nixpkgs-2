@@ -1,27 +1,19 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-erlang-mk: add support for buildFlags, preserve buildInputs
-Date: Mon, 23 Nov 2020 16:26:19 +0000
-Message-ID: <97984.rc528833366@nixpkgs.nixlore.dev>
-In-Reply-To: <97984.rc528539106@nixpkgs.nixlore.dev>
-References: <97984@nixpkgs.nixlore.dev> <97984.rc528539106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd.tmpfiles: add structured attrs
+Date: Tue, 24 Nov 2020 14:26:09 +0000
+Message-ID: <97702.c733007703@nixpkgs.nixlore.dev>
+In-Reply-To: <97702@nixpkgs.nixlore.dev>
+References: <97702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97984#discussion_r528833366
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97702#issuecomment-733007703
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/build-erlang-mk.nix b/pkgs/development/beam-modules/build-erlang-mk.nix
-> @@ -39,9 +40,13 @@ let
-> [...]
->      else setupHook;
->  
-> -    buildInputs = [ erlang perl which gitMinimal wget ];
-> +    buildInputs = buildInputs ++ [ erlang perl which gitMinimal wget ];
->      propagatedBuildInputs = beamDeps;
->  
-> +    buildFlags = [ "SKIP_DEPS=1" ]
-> +      ++ lib.optional (enableDebugInfo || erlang.debugInfo) ''ERL_OPTS="$ERL_OPTS +debug_info"''
+We discussed about this a bit during the NixOS systemd meeting.
 
-`enableDebugInfo` defaults to false and `erlang.debugInfo` probably does too.
+Merging these is non-trivial, is somewhat hard to get right, and would need even more documentation and testing.
+
+Given we're slowly deprecating usage of tmpfiles in favor of `StateDirectory=` etc., I propose keeping the existing structure, and closing this.
