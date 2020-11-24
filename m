@@ -1,21 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] melmatcheq.lv2: init at 0.1
-Date: Tue, 24 Nov 2020 22:37:49 +0000
-Message-ID: <102743.rc529951965@nixpkgs.nixlore.dev>
-In-Reply-To: <102743.patch.65a524b45eb0@nixpkgs.nixlore.dev>
-References: <102743@nixpkgs.nixlore.dev> <102743.patch.65a524b45eb0@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2020 22:41:03 +0000
+Message-ID: <102743.c733275237@nixpkgs.nixlore.dev>
+In-Reply-To: <102743@nixpkgs.nixlore.dev>
+References: <102743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102743#discussion_r529951965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102743#issuecomment-733275237
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/melmatcheq.lv2/default.nix b/pkgs/applications/audio/melmatcheq.lv2/default.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenv, fetchFromGitHub, xorg, xorgproto, cairo, lv2, pkgconfig }:
-
-```suggestion
-{ stdenv, fetchFromGitHub, xorg, xorgproto, cairo, lv2, pkg-config }:
-```
+Result of `nixpkgs-review pr 102743` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
