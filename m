@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipscan: 3.7.1 -> 3.7.2
-Date: Mon, 23 Nov 2020 19:54:19 +0000
-Message-ID: <89616.closed.1606161259@nixpkgs.nixlore.dev>
-In-Reply-To: <89616@nixpkgs.nixlore.dev>
-References: <89616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unbound: add settings option, deprecate extraConfig
+Date: Tue, 24 Nov 2020 16:54:19 +0000
+Message-ID: <89572.rc529729358@nixpkgs.nixlore.dev>
+In-Reply-To: <89572.rc528355917@nixpkgs.nixlore.dev>
+References: <89572@nixpkgs.nixlore.dev> <89572.rc528355917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89616
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#discussion_r529729358
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
+> @@ -106,62 +88,150 @@ in
+> [...]
+> +        ${optionalString cfg.settings.remote-control.control-enable ''
+> +          ${cfg.package}/bin/unbound-control-setup -d ${cfg.stateDir}
+> +        ''}
+>        '';
+> 
+>        restartTriggers = [
+> -        confFile
+> +        "/etc/unbound/unbound.conf"
+
+Let me link to https://github.com/NixOS/nixpkgs/issues/49528#issuecomment-633097264, which should describe how we could be doing this.
