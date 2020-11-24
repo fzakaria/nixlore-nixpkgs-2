@@ -1,37 +1,32 @@
 From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/90] python3Packages.memcached: Fix fetch URL
-Date: Tue, 24 Nov 2020 16:21:11 +0000
-Message-ID: <104781.patch.d4838aea5b6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/90] cyrus-sasl: Tarballs now hosted at github
+Date: Tue, 24 Nov 2020 16:21:12 +0000
+Message-ID: <104781.patch.82229259dd30@nixpkgs.nixlore.dev>
 In-Reply-To: <104781@nixpkgs.nixlore.dev>
 References: <104781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/d4838aea5b6efad038539617a471903f5334408e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/82229259dd30faa8ea26216459d761950f27f61f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/memcached/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/cyrus-sasl/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/memcached/default.nix b/pkgs/development/python-modules/memcached/default.nix
-index 654731604807..0e1ec2a2765c 100644
---- a/pkgs/development/python-modules/memcached/default.nix
-+++ b/pkgs/development/python-modules/memcached/default.nix
-@@ -6,11 +6,12 @@
- }:
+diff --git a/pkgs/development/libraries/cyrus-sasl/default.nix b/pkgs/development/libraries/cyrus-sasl/default.nix
+index cd3fa3bb7fd2..96778e8960be 100644
+--- a/pkgs/development/libraries/cyrus-sasl/default.nix
++++ b/pkgs/development/libraries/cyrus-sasl/default.nix
+@@ -9,7 +9,8 @@ stdenv.mkDerivation rec {
  
- buildPythonPackage rec {
--  pname = "memcached-1.51";
-+  pname = "memcached";
-   version = "1.51";
- 
-   src = if isPy3k then fetchPypi {
--    inherit pname version;
-+    inherit version;
-+    pname = "python3-${pname}";
-     sha256 = "0na8b369q8fivh3y0nvzbvhh3lgvxiyyv9xp93cnkvwfsr8mkgkw";
-   } else fetchurl {
-     url = "http://ftp.tummy.com/pub/python-memcached/old-releases/python-${pname}-${version}.tar.gz";
+   src = fetchurl {
+     urls =
+-      [ "http://www.cyrusimap.org/releases/${pname}-${version}.tar.gz"
++      [ "https://github.com/cyrusimap/${pname}/releases/download/${pname}-${version}/${pname}-${version}.tar.gz"
++        "http://www.cyrusimap.org/releases/${pname}-${version}.tar.gz"
+         "http://www.cyrusimap.org/releases/old/${pname}-${version}.tar.gz"
+       ];
+     sha256 = "1m85zcpgfdhm43cavpdkhb1s2zq1b31472hq1w1gs3xh94anp1i6";
