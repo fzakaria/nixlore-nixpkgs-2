@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-vpn: add iproute2
-Date: Tue, 24 Nov 2020 14:12:28 +0000
-Message-ID: <104015.c732998750@nixpkgs.nixlore.dev>
-In-Reply-To: <104015@nixpkgs.nixlore.dev>
-References: <104015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm_11: Disable checks on musl libc hosts
+Date: Tue, 24 Nov 2020 14:23:31 +0000
+Message-ID: <103846.c733006001@nixpkgs.nixlore.dev>
+In-Reply-To: <103846@nixpkgs.nixlore.dev>
+References: <103846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104015#issuecomment-732998750
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103846#issuecomment-733006001
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But, looking at the issue, this is still an improvement, so the test can be a separate PR
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/383
