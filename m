@@ -1,62 +1,43 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] bitcash: init at 0.6.0
-Date: Tue, 24 Nov 2020 07:55:23 +0000
-Message-ID: <104748.patch.e602577b8ec4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitcash: init at 0.6.0, coincurve: init at 13.0.0
+Date: Tue, 24 Nov 2020 07:55:57 +0000
+Message-ID: <104748.c732722715@nixpkgs.nixlore.dev>
 In-Reply-To: <104748@nixpkgs.nixlore.dev>
 References: <104748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104748/commits/e602577b8ec421e2cb7d6addb994ef3f5c18a8d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104748#issuecomment-732722715
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bitcash/default.nix        | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/bitcash/default.nix
-
-diff --git a/pkgs/development/python-modules/bitcash/default.nix b/pkgs/development/python-modules/bitcash/default.nix
-new file mode 100644
-index 000000000000..201fe4d631fd
---- /dev/null
-+++ b/pkgs/development/python-modules/bitcash/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, stdenv, buildPythonPackage, fetchPypi, coincurve, requests, cashaddress-regtest, click }:
-+
-+buildPythonPackage rec {
-+  pname = "bitcash";
-+  version = "0.6.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "09i6fvjc2mrz4s956pcjrrb5xab8wf542pirybzf6wbh4n57kisq";
-+  };
-+
-+  propagatedBuildInputs = [ coincurve requests cashaddress-regtest ];
-+
-+  checkInputs = [ click ];
-+
-+  meta = with lib; {
-+    description = "Python 3 Bitcoin Cash Library";
-+    homepage = "https://github.com/pybitcash/bitcash";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ siraben ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ff72b66c1d7e..4457bf6b0ef3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -872,6 +872,8 @@ in {
- 
-   bitbucket-cli = callPackage ../development/python-modules/bitbucket-cli { };
- 
-+  bitcash = callPackage ../development/python-modules/bitcash { };
-+
-   bitcoinlib = callPackage ../development/python-modules/bitcoinlib { };
- 
-   bitcoin-price-api = callPackage ../development/python-modules/bitcoin-price-api { };
+Build log
+```
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-zlib-1.2.11/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-bzip2-1.0.6.0.1/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-expat-2.2.10/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-xz-5.2.5/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libffi-3.3/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gdbm-1.18.1/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-sqlite-3.33.0/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-readline-6.3p08/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-ncurses-6.2/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-openssl-1.1.1h/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-configd-osx-10.8.5/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-zlib-1.2.11/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-bzip2-1.0.6.0.1/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-expat-2.2.10/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-xz-5.2.5/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libffi-3.3/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gdbm-1.18.1/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-sqlite-3.33.0/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-readline-6.3p08/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-ncurses-6.2/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-openssl-1.1.1h/lib'
+ld: warning: directory not found for option '-L/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-configd-osx-10.8.5/lib'
+error: cannot load library '/private/tmp/nix-build-python3.8-coincurve-13.0.0.drv-0/coincurve-13.0.0/coincurve/libsecp256k1.dll': dlopen(/private/tmp/nix-build-python3.8-coincurve-13.0.0.drv-0/coincurve-13.0.0/coincurve/libsecp256k1.dll, 2): image not found.  Additionally, ctypes.util.find_library() did not manage to locate a library called '/private/tmp/nix-build-python3.8-coincurve-13.0.0.drv-0/coincurve-13.0.0/coincurve/libsecp256k1.dll'
+builder for '/nix/store/jf72cabjyc61rgh9n5ppa0xgrp1i7ffn-python3.8-coincurve-13.0.0.drv' failed with exit code 1
+cannot build derivation '/nix/store/9ha975yml69qrymixb5s6whkblq77yij-python3.8-bitcash-0.6.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/9ha975yml69qrymixb5s6whkblq77yij-python3.8-bitcash-0.6.0.drv' failed
+```
