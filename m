@@ -1,27 +1,23 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lcms: Fix fetch URL
-Date: Tue, 24 Nov 2020 02:48:43 +0000
-Message-ID: <103674.rc529165931@nixpkgs.nixlore.dev>
-In-Reply-To: <103674.rc529095779@nixpkgs.nixlore.dev>
-References: <103674@nixpkgs.nixlore.dev> <103674.rc529095779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xkbcomp: 1.4.2 -> 1.4.4
+Date: Tue, 24 Nov 2020 04:20:59 +0000
+Message-ID: <103712.rc529192531@nixpkgs.nixlore.dev>
+In-Reply-To: <103712.rc529093320@nixpkgs.nixlore.dev>
+References: <103712@nixpkgs.nixlore.dev> <103712.rc529093320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103674#discussion_r529165931
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103712#discussion_r529192531
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/lcms/default.nix b/pkgs/development/libraries/lcms/default.nix
-> @@ -1,10 +1,11 @@
-> [...]
-> -  name = "lcms-1.19";
-> +stdenv.mkDerivation rec {
-> +  pname = "lcms";
-> +  version = "1.19";
+> diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+> @@ -1963,7 +1963,7 @@ lib.makeScope newScope (self: with self; {
+>      meta.platforms = stdenv.lib.platforms.unix;
+>    }) {};
 >  
->    src = fetchurl {
-> -    url = "http://www.littlecms.com/lcms-1.19.tar.gz";
-> +    url = "https://downloads.sourceforge.net/project/${pname}/${pname}/${version}/${pname}-${version}.tar.gz";
+> -  xf86videointel = callPackage ({ stdenv, pkgconfig, fetchurl, cairo, xorgproto, libdrm, libpng, udev, libpciaccess, libX11, xcbutil, libxcb, libXcursor, libXdamage, libXext, libXfixes, xorgserver, libXrandr, libXrender, libxshmfence, libXtst, libXvMC, libXv }: stdenv.mkDerivation {
+> +  xf86videointel = callPackage ({ stdenv, pkgconfig, fetchurl, cairo, xorgproto, libdrm, libpng, udev, libpciaccess, libX11, xcbutil, libxcb, libXcursor, libXdamage, libXext, libXfixes, xorgserver, libXrandr, libXrender, libxshmfence, libXtst, libXvMC }: stdenv.mkDerivation {
 
-Updated.  Thanks!
+Not relevant to this pull request.
