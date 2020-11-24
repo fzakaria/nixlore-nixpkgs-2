@@ -1,19 +1,22 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utillinux: rename to util-linux
-Date: Tue, 24 Nov 2020 15:34:48 +0000
-Message-ID: <104776.r537635452@nixpkgs.nixlore.dev>
-In-Reply-To: <104776@nixpkgs.nixlore.dev>
-References: <104776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bumpver: init at 2020.1107 + python.pkgs.lexid
+Date: Tue, 24 Nov 2020 15:34:57 +0000
+Message-ID: <104761.rc529644518@nixpkgs.nixlore.dev>
+In-Reply-To: <104761.patch.025b6d50f569@nixpkgs.nixlore.dev>
+References: <104761@nixpkgs.nixlore.dev> <104761.patch.025b6d50f569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104776#pullrequestreview-537635452
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104761#discussion_r529644518
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10444,6 +10444,8 @@ in
+>    };
+>    purePackages = recurseIntoAttrs (callPackage ./pure-packages.nix {});
+>  
+> +  pycalver = callPackage ../applications/version-management/pycalver { };
 
-Can confirm, i fell over a `trace` when upgrading to 20.09 which stated i should use `util-linux` package instead
-
-Reviewed-by: makefu <makefu@users.noreply.github.com>
+This position is wrong. Around line 6667 should be right.
