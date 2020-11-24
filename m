@@ -1,63 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Fuseteam" <Fuseteam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flood: init at 4.2.0
-Date: Tue, 24 Nov 2020 17:17:16 +0000
-Message-ID: <104735.c733120072@nixpkgs.nixlore.dev>
-In-Reply-To: <104735@nixpkgs.nixlore.dev>
-References: <104735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc8102: bootstrap with ghc8102BinaryMinimal on aarch32
+Date: Tue, 24 Nov 2020 17:25:10 +0000
+Message-ID: <104683.c733124273@nixpkgs.nixlore.dev>
+In-Reply-To: <104683@nixpkgs.nixlore.dev>
+References: <104683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104735#issuecomment-733120072
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104683#issuecomment-733124273
+X-GitHub-Login: Fuseteam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104735` [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- dat
-
-  41 packages built:
-
-- antora
-- bat-extras.prettybat
-- bitwarden-cli
-- castnow
-- create-cycle-app
-- emojione
-- epgstation
-- etcher
-- flood
-- image_optim
-- imgbrd-grabber
-- iosevka
-- joplin
-- lumo
-- mastodon-bot
-- mirakurun
-- netlify-cli
-- parity-ui
-- pm2
-- redoc-cli
-- ripcord
-- slack (slack-dark)
-- teleprompter
-- thelounge
-- twemoji-color-font
-- vimPlugins.YouCompleteMe
-- vimPlugins.coc-go
-- vimPlugins.coc-html
-- vimPlugins.coc-java
-- vimPlugins.coc-lists
-- vimPlugins.coc-metals
-- vimPlugins.coc-prettier
-- vimPlugins.coc-smartf
-- vimPlugins.coc-stylelint
-- vimPlugins.coc-vetur
-- vimPlugins.coc-yaml
-- vscode-extensions.matklad.rust-analyzer
-- vscode-extensions.vadimcn.vscode-lldb
-- wasm-text-gen
-- yaml-language-server
-- ycmd
+alright will do
