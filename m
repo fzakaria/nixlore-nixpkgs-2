@@ -1,33 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python37Packages.b2sdk: 1.1.4 -> 1.2.0, backblaze-b2: 2.0.2 -> 2.1.0
-Date: Tue, 24 Nov 2020 21:37:39 +0000
-Message-ID: <104807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python37Packages.b2sdk: 1.1.4 -> 1.2.0
+Date: Tue, 24 Nov 2020 21:37:40 +0000
+Message-ID: <104807.patch.f644b9fc793b@nixpkgs.nixlore.dev>
+In-Reply-To: <104807@nixpkgs.nixlore.dev>
+References: <104807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104807/commits/f644b9fc793bc4bb9b42c6e5a4b1bfcdac561c30
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes #103312
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104807
-base-commit: 6f0c00907bbd81b47052eef59f7b284926a77289
+ pkgs/development/python-modules/b2sdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/b2sdk/default.nix b/pkgs/development/python-modules/b2sdk/default.nix
+index 7dfce0d75c52..f807c0353990 100644
+--- a/pkgs/development/python-modules/b2sdk/default.nix
++++ b/pkgs/development/python-modules/b2sdk/default.nix
+@@ -3,13 +3,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "b2sdk";
+-  version = "1.1.4";
++  version = "1.2.0";
+ 
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0g527qdda105r5g9yjh4lxzlmz34m2bdz8dydqqy09igdsmiyi9j";
++    sha256 = "8e46ff9d47a9b90d8b9beab1969fcf4920300b02e20e6bf0745be04e09e8a6ff";
+   };
+ 
+   pythonImportsCheck = [ "b2sdk" ];
