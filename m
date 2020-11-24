@@ -1,45 +1,42 @@
 From: "Robert Djubek" <envy1988@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] haskellPackages.QuickCheck_2_14_2: unbreak
-Date: Tue, 24 Nov 2020 13:58:40 +0000
-Message-ID: <104770.patch.400ccc7cc387@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] haskellPackages.config-value: unbreak
+Date: Tue, 24 Nov 2020 13:58:41 +0000
+Message-ID: <104770.patch.34ae98d96dd0@nixpkgs.nixlore.dev>
 In-Reply-To: <104770@nixpkgs.nixlore.dev>
 References: <104770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104770/commits/400ccc7cc3874f7144845a7ad60a871bca8a6cd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104770/commits/34ae98d96dd0524ae306f287bfecb348d965687b
 X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+haskellPackages.config-schema: unbreak
 ---
- pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
- .../development/haskell-modules/configuration-hackage2nix.yaml | 1 +
- 2 files changed, 4 insertions(+)
+ .../haskell-modules/configuration-hackage2nix.yaml            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 6ab43b67e414..cda3504f04eb 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -366,6 +366,9 @@ self: super: {
-   punycode = dontCheck super.punycode;
-   pwstore-cli = dontCheck super.pwstore-cli;
-   quantities = dontCheck super.quantities;
-+  QuickCheck_2_14_2 = super.QuickCheck_2_14_2.override( {
-+    splitmix = self.splitmix_0_1_0_3;
-+  });
-   redis-io = dontCheck super.redis-io;
-   rethinkdb = dontCheck super.rethinkdb;
-   Rlang-QQ = dontCheck super.Rlang-QQ;
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index 000c7cf90c16..a6a064b4675b 100644
+index a6a064b4675b..a53ceb4e12db 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2695,6 +2695,7 @@ package-maintainers:
+@@ -2694,6 +2694,8 @@ package-maintainers:
+     # - pipes-mongodb
      - streaming-wai
    kiwi:
++    - config-schema
++    - config-value
      - irc-core
-+    - QuickCheck_2_14_2
+     - QuickCheck_2_14_2
      - random_1_2_0
-     - Unique
-   psibi:
+@@ -4142,9 +4144,7 @@ broken-packages:
+   - conffmt
+   - confide
+   - config-parser
+-  - config-schema
+   - config-select
+-  - config-value
+   - config-value-getopt
+   - ConfigFileTH
+   - Configger
