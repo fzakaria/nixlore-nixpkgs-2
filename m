@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustscan: 1.10.1 -> 2.0.1
-Date: Tue, 24 Nov 2020 18:58:43 +0000
-Message-ID: <104786.merged.1606244323@nixpkgs.nixlore.dev>
-In-Reply-To: <104786@nixpkgs.nixlore.dev>
-References: <104786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sssd: fix build on glibc-2.32
+Date: Tue, 24 Nov 2020 18:59:50 +0000
+Message-ID: <104774.c733172222@nixpkgs.nixlore.dev>
+In-Reply-To: <104774@nixpkgs.nixlore.dev>
+References: <104774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104786
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104774#issuecomment-733172222
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f95afaf4378a16702781fad6621a42fbbb9e2cf3.
+We can just fetchpatch https://github.com/SSSD/sssd/commit/fe9eeb51be06059721e873f77092b1e9ba08e6c1 its fixed upstream.
