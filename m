@@ -1,24 +1,15 @@
 From: "ahdyt" <ahdyt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] introduce patch(.diff) to slstatus and dmenu
-Date: Tue, 24 Nov 2020 14:57:52 +0000
-Message-ID: <102559.rc529609046@nixpkgs.nixlore.dev>
-In-Reply-To: <102559.rc517157858@nixpkgs.nixlore.dev>
-References: <102559@nixpkgs.nixlore.dev> <102559.rc517157858@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2020 15:00:23 +0000
+Message-ID: <102559.c733029155@nixpkgs.nixlore.dev>
+In-Reply-To: <102559@nixpkgs.nixlore.dev>
+References: <102559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102559#discussion_r529609046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102559#issuecomment-733029155
 X-GitHub-Login: ahdyt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20428,8 +20429,12 @@ in
->    djview = libsForQt5.callPackage ../applications/graphics/djview { };
->    djview4 = pkgs.djview;
->  
-> -  dmenu = callPackage ../applications/misc/dmenu { };
-> -  dmenu-wayland = callPackage ../applications/misc/dmenu/wayland.nix { };
-> +  dmenu = callPackage ../applications/misc/dmenu {
-
-wait? so who brings xim.patch anyway?
+I've updated my repo but it's kinda adding new "commits" ? is that how to rebase? I guess you should squash it.
