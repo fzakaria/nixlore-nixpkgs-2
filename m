@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yed: unmark broken
-Date: Tue, 24 Nov 2020 19:08:21 +0000
-Message-ID: <104572.c733176494@nixpkgs.nixlore.dev>
-In-Reply-To: <104572@nixpkgs.nixlore.dev>
-References: <104572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] svtplay-dl: 2.7 -> 2.8
+Date: Tue, 24 Nov 2020 19:08:23 +0000
+Message-ID: <104777.merged.1606244903@nixpkgs.nixlore.dev>
+In-Reply-To: <104777@nixpkgs.nixlore.dev>
+References: <104777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104572#issuecomment-733176494
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104777
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh so this is a revert of https://github.com/NixOS/nixpkgs/commit/91e1cc12be1a08f5623735c95895cdcb6236e0d2 by @veprbl . Yea sure this LGTM. I didn't know about it and I remembered the expression to be different.
+Merged into master as 9a515a9d458926c928f00d0bb67fc06e9b2dafbb.
