@@ -1,17 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs-unstable: error: attribute 'passthru' at nixpkgs-unstable-21.03pre253014.6625284c397 already defined at ...
-Date: Tue, 24 Nov 2020 21:49:24 +0000
-Message-ID: <104680.c733252915@nixpkgs.nixlore.dev>
-In-Reply-To: <104680@nixpkgs.nixlore.dev>
-References: <104680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.gh: 1.2.1 -> 1.3.0
+Date: Tue, 24 Nov 2020 21:49:58 +0000
+Message-ID: <104805.merged.1606254598@nixpkgs.nixlore.dev>
+In-Reply-To: <104805@nixpkgs.nixlore.dev>
+References: <104805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104680#issuecomment-733252915
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104805
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issue is here. Should be easy enough to merge the duplicated passthrus
-https://github.com/NixOS/nixpkgs/blob/919df81df148c244ca1bcf946997b76d95ff77e0/pkgs/development/compilers/openjdk/default.nix#L34
-https://github.com/NixOS/nixpkgs/blob/919df81df148c244ca1bcf946997b76d95ff77e0/pkgs/development/compilers/openjdk/default.nix#L155
+Merged into master as 8d4af2e08c3d161fa482fe8e14af721e79ae7a09.
