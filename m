@@ -1,22 +1,15 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bumpver: init at 2020.1107 + python.pkgs.lexid
-Date: Tue, 24 Nov 2020 18:55:01 +0000
-Message-ID: <104761.rc529806664@nixpkgs.nixlore.dev>
-In-Reply-To: <104761.rc529644518@nixpkgs.nixlore.dev>
-References: <104761@nixpkgs.nixlore.dev> <104761.rc529644518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli: 1.18.150 -> 1.18.184
+Date: Tue, 24 Nov 2020 18:55:58 +0000
+Message-ID: <104784.c733170432@nixpkgs.nixlore.dev>
+In-Reply-To: <104784@nixpkgs.nixlore.dev>
+References: <104784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104761#discussion_r529806664
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104784#issuecomment-733170432
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10444,6 +10444,8 @@ in
->    };
->    purePackages = recurseIntoAttrs (callPackage ./pure-packages.nix {});
->  
-> +  pycalver = callPackage ../applications/version-management/pycalver { };
-
-Thanks, was not sure about position.
+Can you please target staging?
