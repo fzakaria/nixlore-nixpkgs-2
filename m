@@ -1,33 +1,116 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] platformio: 5.0.2 -> 5.0.3
-Date: Tue, 24 Nov 2020 13:39:18 +0000
-Message-ID: <104767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] platformio: 5.0.2 -> 5.0.3
+Date: Tue, 24 Nov 2020 13:39:19 +0000
+Message-ID: <104767.patch.160c5e93766a@nixpkgs.nixlore.dev>
+In-Reply-To: <104767@nixpkgs.nixlore.dev>
+References: <104767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104767/commits/160c5e93766a67d41452eb248d0d6f848d30f03b
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump.
-In addition to the version change, the source is managed in a central location, since previously the same change had to be made in two places.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+In addition to the version change, the source is managed in a central
+location, since previously the same change had to be made in two places.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104767
-base-commit: 4f165c6d7d4dcd216c95dc02a875d2ab09f65821
+ pkgs/development/arduino/platformio/chrootenv.nix | 12 ++----------
+ pkgs/development/arduino/platformio/core.nix      | 13 +++----------
+ pkgs/development/arduino/platformio/default.nix   | 14 ++++++++++++--
+ 3 files changed, 17 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/development/arduino/platformio/chrootenv.nix b/pkgs/development/arduino/platformio/chrootenv.nix
+index 81cc8f371f4f..72384c0994a2 100644
+--- a/pkgs/development/arduino/platformio/chrootenv.nix
++++ b/pkgs/development/arduino/platformio/chrootenv.nix
+@@ -1,11 +1,11 @@
+-{ lib, buildFHSUserEnv, fetchFromGitHub }:
++{ lib, buildFHSUserEnv, version, src }:
+ 
+ let
+   pio-pkgs = pkgs:
+     let
+       python = pkgs.python3.override {
+         packageOverrides = self: super: {
+-          platformio = self.callPackage ./core.nix { };
++          platformio = self.callPackage ./core.nix { inherit version src; };
+         };
+       };
+     in (with pkgs; [
+@@ -19,14 +19,6 @@ let
+       platformio
+     ]);
+ 
+-  src = fetchFromGitHub {
+-    owner = "platformio";
+-    repo = "platformio-core";
+-    rev = "v5.0.2";
+-    sha256 = "1hbw8nbllyj0xyx1rz2chx9vyqf9949dcdx4v9hnfbsjwwpcfi0a";
+-  };
+-
+-
+ in buildFHSUserEnv {
+   name = "platformio";
+ 
+diff --git a/pkgs/development/arduino/platformio/core.nix b/pkgs/development/arduino/platformio/core.nix
+index 42e1e49b41fb..a039314d753d 100644
+--- a/pkgs/development/arduino/platformio/core.nix
++++ b/pkgs/development/arduino/platformio/core.nix
+@@ -1,9 +1,10 @@
+-{ stdenv, lib, buildPythonApplication, fetchFromGitHub, fetchpatch
++{ stdenv, lib, buildPythonApplication, fetchpatch
+ , bottle, click, colorama, semantic-version
+ , lockfile, pyserial, requests
+ , tabulate, pyelftools, marshmallow
+ , pytest, tox, jsondiff
+ , git, spdx-license-list-data
++, version, src
+ }:
+ 
+ let
+@@ -75,15 +76,7 @@ let
+ 
+ in buildPythonApplication rec {
+   pname = "platformio";
+-  version = "5.0.2";
+-
+-  # pypi tarballs don't contain tests - https://github.com/platformio/platformio-core/issues/1964
+-  src = fetchFromGitHub {
+-    owner = "platformio";
+-    repo = "platformio-core";
+-    rev = "v${version}";
+-    sha256 = "1hbw8nbllyj0xyx1rz2chx9vyqf9949dcdx4v9hnfbsjwwpcfi0a";
+-  };
++  inherit version src;
+ 
+   propagatedBuildInputs =  [
+     bottle click colorama git lockfile
+diff --git a/pkgs/development/arduino/platformio/default.nix b/pkgs/development/arduino/platformio/default.nix
+index 280fd496650c..248d07adf6e1 100644
+--- a/pkgs/development/arduino/platformio/default.nix
++++ b/pkgs/development/arduino/platformio/default.nix
+@@ -1,11 +1,21 @@
+ 
+-{ newScope }:
++{ newScope, fetchFromGitHub }:
+ 
+ let
+   callPackage = newScope self;
+ 
++  version = "5.0.3";
++
++  # pypi tarballs don't contain tests - https://github.com/platformio/platformio-core/issues/1964
++  src = fetchFromGitHub {
++    owner = "platformio";
++    repo = "platformio-core";
++    rev = "v${version}";
++    sha256 = "0sf5dy0cmhy66rmk0hq1by7nrmf7qz0a99hrk55dpbp6r6vnk3hw";
++  };
++
+   self = {
+-      platformio-chrootenv = callPackage ./chrootenv.nix { };
++    platformio-chrootenv = callPackage ./chrootenv.nix { inherit version src; };
+   };
+ 
+ in self
