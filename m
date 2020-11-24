@@ -1,17 +1,17 @@
-From: "mfossen" <mfossen@users.noreply.github.com>
+From: "mandrean" <mandrean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moosefs: fix mfscli
-Date: Tue, 24 Nov 2020 15:44:37 +0000
-Message-ID: <104766.r537645737@nixpkgs.nixlore.dev>
-In-Reply-To: <104766@nixpkgs.nixlore.dev>
-References: <104766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] svtplay-dl: 2.7 -> 2.8
+Date: Tue, 24 Nov 2020 15:45:28 +0000
+Message-ID: <104777.c733059206@nixpkgs.nixlore.dev>
+In-Reply-To: <104777@nixpkgs.nixlore.dev>
+References: <104777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104766#pullrequestreview-537645737
-X-GitHub-Login: mfossen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104777#issuecomment-733059206
+X-GitHub-Login: mandrean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Question to maintainer @rycee:
 
-Reviewed-by: mfossen <mfossen@users.noreply.github.com>
+Shouldn't `ffmpeg_3` be set as a runtime dep...since, it is, on all platforms?
