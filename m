@@ -1,52 +1,27 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] appimage-run: parse readelf's output in C locale
-Date: Tue, 24 Nov 2020 13:48:12 +0000
-Message-ID: <104769.patch.4d51f95638a8@nixpkgs.nixlore.dev>
-In-Reply-To: <104769@nixpkgs.nixlore.dev>
-References: <104769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: 0.32.0 -> 0.33.0
+Date: Tue, 24 Nov 2020 13:48:52 +0000
+Message-ID: <104716.rc529557749@nixpkgs.nixlore.dev>
+In-Reply-To: <104716.patch.d1487097ef21@nixpkgs.nixlore.dev>
+References: <104716@nixpkgs.nixlore.dev> <104716.patch.d1487097ef21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104769/commits/4d51f95638a8ca1d1c8f911a9f6e6baf34b9a7c0
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104716#discussion_r529557749
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #101137
----
- pkgs/build-support/appimage/appimage-exec.sh | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+> @@ -39,13 +39,8 @@
+> [...]
+>  , rubberbandSupport  ? stdenv.isLinux, rubberband    ? null
+> -# NOTE: samba support should be removed on the next mpv release, see also:
+> -# https://github.com/NixOS/nixpkgs/pull/89145#issuecomment-636424362
+> -# Please remove this line on the next mpv release.
+> -, sambaSupport       ? false,          samba         ? null
+>  , screenSaverSupport ? true,           libXScrnSaver ? null
+>  , sdl2Support        ? true,           SDL2          ? null
+> -, sndioSupport       ? true,           sndio         ? null
 
-diff --git a/pkgs/build-support/appimage/appimage-exec.sh b/pkgs/build-support/appimage/appimage-exec.sh
-index 82ebdd0bbe4a..7986c589667b 100755
---- a/pkgs/build-support/appimage/appimage-exec.sh
-+++ b/pkgs/build-support/appimage/appimage-exec.sh
-@@ -1,4 +1,6 @@
- #!@shell@
-+# shellcheck shell=bash
-+
- if [ -n "$DEBUG" ] ; then
-   set -x
- fi
-@@ -13,8 +15,10 @@ unpack() {
-   local out="$2"
- 
-   # https://github.com/AppImage/libappimage/blob/ca8d4b53bed5cbc0f3d0398e30806e0d3adeaaab/src/libappimage/utils/MagicBytesChecker.cpp#L45-L63
--  local appimageSignature=$(readelf -h "$src" | awk 'NR==2{print $10$11;}')
--  local appimageType=$(readelf -h "$src" | awk 'NR==2{print $12;}')
-+  local appimageSignature;
-+  appimageSignature="$(LC_ALL=C readelf -h "$src" | awk 'NR==2{print $10$11;}')"
-+  local appimageType;
-+  appimageType="$(LC_ALL=C readelf -h "$src" | awk 'NR==2{print $12;}')"
- 
-   # check AppImage signature
-   if [ "$appimageSignature" != "4149" ]; then
-@@ -35,7 +39,7 @@ unpack() {
- 
-       # multiarch offset one-liner using same method as AppImage
-       # see https://gist.github.com/probonopd/a490ba3401b5ef7b881d5e603fa20c93
--      offset=$(readelf -h "$src" | awk 'NR==13{e_shoff=$5} NR==18{e_shentsize=$5} NR==19{e_shnum=$5} END{print e_shoff+e_shentsize*e_shnum}')
-+      offset=$(LC_ALL=C readelf -h "$src" | awk 'NR==13{e_shoff=$5} NR==18{e_shentsize=$5} NR==19{e_shnum=$5} END{print e_shoff+e_shentsize*e_shnum}')
-       echo "Uncompress $(basename "$src") of type $appimageType @ offset $offset"
-       unsquashfs -q -d "$out" -o "$offset" "$src"
-       chmod go-w "$out"
+Was this removed upstream?
