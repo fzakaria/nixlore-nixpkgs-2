@@ -1,17 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09, staging] glibc: fix CVE-2020-6096
-Date: Tue, 24 Nov 2020 06:43:18 +0000
-Message-ID: <104685.c732688576@nixpkgs.nixlore.dev>
-In-Reply-To: <104685@nixpkgs.nixlore.dev>
-References: <104685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] wordlists: init at unstable-2020-11-23
+Date: Tue, 24 Nov 2020 06:55:10 +0000
+Message-ID: <104712.rc529239743@nixpkgs.nixlore.dev>
+In-Reply-To: <104712.patch.0c0b84b48a64@nixpkgs.nixlore.dev>
+References: <104712@nixpkgs.nixlore.dev> <104712.patch.0c0b84b48a64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104685#issuecomment-732688576
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#discussion_r529239743
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I see you [decided](https://github.com/NixOS/nixpkgs/pull/103539) for a single patch instead of the whole upstream 2.31 branch?  I hope we won't be missing some important fix, but anyway... such changes can come later.
+> diff --git a/pkgs/tools/security/wordlists/dirbuster.nix b/pkgs/tools/security/wordlists/dirbuster.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation  rec {
+> +  pname = "DirBuster";
+> +  version = "1.0-RC1";
+> +
+> +  src = fetchurl {
+> +    url = "https://sourceforge.net/projects/dirbuster/files/DirBuster%20%28jar%20%2B%20lists%29/${version}/${pname}-${version}.zip";
 
-Detail: our aarch64 rebuild will take quite a long time, considering that the platform isn't said to be affected, but if you don't hurry, the non-conditional patching does appear cleanr.
+```suggestion
+    url = "mirror://sourceforge/dirbuster/DirBuster%20%28jar%20%2B%20lists%29/${version}/${pname}-${version}.zip";
+```
