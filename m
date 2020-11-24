@@ -1,15 +1,15 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openzone: init at 1.2.9
-Date: Tue, 24 Nov 2020 15:30:14 +0000
-Message-ID: <93917.c733049658@nixpkgs.nixlore.dev>
-In-Reply-To: <93917@nixpkgs.nixlore.dev>
-References: <93917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] datefudge: work correctly even if GNU date is not in PATH
+Date: Tue, 24 Nov 2020 22:52:25 +0000
+Message-ID: <94045.c733279182@nixpkgs.nixlore.dev>
+In-Reply-To: <94045@nixpkgs.nixlore.dev>
+References: <94045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93917#issuecomment-733049658
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94045#issuecomment-733279182
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 could you please check again?
+I agree with @dasJ, please wrap the program.
