@@ -1,17 +1,19 @@
-From: "polynomial" <polynomial@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromedriver: 85.0.4183.87 -> 86.0.4240.22
-Date: Tue, 24 Nov 2020 20:37:21 +0000
-Message-ID: <101974.r537884369@nixpkgs.nixlore.dev>
-In-Reply-To: <101974@nixpkgs.nixlore.dev>
-References: <101974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pcb2gcode: init at 2.1.0
+Date: Tue, 24 Nov 2020 20:49:33 +0000
+Message-ID: <101976.c733225613@nixpkgs.nixlore.dev>
+In-Reply-To: <101976@nixpkgs.nixlore.dev>
+References: <101976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101974#pullrequestreview-537884369
-X-GitHub-Login: polynomial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101976#issuecomment-733225613
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 101976` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: polynomial <polynomial@users.noreply.github.com>
+  1 package built:
+
+- pcb2gcode
