@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdsh: enable optional slurm support
-Date: Tue, 24 Nov 2020 16:43:53 +0000
-Message-ID: <103652.merged.1606236233@nixpkgs.nixlore.dev>
-In-Reply-To: <103652@nixpkgs.nixlore.dev>
-References: <103652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kresd service: switch .listenDoH to new implementation
+Date: Tue, 24 Nov 2020 16:58:50 +0000
+Message-ID: <103633.c733108925@nixpkgs.nixlore.dev>
+In-Reply-To: <103633@nixpkgs.nixlore.dev>
+References: <103633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103652
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103633#issuecomment-733108925
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 715cd2273e06317540c62be45859fc4d7e23aa18.
+I meant that the `http` for ACME might be on a different IP, for example.
