@@ -1,40 +1,36 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/90] Revert "python3Packages.pytest-testmon: 1.0.2 -> 1.0.3"
-Date: Tue, 24 Nov 2020 16:20:55 +0000
-Message-ID: <104781.patch.1538cd4b2f03@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/90] glib: 2.66.2 -> 2.66.3
+Date: Tue, 24 Nov 2020 16:20:56 +0000
+Message-ID: <104781.patch.944a6ae388bd@nixpkgs.nixlore.dev>
 In-Reply-To: <104781@nixpkgs.nixlore.dev>
 References: <104781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/1538cd4b2f03e59e83d88e4a71e993782f0ecbb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/944a6ae388bd97aa1d5f27c9603a4effaa2567b9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0fc5e60fd2510bea25434eadf7e986208632c29c.
-
-For some reason the v1.0.3 PyPI tarball ships with tests that expect pytest-testmon master instead of the v1.0.3 code (tarpas/pytest-testmon#158), causing these tests to fail against 1.0.3 itself.
 ---
- pkgs/development/python-modules/pytest-testmon/default.nix | 4 ++--
+ pkgs/development/libraries/glib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-testmon/default.nix b/pkgs/development/python-modules/pytest-testmon/default.nix
-index b86947f5f758..9d9add167829 100644
---- a/pkgs/development/python-modules/pytest-testmon/default.nix
-+++ b/pkgs/development/python-modules/pytest-testmon/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index de874a798b2b..51ee2edb6359 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -45,11 +45,11 @@ in
  
- buildPythonPackage rec {
-   pname = "pytest-testmon";
--  version = "1.0.3";
-+  version = "1.0.2";
-   disabled = pythonOlder "3.6";
+ stdenv.mkDerivation rec {
+   pname = "glib";
+-  version = "2.66.2";
++  version = "2.66.3";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "927a73dd510b90a2e4a48ea4d37e82c4490b56caa745663262024ea0cd278169";
-+    sha256 = "fdb016d953036051d1ef0e36569b7168cefa4914014789a65a4ffefc87f85ac5";
+   src = fetchurl {
+     url = "mirror://gnome/sources/glib/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1i0pd8y6xz64qlzfj73wxyqp0x7x9j6mwf4gj6ggil4d9vnhnfgc";
++    sha256 = "1cdmyyycw2mf5s0f5sfd59q91223s4smcqi8n2fwrccwm5ji7wvr";
    };
  
-   propagatedBuildInputs = [ coverage ];
+   patches = optionals stdenv.isDarwin [
