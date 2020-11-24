@@ -1,27 +1,15 @@
-From: "cosarara" <cosarara@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dosemu2: init at git 2020-11-04
-Date: Tue, 24 Nov 2020 23:05:06 +0000
-Message-ID: <102819.rc529980302@nixpkgs.nixlore.dev>
-In-Reply-To: <102819.rc529966112@nixpkgs.nixlore.dev>
-References: <102819@nixpkgs.nixlore.dev> <102819.rc529966112@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mu-repo:_1.8.0_=E2=86=92_1.8.1?=
+Date: Tue, 24 Nov 2020 23:10:11 +0000
+Message-ID: <102748.merged.1606259411@nixpkgs.nixlore.dev>
+In-Reply-To: <102748@nixpkgs.nixlore.dev>
+References: <102748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102819#discussion_r529980302
-X-GitHub-Login: cosarara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102748
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/emulators/dosemu2/default.nix b/pkgs/misc/emulators/dosemu2/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    ./autogen.sh
-> +  '';
-> +
-> +  installPhase = ''
-> +    if [ -n "$prefix" ]; then
-> +      mkdir -p "$prefix";
-> +    fi;
-> +    make SHELL="$(which bash)" PREFIX="$prefix" install
-
-IIRC it does not build without it. Some makefile down the line has bashisms in it.
+Merged into master as ea91f5f614f88bb1493f2b0f0d1be9d201ba55df.
