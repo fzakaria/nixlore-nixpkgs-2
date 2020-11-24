@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] pythonPackages.pybind11: 2.5.0 -> 2.6.1
-Date: Tue, 24 Nov 2020 16:01:31 +0000
-Message-ID: <104764.closed.1606233691@nixpkgs.nixlore.dev>
-In-Reply-To: <104764@nixpkgs.nixlore.dev>
-References: <104764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moosefs: fix mfscli
+Date: Tue, 24 Nov 2020 16:03:32 +0000
+Message-ID: <104766.c733070855@nixpkgs.nixlore.dev>
+In-Reply-To: <104766@nixpkgs.nixlore.dev>
+References: <104766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104764
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104766#issuecomment-733070855
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 104766` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- moosefs
