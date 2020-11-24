@@ -1,31 +1,35 @@
-From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/network-interfaces: fix typo in udev rule syntax
-Date: Tue, 24 Nov 2020 03:27:00 +0000
-Message-ID: <104734.patch.2263fa56988d@nixpkgs.nixlore.dev>
-In-Reply-To: <104734@nixpkgs.nixlore.dev>
-References: <104734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flood: init at 4.2.0
+Date: Tue, 24 Nov 2020 03:36:02 +0000
+Message-ID: <104735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104734/commits/2263fa56988d448e7ff8eb019180b50e5725f7d7
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104735
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/network-interfaces.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index 53c54c2e3980..afb9c5404169 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -1246,7 +1246,7 @@ in
-             '';
- 
-             # Udev attributes for systemd to name the device and to create a .device target.
--            systemdAttrs = n: ''NAME:="${n}", ENV{INTERFACE}:="${n}", ENV{SYSTEMD_ALIAS}:="/sys/subsystem/net/devices/${n}", TAG+="systemd"'';
-+            systemdAttrs = n: ''NAME:="${n}", ENV{INTERFACE}="${n}", ENV{SYSTEMD_ALIAS}="/sys/subsystem/net/devices/${n}", TAG+="systemd"'';
-           in
-           flip (concatMapStringsSep "\n") (attrNames wlanDeviceInterfaces) (device:
-             let
+Second try of this PR: https://github.com/NixOS/nixpkgs/pull/102552
+
+Using shared node packages now, and also bumping the package to its latest version.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104735
+base-commit: 652ac693730ff25ce2193cbd97ae46f1309ff767
