@@ -1,57 +1,15 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions: fix aliases
-Date: Tue, 24 Nov 2020 19:22:35 +0000
-Message-ID: <104796.patch.348ffdf76df2@nixpkgs.nixlore.dev>
-In-Reply-To: <104796@nixpkgs.nixlore.dev>
-References: <104796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sssd: fix nss collision with upstream patch
+Date: Tue, 24 Nov 2020 19:28:21 +0000
+Message-ID: <104795.merged.1606246101@nixpkgs.nixlore.dev>
+In-Reply-To: <104795@nixpkgs.nixlore.dev>
+References: <104795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104796/commits/348ffdf76df2628cdea0deb71bc97f2ed0797066
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104795
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 0228ee9a1e98..bc00f82f19b7 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -10,7 +10,7 @@ let
-   # So an extension's attribute name should be of the form:
-   # "${mktplcRef.publisher}.${mktplcRef.name}".
-   #
--  self = stdenv.lib.mapAttrs (_n: stdenv.lib.recurseIntoAttrs)
-+  baseExtensions = self: stdenv.lib.mapAttrs (_n: stdenv.lib.recurseIntoAttrs)
-     {
- 
-       alanz.vscode-hie-server = buildVscodeMarketplaceExtension {
-@@ -245,11 +245,19 @@ let
-       llvm-org.lldb-vscode = llvmPackages_8.lldb;
- 
-       WakaTime.vscode-wakatime = callPackage ./wakatime {};
--    } // lib.optionalAttrs (config.allowAliases or true) (
--    with self; {
-+    };
-+
-+    aliases = self: super: {
-       # aliases
--      ms-vscode.Go = golang.Go;
--    }
--  );
-+      ms-vscode = lib.recursiveUpdate super.ms-vscode { inherit (super.golang) Go; };
-+    };
-+
-+    # TODO: add overrides overlay, so that we can have a generated.nix
-+    # then apply extension specific modifcations to packages.
-+
-+    # overlays will be applied left to right, overrides should come after aliases.
-+    overlays = lib.optionals (config.allowAliases or true) [ aliases ];
-+
-+    toFix = lib.foldl' (lib.flip lib.extends) baseExtensions overlays;
- in
--self
-+  lib.fix toFix
+Merged into master as c2419b55f932e6be960e042ce90289444c28fea8.
