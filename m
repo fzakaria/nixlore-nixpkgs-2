@@ -1,31 +1,43 @@
-From: "svmhdvn" <svmhdvn@users.noreply.github.com>
+From: "Siva Mahadevan" <me@svmhdvn.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.fmt: unbreak
-Date: Tue, 24 Nov 2020 05:05:52 +0000
-Message-ID: <104743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.fmt: unbreak
+Date: Tue, 24 Nov 2020 05:05:53 +0000
+Message-ID: <104743.patch.e0b210b1b38a@nixpkgs.nixlore.dev>
+In-Reply-To: <104743@nixpkgs.nixlore.dev>
+References: <104743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104743/commits/e0b210b1b38a67e26487358a6f1eba7f77e551a6
 X-GitHub-Login: svmhdvn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104743
-base-commit: fdb2e0f0f883b0e2f810e47405718ec77fe80320
+ pkgs/development/haskell-modules/configuration-common.nix      | 3 +++
+ .../development/haskell-modules/configuration-hackage2nix.yaml | 1 -
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 878240229bac..c53c762f9b74 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1502,4 +1502,7 @@ self: super: {
+     excludes = [ "stack.yaml" "sources.json" "src/Cachix/Types/Session.hs" "src/Cachix/API/Signing.hs" "cachix-api.cabal" "workflows/test.yml" ];
+   });
+ 
++  # 2020-11-23: Disable tests until: https://github.com/cdornan/fmt/issues/30
++  fmt = dontCheck super.fmt;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+index fd2f3180f6ad..9c0d6fc6d030 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
+@@ -5167,7 +5167,6 @@ broken-packages:
+   - FM-SBLEX
+   - fmark
+   - FModExRaw
+-  - fmt
+   - fmt-for-rio
+   - fmt-terminal-colors
+   - fn-extra
