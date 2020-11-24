@@ -1,39 +1,37 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/90] python39Packages.pyflakes: disable python39 tests
-Date: Tue, 24 Nov 2020 16:20:53 +0000
-Message-ID: <104781.patch.fbda64845f80@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/90] linuxHeaders: 5.5 -> 5.9.8
+Date: Tue, 24 Nov 2020 16:20:54 +0000
+Message-ID: <104781.patch.bfaa9af41643@nixpkgs.nixlore.dev>
 In-Reply-To: <104781@nixpkgs.nixlore.dev>
 References: <104781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/fbda64845f808768d9781c480a80af5c9f42470f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/bfaa9af4164336b1fbc11f4ca49332ddd19d3405
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sensitive to exact parser output
 ---
- pkgs/development/python-modules/pyflakes/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel-headers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyflakes/default.nix b/pkgs/development/python-modules/pyflakes/default.nix
-index d8cc45119482..04bc56df12d2 100644
---- a/pkgs/development/python-modules/pyflakes/default.nix
-+++ b/pkgs/development/python-modules/pyflakes/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPythonPackage, fetchPypi, unittest2 }:
-+{ stdenv, buildPythonPackage, fetchPypi, pythonOlder, unittest2 }:
+diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
+index 59656f54db28..284ef472d049 100644
+--- a/pkgs/os-specific/linux/kernel-headers/default.nix
++++ b/pkgs/os-specific/linux/kernel-headers/default.nix
+@@ -69,12 +69,12 @@ let
+ in {
+   inherit makeLinuxHeaders;
  
- buildPythonPackage rec {
-   pname = "pyflakes";
-@@ -11,6 +11,9 @@ buildPythonPackage rec {
- 
-   checkInputs = [ unittest2 ];
- 
-+  # some tests are output dependent, which have changed slightly
-+  doCheck = pythonOlder "3.9";
-+
-   meta = with stdenv.lib; {
-     homepage = "https://launchpad.net/pyflakes";
-     description = "A simple program which checks Python source files for errors";
+-  linuxHeaders = let version = "5.5"; in
++  linuxHeaders = let version = "5.9.8"; in
+     makeLinuxHeaders {
+       inherit version;
+       src = fetchurl {
+         url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-        sha256 = "0c131fi6s7vgvka1c0597vnvcmwn1pp968rci5kq64iwj3pd9yx6";
++        sha256 = "19l67gzk97higd2cbggipcb0wi21pv0ag0mc4qh6cqk564xp6mkn";
+       };
+       patches = [
+          ./no-relocs.patch # for building x86 kernel headers on non-ELF platforms
