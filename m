@@ -1,26 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "va1entin" <va1entin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat: 0.17.0 -> 0.17.1
-Date: Tue, 24 Nov 2020 22:29:23 +0000
-Message-ID: <104804.c733270123@nixpkgs.nixlore.dev>
-In-Reply-To: <104804@nixpkgs.nixlore.dev>
-References: <104804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devede: 4.8.8 -> 4.16.0, move to GitLab
+Date: Tue, 24 Nov 2020 22:29:57 +0000
+Message-ID: <104806.rc529943585@nixpkgs.nixlore.dev>
+In-Reply-To: <104806.rc529896211@nixpkgs.nixlore.dev>
+References: <104806@nixpkgs.nixlore.dev> <104806.rc529896211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104804#issuecomment-733270123
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104806#discussion_r529943585
+X-GitHub-Login: va1entin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104804` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/video/devede/default.nix b/pkgs/applications/video/devede/default.nix
+> @@ -1,18 +1,18 @@
+> [...]
+> +{ stdenv, fetchFromGitLab, python3Packages, ffmpeg_3, mplayer, vcdimager, cdrkit, dvdauthor
+>  , gtk3, gettext, wrapGAppsHook, gdk-pixbuf, gobject-introspection }:
+>  
+>  let
+>    inherit (python3Packages) dbus-python buildPythonApplication pygobject3 urllib3 setuptools;
+>  
+>  in buildPythonApplication {
+> -  name = "devede-4.8.8";
 
-  8 packages built:
-
-- bat
-- bat-extras.batdiff
-- bat-extras.batgrep
-- bat-extras.batman
-- bat-extras.batwatch
-- bat-extras.prettybat
-- haskellPackages.neuron
-- neuron-notes
+Thanks for the feedback! I'm using pname and version now.
