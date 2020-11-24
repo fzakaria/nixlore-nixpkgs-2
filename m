@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhallPackages.Prelude: 13.0.0 -> 19.0.0
-Date: Tue, 24 Nov 2020 17:57:27 +0000
-Message-ID: <104780.merged.1606240647@nixpkgs.nixlore.dev>
-In-Reply-To: <104780@nixpkgs.nixlore.dev>
-References: <104780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: fix broken rpath on Darwin
+Date: Tue, 24 Nov 2020 17:58:18 +0000
+Message-ID: <104593.rc529771821@nixpkgs.nixlore.dev>
+In-Reply-To: <104593.patch.a775974c8ac7@nixpkgs.nixlore.dev>
+References: <104593@nixpkgs.nixlore.dev> <104593.patch.a775974c8ac7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104780
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104593#discussion_r529771821
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a2b5a9521735aa34af2caba3e087bdf06c36a4f.
+> diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
+> @@ -103,8 +103,11 @@ stdenv.mkDerivation rec {
+> [...]
+>    '';
+>  
+> +  # version string may have 3 elements; dynamic library naming only contains the first 2
+> +  dylib_version = lib.versions.majorMinor version;
+>    preFixup = lib.optionalString stdenv.isDarwin ''
+> -    install_name_tool -change libgs.dylib.${version} $out/lib/libgs.dylib.${version} $out/bin/gs
+> +    install_name_tool -change libgs.dylib.$dylib_version $out/lib/libgs.dylib.$dylib_version $out/bin/gs
+> +    $out/bin/gs --version
+
+This line doesn't belong to `preFixup`. You could move it to `postCheck` or remove.
