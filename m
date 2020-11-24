@@ -1,26 +1,35 @@
-From: "zekestephens" <zekestephens@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-subidy: init at 1.0.0
-Date: Tue, 24 Nov 2020 16:23:13 +0000
-Message-ID: <104772.rc529706765@nixpkgs.nixlore.dev>
-In-Reply-To: <104772.rc529631568@nixpkgs.nixlore.dev>
-References: <104772@nixpkgs.nixlore.dev> <104772.rc529631568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aws-sam-cli: 1.6.2 -> 1.14.0
+Date: Tue, 24 Nov 2020 16:25:48 +0000
+Message-ID: <104782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104772#discussion_r529706765
-X-GitHub-Login: zekestephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104782
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/mopidy/subidy.nix b/pkgs/applications/audio/mopidy/subidy.nix
-> @@ -0,0 +1,23 @@
-> +{ stdenv, fetchurl, pythonPackages, mopidy }:
-> +
-> +pythonPackages.buildPythonApplication rec {
-> +  pname = "mopidy-subidy";
-> +  version = "1.0.0";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/Prior99/${pname}/archive/${version}.tar.gz";
+###### Motivation for this change
 
-Done
+Upstream update
+
+Should wait after #103742
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104782
+base-commit: edf3a8376e51458cb44fa282a372fec9517761c3
