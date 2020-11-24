@@ -1,35 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dhallPackages.Prelude: 13.0.0 -> 19.0.0
-Date: Tue, 24 Nov 2020 15:53:08 +0000
-Message-ID: <104780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dhallPackages.Prelude: 13.0.0 -> 19.0.0
+Date: Tue, 24 Nov 2020 15:53:09 +0000
+Message-ID: <104780.patch.54130aa9de04@nixpkgs.nixlore.dev>
+In-Reply-To: <104780@nixpkgs.nixlore.dev>
+References: <104780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104780/commits/54130aa9de04438f8f6877f2f188a2e1a95d5a7a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The current version of the Dhall prelude is quite a ways behind. Is there any reason not to update this as soon as new releases come out? If the prelude is too far ahead then the dhall package should fail to normalize the prelude during the build.
-
-cc @Gabriel439
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104780
-base-commit: 77e2529875fdf95f3802b046ba0b8df70d110aa4
+ pkgs/development/dhall-modules/Prelude.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/dhall-modules/Prelude.nix b/pkgs/development/dhall-modules/Prelude.nix
+index 36bfda403c8d..2fe084753e62 100644
+--- a/pkgs/development/dhall-modules/Prelude.nix
++++ b/pkgs/development/dhall-modules/Prelude.nix
+@@ -1,11 +1,11 @@
+ { buildDhallGitHubPackage }:
+ 
+ buildDhallGitHubPackage {
+-  name      = "Prelude-13.0.0";
++  name      = "Prelude-19.0.0";
+   owner     = "dhall-lang";
+   repo      = "dhall-lang";
+   directory = "Prelude";
+   file      = "package.dhall";
+-  rev       = "48db9e1ff1f8881fa4310085834fbc19e313ebf0";
+-  sha256    = "0kg3rzag3irlcldck63rjspls614bc2sbs3zq44h0pzcz9v7z5h9";
++  rev       = "v19.0.0";
++  sha256    = "04m29f5xlks6rarv1gy909j68bsflwl18l9bg7kyy1vpwap0avkp";
+ }
