@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Fuseteam" <Fuseteam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yed: unmark broken
-Date: Tue, 24 Nov 2020 03:59:51 +0000
-Message-ID: <104572.c732638523@nixpkgs.nixlore.dev>
-In-Reply-To: <104572@nixpkgs.nixlore.dev>
-References: <104572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc8102: bootstrap with ghc8102BinaryMinimal on aarch32
+Date: Tue, 24 Nov 2020 04:05:12 +0000
+Message-ID: <104683.c732639724@nixpkgs.nixlore.dev>
+In-Reply-To: <104683@nixpkgs.nixlore.dev>
+References: <104683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104572#issuecomment-732638523
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104683#issuecomment-732639724
+X-GitHub-Login: Fuseteam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-D'oh, you are right. I don't know why I didn't realize that.
+@maralorn your suspicion is right i have a low end device so i haven't been able to test it yet, do you have any tips on how i should test it? i do have a setup using github actions that does reproduce the error without the 'fix'
