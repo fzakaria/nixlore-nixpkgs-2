@@ -1,29 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "dpaetzel" <dpaetzel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] wordlists: init at unstable-2020-11-23
-Date: Tue, 24 Nov 2020 06:55:10 +0000
-Message-ID: <104712.rc529239743@nixpkgs.nixlore.dev>
-In-Reply-To: <104712.patch.0c0b84b48a64@nixpkgs.nixlore.dev>
-References: <104712@nixpkgs.nixlore.dev> <104712.patch.0c0b84b48a64@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mesa: unstable-2019-12-09 -> 0.8.7
+Date: Tue, 24 Nov 2020 07:04:42 +0000
+Message-ID: <104672.c732698459@nixpkgs.nixlore.dev>
+In-Reply-To: <104672@nixpkgs.nixlore.dev>
+References: <104672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104712#discussion_r529239743
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104672#issuecomment-732698459
+X-GitHub-Login: dpaetzel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/wordlists/dirbuster.nix b/pkgs/tools/security/wordlists/dirbuster.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation  rec {
-> +  pname = "DirBuster";
-> +  version = "1.0-RC1";
-> +
-> +  src = fetchurl {
-> +    url = "https://sourceforge.net/projects/dirbuster/files/DirBuster%20%28jar%20%2B%20lists%29/${version}/${pname}-${version}.zip";
-
-```suggestion
-    url = "mirror://sourceforge/dirbuster/DirBuster%20%28jar%20%2B%20lists%29/${version}/${pname}-${version}.zip";
-```
+Thank you! :slightly_smiling_face:
