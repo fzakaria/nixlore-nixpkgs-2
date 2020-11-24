@@ -1,47 +1,42 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lib/fixed-points: add recursiveExtends
-Date: Tue, 24 Nov 2020 23:12:33 +0000
-Message-ID: <104817.patch.7f84a6443b27@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vscode-extensions: use recursiveExtends
+Date: Tue, 24 Nov 2020 23:12:34 +0000
+Message-ID: <104817.patch.3542f118f1aa@nixpkgs.nixlore.dev>
 In-Reply-To: <104817@nixpkgs.nixlore.dev>
 References: <104817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104817/commits/7f84a6443b27d9662b142843bd123fb49725ed72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104817/commits/3542f118f1aa61f25ac9fc4edeef007cf885bd3c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/fixed-points.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/misc/vscode-extensions/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
-index f998bc74e1db..6429e77e23ff 100644
---- a/lib/fixed-points.nix
-+++ b/lib/fixed-points.nix
-@@ -68,6 +68,24 @@ rec {
-   #
-   extends = f: rattrs: self: let super = rattrs self; in super // f self super;
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index bc00f82f19b7..b1b72bd88d22 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -247,9 +247,10 @@ let
+       WakaTime.vscode-wakatime = callPackage ./wakatime {};
+     };
  
-+  # Similar to the function `extends`, but the attrs are merged recursively
-+  #
-+  #     f = self: { foo.bar = "fizz"; }
-+  #     g = self: super: { foo.baq = super.foo.bar + "buzz"; }
-+  #
-+  #     nix-repl> fix (recursiveExtends g f)
-+  #     { foo = {
-+  #         baq = "fizzbuzz"; # created from "g"
-+  #         bar = "fizz";     # still remains from the initial attr set in "f"
-+  #       };
-+  #     }
-+  #
-+  # Caution should be used when applying this function, as recursing deeply into attrs
-+  # is much more expensive than overriding top-level attrs with //.
-+  #
-+  #   Type: recursiveExtends :: AttrSet a => (a -> a -> a) -> (a -> a) -> (a -> a)
-+  recursiveExtends = f: rattrs: self: let super = rattrs self; in lib.recursiveUpdate super (f self super);
-+
-   # Compose two extending functions of the type expected by 'extends'
-   # into one where changes made in the first are available in the
-   # 'super' of the second
++    # overlays
+     aliases = self: super: {
+       # aliases
+-      ms-vscode = lib.recursiveUpdate super.ms-vscode { inherit (super.golang) Go; };
++      ms-vscode.Go = super.golang.Go;
+     };
+ 
+     # TODO: add overrides overlay, so that we can have a generated.nix
+@@ -258,6 +259,6 @@ let
+     # overlays will be applied left to right, overrides should come after aliases.
+     overlays = lib.optionals (config.allowAliases or true) [ aliases ];
+ 
+-    toFix = lib.foldl' (lib.flip lib.extends) baseExtensions overlays;
++    toFix = lib.foldl' (lib.flip lib.fixedPoints.recursiveExtends) baseExtensions overlays;
+ in
+   lib.fix toFix
