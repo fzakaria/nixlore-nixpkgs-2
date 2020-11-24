@@ -1,20 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "glguy" <glguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] python: python2 -> python3
-Date: Tue, 24 Nov 2020 21:04:07 +0000
-Message-ID: <104803.c733232072@nixpkgs.nixlore.dev>
-In-Reply-To: <104803@nixpkgs.nixlore.dev>
-References: <104803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskellPackages.*: unbreak glirc/matterhorn/QuickCheck/etc
+Date: Tue, 24 Nov 2020 21:05:44 +0000
+Message-ID: <104770.rc529877201@nixpkgs.nixlore.dev>
+In-Reply-To: <104770.rc529580398@nixpkgs.nixlore.dev>
+References: <104770@nixpkgs.nixlore.dev> <104770.rc529580398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104803#issuecomment-733232072
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104770#discussion_r529877201
+X-GitHub-Login: glguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will leave this running however it may take a while.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -826,6 +832,17 @@ self: super: {
+> [...]
+> +    buildTools = [
+> +      (super.callHackageDirect
+> +        {
+> +          pkg = "happy";
+> +          ver = "1.19.12";
+> +          sha256 = "0n1ri85hf1h9q5pwvfnddc79ahr9bk7hz8kirzrlyb81qzc3lpc9";
+> +        }
+> +        { })
 
-```
- ~/D/O/nixpkgs   python2to3  nix-shell -p nixpkgs-review --run "nixpkgs-review pr 104803"      Tue 24 Nov 2020 09:01:17 PM UTC
-$ git -c fetch.prune=false fetch --force https://github.com/NixOS/nixpkgs staging:refs/nixpkgs-review/0 pull/104803/head:refs/nixpkgs-review/1
-```
+I've updated the bound on config-value 0.8 to allow the new happy
