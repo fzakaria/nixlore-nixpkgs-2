@@ -1,44 +1,30 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/36] bluedevil: broken with Qt < 5.15
-Date: Tue, 24 Nov 2020 22:05:01 +0000
-Message-ID: <104810.patch.a5838aa233e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/36] elisa: broken with Qt < 5.15
+Date: Tue, 24 Nov 2020 22:05:02 +0000
+Message-ID: <104810.patch.821cf25911fc@nixpkgs.nixlore.dev>
 In-Reply-To: <104810@nixpkgs.nixlore.dev>
 References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/a5838aa233e9d783e816baf71df7d374956336bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/821cf25911fc891dfbe22645d8d0b98d08b8cc8f
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/bluedevil.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/applications/kde/elisa.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/plasma-5/bluedevil.nix b/pkgs/desktops/plasma-5/bluedevil.nix
-index b5ff3f5dd05d..e234398429d2 100644
---- a/pkgs/desktops/plasma-5/bluedevil.nix
-+++ b/pkgs/desktops/plasma-5/bluedevil.nix
-@@ -1,14 +1,17 @@
- {
-   mkDerivation, extra-cmake-modules, shared-mime-info,
--  bluez-qt, kcoreaddons, kdbusaddons, kded, ki18n, kiconthemes, kio,
--  knotifications, kwidgetsaddons, kwindowsystem, plasma-framework, qtdeclarative
-+  qtbase, qtdeclarative, bluez-qt,
-+  kcoreaddons, kdbusaddons, kded, ki18n, kiconthemes, kio, knotifications,
-+  kwidgetsaddons, kwindowsystem, plasma-framework
- }:
- 
- mkDerivation {
-   name = "bluedevil";
-   nativeBuildInputs = [ extra-cmake-modules shared-mime-info ];
-   buildInputs = [
--    bluez-qt ki18n kio kwindowsystem plasma-framework qtdeclarative kcoreaddons
--    kdbusaddons kded kiconthemes knotifications kwidgetsaddons
-+    qtbase qtdeclarative bluez-qt
-+    ki18n kio kwindowsystem plasma-framework kcoreaddons kdbusaddons kded
-+    kiconthemes knotifications kwidgetsaddons
-   ];
-+  meta.broken = lib.versionOlder qtbase.version "5.15.0";
+diff --git a/pkgs/applications/kde/elisa.nix b/pkgs/applications/kde/elisa.nix
+index 9a51aa786fac..5a77cfec2f5a 100644
+--- a/pkgs/applications/kde/elisa.nix
++++ b/pkgs/applications/kde/elisa.nix
+@@ -43,6 +43,6 @@ mkDerivation rec {
+     description = "A simple media player for KDE";
+     license = licenses.gpl3;
+     maintainers = with maintainers; [ peterhoeg ];
+-    broken = lib.versionOlder qtbase.version "5.14";
++    broken = lib.versionOlder qtbase.version "5.15";
+   };
  }
