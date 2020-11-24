@@ -1,23 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sssd: fix nss collision with upstream patch
-Date: Tue, 24 Nov 2020 19:19:03 +0000
-Message-ID: <104795.c733181497@nixpkgs.nixlore.dev>
-In-Reply-To: <104795@nixpkgs.nixlore.dev>
-References: <104795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc8102: bootstrap with ghc8102BinaryMinimal on aarch32
+Date: Tue, 24 Nov 2020 19:20:23 +0000
+Message-ID: <104683.c733182084@nixpkgs.nixlore.dev>
+In-Reply-To: <104683@nixpkgs.nixlore.dev>
+References: <104683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104795#issuecomment-733181497
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104683#issuecomment-733182084
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104795` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+It depends on nixpkgs commit which you are using. A week ago `pkgs.haskellPackages` were pointing to `pkgs.haskell.packages.ghc884`, now it's
 
-  1 package failed to build:
-
-- autofs5
-
-  1 package built:
-
-- sssd
+```
+pkgs/top-level/all-packages.nix:  haskellPackages = dontRecurseIntoAttrs haskell.packages.ghc8102;
+```
