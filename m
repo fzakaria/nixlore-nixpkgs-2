@@ -1,18 +1,20 @@
-From: "Xe" <Xe@users.noreply.github.com>
+From: "Christine Dodrill" <me@christine.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/modules/tailscale: add package as an option
-Date: Tue, 24 Nov 2020 16:58:46 +0000
-Message-ID: <104785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tailscale: add package as an option
+Date: Tue, 24 Nov 2020 16:58:47 +0000
+Message-ID: <104785.patch.3d55480bf88a@nixpkgs.nixlore.dev>
+In-Reply-To: <104785@nixpkgs.nixlore.dev>
+References: <104785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104785/commits/3d55480bf88a67b66fad0f020b19250681f28b9f
 X-GitHub-Login: Xe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+This simplifies testing changes to the tailscale service on a local
+machine. You can use this as such:
 
-This simplifies testing changes to the tailscale service on a local machine. You can use this as such:
 ```nix
 let
   tailscale_patched = magic {};
@@ -23,22 +25,34 @@ in {
   };
 };
 ```
-The default configuration uses the `tailscale` package, as it does currently.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Christine Dodrill <me@christine.website>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104785
-base-commit: ea48cad85dc5676ec3ae272d44077b66fc201359
+ nixos/modules/services/networking/tailscale.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+index d6684d69e615..1a1474595beb 100644
+--- a/nixos/modules/services/networking/tailscale.nix
++++ b/nixos/modules/services/networking/tailscale.nix
+@@ -14,11 +14,18 @@ in {
+       default = 41641;
+       description = "The port to listen on for tunnel traffic (0=autoselect).";
+     };
++
++    package = mkOption {
++      type = types.package;
++      default = pkgs.tailscale;
++      defaultText = "pkgs.tailscale";
++      description = "The package to use for tailscale";
++    };
+   };
+ 
+   config = mkIf cfg.enable {
+-    environment.systemPackages = [ pkgs.tailscale ]; # for the CLI
+-    systemd.packages = [ pkgs.tailscale ];
++    environment.systemPackages = [ cfg.package ]; # for the CLI
++    systemd.packages = [ cfg.package ];
+     systemd.services.tailscaled = {
+       wantedBy = [ "multi-user.target" ];
+       serviceConfig.Environment = "PORT=${toString cfg.port}";
