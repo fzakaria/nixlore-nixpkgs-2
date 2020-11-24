@@ -1,38 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Kiwi" <Kiwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.eog: 3.38.0 -> 3.38.1
-Date: Tue, 24 Nov 2020 20:57:43 +0000
-Message-ID: <104802.c733229153@nixpkgs.nixlore.dev>
-In-Reply-To: <104802@nixpkgs.nixlore.dev>
-References: <104802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskellPackages.*: unbreak glirc/matterhorn/QuickCheck/etc
+Date: Tue, 24 Nov 2020 21:03:49 +0000
+Message-ID: <104770.rc529876173@nixpkgs.nixlore.dev>
+In-Reply-To: <104770.rc529578008@nixpkgs.nixlore.dev>
+References: <104770@nixpkgs.nixlore.dev> <104770.rc529578008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104802#issuecomment-733229153
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104770#discussion_r529876173
+X-GitHub-Login: Kiwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changes](https://ftp.gnome.org/pub/GNOME/sources/eog/3.38/eog-3.38.1.news) look okay:
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -324,6 +325,7 @@ self: super: {
+>    http-link-header = dontCheck super.http-link-header; # non deterministic failure https://hydra.nixos.org/build/75041105
+>    ihaskell = dontCheck super.ihaskell;
+>    influxdb = dontCheck super.influxdb;
+> +  irc-core = doJailbreak super.irc-core;
 
-> Version 3.38.1
-> --------------
-> 
-> Bug fixes:
-> 
->  [!77](https://gitlab.gnome.org/GNOME/eog/merge_requests/77), Refresh thumbnail when delete image from file manager (Krifa75)
->  [!81](https://gitlab.gnome.org/GNOME/eog/merge_requests/81), Free file_list if reopen in single-window (Krifa75)
->  [#154](https://gitlab.gnome.org/GNOME/eog/issues/154), Assertion failed when rotate and save the same image multiple times
-> 
-> New and updated translations:
-> 
-> - Jordi Mas [ca]
-> - Yosef Or Boczko [he]
-> - Cheng-Chia Tseng [zh_TW]
-> 
-> New and updated manual translations
-> 
-> - Jordi Mas [ca]
-> - scootergrisen [da]
-> - Charles Monzat [fr]
-> - Andika Triwidada [id]
->
+[found your comment](https://github.com/NixOS/nixpkgs/pull/92618#discussion_r451303303)
+
+btw here's one of the haskell stickers that I painted
+![](https://mostlyabsurd.com/pieces/images/2019-12-11-trans-haskell-1.jpg)
+and NixOS
+![](https://user-images.githubusercontent.com/35715/100150004-e2cd2780-2e96-11eb-8854-c18163dc4f05.png)
+I'm giving like at least 144 away (but so far there are a lot more stickers than there are people to give them...) :cry:  (they're really cool and take a long time and, well, they aren't cheap lol. but people really like them) Everyone here does so much good (unpaid, often underappreciated) work that it's the least I can do (it's all explained in the blog...)
+
+@peti you can have some too even though you seem to make most of the commits that make me fix them :stuck_out_tongue_winking_eye: but I don't think it'd work much at all without you so you have that in your favor :wink: 
+
+really anyone that wants one just lmk
