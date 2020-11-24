@@ -1,15 +1,33 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] noisetorch: 0.5.2-beta -> 0.8.2
-Date: Tue, 24 Nov 2020 01:16:58 +0000
-Message-ID: <97530.merged.1606180618@nixpkgs.nixlore.dev>
-In-Reply-To: <97530@nixpkgs.nixlore.dev>
-References: <97530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pcsctools: use the local smartcard list
+Date: Tue, 24 Nov 2020 02:09:37 +0000
+Message-ID: <97440.rc529136698@nixpkgs.nixlore.dev>
+In-Reply-To: <97440.patch.26f149a3d9e2@nixpkgs.nixlore.dev>
+References: <97440@nixpkgs.nixlore.dev> <97440.patch.26f149a3d9e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97440#discussion_r529136698
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f29643d35b634055b6042d473327351df40006b.
+> diff --git a/pkgs/tools/security/pcsclite/default.nix b/pkgs/tools/security/pcsclite/default.nix
+> @@ -14,14 +15,23 @@ stdenv.mkDerivation rec {
+> [...]
+> -         "--disable-libsystemd";
+> +  ]
+> +  ++ stdenv.lib.optionals stdenv.isLinux [
+> +    "--enable-ipcdir=/run/pcscd"
+> +    "--enable-polkit"
+> +    "--with-systemdsystemunitdir=${placeholder "bin"}/lib/systemd/system"
+> +  ]
+> +  ++ stdenv.lib.optional (!stdenv.isLinux)
+
+```suggestion
+  ] ++ stdenv.lib.optionals stdenv.isLinux [
+    "--enable-ipcdir=/run/pcscd"
+    "--enable-polkit"
+    "--with-systemdsystemunitdir=${placeholder "bin"}/lib/systemd/system"
+  ] ++ stdenv.lib.optional (!stdenv.isLinux)
+```
