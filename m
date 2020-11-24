@@ -1,21 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "glittershark" <glittershark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd.tmpfiles: add structured attrs
-Date: Tue, 24 Nov 2020 18:56:41 +0000
-Message-ID: <97702.c733170771@nixpkgs.nixlore.dev>
-In-Reply-To: <97702@nixpkgs.nixlore.dev>
-References: <97702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-erlang-mk: add support for buildFlags, preserve buildInputs
+Date: Tue, 24 Nov 2020 20:32:56 +0000
+Message-ID: <97984.r537881582@nixpkgs.nixlore.dev>
+In-Reply-To: <97984@nixpkgs.nixlore.dev>
+References: <97984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97702#issuecomment-733170771
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97984#pullrequestreview-537881582
+X-GitHub-Login: glittershark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can just drop the `d` line from your own config, which is the duplicate that `systemd-tmpfiles` complains about.
+Approved.
 
-I can't because I want different permissions there - `2770` instead of `-`.
+Seems fine to me, given the relatively little I know about non-mix erlang stuff
 
-> Maybe I should open a PR to replace the usage of `tmpfiles` in `mpd` thinking
-
-And what would you do?
+Reviewed-by: glittershark <glittershark@users.noreply.github.com>
