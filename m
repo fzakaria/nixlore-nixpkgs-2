@@ -1,26 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support for Apple Silicon (aarch64-darwin)
-Date: Mon, 23 Nov 2020 22:05:35 +0000
-Message-ID: <95903.c732453063@nixpkgs.nixlore.dev>
-In-Reply-To: <95903@nixpkgs.nixlore.dev>
-References: <95903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.aioitertools: init at 0.7.0
+Date: Tue, 24 Nov 2020 21:58:23 +0000
+Message-ID: <95828.rc529910015@nixpkgs.nixlore.dev>
+In-Reply-To: <95828.patch.3f5fe0c8733f@nixpkgs.nixlore.dev>
+References: <95828@nixpkgs.nixlore.dev> <95828.patch.3f5fe0c8733f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95903#issuecomment-732453063
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95828#discussion_r529910015
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> With the LLVM triple we do have a way to disambiguate:
-> 
-> aarch64-apple-ios
-> 
-> vs.
-> 
-> aarch64-apple-darwin
-> 
-> Which is even more confusing, since iOS is technically still using the Darwin kernel! But nevermind that, I suspect this distinction will get even more blurred with Mac Catalyst. I'd be interested if you can just execute an iOS binary from CLI on the DTK.
+> diff --git a/pkgs/development/python-modules/aioitertools/default.nix b/pkgs/development/python-modules/aioitertools/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  checkPhase = ''
+> +    ${python.interpreter} -m aioitertools.tests
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/omnilib/aioitertools";
+> +    description = "Implementation of itertools, builtins, and more for AsyncIO and mixed-type iterables.";
 
-We should be able to use `aarch64-apple-ios` and `aarch64-apple-macos`. See https://github.com/NixOS/nixpkgs/blob/f7876c6bbffa47b2471c12c8889851aedf71155f/lib/systems/parse.nix#L273-L275
-I guess now is time to pull the trigger!
+```suggestion
+    description = "Implementation of itertools, builtins, and more for AsyncIO and mixed-type iterables";
+```
