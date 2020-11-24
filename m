@@ -1,33 +1,39 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/6]_webkitgtk:_2.30.1_=E2=86=92_2.30.2?=
-Date: Tue, 24 Nov 2020 23:35:42 +0000
-Message-ID: <104820.patch.9fa122360967@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] webkitgtk: 2.30.2 -> 2.30.3
+Date: Tue, 24 Nov 2020 23:35:43 +0000
+Message-ID: <104820.patch.689d06bc1c81@nixpkgs.nixlore.dev>
 In-Reply-To: <104820@nixpkgs.nixlore.dev>
 References: <104820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104820/commits/9fa122360967bccf0633759ed59e37c1ec734a73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104820/commits/689d06bc1c81c204e004bc7ae56e3e6d347182a7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/2020/10/23/webkitgtk2.30.2-released.html
-(cherry picked from commit f70fe4af35ec7f2599a0d7ee66ecc2ecdb73f913)
+Fixes processing of malicousliy crafted web content which could lead to
+- CVE-2020-13584: arbitrary code execution due to a use after free issue
+- CVE-2020-9983: code execution due to an out-of-bounds write issue
+
+Advisory at https://webkitgtk.org/security/WSA-2020-0008.html
+
+Fixes: CVE-2090-13584, CVE-2020-9983
+(cherry picked from commit 48ba279287e544f77fb908c80e169ff9ea6e4148)
 ---
  pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 814a1f22592f..8d52e8703a94 100644
+index 8d52e8703a94..a3412e1b0b72 100644
 --- a/pkgs/development/libraries/webkitgtk/default.nix
 +++ b/pkgs/development/libraries/webkitgtk/default.nix
 @@ -59,7 +59,7 @@ with stdenv.lib;
  
  stdenv.mkDerivation rec {
    pname = "webkitgtk";
--  version = "2.30.1";
-+  version = "2.30.2";
+-  version = "2.30.2";
++  version = "2.30.3";
  
    outputs = [ "out" "dev" ];
  
@@ -35,8 +41,8 @@ index 814a1f22592f..8d52e8703a94 100644
  
    src = fetchurl {
      url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "1cfnsl5kvwrbclmp7v9q9ynrz702i9ncb6xmx6972dxpmpyrvi8p";
-+    sha256 = "0ak8slddg7gpk6m096xzkiqw9bfsrrizvqr815bw44665fyf0ry4";
+-    sha256 = "0ak8slddg7gpk6m096xzkiqw9bfsrrizvqr815bw44665fyf0ry4";
++    sha256 = "0zsy3say94d9bhaan0l6mfr59z03a5x4kngyy8b2i20n77q19skd";
    };
  
    patches = optionals stdenv.isLinux [
