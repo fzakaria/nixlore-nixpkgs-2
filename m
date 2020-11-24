@@ -1,18 +1,20 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: add extraConfig
-Date: Tue, 24 Nov 2020 10:52:28 +0000
-Message-ID: <103323.c732820062@nixpkgs.nixlore.dev>
-In-Reply-To: <103323@nixpkgs.nixlore.dev>
-References: <103323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leo-editor: 6.2.1 -> 6.3
+Date: Tue, 24 Nov 2020 14:25:29 +0000
+Message-ID: <103444.c733007310@nixpkgs.nixlore.dev>
+In-Reply-To: <103444@nixpkgs.nixlore.dev>
+References: <103444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103323#issuecomment-732820062
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103444#issuecomment-733007310
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am using Nextcloud for a while now and newer saw this use case.
+> > 
+> 
+> I don't know. Can someone clear this up?
 
-[user_external](https://github.com/nextcloud/user_external#readme)
-requires config modifications. I would love to do them declaratively.
+looks like yes
+https://github.com/leo-editor/leo-editor/blob/d06fa5820404d5ac45b91713adc1fe515a6de723/setup.py#L106
