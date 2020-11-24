@@ -1,19 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsync: reproducible
-Date: Tue, 24 Nov 2020 09:42:23 +0000
-Message-ID: <104753.c732779245@nixpkgs.nixlore.dev>
-In-Reply-To: <104753@nixpkgs.nixlore.dev>
-References: <104753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: fix broken rpath on Darwin
+Date: Tue, 24 Nov 2020 09:48:25 +0000
+Message-ID: <104593.c732782739@nixpkgs.nixlore.dev>
+In-Reply-To: <104593@nixpkgs.nixlore.dev>
+References: <104593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104753#issuecomment-732779245
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104593#issuecomment-732782739
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the GCC documentation: 
-
-> The string should be different for every file you compile.
-
-I wonder why?
+@veprbl thank you for help cleaning this up. Re-rolled as a single commit and force-pushed.
