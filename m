@@ -1,34 +1,31 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginx: 1.19.4 -> 1.19.5
-Date: Tue, 24 Nov 2020 23:32:42 +0000
-Message-ID: <104819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginx: 1.19.4 -> 1.19.5
+Date: Tue, 24 Nov 2020 23:32:43 +0000
+Message-ID: <104819.patch.db17db5318fb@nixpkgs.nixlore.dev>
+In-Reply-To: <104819@nixpkgs.nixlore.dev>
+References: <104819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104819/commits/db17db5318fbb2520f55df888c7c34f570364ecb
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream release: https://nginx.org/en/CHANGES
-
-Now allows settings the error log via command line (with -e).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104819
-base-commit: 232f4e0cb41770456f12ba8e0616cee561bf1785
+ pkgs/servers/http/nginx/mainline.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
+index 7b7de1a00f4a..edb87258d6b7 100644
+--- a/pkgs/servers/http/nginx/mainline.nix
++++ b/pkgs/servers/http/nginx/mainline.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... }@args:
+ 
+ callPackage ./generic.nix args {
+-  version = "1.19.4";
+-  sha256 = "03h0hhrbfy3asla9gki2cp97zjn7idxbp5lk9xi0snlh4xlm9pv1";
++  version = "1.19.5";
++  sha256 = "173rv8gacd9bakb0r9jmkr4pqgjw9mzpdh3f7x2d8ln4ssplc2jw";
+ }
