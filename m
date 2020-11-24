@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun: 0.15.1 -> 0.16
-Date: Tue, 24 Nov 2020 09:35:47 +0000
-Message-ID: <104754.merged.1606210547@nixpkgs.nixlore.dev>
-In-Reply-To: <104754@nixpkgs.nixlore.dev>
-References: <104754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: reproducible
+Date: Tue, 24 Nov 2020 09:42:23 +0000
+Message-ID: <104753.c732779245@nixpkgs.nixlore.dev>
+In-Reply-To: <104753@nixpkgs.nixlore.dev>
+References: <104753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104754
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104753#issuecomment-732779245
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52271f44b17671ce6b100eadf7cd7e9d04d608aa.
+From the GCC documentation: 
+
+> The string should be different for every file you compile.
+
+I wonder why?
