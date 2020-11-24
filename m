@@ -1,32 +1,76 @@
-From: "zekestephens" <zekestephens@users.noreply.github.com>
+From: "Zeke Stephens" <zekestephens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mopidy-subidy: init at 1.0.0
-Date: Tue, 24 Nov 2020 14:24:54 +0000
-Message-ID: <104772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mopidy-subidy: init at 1.0.0
+Date: Tue, 24 Nov 2020 14:24:55 +0000
+Message-ID: <104772.patch.d86726aebf4b@nixpkgs.nixlore.dev>
+In-Reply-To: <104772@nixpkgs.nixlore.dev>
+References: <104772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104772/commits/d86726aebf4bf4dc2aaabf8f70de6b745594413e
 X-GitHub-Login: zekestephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Mopidy-Subidy is a subsonic backend for Mopidy using the py-sonic library.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104772
-base-commit: efd385f2d5e7ebdcf489509e78ddc7b9b60d70a4
+ pkgs/applications/audio/mopidy/default.nix |  2 ++
+ pkgs/applications/audio/mopidy/subidy.nix  | 24 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  1 +
+ 3 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/audio/mopidy/subidy.nix
+
+diff --git a/pkgs/applications/audio/mopidy/default.nix b/pkgs/applications/audio/mopidy/default.nix
+index f4d4e416de40..2c19afb16a22 100644
+--- a/pkgs/applications/audio/mopidy/default.nix
++++ b/pkgs/applications/audio/mopidy/default.nix
+@@ -41,6 +41,8 @@ let
+     mopidy-tunein = callPackage ./tunein.nix { };
+ 
+     mopidy-youtube = callPackage ./youtube.nix { };
++
++    mopidy-subidy = callPackage ./subidy.nix { };
+   };
+ 
+ in self
+diff --git a/pkgs/applications/audio/mopidy/subidy.nix b/pkgs/applications/audio/mopidy/subidy.nix
+new file mode 100644
+index 000000000000..98d69816b73f
+--- /dev/null
++++ b/pkgs/applications/audio/mopidy/subidy.nix
+@@ -0,0 +1,24 @@
++{ lib, fetchFromGitHub, pythonPackages, mopidy }:
++
++pythonPackages.buildPythonApplication rec {
++  pname = "mopidy-subidy";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "Prior99";
++    repo = pname;
++    rev = version;
++    sha256 = "0c5ghhhrj5v3yp4zmll9ari6r5c6ha8c1izwqshvadn40b02q7xz";
++  };
++
++  propagatedBuildInputs = [ mopidy pythonPackages.py-sonic ];
++
++  checkInputs = with pythonPackages; [ pytestCheckHook ];
++
++  meta = with lib; {
++    homepage = "https://www.mopidy.com/";
++    description = "Mopidy extension for playing music from a Subsonic-compatible Music Server";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ wenngle ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a65364271dad..dc7e572b1893 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23592,6 +23592,7 @@ in
+     mopidy-soundcloud
+     mopidy-spotify
+     mopidy-spotify-tunigo
++    mopidy-subidy
+     mopidy-tunein
+     mopidy-youtube;
+ 
