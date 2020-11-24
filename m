@@ -1,27 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins.dracula: init at unstable-2020-12-2
-Date: Tue, 24 Nov 2020 02:47:16 +0000
-Message-ID: <104652.rc529165539@nixpkgs.nixlore.dev>
-In-Reply-To: <104652.rc528811724@nixpkgs.nixlore.dev>
-References: <104652@nixpkgs.nixlore.dev> <104652.rc528811724@nixpkgs.nixlore.dev>
+Subject: Re: buildGoSubmodule with runVend gets stuck in a loop and eats all my disk space when trying to package Filecoin
+Date: Tue, 24 Nov 2020 02:51:31 +0000
+Message-ID: <104691.c732572488@nixpkgs.nixlore.dev>
+In-Reply-To: <104691@nixpkgs.nixlore.dev>
+References: <104691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104652#discussion_r529165539
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104691#issuecomment-732572488
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -127,6 +127,17 @@ in rec {
-> [...]
-> +    version = "1.0.1";
-> +    src = fetchFromGitHub {
-> +      owner = "dracula";
-> +      repo = "tmux";
-> +      rev = "cb1d420a6267c600a8ef0e7a3c00e2474b30ae99";
-> +      sha256 = "1hz2grgq6h9lb0n33rl12qjslnky6zs4r494fcb9h08vym9z9sj0";
-> +   };
-> + };
+Actually, I still suspect vend - if I `runVend = false`, then compilation obviously fails, but it does start compiling.
 
-Fixed. 👍
+That specific replace directive might be causing these issues, but they are cropping up in vend
