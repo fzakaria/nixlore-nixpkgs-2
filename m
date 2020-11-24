@@ -1,35 +1,36 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/90] postgresql_13: 13.0 -> 13.1
-Date: Tue, 24 Nov 2020 16:21:09 +0000
-Message-ID: <104781.patch.9e802844fc19@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/90] gmp: 6.2.0 -> 6.2.1
+Date: Tue, 24 Nov 2020 16:21:10 +0000
+Message-ID: <104781.patch.354a3b92b4da@nixpkgs.nixlore.dev>
 In-Reply-To: <104781@nixpkgs.nixlore.dev>
 References: <104781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/9e802844fc19e77ac6b04126ec13288ce886c5c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/354a3b92b4daba501c99329352a646b627f1c848
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://www.postgresql.org/docs/13/release-13-1.html
 ---
- pkgs/servers/sql/postgresql/default.nix | 4 ++--
+ pkgs/development/libraries/gmp/6.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 49764af2e1c7..c38541c4e9d0 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -223,9 +223,9 @@ in self: {
+diff --git a/pkgs/development/libraries/gmp/6.x.nix b/pkgs/development/libraries/gmp/6.x.nix
+index f4432cfc5b87..10e63f733a2d 100644
+--- a/pkgs/development/libraries/gmp/6.x.nix
++++ b/pkgs/development/libraries/gmp/6.x.nix
+@@ -11,11 +11,11 @@
+ let inherit (stdenv.lib) optional; in
+ 
+ let self = stdenv.mkDerivation rec {
+-  name = "gmp-6.2.0";
++  name = "gmp-6.2.1";
+ 
+   src = fetchurl { # we need to use bz2, others aren't in bootstrapping stdenv
+     urls = [ "mirror://gnu/gmp/${name}.tar.bz2" "ftp://ftp.gmplib.org/pub/${name}/${name}.tar.bz2" ];
+-    sha256 = "1sji8i9yjzfv5l2fsadpgjfyn452q6ab9zvm02k23ssd275rj77m";
++    sha256 = "0z2ddfiwgi0xbf65z4fg4hqqzlhv0cc6hdcswf3c6n21xdmk5sga";
    };
  
-   postgresql_13 = self.callPackage generic {
--    version = "13.0";
-+    version = "13.1";
-     psqlSchema = "13";
--    sha256 = "15i2b7m9a9430idqdgvrcyx66cpxz0v2d81nfqcm8ss3inz51rw0";
-+    sha256 = "07z6zwr58dckaa97yl9ml240z83d1lhgaxw9aq49i8lsp21mqd0j";
-     this = self.postgresql_13;
-     inherit self;
-   };
+   #outputs TODO: split $cxx due to libstdc++ dependency
