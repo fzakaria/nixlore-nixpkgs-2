@@ -1,10 +1,12 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] appimage-run: parse readelf's output in C locale
-Date: Tue, 24 Nov 2020 19:54:14 +0000
-Message-ID: <104798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] appimage-run: parse readelf's output in C locale
+Date: Tue, 24 Nov 2020 19:54:15 +0000
+Message-ID: <104798.patch.eadcfed2003b@nixpkgs.nixlore.dev>
+In-Reply-To: <104798@nixpkgs.nixlore.dev>
+References: <104798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104798/commits/eadcfed2003b127233cc577c0998f06a5cd38d81
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,23 +15,40 @@ Content-Transfer-Encoding: 8bit
 fixes #101137
 
 (cherry picked from commit 4d51f95638a8ca1d1c8f911a9f6e6baf34b9a7c0)
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104798
-base-commit: 1e519ede6ebcdd702040d617b66ad997f01b5b85
+ pkgs/build-support/appimage/appimage-exec.sh | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/appimage/appimage-exec.sh b/pkgs/build-support/appimage/appimage-exec.sh
+index 82ebdd0bbe4a..7986c589667b 100755
+--- a/pkgs/build-support/appimage/appimage-exec.sh
++++ b/pkgs/build-support/appimage/appimage-exec.sh
+@@ -1,4 +1,6 @@
+ #!@shell@
++# shellcheck shell=bash
++
+ if [ -n "$DEBUG" ] ; then
+   set -x
+ fi
+@@ -13,8 +15,10 @@ unpack() {
+   local out="$2"
+ 
+   # https://github.com/AppImage/libappimage/blob/ca8d4b53bed5cbc0f3d0398e30806e0d3adeaaab/src/libappimage/utils/MagicBytesChecker.cpp#L45-L63
+-  local appimageSignature=$(readelf -h "$src" | awk 'NR==2{print $10$11;}')
+-  local appimageType=$(readelf -h "$src" | awk 'NR==2{print $12;}')
++  local appimageSignature;
++  appimageSignature="$(LC_ALL=C readelf -h "$src" | awk 'NR==2{print $10$11;}')"
++  local appimageType;
++  appimageType="$(LC_ALL=C readelf -h "$src" | awk 'NR==2{print $12;}')"
+ 
+   # check AppImage signature
+   if [ "$appimageSignature" != "4149" ]; then
+@@ -35,7 +39,7 @@ unpack() {
+ 
+       # multiarch offset one-liner using same method as AppImage
+       # see https://gist.github.com/probonopd/a490ba3401b5ef7b881d5e603fa20c93
+-      offset=$(readelf -h "$src" | awk 'NR==13{e_shoff=$5} NR==18{e_shentsize=$5} NR==19{e_shnum=$5} END{print e_shoff+e_shentsize*e_shnum}')
++      offset=$(LC_ALL=C readelf -h "$src" | awk 'NR==13{e_shoff=$5} NR==18{e_shentsize=$5} NR==19{e_shnum=$5} END{print e_shoff+e_shentsize*e_shnum}')
+       echo "Uncompress $(basename "$src") of type $appimageType @ offset $offset"
+       unsquashfs -q -d "$out" -o "$offset" "$src"
+       chmod go-w "$out"
