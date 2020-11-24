@@ -1,61 +1,68 @@
 From: "kfollesdal" <kristoffer.follesdal@bkk.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackage.lexid: init at 2020.1005
-Date: Tue, 24 Nov 2020 11:31:38 +0000
-Message-ID: <104761.patch.faf720d424d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bumpver: init at 2020.1107
+Date: Tue, 24 Nov 2020 11:31:39 +0000
+Message-ID: <104761.patch.025b6d50f569@nixpkgs.nixlore.dev>
 In-Reply-To: <104761@nixpkgs.nixlore.dev>
 References: <104761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104761/commits/faf720d424d40bcf96bc6eec7ef342dfc3bac881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104761/commits/025b6d50f569455503fc5bb04e52e48965533a09
 X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lexid/default.nix          | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/lexid/default.nix
+ .../version-management/bumpver/default.nix    | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/version-management/bumpver/default.nix
 
-diff --git a/pkgs/development/python-modules/lexid/default.nix b/pkgs/development/python-modules/lexid/default.nix
+diff --git a/pkgs/applications/version-management/bumpver/default.nix b/pkgs/applications/version-management/bumpver/default.nix
 new file mode 100644
-index 000000000000..4307d52d8913
+index 000000000000..6aa4bcc52bc3
 --- /dev/null
-+++ b/pkgs/development/python-modules/lexid/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, python, pythonOlder, buildPythonPackage, fetchPypi, pytestCheckHook, click }:
++++ b/pkgs/applications/version-management/bumpver/default.nix
+@@ -0,0 +1,29 @@
++{ lib, python3, git, mercurial}:
 +
-+buildPythonPackage rec {
-+  pname = "lexid";
-+  version = "2020.1005";
-+  disabled = pythonOlder "3.6";
-+  src = fetchPypi {
++python3.pkgs.buildPythonApplication rec {
++  pname = "bumpver";
++  version = "2020.1107";
++
++  src = python3.pkgs.fetchPypi {
 +    inherit pname version;
-+    sha256 = "52333a2b9ebd14aa0dfeb33de72bd159c2dc31adb9c59cddfc486e2b69bfdcd1";
++    sha256 = "75704333a8d1699e2cadcf1fcd3027a2cab6837ae343af10a61c6eef4e0313d7";
 +  };
 +
-+  propagatedBuildInputs = [ click ];
++  prePatch = ''
++    substituteInPlace setup.py \
++      --replace "if any(arg.startswith(\"bdist\") for arg in sys.argv):" ""\
++      --replace "import lib3to6" ""\
++      --replace "package_dir = lib3to6.fix(package_dir)" ""
++  '';
 +
-+  checkInputs = [ pytestCheckHook ];
++  propagatedBuildInputs = with python3.pkgs; [ pathlib2 click toml lexid colorama setuptools ];
++
++  checkInputs = [ python3.pkgs.pytestCheckHook git mercurial];
 +
 +  meta = with lib; {
-+    description = "micro library to increment lexically ordered numerical ids";
-+    homepage = "https://pypi.org/project/lexid/";
++    description = "Bump version numbers in project files";
++    homepage = "https://pypi.org/project/bumpver/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ kfollesdal ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ad09b13d6c7d..500ed5a252c4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3371,6 +3371,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c0c827bc13b6..a054090d5b32 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2784,6 +2784,8 @@ in
+     inherit (pythonPackages) gyp;
+   };
  
-   leveldb = callPackage ../development/python-modules/leveldb { };
- 
-+  lexid = callPackage ../development/python-modules/lexid { };
++  bumpver = callPackage ../applications/version-management/bumpver { };
 +
-   libagent = callPackage ../development/python-modules/libagent { };
+   bup = callPackage ../tools/backup/bup { };
  
-   pa-ringbuffer = callPackage ../development/python-modules/pa-ringbuffer { };
+   burp = callPackage ../tools/backup/burp { };
