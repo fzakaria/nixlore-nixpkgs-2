@@ -1,24 +1,15 @@
 From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/13]_ocamlPackages.cstruct:_4.0.0_=E2=86=92_5.0.0?=
-Date: Tue, 24 Nov 2020 00:38:00 +0000
-Message-ID: <104245.c732507909@nixpkgs.nixlore.dev>
-In-Reply-To: <104245@nixpkgs.nixlore.dev>
-References: <104245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio-client: 2020-10-03T02-54-56Z -> 2020-11-17T00-39-14Z
+Date: Tue, 24 Nov 2020 01:04:09 +0000
+Message-ID: <104555.c732515773@nixpkgs.nixlore.dev>
+In-Reply-To: <104555@nixpkgs.nixlore.dev>
+References: <104555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104245#issuecomment-732507909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104555#issuecomment-732515773
 X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104245` [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- dune-release
-- jackline
-- libbap
-- python27Packages.bap
-- python37Packages.bap
-- python38Packages.bap
+Tested `mc`, looks good to me.
