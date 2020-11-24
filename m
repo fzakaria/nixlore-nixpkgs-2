@@ -1,40 +1,17 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hybridreverb2: 2.1.1 -> 2.1.2
-Date: Tue, 24 Nov 2020 12:23:42 +0000
-Message-ID: <104765.patch.56437bfba4a3@nixpkgs.nixlore.dev>
-In-Reply-To: <104765@nixpkgs.nixlore.dev>
-References: <104765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Wine update
+Date: Tue, 24 Nov 2020 12:26:10 +0000
+Message-ID: <104719.c732942362@nixpkgs.nixlore.dev>
+In-Reply-To: <104719@nixpkgs.nixlore.dev>
+References: <104719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104765/commits/56437bfba4a30c5cc155c99d4c8ef0baf5b0739f
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104719#issuecomment-732942362
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/hybridreverb2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@avnik Ok, let's do that then.
 
-diff --git a/pkgs/applications/audio/hybridreverb2/default.nix b/pkgs/applications/audio/hybridreverb2/default.nix
-index 3f1fac79623d..831df6ba3c8d 100644
---- a/pkgs/applications/audio/hybridreverb2/default.nix
-+++ b/pkgs/applications/audio/hybridreverb2/default.nix
-@@ -4,7 +4,7 @@
- 
- let
-   pname = "HybridReverb2";
--  version = "2.1.1";
-+  version = "2.1.2";
-   owner = "jpcima";
-   DBversion = "1.0.0";
- in
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-     inherit owner;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "15mba9qvlis0qrklr50wp3jdysvmk33m7pvclp0k1is9pirj97cb";
-+    sha256 = "16r20plz1w068bgbkrydv01a991ygjybdya3ah7bhp3m5xafjwqb";
-     fetchSubmodules = true;
-   };
- 
+A note on `cert-path.patch`: I tried to do a nixpkgs-review on the current state of the PR and the patch no longer applies correctly to the stable wine version, so we'll need two variants of that one for the time being I think.
