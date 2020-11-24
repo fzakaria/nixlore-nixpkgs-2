@@ -1,27 +1,19 @@
-From: "Jason O'Conal" <lovek323@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awscli: 1.18.150 -> 1.18.185
-Date: Tue, 24 Nov 2020 23:11:04 +0000
-Message-ID: <104816.patch.16c6608fd1d0@nixpkgs.nixlore.dev>
-In-Reply-To: <104816@nixpkgs.nixlore.dev>
-References: <104816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-update: 0.1 -> 0.2
+Date: Tue, 24 Nov 2020 23:11:14 +0000
+Message-ID: <104811.c733285796@nixpkgs.nixlore.dev>
+In-Reply-To: <104811@nixpkgs.nixlore.dev>
+References: <104811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104816/commits/16c6608fd1d0073081a9b908cb01f2e75b8e4a1e
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104811#issuecomment-733285796
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/colorama/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Result of `nixpkgs-review pr 104811` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/colorama/default.nix b/pkgs/development/python-modules/colorama/default.nix
-index 063491845827..2a8093003980 100644
---- a/pkgs/development/python-modules/colorama/default.nix
-+++ b/pkgs/development/python-modules/colorama/default.nix
-@@ -18,4 +18,3 @@ buildPythonPackage rec {
-     description = "Cross-platform colored terminal text";
-   };
- }
--
+  1 package built:
+
+- nix-update
