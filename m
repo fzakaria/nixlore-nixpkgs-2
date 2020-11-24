@@ -1,48 +1,35 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "herrwiese" <herrwiese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] webkitgtk: 2.30.2 -> 2.30.3
-Date: Tue, 24 Nov 2020 23:35:43 +0000
-Message-ID: <104820.patch.689d06bc1c81@nixpkgs.nixlore.dev>
-In-Reply-To: <104820@nixpkgs.nixlore.dev>
-References: <104820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] bpytop: 1.0.47 -> 1.0.50
+Date: Tue, 24 Nov 2020 23:36:20 +0000
+Message-ID: <104821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104820/commits/689d06bc1c81c204e004bc7ae56e3e6d347182a7
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104821
+X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes processing of malicousliy crafted web content which could lead to
-- CVE-2020-13584: arbitrary code execution due to a use after free issue
-- CVE-2020-9983: code execution due to an out-of-bounds write issue
+(cherry picked from commit e0f4e7e0917cd856048ad5fa4eb366b7729e45af)
 
-Advisory at https://webkitgtk.org/security/WSA-2020-0008.html
+###### Motivation for this change
 
-Fixes: CVE-2090-13584, CVE-2020-9983
-(cherry picked from commit 48ba279287e544f77fb908c80e169ff9ea6e4148)
+Bugfix release fixing several minor bugs.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 8d52e8703a94..a3412e1b0b72 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -59,7 +59,7 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   pname = "webkitgtk";
--  version = "2.30.2";
-+  version = "2.30.3";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "0ak8slddg7gpk6m096xzkiqw9bfsrrizvqr815bw44665fyf0ry4";
-+    sha256 = "0zsy3say94d9bhaan0l6mfr59z03a5x4kngyy8b2i20n77q19skd";
-   };
- 
-   patches = optionals stdenv.isLinux [
+GitHub: https://github.com/NixOS/nixpkgs/pull/104821
+base-commit: d31c86b12431257c1fa4fbc6e997bd557240b4c8
