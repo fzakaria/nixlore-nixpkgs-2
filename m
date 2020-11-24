@@ -1,42 +1,28 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/36] plasma-pa: broken with Qt < 5.15
-Date: Tue, 24 Nov 2020 22:05:03 +0000
-Message-ID: <104810.patch.b2a1d4bed5cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/36] kmime: broken with Qt < 5.15
+Date: Tue, 24 Nov 2020 22:05:04 +0000
+Message-ID: <104810.patch.5ac8eac120e6@nixpkgs.nixlore.dev>
 In-Reply-To: <104810@nixpkgs.nixlore.dev>
 References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/b2a1d4bed5cc21e8326a4f2a31eb258bcdf30730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/5ac8eac120e68f570a76ed69b1ca084e859831a2
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/plasma-pa.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/kde/kmime.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/desktops/plasma-5/plasma-pa.nix b/pkgs/desktops/plasma-5/plasma-pa.nix
-index e29df104f3c7..00f5fefdc434 100644
---- a/pkgs/desktops/plasma-5/plasma-pa.nix
-+++ b/pkgs/desktops/plasma-5/plasma-pa.nix
-@@ -1,8 +1,8 @@
- {
--  mkDerivation,
-+  mkDerivation, lib,
-   extra-cmake-modules, kdoctools,
-   kconfigwidgets, kcoreaddons, kdeclarative, kglobalaccel, ki18n, kwindowsystem, plasma-framework,
--  qtdeclarative,
-+  qtbase, qtdeclarative,
-   gconf, glib, libcanberra-gtk3, libpulseaudio, sound-theme-freedesktop
- }:
- 
-@@ -15,6 +15,7 @@ mkDerivation {
-     kconfigwidgets kcoreaddons kdeclarative kglobalaccel ki18n plasma-framework
-     kwindowsystem
- 
--    qtdeclarative
-+    qtbase qtdeclarative
-   ];
+diff --git a/pkgs/applications/kde/kmime.nix b/pkgs/applications/kde/kmime.nix
+index 4523a69fc1be..ac877d85228c 100644
+--- a/pkgs/applications/kde/kmime.nix
++++ b/pkgs/applications/kde/kmime.nix
+@@ -13,4 +13,5 @@ mkDerivation {
+   nativeBuildInputs = [ extra-cmake-modules ];
+   buildInputs = [ kcodecs ki18n qtbase ];
+   outputs = [ "out" "dev" ];
 +  meta.broken = lib.versionOlder qtbase.version "5.15.0";
  }
