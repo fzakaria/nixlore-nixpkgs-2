@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.dash-core-components: 1.12.1 -> 1.13.0
-Date: Tue, 24 Nov 2020 00:13:19 +0000
-Message-ID: <103781.closed.1606176799@nixpkgs.nixlore.dev>
-In-Reply-To: <103781@nixpkgs.nixlore.dev>
-References: <103781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttf-tw-moe: no_version -> 2020-11-14
+Date: Tue, 24 Nov 2020 00:21:19 +0000
+Message-ID: <103795.c732502617@nixpkgs.nixlore.dev>
+In-Reply-To: <103795@nixpkgs.nixlore.dev>
+References: <103795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103795#issuecomment-732502617
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 103795` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ttf-tw-moe
