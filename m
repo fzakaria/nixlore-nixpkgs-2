@@ -1,16 +1,15 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toybox: 0.8.3 -> 0.8.4
-Date: Tue, 24 Nov 2020 05:19:08 +0000
-Message-ID: <104037.c732659431@nixpkgs.nixlore.dev>
-In-Reply-To: <104037@nixpkgs.nixlore.dev>
-References: <104037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] transition from paperspace to gradient
+Date: Tue, 24 Nov 2020 05:28:14 +0000
+Message-ID: <103841.c732662627@nixpkgs.nixlore.dev>
+In-Reply-To: <103841@nixpkgs.nixlore.dev>
+References: <103841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104037#issuecomment-732659431
-X-GitHub-Login: kampka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103841#issuecomment-732662627
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 @r-burns so, any of you guys feel like approving this? :)
-It looks like @hhm0 has not been active in the Nix* community for some time now ...
+is the wheel bump necessary? it's causing the entire python package set to be rebuilt
