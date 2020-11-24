@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] Bump gcc to gcc10 and binutils to 2.34
-Date: Tue, 24 Nov 2020 06:32:35 +0000
-Message-ID: <89793.c732684137@nixpkgs.nixlore.dev>
-In-Reply-To: <89793@nixpkgs.nixlore.dev>
-References: <89793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcelog: 169 -> 170
+Date: Tue, 24 Nov 2020 15:43:48 +0000
+Message-ID: <90054.c733058246@nixpkgs.nixlore.dev>
+In-Reply-To: <90054@nixpkgs.nixlore.dev>
+References: <90054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793#issuecomment-732684137
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90054#issuecomment-733058246
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has a jobset already: https://hydra.nixos.org/jobset/nixos/binutils-2.34
+new version available
