@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: fix wayland-lto issue reference number
-Date: Tue, 24 Nov 2020 20:36:54 +0000
-Message-ID: <103930.merged.1606250214@nixpkgs.nixlore.dev>
-In-Reply-To: <103930@nixpkgs.nixlore.dev>
-References: <103930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-slicer: 2.2.54.2 -> 2.3.55.2
+Date: Tue, 24 Nov 2020 20:43:47 +0000
+Message-ID: <103769.c733222938@nixpkgs.nixlore.dev>
+In-Reply-To: <103769@nixpkgs.nixlore.dev>
+References: <103769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103930
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103769#issuecomment-733222938
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7f06aa7b59d51618e63915c0232b9a84ab3a2ff.
+@cab404 Updated again, give it a go
