@@ -1,31 +1,30 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/36] kwindowsystem: use versionOlder
-Date: Tue, 24 Nov 2020 22:05:28 +0000
-Message-ID: <104810.patch.2cc1011be162@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/36] nixos/plasma5: install kirigami2 for SDDM theme
+Date: Tue, 24 Nov 2020 22:05:29 +0000
+Message-ID: <104810.patch.58fd813dafc5@nixpkgs.nixlore.dev>
 In-Reply-To: <104810@nixpkgs.nixlore.dev>
 References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/2cc1011be16279d7783eb1e724760daf6cd99153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/58fd813dafc55d9cbbda3edd52e19a09927f0175
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/kde-frameworks/kwindowsystem/default.nix          | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/x11/desktop-managers/plasma5.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kwindowsystem/default.nix b/pkgs/development/libraries/kde-frameworks/kwindowsystem/default.nix
-index 783d83bf9606..ab93966c0ac9 100644
---- a/pkgs/development/libraries/kde-frameworks/kwindowsystem/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks/kwindowsystem/default.nix
-@@ -9,7 +9,7 @@ mkDerivation {
-   name = "kwindowsystem";
-   meta = {
-     maintainers = [ lib.maintainers.ttuegel ];
--    broken = builtins.compareVersions qtbase.version "5.7.0" < 0;
-+    broken = lib.versionOlder qtbase.version "5.7.0";
-   };
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [ libpthreadstubs libXdmcp qttools qtx11extras ];
+diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+index 8cc579af2ca0..a9b0b8dc23fb 100644
+--- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
++++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+@@ -238,6 +238,7 @@ in
+           kidletime
+           kimageformats
+           kinit
++          kirigami2  # In system profile for SDDM theme. TODO: wrapper.
+           kio
+           kjobwidgets
+           knewstuff
