@@ -1,15 +1,23 @@
-From: "Fuseteam" <Fuseteam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc8102: bootstrap with ghc8102BinaryMinimal on aarch32
-Date: Tue, 24 Nov 2020 19:13:20 +0000
-Message-ID: <104683.c733178842@nixpkgs.nixlore.dev>
-In-Reply-To: <104683@nixpkgs.nixlore.dev>
-References: <104683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sssd: fix nss collision with upstream patch
+Date: Tue, 24 Nov 2020 19:19:03 +0000
+Message-ID: <104795.c733181497@nixpkgs.nixlore.dev>
+In-Reply-To: <104795@nixpkgs.nixlore.dev>
+References: <104795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104683#issuecomment-733178842
-X-GitHub-Login: Fuseteam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104795#issuecomment-733181497
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll be honest, looking at the error again I'm growing skeptical if this will actually solve it........., for some reason the error message seems to refer to ghc 8.8.4, but if i'm reading this right i modified ghc-8.10.2
+Result of `nixpkgs-review pr 104795` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- autofs5
+
+  1 package built:
+
+- sssd
