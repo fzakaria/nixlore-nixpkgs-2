@@ -1,22 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mss: 6.0.0 -> 6.1.0
-Date: Tue, 24 Nov 2020 21:51:17 +0000
-Message-ID: <104808.c733253676@nixpkgs.nixlore.dev>
-In-Reply-To: <104808@nixpkgs.nixlore.dev>
-References: <104808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/tailscale: add package as an option
+Date: Tue, 24 Nov 2020 21:56:18 +0000
+Message-ID: <104785.r537998652@nixpkgs.nixlore.dev>
+In-Reply-To: <104785@nixpkgs.nixlore.dev>
+References: <104785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104808#issuecomment-733253676
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104785#pullrequestreview-537998652
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104808` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+LGTM, but you'll need to fix your editor settings to appease CI. Thanks!
 
-- python37Packages.mss
-- python37Packages.pyscreenshot
-- python38Packages.mss
-- python38Packages.pyscreenshot
+Reviewed-by: danderson <danderson@users.noreply.github.com>
