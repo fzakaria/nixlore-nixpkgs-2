@@ -1,43 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.gh: 1.2.1 -> 1.3.0
-Date: Tue, 24 Nov 2020 21:28:39 +0000
-Message-ID: <104805.patch.746e3bafd729@nixpkgs.nixlore.dev>
-In-Reply-To: <104805@nixpkgs.nixlore.dev>
-References: <104805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] python: python2 -> python3
+Date: Tue, 24 Nov 2020 21:29:57 +0000
+Message-ID: <104803.c733244448@nixpkgs.nixlore.dev>
+In-Reply-To: <104803@nixpkgs.nixlore.dev>
+References: <104803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104805/commits/746e3bafd7293a6ec86580ec0bf4b2c58b04ae3a
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104803#issuecomment-733244448
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cli/cli/releases/tag/v1.3.0
----
- .../version-management/git-and-tools/gh/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-index 767e471f8a36..d6b976a29f45 100644
---- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "gh";
--  version = "1.2.1";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "cli";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "1lk3lhw598v966c553a3j0bp6vhf03xg7ggv827vzs1s8gnhxshz";
-+    sha256 = "1d15nrba53yk75n610wnyziq9x5v515i8pqi97iyrsz2gm2lbi3p";
-   };
- 
--  vendorSha256 = "0bkd2ndda6w8pdpvw8hhlb60g8r6gbyymgfb69dvanw5i5shsp5q";
-+  vendorSha256 = "009dv2brr4h71z78cxikgm0az3hxh28mwm94kn2sgx3pd4r5gir5";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+`python` will remain pointing to `python2`.
