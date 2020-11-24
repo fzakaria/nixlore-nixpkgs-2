@@ -1,17 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parted: build with python3
-Date: Tue, 24 Nov 2020 06:08:33 +0000
-Message-ID: <104703.c732675497@nixpkgs.nixlore.dev>
-In-Reply-To: <104703@nixpkgs.nixlore.dev>
-References: <104703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tflint: 0.20.3 -> 0.21.0
+Date: Tue, 24 Nov 2020 06:08:44 +0000
+Message-ID: <104736.r537102291@nixpkgs.nixlore.dev>
+In-Reply-To: <104736@nixpkgs.nixlore.dev>
+References: <104736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104703#issuecomment-732675497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104736#pullrequestreview-537102291
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would you mind adding yourself as a maintainer? The package currently has none.
+Approved.
 
-I think if someone is helping to improve an existing package, they don't really need to claim maintainer ship. But if they were to add more packages, then I think that warrents someone to assume maintainership
+LGTM
+
+Result of nixpkgs-review pr 104736 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- tflint
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
