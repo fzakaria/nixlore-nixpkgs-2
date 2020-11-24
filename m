@@ -1,17 +1,33 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gitlab: 13.6.0 -> 13.6.1
-Date: Tue, 24 Nov 2020 00:55:08 +0000
-Message-ID: <104689.c732512919@nixpkgs.nixlore.dev>
-In-Reply-To: <104689@nixpkgs.nixlore.dev>
-References: <104689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pyqtgraph: convert to pyqt5
+Date: Tue, 24 Nov 2020 01:02:25 +0000
+Message-ID: <104728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104689#issuecomment-732512919
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104728
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@petabyteboy how did you test this? Did you deploy this anywhere? Did you try opening a MR against a repository?
+###### Motivation for this change
 
-As far as I can tell, 13.6.0 is missing `gitaly-git2go`, so every MR hangs at "Checking if merge request can be merged…".
+Update ``pythonPackages.pyqtgraph`` to use ``pyqt5`` instead of ``pyqt4``.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104728
+base-commit: d60ce0c8c8d49d05389fb5ba0a2074aa774eba44
