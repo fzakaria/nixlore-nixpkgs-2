@@ -1,17 +1,24 @@
 From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskellPackages: unbreak packages
-Date: Tue, 24 Nov 2020 08:50:47 +0000
-Message-ID: <104741.c732750247@nixpkgs.nixlore.dev>
-In-Reply-To: <104741@nixpkgs.nixlore.dev>
-References: <104741@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2020 08:52:33 +0000
+Message-ID: <104741.rc529302491@nixpkgs.nixlore.dev>
+In-Reply-To: <104741.patch.cb4a882314f0@nixpkgs.nixlore.dev>
+References: <104741@nixpkgs.nixlore.dev> <104741.patch.cb4a882314f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104741#issuecomment-732750247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104741#discussion_r529302491
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, looks like there is a conflict with your other PRs.  Could you rebase this on top of `haskell-updates` to get rid of the conflict?
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1502,4 +1502,8 @@ self: super: {
+>      excludes = [ "stack.yaml" "sources.json" "src/Cachix/Types/Session.hs" "src/Cachix/API/Signing.hs" "cachix-api.cabal" "workflows/test.yml" ];
+>    });
+>  
+> +  # 2020-11-23: Disable tests due to an incorrect call of `fail` on a Monad
+> +  # rather than a MonadFail
+> +  blas-hs = dontCheck super.blas-hs;
 
-Also, if you know there will be conflicts when sending PRs, feel free to just bunch them all into one big PR.  It is not pretty, but it saves us work trying to go back and forth with rebasing and fixing conflicts.
+Could you report this upstream, and link it here in the code so we know when it can be removed?
