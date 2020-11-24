@@ -1,31 +1,27 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] haskellPackages: remove QuickCheck_2_14_2 and random_1_2_0 from kiwi maintainer
-Date: Tue, 24 Nov 2020 13:58:44 +0000
-Message-ID: <104770.patch.aab87b16c0d4@nixpkgs.nixlore.dev>
-In-Reply-To: <104770@nixpkgs.nixlore.dev>
-References: <104770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qucs-s: init at 0.0.22
+Date: Tue, 24 Nov 2020 13:59:37 +0000
+Message-ID: <104756.rc529565321@nixpkgs.nixlore.dev>
+In-Reply-To: <104756.patch.880974a84d4e@nixpkgs.nixlore.dev>
+References: <104756@nixpkgs.nixlore.dev> <104756.patch.880974a84d4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104770/commits/aab87b16c0d497b9898916f4efcd8726df42e2d0
-X-GitHub-Login: Kiwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104756#discussion_r529565321
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-hackage2nix.yaml | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/applications/science/electronics/qucs-s/default.nix b/pkgs/applications/science/electronics/qucs-s/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  buildInputs = [ flex bison qt4 libX11 gperf adms ] ++ kernels;
+> +
+> +  preConfigure = ''
+> +    # Make custom kernels avaible from qucs-s
+> +    gappsWrapperArgs+=(--prefix PATH ":" ${lib.makeBinPath kernels})
+> +  '';
+> +
+> +  enableParallelBuilding = true;
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index b34826bf309b..a2df3f84670a 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -2701,8 +2701,6 @@ package-maintainers:
-     - matterhorn
-     - mattermost-api
-     - mattermost-api-qc
--    - QuickCheck_2_14_2
--    - random_1_2_0
-     - Unique
-   psibi:
-     - path-pieces
+You don't need it, cmake hook enables parallel building by default, see https://github.com/NixOS/nixpkgs/blob/04150a003ea363f8e365bab1d1b3cae721e3fe2f/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L127-L130
