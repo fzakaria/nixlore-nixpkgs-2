@@ -1,17 +1,22 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin stdenv can't bootstrap on macOS 11.0 Big Sur
-Date: Tue, 24 Nov 2020 18:53:45 +0000
-Message-ID: <104580.c733169392@nixpkgs.nixlore.dev>
-In-Reply-To: <104580@nixpkgs.nixlore.dev>
-References: <104580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bumpver: init at 2020.1107 + python.pkgs.lexid
+Date: Tue, 24 Nov 2020 18:55:01 +0000
+Message-ID: <104761.rc529806664@nixpkgs.nixlore.dev>
+In-Reply-To: <104761.rc529644518@nixpkgs.nixlore.dev>
+References: <104761@nixpkgs.nixlore.dev> <104761.rc529644518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104580#issuecomment-733169392
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104761#discussion_r529806664
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's another issue in stage2 with `Security/boot.nix` which gets referenced by configd.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10444,6 +10444,8 @@ in
+>    };
+>    purePackages = recurseIntoAttrs (callPackage ./pure-packages.nix {});
+>  
+> +  pycalver = callPackage ../applications/version-management/pycalver { };
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/darwin/apple-source-releases/Security/boot.nix#L18-L19
+Thanks, was not sure about position.
