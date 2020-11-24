@@ -1,31 +1,33 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/90] c-blosc: fix cross
-Date: Tue, 24 Nov 2020 16:21:23 +0000
-Message-ID: <104781.patch.8d171ccfc384@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/90] pythonPackages.grpcio: split outputs to avoid runtime build references
+Date: Tue, 24 Nov 2020 16:21:24 +0000
+Message-ID: <104781.patch.9518714926bd@nixpkgs.nixlore.dev>
 In-Reply-To: <104781@nixpkgs.nixlore.dev>
 References: <104781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/8d171ccfc384052612ef6360c2e9dfafb3c05f74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/9518714926bdacdf2bd76fa3fe77a87685f79126
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+protobuf propagates build-arch protobuf, and this commit prevents it from
+ending up in grpcio's runtime closure.
 ---
- pkgs/development/libraries/c-blosc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/grpcio/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/c-blosc/default.nix b/pkgs/development/libraries/c-blosc/default.nix
-index 8f7cee75e92a..20b82df6169f 100644
---- a/pkgs/development/libraries/c-blosc/default.nix
-+++ b/pkgs/development/libraries/c-blosc/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0a3yrig78plzjbazfqcfrzqhnw17xd0dcayvp4z4kp415kgs2a3s";
-   };
+diff --git a/pkgs/development/python-modules/grpcio/default.nix b/pkgs/development/python-modules/grpcio/default.nix
+index 9311838627a1..55d569c90547 100644
+--- a/pkgs/development/python-modules/grpcio/default.nix
++++ b/pkgs/development/python-modules/grpcio/default.nix
+@@ -6,6 +6,8 @@ buildPythonPackage rec {
+   inherit (grpc) src version;
+   pname = "grpcio";
  
--  buildInputs = [ cmake ];
-+  nativeBuildInputs = [ cmake ];
- 
-   enableParallelBuilding = true;
++  outputs = [ "out" "dev" ];
++
+   nativeBuildInputs = [ cython pkgconfig ]
+                     ++ stdenv.lib.optional stdenv.isDarwin darwin.cctools;
  
