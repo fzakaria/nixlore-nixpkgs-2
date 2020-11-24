@@ -1,23 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison-ucm 1.0.M1l-alpha -> 1.0.M1m-alpha
-Date: Tue, 24 Nov 2020 21:48:20 +0000
-Message-ID: <104809.rc529899415@nixpkgs.nixlore.dev>
-In-Reply-To: <104809.patch.1a1e0f03b4e0@nixpkgs.nixlore.dev>
-References: <104809@nixpkgs.nixlore.dev> <104809.patch.1a1e0f03b4e0@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs-unstable: error: attribute 'passthru' at nixpkgs-unstable-21.03pre253014.6625284c397 already defined at ...
+Date: Tue, 24 Nov 2020 21:49:24 +0000
+Message-ID: <104680.c733252915@nixpkgs.nixlore.dev>
+In-Reply-To: <104680@nixpkgs.nixlore.dev>
+References: <104680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104809#discussion_r529899415
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104680#issuecomment-733252915
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
-> @@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
->    dontConfigure = true;
->  
->    nativeBuildInputs = stdenv.lib.optional (!stdenv.isDarwin) autoPatchelfHook;
-> -  buildInputs = stdenv.lib.optionals (!stdenv.isDarwin) [ ncurses5 zlib gmp ];
-> +  buildInputs = [ less ] ++ (stdenv.lib.optionals (!stdenv.isDarwin) [ ncurses5 zlib gmp ]);
-
-Does it really link against less?
+Issue is here. Should be easy enough to merge the duplicated passthrus
+https://github.com/NixOS/nixpkgs/blob/919df81df148c244ca1bcf946997b76d95ff77e0/pkgs/development/compilers/openjdk/default.nix#L34
+https://github.com/NixOS/nixpkgs/blob/919df81df148c244ca1bcf946997b76d95ff77e0/pkgs/development/compilers/openjdk/default.nix#L155
