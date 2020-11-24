@@ -1,38 +1,67 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python37Packages.b2sdk: 1.1.4 -> 1.2.0
-Date: Tue, 24 Nov 2020 21:37:40 +0000
-Message-ID: <104807.patch.f644b9fc793b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.phx-class-registry: init at 3.0.5
+Date: Tue, 24 Nov 2020 21:37:41 +0000
+Message-ID: <104807.patch.bffb77301857@nixpkgs.nixlore.dev>
 In-Reply-To: <104807@nixpkgs.nixlore.dev>
 References: <104807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104807/commits/f644b9fc793bc4bb9b42c6e5a4b1bfcdac561c30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104807/commits/bffb7730185701c8122675135aaaad9ccaf38d6a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/b2sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../phx-class-registry/default.nix            | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/phx-class-registry/default.nix
 
-diff --git a/pkgs/development/python-modules/b2sdk/default.nix b/pkgs/development/python-modules/b2sdk/default.nix
-index 7dfce0d75c52..f807c0353990 100644
---- a/pkgs/development/python-modules/b2sdk/default.nix
-+++ b/pkgs/development/python-modules/b2sdk/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/development/python-modules/phx-class-registry/default.nix b/pkgs/development/python-modules/phx-class-registry/default.nix
+new file mode 100644
+index 000000000000..db0359a1d4fc
+--- /dev/null
++++ b/pkgs/development/python-modules/phx-class-registry/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, buildPythonPackage, fetchPypi, isPy27, pytestCheckHook }:
++
++buildPythonPackage rec {
++  pname = "phx-class-registry";
++  version = "3.0.5";
++
++  disabled = isPy27;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "14iap8db2ldmnlf5kvxs52aps31rl98kpa5nq8wdm30a86n6457i";
++  };
++
++  checkInputs = [ pytestCheckHook ];
++
++  disabledTests = [
++    "test_branding"
++    "test_happy_path"
++    "test_len"
++  ];
++
++  meta = with stdenv.lib; {
++    description = "Registry pattern for Python classes, with setuptools entry points integration";
++    homepage = "https://github.com/todofixthis/class-registry";
++    license = licenses.mit;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ce7e0f87469f..04c07b445d36 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4505,6 +4505,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "b2sdk";
--  version = "1.1.4";
-+  version = "1.2.0";
+   phpserialize = callPackage ../development/python-modules/phpserialize { };
  
-   disabled = isPy27;
++  phx-class-registry = callPackage ../development/python-modules/phx-class-registry { };
++
+   piccata = callPackage ../development/python-modules/piccata { };
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0g527qdda105r5g9yjh4lxzlmz34m2bdz8dydqqy09igdsmiyi9j";
-+    sha256 = "8e46ff9d47a9b90d8b9beab1969fcf4920300b02e20e6bf0745be04e09e8a6ff";
-   };
- 
-   pythonImportsCheck = [ "b2sdk" ];
+   pickleshare = callPackage ../development/python-modules/pickleshare { };
