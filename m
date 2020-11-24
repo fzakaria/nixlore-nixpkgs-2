@@ -1,40 +1,39 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/36] libksysguard: broken with Qt < 5.14
-Date: Tue, 24 Nov 2020 22:05:17 +0000
-Message-ID: <104810.patch.cb86f0d983cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/36] kinfocenter: broken with Qt < 5.15
+Date: Tue, 24 Nov 2020 22:05:18 +0000
+Message-ID: <104810.patch.43c8aac0e308@nixpkgs.nixlore.dev>
 In-Reply-To: <104810@nixpkgs.nixlore.dev>
 References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/cb86f0d983cff67e35484b22b21e56cef6a88d12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/43c8aac0e3087f0a0ce0ff86ad2c29612938ae75
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/libksysguard/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/desktops/plasma-5/kinfocenter.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/plasma-5/libksysguard/default.nix b/pkgs/desktops/plasma-5/libksysguard/default.nix
-index 40f223dd100c..8178d4079500 100644
---- a/pkgs/desktops/plasma-5/libksysguard/default.nix
-+++ b/pkgs/desktops/plasma-5/libksysguard/default.nix
-@@ -1,13 +1,14 @@
+diff --git a/pkgs/desktops/plasma-5/kinfocenter.nix b/pkgs/desktops/plasma-5/kinfocenter.nix
+index cf353af58919..c8213482d79d 100644
+--- a/pkgs/desktops/plasma-5/kinfocenter.nix
++++ b/pkgs/desktops/plasma-5/kinfocenter.nix
+@@ -1,6 +1,7 @@
  {
 -  mkDerivation,
 +  mkDerivation, lib,
-   extra-cmake-modules,
-   kauth, kcompletion, kconfig, kconfigwidgets, kcoreaddons, ki18n, kiconthemes,
--  kservice, kwidgetsaddons, kwindowsystem, plasma-framework, qtscript, qtwebengine,
--  qtx11extras, knewstuff
-+  knewstuff, kservice, kwidgetsaddons, kwindowsystem, plasma-framework,
-+  qtbase, qtscript, qtwebengine, qtx11extras
- }:
+   extra-cmake-modules, kdoctools,
++  qtbase,
+   kcmutils, kcompletion, kconfig, kconfigwidgets, kcoreaddons, kdbusaddons,
+   kdeclarative, kdelibs4support, ki18n, kiconthemes, kio, kirigami2, kpackage,
+   kservice, kwayland, kwidgetsaddons, kxmlgui, libraw1394, libGLU, pciutils,
+@@ -9,6 +10,7 @@
  
  mkDerivation {
-   name = "libksysguard";
-+  meta.broken = lib.versionOlder qtbase.version "5.14.0";
-   patches = [
-     ./0001-qdiriterator-follow-symlinks.patch
-   ];
+   name = "kinfocenter";
++  meta.broken = lib.versionOlder qtbase.version "5.15.0";
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+   buildInputs = [
+     kcmutils kcompletion kconfig kconfigwidgets kcoreaddons kdbusaddons
