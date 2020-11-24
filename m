@@ -1,15 +1,23 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetch-kde-qt.sh: support current layout of download.kde.org
-Date: Tue, 24 Nov 2020 22:23:37 +0000
-Message-ID: <104684.c733267583@nixpkgs.nixlore.dev>
-In-Reply-To: <104684@nixpkgs.nixlore.dev>
-References: <104684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm 1.0.M1l-alpha -> 1.0.M1m-alpha
+Date: Tue, 24 Nov 2020 22:27:03 +0000
+Message-ID: <104809.rc529940545@nixpkgs.nixlore.dev>
+In-Reply-To: <104809.rc529899415@nixpkgs.nixlore.dev>
+References: <104809@nixpkgs.nixlore.dev> <104809.rc529899415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104684#issuecomment-733267583
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104809#discussion_r529940545
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me!
+> diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+> @@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+>    dontConfigure = true;
+>  
+>    nativeBuildInputs = stdenv.lib.optional (!stdenv.isDarwin) autoPatchelfHook;
+> -  buildInputs = stdenv.lib.optionals (!stdenv.isDarwin) [ ncurses5 zlib gmp ];
+> +  buildInputs = [ less ] ++ (stdenv.lib.optionals (!stdenv.isDarwin) [ ncurses5 zlib gmp ]);
+
+makeWrapper would be a good fit here.
