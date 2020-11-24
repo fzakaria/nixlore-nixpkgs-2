@@ -1,15 +1,19 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] svtplay-dl: 2.7 -> 2.8
-Date: Tue, 24 Nov 2020 18:49:27 +0000
-Message-ID: <104777.c733167241@nixpkgs.nixlore.dev>
-In-Reply-To: <104777@nixpkgs.nixlore.dev>
-References: <104777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: fix broken rpath on Darwin
+Date: Tue, 24 Nov 2020 18:50:52 +0000
+Message-ID: <104593.r537810879@nixpkgs.nixlore.dev>
+In-Reply-To: <104593@nixpkgs.nixlore.dev>
+References: <104593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104777#issuecomment-733167241
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104593#pullrequestreview-537810879
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mandrean Hmm, yeah. It makes sense to add a ffmpeg dependency. My use of svtplay-dl has never needed it, though. I can see about adding it.
+Approved.
+
+LGTM
+
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
