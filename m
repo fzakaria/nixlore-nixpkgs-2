@@ -1,25 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyspark: Fix out of date postPatch
-Date: Tue, 24 Nov 2020 00:19:10 +0000
-Message-ID: <104723.r536945608@nixpkgs.nixlore.dev>
-In-Reply-To: <104723@nixpkgs.nixlore.dev>
-References: <104723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OpenSSH HPN: Update sha256 checksum of the distribution file
+Date: Tue, 24 Nov 2020 00:21:25 +0000
+Message-ID: <104568.c732502641@nixpkgs.nixlore.dev>
+In-Reply-To: <104568@nixpkgs.nixlore.dev>
+References: <104568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104723#pullrequestreview-536945608
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104568#issuecomment-732502641
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Looks like this is a duplicate of #103803. Sorry I didn't notice earlier.
 
-LGTM
-
-Result of nixpkgs-review pr 104723 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- python27Packages.pyspark
-- python37Packages.pyspark
-- python38Packages.pyspark
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Did you benchmark the difference between regular ssh and hpn?
