@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cosarara" <cosarara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cerebral-debugger: init at 3.1.0
-Date: Tue, 24 Nov 2020 23:01:51 +0000
-Message-ID: <103027.c733282413@nixpkgs.nixlore.dev>
-In-Reply-To: <103027@nixpkgs.nixlore.dev>
-References: <103027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dosemu2: init at git 2020-11-04
+Date: Tue, 24 Nov 2020 23:05:06 +0000
+Message-ID: <102819.rc529980302@nixpkgs.nixlore.dev>
+In-Reply-To: <102819.rc529966112@nixpkgs.nixlore.dev>
+References: <102819@nixpkgs.nixlore.dev> <102819.rc529966112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103027#issuecomment-733282413
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102819#discussion_r529980302
+X-GitHub-Login: cosarara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 103027` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/misc/emulators/dosemu2/default.nix b/pkgs/misc/emulators/dosemu2/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    ./autogen.sh
+> +  '';
+> +
+> +  installPhase = ''
+> +    if [ -n "$prefix" ]; then
+> +      mkdir -p "$prefix";
+> +    fi;
+> +    make SHELL="$(which bash)" PREFIX="$prefix" install
 
-  1 package marked as broken and skipped:
-
-- cerebral-debugger
+IIRC it does not build without it. Some makefile down the line has bashisms in it.
