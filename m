@@ -1,15 +1,19 @@
-From: "Fuseteam" <Fuseteam@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc8102: bootstrap with ghc8102BinaryMinimal on aarch32
-Date: Tue, 24 Nov 2020 17:25:10 +0000
-Message-ID: <104683.c733124273@nixpkgs.nixlore.dev>
-In-Reply-To: <104683@nixpkgs.nixlore.dev>
-References: <104683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/tailscale: add package as an option
+Date: Tue, 24 Nov 2020 17:27:36 +0000
+Message-ID: <104785.r537746794@nixpkgs.nixlore.dev>
+In-Reply-To: <104785@nixpkgs.nixlore.dev>
+References: <104785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104683#issuecomment-733124273
-X-GitHub-Login: Fuseteam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104785#pullrequestreview-537746794
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alright will do
+Approved.
+
+LGTM. Why don't we have this for every service by default, I wonder? :smiley_cat:
+
+Reviewed-by: vikanezrimaya <vikanezrimaya@users.noreply.github.com>
