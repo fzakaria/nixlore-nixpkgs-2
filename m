@@ -1,15 +1,24 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: use withPortabled in mesonFlags
-Date: Tue, 24 Nov 2020 23:58:51 +0000
-Message-ID: <104818.merged.1606262331@nixpkgs.nixlore.dev>
-In-Reply-To: <104818@nixpkgs.nixlore.dev>
-References: <104818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg.libX11: 1.6.12 -> 1.7.0 (security)
+Date: Tue, 24 Nov 2020 23:59:28 +0000
+Message-ID: <104825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104818
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104825
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f55c180b3a5f71c32cba8c507ab8fcb4ffddc46a.
+###### Motivation for this change
+https://lists.x.org/archives/xorg-announce/2020-November/003065.html
+
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104825
+base-commit: 4c8c8d2ce514b37816dbae0d79afd5a742fa7671
