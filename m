@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.jupyterlab-git: 0.22.2 -> 0.23.1
-Date: Tue, 24 Nov 2020 02:39:02 +0000
-Message-ID: <103782.closed.1606185542@nixpkgs.nixlore.dev>
-In-Reply-To: <103782@nixpkgs.nixlore.dev>
-References: <103782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcms: Fix fetch URL
+Date: Tue, 24 Nov 2020 02:48:43 +0000
+Message-ID: <103674.rc529165931@nixpkgs.nixlore.dev>
+In-Reply-To: <103674.rc529095779@nixpkgs.nixlore.dev>
+References: <103674@nixpkgs.nixlore.dev> <103674.rc529095779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103782
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103674#discussion_r529165931
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/libraries/lcms/default.nix b/pkgs/development/libraries/lcms/default.nix
+> @@ -1,10 +1,11 @@
+> [...]
+> -  name = "lcms-1.19";
+> +stdenv.mkDerivation rec {
+> +  pname = "lcms";
+> +  version = "1.19";
+>  
+>    src = fetchurl {
+> -    url = "http://www.littlecms.com/lcms-1.19.tar.gz";
+> +    url = "https://downloads.sourceforge.net/project/${pname}/${pname}/${version}/${pname}-${version}.tar.gz";
+
+Updated.  Thanks!
