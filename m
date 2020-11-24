@@ -1,34 +1,19 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyqtgraph: convert to pyqt5
-Date: Tue, 24 Nov 2020 03:03:25 +0000
-Message-ID: <104728.c732590811@nixpkgs.nixlore.dev>
-In-Reply-To: <104728@nixpkgs.nixlore.dev>
-References: <104728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio-experimental, factorio-headless-experimental: 1.0.0 -> 1.1.0
+Date: Tue, 24 Nov 2020 03:05:18 +0000
+Message-ID: <104725.r537043213@nixpkgs.nixlore.dev>
+In-Reply-To: <104725@nixpkgs.nixlore.dev>
+References: <104725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104728#issuecomment-732590811
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104725#pullrequestreview-537043213
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104728` [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
+Builds for me, thanks!
 
-- tribler
-
-  12 packages built:
-
-- cq-editor
-- inkcut
-- python27Packages.binwalk-full
-- python27Packages.pyqtgraph
-- python37Packages.binwalk-full
-- python37Packages.enamlx
-- python37Packages.pyqtgraph
-- python37Packages.stytra
-- python38Packages.binwalk-full
-- python38Packages.enamlx
-- python38Packages.pyqtgraph
-- python38Packages.stytra
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>
