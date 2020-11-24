@@ -1,32 +1,47 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "KyleOndy" <KyleOndy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ckan 1.16.1 -> 1.29.2
-Date: Mon, 23 Nov 2020 22:48:48 +0000
-Message-ID: <95372.rc529046086@nixpkgs.nixlore.dev>
-In-Reply-To: <95372.patch.289da2ab2318@nixpkgs.nixlore.dev>
-References: <95372@nixpkgs.nixlore.dev> <95372.patch.289da2ab2318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxPlugins.tmux-fzf: init at unstable-2020-11-12
+Date: Tue, 24 Nov 2020 05:11:51 +0000
+Message-ID: <95275.rc529207038@nixpkgs.nixlore.dev>
+In-Reply-To: <95275.rc522817362@nixpkgs.nixlore.dev>
+References: <95275@nixpkgs.nixlore.dev> <95275.rc522817362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95372#discussion_r529046086
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95275#discussion_r529207038
+X-GitHub-Login: KyleOndy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/ckan/default.nix b/pkgs/games/ckan/default.nix
-> @@ -1,44 +1,34 @@
-> [...]
->    '';
+> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+> @@ -377,6 +377,17 @@ in rec {
+>      };
+>    };
 >  
->    meta = {
->      description = "Mod manager for Kerbal Space Program";
->      homepage = "https://github.com/KSP-CKAN/CKAN";
->      license = stdenv.lib.licenses.mit;
-> -    maintainers = [ stdenv.lib.maintainers.Baughn ];
-> +    maintainers = [ stdenv.lib.maintainers.Baughn stdenv.lib.maintainers.ymarkus ];
+> +  tmux-fzf = mkDerivation {
+> +    pluginName = "tmux-fzf";
 
-```suggestion
-  meta = with stdenv.lib; {
-...
-    license = licenses.mit;
-    maintainers = with maintainers; [ Baughn ymarkus ];
+I was able to get the plugin working using the following as my `shell.nix`. Notably I dropped the ` set -g @plugin 'sainnhe/tmux-fzf'` line as the `run` command takes care of loading the plugin. The plugin also requires `ncurses`.
+
+I was able to get the plugin working using the following as my `shell.nix`. I am still unclear on how to declare the `fzf` and `ncurses` dependencies.
+
+```nix
+{ pkgs ? import ./nixpkgs {} }:
+with pkgs;
+let
+  tmuxConfig = ''
+    run '${tmuxPlugins.tmux-fzf}/share/tmux-plugins/tmux-fzf/main.tmux'
+  '';
+in stdenv.mkDerivation {
+  name = "env";
+  buildInputs = [
+    tmuxPlugins."tmux-fzf"
+    tmux
+    ncurses
+  ];
+  unpackPhase = ":";
+  installPhase = "touch $out";
+  shellHook = ''
+    echo "${tmuxConfig}" > $PWD/tmux.config
+  '';
+}
 ```
