@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "zekestephens" <zekestephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 90/90] Merge master into staging-next
-Date: Tue, 24 Nov 2020 16:22:18 +0000
-Message-ID: <104781.patch.0d8491cb2b04@nixpkgs.nixlore.dev>
-In-Reply-To: <104781@nixpkgs.nixlore.dev>
-References: <104781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy-subidy: init at 1.0.0
+Date: Tue, 24 Nov 2020 16:22:58 +0000
+Message-ID: <104772.c733087975@nixpkgs.nixlore.dev>
+In-Reply-To: <104772@nixpkgs.nixlore.dev>
+References: <104772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/0d8491cb2b045e8a0b52bde121929b15a1d20196
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104772#issuecomment-733087975
+X-GitHub-Login: zekestephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0d8491cb2b045e8a0b52bde121929b15a1d20196 is a merge and has no patch of its own.]
+Thank you for your feedback. I've updated my commit with the issues addressed.
