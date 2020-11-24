@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aws-sam-cli: 1.6.2 -> 1.14.0
-Date: Tue, 24 Nov 2020 18:56:18 +0000
-Message-ID: <104782.c733170564@nixpkgs.nixlore.dev>
-In-Reply-To: <104782@nixpkgs.nixlore.dev>
-References: <104782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] svtplay-dl: 2.7 -> 2.8
+Date: Tue, 24 Nov 2020 18:56:28 +0000
+Message-ID: <104777.c733170654@nixpkgs.nixlore.dev>
+In-Reply-To: <104777@nixpkgs.nixlore.dev>
+References: <104777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104782#issuecomment-733170564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104777#issuecomment-733170654
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please target staging?
+Result of `nixpkgs-review pr 104777` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- svtplay-dl
