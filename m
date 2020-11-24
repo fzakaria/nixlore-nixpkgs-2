@@ -1,27 +1,25 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript: fix broken rpath on Darwin
-Date: Tue, 24 Nov 2020 17:58:18 +0000
-Message-ID: <104593.rc529771821@nixpkgs.nixlore.dev>
-In-Reply-To: <104593.patch.a775974c8ac7@nixpkgs.nixlore.dev>
-References: <104593@nixpkgs.nixlore.dev> <104593.patch.a775974c8ac7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sssd: fix build on glibc-2.32
+Date: Tue, 24 Nov 2020 17:59:09 +0000
+Message-ID: <104774.c733142650@nixpkgs.nixlore.dev>
+In-Reply-To: <104774@nixpkgs.nixlore.dev>
+References: <104774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104593#discussion_r529771821
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104774#issuecomment-733142650
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-> @@ -103,8 +103,11 @@ stdenv.mkDerivation rec {
-> [...]
->    '';
->  
-> +  # version string may have 3 elements; dynamic library naming only contains the first 2
-> +  dylib_version = lib.versions.majorMinor version;
->    preFixup = lib.optionalString stdenv.isDarwin ''
-> -    install_name_tool -change libgs.dylib.${version} $out/lib/libgs.dylib.${version} $out/bin/gs
-> +    install_name_tool -change libgs.dylib.$dylib_version $out/lib/libgs.dylib.$dylib_version $out/bin/gs
-> +    $out/bin/gs --version
+Result of `nixpkgs-review pr 104774` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This line doesn't belong to `preFixup`. You could move it to `postCheck` or remove.
+  1 package failed to build:
+
+- autofs5
+
+  1 package built:
+
+- sssd
+
+Build failure looks unrelated to this PR. Going to fix it in a separate PR.
