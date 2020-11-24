@@ -1,31 +1,26 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd.tmpfiles: add structured attrs
-Date: Tue, 24 Nov 2020 17:02:38 +0000
-Message-ID: <97702.c733111191@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2020 18:00:01 +0000
+Message-ID: <97702.c733143092@nixpkgs.nixlore.dev>
 In-Reply-To: <97702@nixpkgs.nixlore.dev>
 References: <97702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97702#issuecomment-733111191
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97702#issuecomment-733143092
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you give some examples of the things you can't do with them, but where systemd.tmpfiles.rules isn't sufficient, and you need the composability of what this PR introduced?
+You can just drop the `d` line from your own config, which is the duplicate  that `systemd-tmpfiles` complains about.
 
-The current implementation of `systemd.tmpfiles.rules` is almost sufficient, but personally, I experience a conflict with a nixos service I enable + some extra rules I write for the same directories the service enables. I gave more details of my setup in https://github.com/NixOS/nixpkgs/pull/97702#pullrequestreview-487222210 and the problem with it. The current version of it is in:
-
-https://gitlab.com/doronbehar/nixos-configs/blob/master/mpd.nix#L67-79
-
-With this, plus `services.mpd.enable = true;` I get a warning from systemd on every activation:
+The `a` ones are additive, and should be applied after the `d`, even though `tmpfilles.d(5)` isn't super clear about this, only about them happening in the same fixed order:
 
 ```
-/etc/tmpfiles.d/00-nixos.conf:71: Duplicate line for path "/var/lib/mpd/playlists", ignoring.
+       If multiple files specify the same path, the entry in the file with the
+       lexicographically earliest name will be applied (note that lines suppressed due to the "!"  are filtered before application, meaning that if an early line carries the exclamation mark and is suppressed because of
+       that, a later line matching in path will be applied). All other conflicting entries will be logged as errors. When two lines are prefix path and suffix path of each other, then the prefix line is always created
+       first, the suffix later (and if removal applies to the line, the order is reversed: the suffix is removed first, the prefix later). Lines that take globs are applied after those accepting no globs. If multiple
+       operations shall be applied on the same file (such as ACL, xattr, file attribute adjustments), these are always done in the same fixed order. Except for those cases, the files/directories are processed in the order
+       they are listed.
 ```
-
-Luckily the line that is ignored is the line that gets written because of the nixpkgs' mpd service, and not my own, so I get the behavior I want, but that's not ideal IMO.
-
-------
-
-In general, what (upstream) tmpfiles can do that StateDirectory and friends can't is to set advanced permissions on the directories. I need these special permissions so that syncthing and mpd which are on part of the same unix group on my machine and they share directories among each other. I also come and go in these directories manually and I need the permissions there to have the acl attributes I want. These are also directories that should survive boots as they have precious data like my music library etc.
