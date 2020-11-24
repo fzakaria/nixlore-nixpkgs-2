@@ -1,31 +1,39 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dav1d: 0.7.1 -> 0.8.0
-Date: Tue, 24 Nov 2020 18:30:53 +0000
-Message-ID: <104791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dav1d: 0.7.1 -> 0.8.0
+Date: Tue, 24 Nov 2020 18:30:54 +0000
+Message-ID: <104791.patch.3a15bd611b50@nixpkgs.nixlore.dev>
+In-Reply-To: <104791@nixpkgs.nixlore.dev>
+References: <104791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104791/commits/3a15bd611b507704e4c33903105eaeb9d17da981
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104791
-base-commit: f2ff3a7867b39ba3dc6a73206d629e9e76a03708
+ pkgs/development/libraries/dav1d/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/dav1d/default.nix b/pkgs/development/libraries/dav1d/default.nix
+index 0889fdd0d8f4..a56184e9a179 100644
+--- a/pkgs/development/libraries/dav1d/default.nix
++++ b/pkgs/development/libraries/dav1d/default.nix
+@@ -9,14 +9,14 @@ assert useVulkan -> withExamples;
+ 
+ stdenv.mkDerivation rec {
+   pname = "dav1d";
+-  version = "0.7.1";
++  version = "0.8.0";
+ 
+   src = fetchFromGitLab {
+     domain = "code.videolan.org";
+     owner = "videolan";
+     repo = pname;
+     rev = version;
+-    sha256 = "1yawrbaazj6a2rvvb58k6kh492fjxdwlm94bl6ipry0fqmz0rlnl";
++    sha256 = "0mjn87xjdqv0q1gj4s4f6fdmsj504mhk4qmqiyrhq2rs7yqj4csv";
+   };
+ 
+   nativeBuildInputs = [ meson ninja nasm pkgconfig ];
