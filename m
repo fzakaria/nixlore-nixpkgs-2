@@ -1,34 +1,34 @@
-From: "Frank Doepper" <fd@taz.de>
+From: "hoppla20" <hoppla20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shotcut: fix melt path
-Date: Tue, 24 Nov 2020 11:42:33 +0000
-Message-ID: <104762.patch.e3896324d058@nixpkgs.nixlore.dev>
-In-Reply-To: <104762@nixpkgs.nixlore.dev>
-References: <104762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: fix opening files with pcmanfm
+Date: Tue, 24 Nov 2020 11:42:41 +0000
+Message-ID: <104763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104762/commits/e3896324d058892c006aaa8d1d65f5c98001088e
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104763
+X-GitHub-Login: hoppla20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #104666
+###### Motivation for this change
+My Problem described in https://github.com/NixOS/nixpkgs/issues/104759
 
-(cherry picked from commit a21a64116901cb90fb762b2f193c5ba5affae43a)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Closes #104759
+
 ---
- pkgs/applications/video/shotcut/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/video/shotcut/default.nix b/pkgs/applications/video/shotcut/default.nix
-index 188d49a791ec..fee41ed3ef08 100644
---- a/pkgs/applications/video/shotcut/default.nix
-+++ b/pkgs/applications/video/shotcut/default.nix
-@@ -34,7 +34,7 @@ mkDerivation rec {
-   ];
- 
-   prePatch = ''
--    sed 's_shotcutPath, "qmelt"_"${mlt}/bin/melt"_' -i src/jobs/meltjob.cpp
-+    sed 's_shotcutPath, "melt"_"${mlt}/bin/melt"_' -i src/jobs/meltjob.cpp
-     sed 's_shotcutPath, "ffmpeg"_"${mlt.ffmpeg}/bin/ffmpeg"_' -i src/jobs/ffmpegjob.cpp
-     sed 's_qApp->applicationDirPath(), "ffmpeg"_"${mlt.ffmpeg}/bin/ffmpeg"_' -i src/docks/encodedock.cpp
-     NICE=$(type -P nice)
+GitHub: https://github.com/NixOS/nixpkgs/pull/104763
+base-commit: e49ba890c2281b3841b37531188ee29fe48af34a
