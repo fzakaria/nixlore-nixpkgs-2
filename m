@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: 2.30.2 -> 2.30.3
-Date: Tue, 24 Nov 2020 04:41:59 +0000
-Message-ID: <104692.c732648858@nixpkgs.nixlore.dev>
-In-Reply-To: <104692@nixpkgs.nixlore.dev>
-References: <104692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amoeba: xlibs -> xorg, fix borg
+Date: Tue, 24 Nov 2020 04:47:01 +0000
+Message-ID: <104738.c732650286@nixpkgs.nixlore.dev>
+In-Reply-To: <104738@nixpkgs.nixlore.dev>
+References: <104738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104692#issuecomment-732648858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104738#issuecomment-732650286
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build webkitgtk
+Master has been merged to staging.
