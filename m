@@ -1,23 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg.xkbcomp: 1.4.2 -> 1.4.4
-Date: Tue, 24 Nov 2020 04:20:59 +0000
-Message-ID: <103712.rc529192531@nixpkgs.nixlore.dev>
-In-Reply-To: <103712.rc529093320@nixpkgs.nixlore.dev>
-References: <103712@nixpkgs.nixlore.dev> <103712.rc529093320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcms: Fix fetch URL
+Date: Tue, 24 Nov 2020 04:52:42 +0000
+Message-ID: <103674.c732651972@nixpkgs.nixlore.dev>
+In-Reply-To: <103674@nixpkgs.nixlore.dev>
+References: <103674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103712#discussion_r529192531
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103674#issuecomment-732651972
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-> @@ -1963,7 +1963,7 @@ lib.makeScope newScope (self: with self; {
->      meta.platforms = stdenv.lib.platforms.unix;
->    }) {};
->  
-> -  xf86videointel = callPackage ({ stdenv, pkgconfig, fetchurl, cairo, xorgproto, libdrm, libpng, udev, libpciaccess, libX11, xcbutil, libxcb, libXcursor, libXdamage, libXext, libXfixes, xorgserver, libXrandr, libXrender, libxshmfence, libXtst, libXvMC, libXv }: stdenv.mkDerivation {
-> +  xf86videointel = callPackage ({ stdenv, pkgconfig, fetchurl, cairo, xorgproto, libdrm, libpng, udev, libpciaccess, libX11, xcbutil, libxcb, libXcursor, libXdamage, libXext, libXfixes, xorgserver, libXrandr, libXrender, libxshmfence, libXtst, libXvMC }: stdenv.mkDerivation {
-
-Not relevant to this pull request.
+Re-targeting to staging since this is a mass rebuild.
