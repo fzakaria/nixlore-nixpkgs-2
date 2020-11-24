@@ -1,33 +1,35 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform-providers.postgresql: 1.6.0 -> 1.7.1
-Date: Tue, 24 Nov 2020 14:22:53 +0000
-Message-ID: <104771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform-providers.postgresql: 1.6.0 -> 1.7.1
+Date: Tue, 24 Nov 2020 14:22:54 +0000
+Message-ID: <104771.patch.688c8c0333b3@nixpkgs.nixlore.dev>
+In-Reply-To: <104771@nixpkgs.nixlore.dev>
+References: <104771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104771/commits/688c8c0333b3598c057582ce093fd4da8fa29a23
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Package update!
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104771
-base-commit: 4db239272c36f394416253d6223c70f5391666f2
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 529eb7d34c8c..1862a17a84a9 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -749,9 +749,9 @@
+   "postgresql": {
+     "owner": "terraform-providers",
+     "repo": "terraform-provider-postgresql",
+-    "rev": "v1.6.0",
+-    "sha256": "0m9x60hrry0cqx4bhmql081wjcbay3750jwzqiph5vpj9717banf",
+-    "version": "1.6.0"
++    "rev": "v1.7.1",
++    "sha256": "0qlz00svvbwxslp8v7bi7mx5mvnjmh2cvg33a006gh4fy5n75shy",
++    "version": "1.7.1"
+   },
+   "powerdns": {
+     "owner": "terraform-providers",
