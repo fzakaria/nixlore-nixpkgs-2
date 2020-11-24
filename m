@@ -1,49 +1,27 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux bootstrap tools: fix tests on ppc64
-Date: Tue, 24 Nov 2020 04:51:42 +0000
-Message-ID: <104742.patch.9682c1d0da2c@nixpkgs.nixlore.dev>
-In-Reply-To: <104742@nixpkgs.nixlore.dev>
-References: <104742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recoll: refactor and 1.24.5 -> 1.27.12
+Date: Tue, 24 Nov 2020 04:58:12 +0000
+Message-ID: <104699.rc529203251@nixpkgs.nixlore.dev>
+In-Reply-To: <104699.patch.3ec7527f6e75@nixpkgs.nixlore.dev>
+References: <104699@nixpkgs.nixlore.dev> <104699.patch.3ec7527f6e75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104742/commits/9682c1d0da2c64042c274a590aed52f0ac7c571d
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104699#discussion_r529203251
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dynamic loader on powerpc64 is called ld64.so.2 rather than
-ld-linux.so.*, and was not matched by the existing pattern.
+> diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
+> @@ -1,60 +1,88 @@
+> [...]
+> +        substituteInPlace $f --replace '"tar"'       '"${lib.getBin gnutar}/bin/tar"'
+> +        substituteInPlace $f --replace '"unzip"'     '"${lib.getBin unzip}/bin/unzip"'
+> +        substituteInPlace $f --replace '"xls2csv"'   '"${lib.getBin catdoc}/bin/xls2csv"'
+> +        substituteInPlace $f --replace '"xsltproc"'  '"${lib.getBin libxslt}/bin/xsltproc"'
+> +        substituteInPlace $f --replace '"unrtf"'     '"${lib.getBin unrtf}/bin/unrtf"'
+> +        substituteInPlace $f --replace '"untex"'     '"${lib.getBin untex}/bin/untex"'
+> +        substituteInPlace $f --replace '"wpd2html"'  '"${lib.getBin libwpd}/bin/wpd2html"'
+> +        substituteInPlace $f --replace /usr/bin/perl   ${lib.getBin perl}/bin/perl
 
-We reuse the dynamicLinker name from binutils to match a wider set
-of platforms and to avoid specifying this information in two places.
----
- pkgs/build-support/bintools-wrapper/default.nix | 1 +
- pkgs/stdenv/linux/make-bootstrap-tools.nix      | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-index 3b1b8ff570a8..15fcc3742932 100644
---- a/pkgs/build-support/bintools-wrapper/default.nix
-+++ b/pkgs/build-support/bintools-wrapper/default.nix
-@@ -56,6 +56,7 @@ let
-     else if targetPlatform.libc == "nblibc"           then "${libc_lib}/libexec/ld.elf_so"
-     else if targetPlatform.system == "i686-linux"     then "${libc_lib}/lib/ld-linux.so.2"
-     else if targetPlatform.system == "x86_64-linux"   then "${libc_lib}/lib/ld-linux-x86-64.so.2"
-+    else if targetPlatform.system == "powerpc64le-linux" then "${libc_lib}/lib/ld64.so.2"
-     # ARM with a wildcard, which can be "" or "-armhf".
-     else if (with targetPlatform; isAarch32 && isLinux)   then "${libc_lib}/lib/ld-linux*.so.3"
-     else if targetPlatform.system == "aarch64-linux"  then "${libc_lib}/lib/ld-linux-aarch64.so.1"
-diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-index 421bb8502a4c..d88c6f513b41 100644
---- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
-+++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-@@ -246,7 +246,7 @@ in with pkgs; rec {
-       gcc --version
- 
-     '' + lib.optionalString (stdenv.hostPlatform.libc == "glibc") ''
--      ldlinux=$(echo ${bootstrapTools}/lib/ld-linux*.so.?)
-+      ldlinux=$(echo ${bootstrapTools}/lib/${builtins.baseNameOf binutils.dynamicLinker})
-       export CPP="cpp -idirafter ${bootstrapTools}/include-glibc -B${bootstrapTools}"
-       export CC="gcc -idirafter ${bootstrapTools}/include-glibc -B${bootstrapTools} -Wl,-dynamic-linker,$ldlinux -Wl,-rpath,${bootstrapTools}/lib"
-       export CXX="g++ -idirafter ${bootstrapTools}/include-glibc -B${bootstrapTools} -Wl,-dynamic-linker,$ldlinux -Wl,-rpath,${bootstrapTools}/lib"
+Deleted a bunch of whitespace, but then added 2 spaces :)
