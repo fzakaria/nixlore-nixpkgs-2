@@ -1,17 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.cryptography: mark insecure, CVE-2020-25659
-Date: Tue, 24 Nov 2020 09:55:14 +0000
-Message-ID: <104726.r537320512@nixpkgs.nixlore.dev>
-In-Reply-To: <104726@nixpkgs.nixlore.dev>
-References: <104726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: reproducible
+Date: Tue, 24 Nov 2020 10:00:44 +0000
+Message-ID: <104753.c732789924@nixpkgs.nixlore.dev>
+In-Reply-To: <104753@nixpkgs.nixlore.dev>
+References: <104753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104726#pullrequestreview-537320512
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104753#issuecomment-732789924
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: primeos <primeos@users.noreply.github.com>
+This is a mass rebuild so please target staging.
