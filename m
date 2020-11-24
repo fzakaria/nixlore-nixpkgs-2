@@ -1,17 +1,15 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.gqlint: init at 1.8.0
-Date: Tue, 24 Nov 2020 14:48:05 +0000
-Message-ID: <104251.r537565674@nixpkgs.nixlore.dev>
-In-Reply-To: <104251@nixpkgs.nixlore.dev>
-References: <104251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: Respect nixpkgs Python package overrides instead of replacing them
+Date: Tue, 24 Nov 2020 15:02:42 +0000
+Message-ID: <104161.c733030684@nixpkgs.nixlore.dev>
+In-Reply-To: <104161@nixpkgs.nixlore.dev>
+References: <104161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104251#pullrequestreview-537565674
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104161#issuecomment-733030684
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: midchildan <midchildan@users.noreply.github.com>
+Oh, my bad. Amusingly I forgot to consider and test the normal case of *not* having any upstream Python `packageOverrides`. I've fixed that now.
