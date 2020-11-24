@@ -1,19 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] noisetorch: 0.5.2-beta -> 0.8.2
-Date: Tue, 24 Nov 2020 01:16:38 +0000
-Message-ID: <97530.c732519643@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2020 01:16:58 +0000
+Message-ID: <97530.merged.1606180618@nixpkgs.nixlore.dev>
 In-Reply-To: <97530@nixpkgs.nixlore.dev>
 References: <97530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97530#issuecomment-732519643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97530
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 97530` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- noisetorch
+Merged into master as 6f29643d35b634055b6042d473327351df40006b.
