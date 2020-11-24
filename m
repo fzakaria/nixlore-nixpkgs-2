@@ -1,38 +1,65 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/90] pythonPackages.pybind11: 2.5.0 -> 2.6.1
-Date: Tue, 24 Nov 2020 16:21:21 +0000
-Message-ID: <104781.patch.346b2212c7c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/90] pythonPackages.cftime: fix cross
+Date: Tue, 24 Nov 2020 16:21:22 +0000
+Message-ID: <104781.patch.d9184fb8b256@nixpkgs.nixlore.dev>
 In-Reply-To: <104781@nixpkgs.nixlore.dev>
 References: <104781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/346b2212c7c2b4684c95372fec4d34c3c01370cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/d9184fb8b2567b5a7dc7dbddeec3b7db507f8f73
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pybind11/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/cftime/default.nix         | 25 +++++++++++++------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-index 079c93db4501..3fd934938601 100644
---- a/pkgs/development/python-modules/pybind11/default.nix
-+++ b/pkgs/development/python-modules/pybind11/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/development/python-modules/cftime/default.nix b/pkgs/development/python-modules/cftime/default.nix
+index 1a29e51b35f5..a57e8b8cd9e6 100644
+--- a/pkgs/development/python-modules/cftime/default.nix
++++ b/pkgs/development/python-modules/cftime/default.nix
+@@ -1,10 +1,11 @@
+ { buildPythonPackage
+ , fetchPypi
+-, pytest
++, pytestCheckHook
+ , coveralls
+ , pytestcov
+ , cython
+ , numpy
++, python
+ }:
  
  buildPythonPackage rec {
-   pname = "pybind11";
--  version = "2.5.0";
-+  version = "2.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "pybind";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "13hcj6g7k7yvj7nry2ar6f5mg58ln7frrvq1cg5f8mczxh1ch6zl";
-+    sha256 = "TXljeRFonQwEmlIGMnTHwdfPsd9cMOVn5/1zb3tYBfI=";
+@@ -16,13 +17,23 @@ buildPythonPackage rec {
+     sha256 = "ab5d5076f7d3e699758a244ada7c66da96bae36e22b9e351ce0ececc36f0a57f";
    };
  
-   nativeBuildInputs = [ cmake ];
+-  checkInputs = [ pytest coveralls pytestcov ];
+-  buildInputs = [ cython ];
+-  propagatedBuildInputs = [ numpy ];
++  checkInputs = [
++    pytestCheckHook
++    coveralls
++    pytestcov
++  ];
+ 
+-  checkPhase = ''
+-    py.test
+-  '';
++  nativeBuildInputs = [
++    cython
++    numpy
++  ];
++
++  propagatedBuildInputs = [
++    numpy
++  ];
++
++  # ERROR test/test_cftime.py - ModuleNotFoundError: No module named 'cftime._cft...
++  doCheck = false;
+ 
+   meta = {
+     description = "Time-handling functionality from netcdf4-python";
