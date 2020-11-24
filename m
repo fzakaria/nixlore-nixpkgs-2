@@ -1,31 +1,38 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/36] libkscreen: broken with Qt < 5.15
-Date: Tue, 24 Nov 2020 22:05:12 +0000
-Message-ID: <104810.patch.8ef31809a950@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/36] kactivitymanagerd: broken with Qt < 5.15
+Date: Tue, 24 Nov 2020 22:05:13 +0000
+Message-ID: <104810.patch.77ab030160a8@nixpkgs.nixlore.dev>
 In-Reply-To: <104810@nixpkgs.nixlore.dev>
 References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/8ef31809a9501922bfc1b31ab20ff318e8e09c96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/77ab030160a87ebe96f7a4a7f8e8df16c5ea2d94
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/libkscreen/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/desktops/plasma-5/kactivitymanagerd.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/libkscreen/default.nix b/pkgs/desktops/plasma-5/libkscreen/default.nix
-index db952944ecaa..08a9e6f4f24b 100644
---- a/pkgs/desktops/plasma-5/libkscreen/default.nix
-+++ b/pkgs/desktops/plasma-5/libkscreen/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/desktops/plasma-5/kactivitymanagerd.nix b/pkgs/desktops/plasma-5/kactivitymanagerd.nix
+index d2870c27e659..5c856b9d39c2 100644
+--- a/pkgs/desktops/plasma-5/kactivitymanagerd.nix
++++ b/pkgs/desktops/plasma-5/kactivitymanagerd.nix
+@@ -1,12 +1,13 @@
+ {
+-  mkDerivation,
++  mkDerivation, lib,
+   extra-cmake-modules,
+   boost, kconfig, kcoreaddons, kdbusaddons, ki18n, kio, kglobalaccel,
+-  kwindowsystem, kxmlgui, kcrash
++  kwindowsystem, kxmlgui, kcrash, qtbase
+ }:
+ 
  mkDerivation {
-   name = "libkscreen";
-   meta = {
--    broken = builtins.compareVersions qtbase.version "5.12.0" < 0;
-+    broken = lib.versionOlder qtbase.version "5.15.0";
-   };
+   name = "kactivitymanagerd";
++  meta.broken = lib.versionOlder qtbase.version "5.15.0";
    nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [ kwayland libXrandr qtx11extras ];
+   buildInputs = [
+     boost kconfig kcoreaddons kdbusaddons kglobalaccel ki18n kio kwindowsystem
