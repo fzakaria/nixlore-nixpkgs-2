@@ -1,25 +1,33 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] voxelands: 1512.00 -> 1704.00
-Date: Tue, 24 Nov 2020 09:18:34 +0000
-Message-ID: <104705.rc529331803@nixpkgs.nixlore.dev>
-In-Reply-To: <104705.rc529227892@nixpkgs.nixlore.dev>
-References: <104705@nixpkgs.nixlore.dev> <104705.rc529227892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crun: 0.15.1 -> 0.16
+Date: Tue, 24 Nov 2020 09:19:19 +0000
+Message-ID: <104755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104705#discussion_r529331803
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104755
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/voxelands/default.nix b/pkgs/games/voxelands/default.nix
-> @@ -17,12 +34,24 @@ stdenv.mkDerivation rec {
->    ];
->  
->    buildInputs = [
-> -    cmake irrlicht libpng bzip2 libjpeg sqlite
-> -    libXxf86vm libGLU libGL openal libvorbis xlibsWrapper pkgconfig
-> +    bzip2
-> +    cmake
+https://github.com/containers/crun/releases/tag/0.16
 
-Addressed in 45f32f9e82b79d49c1b11e1c4630463cbde14168
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104755
+base-commit: 99947385e5655b77954a7cf0538ca3f6184322bb
