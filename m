@@ -1,77 +1,61 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "yoctocell" <yoctocell@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 82/90] avahi: 0.7 -> 0.8
-Date: Tue, 24 Nov 2020 16:22:10 +0000
-Message-ID: <104781.patch.1bec9d20da83@nixpkgs.nixlore.dev>
+Subject: [PATCH 83/90] [staging] openssh: Fix EOF: command not found
+Date: Tue, 24 Nov 2020 16:22:11 +0000
+Message-ID: <104781.patch.4c8c8d2ce514@nixpkgs.nixlore.dev>
 In-Reply-To: <104781@nixpkgs.nixlore.dev>
 References: <104781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/1bec9d20da83b8d090485cbb4427b84d4cfbd6fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/4c8c8d2ce514b37816dbae0d79afd5a742fa7671
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/avahi/default.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ pkgs/tools/networking/openssh/default.nix     |  3 +++
+ .../openssh/ssh-copy-id-fix-eof.patch         | 21 +++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/tools/networking/openssh/ssh-copy-id-fix-eof.patch
 
-diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-index 3f36b87af704..a560cc39d162 100644
---- a/pkgs/development/libraries/avahi/default.nix
-+++ b/pkgs/development/libraries/avahi/default.nix
-@@ -1,8 +1,10 @@
- { fetchurl, fetchpatch, stdenv, pkgconfig, libdaemon, dbus, perlPackages
--, expat, gettext, intltool, glib, libiconv, writeShellScriptBin
-+, expat, gettext, intltool, glib, libiconv, writeShellScriptBin, libevent
- , gtk3Support ? false, gtk3 ? null
- , qt4 ? null
- , qt4Support ? false
-+, qt5 ? null
-+, qt5Support ? false
- , withLibdnssdCompat ? false
- , python ? null
- , withPython ? false }:
-@@ -16,11 +18,11 @@ in
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index 1a96cc58d58a..ac40ad3f1fbb 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -53,6 +53,9 @@ stdenv.mkDerivation rec {
+       ./dont_create_privsep_path.patch
  
- stdenv.mkDerivation rec {
-   name = "avahi${stdenv.lib.optionalString withLibdnssdCompat "-compat"}-${version}";
--  version = "0.7";
-+  version = "0.8";
+       ./ssh-keysign.patch
++
++      # See https://github.com/openssh/openssh-portable/pull/206
++      ./ssh-copy-id-fix-eof.patch
+     ]
+     ++ optional withGssapiPatches (assert withKerberos; gssapiPatch);
  
-   src = fetchurl {
-     url = "https://github.com/lathiat/avahi/releases/download/v${version}/avahi-${version}.tar.gz";
--    sha256 = "0128n7jlshw4bpx0vg8lwj8qwdisjxi7mvniwfafgnkzzrfrpaap";
-+    sha256 = "1npdixwxxn3s9q1f365x9n9rc5xgfz39hxf23faqvlrklgbhj0q6";
-   };
- 
-   prePatch = ''
-@@ -30,17 +32,13 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./no-mkdir-localstatedir.patch
--    (fetchpatch {
--      name ="CVE-2017-6519-CVE-2018-100084.patch";
--      url = "https://github.com/lathiat/avahi/commit/e111def44a7df4624a4aa3f85fe98054bffb6b4f.patch";
--      sha256 = "06n7b7kz6xcc35c7xjfc1kj3k2llyjgi09nhy0ci32l1bhacjw0q";
--    })
-   ];
- 
--  buildInputs = [ libdaemon dbus glib expat libiconv ]
-+  buildInputs = [ libdaemon dbus glib expat libiconv libevent ]
-     ++ (with perlPackages; [ perl XMLParser ])
-     ++ (stdenv.lib.optional gtk3Support gtk3)
--    ++ (stdenv.lib.optional qt4Support qt4);
-+    ++ (stdenv.lib.optional qt4Support qt4)
-+    ++ (stdenv.lib.optional qt5Support qt5);
- 
-   propagatedBuildInputs =
-     stdenv.lib.optionals withPython (with python.pkgs; [ python pygobject3 dbus-python ]);
-@@ -52,6 +50,7 @@ stdenv.mkDerivation rec {
-       "--disable-gtk" "--with-dbus-sys=${placeholder "out"}/share/dbus-1/system.d"
-       (stdenv.lib.enableFeature gtk3Support "gtk3")
-       "--${if qt4Support then "enable" else "disable"}-qt4"
-+      "--${if qt5Support then "enable" else "disable"}-qt5"
-       (stdenv.lib.enableFeature withPython "python")
-       "--localstatedir=/var" "--with-distro=none"
-       # A systemd unit is provided by the avahi-daemon NixOS module
+diff --git a/pkgs/tools/networking/openssh/ssh-copy-id-fix-eof.patch b/pkgs/tools/networking/openssh/ssh-copy-id-fix-eof.patch
+new file mode 100644
+index 000000000000..4ba2b562f556
+--- /dev/null
++++ b/pkgs/tools/networking/openssh/ssh-copy-id-fix-eof.patch
+@@ -0,0 +1,21 @@
++diff --git a/contrib/ssh-copy-id b/contrib/ssh-copy-id
++index 392f64f..a769077 100644
++--- a/contrib/ssh-copy-id
+++++ b/contrib/ssh-copy-id
++@@ -247,7 +247,7 @@ installkeys_sh() {
++   #    the -z `tail ...` checks for a trailing newline. The echo adds one if was missing
++   #    the cat adds the keys we're getting via STDIN
++   #    and if available restorecon is used to restore the SELinux context
++-  INSTALLKEYS_SH=$(tr '\t\n' ' ' <<-EOF)
+++  INSTALLKEYS_SH=$(tr '\t\n' ' ' <<-EOF
++ 	cd;
++ 	umask 077;
++ 	mkdir -p $(dirname "${AUTH_KEY_FILE}") &&
++@@ -258,6 +258,7 @@ installkeys_sh() {
++ 	  restorecon -F .ssh ${AUTH_KEY_FILE};
++ 	fi
++ EOF
+++  )
++ 
++   # to defend against quirky remote shells: use 'exec sh -c' to get POSIX;
++   printf "exec sh -c '%s'" "${INSTALLKEYS_SH}"
