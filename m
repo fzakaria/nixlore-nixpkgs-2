@@ -1,37 +1,40 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/90] linuxHeaders: 5.5 -> 5.9.8
-Date: Tue, 24 Nov 2020 16:20:54 +0000
-Message-ID: <104781.patch.bfaa9af41643@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/90] Revert "python3Packages.pytest-testmon: 1.0.2 -> 1.0.3"
+Date: Tue, 24 Nov 2020 16:20:55 +0000
+Message-ID: <104781.patch.1538cd4b2f03@nixpkgs.nixlore.dev>
 In-Reply-To: <104781@nixpkgs.nixlore.dev>
 References: <104781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/bfaa9af4164336b1fbc11f4ca49332ddd19d3405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/1538cd4b2f03e59e83d88e4a71e993782f0ecbb2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 0fc5e60fd2510bea25434eadf7e986208632c29c.
+
+For some reason the v1.0.3 PyPI tarball ships with tests that expect pytest-testmon master instead of the v1.0.3 code (tarpas/pytest-testmon#158), causing these tests to fail against 1.0.3 itself.
 ---
- pkgs/os-specific/linux/kernel-headers/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest-testmon/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
-index 59656f54db28..284ef472d049 100644
---- a/pkgs/os-specific/linux/kernel-headers/default.nix
-+++ b/pkgs/os-specific/linux/kernel-headers/default.nix
-@@ -69,12 +69,12 @@ let
- in {
-   inherit makeLinuxHeaders;
+diff --git a/pkgs/development/python-modules/pytest-testmon/default.nix b/pkgs/development/python-modules/pytest-testmon/default.nix
+index b86947f5f758..9d9add167829 100644
+--- a/pkgs/development/python-modules/pytest-testmon/default.nix
++++ b/pkgs/development/python-modules/pytest-testmon/default.nix
+@@ -8,12 +8,12 @@
  
--  linuxHeaders = let version = "5.5"; in
-+  linuxHeaders = let version = "5.9.8"; in
-     makeLinuxHeaders {
-       inherit version;
-       src = fetchurl {
-         url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--        sha256 = "0c131fi6s7vgvka1c0597vnvcmwn1pp968rci5kq64iwj3pd9yx6";
-+        sha256 = "19l67gzk97higd2cbggipcb0wi21pv0ag0mc4qh6cqk564xp6mkn";
-       };
-       patches = [
-          ./no-relocs.patch # for building x86 kernel headers on non-ELF platforms
+ buildPythonPackage rec {
+   pname = "pytest-testmon";
+-  version = "1.0.3";
++  version = "1.0.2";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "927a73dd510b90a2e4a48ea4d37e82c4490b56caa745663262024ea0cd278169";
++    sha256 = "fdb016d953036051d1ef0e36569b7168cefa4914014789a65a4ffefc87f85ac5";
+   };
+ 
+   propagatedBuildInputs = [ coverage ];
