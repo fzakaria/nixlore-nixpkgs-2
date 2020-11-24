@@ -1,40 +1,57 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions: fix aliases
-Date: Tue, 24 Nov 2020 19:22:34 +0000
-Message-ID: <104796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions: fix aliases
+Date: Tue, 24 Nov 2020 19:22:35 +0000
+Message-ID: <104796.patch.348ffdf76df2@nixpkgs.nixlore.dev>
+In-Reply-To: <104796@nixpkgs.nixlore.dev>
+References: <104796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104796/commits/348ffdf76df2628cdea0deb71bc97f2ed0797066
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for this change
-closes  #104783
-
-I converted it over to an overlay, in case we ever want to also implement an overrides.nix, which would be necessary for doing an auto-update script
-```
-$ nix-instantiate --eval -E "with import ./. {}; lib.attrNames vscode-extensions.ms-vscode"
-[ "Go" "cpptools" "recurseForDerivations" ]
-$ nix-instantiate --eval -E "with import ./. { config = { allowAliases = false; }; }; lib.attrNames vscode-extensions.ms-vscode"
-[ "cpptools" "recurseForDerivations" ]
-```
-cc @buckley310 @priegger
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104796
-base-commit: 7cc52df39e93d427960646a1797362048fa46011
+ pkgs/misc/vscode-extensions/default.nix | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 0228ee9a1e98..bc00f82f19b7 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -10,7 +10,7 @@ let
+   # So an extension's attribute name should be of the form:
+   # "${mktplcRef.publisher}.${mktplcRef.name}".
+   #
+-  self = stdenv.lib.mapAttrs (_n: stdenv.lib.recurseIntoAttrs)
++  baseExtensions = self: stdenv.lib.mapAttrs (_n: stdenv.lib.recurseIntoAttrs)
+     {
+ 
+       alanz.vscode-hie-server = buildVscodeMarketplaceExtension {
+@@ -245,11 +245,19 @@ let
+       llvm-org.lldb-vscode = llvmPackages_8.lldb;
+ 
+       WakaTime.vscode-wakatime = callPackage ./wakatime {};
+-    } // lib.optionalAttrs (config.allowAliases or true) (
+-    with self; {
++    };
++
++    aliases = self: super: {
+       # aliases
+-      ms-vscode.Go = golang.Go;
+-    }
+-  );
++      ms-vscode = lib.recursiveUpdate super.ms-vscode { inherit (super.golang) Go; };
++    };
++
++    # TODO: add overrides overlay, so that we can have a generated.nix
++    # then apply extension specific modifcations to packages.
++
++    # overlays will be applied left to right, overrides should come after aliases.
++    overlays = lib.optionals (config.allowAliases or true) [ aliases ];
++
++    toFix = lib.foldl' (lib.flip lib.extends) baseExtensions overlays;
+ in
+-self
++  lib.fix toFix
