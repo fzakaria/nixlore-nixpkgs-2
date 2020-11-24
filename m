@@ -1,37 +1,35 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/36] kgamma5: broken with Qt < 5.15
-Date: Tue, 24 Nov 2020 22:05:06 +0000
-Message-ID: <104810.patch.d50556eed4fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/36] kwrited: broken with Qt < 5.15
+Date: Tue, 24 Nov 2020 22:05:07 +0000
+Message-ID: <104810.patch.f2ce8a596f3f@nixpkgs.nixlore.dev>
 In-Reply-To: <104810@nixpkgs.nixlore.dev>
 References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/d50556eed4fe353f8cfd250f9befebb0ed8087ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/f2ce8a596f3f935f5c30b2a8131c9ad2692d1427
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/kgamma5.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/desktops/plasma-5/kwrited.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/plasma-5/kgamma5.nix b/pkgs/desktops/plasma-5/kgamma5.nix
-index ccbf3820b908..e7cc42e77cd5 100644
---- a/pkgs/desktops/plasma-5/kgamma5.nix
-+++ b/pkgs/desktops/plasma-5/kgamma5.nix
-@@ -1,11 +1,12 @@
+diff --git a/pkgs/desktops/plasma-5/kwrited.nix b/pkgs/desktops/plasma-5/kwrited.nix
+index f6f6187e9462..e6ee4829bcbf 100644
+--- a/pkgs/desktops/plasma-5/kwrited.nix
++++ b/pkgs/desktops/plasma-5/kwrited.nix
+@@ -1,5 +1,5 @@
  {
 -  mkDerivation,
 +  mkDerivation, lib,
-   extra-cmake-modules, kdoctools,
--  kconfig, kconfigwidgets, ki18n, qtx11extras, libXxf86vm
-+  kconfig, kconfigwidgets, ki18n, qtbase, qtx11extras, libXxf86vm
+   extra-cmake-modules,
+   kcoreaddons, kdbusaddons, ki18n, knotifications, kpty, qtbase,
  }:
- 
- mkDerivation {
-   name = "kgamma5";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [ kconfig kconfigwidgets ki18n qtx11extras libXxf86vm ];
-+  meta.broken = lib.versionOlder qtbase.version "5.15";
+@@ -8,4 +8,5 @@ mkDerivation {
+   name = "kwrited";
+   nativeBuildInputs = [ extra-cmake-modules ];
+   buildInputs = [ kcoreaddons kdbusaddons ki18n knotifications kpty qtbase ];
++  meta.broken = lib.versionOlder qtbase.version "5.15.0";
  }
