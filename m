@@ -1,43 +1,21 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/babeld: drop forwarding sysctls
-Date: Tue, 24 Nov 2020 22:11:01 +0000
-Message-ID: <104812.patch.ceb26b53d817@nixpkgs.nixlore.dev>
-In-Reply-To: <104812@nixpkgs.nixlore.dev>
-References: <104812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] Plasma 5.20
+Date: Tue, 24 Nov 2020 22:11:04 +0000
+Message-ID: <104810.c733262249@nixpkgs.nixlore.dev>
+In-Reply-To: <104810@nixpkgs.nixlore.dev>
+References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104812/commits/ceb26b53d817cd60218dc95e00192c20ff0bea54
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810#issuecomment-733262249
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are now set as part of the babeld module.
----
- nixos/tests/babeld.nix | 6 ------
- 1 file changed, 6 deletions(-)
+Not building yet:
+```
+cycle detected in the references of '/nix/store/2hd7a5hlazsh3p166s6qra9ls3x72y2b-kglobalaccel-5.76.0' from '/nix/store/p2cxq2vjbjmjz2vmgz9r5lz63vgkjjwa-kglobalaccel-5.76.0-bin'
+error: build of '/nix/store/z492yvhrmbdz677iflvwqg6bz4gi4d5c-kglobalaccel-5.76.0.drv' on 'ssh://thrall@192.168.1.2' failed: cycle detected in the references of '/nix/store/2hd7a5hlazsh3p166s6qra9ls3x72y2b-kglobalaccel-5.76.0' from '/nix/store/p2cxq2vjbjmjz2vmgz9r5lz63vgkjjwa-kglobalaccel-5.76.0-bin'
+```
 
-diff --git a/nixos/tests/babeld.nix b/nixos/tests/babeld.nix
-index 5817ea4ce142..d4df6f86d089 100644
---- a/nixos/tests/babeld.nix
-+++ b/nixos/tests/babeld.nix
-@@ -25,9 +25,6 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : {
-       {
-         virtualisation.vlans = [ 10 20 ];
- 
--        boot.kernel.sysctl."net.ipv4.conf.all.forwarding" = 1;
--        boot.kernel.sysctl."net.ipv6.conf.all.forwarding" = 1;
--
-         networking = {
-           useDHCP = false;
-           firewall.enable = false;
-@@ -74,9 +71,6 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : {
-       {
-         virtualisation.vlans = [ 20 30 ];
- 
--        boot.kernel.sysctl."net.ipv4.conf.all.forwarding" = 1;
--        boot.kernel.sysctl."net.ipv6.conf.all.forwarding" = 1;
--
-         networking = {
-           useDHCP = false;
-           firewall.enable = false;
+Note: kde-frameworks update is required for plasma 5.20. Can split the two commits into separate PRs if the plasma update ends up holding things up, but at the moment its the other way round.
