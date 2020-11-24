@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: Use lib.unique for uniqueness checks
-Date: Tue, 24 Nov 2020 15:26:18 +0000
-Message-ID: <104773.merged.1606231578@nixpkgs.nixlore.dev>
-In-Reply-To: <104773@nixpkgs.nixlore.dev>
-References: <104773@nixpkgs.nixlore.dev>
+Subject: Re: `perf top` segfaults on start in perf_event__synthesize_bpf_events
+Date: Tue, 24 Nov 2020 15:27:38 +0000
+Message-ID: <104559.c733047932@nixpkgs.nixlore.dev>
+In-Reply-To: <104559@nixpkgs.nixlore.dev>
+References: <104559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104773
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104559#issuecomment-733047932
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4160889b5f8d5a57dafde7109517ab7f5258befc.
+FWIW, `perf top` works fine on newest unstable with the normal kernel `linuxPackages_latest` (kernel 5.9.9).
