@@ -1,39 +1,29 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/36] kscreenlocker: broken with Qt < 5.15
-Date: Tue, 24 Nov 2020 22:05:19 +0000
-Message-ID: <104810.patch.e5dc46b8d401@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/36] bluedevil: fix evaluation
+Date: Tue, 24 Nov 2020 22:05:20 +0000
+Message-ID: <104810.patch.6d54c6803109@nixpkgs.nixlore.dev>
 In-Reply-To: <104810@nixpkgs.nixlore.dev>
 References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/e5dc46b8d4015fc3718288710eb04df9c28ca6f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/6d54c68031091ae3c6906514efa5052bcd3737e6
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/kscreenlocker.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/desktops/plasma-5/bluedevil.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/plasma-5/kscreenlocker.nix b/pkgs/desktops/plasma-5/kscreenlocker.nix
-index e748121132c1..ace14b385e6b 100644
---- a/pkgs/desktops/plasma-5/kscreenlocker.nix
-+++ b/pkgs/desktops/plasma-5/kscreenlocker.nix
-@@ -1,13 +1,14 @@
+diff --git a/pkgs/desktops/plasma-5/bluedevil.nix b/pkgs/desktops/plasma-5/bluedevil.nix
+index e234398429d2..7500dda7e3f2 100644
+--- a/pkgs/desktops/plasma-5/bluedevil.nix
++++ b/pkgs/desktops/plasma-5/bluedevil.nix
+@@ -1,5 +1,5 @@
  {
--  mkDerivation,
-+  mkDerivation, lib,
-   extra-cmake-modules, kdoctools,
-   kcmutils, kcrash, kdeclarative, kdelibs4support, kglobalaccel, kidletime,
--  kwayland, libXcursor, pam, plasma-framework, qtdeclarative, qtx11extras,
-+  kwayland, libXcursor, pam, plasma-framework, qtbase, qtdeclarative, qtx11extras,
-   wayland,
- }:
- 
- mkDerivation {
-   name = "kscreenlocker";
-+  meta.broken = lib.versionOlder qtbase.version "5.15.0";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
-     kcmutils kcrash kdeclarative kdelibs4support kglobalaccel kidletime kwayland
+-  mkDerivation, extra-cmake-modules, shared-mime-info,
++  mkDerivation, lib, extra-cmake-modules, shared-mime-info,
+   qtbase, qtdeclarative, bluez-qt,
+   kcoreaddons, kdbusaddons, kded, ki18n, kiconthemes, kio, knotifications,
+   kwidgetsaddons, kwindowsystem, plasma-framework
