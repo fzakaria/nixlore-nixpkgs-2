@@ -1,38 +1,30 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/36] kactivitymanagerd: broken with Qt < 5.15
-Date: Tue, 24 Nov 2020 22:05:13 +0000
-Message-ID: <104810.patch.77ab030160a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/36] grantleetheme: broken with Qt < 5.13
+Date: Tue, 24 Nov 2020 22:05:14 +0000
+Message-ID: <104810.patch.0e2bf0317842@nixpkgs.nixlore.dev>
 In-Reply-To: <104810@nixpkgs.nixlore.dev>
 References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/77ab030160a87ebe96f7a4a7f8e8df16c5ea2d94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/0e2bf031784211430d1409d5cd6487d040a0c9a9
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/kactivitymanagerd.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/kde/grantleetheme/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/desktops/plasma-5/kactivitymanagerd.nix b/pkgs/desktops/plasma-5/kactivitymanagerd.nix
-index d2870c27e659..5c856b9d39c2 100644
---- a/pkgs/desktops/plasma-5/kactivitymanagerd.nix
-+++ b/pkgs/desktops/plasma-5/kactivitymanagerd.nix
-@@ -1,12 +1,13 @@
- {
--  mkDerivation,
-+  mkDerivation, lib,
-   extra-cmake-modules,
-   boost, kconfig, kcoreaddons, kdbusaddons, ki18n, kio, kglobalaccel,
--  kwindowsystem, kxmlgui, kcrash
-+  kwindowsystem, kxmlgui, kcrash, qtbase
- }:
- 
- mkDerivation {
-   name = "kactivitymanagerd";
-+  meta.broken = lib.versionOlder qtbase.version "5.15.0";
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [
-     boost kconfig kcoreaddons kdbusaddons kglobalaccel ki18n kio kwindowsystem
+diff --git a/pkgs/applications/kde/grantleetheme/default.nix b/pkgs/applications/kde/grantleetheme/default.nix
+index 6204919a3285..92a0f1cde495 100644
+--- a/pkgs/applications/kde/grantleetheme/default.nix
++++ b/pkgs/applications/kde/grantleetheme/default.nix
+@@ -9,6 +9,7 @@ mkDerivation {
+   meta = {
+     license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
+     maintainers = kdepimTeam;
++    broken = lib.versionOlder qtbase.version "5.13.0";
+   };
+   output = [ "out" "dev" ];
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
