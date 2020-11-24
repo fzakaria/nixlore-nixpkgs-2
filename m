@@ -1,31 +1,41 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/90] python39Packages: recurseintoAttrs for package set
-Date: Tue, 24 Nov 2020 16:20:50 +0000
-Message-ID: <104781.patch.976062ebd672@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/90] python39Packages.tensorflow_1-bin: fix disable logic
+Date: Tue, 24 Nov 2020 16:20:51 +0000
+Message-ID: <104781.patch.a7871cb54ce0@nixpkgs.nixlore.dev>
 In-Reply-To: <104781@nixpkgs.nixlore.dev>
 References: <104781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/976062ebd6728d63509e007245de97325dd5b19c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104781/commits/a7871cb54ce021e415d71508b2996de6b293f683
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/tensorflow/1/bin.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f7a035589206..78b48577d154 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10450,7 +10450,7 @@ in
-   python36Packages = python36.pkgs;
-   python37Packages = recurseIntoAttrs python37.pkgs;
-   python38Packages = recurseIntoAttrs python38.pkgs;
--  python39Packages = python39.pkgs;
-+  python39Packages = recurseIntoAttrs python39.pkgs;
-   python310Packages = python310.pkgs;
-   pypyPackages = pypy.pkgs;
-   pypy2Packages = pypy2.pkgs;
+diff --git a/pkgs/development/python-modules/tensorflow/1/bin.nix b/pkgs/development/python-modules/tensorflow/1/bin.nix
+index 9bd2bc78437a..5c93e957f7c1 100644
+--- a/pkgs/development/python-modules/tensorflow/1/bin.nix
++++ b/pkgs/development/python-modules/tensorflow/1/bin.nix
+@@ -2,7 +2,7 @@
+ , lib
+ , fetchurl
+ , buildPythonPackage
+-, isPy3k, pythonOlder, isPy38
++, isPy3k, pythonOlder, pythonAtLeast
+ , astor
+ , gast
+ , google-pasta
+@@ -50,8 +50,7 @@ in buildPythonPackage {
+   inherit pname;
+   inherit (packages) version;
+   format = "wheel";
+-
+-  disabled = isPy38;
++  disabled = pythonAtLeast "3.8";
+ 
+   src = let
+     pyVerNoDot = lib.strings.stringAsChars (x: if x == "." then "" else x) python.pythonVersion;
