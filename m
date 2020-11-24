@@ -1,19 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] atlassian-cli: 9.3.0 -> 9.4.0
-Date: Tue, 24 Nov 2020 20:21:22 +0000
-Message-ID: <101277.c733212440@nixpkgs.nixlore.dev>
+Date: Tue, 24 Nov 2020 20:21:47 +0000
+Message-ID: <101277.merged.1606249307@nixpkgs.nixlore.dev>
 In-Reply-To: <101277@nixpkgs.nixlore.dev>
 References: <101277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101277#issuecomment-733212440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101277
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 101277` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- atlassian-cli
+Merged into master as 95208ca3505c21adb01a2e8c267e6470fefc7df4.
