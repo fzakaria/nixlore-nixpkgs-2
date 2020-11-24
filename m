@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyqtgraph: convert to pyqt5
-Date: Tue, 24 Nov 2020 06:12:20 +0000
-Message-ID: <104728.r537103701@nixpkgs.nixlore.dev>
-In-Reply-To: <104728@nixpkgs.nixlore.dev>
-References: <104728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scrapy: 2.4.0 -> 2.4.1
+Date: Tue, 24 Nov 2020 06:17:27 +0000
+Message-ID: <104737.r537105659@nixpkgs.nixlore.dev>
+In-Reply-To: <104737@nixpkgs.nixlore.dev>
+References: <104737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104728#pullrequestreview-537103701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104737#pullrequestreview-537105659
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,15 @@ Approved.
 
 LGTM
 
-```
-https://github.com/NixOS/nixpkgs/pull/104728
-1 package failed to build:
-tribler
+Result of nixpkgs-review pr 104737 [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
 
-12 packages built:
-cq-editor inkcut python27Packages.binwalk-full python27Packages.pyqtgraph python37Packages.binwalk-full python37Packages.enamlx python37Packages.pyqtgraph python37Packages.stytra python38Packages.binwalk-full python38Packages.enamlx python38Packages.pyqtgraph python38Packages.stytra
-```
+- python37Packages.scrapy
+- python37Packages.scrapy-deltafetch
+- python37Packages.scrapy-fake-useragent
+- python37Packages.scrapy-splash
+- python38Packages.scrapy
+- python38Packages.scrapy-deltafetch
+- python38Packages.scrapy-fake-useragent
+- python38Packages.scrapy-splash
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
