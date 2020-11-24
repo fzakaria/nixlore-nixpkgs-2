@@ -1,17 +1,48 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: Use lib.unique for uniqueness checks
-Date: Tue, 24 Nov 2020 14:50:44 +0000
-Message-ID: <104773.r537568383@nixpkgs.nixlore.dev>
-In-Reply-To: <104773@nixpkgs.nixlore.dev>
-References: <104773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sssd: fix build on glibc-2.32
+Date: Tue, 24 Nov 2020 14:55:27 +0000
+Message-ID: <104774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104773#pullrequestreview-537568383
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104774
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+For https://hydra.nixos.org/build/128488320 which errored with:
 
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+    src/responder/nss/nss_cmd.c:733:16: error: 'nss_setnetgrent' redeclared as different kind of symbol
+      733 | static errno_t nss_setnetgrent(struct cli_ctx *cli_ctx,
+          |                ^~~~~~~~~~~~~~~
+    In file included from ./src/sss_client/sss_cli.h:28,
+                     from ./src/db/sysdb.h:27,
+                     from src/responder/nss/nss_cmd.c:26:
+    /nix/store/a2n8nrsf215x01a7fv8l94crdjwf69pa-glibc-2.32-dev/include/nss.h:184:25: note: previous declaration of 'nss_setnetgrent' was here
+      184 | typedef enum nss_status nss_setnetgrent (const char *, struct __netgrent *);
+          |                         ^~~~~~~~~~~~~~~
+    make[2]: *** [Makefile:17818: src/responder/nss/nss_cmd.o] Error 1
+    make[2]: Leaving directory '/build/sssd-1.16.4'
+    make[1]: *** [Makefile:33824: all-recursive] Error 1
+    make[1]: Leaving directory '/build/sssd-1.16.4'
+    make: *** [Makefile:10123: all] Error 2
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104774
+base-commit: 79086e5d55e037b994c839c2894a3667ae72547b
