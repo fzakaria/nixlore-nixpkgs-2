@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Init cog at 0.6.0
-Date: Mon, 23 Nov 2020 23:38:18 +0000
-Message-ID: <96140.rc529066461@nixpkgs.nixlore.dev>
-In-Reply-To: <96140.patch.914de3a3ca9d@nixpkgs.nixlore.dev>
-References: <96140@nixpkgs.nixlore.dev> <96140.patch.914de3a3ca9d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lbry: init at 0.48.2
+Date: Tue, 24 Nov 2020 22:52:55 +0000
+Message-ID: <96368.rc529967970@nixpkgs.nixlore.dev>
+In-Reply-To: <96368.patch.189e9f18ce12@nixpkgs.nixlore.dev>
+References: <96368@nixpkgs.nixlore.dev> <96368.patch.189e9f18ce12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96140#discussion_r529066461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96368#discussion_r529967970
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/cog/default.nix b/pkgs/development/web/cog/default.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3557,6 +3557,16 @@
 > [...]
-> +    wrapProgram $out/bin/cog \
-> +      --prefix LD_LIBRARY_PATH : ${libwpe-fdo}/lib
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A small single “window” launcher for the WebKit WPE port";
-> +    license = licenses.mit;
-> +    maintainers = [ maintainers.matthewbauer ];
+>    };
+> +  islandusurper = {
+> +    email = "ashagua@gmail.com";
+> +    name = "Lyle Mantooth";
+> +    github = "IslandUsurper";
+> +    githubId = 17701;
+> +    keys = [{
+> +      longkeyid = "rsa3072/0x6DB52EAE123A5789";
 
-```suggestion
-    maintainers = with maintainers; [ matthewbauer ];
-```
+Please put this in an extra commit.
