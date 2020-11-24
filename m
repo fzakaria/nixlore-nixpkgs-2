@@ -1,35 +1,31 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/36] ksshaskpass: broken with Qt < 5.15
-Date: Tue, 24 Nov 2020 22:05:11 +0000
-Message-ID: <104810.patch.b3c5dfd93406@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/36] libkscreen: broken with Qt < 5.15
+Date: Tue, 24 Nov 2020 22:05:12 +0000
+Message-ID: <104810.patch.8ef31809a950@nixpkgs.nixlore.dev>
 In-Reply-To: <104810@nixpkgs.nixlore.dev>
 References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/b3c5dfd934066a6046ae5f744bd9496a2e92cfad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/8ef31809a9501922bfc1b31ab20ff318e8e09c96
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/ksshaskpass.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/desktops/plasma-5/libkscreen/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/plasma-5/ksshaskpass.nix b/pkgs/desktops/plasma-5/ksshaskpass.nix
-index 39e260f6c708..c4dabd71343e 100644
---- a/pkgs/desktops/plasma-5/ksshaskpass.nix
-+++ b/pkgs/desktops/plasma-5/ksshaskpass.nix
-@@ -1,5 +1,5 @@
- {
--  mkDerivation,
-+  mkDerivation, lib,
-   extra-cmake-modules, kdoctools,
-   kcoreaddons, ki18n, kwallet, kwidgetsaddons, qtbase,
- }:
-@@ -8,4 +8,5 @@ mkDerivation {
-   name = "ksshaskpass";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [ kcoreaddons ki18n kwallet kwidgetsaddons qtbase ];
-+  meta.broken = lib.versionOlder qtbase.version "5.15.0";
- }
+diff --git a/pkgs/desktops/plasma-5/libkscreen/default.nix b/pkgs/desktops/plasma-5/libkscreen/default.nix
+index db952944ecaa..08a9e6f4f24b 100644
+--- a/pkgs/desktops/plasma-5/libkscreen/default.nix
++++ b/pkgs/desktops/plasma-5/libkscreen/default.nix
+@@ -7,7 +7,7 @@
+ mkDerivation {
+   name = "libkscreen";
+   meta = {
+-    broken = builtins.compareVersions qtbase.version "5.12.0" < 0;
++    broken = lib.versionOlder qtbase.version "5.15.0";
+   };
+   nativeBuildInputs = [ extra-cmake-modules ];
+   buildInputs = [ kwayland libXrandr qtx11extras ];
