@@ -1,39 +1,59 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [20.09] webkitgtk: 2.28.4 -> 2.30.3
-Date: Tue, 24 Nov 2020 23:35:37 +0000
-Message-ID: <104820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] webkitgtk: 2.29.91 -> 2.30.0
+Date: Tue, 24 Nov 2020 23:35:38 +0000
+Message-ID: <104820.patch.5bd372246c69@nixpkgs.nixlore.dev>
+In-Reply-To: <104820@nixpkgs.nixlore.dev>
+References: <104820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104820/commits/5bd372246c696daf7cd162dfbdb471b781a542b5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://webkitgtk.org/security/WSA-2020-0008.html
-
-It's unclear what patches have to be backported and even Debian backported 2.30.3 to buster-security. I think we should do the same.
-
-I successfully tested this against epiphany.
-
-I'm not sure if all of this should be backported, but it seemed like the least error-prone approach to doing this.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://webkitgtk.org/2020/08/14/webkitgtk2.29.90-released.html
+https://webkitgtk.org/2020/08/14/webkitgtk2.29.91-released.html
+https://webkitgtk.org/2020/07/29/webkitgtk2.29.4-released.html
+https://webkitgtk.org/2020/09/11/webkitgtk2.30.0-released.html
+(cherry picked from commit c1307a041a20a93ce7eea0025dd253dc6ed12b39)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104820
-base-commit: d31c86b12431257c1fa4fbc6e997bd557240b4c8
+ pkgs/development/libraries/webkitgtk/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index d60e56763a17..ff5e24624dca 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -49,6 +49,7 @@
+ , woff2
+ , bubblewrap
+ , libseccomp
++, systemd
+ , xdg-dbus-proxy
+ , substituteAll
+ , glib
+@@ -62,13 +63,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "webkitgtk";
+-  version = "2.28.4";
++  version = "2.30.0";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
+-    sha256 = "0r4lkk21pny2g4mmsw0ds14m5hhjys1l47gvy59dfgihr7l546c2";
++    sha256 = "04axfmzsb9gnyqaz5v7ljapiycxnzwpiya1l9rhp4c1qsbrdpwya";
+   };
+ 
+   patches = optionals stdenv.isLinux [
+@@ -140,6 +141,7 @@ stdenv.mkDerivation rec {
+   ] ++ optionals stdenv.isLinux [
+     bubblewrap
+     libseccomp
++    systemd
+     wayland
+     xdg-dbus-proxy
+   ] ++ optional enableGeoLocation geoclue2
