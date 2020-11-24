@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dav1d: 0.7.1 -> 0.8.0
-Date: Tue, 24 Nov 2020 19:38:56 +0000
-Message-ID: <104791.c733191249@nixpkgs.nixlore.dev>
-In-Reply-To: <104791@nixpkgs.nixlore.dev>
-References: <104791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utillinux: rename to util-linux
+Date: Tue, 24 Nov 2020 19:42:39 +0000
+Message-ID: <104776.r537847530@nixpkgs.nixlore.dev>
+In-Reply-To: <104776@nixpkgs.nixlore.dev>
+References: <104776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104791#issuecomment-733191249
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104776#pullrequestreview-537847530
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please target staging with this mass rebuild?
+Approved.
+
+looks like rebuilds are from changing comments inside of code blocks
+
+```
+https://github.com/NixOS/nixpkgs/pull/104776
+2 packages blacklisted:
+tests.nixos-functions.nixos-test tests.nixos-functions.nixosTest-test
+
+4 packages built:
+lxcfs unixtools.util-linux util-linux util-linuxMinimal
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
