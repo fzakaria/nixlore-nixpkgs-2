@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mirage: 0.5.2 -> 0.6.4
-Date: Tue, 24 Nov 2020 00:21:00 +0000
-Message-ID: <99121.c732502503@nixpkgs.nixlore.dev>
-In-Reply-To: <99121@nixpkgs.nixlore.dev>
-References: <99121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mplayer: allow enabling v4l2 driver for e.g webcams
+Date: Tue, 24 Nov 2020 07:24:35 +0000
+Message-ID: <99210.merged.1606202675@nixpkgs.nixlore.dev>
+In-Reply-To: <99210@nixpkgs.nixlore.dev>
+References: <99210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99121#issuecomment-732502503
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99210
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vojta001 Can you update your PR with the cache fixes?
+Merged into master as 4b610d814e09857c974ac2f65374a5baba0902ff.
