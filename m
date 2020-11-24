@@ -1,33 +1,39 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.lists.unique: Switch from recursive function to using a fold
-Date: Tue, 24 Nov 2020 05:24:57 +0000
-Message-ID: <104744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.lists.unique: Switch from recursive function to using a fold
+Date: Tue, 24 Nov 2020 05:24:58 +0000
+Message-ID: <104744.patch.85605c8a296b@nixpkgs.nixlore.dev>
+In-Reply-To: <104744@nixpkgs.nixlore.dev>
+References: <104744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104744/commits/85605c8a296bd54e9c12e1bd1c33bf1e100d40b7
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This improves performance by ~30-40% for smaller test cases and makes larger cases where my laptop would OOM pass in seconds.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This improves performance by ~30-40% for smaller test cases and makes
+larger cases where my laptop would OOM pass in seconds.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104744
-base-commit: 4f165c6d7d4dcd216c95dc02a875d2ab09f65821
+ lib/lists.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/lib/lists.nix b/lib/lists.nix
+index 6c97e0686aa8..06cee2eb112a 100644
+--- a/lib/lists.nix
++++ b/lib/lists.nix
+@@ -640,13 +640,7 @@ rec {
+        unique [ 3 2 3 4 ]
+        => [ 3 2 4 ]
+    */
+-  unique = list:
+-    if list == [] then
+-      []
+-    else
+-      let
+-        x = head list;
+-      in [x] ++ unique (remove x list);
++ unique = foldl' (acc: e: if elem e acc then acc else acc ++ [ e ]) [];
+ 
+   /* Intersects list 'e' and another list. O(nm) complexity.
+ 
