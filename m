@@ -1,29 +1,17 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "herrwiese" <herrwiese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python2Packages.cryptography: mark insecure, CVE-2020-25659
-Date: Tue, 24 Nov 2020 00:31:59 +0000
-Message-ID: <104726.patch.d04986b3ac9e@nixpkgs.nixlore.dev>
-In-Reply-To: <104726@nixpkgs.nixlore.dev>
-References: <104726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] linux-hardened: 5.8.x -> 5.9.x
+Date: Tue, 24 Nov 2020 00:32:18 +0000
+Message-ID: <104720.c732506168@nixpkgs.nixlore.dev>
+In-Reply-To: <104720@nixpkgs.nixlore.dev>
+References: <104720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104726/commits/d04986b3ac9ec8e0a5271685347244985040819a
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104720#issuecomment-732506168
+X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cryptography/2.9.nix | 1 +
- 1 file changed, 1 insertion(+)
+@GrahamcOfBorg build linuxPackages_latest_hardened.kernel
 
-diff --git a/pkgs/development/python-modules/cryptography/2.9.nix b/pkgs/development/python-modules/cryptography/2.9.nix
-index 6a6187e5693d..3bbb67c52405 100644
---- a/pkgs/development/python-modules/cryptography/2.9.nix
-+++ b/pkgs/development/python-modules/cryptography/2.9.nix
-@@ -70,5 +70,6 @@ buildPythonPackage rec {
-       + replaceStrings [ "." ] [ "-" ] version;
-     license = with licenses; [ asl20 bsd3 psfl ];
-     maintainers = with maintainers; [ primeos ];
-+    knownVulnerabilities = [ "CVE-2020-25659" "https://github.com/advisories/GHSA-hggm-jpg3-v476" ];
-   };
- }
+Like this?
