@@ -1,40 +1,40 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/36] xdg-desktop-portal-kde: broken with Qt < 5.15
-Date: Tue, 24 Nov 2020 22:05:25 +0000
-Message-ID: <104810.patch.716218a2b7ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/36] discover: broken with Qt < 5.15
+Date: Tue, 24 Nov 2020 22:05:26 +0000
+Message-ID: <104810.patch.473fb9246a9b@nixpkgs.nixlore.dev>
 In-Reply-To: <104810@nixpkgs.nixlore.dev>
 References: <104810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/716218a2b7ac49634f00f5958c691052db7826b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104810/commits/473fb9246a9b1982a67b8feadacf2f57496bfa9b
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/desktops/plasma-5/discover.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix b/pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix
-index 0c060f19ac99..2b0450928f5a 100644
---- a/pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix
-+++ b/pkgs/desktops/plasma-5/xdg-desktop-portal-kde.nix
-@@ -1,13 +1,15 @@
+diff --git a/pkgs/desktops/plasma-5/discover.nix b/pkgs/desktops/plasma-5/discover.nix
+index ccfeaa4f63e3..37632ab2f76d 100644
+--- a/pkgs/desktops/plasma-5/discover.nix
++++ b/pkgs/desktops/plasma-5/discover.nix
+@@ -1,14 +1,15 @@
  {
 -  mkDerivation,
 +  mkDerivation, lib,
    extra-cmake-modules, gettext, kdoctools, python,
-   cups, epoxy, mesa, pcre, pipewire, wayland, wayland-protocols,
-   kcoreaddons, knotifications, kwayland, kwidgetsaddons, kwindowsystem,
--  kirigami2, kdeclarative, plasma-framework, plasma-wayland-protocols, kio
-+  kirigami2, kdeclarative, plasma-framework, plasma-wayland-protocols, kio,
-+  qtbase
+   appstream-qt, discount, flatpak, fwupd, ostree, packagekit-qt, pcre, util-linux,
+-  qtquickcontrols2,
++  qtbase, qtquickcontrols2,
+   karchive, kconfig, kcrash, kdbusaddons, kdeclarative, kio, kirigami2, kitemmodels,
+   knewstuff, kwindowsystem, kxmlgui, plasma-framework
  }:
  
  mkDerivation {
-   name = "xdg-desktop-portal-kde";
+   name = "discover";
 +  meta.broken = lib.versionOlder qtbase.version "5.15.0";
    nativeBuildInputs = [ extra-cmake-modules gettext kdoctools python ];
    buildInputs = [
-     cups epoxy mesa pcre pipewire wayland wayland-protocols
+     # discount is needed for libmarkdown
