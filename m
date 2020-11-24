@@ -1,31 +1,33 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] haskellPackages.*: unbreak glirc/matterhorn/QuickCheck/etc
-Date: Tue, 24 Nov 2020 14:20:33 +0000
-Message-ID: <104770.rc529580398@nixpkgs.nixlore.dev>
-In-Reply-To: <104770.patch.a3ccd726ecf0@nixpkgs.nixlore.dev>
-References: <104770@nixpkgs.nixlore.dev> <104770.patch.a3ccd726ecf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers.postgresql: 1.6.0 -> 1.7.1
+Date: Tue, 24 Nov 2020 14:22:53 +0000
+Message-ID: <104771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104770#discussion_r529580398
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104771
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -826,6 +832,17 @@ self: super: {
-> [...]
-> +    buildTools = [
-> +      (super.callHackageDirect
-> +        {
-> +          pkg = "happy";
-> +          ver = "1.19.12";
-> +          sha256 = "0n1ri85hf1h9q5pwvfnddc79ahr9bk7hz8kirzrlyb81qzc3lpc9";
-> +        }
-> +        { })
+###### Motivation for this change
 
-What is the problem with `happy`?  Does `config-value` need an older or a newer version?
+Package update!
 
-In general, things using IFD won't work in nixpkgs because of hydra, so you won't be able to use `callHackageDirect` for this.
+###### Things done
 
-The `extra-packages` section in `configuration-hackage2nix.yaml` lets you define new packages that our Haskell stuff will generate and provide if you need some other version of `happy`.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104771
+base-commit: 4db239272c36f394416253d6223c70f5391666f2
