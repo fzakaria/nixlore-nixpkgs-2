@@ -1,42 +1,33 @@
-From: "Thibault Polge" <thibault@thb.lt>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eduke32: fix version number, use string interpolation for src.url
-Date: Wed, 25 Nov 2020 21:09:41 +0000
-Message-ID: <104936.patch.cf1efe2c7e49@nixpkgs.nixlore.dev>
-In-Reply-To: <104936@nixpkgs.nixlore.dev>
-References: <104936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terragrunt: 0.26.5 -> 0.26.7
+Date: Wed, 25 Nov 2020 21:17:15 +0000
+Message-ID: <104937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104936/commits/cf1efe2c7e49177a9faaccbcd5ad0e6d8139d711
-X-GitHub-Login: thblt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104937
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes mistakes I've introduced in 7798a4e19cc843874e6329e0a980de7515945923.
----
- pkgs/games/eduke32/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/games/eduke32/default.nix b/pkgs/games/eduke32/default.nix
-index 51d0c713753b..df0950eb9376 100644
---- a/pkgs/games/eduke32/default.nix
-+++ b/pkgs/games/eduke32/default.nix
-@@ -4,7 +4,7 @@
- 
- let
-   version = "20200907";
--  rev = "9527";
-+  rev = "9257";
-   revExtra = "93f62bbad";
- 
-   desktopItem = makeDesktopItem {
-@@ -23,8 +23,7 @@ in stdenv.mkDerivation {
-   inherit version;
- 
-   src = fetchurl {
--    url = "http://dukeworld.duke4.net/eduke32/synthesis/latest/eduke32_src_20200907-9257-93f62bbad.tar.xz"; # Good
--    # url = "http://dukeworld.duke4.net/eduke32/synthesis/latest/eduke32_src_${version}-${rev}-${revExtra}.tar.xz";
-+    url = "http://dukeworld.duke4.net/eduke32/synthesis/latest/eduke32_src_${version}-${rev}-${revExtra}.tar.xz";
-     sha256 = "972630059be61ef9564a241b84ef2ee4f69fc85c19ee36ce46052ff2f1ce3bf9";
-   };
- 
+Bump terragrunt to `0.26.7`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS (x86_64)
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104937
+base-commit: 0b940b9977111ed18cd23d8cd4f14991b109636a
