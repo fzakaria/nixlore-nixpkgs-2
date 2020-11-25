@@ -1,23 +1,21 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 7.3.3 -> 7.3.4
-Date: Wed, 25 Nov 2020 18:03:58 +0000
-Message-ID: <104794.c733864820@nixpkgs.nixlore.dev>
-In-Reply-To: <104794@nixpkgs.nixlore.dev>
-References: <104794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyscard: Remove patch that is included in 1.9.9 and 2.0.0
+Date: Wed, 25 Nov 2020 18:08:09 +0000
+Message-ID: <104823.r538744864@nixpkgs.nixlore.dev>
+In-Reply-To: <104823@nixpkgs.nixlore.dev>
+References: <104823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104794#issuecomment-733864820
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104823#pullrequestreview-538744864
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I also get the `1fm...` hash:
+Approved.
 
-```
-vin@scadrial ~> nix-prefetch-url https://dl.grafana.com/oss/release/grafana-7.3.4.linux-amd64.tar.gz
-path is '/nix/store/sg9dnqkz9xlkx99ciw8ax5m09sgwkv2h-grafana-7.3.4.linux-amd64.tar.gz'
-1fmfscfbdg2wdzf5fbad83pln4azy2y3fcghcanafkvqr2vv4hwk
-```
+LGTM
 
-That's pretty annoying, but I'm not sure what can be done...
+Result of nixpkgs-review pr 104823 [1](https://github.com/Mic92/nixpkgs-review)
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
