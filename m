@@ -1,76 +1,50 @@
 From: "Ivar" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] dejsonlz4: cleanup
-Date: Wed, 25 Nov 2020 03:08:29 +0000
-Message-ID: <104849.patch.cd3aa72427c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] gzrt: cleanup
+Date: Wed, 25 Nov 2020 03:08:30 +0000
+Message-ID: <104849.patch.3f6f3176a6ba@nixpkgs.nixlore.dev>
 In-Reply-To: <104849@nixpkgs.nixlore.dev>
 References: <104849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104849/commits/cd3aa72427c3ab0ef11f5cbb6f024c856e908bdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104849/commits/3f6f3176a6bade1ec19c136e3779aec569badc9e
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/dejsonlz4/default.nix | 48 ++++++++++----------
- 1 file changed, 25 insertions(+), 23 deletions(-)
+ pkgs/tools/compression/gzrt/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/compression/dejsonlz4/default.nix b/pkgs/tools/compression/dejsonlz4/default.nix
-index 7520fc824c01..560bf325c309 100644
---- a/pkgs/tools/compression/dejsonlz4/default.nix
-+++ b/pkgs/tools/compression/dejsonlz4/default.nix
-@@ -1,28 +1,30 @@
- { stdenv, fetchFromGitHub }:
-+
+diff --git a/pkgs/tools/compression/gzrt/default.nix b/pkgs/tools/compression/gzrt/default.nix
+index 4367f4b6d61f..5a31328a3fe0 100644
+--- a/pkgs/tools/compression/gzrt/default.nix
++++ b/pkgs/tools/compression/gzrt/default.nix
+@@ -1,10 +1,11 @@
+ { stdenv, fetchurl, zlib }:
+ 
  stdenv.mkDerivation rec {
--    pname = "dejsonlz4";
--    version = "1.1";
--    src = fetchFromGitHub {
--      owner = "avih";
--      repo = pname;
--      rev = "v${version}";
--      sha256 = "0ggs69qamaama5mid07mhp95m1x42wljdb953lrwfr7p8p6f8czh";
--    };
-+  pname = "dejsonlz4";
-+  version = "1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "avih";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0ggs69qamaama5mid07mhp95m1x42wljdb953lrwfr7p8p6f8czh";
-+  };
+-  name = "gzrt-0.8";
++  pname = "gzrt";
++  version = "0.8";
  
--    buildPhase = ''
--      gcc -Wall -o dejsonlz4 src/dejsonlz4.c src/lz4.c
--    '';
-+  buildPhase = ''
-+    gcc -Wall -o dejsonlz4 src/dejsonlz4.c src/lz4.c
-+  '';
+   src = fetchurl {
+-    url = "https://www.urbanophile.com/arenn/coding/gzrt/${name}.tar.gz";
++    url = "https://www.urbanophile.com/arenn/coding/gzrt/gzrt-${version}.tar.gz";
+     sha256 = "1vhzazj47xfpbfhzkwalz27cc0n5gazddmj3kynhk0yxv99xrdxh";
+   };
  
--    installPhase = ''
--      mkdir -p $out/bin/
--      cp dejsonlz4 $out/bin/
--    '';
-+  installPhase = ''
-+    mkdir -p $out/bin/
-+    cp dejsonlz4 $out/bin/
-+  '';
+@@ -15,10 +16,10 @@ stdenv.mkDerivation rec {
+     cp gzrecover $out/bin
+   '';
  
--    meta = with stdenv.lib; {
--      description = "Decompress Mozilla Firefox bookmarks backup files";
--      homepage = "https://github.com/avih/dejsonlz4";
--      license = licenses.bsd2;
--      maintainers = with maintainers; [ mt-caret ];
--      platforms = platforms.linux;
--    };
--  }
+-  meta = {
 +  meta = with stdenv.lib; {
-+    description = "Decompress Mozilla Firefox bookmarks backup files";
-+    homepage = "https://github.com/avih/dejsonlz4";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ mt-caret ];
-+    platforms = platforms.linux;
-+  };
-+}
+     homepage = "https://www.urbanophile.com/arenn/hacking/gzrt/";
+     description = "The gzip Recovery Toolkit";
+-    license = stdenv.lib.licenses.gpl2Plus;
+-    platforms = stdenv.lib.platforms.unix;
++    license = licenses.gpl2Plus;
++    platforms = platforms.unix;
+   };
+ }
