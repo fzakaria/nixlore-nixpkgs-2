@@ -1,23 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] consul: 1.8.5 -> 1.8.6
-Date: Wed, 25 Nov 2020 17:10:17 +0000
-Message-ID: <104516.r538703444@nixpkgs.nixlore.dev>
-In-Reply-To: <104516@nixpkgs.nixlore.dev>
-References: <104516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-x11: 455.38 -> 455.45.01
+Date: Wed, 25 Nov 2020 18:02:00 +0000
+Message-ID: <104244.r538740962@nixpkgs.nixlore.dev>
+In-Reply-To: <104244@nixpkgs.nixlore.dev>
+References: <104244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104516#pullrequestreview-538703444
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104244#pullrequestreview-538740962
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Result of nixpkgs-review pr 104516 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- consul
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: eadwu <eadwu@users.noreply.github.com>
