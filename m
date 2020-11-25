@@ -1,27 +1,27 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {fprintd,libfprint}-tod: init, plus libfprint-2-tod1-goodix: init at 0.0.6
-Date: Wed, 25 Nov 2020 19:18:53 +0000
-Message-ID: <104915.rc530594753@nixpkgs.nixlore.dev>
-In-Reply-To: <104915.rc530593702@nixpkgs.nixlore.dev>
-References: <104915@nixpkgs.nixlore.dev> <104915.rc530593702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.timeout-decorator: 0.4.1 -> 0.5.0
+Date: Wed, 25 Nov 2020 19:19:14 +0000
+Message-ID: <104922.r538787887@nixpkgs.nixlore.dev>
+In-Reply-To: <104922@nixpkgs.nixlore.dev>
+References: <104922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104915#discussion_r530594753
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104922#pullrequestreview-538787887
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libfprint-2-tod1-goodix/default.nix b/pkgs/development/libraries/libfprint-2-tod1-goodix/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    cp lib/udev/rules.d/60-libfprint-2-tod1-goodix.rules "$out/usr/lib/udev/rules.d/"
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Goodix driver module for libfprint-2-tod Touch OEM Driver";
-> +    homepage = "https://git.launchpad.net/~oem-solutions-engineers/libfprint-2-tod1-goodix/+git/libfprint-2-tod1-goodix/";
-> +    license = licenses.unfree;
-> +
+Approved.
 
-:+1: applied, thanks
+LGTM
+
+Result of nixpkgs-review pr 104922 [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+
+- python27Packages.timeout-decorator
+- python37Packages.timeout-decorator
+- python37Packages.transformers
+- python38Packages.timeout-decorator
+- python38Packages.transformers
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
