@@ -1,33 +1,55 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "Ivar" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] pkgs/tools/compression: cleanup of various packages
-Date: Wed, 25 Nov 2020 03:08:24 +0000
-Message-ID: <104849@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] rzip: cleanup
+Date: Wed, 25 Nov 2020 03:08:25 +0000
+Message-ID: <104849.patch.8a6f832890da@nixpkgs.nixlore.dev>
+In-Reply-To: <104849@nixpkgs.nixlore.dev>
+References: <104849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104849/commits/8a6f832890da4985d86a750093b14ea08520eadb
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-A ton of these packages are fairly outdated, with a lot of formatting issues. This fixes some of those.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104849
-base-commit: fa8faa1c31033e8c242ea8c78b4cd28c9b7e26a3
+ pkgs/tools/compression/rzip/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/compression/rzip/default.nix b/pkgs/tools/compression/rzip/default.nix
+index fe4ac14ad021..b202f1aa7981 100644
+--- a/pkgs/tools/compression/rzip/default.nix
++++ b/pkgs/tools/compression/rzip/default.nix
+@@ -1,11 +1,14 @@
+-{stdenv, fetchurl, fetchpatch, bzip2}:
++{ stdenv, fetchurl, fetchpatch, bzip2 }:
++
++stdenv.mkDerivation rec {
++  pname = "rzip";
++  version = "2.1";
+ 
+-stdenv.mkDerivation {
+-  name = "rzip-2.1";
+   src = fetchurl {
+-    url = "mirror://samba/rzip/rzip-2.1.tar.gz";
++    url = "mirror://samba/rzip/rzip-${version}.tar.gz";
+     sha256 = "4bb96f4d58ccf16749ed3f836957ce97dbcff3e3ee5fd50266229a48f89815b7";
+   };
++
+   buildInputs = [ bzip2 ];
+ 
+   patches = [
+@@ -16,10 +19,10 @@ stdenv.mkDerivation {
+     })
+   ];
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = "https://rzip.samba.org/";
+     description = "Compression program";
+-    license = stdenv.lib.licenses.gpl2Plus;
+-    platforms = stdenv.lib.platforms.unix;
++    license = licenses.gpl2Plus;
++    platforms = platforms.unix;
+   };
+ }
