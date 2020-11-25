@@ -1,57 +1,82 @@
 From: "Ivar" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] bsc: cleanup
-Date: Wed, 25 Nov 2020 03:08:27 +0000
-Message-ID: <104849.patch.6f029002df6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] bsdiff: cleanup
+Date: Wed, 25 Nov 2020 03:08:28 +0000
+Message-ID: <104849.patch.763d3e827aea@nixpkgs.nixlore.dev>
 In-Reply-To: <104849@nixpkgs.nixlore.dev>
 References: <104849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104849/commits/6f029002df6f5d593d3f1df62e716c2ac9f6833f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104849/commits/763d3e827aea7d48b96817ce787f289ceba1c333
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/bsc/default.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/tools/compression/bsdiff/default.nix     | 20 ++++++++-----------
+ .../compression/bsdiff/include-systypes.patch | 12 -----------
+ 2 files changed, 8 insertions(+), 24 deletions(-)
+ delete mode 100644 pkgs/tools/compression/bsdiff/include-systypes.patch
 
-diff --git a/pkgs/tools/compression/bsc/default.nix b/pkgs/tools/compression/bsc/default.nix
-index 384cbfc3839b..5f07f053099f 100644
---- a/pkgs/tools/compression/bsc/default.nix
-+++ b/pkgs/tools/compression/bsc/default.nix
-@@ -1,12 +1,14 @@
--{ stdenv, fetchurl, openmp ? null }:
-+{ stdenv, fetchFromGitHub, openmp ? null }:
+diff --git a/pkgs/tools/compression/bsdiff/default.nix b/pkgs/tools/compression/bsdiff/default.nix
+index a5b527d70b7f..e05d32d740c8 100644
+--- a/pkgs/tools/compression/bsdiff/default.nix
++++ b/pkgs/tools/compression/bsdiff/default.nix
+@@ -5,12 +5,11 @@ stdenv.mkDerivation rec {
+   version = "4.3";
  
- stdenv.mkDerivation rec {
-   pname = "bsc";
-   version = "3.1.0";
- 
--  src = fetchurl {
--    url = "https://github.com/IlyaGrebnov/libbsc/archive/${version}.tar.gz";
--    sha256 = "01yhizaf6qjv1plyrx0fcib264maa5qwvgfvvid9rzlzj9fxjib6";
-+  src = fetchFromGitHub {
-+    owner = "IlyaGrebnov";
-+    repo = "libbsc";
-+    rev = version;
-+    sha256 = "0c0jmirh9y23kyi1jnrm13sa3xsjn54jazfr84ag45pai279fciz";
+   src = fetchurl {
+-    url    = "https://www.daemonology.net/bsdiff/${pname}-${version}.tar.gz";
++    url = "https://www.daemonology.net/bsdiff/${pname}-${version}.tar.gz";
+     sha256 = "0j2zm3z271x5aw63mwhr3vymzn45p2vvrlrpm9cz2nywna41b0hq";
    };
  
-   enableParallelBuilding = true;
-@@ -14,13 +16,10 @@ stdenv.mkDerivation rec {
-   buildInputs = stdenv.lib.optional stdenv.isDarwin openmp;
+   buildInputs = [ bzip2 ];
+-  patches = [ ./include-systypes.patch ];
  
-   prePatch = ''
--    substituteInPlace makefile \
--        --replace 'g++' '$(CXX)'
-+    substituteInPlace makefile --replace 'g++' '$(CXX)'
+   buildPhase = ''
+     $CC -O3 -lbz2 bspatch.c -o bspatch
+@@ -20,18 +19,15 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     mkdir -p $out/bin
+     mkdir -p $out/share/man/man1
+-
+-    cp bsdiff    $out/bin
+-    cp bspatch   $out/bin
+-    cp bsdiff.1  $out/share/man/man1
+-    cp bspatch.1 $out/share/man/man1
++    cp {bsdiff,bspatch} $out/bin
++    cp {bsdiff.1,bspatch.1} $out/share/man/man1
    '';
  
--  preInstall = ''
--    makeFlagsArray+=("PREFIX=$out")
--  '';
-+  makeFlags = [ "PREFIX=$(out)" ];
- 
-   meta = with stdenv.lib; {
-     description = "High performance block-sorting data compression library";
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "An efficient binary diff/patch tool";
+-    homepage    = "http://www.daemonology.net/bsdiff";
+-    license     = stdenv.lib.licenses.bsd2;
+-    platforms   = stdenv.lib.platforms.unix;
+-    maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
++    homepage = "http://www.daemonology.net/bsdiff";
++    license = licenses.bsd2;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.thoughtpolice ];
+   };
+ }
+diff --git a/pkgs/tools/compression/bsdiff/include-systypes.patch b/pkgs/tools/compression/bsdiff/include-systypes.patch
+deleted file mode 100644
+index d070a8bb0f85..000000000000
+--- a/pkgs/tools/compression/bsdiff/include-systypes.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/bspatch.c b/bspatch.c
+-index 643c60b..543379c 100644
+---- a/bspatch.c
+-+++ b/bspatch.c
+-@@ -28,6 +28,7 @@
+- __FBSDID("$FreeBSD: src/usr.bin/bsdiff/bspatch/bspatch.c,v 1.1 2005/08/06 01:59:06 cperciva Exp $");
+- #endif
+- 
+-+#include <sys/types.h>
+- #include <bzlib.h>
+- #include <stdlib.h>
+- #include <stdio.h>
