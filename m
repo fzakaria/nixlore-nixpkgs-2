@@ -1,37 +1,47 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python37Packages.jupyterlab-git: 0.22.3 -> 0.23.1
-Date: Wed, 25 Nov 2020 12:48:34 +0000
-Message-ID: <104893.patch.6427d03a1f6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.jupyterlab-git: Disable tests on darwin
+Date: Wed, 25 Nov 2020 12:48:35 +0000
+Message-ID: <104893.patch.b93aba5d1950@nixpkgs.nixlore.dev>
 In-Reply-To: <104893@nixpkgs.nixlore.dev>
 References: <104893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104893/commits/6427d03a1f6a0c131a238ab922eb74c6ae30f1d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104893/commits/b93aba5d195051290eb2d075527acb50bf7e4222
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jupyterlab-git/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/jupyterlab-git/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/jupyterlab-git/default.nix b/pkgs/development/python-modules/jupyterlab-git/default.nix
-index b69572df7458..c2304dcf44df 100644
+index c2304dcf44df..3e218a6b4a32 100644
 --- a/pkgs/development/python-modules/jupyterlab-git/default.nix
 +++ b/pkgs/development/python-modules/jupyterlab-git/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "jupyterlab_git";
--  version = "0.22.3";
-+  version = "0.23.1";
-   disabled = pythonOlder "3.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "434ff9edd1190809e02e0cbf50090c28de48a51e151a1f904ac66e902244398d";
-+    sha256 = "3c709c33df0b838e50f76fa2e7e0302bd3c32ec24e161ee0e8f436a3844e8b16";
-   };
+@@ -1,4 +1,4 @@
+-{ lib
++{ stdenv
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
+@@ -20,6 +20,9 @@ buildPythonPackage rec {
  
    propagatedBuildInputs = [ notebook nbdime git ];
+ 
++  # all Tests on darwin fail or are skipped due to sandbox
++  doCheck = !stdenv.isDarwin;
++
+   checkInputs = [ pytest ];
+ 
+   checkPhase = ''
+@@ -28,7 +31,7 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "jupyterlab_git" ];
+ 
+-  meta = with lib; {
++  meta = with stdenv.lib; {
+     description = "Jupyter lab extension for version control with Git.";
+     license = with licenses; [ bsd3 ];
+     homepage = "https://github.com/jupyterlab/jupyterlab-git";
