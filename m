@@ -1,27 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcomix3: init at 20201123
-Date: Wed, 25 Nov 2020 19:52:02 +0000
-Message-ID: <104908.rc530610218@nixpkgs.nixlore.dev>
-In-Reply-To: <104908.patch.a94fd94d5c45@nixpkgs.nixlore.dev>
-References: <104908@nixpkgs.nixlore.dev> <104908.patch.a94fd94d5c45@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] kdevelop-unwrapped: 5.5.2 -> 5.6.0
+Date: Wed, 25 Nov 2020 19:55:22 +0000
+Message-ID: <104929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104908#discussion_r530610218
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104929
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/mcomix3/default.nix b/pkgs/applications/graphics/mcomix3/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    rev = "cdcb27533dc7ee2ebf7b0a8ab5ba10e61c0b8ff8";
-> +    sha256 = "0q9xgl60ryf7qmy5vgzgfry4rvw5j9rb4d1ilxmpjmvm7dd3fm2k";
-> +  };
-> +
-> +  nativeBuildInputs = [ wrapGAppsHook ];
-> +  propagatedBuildInputs = (with python3Packages; [ pillow pygobject3 pycairo ])
-> +    ++ [ gobject-introspection gtk3 gdk-pixbuf ]
-> +    ++ [ unrar p7zip lhasa mupdf ];
+###### Motivation for this change
+Closes #102501
 
-And propagating these will not really make these accessible.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104929
+base-commit: 107750ec1c6bc643425121baa7e38df1055d6b48
