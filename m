@@ -1,27 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcomix3: init at 20201123
-Date: Wed, 25 Nov 2020 19:12:45 +0000
-Message-ID: <104908.rc530591990@nixpkgs.nixlore.dev>
-In-Reply-To: <104908.rc530584121@nixpkgs.nixlore.dev>
-References: <104908@nixpkgs.nixlore.dev> <104908.rc530584121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon-bot: 1.10.0 -> 1.10.2
+Date: Wed, 25 Nov 2020 19:14:07 +0000
+Message-ID: <104911.c733900955@nixpkgs.nixlore.dev>
+In-Reply-To: <104911@nixpkgs.nixlore.dev>
+References: <104911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104908#discussion_r530591990
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104911#issuecomment-733900955
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/mcomix3/default.nix b/pkgs/applications/graphics/mcomix3/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Comic book reader and image viewer; python3 fork of mcomix";
-> +    longDescription = "User-friendly, customizable image viewer, specifically designed to handle comic books and manga supporting a variety of container formats (including CBR, CBZ, CB7, CBT, LHA and PDF)";
-> +    homepage = "https://github.com/multiSnow/mcomix3";
-> +    changelog = "https://github.com/multiSnow/mcomix3/blob/gtk3/ChangeLog";
-> +    license = licenses.gpl2Plus;
+Result of `nixpkgs-review pr 104911` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't think we need to make something unfree because its dependency is.
+  1 package built:
+
+- mastodon-bot
