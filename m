@@ -1,21 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg: 2.2.23 -> 2.2.24
-Date: Wed, 25 Nov 2020 17:11:50 +0000
-Message-ID: <104851.r538704588@nixpkgs.nixlore.dev>
-In-Reply-To: <104851@nixpkgs.nixlore.dev>
-References: <104851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoflow: 2018-08-28 -> 2020-08-28
+Date: Wed, 25 Nov 2020 17:13:00 +0000
+Message-ID: <104900.c733837584@nixpkgs.nixlore.dev>
+In-Reply-To: <104900@nixpkgs.nixlore.dev>
+References: <104900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104851#pullrequestreview-538704588
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104900#issuecomment-733837584
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 104900` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Release notes: https://lists.gnupg.org/pipermail/gnupg-announce/2020q4/000449.html
+  1 package built:
 
-Nothing that seems breaking, but also no security issues.
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+- photoflow
