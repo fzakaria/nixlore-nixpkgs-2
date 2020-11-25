@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jira-cli: 2.2 -> 3.0
-Date: Wed, 25 Nov 2020 16:31:58 +0000
-Message-ID: <104869.merged.1606321918@nixpkgs.nixlore.dev>
-In-Reply-To: <104869@nixpkgs.nixlore.dev>
-References: <104869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] pkgs/tools/compression: cleanup of various packages
+Date: Wed, 25 Nov 2020 16:33:10 +0000
+Message-ID: <104849.rc530503921@nixpkgs.nixlore.dev>
+In-Reply-To: <104849.patch.18bbf07a94e4@nixpkgs.nixlore.dev>
+References: <104849@nixpkgs.nixlore.dev> <104849.patch.18bbf07a94e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104869
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104849#discussion_r530503921
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f489c5aa506b476728cab8e7af6d32ee94362cd8.
+> diff --git a/pkgs/tools/compression/pxz/default.nix b/pkgs/tools/compression/pxz/default.nix
+> @@ -1,44 +1,34 @@
+> [...]
+> +    repo = "pxz";
+> +    rev = "124382a6d0832b13b7c091f72264f8f3f463070a";
+> +    sha256 = "15mmv832iqsqwigidvwnf0nyivxf0y8m22j2szy4h0xr76x4z21m";
+>    };
+>  
+>    buildInputs = [ lzma ];
+>  
+> -  patches = [ ./_SC_ARG_MAX.patch ];
+
+Same question for this patch.
