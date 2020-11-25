@@ -1,19 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "EuAndreh" <EuAndreh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.vim-tmux-focus-events: init at unstable 2010-10-06
-Date: Wed, 25 Nov 2020 10:14:37 +0000
-Message-ID: <102661.c733610509@nixpkgs.nixlore.dev>
-In-Reply-To: <102661@nixpkgs.nixlore.dev>
-References: <102661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add md4c, pymd4c and mdpo packages
+Date: Wed, 25 Nov 2020 10:28:36 +0000
+Message-ID: <102668.c733618299@nixpkgs.nixlore.dev>
+In-Reply-To: <102668@nixpkgs.nixlore.dev>
+References: <102668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102661#issuecomment-733610509
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102668#issuecomment-733618299
+X-GitHub-Login: EuAndreh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102661` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tmuxPlugins.vim-tmux-focus-events
+I've added the `pythonOlder = "3.6"` restriction, updated mdpo to 3.5
+and rebased with master.
