@@ -1,19 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt: 0.26.4 -> 0.26.5
-Date: Wed, 25 Nov 2020 09:19:38 +0000
-Message-ID: <104878.c733577149@nixpkgs.nixlore.dev>
-In-Reply-To: <104878@nixpkgs.nixlore.dev>
-References: <104878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimwiki-markdown: 0.3.2 -> 0.3.3
+Date: Wed, 25 Nov 2020 09:20:00 +0000
+Message-ID: <104862.r538295230@nixpkgs.nixlore.dev>
+In-Reply-To: <104862@nixpkgs.nixlore.dev>
+References: <104862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104878#issuecomment-733577149
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104862#pullrequestreview-538295230
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104878` [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- terragrunt
+Reviewed-by: seqizz <seqizz@users.noreply.github.com>
