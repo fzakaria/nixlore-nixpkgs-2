@@ -1,20 +1,19 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] pkgs/tools/compression: cleanup of various packages
-Date: Wed, 25 Nov 2020 20:11:57 +0000
-Message-ID: <104849.rc530619445@nixpkgs.nixlore.dev>
-In-Reply-To: <104849.patch.3fb92ca70b47@nixpkgs.nixlore.dev>
-References: <104849@nixpkgs.nixlore.dev> <104849.patch.3fb92ca70b47@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog: 3.3.8 -> 3.3.9
+Date: Wed, 25 Nov 2020 20:13:16 +0000
+Message-ID: <104927.r538818495@nixpkgs.nixlore.dev>
+In-Reply-To: <104927@nixpkgs.nixlore.dev>
+References: <104927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104849#discussion_r530619445
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104927#pullrequestreview-538818495
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/pigz/default.nix b/pkgs/tools/compression/pigz/default.nix
-> @@ -1,31 +1,27 @@
-> -{ stdenv, fetchurl, zlib, util-linux }:
-> +{ stdenv, fetchurl, zlib, utillinux }:
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/104776
+graylogctl seems to work as expected.
+
+Reviewed-by: lukegb <lukegb@users.noreply.github.com>
