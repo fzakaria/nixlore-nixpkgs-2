@@ -1,17 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdds: fix compilation on darwin
-Date: Wed, 25 Nov 2020 19:01:07 +0000
-Message-ID: <104917.r538777440@nixpkgs.nixlore.dev>
-In-Reply-To: <104917@nixpkgs.nixlore.dev>
-References: <104917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuse-overlayfs: 1.2.0 -> 1.3.0
+Date: Wed, 25 Nov 2020 19:03:48 +0000
+Message-ID: <104904.c733896425@nixpkgs.nixlore.dev>
+In-Reply-To: <104904@nixpkgs.nixlore.dev>
+References: <104904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104917#pullrequestreview-538777440
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104904#issuecomment-733896425
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 104904` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+  5 packages built:
+
+- buildah
+- fuse-overlayfs
+- nix-prefetch-docker
+- podman
+- skopeo
