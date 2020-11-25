@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libseccomp: 2.5.0 -> 2.5.1
-Date: Wed, 25 Nov 2020 03:12:19 +0000
-Message-ID: <104551.merged.1606273939@nixpkgs.nixlore.dev>
-In-Reply-To: <104551@nixpkgs.nixlore.dev>
-References: <104551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-x11: 455.38 -> 455.45.01
+Date: Wed, 25 Nov 2020 03:22:39 +0000
+Message-ID: <104244.c733438296@nixpkgs.nixlore.dev>
+In-Reply-To: <104244@nixpkgs.nixlore.dev>
+References: <104244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104551
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104244#issuecomment-733438296
+X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 04f86683a6f9ffee02f16f31958c5ad089f3fd9e.
+Changes for reference:
+
+> Kernel 5.9 support
