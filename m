@@ -1,33 +1,79 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {fprintd,libfprint}-tod: init, plus libfprint-2-tod1-goodix: init at 0.0.6
-Date: Wed, 25 Nov 2020 17:17:11 +0000
-Message-ID: <104915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libfprint-tod: init at 1.90.7+tod1
+Date: Wed, 25 Nov 2020 17:17:12 +0000
+Message-ID: <104915.patch.76558714f389@nixpkgs.nixlore.dev>
+In-Reply-To: <104915@nixpkgs.nixlore.dev>
+References: <104915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104915/commits/76558714f3893c51002efafa93e7fae8de037b94
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fingerprint sensor support for the Dell XPS 9300.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104915
-base-commit: 377e92ddb1167c7059b51f203eab179469f63b27
+ .../libraries/libfprint-tod/default.nix       | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/libraries/libfprint-tod/default.nix
+
+diff --git a/pkgs/development/libraries/libfprint-tod/default.nix b/pkgs/development/libraries/libfprint-tod/default.nix
+new file mode 100644
+index 000000000000..8d7df57896d4
+--- /dev/null
++++ b/pkgs/development/libraries/libfprint-tod/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, libfprint
++, fetchFromGitLab
++}:
++
++# for the curious, "tod" means "Touch OEM Drivers" meaning it can load
++# external .so's.
++libfprint.overrideAttrs ({ postPatch ? "", mesonFlags ? [], ... }: let
++  version = "1.90.7+git20210222+tod1";
++in  {
++  pname = "libfprint-tod";
++  inherit version;
++
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "3v1n0";
++    repo = "libfprint";
++    rev = "v${version}";
++    sha256 = "0cj7iy5799pchyzqqncpkhibkq012g3bdpn18pfb19nm43svhn4j";
++  };
++
++  mesonFlags = mesonFlags ++ [
++    "-Dudev_hwdb_dir=${placeholder "out"}/lib/udev/hwdb.d"
++  ];
++
++
++  postPatch = ''
++    ${postPatch}
++    patchShebangs ./tests/*.py ./tests/*.sh
++  '';
++
++
++  meta = with lib; {
++    homepage = "https://gitlab.freedesktop.org/3v1n0/libfprint";
++    description = "A library designed to make it easy to add support for consumer fingerprint readers, with support for loaded drivers";
++    license = licenses.lgpl21;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ grahamc ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e0915e88b0e6..cca86607301a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15226,6 +15226,8 @@ in
+ 
+   libfprint = callPackage ../development/libraries/libfprint { };
+ 
++  libfprint-tod = callPackage ../development/libraries/libfprint-tod { };
++
+   libfpx = callPackage ../development/libraries/libfpx { };
+ 
+   libgadu = callPackage ../development/libraries/libgadu { };
