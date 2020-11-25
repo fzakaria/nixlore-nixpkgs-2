@@ -1,17 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grafana: 7.3.3 -> 7.3.4
-Date: Wed, 25 Nov 2020 19:46:01 +0000
-Message-ID: <104794.r538803281@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2020 19:46:10 +0000
+Message-ID: <104794.merged.1606333570@nixpkgs.nixlore.dev>
 In-Reply-To: <104794@nixpkgs.nixlore.dev>
 References: <104794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104794#pullrequestreview-538803281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104794
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Merged into master as 107750ec1c6bc643425121baa7e38df1055d6b48.
