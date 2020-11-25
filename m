@@ -1,15 +1,27 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/networking: Alleviate race in scripted test
-Date: Wed, 25 Nov 2020 19:43:11 +0000
-Message-ID: <104923.c733913157@nixpkgs.nixlore.dev>
-In-Reply-To: <104923@nixpkgs.nixlore.dev>
-References: <104923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcomix3: init at 20201123
+Date: Wed, 25 Nov 2020 19:44:10 +0000
+Message-ID: <104908.rc530606549@nixpkgs.nixlore.dev>
+In-Reply-To: <104908.rc530584121@nixpkgs.nixlore.dev>
+References: <104908@nixpkgs.nixlore.dev> <104908.rc530584121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104923#issuecomment-733913157
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104908#discussion_r530606549
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test networking.networkd.virtual networking.scripted.virtual
+> diff --git a/pkgs/applications/graphics/mcomix3/default.nix b/pkgs/applications/graphics/mcomix3/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Comic book reader and image viewer; python3 fork of mcomix";
+> +    longDescription = "User-friendly, customizable image viewer, specifically designed to handle comic books and manga supporting a variety of container formats (including CBR, CBZ, CB7, CBT, LHA and PDF)";
+> +    homepage = "https://github.com/multiSnow/mcomix3";
+> +    changelog = "https://github.com/multiSnow/mcomix3/blob/gtk3/ChangeLog";
+> +    license = licenses.gpl2Plus;
+
+this should work transitively, `nix-build` or related tool will complain that you need to allow unfree
