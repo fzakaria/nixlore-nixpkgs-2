@@ -1,21 +1,19 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bumpver: init at 2020.1107 + python.pkgs.lexid
-Date: Wed, 25 Nov 2020 20:14:52 +0000
-Message-ID: <104761.c733925908@nixpkgs.nixlore.dev>
-In-Reply-To: <104761@nixpkgs.nixlore.dev>
-References: <104761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] graylog: 3.3.8 -> 3.3.9
+Date: Wed, 25 Nov 2020 20:15:33 +0000
+Message-ID: <104928.r538819693@nixpkgs.nixlore.dev>
+In-Reply-To: <104928@nixpkgs.nixlore.dev>
+References: <104928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104761#issuecomment-733925908
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104928#pullrequestreview-538819693
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104761` [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+Backport #104927, works as expected (graylogctl starts with fewer warnings as well, thanks to the older JRE...)
 
-- bumpver
-- python37Packages.lexid
-- python38Packages.lexid
+Reviewed-by: lukegb <lukegb@users.noreply.github.com>
