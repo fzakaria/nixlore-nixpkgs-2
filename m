@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pentobi: 18.1 -> 18.2
-Date: Wed, 25 Nov 2020 01:16:36 +0000
-Message-ID: <102682.closed.1606266996@nixpkgs.nixlore.dev>
-In-Reply-To: <102682@nixpkgs.nixlore.dev>
-References: <102682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idea: various versions updated by script
+Date: Wed, 25 Nov 2020 01:21:49 +0000
+Message-ID: <102600.c733402341@nixpkgs.nixlore.dev>
+In-Reply-To: <102600@nixpkgs.nixlore.dev>
+References: <102600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102600#issuecomment-733402341
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I did a quick check and most of those are already on master. If I missed one please update the PR and ping me.
