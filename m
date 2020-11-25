@@ -1,29 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] zookeeper: 3.4.12 -> 3.6.2 & assorted changes
-Date: Wed, 25 Nov 2020 19:30:05 +0000
-Message-ID: <104889.rc530600022@nixpkgs.nixlore.dev>
-In-Reply-To: <104889.patch.afc1994f43e2@nixpkgs.nixlore.dev>
-References: <104889@nixpkgs.nixlore.dev> <104889.patch.afc1994f43e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {fprintd,libfprint}-tod: init, plus libfprint-2-tod1-goodix: init at 0.0.6
+Date: Wed, 25 Nov 2020 19:30:12 +0000
+Message-ID: <104915.rc530600076@nixpkgs.nixlore.dev>
+In-Reply-To: <104915.rc530596095@nixpkgs.nixlore.dev>
+References: <104915@nixpkgs.nixlore.dev> <104915.rc530596095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104889#discussion_r530600022
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104915#discussion_r530600076
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/zookeeper_mt/default.nix b/pkgs/development/libraries/zookeeper_mt/default.nix
-> @@ -1,21 +1,64 @@
-> [...]
+> diff --git a/pkgs/development/libraries/libfprint-tod/default.nix b/pkgs/development/libraries/libfprint-tod/default.nix
+> @@ -0,0 +1,27 @@
 > +{ stdenv
-> +, fetchurl
-> +, autoreconfHook
-> +, autoconf
-> +, automake
-> +, gettext
-> +, jre
-> +, libtool
+> +, libfprint
+> +, fetchFromGitLab
+> +}:
+> +
+> +# for the curious, "tod" means "Touch OEM Drivers" meaning it can load
+> +# external .so's.
+> +libfprint.overrideAttrs ({ ... }: rec {
 
-```suggestion
-, jre
-```
+Ah! qyliss showed me this. `overrideAttrs` takes a functions whose only argument is the original attributes you're overriding. Often you'll see `overrideAttrs(old: { my overrides })`. Instead of calling it old, you can destructure the inputs by saying the function takes an attribute set, but the `...` means it ignores all of them.
