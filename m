@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] zookeeper: 3.4.12 -> 3.6.2 & assorted changes
-Date: Wed, 25 Nov 2020 19:28:53 +0000
-Message-ID: <104889.rc530599413@nixpkgs.nixlore.dev>
-In-Reply-To: <104889.patch.afc1994f43e2@nixpkgs.nixlore.dev>
-References: <104889@nixpkgs.nixlore.dev> <104889.patch.afc1994f43e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifont: 13.0.01 -> 13.0.04
+Date: Wed, 25 Nov 2020 19:28:56 +0000
+Message-ID: <104921.c733907262@nixpkgs.nixlore.dev>
+In-Reply-To: <104921@nixpkgs.nixlore.dev>
+References: <104921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104889#discussion_r530599413
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104921#issuecomment-733907262
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/zookeeper_mt/default.nix b/pkgs/development/libraries/zookeeper_mt/default.nix
-> @@ -1,21 +1,64 @@
-> [...]
-> +, autoreconfHook
-> +, autoconf
-> +, automake
-> +, gettext
-> +, jre
-> +, libtool
-> +, openssl
-> +, pkgconfig
-
-```suggestion
-, pkg-config
-```
+@rnhmjoj Thanks for clarifying, dropped the commit :+1:
