@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxp: 1.6.2 -> 1.6.3
-Date: Wed, 25 Nov 2020 15:56:30 +0000
-Message-ID: <104861.merged.1606319790@nixpkgs.nixlore.dev>
-In-Reply-To: <104861@nixpkgs.nixlore.dev>
-References: <104861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: enable sixel support
+Date: Wed, 25 Nov 2020 16:01:17 +0000
+Message-ID: <104865.rc530482148@nixpkgs.nixlore.dev>
+In-Reply-To: <104865.rc530217764@nixpkgs.nixlore.dev>
+References: <104865@nixpkgs.nixlore.dev> <104865.rc530217764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104861
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104865#discussion_r530482148
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03cca8d70426276884138ccd9ee2ae973c37d93f.
+> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+> @@ -45,6 +45,7 @@
+>  , swiftSupport       ? false,          swift         ? null
+>  , theoraSupport      ? true,           libtheora     ? null
+>  , vaapiSupport       ? stdenv.isLinux, libva         ? null
+> +, sixelSupport       ? true,           libsixel      ? null
+
+@prusnak Reordered the lines
