@@ -1,19 +1,19 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin stdenv can't bootstrap on macOS 11.0 Big Sur
-Date: Wed, 25 Nov 2020 11:46:05 +0000
-Message-ID: <104580.c733658060@nixpkgs.nixlore.dev>
-In-Reply-To: <104580@nixpkgs.nixlore.dev>
-References: <104580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.26.4 -> 0.26.5
+Date: Wed, 25 Nov 2020 11:56:58 +0000
+Message-ID: <104878.c733663023@nixpkgs.nixlore.dev>
+In-Reply-To: <104878@nixpkgs.nixlore.dev>
+References: <104878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104580#issuecomment-733658060
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104878#issuecomment-733663023
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There's another issue in stage2 with `Security/boot.nix` which gets referenced by configd.
-> 
-> https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/darwin/apple-source-releases/Security/boot.nix#L18-L19
+Result of `nixpkgs-review pr 104878` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-For what it's worth, those referenced files do exist on Big Sur. Still not good for purity though.
+  1 package built:
+
+- terragrunt
