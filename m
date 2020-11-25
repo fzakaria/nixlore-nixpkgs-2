@@ -1,21 +1,20 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordgrinder: 0.7.2 -> 0.8
-Date: Wed, 25 Nov 2020 14:53:35 +0000
-Message-ID: <104882.r538579120@nixpkgs.nixlore.dev>
-In-Reply-To: <104882@nixpkgs.nixlore.dev>
-References: <104882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kstars: 3.4.3 -> 3.5.0
+Date: Wed, 25 Nov 2020 14:59:55 +0000
+Message-ID: <104848.c733758581@nixpkgs.nixlore.dev>
+In-Reply-To: <104848@nixpkgs.nixlore.dev>
+References: <104848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104882#pullrequestreview-538579120
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104848#issuecomment-733758581
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 104848` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Built and ran wordgrinder and typed a few words, LGTM.
+  2 packages built:
 
-![image](https://user-images.githubusercontent.com/246745/100243616-fc6d7e00-2f2d-11eb-89d0-ebdc23bba0b4.png)
-
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+- kstars
+- stellarsolver
