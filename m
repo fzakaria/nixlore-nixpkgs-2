@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.smart_open: 3.0.0 -> 4.0.0
-Date: Wed, 25 Nov 2020 16:49:53 +0000
-Message-ID: <104901.r538686796@nixpkgs.nixlore.dev>
-In-Reply-To: <104901@nixpkgs.nixlore.dev>
-References: <104901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.ha-ffmpeg: 2.0 -> 3.0.2
+Date: Wed, 25 Nov 2020 16:50:25 +0000
+Message-ID: <104899.r538687262@nixpkgs.nixlore.dev>
+In-Reply-To: <104899@nixpkgs.nixlore.dev>
+References: <104899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104901#pullrequestreview-538686796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104899#pullrequestreview-538687262
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,10 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 104901 [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- python37Packages.gensim
-- python37Packages.smart_open
-- python38Packages.gensim
-- python38Packages.smart_open
+```
+https://github.com/NixOS/nixpkgs/pull/104899
+2 packages built:
+python37Packages.ha-ffmpeg python38Packages.ha-ffmpeg
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
