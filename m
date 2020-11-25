@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "djanatyn" <djanatyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.gitlab: 2.9.0 -> 3.1.0
-Date: Wed, 25 Nov 2020 00:48:04 +0000
-Message-ID: <103632.merged.1606265284@nixpkgs.nixlore.dev>
-In-Reply-To: <103632@nixpkgs.nixlore.dev>
-References: <103632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xlife: init at 6.7.5
+Date: Wed, 25 Nov 2020 01:39:31 +0000
+Message-ID: <103884.c733407565@nixpkgs.nixlore.dev>
+In-Reply-To: <103884@nixpkgs.nixlore.dev>
+References: <103884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103632
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103884#issuecomment-733407565
+X-GitHub-Login: djanatyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af3ed06ce12dca08f01fc9bc56f2fe16464d5d52.
+@SuperSandro2000 I couldn't reproduce this build error.
+
+I wonder if there is an issue in the Imakefile: https://sourceforge.net/p/xlife-cal/xlife/HEAD/tree/trunk/Imakefile
+
+The closest I could find to that error was this Red Hat Bugzilla thread: https://bugzilla.redhat.com/show_bug.cgi?id=1605031
