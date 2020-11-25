@@ -1,82 +1,76 @@
 From: "Ivar" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] bsdiff: cleanup
-Date: Wed, 25 Nov 2020 03:08:28 +0000
-Message-ID: <104849.patch.763d3e827aea@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] dejsonlz4: cleanup
+Date: Wed, 25 Nov 2020 03:08:29 +0000
+Message-ID: <104849.patch.cd3aa72427c3@nixpkgs.nixlore.dev>
 In-Reply-To: <104849@nixpkgs.nixlore.dev>
 References: <104849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104849/commits/763d3e827aea7d48b96817ce787f289ceba1c333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104849/commits/cd3aa72427c3ab0ef11f5cbb6f024c856e908bdc
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/bsdiff/default.nix     | 20 ++++++++-----------
- .../compression/bsdiff/include-systypes.patch | 12 -----------
- 2 files changed, 8 insertions(+), 24 deletions(-)
- delete mode 100644 pkgs/tools/compression/bsdiff/include-systypes.patch
+ pkgs/tools/compression/dejsonlz4/default.nix | 48 ++++++++++----------
+ 1 file changed, 25 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/tools/compression/bsdiff/default.nix b/pkgs/tools/compression/bsdiff/default.nix
-index a5b527d70b7f..e05d32d740c8 100644
---- a/pkgs/tools/compression/bsdiff/default.nix
-+++ b/pkgs/tools/compression/bsdiff/default.nix
-@@ -5,12 +5,11 @@ stdenv.mkDerivation rec {
-   version = "4.3";
+diff --git a/pkgs/tools/compression/dejsonlz4/default.nix b/pkgs/tools/compression/dejsonlz4/default.nix
+index 7520fc824c01..560bf325c309 100644
+--- a/pkgs/tools/compression/dejsonlz4/default.nix
++++ b/pkgs/tools/compression/dejsonlz4/default.nix
+@@ -1,28 +1,30 @@
+ { stdenv, fetchFromGitHub }:
++
+ stdenv.mkDerivation rec {
+-    pname = "dejsonlz4";
+-    version = "1.1";
+-    src = fetchFromGitHub {
+-      owner = "avih";
+-      repo = pname;
+-      rev = "v${version}";
+-      sha256 = "0ggs69qamaama5mid07mhp95m1x42wljdb953lrwfr7p8p6f8czh";
+-    };
++  pname = "dejsonlz4";
++  version = "1.1";
++
++  src = fetchFromGitHub {
++    owner = "avih";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0ggs69qamaama5mid07mhp95m1x42wljdb953lrwfr7p8p6f8czh";
++  };
  
-   src = fetchurl {
--    url    = "https://www.daemonology.net/bsdiff/${pname}-${version}.tar.gz";
-+    url = "https://www.daemonology.net/bsdiff/${pname}-${version}.tar.gz";
-     sha256 = "0j2zm3z271x5aw63mwhr3vymzn45p2vvrlrpm9cz2nywna41b0hq";
-   };
+-    buildPhase = ''
+-      gcc -Wall -o dejsonlz4 src/dejsonlz4.c src/lz4.c
+-    '';
++  buildPhase = ''
++    gcc -Wall -o dejsonlz4 src/dejsonlz4.c src/lz4.c
++  '';
  
-   buildInputs = [ bzip2 ];
--  patches = [ ./include-systypes.patch ];
+-    installPhase = ''
+-      mkdir -p $out/bin/
+-      cp dejsonlz4 $out/bin/
+-    '';
++  installPhase = ''
++    mkdir -p $out/bin/
++    cp dejsonlz4 $out/bin/
++  '';
  
-   buildPhase = ''
-     $CC -O3 -lbz2 bspatch.c -o bspatch
-@@ -20,18 +19,15 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     mkdir -p $out/bin
-     mkdir -p $out/share/man/man1
--
--    cp bsdiff    $out/bin
--    cp bspatch   $out/bin
--    cp bsdiff.1  $out/share/man/man1
--    cp bspatch.1 $out/share/man/man1
-+    cp {bsdiff,bspatch} $out/bin
-+    cp {bsdiff.1,bspatch.1} $out/share/man/man1
-   '';
- 
--  meta = {
+-    meta = with stdenv.lib; {
+-      description = "Decompress Mozilla Firefox bookmarks backup files";
+-      homepage = "https://github.com/avih/dejsonlz4";
+-      license = licenses.bsd2;
+-      maintainers = with maintainers; [ mt-caret ];
+-      platforms = platforms.linux;
+-    };
+-  }
 +  meta = with stdenv.lib; {
-     description = "An efficient binary diff/patch tool";
--    homepage    = "http://www.daemonology.net/bsdiff";
--    license     = stdenv.lib.licenses.bsd2;
--    platforms   = stdenv.lib.platforms.unix;
--    maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
-+    homepage = "http://www.daemonology.net/bsdiff";
++    description = "Decompress Mozilla Firefox bookmarks backup files";
++    homepage = "https://github.com/avih/dejsonlz4";
 +    license = licenses.bsd2;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.thoughtpolice ];
-   };
- }
-diff --git a/pkgs/tools/compression/bsdiff/include-systypes.patch b/pkgs/tools/compression/bsdiff/include-systypes.patch
-deleted file mode 100644
-index d070a8bb0f85..000000000000
---- a/pkgs/tools/compression/bsdiff/include-systypes.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/bspatch.c b/bspatch.c
--index 643c60b..543379c 100644
----- a/bspatch.c
--+++ b/bspatch.c
--@@ -28,6 +28,7 @@
-- __FBSDID("$FreeBSD: src/usr.bin/bsdiff/bspatch/bspatch.c,v 1.1 2005/08/06 01:59:06 cperciva Exp $");
-- #endif
-- 
--+#include <sys/types.h>
-- #include <bzlib.h>
-- #include <stdlib.h>
-- #include <stdio.h>
++    maintainers = with maintainers; [ mt-caret ];
++    platforms = platforms.linux;
++  };
++}
