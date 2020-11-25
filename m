@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telepresence: 1.105 -> 1.108
-Date: Wed, 25 Nov 2020 19:19:42 +0000
-Message-ID: <104913.c733903378@nixpkgs.nixlore.dev>
-In-Reply-To: <104913@nixpkgs.nixlore.dev>
-References: <104913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcomix3: init at 20201123
+Date: Wed, 25 Nov 2020 19:20:57 +0000
+Message-ID: <104908.rc530595743@nixpkgs.nixlore.dev>
+In-Reply-To: <104908.rc530584690@nixpkgs.nixlore.dev>
+References: <104908@nixpkgs.nixlore.dev> <104908.rc530584690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104913#issuecomment-733903378
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104908#discussion_r530595743
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104913` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/graphics/mcomix3/default.nix b/pkgs/applications/graphics/mcomix3/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +, python3
+> +, python3Packages
+> +, wrapGAppsHook
+> +, gobject-introspection
+> +, gtk3
+> +, gdk-pixbuf
+> +# Recommended Dependencies:
+> +, unrar
 
-  1 package built:
-
-- telepresence
+They are runtime. I'll refer that decision to you, no idea what warping would mean and what the benefit would be. Or do you mean wrapping as in putting them in one line?
