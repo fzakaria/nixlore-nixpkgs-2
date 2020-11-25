@@ -1,22 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.smart_open: 3.0.0 -> 4.0.0
-Date: Wed, 25 Nov 2020 20:45:14 +0000
-Message-ID: <104901.c733937844@nixpkgs.nixlore.dev>
-In-Reply-To: <104901@nixpkgs.nixlore.dev>
-References: <104901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxPlugins.dracula: init at unstable-2020-12-2
+Date: Wed, 25 Nov 2020 20:47:17 +0000
+Message-ID: <104652.c733938618@nixpkgs.nixlore.dev>
+In-Reply-To: <104652@nixpkgs.nixlore.dev>
+References: <104652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104901#issuecomment-733937844
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104652#issuecomment-733938618
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104901` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python37Packages.gensim
-- python37Packages.smart_open
-- python38Packages.gensim
-- python38Packages.smart_open
+Squashing all the commits into a single commit is generally preferred.
+Also for consistency you probably ought to rename the PR to be the same as the commit message.
