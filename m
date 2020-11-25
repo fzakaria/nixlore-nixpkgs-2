@@ -1,33 +1,38 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "Tad Fisher" <tadfisher@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] horizon-eda: 1.2.1 -> 1.3.0
-Date: Wed, 25 Nov 2020 20:27:39 +0000
-Message-ID: <104933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] horizon-eda: 1.2.1 -> 1.3.0
+Date: Wed, 25 Nov 2020 20:27:40 +0000
+Message-ID: <104933.patch.40db8680486a@nixpkgs.nixlore.dev>
+In-Reply-To: <104933@nixpkgs.nixlore.dev>
+References: <104933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104933/commits/40db8680486ab4d405072e3c127caf54b754362d
 X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update Horizon to 1.3.0.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104933
-base-commit: 59e61dd3da227e202b00fedcd393fa00079f1d88
+ pkgs/applications/science/electronics/horizon-eda/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/horizon-eda/default.nix b/pkgs/applications/science/electronics/horizon-eda/default.nix
+index 3b6a4c7b7383..6b9f07ee68f1 100644
+--- a/pkgs/applications/science/electronics/horizon-eda/default.nix
++++ b/pkgs/applications/science/electronics/horizon-eda/default.nix
+@@ -23,13 +23,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "horizon-eda";
+-  version = "1.2.1";
++  version = "1.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "horizon-eda";
+     repo = "horizon";
+     rev = "v${version}";
+-    sha256 = "0b1bi99xdhbkb2vdb9y6kyqm0h8y0q168jf2xi8kd0z7kww8li2p";
++    sha256 = "13c4p60vrmwmnrv2jcr2gc1cxnimy7j8yp1p6434pbbk2py9k8mx";
+   };
+ 
+   buildInputs = [
