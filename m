@@ -1,39 +1,26 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordgrinder: 0.7.2 -> 0.8
-Date: Wed, 25 Nov 2020 10:03:20 +0000
-Message-ID: <104882.patch.d8acd0753a7b@nixpkgs.nixlore.dev>
-In-Reply-To: <104882@nixpkgs.nixlore.dev>
-References: <104882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glade: 3.38.1 -> 3.38.2
+Date: Wed, 25 Nov 2020 10:03:39 +0000
+Message-ID: <104845.c733604534@nixpkgs.nixlore.dev>
+In-Reply-To: <104845@nixpkgs.nixlore.dev>
+References: <104845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104882/commits/d8acd0753a7bc0826467010a2d496c318966d75f
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104845#issuecomment-733604534
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/applications/office/wordgrinder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[Changes](https://ftp.gnome.org/pub/GNOME/sources/glade/3.38/glade-3.38.2.news) look okay:
 
-diff --git a/pkgs/applications/office/wordgrinder/default.nix b/pkgs/applications/office/wordgrinder/default.nix
-index 6438bed48285..107508489fd6 100644
---- a/pkgs/applications/office/wordgrinder/default.nix
-+++ b/pkgs/applications/office/wordgrinder/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wordgrinder";
--  version = "0.7.2";
-+  version = "0.8";
- 
-   src = fetchFromGitHub {
-     repo = "wordgrinder";
-     owner = "davidgiven";
-     rev = version;
--    sha256 = "08lnq5wmspfqdjmqm15gizcq0xr7mg4h62qhvwj63v0sd6ks1cal";
-+    sha256 = "124d1bnn2aqs6ik8pdazzni6a0583prz9lfdjrbwyb97ipqga9pm";
-   };
- 
-   makeFlags = [
+> ============
+> Glade 3.38.2
+> ============
+> 
+> 	- Fix windows compatibility issues
+> 	- Fix build against Python 3.9 (Jan Alexander Steffens)
+> 	- Fix issue [#355](https://gitlab.gnome.org/GNOME/glade/issues/355) "Make notification text selectable"
+> 	- Fix issue [#53](https://gitlab.gnome.org/GNOME/glade/issues/53) "Can't choose a FileChooserDialog for a FileChooserButton"
+> 	- Fix issue [#371](https://gitlab.gnome.org/GNOME/glade/issues/371) "Glade user survey not working (TLS error)"
+>
