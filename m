@@ -1,19 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: 315.0.0 -> 319.0.0
-Date: Wed, 25 Nov 2020 22:01:26 +0000
-Message-ID: <104886.c733965134@nixpkgs.nixlore.dev>
-In-Reply-To: <104886@nixpkgs.nixlore.dev>
-References: <104886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] youtube-dl: 2020.11.24 -> 2020.11.26
+Date: Wed, 25 Nov 2020 22:10:03 +0000
+Message-ID: <104942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104886#issuecomment-733965134
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104942
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104886` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+https://github.com/ytdl-org/youtube-dl/releases/tag/2020.11.26
+(cherry picked from commit 34e908df5473fd18b5e361bde2a7db6b75b81284)
 
-  1 package built:
+###### Motivation for this change
 
-- google-cloud-sdk (google-cloud-sdk-gce)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104942
+base-commit: 6abfce396cbe2ca50aaf6840d60d95e2af1ac715
