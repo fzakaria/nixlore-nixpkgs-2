@@ -1,27 +1,19 @@
-From: "arthus701" <arthus701@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.numdifftools: init at 0.9.39
-Date: Wed, 25 Nov 2020 10:28:03 +0000
-Message-ID: <102151.rc530265476@nixpkgs.nixlore.dev>
-In-Reply-To: <102151.rc530046392@nixpkgs.nixlore.dev>
-References: <102151@nixpkgs.nixlore.dev> <102151.rc530046392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phd2: init at 2.6.9dev1
+Date: Wed, 25 Nov 2020 10:49:30 +0000
+Message-ID: <102200.c733629542@nixpkgs.nixlore.dev>
+In-Reply-To: <102200@nixpkgs.nixlore.dev>
+References: <102200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102151#discussion_r530265476
-X-GitHub-Login: arthus701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102200#issuecomment-733629542
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numdifftools/default.nix b/pkgs/development/python-modules/numdifftools/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  version = "0.9.39";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1b1l8kpsw7qbxykcd0zl7gizvb36ij2fpxj4r937r6b56v2paz12";
-> +  };
-> +
-> +  checkInputs = [ hypothesis pytestpep8 pytest pytestrunner line_profiler ];
+Result of `nixpkgs-review pr 102200` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changed accordingly.
+  1 package built:
+
+- phd2
