@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zerobin: update to v1.0.5
-Date: Wed, 25 Nov 2020 06:49:04 +0000
-Message-ID: <98734.c733504713@nixpkgs.nixlore.dev>
-In-Reply-To: <98734@nixpkgs.nixlore.dev>
-References: <98734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpython: fix cross-compiling extension modules
+Date: Wed, 25 Nov 2020 09:37:00 +0000
+Message-ID: <98915.c733588872@nixpkgs.nixlore.dev>
+In-Reply-To: <98915@nixpkgs.nixlore.dev>
+References: <98915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98734#issuecomment-733504713
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98915#issuecomment-733588872
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Reverted, made a fix, and now reverted again in 0a12b8a5e9f31ab1f56f55df93af24b46dd0b30f. This is going to need significantly more testing.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/385
+All Python versions need to build Python packages natively and on i686, and at least the current Python 3 should then support cross.
+
+Every interpreter has a `tests` attribute, that includes building a couple packages.
