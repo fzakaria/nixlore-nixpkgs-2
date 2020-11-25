@@ -1,28 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pyscard: Remove unused input
-Date: Wed, 25 Nov 2020 19:11:20 +0000
-Message-ID: <104924.patch.1cf58edc6757@nixpkgs.nixlore.dev>
-In-Reply-To: <104924@nixpkgs.nixlore.dev>
-References: <104924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcomix3: init at 20201123
+Date: Wed, 25 Nov 2020 19:12:45 +0000
+Message-ID: <104908.rc530591990@nixpkgs.nixlore.dev>
+In-Reply-To: <104908.rc530584121@nixpkgs.nixlore.dev>
+References: <104908@nixpkgs.nixlore.dev> <104908.rc530584121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104924/commits/1cf58edc6757bcff9e78382fcb129c9d39d6529a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104908#discussion_r530591990
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyscard/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/graphics/mcomix3/default.nix b/pkgs/applications/graphics/mcomix3/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Comic book reader and image viewer; python3 fork of mcomix";
+> +    longDescription = "User-friendly, customizable image viewer, specifically designed to handle comic books and manga supporting a variety of container formats (including CBR, CBZ, CB7, CBT, LHA and PDF)";
+> +    homepage = "https://github.com/multiSnow/mcomix3";
+> +    changelog = "https://github.com/multiSnow/mcomix3/blob/gtk3/ChangeLog";
+> +    license = licenses.gpl2Plus;
 
-diff --git a/pkgs/development/python-modules/pyscard/default.nix b/pkgs/development/python-modules/pyscard/default.nix
-index 6007628d00de..9798d94900b0 100644
---- a/pkgs/development/python-modules/pyscard/default.nix
-+++ b/pkgs/development/python-modules/pyscard/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchPypi, fetchpatch, buildPythonPackage, swig, pcsclite, PCSC }:
-+{ stdenv, fetchPypi, buildPythonPackage, swig, pcsclite, PCSC }:
- 
- let
-   # Package does not support configuring the pcsc library.
+I don't think we need to make something unfree because its dependency is.
