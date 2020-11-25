@@ -1,17 +1,15 @@
-From: "djmaze" <djmaze@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yubioath-desktop 5.0.4: error finding yubikey
-Date: Wed, 25 Nov 2020 22:43:17 +0000
-Message-ID: <104940.c733977777@nixpkgs.nixlore.dev>
-In-Reply-To: <104940@nixpkgs.nixlore.dev>
-References: <104940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] youtube-dl: 2020.11.24 -> 2020.11.26
+Date: Wed, 25 Nov 2020 22:49:17 +0000
+Message-ID: <104942.merged.1606344557@nixpkgs.nixlore.dev>
+In-Reply-To: <104942@nixpkgs.nixlore.dev>
+References: <104942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104940#issuecomment-733977777
-X-GitHub-Login: djmaze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104942
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a NEO. But as I said, it worked before and it also works with `ykman`. 
-
-Also, the error message `ModuleNotFoundError: No module named '_ssl'` sounds like a library / packaging problem to me?
+Merged into release-20.09 as ffb3aab257e8851b558cdc6079241a7eb0c7239e.
