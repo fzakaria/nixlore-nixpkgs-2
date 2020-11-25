@@ -1,36 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.trimesh: 3.8.13 -> 3.8.14
-Date: Wed, 25 Nov 2020 07:58:13 +0000
-Message-ID: <104874.patch.35e50449a3f9@nixpkgs.nixlore.dev>
-In-Reply-To: <104874@nixpkgs.nixlore.dev>
-References: <104874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release.nix: remove aarch64 as blocker, fixes #104550
+Date: Wed, 25 Nov 2020 08:13:34 +0000
+Message-ID: <104679.c733541490@nixpkgs.nixlore.dev>
+In-Reply-To: <104679@nixpkgs.nixlore.dev>
+References: <104679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104874/commits/35e50449a3f92632970bcca9aee26100f49c0bfb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104679#issuecomment-733541490
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trimesh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`pkgs/top-level/release.nix` is for `nixpkgs-unstable` channel, not `nixos-unstable`, so the lagging doesn't seem that urgent (to me at least).  As for `nixos-unstable` itself, it doesn't seem lagging that much so far, thanks to only containing few aarch64 jobs (and to having elevated builder shares).
 
-diff --git a/pkgs/development/python-modules/trimesh/default.nix b/pkgs/development/python-modules/trimesh/default.nix
-index f5d6efff5e4a..2829c4e1901d 100644
---- a/pkgs/development/python-modules/trimesh/default.nix
-+++ b/pkgs/development/python-modules/trimesh/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "trimesh";
--  version = "3.8.13";
-+  version = "3.8.14";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b31dfd9d8cba0271a5a447250bc07cdb5c3b1fd21b76b88a63dcd4bcdcb80769";
-+    sha256 = "dba3d9fa1d9488053fc7504c141fbb2258cf5f37377a3824b20bd0a93f7240a0";
-   };
- 
-   propagatedBuildInputs = [ numpy ];
+_For `nixos-unstable` I usually observe lag (between_ commit _date and current date) about half a week; it seems rare to get around a full week._
+
+Personally I think `nixpkgs-unstable` is a weird mix with limited use &ndash; perhaps we should instead have `nixpkgs-unstable-darwin` alike to `nixpkgs-NN.NN-darwin`.  (I mean _channel_ here; having a jobset over all platforms is still quite useful, e.g. for estimating mass rebuild regressions in branches like `staging`.)
+
+Given that aarch64 is lagging that much behind, perhaps users would appreciate separate -aarch64 channels, but we don't have any of those yet... and of course, getting more aarch64 builders would be a nicer solution.
