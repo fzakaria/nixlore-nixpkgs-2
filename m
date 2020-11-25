@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3-resurrect: init at 1.4.3
-Date: Wed, 25 Nov 2020 01:55:58 +0000
-Message-ID: <104324.rc530057710@nixpkgs.nixlore.dev>
-In-Reply-To: <104324.patch.9ce1ec8d2df8@nixpkgs.nixlore.dev>
-References: <104324@nixpkgs.nixlore.dev> <104324.patch.9ce1ec8d2df8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_zen: 5.9.6 -> 5.9.10
+Date: Wed, 25 Nov 2020 02:01:16 +0000
+Message-ID: <104373.c733413612@nixpkgs.nixlore.dev>
+In-Reply-To: <104373@nixpkgs.nixlore.dev>
+References: <104373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104324#discussion_r530057710
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104373#issuecomment-733413612
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/i3/i3-resurrect.nix b/pkgs/applications/window-managers/i3/i3-resurrect.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0h181frdwpqfj9agw43qgicdvzv1i7xwky0vs0ksd8h18qxqp4hr";
-> +  };
-> +
-> +  propagatedBuildInputs = [ click psutil xprop natsort i3ipc xdotool importlib-metadata ];
-> +  doCheck = false;
+I only used cachix for sharing binaries for the initial PR but I believe I just `nix-build -A linux_zen | cachix push`.
 
-Can you please comment why you disabled the tests.
+I'm not sure why you'd need cachix here though?
+
+FYI 5.9.11 released
