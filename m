@@ -1,36 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python37Packages.Wand: 0.6.3 -> 0.6.4
-Date: Wed, 25 Nov 2020 07:21:59 +0000
-Message-ID: <104871.patch.89f386654891@nixpkgs.nixlore.dev>
-In-Reply-To: <104871@nixpkgs.nixlore.dev>
-References: <104871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos auto-upgrade: remove flag when flake
+Date: Wed, 25 Nov 2020 07:23:56 +0000
+Message-ID: <104870.rc530154531@nixpkgs.nixlore.dev>
+In-Reply-To: <104870.patch.5790bb073f8c@nixpkgs.nixlore.dev>
+References: <104870@nixpkgs.nixlore.dev> <104870.patch.5790bb073f8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104871/commits/89f3866548915b89cf9e584214b82043fbe01f29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104870#discussion_r530154531
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/Wand/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+> @@ -109,7 +109,7 @@ in {
+>        '';
+>      }];
+>  
+> -    system.autoUpgrade.flags = [ "--no-build-output" ]
+> +    system.autoUpgrade.flags = optionals (cfg.flake == null) [ "--no-build-output" ]
+>        ++ (if cfg.flake == null then
+>          (if cfg.channel == null then
 
-diff --git a/pkgs/development/python-modules/Wand/default.nix b/pkgs/development/python-modules/Wand/default.nix
-index 4f4dbbc2fd19..e82fd1d1391c 100644
---- a/pkgs/development/python-modules/Wand/default.nix
-+++ b/pkgs/development/python-modules/Wand/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "Wand";
--  version = "0.6.3";
-+  version = "0.6.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "d21429288fe0de63d829dbbfb26736ebaed9fd0792c2a0dc5943c5cab803a708";
-+    sha256 = "6aeb0183d94762b37a8cdee97174f38ae21e626d44f62f1e2f0ab48a35026e98";
-   };
- 
-   postPatch = ''
+Wouldn't it be nicer to put the flag in here instead?
+
+`[ "--no-build-output" ] ++ (if cfg.channel == null then`
