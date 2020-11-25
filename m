@@ -1,83 +1,76 @@
 From: "Gaute Ravndal" <gaute.ravndal@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.expiringdict: init at 1.2.1
-Date: Wed, 25 Nov 2020 17:46:54 +0000
-Message-ID: <104919.patch.59318f5570d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.drivelib: init at 0.3.0
+Date: Wed, 25 Nov 2020 17:46:55 +0000
+Message-ID: <104919.patch.f1e9be8dc00d@nixpkgs.nixlore.dev>
 In-Reply-To: <104919@nixpkgs.nixlore.dev>
 References: <104919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104919/commits/59318f5570d69e9149780b38160c63721f779ac3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104919/commits/f1e9be8dc00d5abe61500a7db1b8520d573e96d2
 X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/expiringdict/default.nix   | 44 +++++++++++++++++++
+ .../python-modules/drivelib/default.nix       | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/expiringdict/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/drivelib/default.nix
 
-diff --git a/pkgs/development/python-modules/expiringdict/default.nix b/pkgs/development/python-modules/expiringdict/default.nix
+diff --git a/pkgs/development/python-modules/drivelib/default.nix b/pkgs/development/python-modules/drivelib/default.nix
 new file mode 100644
-index 000000000000..23ca9c1c3f2a
+index 000000000000..526e58d14340
 --- /dev/null
-+++ b/pkgs/development/python-modules/expiringdict/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/drivelib/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
 +, buildPythonApplication
-+, fetchFromGitHub
-+, dill
-+, coverage
-+, coveralls
-+, mock
-+, nose
++, fetchPypi
++, expiringdict
++, google-auth-httplib2
++, google-auth-oauthlib
++, google-api-python-client
 +}:
 +
 +buildPythonApplication rec {
-+  pname = "expiringdict";
-+  version = "1.2.1";
++  pname = "drivelib";
++  version = "0.3.0";
 +
-+  # use fetchFromGitHub instead of fetchPypi because the test suite of
-+  # the package is not included into the PyPI tarball
-+  src = fetchFromGitHub {
-+    owner = "mailgun";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "07g1vxznmim78bankfl9brr01s31sksdcpwynq1yryh6xw9ri5xs";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1bz3dn6wm9mlm2w8czwjmhvf3ws3iggr57hvd8z8acl1qafr2g4m";
 +  };
 +
-+  checkInputs = [
-+    dill
-+    coverage
-+    coveralls
-+    mock
-+    nose
++  propagatedBuildInputs = [
++    google-api-python-client
++    google-auth-oauthlib
++    google-auth-httplib2
++    expiringdict
 +  ];
 +
-+  checkPhase = ''
-+    nosetests -v --with-coverage --cover-package=expiringdict
-+  '';
++  # tests depend on a google auth token
++  doCheck = false;
 +
-+  pythonImportsCheck = [ "expiringdict" ];
++  pythonImportsCheck = [ "drivelib" ];
 +
 +  meta = with lib; {
-+    description = "Dictionary with auto-expiring values for caching purposes";
-+    homepage = "https://pypi.org/project/expiringdict/";
-+    license = licenses.asl20;
++    description = "Easy access to the most common Google Drive API calls";
++    homepage = "https://pypi.org/project/drivelib/";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ gravndal ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c5d0dec90a9b..f9ad4bb415bb 100644
+index f9ad4bb415bb..6385d2bf2951 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2233,6 +2233,8 @@ in {
+@@ -2059,6 +2059,8 @@ in {
  
-   exifread = callPackage ../development/python-modules/exifread { };
+   drf-yasg = callPackage ../development/python-modules/drf-yasg { };
  
-+  expiringdict = callPackage ../development/python-modules/expiringdict { };
++  drivelib = callPackage ../development/python-modules/drivelib { };
 +
-   exrex = callPackage ../development/python-modules/exrex { };
+   drms = callPackage ../development/python-modules/drms { };
  
-   extras = callPackage ../development/python-modules/extras { };
+   dropbox = callPackage ../development/python-modules/dropbox { };
