@@ -1,13 +1,13 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mcomix3: init at 20201123
-Date: Wed, 25 Nov 2020 19:36:02 +0000
-Message-ID: <104908.rc530602839@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2020 19:38:07 +0000
+Message-ID: <104908.rc530603798@nixpkgs.nixlore.dev>
 In-Reply-To: <104908.rc530584121@nixpkgs.nixlore.dev>
 References: <104908@nixpkgs.nixlore.dev> <104908.rc530584121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104908#discussion_r530602839
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104908#discussion_r530603798
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    changelog = "https://github.com/multiSnow/mcomix3/blob/gtk3/ChangeLog";
 > +    license = licenses.gpl2Plus;
 
-So, can I mark this as resolved? Is there something like "if unfree allowed, then add unrar as build input"?
+I didn#t want to suggest that but people can't build it when they don't enable unfree packages, right?
