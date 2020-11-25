@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urh: 2.8.9 -> 2.9.0
-Date: Wed, 25 Nov 2020 11:59:14 +0000
-Message-ID: <104864.merged.1606305554@nixpkgs.nixlore.dev>
-In-Reply-To: <104864@nixpkgs.nixlore.dev>
-References: <104864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viber: 7.0.0.1035 -> 13.3.1.22
+Date: Wed, 25 Nov 2020 11:59:55 +0000
+Message-ID: <104880.c733664370@nixpkgs.nixlore.dev>
+In-Reply-To: <104880@nixpkgs.nixlore.dev>
+References: <104880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104864
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104880#issuecomment-733664370
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15a07be25037d7d13ad561fd4b0339850c4d120b.
+@SuperSandro2000 thanks, getting used to it.
