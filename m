@@ -1,12 +1,12 @@
 From: "djanatyn" <djanatyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] podcast: init at 0.17.5
-Date: Wed, 25 Nov 2020 00:55:56 +0000
-Message-ID: <103203.rc530039530@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2020 01:06:48 +0000
+Message-ID: <103203.rc530042761@nixpkgs.nixlore.dev>
 In-Reply-To: <103203.rc528858611@nixpkgs.nixlore.dev>
 References: <103203@nixpkgs.nixlore.dev> <103203.rc528858611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103203#discussion_r530039530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103203#discussion_r530042761
 X-GitHub-Login: djanatyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  cargoPatches = [ ./cargo-lock.patch ];
 
-I've submitted a pull request upstream: https://github.com/njaremko/podcast/pull/17
+The pull request was merged, so I'm removing the patch.
