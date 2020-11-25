@@ -1,39 +1,20 @@
-From: "Chris Forno" <jekor@jekor.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vips: add librsvg dependency
-Date: Wed, 25 Nov 2020 03:46:11 +0000
-Message-ID: <104855.patch.f2b2eb23f1d6@nixpkgs.nixlore.dev>
-In-Reply-To: <104855@nixpkgs.nixlore.dev>
-References: <104855@nixpkgs.nixlore.dev>
+Subject: Re: dvisvgm 2.10.1
+Date: Wed, 25 Nov 2020 03:49:22 +0000
+Message-ID: <104847.c733445591@nixpkgs.nixlore.dev>
+In-Reply-To: <104847@nixpkgs.nixlore.dev>
+References: <104847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104855/commits/f2b2eb23f1d600de0a008ee3d965e3f62871f975
-X-GitHub-Login: jekor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104847#issuecomment-733445591
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some vips operations on SVG files require librsvg.
----
- pkgs/tools/graphics/vips/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@veprbl I knew I forgot something! :smile: 
 
-diff --git a/pkgs/tools/graphics/vips/default.nix b/pkgs/tools/graphics/vips/default.nix
-index c85e89581243..2e745fc1a7c9 100644
---- a/pkgs/tools/graphics/vips/default.nix
-+++ b/pkgs/tools/graphics/vips/default.nix
-@@ -13,6 +13,7 @@
- , libgsf
- , libexif
- , libheif
-+, librsvg
- , ApplicationServices
- , python27
- , libpng
-@@ -63,6 +64,7 @@ stdenv.mkDerivation rec {
-     libexif
-     libheif
-     libpng
-+    librsvg
-     python27
-     libpng
-     expat
+I'm using emacs + org-mode, and am using the =unicode-math= package with =stix2-otf= along with lualatex. In order to preview equations, the pipeline goes
+> emacs makes a standalone document for compiling -> dvilualatex -> dvisvgm -> emacs loads resulting svg
+
+/However/, =dvisvgm= 2.9.1 doesn't understand the extended font data that lualatex emits (see the comments in https://tex.stackexchange.com/questions/537281/using-opentype-font-with-dvilualatex-and-dvisvgm), and so produces corrupt output images. This was fixed in 2.10.1, which was recently released and pushed to CTAN.
