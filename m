@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hakyll: unbreak
-Date: Wed, 25 Nov 2020 05:36:36 +0000
-Message-ID: <104273.c733477637@nixpkgs.nixlore.dev>
-In-Reply-To: <104273@nixpkgs.nixlore.dev>
-References: <104273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Update public-inbox to 1.8.0 and add systemd services
+Date: Wed, 25 Nov 2020 06:49:05 +0000
+Message-ID: <104457.c733504718@nixpkgs.nixlore.dev>
+In-Reply-To: <104457@nixpkgs.nixlore.dev>
+References: <104457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104273#issuecomment-733477637
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104457#issuecomment-733504718
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/* hackage-packages.nix is an auto-generated file -- DO NOT EDIT! */
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-You should remove it from pkgs/development/haskell-modules/configuration-hackage2nix.yaml see #73755
+https://discourse.nixos.org/t/prs-ready-for-review/3032/385
