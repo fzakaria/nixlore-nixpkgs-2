@@ -1,18 +1,17 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "Red Davies" <red@infect.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cassandra_2_2: 2.2.14 -> 2.2.19
-Date: Wed, 25 Nov 2020 02:07:34 +0000
-Message-ID: <104840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cassandra_2_2: 2.2.14 -> 2.2.19
+Date: Wed, 25 Nov 2020 02:07:35 +0000
+Message-ID: <104840.patch.ee1b13dd13ef@nixpkgs.nixlore.dev>
+In-Reply-To: <104840@nixpkgs.nixlore.dev>
+References: <104840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104840/commits/ee1b13dd13ef956b01a290f4da2b13e37830cd25
 X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Issue: #99743
 Reason: Fixes CVE-2020-13946 Apache Cassandra RMI Rebind Vulnerability
 
 Description:
@@ -26,21 +25,20 @@ Users should also be aware of CVE-2019-2684, a JRE vulnerability that enables
 this issue to be exploited remotely.
 
 2.2.x users should upgrade to 2.2.18
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104840
-base-commit: 668e7a441a851cc1eb15bcf91b725b3b8ce7dd50
+ pkgs/servers/nosql/cassandra/2.2.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/cassandra/2.2.nix b/pkgs/servers/nosql/cassandra/2.2.nix
+index f9966b1ccd5b..919fb44ee2e7 100644
+--- a/pkgs/servers/nosql/cassandra/2.2.nix
++++ b/pkgs/servers/nosql/cassandra/2.2.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... } @ args:
+ 
+ callPackage ./generic.nix (args // {
+-  version = "2.2.14";
+-  sha256 = "1b2x3q1ach44qg07sh8wr7d8a10n36w5522drd3p35djbiwa3d9q";
++  version = "2.2.19";
++  sha256 = "1f8axpxxpmzlb22k3lqsnw3096qjp6xd36brvq5xbdk698jw15jl";
+ })
