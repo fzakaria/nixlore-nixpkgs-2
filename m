@@ -1,55 +1,63 @@
 From: "Ivar" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] lhasa: cleanup
-Date: Wed, 25 Nov 2020 03:08:33 +0000
-Message-ID: <104849.patch.132496ec8d89@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] lrzip: cleanup
+Date: Wed, 25 Nov 2020 03:08:34 +0000
+Message-ID: <104849.patch.7bc24e464c2c@nixpkgs.nixlore.dev>
 In-Reply-To: <104849@nixpkgs.nixlore.dev>
 References: <104849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104849/commits/132496ec8d89296e0d5643861e9fbec19cd200ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104849/commits/7bc24e464c2c49d80f7ea2fa6d4c087dc752f6ca
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/lhasa/default.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ pkgs/tools/compression/lrzip/default.nix      | 12 ++++++------
+ pkgs/tools/compression/lrzip/default.upstream |  8 --------
+ 2 files changed, 6 insertions(+), 14 deletions(-)
+ delete mode 100644 pkgs/tools/compression/lrzip/default.upstream
 
-diff --git a/pkgs/tools/compression/lhasa/default.nix b/pkgs/tools/compression/lhasa/default.nix
-index edf42266acdb..0c8e39c057ff 100644
---- a/pkgs/tools/compression/lhasa/default.nix
-+++ b/pkgs/tools/compression/lhasa/default.nix
-@@ -1,21 +1,24 @@
--{stdenv, fetchurl}:
-+{ stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "lhasa";
-+  version = "0.3.1";
+diff --git a/pkgs/tools/compression/lrzip/default.nix b/pkgs/tools/compression/lrzip/default.nix
+index aaddb6299c4b..7b3f10fefe7f 100644
+--- a/pkgs/tools/compression/lrzip/default.nix
++++ b/pkgs/tools/compression/lrzip/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, zlib, lzo, bzip2, nasm, perl}:
++{ stdenv, fetchurl, zlib, lzo, bzip2, nasm, perl }:
  
--stdenv.mkDerivation {
--  name = "lhasa-0.3.1";
-   src = fetchurl {
--    url = "https://soulsphere.org/projects/lhasa/lhasa-0.3.1.tar.gz";
-+    url = "https://soulsphere.org/projects/lhasa/lhasa-${version}.tar.gz";
-     sha256 = "092zi9av18ma20c6h9448k0bapvx2plnp292741dvfd9hmgqxc1z";
+ stdenv.mkDerivation rec {
+   version = "0.631";
+@@ -9,13 +9,13 @@ stdenv.mkDerivation rec {
+     sha256 = "0mb449vmmwpkalq732jdyginvql57nxyd31sszb108yps1lf448d";
    };
+ 
+-  buildInputs = [ zlib lzo bzip2 nasm perl ];
++  nativeBuildInputs = [ nasm perl ];
++  buildInputs = [ zlib lzo bzip2 ];
+ 
 -  meta = {
-+
 +  meta = with stdenv.lib; {
-     description = "Free Software replacement for the Unix LHA tool";
-     longDescription = ''
-       Lhasa is a Free Software replacement for the Unix LHA tool, for
-       decompressing .lzh (LHA / LHarc) and .lzs (LArc) archives. The backend for
-       the tool is a library, so that it can be reused for other purposes.
-     '';
--    license = stdenv.lib.licenses.isc;
-+    license = licenses.isc;
-     homepage = "http://fragglet.github.io/lhasa";
--    maintainers = with stdenv.lib; [ maintainers.sander ];
--    platforms = with stdenv.lib.platforms; linux ++ darwin;
-+    maintainers = [ maintainers.sander ];
+     homepage = "http://ck.kolivas.org/apps/lrzip/";
+     description = "The CK LRZIP compression program (LZMA + RZIP)";
+-    license = stdenv.lib.licenses.gpl2Plus;
+-    inherit version;
+-    platforms = stdenv.lib.platforms.unix;
++    license = licenses.gpl2Plus;
 +    platforms = platforms.unix;
    };
  }
+diff --git a/pkgs/tools/compression/lrzip/default.upstream b/pkgs/tools/compression/lrzip/default.upstream
+deleted file mode 100644
+index 1b8345986374..000000000000
+--- a/pkgs/tools/compression/lrzip/default.upstream
++++ /dev/null
+@@ -1,8 +0,0 @@
+-url http://ck.kolivas.org/apps/lrzip/
+-version_link '[.]tar[.]bz2$'
+-
+-do_overwrite () {
+-  ensure_hash
+-  set_var_value version "$CURRENT_VERSION"
+-  set_var_value sha256 "$CURRENT_HASH"
+-}
