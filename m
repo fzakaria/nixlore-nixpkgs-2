@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add freeciv service
-Date: Wed, 25 Nov 2020 06:49:06 +0000
-Message-ID: <104460.c733504726@nixpkgs.nixlore.dev>
-In-Reply-To: <104460@nixpkgs.nixlore.dev>
-References: <104460@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocaml-ng.ocamlPackages=5F4=5F12.ocaml:_init_at_?= =?utf-8?q?4.12.0-=CE=B11?=
+Date: Wed, 25 Nov 2020 06:55:45 +0000
+Message-ID: <104145.merged.1606287345@nixpkgs.nixlore.dev>
+In-Reply-To: <104145@nixpkgs.nixlore.dev>
+References: <104145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104460#issuecomment-733504726
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104145
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/385
+Merged into master as 254f2bad97c4148aa1a6e2f484d9849a63c5dcfa.
