@@ -1,113 +1,87 @@
 From: "Damien Diederen" <dd@crosstwine.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] zookeeper: 3.4.12 -> 3.6.2
-Date: Wed, 25 Nov 2020 12:23:09 +0000
-Message-ID: <104889.patch.f77d01ffc591@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] zookeeper_mt: 3.4.12 -> 3.6.2
+Date: Wed, 25 Nov 2020 12:23:10 +0000
+Message-ID: <104889.patch.afc1994f43e2@nixpkgs.nixlore.dev>
 In-Reply-To: <104889@nixpkgs.nixlore.dev>
 References: <104889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104889/commits/f77d01ffc5916711be911d56b8206c61c022aab5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104889/commits/afc1994f43e2ca2347370d85feac3e90452d9139
 X-GitHub-Login: ztzg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A big jump, but the structure hasn't changed much.
-
-This recipe is still based on a binary release provided by upstream.
-
-(It might be interesting to start doing our own builds at some point,
-to split client from server, and/or to create packages for removed
-"contribs" such as 'zooInspector'.  Upstream intends to further slim
-down its release tarballs as most deployments only need specific assets.)
 ---
- nixos/doc/manual/release-notes/rl-2103.xml |  7 +++++
- pkgs/servers/zookeeper/default.nix         | 34 +++++++---------------
- 2 files changed, 18 insertions(+), 23 deletions(-)
+ .../libraries/zookeeper_mt/default.nix        | 51 ++++++++++++++++---
+ 1 file changed, 43 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
-index ffb00aa0362e..f760398e2625 100644
---- a/nixos/doc/manual/release-notes/rl-2103.xml
-+++ b/nixos/doc/manual/release-notes/rl-2103.xml
-@@ -370,6 +370,13 @@
-      and rebooting.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+     The <package>zookeeper</package> package does not provide
-+     <literal>zooInspector.sh</literal> anymore, as that "contrib" has
-+     been dropped from upstream releases.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- </section>
-diff --git a/pkgs/servers/zookeeper/default.nix b/pkgs/servers/zookeeper/default.nix
-index b0685d7f9546..5777532d9474 100644
---- a/pkgs/servers/zookeeper/default.nix
-+++ b/pkgs/servers/zookeeper/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/libraries/zookeeper_mt/default.nix b/pkgs/development/libraries/zookeeper_mt/default.nix
+index 0015600f970f..ea786d770eb6 100644
+--- a/pkgs/development/libraries/zookeeper_mt/default.nix
++++ b/pkgs/development/libraries/zookeeper_mt/default.nix
+@@ -1,21 +1,56 @@
+-{ stdenv, zookeeper, bash }:
++{ stdenv
++, fetchurl
++, autoreconfHook
++, jre
++, openssl
++, pkg-config
++# We depend on ZooKeeper for the Jute compiler.
++, zookeeper
++}:
  
  stdenv.mkDerivation rec {
-   pname = "zookeeper";
--  version = "3.4.13";
-+  version = "3.6.2";
+-  name = "zookeeper_mt-${stdenv.lib.getVersion zookeeper}";
++  pname = "zookeeper_mt";
++  version = stdenv.lib.getVersion zookeeper;
  
-   src = fetchurl {
--    url = "mirror://apache/zookeeper/${pname}-${version}/${pname}-${version}.tar.gz";
--    sha256 = "0karf13zks3ba2rdmma2lyabvmasc04cjmgxp227f0nj8677kvbw";
-+    url = "mirror://apache/zookeeper/${pname}-${version}/apache-${pname}-${version}-bin.tar.gz";
-+    sha512 = "caff5111bb6876b7124760bc006e6fa2523efa54b99321a3c9cd8192ea0d5596abc7d70a054b1aac9b20a411407dae7611c7aba870c23bff28eb1643ba499199";
-   };
+-  src = zookeeper.src;
++  src = fetchurl {
++    url = "mirror://apache/zookeeper/${zookeeper.pname}-${version}/apache-${zookeeper.pname}-${version}.tar.gz";
++    sha512 = "16994067d460a1b6af6a71f3458c64ee32629e876a1ff6646d57be62f1a5adab57462af84074ecaded4186dd3fde035ee24cd9d578b8e5044073eb05f4ab9c3e";
++  };
++
++  sourceRoot = "apache-${zookeeper.pname}-${version}/zookeeper-client/zookeeper-client-c";
++
++  nativeBuildInputs = [
++    autoreconfHook
++    jre
++  ];
  
-   buildInputs = [ makeWrapper jre ];
-@@ -15,40 +15,28 @@ stdenv.mkDerivation rec {
+-  setSourceRoot = "export sourceRoot=${zookeeper.name}/src/c";
++  buildInputs = [
++    openssl
++    pkg-config
++    zookeeper
++  ];
  
-   installPhase = ''
-     mkdir -p $out
--    cp -R conf docs lib ${pname}-${version}.jar $out
-+    cp -R conf docs lib $out
-+    # Without this, zkCli.sh tries creating a log file in the Nix store.
-+    substituteInPlace $out/conf/log4j.properties \
-+        --replace 'INFO, RFAAUDIT' 'INFO, CONSOLE'
-     mkdir -p $out/bin
--    cp -R bin/{zkCli,zkCleanup,zkEnv,zkServer}.sh $out/bin
-+    cp -R bin/{zkCli,zkCleanup,zkEnv,zkServer,zkSnapShotToolkit,zkTxnLogToolkit}.sh $out/bin
-     patchShebangs $out/bin
-     substituteInPlace $out/bin/zkServer.sh \
-         --replace /bin/echo ${coreutils}/bin/echo
--    for i in $out/bin/{zkCli,zkCleanup,zkServer}.sh; do
-+    for i in $out/bin/{zkCli,zkCleanup,zkServer,zkSnapShotToolkit,zkTxnLogToolkit}.sh; do
-       wrapProgram $i \
-         --set JAVA_HOME "${jre}" \
-         --prefix PATH : "${bash}/bin"
-     done
-     chmod -x $out/bin/zkEnv.sh
--
--    mkdir -p $out/share/zooinspector
--    cp -r contrib/ZooInspector/{${pname}-${version}-ZooInspector.jar,icons,lib,config} $out/share/zooinspector
--
--    classpath="$out/${pname}-${version}.jar:$out/share/zooinspector/${pname}-${version}-ZooInspector.jar"
--    for jar in $out/lib/*.jar $out/share/zooinspector/lib/*.jar; do
--      classpath="$classpath:$jar"
--    done
--
--    cat << EOF > $out/bin/zooInspector.sh
--    #!${runtimeShell}
--    cd $out/share/zooinspector
--    exec ${jre}/bin/java -cp $classpath org.apache.zookeeper.inspector.ZooInspector
--    EOF
--    chmod +x $out/bin/zooInspector.sh
-   '';
+-  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString (!stdenv.isDarwin) "-Wno-error=format-overflow -Wno-error=stringop-truncation";
++  # Generate the C marshallers/unmarshallers for the Jute-encoded
++  # definitions.
++  preConfigure = ''
++    mkdir generated
++    cd generated
++    java -cp ${zookeeper}/lib/${zookeeper.pname}-jute-${version}.jar \
++        org.apache.jute.compiler.generated.Rcc -l c \
++        ../../../zookeeper-jute/src/main/resources/zookeeper.jute
++    cd ..
++  '';
+ 
+-  buildInputs = [ zookeeper bash ];
++  configureFlags = [
++    # We're not going to start test servers in the sandbox anyway.
++    "--without-cppunit"
++  ];
  
    meta = with stdenv.lib; {
 -    homepage = "http://zookeeper.apache.org";
 +    homepage = "https://zookeeper.apache.org";
      description = "Apache Zookeeper";
      license = licenses.asl20;
--    maintainers = with maintainers; [ nathan-gs cstrahan pradeepchhetri ];
-+    maintainers = with maintainers; [ nathan-gs cstrahan pradeepchhetri ztzg ];
+-    maintainers = [ maintainers.commandodev ];
++    maintainers = with maintainers; [ commandodev ztzg ];
      platforms = platforms.unix;
    };
  }
