@@ -1,23 +1,18 @@
 From: "luc65r" <luc65r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] Bump gcc to gcc10 and binutils to 2.34
-Date: Tue, 24 Nov 2020 17:08:01 +0000
-Message-ID: <89793.rc529738954@nixpkgs.nixlore.dev>
-In-Reply-To: <89793.rc523732626@nixpkgs.nixlore.dev>
-References: <89793@nixpkgs.nixlore.dev> <89793.rc523732626@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2020 13:43:35 +0000
+Message-ID: <89793.c733714297@nixpkgs.nixlore.dev>
+In-Reply-To: <89793@nixpkgs.nixlore.dev>
+References: <89793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793#discussion_r529738954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89793#issuecomment-733714297
 X-GitHub-Login: luc65r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cffi/default.nix b/pkgs/development/python-modules/cffi/default.nix
-> @@ -32,7 +32,7 @@ if isPyPy then null else buildPythonPackage rec {
->    NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.cc.isClang
->      "-Wno-unused-command-line-argument -Wno-unreachable-code";
->  
-> -  doCheck = !stdenv.hostPlatform.isMusl && !stdenv.isDarwin; # TODO: Investigate
-> +  doCheck = false; #!stdenv.hostPlatform.isMusl && !stdenv.isDarwin; # TODO: Investigate
+> A quick look at the Hydra jobset shows that Qt 5.14, specifically qtlocation-5.14.2, needs fixing. Mutter as well.
 
-A lot of `AssertionError: assert 'linux' == 'win32'` and `OSError: ctypes.util.find_library() did not manage to locate a library called 'm'`
+I think a lot of job failure is due to the branch being based on staging.
+Most of the jobs that fail here fail on staging too. The thing is I wont compile all staging to compare the jobs that fail.
