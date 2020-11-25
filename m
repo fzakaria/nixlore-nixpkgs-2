@@ -1,55 +1,59 @@
 From: "Ivar" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] rzip: cleanup
-Date: Wed, 25 Nov 2020 03:08:25 +0000
-Message-ID: <104849.patch.8a6f832890da@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] brotli: cleanup
+Date: Wed, 25 Nov 2020 03:08:26 +0000
+Message-ID: <104849.patch.504efb93fd0c@nixpkgs.nixlore.dev>
 In-Reply-To: <104849@nixpkgs.nixlore.dev>
 References: <104849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104849/commits/8a6f832890da4985d86a750093b14ea08520eadb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104849/commits/504efb93fd0ca56c8f01034bbe6f8aeeb60656cf
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/rzip/default.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/tools/compression/brotli/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/compression/rzip/default.nix b/pkgs/tools/compression/rzip/default.nix
-index fe4ac14ad021..b202f1aa7981 100644
---- a/pkgs/tools/compression/rzip/default.nix
-+++ b/pkgs/tools/compression/rzip/default.nix
-@@ -1,11 +1,14 @@
--{stdenv, fetchurl, fetchpatch, bzip2}:
-+{ stdenv, fetchurl, fetchpatch, bzip2 }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "rzip";
-+  version = "2.1";
- 
--stdenv.mkDerivation {
--  name = "rzip-2.1";
-   src = fetchurl {
--    url = "mirror://samba/rzip/rzip-2.1.tar.gz";
-+    url = "mirror://samba/rzip/rzip-${version}.tar.gz";
-     sha256 = "4bb96f4d58ccf16749ed3f836957ce97dbcff3e3ee5fd50266229a48f89815b7";
+diff --git a/pkgs/tools/compression/brotli/default.nix b/pkgs/tools/compression/brotli/default.nix
+index f4f0ac41563a..59ee89614fb0 100644
+--- a/pkgs/tools/compression/brotli/default.nix
++++ b/pkgs/tools/compression/brotli/default.nix
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "brotli";
+-    rev = "v" + version;
++    rev = "v${version}";
+     sha256 = "z6Dhrabav1MDQ4rAcXaDv0aN+qOoh9cvoXZqEWBB13c=";
    };
-+
-   buildInputs = [ bzip2 ];
  
-   patches = [
-@@ -16,10 +19,10 @@ stdenv.mkDerivation {
-     })
-   ];
+@@ -22,8 +22,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sOeXNVsCaBSD9i82GRUDrkyreGeQ7qaJWjjy/uLL0/0=";
+   });
  
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = "https://rzip.samba.org/";
-     description = "Compression program";
--    license = stdenv.lib.licenses.gpl2Plus;
--    platforms = stdenv.lib.platforms.unix;
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.unix;
-   };
- }
+-  cmakeFlags = []
+-    ++ stdenv.lib.optional staticOnly "-DBUILD_SHARED_LIBS=OFF";
++  cmakeFlags = stdenv.lib.optional staticOnly "-DBUILD_SHARED_LIBS=OFF";
+ 
+   outputs = [ "out" "dev" "lib" ];
+ 
+@@ -52,9 +51,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with stdenv.lib; {
+     inherit (src.meta) homepage;
+-
+     description = "A generic-purpose lossless compression algorithm and tool";
+-
+     longDescription =
+       ''  Brotli is a generic-purpose lossless compression algorithm that
+           compresses data using a combination of a modern variant of the LZ77
+@@ -67,7 +64,6 @@ stdenv.mkDerivation rec {
+           in the following internet draft:
+           http://www.ietf.org/id/draft-alakuijala-brotli
+       '';
+-
+     license = licenses.mit;
+     maintainers = with maintainers; [ freezeboy ];
+     platforms = platforms.all;
