@@ -1,25 +1,43 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meli: fix runtime error with libnotmuch5
-Date: Wed, 25 Nov 2020 09:32:09 +0000
-Message-ID: <104876.rc530227395@nixpkgs.nixlore.dev>
-In-Reply-To: <104876.rc530224829@nixpkgs.nixlore.dev>
-References: <104876@nixpkgs.nixlore.dev> <104876.rc530224829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] viber: 7.0.0.1035 -> 13.3.1.22
+Date: Wed, 25 Nov 2020 09:33:35 +0000
+Message-ID: <104880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104876#discussion_r530227395
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104880
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/meli/default.nix b/pkgs/applications/networking/mailreaders/meli/default.nix
-> @@ -39,6 +40,8 @@ rustPlatform.buildRustPackage rec {
->      mkdir -p $out/share/man/man5
->      gzip < docs/meli.conf.5 > $out/share/man/man5/meli.conf.5.gz
->      gzip < docs/meli-themes.5 > $out/share/man/man5/meli-themes.5.gz
-> +  '' + lib.optionalString withNotmuch ''
-> +    wrapProgram $out/bin/meli --set LD_LIBRARY_PATH ${notmuch}/lib
+###### Motivation for this change
+```console
+trying https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 95.0M  100 95.0M    0     0  10.7M      0  0:00:08  0:00:08 --:--:-- 11.1M
+hash mismatch in fixed-output derivation '/nix/store/gb3nafqslnmmrz3853wxll4k4vdjj68b-viber.deb':
+  wanted: sha256:06mp2wvqx4y6rd5gs2mh442qcykjrrvwnkhlpx0lara331i2p0lj
+  got:    sha256:0rs26x0lycavybn6k1hbb5kzms0zzcmxlrmi4g8k7vyafj6s8dqh
+cannot build derivation '/nix/store/5hlb0lc3bqg9zq2c5pwff4fyih67f8ip-viber-7.0.0.1035.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/j6l7p7x7azmk1ayf7j102jgv51iwl9zi-system-path.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/3rdwp8765ck93vwblwqcql73a1lbpaa8-nixos-system-mac-21.03pre253060.a322b32e9d7.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/3rdwp8765ck93vwblwqcql73a1lbpaa8-nixos-system-mac-21.03pre253060.a322b32e9d7.drv' failed
+```
+###### Things done
 
-Yeah I also wondered about it. For some reason they load it at runtime in this way: https://git.meli.delivery/meli/meli/src/branch/master/melib/src/backends.rs#L159
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Probably so they can distribute meli without building against libnotmuch?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104880
+base-commit: b000c18b02fcad6e6b64b54e2203aa225ce808a5
