@@ -1,25 +1,32 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium via ozone/wayland can not play videos
-Date: Wed, 25 Nov 2020 12:40:38 +0000
-Message-ID: <104885.c733682860@nixpkgs.nixlore.dev>
-In-Reply-To: <104885@nixpkgs.nixlore.dev>
-References: <104885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpc-qt: Fix compilation failure due to mpv changes
+Date: Wed, 25 Nov 2020 12:43:00 +0000
+Message-ID: <104892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104885#issuecomment-733682860
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104892
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm aware of this issue but I'm not sure if this is due to our packaging or an upstream issue.
-Do you know if playing videos is supposed to work with both `use_x11` and `use_ozone` (e.g. if it works with Google Chrome or on other distributions)?
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/pull/104865#issuecomment-733677815
 
-I know that at least VA-API isn't implemented for Ozone/Wayland yet but software playback is probably supposed to work (though I don't know anything about that and Ozone/Wayland is still experimental). 
+###### Things done
 
-The following error message is potentially interesting in this regard:
-```
-[9017:13:1125/115347.527278:ERROR:client_native_pixmap_dmabuf.cc(252)] Failed to mmap dmabuf: Permission denied (13)
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-(IIRC I got a "not implemented" error from `client_native_pixmap_dmabuf.cc` when I tested it.)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104892
+base-commit: 493562c72dd9060f06bdc47d0d29c95177e02c77
