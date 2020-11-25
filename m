@@ -1,17 +1,17 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rescuetime: add an updateScript
-Date: Wed, 25 Nov 2020 17:54:09 +0000
-Message-ID: <104918.r538735593@nixpkgs.nixlore.dev>
-In-Reply-To: <104918@nixpkgs.nixlore.dev>
-References: <104918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.16.76 -> 1.17.73
+Date: Wed, 25 Nov 2020 17:56:44 +0000
+Message-ID: <104645.r538737398@nixpkgs.nixlore.dev>
+In-Reply-To: <104645@nixpkgs.nixlore.dev>
+References: <104645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104918#pullrequestreview-538735593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104645#pullrequestreview-538737398
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Change the commit message to `rescuetime: add an updateScript`
+Reviewed-by: prusnak <prusnak@users.noreply.github.com>
