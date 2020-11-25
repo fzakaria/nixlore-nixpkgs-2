@@ -1,65 +1,41 @@
-From: "Sebastien Braun" <sebastien@sebbraun.de>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] git: Use asciidoctor instead of asciidoc for manpages
-Date: Wed, 25 Nov 2020 13:18:42 +0000
-Message-ID: <104896.patch.f93847840d97@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] git: 2.29.1 -> 2.29.2
+Date: Wed, 25 Nov 2020 13:18:43 +0000
+Message-ID: <104896.patch.85e1b382fd3a@nixpkgs.nixlore.dev>
 In-Reply-To: <104896@nixpkgs.nixlore.dev>
 References: <104896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104896/commits/f93847840d97a66c7ae3c449f8a573be5731008a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104896/commits/85e1b382fd3a1e110c8913d82f30cbfe8e759336
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Asciidoc is severely outdated and is replaced by asciidoctor.
-Eliminating asciidoc gets rid of a python2 dependency, see
-https://github.com/NixOS/nixpkgs/issues/101964
-
-(cherry picked from commit bbf96d898b96ea2d1ff19a09e545499e4f32d8d0)
+(cherry picked from commit 6a1782986d54fa2c87853780e7464b489455c447)
 ---
- .../version-management/git-and-tools/git/default.nix   | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../version-management/git-and-tools/git/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 9629e93266a2..e293f71fe653 100644
+index e293f71fe653..1cb78811e72f 100644
 --- a/pkgs/applications/version-management/git-and-tools/git/default.nix
 +++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -2,7 +2,7 @@
- , curl, openssl, zlib, expat, perlPackages, python3, gettext, cpio
- , gnugrep, gnused, gawk, coreutils # needed at runtime by git-filter-branch etc
- , openssh, pcre2
--, asciidoc, texinfo, xmlto, docbook2x, docbook_xsl, docbook_xml_dtd_45
-+, asciidoctor, texinfo, xmlto, docbook2x, docbook_xsl, docbook_xsl_ns, docbook_xml_dtd_45
- , libxslt, tcl, tk, makeWrapper, libiconv
- , svnSupport, subversionClient, perlLibs, smtpPerlLibs
- , perlSupport ? true
-@@ -65,8 +65,8 @@ stdenv.mkDerivation {
-   '';
+@@ -22,7 +22,7 @@ assert sendEmailSupport -> perlSupport;
+ assert svnSupport -> perlSupport;
  
-   nativeBuildInputs = [ gettext perlPackages.perl ]
--    ++ stdenv.lib.optionals withManual [ asciidoc texinfo xmlto docbook2x
--         docbook_xsl docbook_xml_dtd_45 libxslt ];
-+    ++ stdenv.lib.optionals withManual [ asciidoctor texinfo xmlto docbook2x
-+         docbook_xsl docbook_xsl_ns docbook_xml_dtd_45 libxslt ];
-   buildInputs = [curl openssl zlib expat cpio makeWrapper libiconv]
-     ++ stdenv.lib.optionals perlSupport [ perlPackages.perl ]
-     ++ stdenv.lib.optionals guiSupport [tcl tk]
-@@ -145,7 +145,7 @@ stdenv.mkDerivation {
-       }
+ let
+-  version = "2.29.1";
++  version = "2.29.2";
+   svn = subversionClient.override { perlBindings = perlSupport; };
  
-       # Install git-subtree.
--      make -C contrib/subtree install ${stdenv.lib.optionalString withManual "install-doc"}
-+      make -C contrib/subtree install ${stdenv.lib.optionalString withManual "USE_ASCIIDOCTOR=1 install-doc"}
-       rm -rf contrib/subtree
+   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
+@@ -34,7 +34,7 @@ stdenv.mkDerivation {
  
-       # Install contrib stuff.
-@@ -236,7 +236,7 @@ stdenv.mkDerivation {
-       '')
+   src = fetchurl {
+     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
+-    sha256 = "1cxd2h0k6bhv25avnk40h0pahgc7vgs37dc6kmln3pfhjyb6019h";
++    sha256 = "1h87yv117ypnc0yi86941089c14n91gixk8b6shj2y35prp47z7j";
+   };
  
-    + stdenv.lib.optionalString withManual ''# Install man pages and Info manual
--       make -j $NIX_BUILD_CORES -l $NIX_BUILD_CORES PERL_PATH="${buildPackages.perl}/bin/perl" cmd-list.made install install-html install-info \
-+       make -j $NIX_BUILD_CORES -l $NIX_BUILD_CORES USE_ASCIIDOCTOR=1 PERL_PATH="${buildPackages.perl}/bin/perl" cmd-list.made install install-html install-info \
-          -C Documentation ''
- 
-    + (if guiSupport then ''
+   outputs = [ "out" ] ++ stdenv.lib.optional withManual "doc";
