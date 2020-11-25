@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eduke32: fix version number, use string interpolation for src.url
-Date: Wed, 25 Nov 2020 21:54:37 +0000
-Message-ID: <104936.merged.1606341277@nixpkgs.nixlore.dev>
-In-Reply-To: <104936@nixpkgs.nixlore.dev>
-References: <104936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [20.09] webkitgtk: 2.28.4 -> 2.30.3
+Date: Wed, 25 Nov 2020 21:54:42 +0000
+Message-ID: <104820.merged.1606341282@nixpkgs.nixlore.dev>
+In-Reply-To: <104820@nixpkgs.nixlore.dev>
+References: <104820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104936
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104820
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f2e5f0b79d9d451689cdd83d3102bfcc6c420f0.
+Merged into release-20.09 as 6abfce396cbe2ca50aaf6840d60d95e2af1ac715.
