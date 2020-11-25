@@ -1,20 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python37Packages.jupyterlab-git: 0.22.3 -> 0.23.1
-Date: Wed, 25 Nov 2020 13:13:58 +0000
-Message-ID: <104893.c733698944@nixpkgs.nixlore.dev>
-In-Reply-To: <104893@nixpkgs.nixlore.dev>
-References: <104893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdds: mark broken on darwin
+Date: Wed, 25 Nov 2020 13:16:13 +0000
+Message-ID: <104887.c733700067@nixpkgs.nixlore.dev>
+In-Reply-To: <104887@nixpkgs.nixlore.dev>
+References: <104887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104893#issuecomment-733698944
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104887#issuecomment-733700067
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104893` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 package built:
-
-- python37Packages.jupyterlab-git
-- python38Packages.jupyterlab-git
+I think you can fix the darwin build with:
+```diff
+--- i/pkgs/development/libraries/mdds/default.nix
++++ w/pkgs/development/libraries/mdds/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, boost }:
++{ stdenv, fetchurl, boost, llvmPackages }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mdds";
+@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
+     cp "$out/share/pkgconfig/"* "$out/lib/pkgconfig"
+   '';
+ 
++  buildInputs = stdenv.lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ];
++
+   checkInputs = [ boost ];
+ 
+   meta = with stdenv.lib; {
+```
