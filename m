@@ -1,15 +1,20 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdds: mark broken on darwin
-Date: Wed, 25 Nov 2020 13:13:38 +0000
-Message-ID: <104887.merged.1606310018@nixpkgs.nixlore.dev>
-In-Reply-To: <104887@nixpkgs.nixlore.dev>
-References: <104887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python37Packages.jupyterlab-git: 0.22.3 -> 0.23.1
+Date: Wed, 25 Nov 2020 13:13:58 +0000
+Message-ID: <104893.c733698944@nixpkgs.nixlore.dev>
+In-Reply-To: <104893@nixpkgs.nixlore.dev>
+References: <104893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104887
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104893#issuecomment-733698944
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be9410564a6fe0a0cb22aefe7f6fa1898f53cd24.
+Result of `nixpkgs-review pr 104893` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 package built:
+
+- python37Packages.jupyterlab-git
+- python38Packages.jupyterlab-git
