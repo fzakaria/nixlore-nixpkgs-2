@@ -1,17 +1,16 @@
-From: "redvers" <redvers@users.noreply.github.com>
+From: "Red Davies" <red@infect.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] corosync: 2.4.3 -> 2.4.5
-Date: Wed, 25 Nov 2020 04:11:46 +0000
-Message-ID: <104857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] corosync: 2.4.3 -> 2.4.5
+Date: Wed, 25 Nov 2020 04:11:47 +0000
+Message-ID: <104857.patch.2ddb0c7400df@nixpkgs.nixlore.dev>
+In-Reply-To: <104857@nixpkgs.nixlore.dev>
+References: <104857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104857/commits/2ddb0c7400df9e204ebae61a4f3411e17f53d8cf
 X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-###### Motivation for this change
 
 Reason0: Changed name metadata to pname and version metadata.
 Reason1: Fixes CVE-2018-1084
@@ -25,21 +24,27 @@ attempts will likely cause a denial-of-service condition.
 Fixed in 2.4.4
 
 See issue: #90784
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104857
-base-commit: cb7b8bcd845501688130e0e9ff67ee89afabdd14
+ pkgs/servers/corosync/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/corosync/default.nix b/pkgs/servers/corosync/default.nix
+index 5a209549d352..693ab0042f3d 100644
+--- a/pkgs/servers/corosync/default.nix
++++ b/pkgs/servers/corosync/default.nix
+@@ -9,11 +9,12 @@
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+-  name = "corosync-2.4.3";
++  pname = "corosync";
++  version = "2.4.5";
+ 
+   src = fetchurl {
+-    url = "http://build.clusterlabs.org/corosync/releases/${name}.tar.gz";
+-    sha256 = "15y5la04qn2lh1gabyifygzpa4dx3ndk5yhmaf7azxyjx0if9rxi";
++    url = "http://build.clusterlabs.org/corosync/releases/${pname}-${version}.tar.gz";
++    sha256 = "0pxs18vci9kq3qnqsg5i1h35jrxxiccwbm0mzja3g8j3izdsyvmb";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper pkgconfig ];
