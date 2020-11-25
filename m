@@ -1,33 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdds: mark broken on darwin
-Date: Wed, 25 Nov 2020 11:23:16 +0000
-Message-ID: <104887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdds: mark broken on darwin
+Date: Wed, 25 Nov 2020 11:23:17 +0000
+Message-ID: <104887.patch.f6dfcaa3c8d0@nixpkgs.nixlore.dev>
+In-Reply-To: <104887@nixpkgs.nixlore.dev>
+References: <104887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104887/commits/f6dfcaa3c8d077f366c06670de6692a1d2fdccf8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#102572
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104887
-base-commit: dc7e5b8c75bc25e020ada02c84d7b345ae22cf85
+ pkgs/development/libraries/mdds/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/libraries/mdds/default.nix b/pkgs/development/libraries/mdds/default.nix
+index a65e6b2153d7..d45e37753071 100644
+--- a/pkgs/development/libraries/mdds/default.nix
++++ b/pkgs/development/libraries/mdds/default.nix
+@@ -21,6 +21,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://gitlab.com/mdds/mdds";
+     description = "A collection of multi-dimensional data structure and indexing algorithm";
+     platforms = platforms.all;
++    broken = stdenv.isDarwin;
+     license = licenses.mit;
+   };
+ }
