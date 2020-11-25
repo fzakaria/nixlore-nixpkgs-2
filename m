@@ -1,26 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty: 0.6.0-rc1 -> 0.6.0
-Date: Wed, 25 Nov 2020 06:58:31 +0000
-Message-ID: <104833.r538201307@nixpkgs.nixlore.dev>
-In-Reply-To: <104833@nixpkgs.nixlore.dev>
-References: <104833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chicken: fix cross-compilation
+Date: Wed, 25 Nov 2020 07:05:21 +0000
+Message-ID: <104775.c733511397@nixpkgs.nixlore.dev>
+In-Reply-To: <104775@nixpkgs.nixlore.dev>
+References: <104775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104833#pullrequestreview-538201307
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104775#issuecomment-733511397
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-gui launches fine
+Using the compiler on the target doesn't seem to work,
 
 ```
-https://github.com/NixOS/nixpkgs/pull/104833
-1 package built:
-alacritty
-```
+reMarkable: ~/ /nix/store/j9s0lgiszr2sy8x270hdhgjqsab432ni-chicken-5.2.0-armv7l-unknown-linux-gnueabihf/bin/csc hello.scm                                                            
+sh: armv7l-unknown-linux-gnueabihf-armv7l-unknown-linux-gnueabihf-gcc: command not found
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Error: shell command terminated with non-zero exit status 32512: 'armv7l-unknown-linux-gnueabihf-armv7l-unknown-linux-gnueabihf-gcc' 'hello.c' -o 'hello.o' -c  -fno-strict-aliasing -fwrapv -DHAVE_CHICKEN_CONFIG_H -DC_ENABLE_PTABLES -Os -fomit-frame-pointer -I/nix/store/j9s0lgiszr2sy8x270hdhgjqsab432ni-chicken-5.2.0-armv7l-unknown-linux-gnueabihf/include/chicken
+```
