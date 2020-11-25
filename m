@@ -1,19 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krew: init at 0.4.0
-Date: Wed, 25 Nov 2020 19:27:15 +0000
-Message-ID: <104910.c733906543@nixpkgs.nixlore.dev>
-In-Reply-To: <104910@nixpkgs.nixlore.dev>
-References: <104910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] zookeeper: 3.4.12 -> 3.6.2 & assorted changes
+Date: Wed, 25 Nov 2020 19:28:45 +0000
+Message-ID: <104889.rc530599339@nixpkgs.nixlore.dev>
+In-Reply-To: <104889.patch.afc1994f43e2@nixpkgs.nixlore.dev>
+References: <104889@nixpkgs.nixlore.dev> <104889.patch.afc1994f43e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104910#issuecomment-733906543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104889#discussion_r530599339
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104910` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/zookeeper_mt/default.nix b/pkgs/development/libraries/zookeeper_mt/default.nix
+> @@ -1,21 +1,64 @@
+> [...]
+> +    jre
+> +    libtool
+> +  ];
+>  
+> -  setSourceRoot = "export sourceRoot=${zookeeper.name}/src/c";
+> +  buildInputs = [
+> +    openssl
+> +    pkgconfig
 
-  1 package built:
-
-- krew
+```suggestion
+    pkg-config
+```
