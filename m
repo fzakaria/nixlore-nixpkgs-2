@@ -1,23 +1,30 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meli: fix runtime error with libnotmuch5
-Date: Wed, 25 Nov 2020 10:02:59 +0000
-Message-ID: <104876.rc530248894@nixpkgs.nixlore.dev>
-In-Reply-To: <104876.rc530224829@nixpkgs.nixlore.dev>
-References: <104876@nixpkgs.nixlore.dev> <104876.rc530224829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wordgrinder: 0.7.2 -> 0.8
+Date: Wed, 25 Nov 2020 10:03:19 +0000
+Message-ID: <104882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104876#discussion_r530248894
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104882
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/meli/default.nix b/pkgs/applications/networking/mailreaders/meli/default.nix
-> @@ -39,6 +40,8 @@ rustPlatform.buildRustPackage rec {
->      mkdir -p $out/share/man/man5
->      gzip < docs/meli.conf.5 > $out/share/man/man5/meli.conf.5.gz
->      gzip < docs/meli-themes.5 > $out/share/man/man5/meli-themes.5.gz
-> +  '' + lib.optionalString withNotmuch ''
-> +    wrapProgram $out/bin/meli --set LD_LIBRARY_PATH ${notmuch}/lib
 
-Yeah exactly, you could configure other ways to access mail in `~/.config/meli/config.toml` and I guess they work fine. I never tested them though.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104882
+base-commit: 4b572d46175d3d93ea468a1de4404185f08cafc2
