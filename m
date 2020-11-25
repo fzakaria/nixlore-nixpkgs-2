@@ -1,21 +1,32 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.drivelib: init at 0.3.0, python3Packages.expiringdict: init at 1.2.1, git-annex-remote-googledrive: init at 1.3.0
-Date: Wed, 25 Nov 2020 19:29:01 +0000
-Message-ID: <104919.c733907312@nixpkgs.nixlore.dev>
-In-Reply-To: <104919@nixpkgs.nixlore.dev>
-References: <104919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] zookeeper: 3.4.12 -> 3.6.2 & assorted changes
+Date: Wed, 25 Nov 2020 19:29:54 +0000
+Message-ID: <104889.rc530599950@nixpkgs.nixlore.dev>
+In-Reply-To: <104889.patch.afc1994f43e2@nixpkgs.nixlore.dev>
+References: <104889@nixpkgs.nixlore.dev> <104889.patch.afc1994f43e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104919#issuecomment-733907312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104889#discussion_r530599950
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104919` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/zookeeper_mt/default.nix b/pkgs/development/libraries/zookeeper_mt/default.nix
+> @@ -1,21 +1,64 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    autoconf
+> +    automake
+> +    autoreconfHook
+> +    gettext
+> +    jre
+> +    libtool
 
-  3 packages built:
+```suggestion
+    autoreconfHook
+    jre
+```
 
-- gitAndTools.git-annex-remote-googledrive
-- python37Packages.drivelib
-- python38Packages.drivelib
+The hook should already contain them.
