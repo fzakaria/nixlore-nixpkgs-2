@@ -1,57 +1,67 @@
 From: "Damien Diederen" <dd@crosstwine.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/zookeeper: adapt to zookeeper 3.6.2
-Date: Wed, 25 Nov 2020 12:23:11 +0000
-Message-ID: <104889.patch.98236860dc23@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] zkfuse: adapt to zookeeper_mt 3.6.2
+Date: Wed, 25 Nov 2020 12:23:12 +0000
+Message-ID: <104889.patch.03dec29a4f57@nixpkgs.nixlore.dev>
 In-Reply-To: <104889@nixpkgs.nixlore.dev>
 References: <104889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104889/commits/98236860dc23161af0c283aaf48a521c3d127c02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104889/commits/03dec29a4f57d81b47640951f6d94e126fcca00a
 X-GitHub-Login: ztzg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch:
-
-  * Removes an invalid/useless classpath element;
-  * Removes an unnecessary environment variable;
-  * Creates the required '/version-2' data subdirectory;
-  * Redirects audit logging to the "console" (systemd) by default.
 ---
- nixos/modules/services/misc/zookeeper.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/tools/filesystems/zkfuse/default.nix | 28 ++++++++++++++++++-----
+ 1 file changed, 22 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/misc/zookeeper.nix b/nixos/modules/services/misc/zookeeper.nix
-index f6af7c75ebae..1d12e81a9eca 100644
---- a/nixos/modules/services/misc/zookeeper.nix
-+++ b/nixos/modules/services/misc/zookeeper.nix
-@@ -76,6 +76,7 @@ in {
-       default = ''
-         zookeeper.root.logger=INFO, CONSOLE
-         log4j.rootLogger=INFO, CONSOLE
-+        log4j.logger.org.apache.zookeeper.audit.Log4jAuditLogger=INFO, CONSOLE
-         log4j.appender.CONSOLE=org.apache.log4j.ConsoleAppender
-         log4j.appender.CONSOLE.layout=org.apache.log4j.PatternLayout
-         log4j.appender.CONSOLE.layout.ConversionPattern=[myid:%X{myid}] - %-5p [%t:%C{1}@%L] - %m%n
-@@ -128,11 +129,10 @@ in {
-       description = "Zookeeper Daemon";
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
--      environment = { ZOOCFGDIR = configDir; };
-       serviceConfig = {
-         ExecStart = ''
-           ${pkgs.jre}/bin/java \
--            -cp "${cfg.package}/lib/*:${cfg.package}/${cfg.package.name}.jar:${configDir}" \
-+            -cp "${cfg.package}/lib/*:${configDir}" \
-             ${escapeShellArgs cfg.extraCmdLineOptions} \
-             -Dzookeeper.datadir.autocreate=false \
-             ${optionalString cfg.preferIPv4 "-Djava.net.preferIPv4Stack=true"} \
-@@ -143,6 +143,7 @@ in {
-       };
-       preStart = ''
-         echo "${toString cfg.id}" > ${cfg.dataDir}/myid
-+        mkdir -p ${cfg.dataDir}/version-2
-       '';
-     };
+diff --git a/pkgs/tools/filesystems/zkfuse/default.nix b/pkgs/tools/filesystems/zkfuse/default.nix
+index 89516d525af6..456444f3bf59 100644
+--- a/pkgs/tools/filesystems/zkfuse/default.nix
++++ b/pkgs/tools/filesystems/zkfuse/default.nix
+@@ -1,14 +1,30 @@
+-{ stdenv, lib, zookeeper, zookeeper_mt, fuse, autoreconfHook, log4cxx, boost }:
++{ stdenv
++, lib
++, autoreconfHook
++, gnused
++, boost
++, fuse
++, log4cxx
++, zookeeper
++, zookeeper_mt
++}:
  
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "zkfuse";
+-  inherit (zookeeper) version src;
++  inherit (zookeeper_mt) version src;
+ 
+-  sourceRoot = "${zookeeper.name}/src/contrib/zkfuse";
++  sourceRoot = "apache-${zookeeper.pname}-${version}/zookeeper-contrib/zookeeper-contrib-zkfuse";
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [ autoreconfHook gnused ];
+   buildInputs = [ zookeeper_mt log4cxx boost fuse ];
+ 
++  postPatch = ''
++    # Make the async API accessible, and use the proper include path.
++    sed -i src/zkadapter.h \
++        -e '/"zookeeper\.h"/i#define THREADED' \
++        -e 's,"zookeeper\.h",<zookeeper/zookeeper.h>,'
++  '';
++
+   installPhase = ''
+     mkdir -p $out/bin
+     cp -v src/zkfuse $out/bin
+@@ -16,7 +32,7 @@ stdenv.mkDerivation {
+ 
+   meta = with lib; {
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ cstrahan ];
++    maintainers = with maintainers; [ cstrahan ztzg ];
+     license = licenses.asl20;
+   };
+ }
