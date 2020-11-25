@@ -1,36 +1,69 @@
-From: "hjones2199" <hjones2199@users.noreply.github.com>
+From: "Hunter Jones" <hjones2199@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kstars: 3.4.3 -> 3.5.0
-Date: Wed, 25 Nov 2020 03:01:37 +0000
-Message-ID: <104848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stellarsolver: init at 1.5
+Date: Wed, 25 Nov 2020 03:01:38 +0000
+Message-ID: <104848.patch.17646687c6cd@nixpkgs.nixlore.dev>
+In-Reply-To: <104848@nixpkgs.nixlore.dev>
+References: <104848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104848/commits/17646687c6cde5e2ac297f5bee3a8ea66e608d03
 X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add new kstars required dependency (stellarsolver) to nixpkgs, and update kstars to 3.5.0. Also updates kstars to use newer version of qt (5.15) and cleans up some mistakes I made in previous update to kstars (deviating from nixpkgs wiki recommendation to use imported mkDerivation instead of wrapQtApps hook).
-
-ksutils.cpp patch also updated to support xplanet binary in the nix store.
-
-Also adding myself as a maintainer to receive pings about kstars, I can force push that out if it's inappropriate.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104848
-base-commit: 05140d25dcb5f491613b0c76bd39eecd97241948
+ .../libraries/stellarsolver/default.nix       | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/libraries/stellarsolver/default.nix
+
+diff --git a/pkgs/development/libraries/stellarsolver/default.nix b/pkgs/development/libraries/stellarsolver/default.nix
+new file mode 100644
+index 000000000000..69417299615b
+--- /dev/null
++++ b/pkgs/development/libraries/stellarsolver/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, mkDerivation, fetchFromGitHub, cmake,
++  qtbase, cfitsio, gsl, wcslib, withTester ? false }:
++
++mkDerivation rec {
++  pname = "stellarsolver";
++  version = "1.5";
++
++  src = fetchFromGitHub {
++    owner = "rlancaste";
++    repo = pname;
++    rev = version;
++    sha256 = "12j20j9qbkkx55ix4nm1iw7wd36hamkpidbwhcnmj4yk5fqlyq4y";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [ qtbase cfitsio gsl wcslib ];
++
++  cmakeFlags = [
++    "-DBUILD_TESTER=${if withTester then "on" else "off"}"
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/rlancaste/stellarsolver";
++    description = "Astrometric plate solving library";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ hjones2199 ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 65ac1da50306..5a085a5c7eb2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27470,6 +27470,8 @@ in
+ 
+   stellarium = libsForQt5.callPackage ../applications/science/astronomy/stellarium { };
+ 
++  stellarsolver = libsForQt5.callPackage ../development/libraries/stellarsolver { };
++
+   astrolabe-generator = callPackage ../applications/science/astronomy/astrolabe-generator { };
+ 
+   tulip = callPackage ../applications/science/misc/tulip {
