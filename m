@@ -1,15 +1,15 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wezterm: initial package
-Date: Wed, 25 Nov 2020 16:30:53 +0000
-Message-ID: <104704.c733813994@nixpkgs.nixlore.dev>
-In-Reply-To: <104704@nixpkgs.nixlore.dev>
-References: <104704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcstool: 0.2.14 -> 0.2.15
+Date: Wed, 25 Nov 2020 16:30:54 +0000
+Message-ID: <104867.merged.1606321854@nixpkgs.nixlore.dev>
+In-Reply-To: <104867@nixpkgs.nixlore.dev>
+References: <104867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104704#issuecomment-733813994
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104867
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bew I'm quite surprised about that request. I typically use `git commit --fixup ..`; If those commits are good enough for you I'll try to think of not squashing until right before merge.
+Merged into master as 67eb20bf247260c9297f4945a089e118f8d9d23e.
