@@ -1,20 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyHS100: 0.3.5.1 -> 0.3.5.2
-Date: Wed, 25 Nov 2020 11:44:59 +0000
-Message-ID: <104834.c733657593@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2020 11:45:17 +0000
+Message-ID: <104834.merged.1606304717@nixpkgs.nixlore.dev>
 In-Reply-To: <104834@nixpkgs.nixlore.dev>
 References: <104834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104834#issuecomment-733657593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104834
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104834` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python37Packages.pyhs100
-- python38Packages.pyhs100
+Merged into master as 9f071f2d067b13a0988b75dd4ec2cc96ea9103aa.
