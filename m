@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] youtube-dl: 2020.11.24 -> 2020.11.26
-Date: Wed, 25 Nov 2020 22:49:17 +0000
-Message-ID: <104942.merged.1606344557@nixpkgs.nixlore.dev>
-In-Reply-To: <104942@nixpkgs.nixlore.dev>
-References: <104942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] horizon-eda: 1.2.1 -> 1.3.0
+Date: Wed, 25 Nov 2020 22:49:30 +0000
+Message-ID: <104933.c733979495@nixpkgs.nixlore.dev>
+In-Reply-To: <104933@nixpkgs.nixlore.dev>
+References: <104933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104942
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104933#issuecomment-733979495
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as ffb3aab257e8851b558cdc6079241a7eb0c7239e.
+Result of `nixpkgs-review pr 104933` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- horizon-eda
