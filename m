@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocaml-migrate-parsetree:_1.7.3_=E2=86=92_1.8.0;?= =?utf-8?q?_add_ocaml-migrate-parsetree_2.1.0?=
-Date: Wed, 25 Nov 2020 14:39:37 +0000
-Message-ID: <104902.c733746512@nixpkgs.nixlore.dev>
-In-Reply-To: <104902@nixpkgs.nixlore.dev>
-References: <104902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rgp: 1.8 -> 1.9
+Date: Wed, 25 Nov 2020 14:40:38 +0000
+Message-ID: <104890.c733747108@nixpkgs.nixlore.dev>
+In-Reply-To: <104890@nixpkgs.nixlore.dev>
+References: <104890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104902#issuecomment-733746512
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104890#issuecomment-733747108
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocamlPackages.lwt
+Result of `nixpkgs-review pr 104890` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- rgp
