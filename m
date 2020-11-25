@@ -1,31 +1,22 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: fix aliases
-Date: Wed, 25 Nov 2020 17:04:38 +0000
-Message-ID: <104796.rc530524546@nixpkgs.nixlore.dev>
-In-Reply-To: <104796.patch.348ffdf76df2@nixpkgs.nixlore.dev>
-References: <104796@nixpkgs.nixlore.dev> <104796.patch.348ffdf76df2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.spacy: 2.3.2 -> 2.3.3
+Date: Wed, 25 Nov 2020 17:05:46 +0000
+Message-ID: <104903.c733833685@nixpkgs.nixlore.dev>
+In-Reply-To: <104903@nixpkgs.nixlore.dev>
+References: <104903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104796#discussion_r530524546
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104903#issuecomment-733833685
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-> @@ -245,11 +245,19 @@ let
-> [...]
-> +    };
-> +
-> +    aliases = self: super: {
->        # aliases
-> -      ms-vscode.Go = golang.Go;
-> -    }
-> -  );
-> +      ms-vscode = lib.recursiveUpdate super.ms-vscode { inherit (super.golang) Go; };
+Result of `nixpkgs-review pr 104903` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-For me this approach feels a little fragile:
-- If all ms-vscode extensions are dropped, the aliases need to be changed, because super.ms-vscode does not exist anymore. Right?
-- If then a ms-vscode extension is added again, it is not there until the aliases overlay is adjusted again.
+  4 packages built:
 
-Is it possible to use mkMerge or something like this here?
+- python37Packages.spacy
+- python37Packages.textacy
+- python38Packages.spacy
+- python38Packages.textacy
