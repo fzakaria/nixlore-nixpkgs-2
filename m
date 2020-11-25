@@ -1,37 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] knightos-scas: 0.4.6 -> 0.5.3, knightos-z80e: 0.5.0 -> 0.5.2
-Date: Wed, 25 Nov 2020 11:26:33 +0000
-Message-ID: <99272.c733649113@nixpkgs.nixlore.dev>
-In-Reply-To: <99272@nixpkgs.nixlore.dev>
-References: <99272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knightos-genkfs: init at 1.3.2
+Date: Wed, 25 Nov 2020 11:49:23 +0000
+Message-ID: <99283.c733659520@nixpkgs.nixlore.dev>
+In-Reply-To: <99283@nixpkgs.nixlore.dev>
+References: <99283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99272#issuecomment-733649113
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99283#issuecomment-733659520
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of git bisect
-```
-git bisect start 'master' '0.4.6'
-9cb7459 bad Update license
-b6c5548 good Switch _XOPEN_SOURCE to 700. You win, skarnet.
+Result of `nixpkgs-review pr 99283` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-git bisect good 0c006b785de49d0a850b34bbe230ecd8d99a92cf
-0c006b7 good List: don't memmove when deleting the last entry
+  1 package built:
 
-git bisect bad 5d063e608a4747fce74a64c159562712b97f2458
-5d063e6 bad Cleanup file reading
-
-git bisect bad fc4b644c3c7748c4226760a34d0aed8a9a6be9ac
-fc4b644 bad Make it possible to exclude libscas from build
-
-git bisect good 245348b63c3984dbf16413405e28af30bdcd3541
-245348b good Fix last kernel memory leak
-
-git bisect good 229d08addf4a75101e4005cf503b4b7f6c5ad735
-229d08a good Update status
-
-fc4b644c3c7748c4226760a34d0aed8a9a6be9ac is the first bad commit
-```
+- knightos-genkfs
