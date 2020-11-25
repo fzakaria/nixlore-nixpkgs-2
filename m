@@ -1,49 +1,80 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "Nicolas Berbiche" <nicolas@normie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpv: enable sixel support
-Date: Wed, 25 Nov 2020 05:45:10 +0000
-Message-ID: <104865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpv: enable sixel support
+Date: Wed, 25 Nov 2020 05:45:11 +0000
+Message-ID: <104865.patch.9c2351cf2777@nixpkgs.nixlore.dev>
+In-Reply-To: <104865@nixpkgs.nixlore.dev>
+References: <104865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104865/commits/9c2351cf277734af98220022cceac3c86c54da46
 X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The newest release of mpv added support for sixel output.
-
-Test:
-``` console
-$ nix run 'nixpkgs#mlterm' 
-# Inside mlterm
-$ mpv --vo=sixel path-to-a-video
-```
-![image](https://user-images.githubusercontent.com/20448408/100187339-ea4ff900-2eb5-11eb-911e-3300dac9e362.png)
-
-Tested using a 4K 60fps video from YouTube.
-
-Closure:
-- From: `/nix/store/xbxpclh4pbvx5is95935y9vhnvdbky7b-mpv-with-scripts-0.33.0	 426.6M`
-- To:     `/nix/store/iddyc4azrdd334lkiilmmpmc48fb3qdv-mpv-with-scripts-0.33.0	 427.2M`
-
-cc: @Ma27
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104865
-base-commit: 3bff81a7fb8e6484bce4cf0fec159cbc307540bf
+ pkgs/applications/video/mpv/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index 73276f9a4616..d7dc865c1694 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -31,28 +31,29 @@
+   , mesa   ? null
+ 
+ , alsaSupport        ? stdenv.isLinux, alsaLib       ? null
++, archiveSupport     ? true,           libarchive    ? null
+ , bluraySupport      ? true,           libbluray     ? null
+ , bs2bSupport        ? true,           libbs2b       ? null
+ , cacaSupport        ? true,           libcaca       ? null
+ , cmsSupport         ? true,           lcms2         ? null
+ , dvdnavSupport      ? stdenv.isLinux, libdvdnav     ? null
++, jackaudioSupport   ? false,          libjack2      ? null
+ , libpngSupport      ? true,           libpng        ? null
++, openalSupport      ? true,           openalSoft    ? null
+ , pulseSupport       ? config.pulseaudio or stdenv.isLinux, libpulseaudio ? null
+ , rubberbandSupport  ? stdenv.isLinux, rubberband    ? null
+ , screenSaverSupport ? true,           libXScrnSaver ? null
+ , sdl2Support        ? true,           SDL2          ? null
++, sixelSupport       ? false,          libsixel      ? null
+ , speexSupport       ? true,           speex         ? null
+ , swiftSupport       ? false,          swift         ? null
+ , theoraSupport      ? true,           libtheora     ? null
+ , vaapiSupport       ? stdenv.isLinux, libva         ? null
++, vapoursynthSupport ? false,          vapoursynth   ? null
+ , vdpauSupport       ? true,           libvdpau      ? null
+ , xineramaSupport    ? stdenv.isLinux, libXinerama   ? null
+ , xvSupport          ? stdenv.isLinux, libXv         ? null
+ , zimgSupport        ? true,           zimg          ? null
+-, archiveSupport     ? true,           libarchive    ? null
+-, jackaudioSupport   ? false,          libjack2      ? null
+-, openalSupport      ? true,           openalSoft    ? null
+-, vapoursynthSupport ? false,          vapoursynth   ? null
+ }:
+ 
+ with stdenv.lib;
+@@ -76,6 +77,7 @@ assert pulseSupport       -> available libpulseaudio;
+ assert rubberbandSupport  -> available rubberband;
+ assert screenSaverSupport -> available libXScrnSaver;
+ assert sdl2Support        -> available SDL2;
++assert sixelSupport       -> available libsixel;
+ assert speexSupport       -> available speex;
+ assert theoraSupport      -> available libtheora;
+ assert vaapiSupport       -> available libva;
+@@ -134,6 +136,7 @@ in stdenv.mkDerivation rec {
+     (enableFeature dvdnavSupport   "dvdnav")
+     (enableFeature openalSupport   "openal")
+     (enableFeature sdl2Support     "sdl2")
++    (enableFeature sixelSupport    "sixel")
+     (enableFeature vaapiSupport    "vaapi")
+     (enableFeature waylandSupport  "wayland")
+     (enableFeature stdenv.isLinux  "dvbin")
+@@ -161,6 +164,7 @@ in stdenv.mkDerivation rec {
+     ++ optional rubberbandSupport  rubberband
+     ++ optional screenSaverSupport libXScrnSaver
+     ++ optional sdl2Support        SDL2
++    ++ optional sixelSupport       libsixel
+     ++ optional speexSupport       speex
+     ++ optional theoraSupport      libtheora
+     ++ optional vaapiSupport       libva
