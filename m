@@ -1,36 +1,29 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mosh: name -> pname
-Date: Wed, 25 Nov 2020 15:38:53 +0000
-Message-ID: <104906.patch.17b13546af84@nixpkgs.nixlore.dev>
-In-Reply-To: <104906@nixpkgs.nixlore.dev>
-References: <104906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoflow: 2018-08-28 -> 2020-08-28
+Date: Wed, 25 Nov 2020 15:39:04 +0000
+Message-ID: <104900.rc530465352@nixpkgs.nixlore.dev>
+In-Reply-To: <104900.patch.e981d3a4484b@nixpkgs.nixlore.dev>
+References: <104900@nixpkgs.nixlore.dev> <104900.patch.e981d3a4484b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104906/commits/17b13546af84c33634bb966f81064de70a8a0801
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104900#discussion_r530465352
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/mosh/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/graphics/photoflow/default.nix b/pkgs/applications/graphics/photoflow/default.nix
+> @@ -1,42 +1,79 @@
+> [...]
+> +    openexr
+>      pcre
+>      pugixml
+> +    vips
+> +  ];
+> +
+> +  configureFlags = [
+> +    "--${if stdenv.hostPlatform.sse3Support   then "enable" else "disable"}-sse3"
 
-diff --git a/pkgs/tools/networking/mosh/default.nix b/pkgs/tools/networking/mosh/default.nix
-index 26c9035cd79b..dba75400f6fa 100644
---- a/pkgs/tools/networking/mosh/default.nix
-+++ b/pkgs/tools/networking/mosh/default.nix
-@@ -3,10 +3,11 @@
- , libutempter ? null, withUtempter ? stdenv.isLinux }:
- 
- stdenv.mkDerivation rec {
--  name = "mosh-1.3.2";
-+  pname = "mosh";
-+  version = "1.3.2";
- 
-   src = fetchurl {
--    url = "https://mosh.org/${name}.tar.gz";
-+    url = "https://mosh.org/mosh-${version}.tar.gz";
-     sha256 = "05hjhlp6lk8yjcy59zywpf0r6s0h0b9zxq0lw66dh9x8vxrhaq6s";
-   };
- 
+```suggestion
+    "--${if stdenv.hostPlatform.sse3Support then "enable" else "disable"}-sse3"
+```
