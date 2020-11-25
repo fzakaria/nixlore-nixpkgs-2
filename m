@@ -1,36 +1,21 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gnome-devel-docs: 3.38.1 -> 3.38.2
-Date: Wed, 25 Nov 2020 03:28:54 +0000
-Message-ID: <104852.patch.81906e5bbbe1@nixpkgs.nixlore.dev>
-In-Reply-To: <104852@nixpkgs.nixlore.dev>
-References: <104852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vyper: init at 0.2.8
+Date: Wed, 25 Nov 2020 03:35:05 +0000
+Message-ID: <104758.rc530086383@nixpkgs.nixlore.dev>
+In-Reply-To: <104758.rc529585973@nixpkgs.nixlore.dev>
+References: <104758@nixpkgs.nixlore.dev> <104758.rc529585973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104852/commits/81906e5bbbe16a13b1f09e8facf3215ed81425c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104758#discussion_r530086383
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/devtools/gnome-devel-docs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/vyper/default.nix b/pkgs/development/compilers/vyper/default.nix
+> @@ -0,0 +1,68 @@
+> +{ stdenv, lib, python3, fetchPypi, git, python3Packages }:
+> +
+> +python3.pkgs.buildPythonPackage rec {
 
-diff --git a/pkgs/desktops/gnome-3/devtools/gnome-devel-docs/default.nix b/pkgs/desktops/gnome-3/devtools/gnome-devel-docs/default.nix
-index f42d1a93e012..a3a69eb4e349 100644
---- a/pkgs/desktops/gnome-3/devtools/gnome-devel-docs/default.nix
-+++ b/pkgs/desktops/gnome-3/devtools/gnome-devel-docs/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-devel-docs";
--  version = "3.38.1";
-+  version = "3.38.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-devel-docs/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "07849yhpc4l4jscskpsbjwsp5qs8f0jz3rmh3p1nj13vxmvgm5j5";
-+    sha256 = "1h6481hbz1c5p69r6h96hbgf560lhp1jibszscgw0s2yikdh6q8n";
-   };
- 
-   passthru = {
+Thanks.
