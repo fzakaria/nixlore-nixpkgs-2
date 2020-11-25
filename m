@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] horizon-eda: 1.2.1 -> 1.3.0
-Date: Wed, 25 Nov 2020 22:49:30 +0000
-Message-ID: <104933.c733979495@nixpkgs.nixlore.dev>
-In-Reply-To: <104933@nixpkgs.nixlore.dev>
-References: <104933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcomix3: init at 20201123
+Date: Wed, 25 Nov 2020 22:53:10 +0000
+Message-ID: <104908.c733980549@nixpkgs.nixlore.dev>
+In-Reply-To: <104908@nixpkgs.nixlore.dev>
+References: <104908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104933#issuecomment-733979495
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104908#issuecomment-733980549
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104933` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Okay, little help with that please, because if I do `git branch --set-upstream-to=origin/master; git rebase -i`, there is 2000+ commits in that interactive rebase and hundreds of merge conflicts to resolve.
 
-  1 package built:
-
-- horizon-eda
+Edit: I think I managed. It was `git rebase -i 327338c74a3; git pull; git push -f`. Where `327338c74a3` is the last commit before I branched of. I hope that did the trick.
