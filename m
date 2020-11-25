@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add aarch64-linux support to resilio-sync pkgs
-Date: Wed, 25 Nov 2020 15:43:07 +0000
-Message-ID: <103357.merged.1606318987@nixpkgs.nixlore.dev>
-In-Reply-To: <103357@nixpkgs.nixlore.dev>
-References: <103357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamspeak_client: 3.5.3 -> 3.5.6
+Date: Wed, 25 Nov 2020 15:53:23 +0000
+Message-ID: <103084.c733791648@nixpkgs.nixlore.dev>
+In-Reply-To: <103084@nixpkgs.nixlore.dev>
+References: <103084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103357
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103084#issuecomment-733791648
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 327338c74a3eb1b8917c6f4189c45ac90053e7a0.
+3.5.6 is out, updating this.
