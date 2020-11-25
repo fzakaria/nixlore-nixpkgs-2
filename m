@@ -1,20 +1,33 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "workflow" <workflow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dvisvgm 2.10.1
-Date: Wed, 25 Nov 2020 03:49:22 +0000
-Message-ID: <104847.c733445591@nixpkgs.nixlore.dev>
-In-Reply-To: <104847@nixpkgs.nixlore.dev>
-References: <104847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.vim-textobj-entire: init at 2018-01-19
+Date: Wed, 25 Nov 2020 03:54:38 +0000
+Message-ID: <104856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104847#issuecomment-733445591
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104856
+X-GitHub-Login: workflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl I knew I forgot something! :smile: 
+###### Motivation for this change
 
-I'm using emacs + org-mode, and am using the =unicode-math= package with =stix2-otf= along with lualatex. In order to preview equations, the pipeline goes
-> emacs makes a standalone document for compiling -> dvilualatex -> dvisvgm -> emacs loads resulting svg
+https://github.com/kana/vim-textobj-entire
 
-/However/, =dvisvgm= 2.9.1 doesn't understand the extended font data that lualatex emits (see the comments in https://tex.stackexchange.com/questions/537281/using-opentype-font-with-dvilualatex-and-dvisvgm), and so produces corrupt output images. This was fixed in 2.10.1, which was recently released and pushed to CTAN.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104856
+base-commit: b2331df99da576f86deb4e765049e3ca7d236a1c
