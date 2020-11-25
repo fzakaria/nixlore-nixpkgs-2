@@ -1,27 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mcomix3: init at 20201123
-Date: Wed, 25 Nov 2020 18:56:51 +0000
-Message-ID: <104908.rc530584690@nixpkgs.nixlore.dev>
-In-Reply-To: <104908.patch.a94fd94d5c45@nixpkgs.nixlore.dev>
-References: <104908@nixpkgs.nixlore.dev> <104908.patch.a94fd94d5c45@nixpkgs.nixlore.dev>
+Date: Wed, 25 Nov 2020 18:57:16 +0000
+Message-ID: <104908.c733893311@nixpkgs.nixlore.dev>
+In-Reply-To: <104908@nixpkgs.nixlore.dev>
+References: <104908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104908#discussion_r530584690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104908#issuecomment-733893311
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/mcomix3/default.nix b/pkgs/applications/graphics/mcomix3/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +, python3
-> +, python3Packages
-> +, wrapGAppsHook
-> +, gobject-introspection
-> +, gtk3
-> +, gdk-pixbuf
-> +# Recommended Dependencies:
-> +, unrar
+Result of `nixpkgs-review pr 104908` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If they are runtime dependencies we could wrap them. Not sure if this is nicer though.
+  1 package built:
+
+- mcomix3
