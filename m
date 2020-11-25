@@ -1,37 +1,36 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcomix3: init at 20201123
-Date: Wed, 25 Nov 2020 19:48:28 +0000
-Message-ID: <104908.rc530608575@nixpkgs.nixlore.dev>
-In-Reply-To: <104908.rc530584121@nixpkgs.nixlore.dev>
-References: <104908@nixpkgs.nixlore.dev> <104908.rc530584121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] graylog: 3.3.8 -> 3.3.9
+Date: Wed, 25 Nov 2020 19:50:29 +0000
+Message-ID: <104928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104908#discussion_r530608575
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104928
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/mcomix3/default.nix b/pkgs/applications/graphics/mcomix3/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Comic book reader and image viewer; python3 fork of mcomix";
-> +    longDescription = "User-friendly, customizable image viewer, specifically designed to handle comic books and manga supporting a variety of container formats (including CBR, CBZ, CB7, CBT, LHA and PDF)";
-> +    homepage = "https://github.com/multiSnow/mcomix3";
-> +    changelog = "https://github.com/multiSnow/mcomix3/blob/gtk3/ChangeLog";
-> +    license = licenses.gpl2Plus;
+Bumps Graylog and integration plugins to version 3.3.9.
 
-So in your opinion, what should I do? How about this:
+(cherry picked from commit e617a3143244723cc640ebe18a42119da28a4489)
 
-```
-{ #...
-unrarSupport ? false
-}:
+###### Motivation for this change
+Backport of #104927
 
-# ...
-  buildInputs = [ gobject-introspection p7zip lhasa mupdf ]
-    ++ lib.optional (unrarSupport) unrar;
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104928
+base-commit: 280e05f55504f6601a9deafad7e1dce4553c6cd7
