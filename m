@@ -1,25 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux bootstrap tools: fix tests on ppc64
-Date: Wed, 25 Nov 2020 01:18:47 +0000
-Message-ID: <104742.rc530046437@nixpkgs.nixlore.dev>
-In-Reply-To: <104742.patch.9682c1d0da2c@nixpkgs.nixlore.dev>
-References: <104742@nixpkgs.nixlore.dev> <104742.patch.9682c1d0da2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alacritty: 0.6.0-rc1 -> 0.6.0
+Date: Wed, 25 Nov 2020 01:19:22 +0000
+Message-ID: <104833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104742#discussion_r530046437
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104833
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-> @@ -246,7 +248,7 @@ in with pkgs; rec {
->        gcc --version
->  
->      '' + lib.optionalString (stdenv.hostPlatform.libc == "glibc") ''
-> -      ldlinux=$(echo ${bootstrapTools}/lib/ld-linux*.so.?)
-> +      ldlinux=$(echo ${bootstrapTools}/lib/${dynamicLinkerName})
+https://github.com/alacritty/alacritty/blob/master/CHANGELOG.md#060
 
-```suggestion
-      ldlinux=$(echo ${bootstrapTools}/lib/${builtins.baseNameOf binutils.dynamicLinker})
-```
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104833
+base-commit: 3cbb89339943d54acec39b26d69508edcb9cc998
