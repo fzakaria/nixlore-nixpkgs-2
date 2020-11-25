@@ -1,37 +1,29 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcomix3: init at 20201123
-Date: Wed, 25 Nov 2020 19:31:47 +0000
-Message-ID: <104908.rc530600854@nixpkgs.nixlore.dev>
-In-Reply-To: <104908.rc530583840@nixpkgs.nixlore.dev>
-References: <104908@nixpkgs.nixlore.dev> <104908.rc530583840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] zookeeper: 3.4.12 -> 3.6.2 & assorted changes
+Date: Wed, 25 Nov 2020 19:31:50 +0000
+Message-ID: <104889.rc530600869@nixpkgs.nixlore.dev>
+In-Reply-To: <104889.patch.a429badcc866@nixpkgs.nixlore.dev>
+References: <104889@nixpkgs.nixlore.dev> <104889.patch.a429badcc866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104908#discussion_r530600854
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104889#discussion_r530600869
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/mcomix3/default.nix b/pkgs/applications/graphics/mcomix3/default.nix
-> @@ -0,0 +1,85 @@
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -15593,12 +15593,22 @@ let
 > [...]
-> +
-> +  # The tests seem to be broken upstream
-> +  #checkInputs = [ python3Packages.pytest ];
-> +  #checkPhase = ''
-> +  #  HOME=$TMPDIR pytest
-> +  #'';
-> +  # pythonImportsCheck = [ "mcomix" ];
-> +  doCheck = false;
+> +          -e '/check_zk_version/d'
+> +    '';
+> +    # Make the async API accessible
+> +    NIX_CFLAGS_COMPILE = "-DTHREADED";
+> +    NIX_CFLAGS_LINK = "-lzookeeper_mt";
+>      meta = {
+> -      maintainers = [ maintainers.limeytexan ];
+> +      maintainers = [ maintainers.limeytexan maintainers.ztzg ];
 
 ```suggestion
-  doCheck = true;
-
-  # pytests seem to be broken upstream  
-  checkPhase = ''
-    $out/bin/comicthump --help > /dev/null
-    $out/bin/mcomix3 --help > /dev/null
-  '';
+      maintainers = with maintainers; [ limeytexan ztzg ];
 ```
-
-Do you think that is better? It would at least test something.
