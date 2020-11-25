@@ -1,36 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazarr: 0.9.0.6 -> 0.9.0.7
-Date: Wed, 25 Nov 2020 22:23:22 +0000
-Message-ID: <104943.patch.b74f7ce8f37e@nixpkgs.nixlore.dev>
-In-Reply-To: <104943@nixpkgs.nixlore.dev>
-References: <104943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifont: 13.0.01 -> 13.0.04
+Date: Wed, 25 Nov 2020 22:24:01 +0000
+Message-ID: <104921.c733972255@nixpkgs.nixlore.dev>
+In-Reply-To: <104921@nixpkgs.nixlore.dev>
+References: <104921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104943/commits/b74f7ce8f37ead93d5d317b25a1dc14a80fc3493
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104921#issuecomment-733972255
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/bazarr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 104921` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/bazarr/default.nix b/pkgs/servers/bazarr/default.nix
-index 2a835c346cea..375f33e5d601 100644
---- a/pkgs/servers/bazarr/default.nix
-+++ b/pkgs/servers/bazarr/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bazarr";
--  version = "0.9.0.6";
-+  version = "0.9.0.7";
- 
-   src = fetchurl {
-     url = "https://github.com/morpheus65535/bazarr/archive/v${version}.tar.gz";
--    sha256 = "1mgvsi8y3camj215vnbw20f1z6jvpbyrj1hrcj4szxfcjkxdg2hv";
-+    sha256 = "1nskhdb1pcgwp39ld8zrnngzsq6g1pn59nb211qhf6rsj0nyahic";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+  1 package built:
+
+- unifont
