@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stenc: 1.0.7 -> 1.0.8
-Date: Wed, 25 Nov 2020 21:48:52 +0000
-Message-ID: <99418.c733961045@nixpkgs.nixlore.dev>
-In-Reply-To: <99418@nixpkgs.nixlore.dev>
-References: <99418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nncp: 5.3.3 -> 6.2.0
+Date: Wed, 25 Nov 2020 21:49:30 +0000
+Message-ID: <99304.c733961258@nixpkgs.nixlore.dev>
+In-Reply-To: <99304@nixpkgs.nixlore.dev>
+References: <99304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99418#issuecomment-733961045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99304#issuecomment-733961258
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cab you solve the merge conflict?
+Result of `nixpkgs-review pr 99304` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nncp
