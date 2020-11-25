@@ -1,32 +1,32 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] git: 2.28.0 -> 2.29.0
-Date: Wed, 25 Nov 2020 13:18:40 +0000
-Message-ID: <104896.patch.5355d64def26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] git: 2.29.0 -> 2.29.1 (#101488)
+Date: Wed, 25 Nov 2020 13:18:41 +0000
+Message-ID: <104896.patch.fa38979e46e9@nixpkgs.nixlore.dev>
 In-Reply-To: <104896@nixpkgs.nixlore.dev>
 References: <104896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104896/commits/5355d64def26728af72e674faf9810a9fdb27637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104896/commits/fa38979e46e9fb141a3f7bae4f8301141046c77a
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6f2e9937af189854b44ea5d4776a37dae4ef1902)
+(cherry picked from commit de32261d9f1bf17ae726e3332ab43ae0983414af)
 ---
  .../version-management/git-and-tools/git/default.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index b0042b2ee9e9..100a17e762a3 100644
+index 100a17e762a3..9629e93266a2 100644
 --- a/pkgs/applications/version-management/git-and-tools/git/default.nix
 +++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
 @@ -22,7 +22,7 @@ assert sendEmailSupport -> perlSupport;
  assert svnSupport -> perlSupport;
  
  let
--  version = "2.28.0";
-+  version = "2.29.0";
+-  version = "2.29.0";
++  version = "2.29.1";
    svn = subversionClient.override { perlBindings = perlSupport; };
  
    gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
@@ -34,8 +34,8 @@ index b0042b2ee9e9..100a17e762a3 100644
  
    src = fetchurl {
      url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    sha256 = "17a311vzimqn1glc9d7x82rhb1mb81m5rr4g8xji8idaafid39fz";
-+    sha256 = "KEMtmVJXxGJv4PsgkfWI327tmOlXFBnnLIO8Izcua4k=";
+-    sha256 = "KEMtmVJXxGJv4PsgkfWI327tmOlXFBnnLIO8Izcua4k=";
++    sha256 = "1cxd2h0k6bhv25avnk40h0pahgc7vgs37dc6kmln3pfhjyb6019h";
    };
  
    outputs = [ "out" ] ++ stdenv.lib.optional withManual "doc";
