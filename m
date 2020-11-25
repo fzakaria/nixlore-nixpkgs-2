@@ -1,15 +1,15 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "guillaumecherel" <guillaumecherel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Login and sudo failures possibly due to pam_ccreds issue
-Date: Mon, 23 Nov 2020 01:15:20 +0000
-Message-ID: <95017.c731883412@nixpkgs.nixlore.dev>
-In-Reply-To: <95017@nixpkgs.nixlore.dev>
-References: <95017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mblaze: fix mcom to use file utility.
+Date: Wed, 25 Nov 2020 09:12:50 +0000
+Message-ID: <94881.closed.1606295570@nixpkgs.nixlore.dev>
+In-Reply-To: <94881@nixpkgs.nixlore.dev>
+References: <94881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95017#issuecomment-731883412
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94881
+X-GitHub-Login: guillaumecherel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interestingly during my experimenting today it apparently did create `/var/cache/.security.db`, so I wonder if it's some sort of ordering issue.
+Closed without merging.
