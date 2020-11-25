@@ -1,27 +1,34 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcomix3: init at 20201123
-Date: Wed, 25 Nov 2020 19:25:22 +0000
-Message-ID: <104908.rc530597806@nixpkgs.nixlore.dev>
-In-Reply-To: <104908.rc530582751@nixpkgs.nixlore.dev>
-References: <104908@nixpkgs.nixlore.dev> <104908.rc530582751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libfaketime: fix build with clang
+Date: Wed, 25 Nov 2020 19:26:12 +0000
+Message-ID: <104925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104908#discussion_r530597806
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104925
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/mcomix3/default.nix b/pkgs/applications/graphics/mcomix3/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    rev = "cdcb27533dc7ee2ebf7b0a8ab5ba10e61c0b8ff8";
-> +    sha256 = "0q9xgl60ryf7qmy5vgzgfry4rvw5j9rb4d1ilxmpjmvm7dd3fm2k";
-> +  };
-> +
-> +  nativeBuildInputs = [ wrapGAppsHook ];
-> +  propagatedBuildInputs = (with python3Packages; [ pillow pygobject3 pycairo ])
-> +    ++ [ gobject-introspection gtk3 gdk-pixbuf ]
-> +    ++ [ unrar p7zip lhasa mupdf ];
+###### Motivation for this change
 
-I did separate these on purpose, because the lower ones are optional, while the gtk stuff is necessary but not a python dependency.
+The options -Wno-nonnull-compare, -Wno-error=cast-function-type and -Wno-error=format-truncation
+are unsupported by clang, letting the build fail.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104925
+base-commit: d47eb666b1eb9d43d2bb261d3d9cd2b5a3e147a2
