@@ -1,37 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "kylewlacy" <kylewlacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimwiki-markdown: 0.3.2 -> 0.3.3
-Date: Wed, 25 Nov 2020 05:02:51 +0000
-Message-ID: <104862.patch.72752ab88ec1@nixpkgs.nixlore.dev>
-In-Reply-To: <104862@nixpkgs.nixlore.dev>
-References: <104862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex-media-player: remove myself as a maintainer
+Date: Wed, 25 Nov 2020 05:21:10 +0000
+Message-ID: <104863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104862/commits/72752ab88ec1835da553460f36e2e6f55da0a7f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104863
+X-GitHub-Login: kylewlacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/vimwiki-markdown/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/vimwiki-markdown/default.nix b/pkgs/tools/misc/vimwiki-markdown/default.nix
-index 6e6a985d44f4..7c8a723f41f0 100644
---- a/pkgs/tools/misc/vimwiki-markdown/default.nix
-+++ b/pkgs/tools/misc/vimwiki-markdown/default.nix
-@@ -6,12 +6,12 @@
- }:
- 
- buildPythonApplication rec {
--  version = "0.3.2";
-+  version = "0.3.3";
-   pname = "vimwiki-markdown";
- 
-   src = fetchPypi {
-     inherit version pname;
--    sha256 = "e8dc7de7fc7f88480acb940aa51088464b9911c85cc3d5cca962a45e75ff9b81";
-+    sha256 = "ee4ef08f7e4df27f67ffebb5fa413a7cf4fad967a248c1c75d48b00122a5b945";
-   };
- 
-   propagatedBuildInputs= [
+I jumped on the Nix train some years ago, but since then I've stepped away from the ecosystem at large. Since then, my situation is pretty different, and it's hard for me to find the time to review even minor changes these days (however sporadic). As such, I don't want to give the false impression that I can act as an active maintainer for the package, so I think it's best if I remove myself from the `maintainers` list.
+
+@B4dM4n I know you've done some version bumps and done general maintenance on `plex-media-player`... I don't want to impose, but would you be interested in picking it up?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104863
+base-commit: f9d71bfbb00edea6bfbccd672222b199123c168f
