@@ -1,37 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pwntools: 4.2.2 -> 4.3.0
-Date: Wed, 25 Nov 2020 09:03:37 +0000
-Message-ID: <104875.patch.3f06c30c7763@nixpkgs.nixlore.dev>
-In-Reply-To: <104875@nixpkgs.nixlore.dev>
-References: <104875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 7.3.3 -> 7.3.4
+Date: Wed, 25 Nov 2020 09:06:20 +0000
+Message-ID: <104794.c733569293@nixpkgs.nixlore.dev>
+In-Reply-To: <104794@nixpkgs.nixlore.dev>
+References: <104794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104875/commits/3f06c30c776347ae22f08792d07f447e20dd289e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104794#issuecomment-733569293
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pwntools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@WilliButz do you have an idea why ofborg is failing like this (https://logs.nix.ci/?key=nixos/nixpkgs.104794&attempt_id=07f48470-5654-4b14-8c2f-2757606a823a):
 
-diff --git a/pkgs/development/python-modules/pwntools/default.nix b/pkgs/development/python-modules/pwntools/default.nix
-index fa4e4cc94191..11c3f1dd8eb0 100644
---- a/pkgs/development/python-modules/pwntools/default.nix
-+++ b/pkgs/development/python-modules/pwntools/default.nix
-@@ -24,12 +24,12 @@
- }:
- 
- buildPythonPackage rec {
--  version = "4.2.2";
-+  version = "4.3.0";
-   pname = "pwntools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0iv802v67x2fy35q7m27j6xnz94l3w509z8c1286schgav1dw7f4";
-+    sha256 = "007xbm4pg28bhv7j7m8gmzsmr9x7pdb7rkm5y80mca8kb7gw59xv";
-   };
- 
-   # Upstream has set an upper bound on unicorn because of https://github.com/Gallopsled/pwntools/issues/1538,
+```
+hash mismatch in fixed-output derivation '/nix/store/sg9dnqkz9xlkx99ciw8ax5m09sgwkv2h-grafana-7.3.4.linux-amd64.tar.gz':
+  wanted: sha256:0icwxikan1bmvj0a708g34lky6cvl0mvmcgx3ihc9fpj2qgxlrgv
+  got:    sha256:1fmfscfbdg2wdzf5fbad83pln4azy2y3fcghcanafkvqr2vv4hwk
+```
+
+When I run `nix-build /nix/store/20s301v70807fq8cs1ig243qsw9539cy-grafana-7.3.4.linux-amd64.tar.gz.drv --check` I don't have a hash-mismatch though.
