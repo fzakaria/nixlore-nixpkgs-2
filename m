@@ -1,22 +1,24 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "mandrean" <mandrean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: enable sixel support
-Date: Wed, 25 Nov 2020 09:18:22 +0000
-Message-ID: <104865.rc530217764@nixpkgs.nixlore.dev>
-In-Reply-To: <104865.patch.9c2351cf2777@nixpkgs.nixlore.dev>
-References: <104865@nixpkgs.nixlore.dev> <104865.patch.9c2351cf2777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] svtplay-dl: 2.7 -> 2.8
+Date: Wed, 25 Nov 2020 09:19:15 +0000
+Message-ID: <104777.rc530218391@nixpkgs.nixlore.dev>
+In-Reply-To: <104777.rc529687077@nixpkgs.nixlore.dev>
+References: <104777@nixpkgs.nixlore.dev> <104777.rc529687077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104865#discussion_r530217764
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104777#discussion_r530218391
+X-GitHub-Login: mandrean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-> @@ -45,6 +45,7 @@
->  , swiftSupport       ? false,          swift         ? null
->  , theoraSupport      ? true,           libtheora     ? null
->  , vaapiSupport       ? stdenv.isLinux, libva         ? null
-> +, sixelSupport       ? true,           libsixel      ? null
+> diff --git a/pkgs/tools/misc/svtplay-dl/default.nix b/pkgs/tools/misc/svtplay-dl/default.nix
+> @@ -43,9 +43,10 @@ in stdenv.mkDerivation rec {
+>  
+>    meta = with stdenv.lib; {
+>      homepage = "https://github.com/spaam/svtplay-dl";
+> -    description = "Command-line tool to download videos from svtplay.se and other sites";
+> +    description =
+> +      "Command-line tool to download videos from svtplay.se and other sites";
 
-To keep the list sorted, we could put this a few lines above, just below `sdl2Support`
+FYI, this was actually introduced by `nixfmt`!
