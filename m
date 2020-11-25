@@ -1,15 +1,36 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ppscore: init at 1.1.1
-Date: Wed, 25 Nov 2020 23:44:00 +0000
-Message-ID: <102352.merged.1606347840@nixpkgs.nixlore.dev>
-In-Reply-To: <102352@nixpkgs.nixlore.dev>
-References: <102352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] deeptools,tebreak,python3Packages.cnvkit,python3Packages.HTSeq: Fix test
+Date: Wed, 25 Nov 2020 23:59:43 +0000
+Message-ID: <102140.c733997637@nixpkgs.nixlore.dev>
+In-Reply-To: <102140@nixpkgs.nixlore.dev>
+References: <102140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102140#issuecomment-733997637
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91e26772675cd19a9ccea849779a142451b3bfae.
+Result of `nixpkgs-review pr 102140` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  9 packages marked as broken and skipped:
+
+- bareos
+- deeptools
+- krunner-pass
+- python27Packages.HTSeq
+- python37Packages.HTSeq
+- python37Packages.cnvkit
+- python38Packages.HTSeq
+- python38Packages.cnvkit
+- tebreak
+
+  6 packages built:
+
+- matrix-synapse
+- oathToolkit
+- passExtensions.pass-otp
+- python37Packages.pysaml2
+- python38Packages.pysaml2
+- xmlsec
