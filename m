@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 28.14.2 -> 28.15.0
-Date: Wed, 25 Nov 2020 01:15:08 +0000
-Message-ID: <102154.merged.1606266908@nixpkgs.nixlore.dev>
-In-Reply-To: <102154@nixpkgs.nixlore.dev>
-References: <102154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.numdifftools: init at 0.9.39
+Date: Wed, 25 Nov 2020 01:17:59 +0000
+Message-ID: <102151.rc530046247@nixpkgs.nixlore.dev>
+In-Reply-To: <102151.patch.39d78b67ecad@nixpkgs.nixlore.dev>
+References: <102151@nixpkgs.nixlore.dev> <102151.patch.39d78b67ecad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102151#discussion_r530046247
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cbb89339943d54acec39b26d69508edcb9cc998.
+> diff --git a/pkgs/development/python-modules/algopy/default.nix b/pkgs/development/python-modules/algopy/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  checkPhase = ''
+> +    python -c "import algopy; algopy.test()"
+> +  '';
+> +
+> +  pythonImportsCheck = [ "algopy" ];
+> +
+> +  meta = with lib; {
+> +    description = "Taylor Arithmetic Computation and Algorithmic Differentiation.";
+
+```suggestion
+    description = "Taylor Arithmetic Computation and Algorithmic Differentiation";
+```
