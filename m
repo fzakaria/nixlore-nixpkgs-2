@@ -1,27 +1,26 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcomix3: init at 20201123
-Date: Wed, 25 Nov 2020 19:20:57 +0000
-Message-ID: <104908.rc530595743@nixpkgs.nixlore.dev>
-In-Reply-To: <104908.rc530584690@nixpkgs.nixlore.dev>
-References: <104908@nixpkgs.nixlore.dev> <104908.rc530584690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {fprintd,libfprint}-tod: init, plus libfprint-2-tod1-goodix: init at 0.0.6
+Date: Wed, 25 Nov 2020 19:21:40 +0000
+Message-ID: <104915.rc530596095@nixpkgs.nixlore.dev>
+In-Reply-To: <104915.patch.76558714f389@nixpkgs.nixlore.dev>
+References: <104915@nixpkgs.nixlore.dev> <104915.patch.76558714f389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104908#discussion_r530595743
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104915#discussion_r530596095
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/mcomix3/default.nix b/pkgs/applications/graphics/mcomix3/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +, python3
-> +, python3Packages
-> +, wrapGAppsHook
-> +, gobject-introspection
-> +, gtk3
-> +, gdk-pixbuf
-> +# Recommended Dependencies:
-> +, unrar
+> diff --git a/pkgs/development/libraries/libfprint-tod/default.nix b/pkgs/development/libraries/libfprint-tod/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv
+> +, libfprint
+> +, fetchFromGitLab
+> +}:
+> +
+> +# for the curious, "tod" means "Touch OEM Drivers" meaning it can load
+> +# external .so's.
+> +libfprint.overrideAttrs ({ ... }: rec {
 
-They are runtime. I'll refer that decision to you, no idea what warping would mean and what the benefit would be. Or do you mean wrapping as in putting them in one line?
+I am very confused by this.
