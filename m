@@ -1,17 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release.nix: remove aarch64 as blocker, fixes #104550
-Date: Wed, 25 Nov 2020 08:19:48 +0000
-Message-ID: <104679.c733544635@nixpkgs.nixlore.dev>
-In-Reply-To: <104679@nixpkgs.nixlore.dev>
-References: <104679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyscard: Remove patch that is included in 1.9.9 and 2.0.0
+Date: Wed, 25 Nov 2020 08:31:34 +0000
+Message-ID: <104823.r538256533@nixpkgs.nixlore.dev>
+In-Reply-To: <104823@nixpkgs.nixlore.dev>
+References: <104823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104679#issuecomment-733544635
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104823#pullrequestreview-538256533
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wouldn't recommend `nixpkgs-unstable` to Linux users even if they don't use NixOS, but perhaps it's just personal preference.  I feel that the basic NixOS tests check also the packages themselves.
+Approved.
 
-Still, I do agree that we should improve the situation.
+LGTM on linux.
+
+Reviewed-by: layus <layus@users.noreply.github.com>
