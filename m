@@ -1,31 +1,59 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: fix aliases
-Date: Wed, 25 Nov 2020 20:43:24 +0000
-Message-ID: <104796.rc530633395@nixpkgs.nixlore.dev>
-In-Reply-To: <104796.rc530524546@nixpkgs.nixlore.dev>
-References: <104796@nixpkgs.nixlore.dev> <104796.rc530524546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: 2020.11.24 -> 2020.11.26
+Date: Wed, 25 Nov 2020 20:45:02 +0000
+Message-ID: <104931.c733937767@nixpkgs.nixlore.dev>
+In-Reply-To: <104931@nixpkgs.nixlore.dev>
+References: <104931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104796#discussion_r530633395
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104931#issuecomment-733937767
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-> @@ -245,11 +245,19 @@ let
-> [...]
-> +    };
-> +
-> +    aliases = self: super: {
->        # aliases
-> -      ms-vscode.Go = golang.Go;
-> -    }
-> -  );
-> +      ms-vscode = lib.recursiveUpdate super.ms-vscode { inherit (super.golang) Go; };
+Result of `nixpkgs-review pr 104931` [1](https://github.com/Mic92/nixpkgs-review)
 
-> * If all ms-vscode extensions are dropped, the aliases need to be changed, because super.ms-vscode does not exist anymore. Right?
-> 
-> * If then a ms-vscode extension is added again, it is not there until the aliases overlay is adjusted again.
+  3 packages failed to build:
 
-This shouldn't be too much of an issue, because this is all co-located within the same file. The more elegant implementation is in the other PR, but it might be "controversial" to add a recursiveExtends function.
+- bomi
+- python37Packages.tubeup
+- python38Packages.tubeup
+
+  35 packages built:
+
+- catt
+- celluloid
+- curseradio
+- haskellPackages.cut-the-crap
+- jellyfin-mpv-shim
+- jftui
+- kodi-cli
+- lollypop
+- minitube
+- mkchromecast
+- mopidy-youtube
+- mpc-qt
+- mps-youtube
+- mpv
+- mpvScripts.mpris
+- persepolis
+- plex-media-player
+- plex-mpv-shim
+- python27Packages.pafy
+- python27Packages.youtube-dl
+- python27Packages.youtube-dl-light
+- python37Packages.mpv
+- python37Packages.pafy
+- python37Packages.youtube-dl
+- python37Packages.youtube-dl-light
+- python38Packages.mpv
+- python38Packages.pafy
+- youtube-dl (python38Packages.youtube-dl)
+- youtube-dl-light (python38Packages.youtube-dl-light)
+- qimgv
+- somafm-cli
+- sublime-music
+- tartube
+- tuijam
+- ytcc
