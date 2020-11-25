@@ -1,19 +1,27 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] acpica-tools: 20200430 -> 20200925 (and remove redundant iasl package)
-Date: Wed, 25 Nov 2020 22:13:04 +0000
-Message-ID: <101821.c733968918@nixpkgs.nixlore.dev>
-In-Reply-To: <101821@nixpkgs.nixlore.dev>
-References: <101821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] FusionInventory: 2.3.21 -> 2.6
+Date: Wed, 25 Nov 2020 22:26:06 +0000
+Message-ID: <102034.rc530673419@nixpkgs.nixlore.dev>
+In-Reply-To: <102034.patch.1b95008611dc@nixpkgs.nixlore.dev>
+References: <102034@nixpkgs.nixlore.dev> <102034.patch.1b95008611dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101821#issuecomment-733968918
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102034#discussion_r530673419
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In order to avoid wasting more combined reviewer/merger time on this I just removed the alias, as I said I didn't feel very strongly about it in the first place but wanted to better understand when to / not to add one (it seems like the guidelines are blurry though).
+> diff --git a/pkgs/servers/monitoring/fusion-inventory/default.nix b/pkgs/servers/monitoring/fusion-inventory/default.nix
+> @@ -4,29 +4,15 @@
+> [...]
+> -    sha256 = "034clffcn0agx85macjgml4lyhvvck7idn94pqd2c77pk6crvw2y";
+> +    sha256 = "12grxf56kha71p9rd4p6kfp247c91skv5l82ckjyis7lz3m2dsqc";
+>    };
+>  
+> -  patches = [
+> -    ./remove_software_test.patch
+> -    # support for os-release file
+> -    (fetchurl {
 
-This should be ready to merge, as this was the last pending issue here.
-
-(FYI the alias is still added in a commit and is then removed in the last commit of the branch. This is to make sure all commits evaluate cleanly, and to keep things working when e.g. bisecting.)
+Remove fetchurl from inputs.
