@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tor: improve type-checking and hardening
-Date: Wed, 25 Nov 2020 06:49:02 +0000
-Message-ID: <97740.c733504694@nixpkgs.nixlore.dev>
-In-Reply-To: <97740@nixpkgs.nixlore.dev>
-References: <97740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd.tmpfiles: add structured attrs
+Date: Wed, 25 Nov 2020 13:17:22 +0000
+Message-ID: <97702.c733700631@nixpkgs.nixlore.dev>
+In-Reply-To: <97702@nixpkgs.nixlore.dev>
+References: <97702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97740#issuecomment-733504694
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97702#issuecomment-733700631
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/385
+Well... I was going to file a PR for `mpd` but ended up wasting a ton of time debugging the NixOS test **before** realizing it is broken in `master` :roll_eyes: Anyone want to take a look at that?
