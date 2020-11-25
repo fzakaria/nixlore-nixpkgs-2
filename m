@@ -1,17 +1,27 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/networking: Alleviate race in scripted test
-Date: Wed, 25 Nov 2020 19:51:00 +0000
-Message-ID: <104923.c733916167@nixpkgs.nixlore.dev>
-In-Reply-To: <104923@nixpkgs.nixlore.dev>
-References: <104923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcomix3: init at 20201123
+Date: Wed, 25 Nov 2020 19:51:22 +0000
+Message-ID: <104908.rc530609918@nixpkgs.nixlore.dev>
+In-Reply-To: <104908.patch.a94fd94d5c45@nixpkgs.nixlore.dev>
+References: <104908@nixpkgs.nixlore.dev> <104908.patch.a94fd94d5c45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104923#issuecomment-733916167
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104908#discussion_r530609918
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fun, that's a different failure. I don't _think_ it's related.
+> diff --git a/pkgs/applications/graphics/mcomix3/default.nix b/pkgs/applications/graphics/mcomix3/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    owner  = "multiSnow";
+> +    rev = "cdcb27533dc7ee2ebf7b0a8ab5ba10e61c0b8ff8";
+> +    sha256 = "0q9xgl60ryf7qmy5vgzgfry4rvw5j9rb4d1ilxmpjmvm7dd3fm2k";
+> +  };
+> +
+> +  nativeBuildInputs = [ wrapGAppsHook ];
+> +  propagatedBuildInputs = (with python3Packages; [ pillow pygobject3 pycairo ])
+> +    ++ [ gobject-introspection gtk3 gdk-pixbuf ]
 
-@ofborg test networking.networkd.virtual networking.scripted.virtual
+The introspection libraries should not need to be propagated.
