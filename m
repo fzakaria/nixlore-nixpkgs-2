@@ -1,15 +1,19 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: fix aliases
-Date: Wed, 25 Nov 2020 02:09:13 +0000
-Message-ID: <104796.c733416188@nixpkgs.nixlore.dev>
-In-Reply-To: <104796@nixpkgs.nixlore.dev>
-References: <104796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassandra_2_2: 2.2.14 -> 2.2.19
+Date: Wed, 25 Nov 2020 02:11:46 +0000
+Message-ID: <104840.c733416985@nixpkgs.nixlore.dev>
+In-Reply-To: <104840@nixpkgs.nixlore.dev>
+References: <104840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104796#issuecomment-733416188
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104840#issuecomment-733416985
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm, this closes #104783 for me.
+Result of `nixpkgs-review pr 104840` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cassandra_2_2
