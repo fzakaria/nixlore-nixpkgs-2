@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libquotient: 0.6.0 -> 0.6.2
-Date: Wed, 25 Nov 2020 15:13:29 +0000
-Message-ID: <101676.merged.1606317209@nixpkgs.nixlore.dev>
-In-Reply-To: <101676@nixpkgs.nixlore.dev>
-References: <101676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix hardening default for pkgsMusl to reenable -pie
+Date: Wed, 25 Nov 2020 22:13:23 +0000
+Message-ID: <101606.c733969016@nixpkgs.nixlore.dev>
+In-Reply-To: <101606@nixpkgs.nixlore.dev>
+References: <101606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101676
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101606#issuecomment-733969016
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cd6676a79ee56527c709061beea7bce1e5ea853.
+https://github.com/NixOS/nixpkgs/pull/104091
