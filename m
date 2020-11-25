@@ -1,34 +1,35 @@
-From: "gravndal" <gravndal@users.noreply.github.com>
+From: "Gaute Ravndal" <gaute.ravndal@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.drivelib: init at 0.3.0, python3Packages.expiringdict: init at 1.2.1, git-annex-remote-googledrive: init at 1.3.0
-Date: Wed, 25 Nov 2020 17:46:52 +0000
-Message-ID: <104919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add gravndal
+Date: Wed, 25 Nov 2020 17:46:53 +0000
+Message-ID: <104919.patch.89aa5c2fb501@nixpkgs.nixlore.dev>
+In-Reply-To: <104919@nixpkgs.nixlore.dev>
+References: <104919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104919/commits/89aa5c2fb50121d0b3815f37f1e510fea652e3ad
 X-GitHub-Login: gravndal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#46554 doesn't look to have gone anywhere.
-
-I've never added any packages to nixpkgs before, do tell me if I missed anything.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104919
-base-commit: 11ac9ab827fd48e142e0db32193a688627fbbaa6
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fc41ce36bc20..f37c007b7620 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3609,6 +3609,12 @@
+     githubId = 76716;
+     name = "Graham Christensen";
+   };
++  gravndal = {
++    email = "gaute.ravndal+nixos@gmail.com";
++    github = "gravndal";
++    githubId = 4656860;
++    name = "Gaute Ravndal";
++  };
+   grburst = {
+     email = "GRBurst@protonmail.com";
+     github = "GRBurst";
