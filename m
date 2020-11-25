@@ -1,47 +1,42 @@
-From: "cirno-999" <cirno-999@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [KDE] KIO/KApplicationTrader never seems to remember default?
-Date: Wed, 25 Nov 2020 20:24:52 +0000
-Message-ID: <104932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfaketime: fix build with clang
+Date: Wed, 25 Nov 2020 20:25:11 +0000
+Message-ID: <104925.c733930296@nixpkgs.nixlore.dev>
+In-Reply-To: <104925@nixpkgs.nixlore.dev>
+References: <104925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104932
-X-GitHub-Login: cirno-999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104925#issuecomment-733930296
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-KIO/KApplicationTrader never remembers default apps on KDE. Perhaps that's a non-NixOS way of picking them, but I don't see a option for doing that declaratively.
+Result of `nixpkgs-review pr 104925` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**To Reproduce**
-Steps to reproduce the behavior:
-0. use KDE
-1. open `renpy`
-2. edit some script with system editor (choose system editor in Preferences)
-3. pick preferred app to open ad infinitum
+  1 package blacklisted:
 
-**Expected behavior**
-Next time you open the script, it just opens in your preferred editor.
+- tests.nixos-functions.nixosTest-test
 
-**Screenshots**
-![image](https://user-images.githubusercontent.com/73712874/100277530-926fcb80-2f63-11eb-988c-873d4fe5f038.png)
+  20 packages built:
 
-**Additional context**
-console log:
-kf.service.sycoca: Service type not found: "text/.rpy"
-kf.service.services: KApplicationTrader: mimeType "text/.rpy" not found
-
-**Notify maintainers**
-@ttuegel (kdeFrameworks.kio maintainer.)
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.8.16, NixOS, 20.09.1469.13d0c311e3a (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 3.0pre20201020_e0ca98c`
- - channels(root): `"nixos-20.09.1469.13d0c311e3a"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/104932
+- axoloti
+- clearlyU
+- creep
+- envypn-font
+- gohufont
+- grub2 (grub2_full)
+- grub2_efi
+- grub2_light
+- grub2_pvgrub_image
+- grub2_xen
+- hylafaxplus
+- libfaketime
+- os-prober
+- siji
+- terminus_font
+- tewi-font
+- ucs-fonts
+- uni-vga
+- unifont
+- woeusb
