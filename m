@@ -1,36 +1,32 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] git: fix darwin build (#103774)
-Date: Wed, 25 Nov 2020 13:18:44 +0000
-Message-ID: <104896.patch.fcc4fce7d0cc@nixpkgs.nixlore.dev>
-In-Reply-To: <104896@nixpkgs.nixlore.dev>
-References: <104896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vips: add librsvg dependency
+Date: Wed, 25 Nov 2020 13:20:28 +0000
+Message-ID: <104855.c733702219@nixpkgs.nixlore.dev>
+In-Reply-To: <104855@nixpkgs.nixlore.dev>
+References: <104855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104896/commits/fcc4fce7d0cc9fcb84da9173391944bb6d1e2e96
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104855#issuecomment-733702219
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The install step for the darwin specific $out/etc/gitconfig file
-assumed that $out/etc already existed. This assumption is no longer
-true after f5e2ff1ed80dac74bfb0afa92f34641cce098a49 in #103421. This
-change makes make sure the directory exists before adding to it.
+Result of `nixpkgs-review pr 104855` [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit d686ded08ce6b38dbb8316c46f505907a2a2a3ad)
----
- .../version-management/git-and-tools/git/default.nix             | 1 +
- 1 file changed, 1 insertion(+)
+  2 packages failed to build:
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 1cb78811e72f..b59da3b8c1b0 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -255,6 +255,7 @@ stdenv.mkDerivation {
-      '')
-    + stdenv.lib.optionalString stdenv.isDarwin ''
-     # enable git-credential-osxkeychain by default if darwin
-+    mkdir -p $out/etc
-     cat > $out/etc/gitconfig << EOF
-     [credential]
-       helper = osxkeychain
+- joplin
+- photoflow
+
+  9 packages built:
+
+- imgproxy
+- nip2
+- python27Packages.pyvips
+- python37Packages.pyvips
+- python38Packages.pyvips
+- rubyPackages.ruby-vips (rubyPackages_2_6.ruby-vips)
+- rubyPackages_2_5.ruby-vips
+- rubyPackages_2_7.ruby-vips
+- vips
