@@ -1,22 +1,27 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: enable sixel support
-Date: Wed, 25 Nov 2020 16:01:17 +0000
-Message-ID: <104865.rc530482148@nixpkgs.nixlore.dev>
-In-Reply-To: <104865.rc530217764@nixpkgs.nixlore.dev>
-References: <104865@nixpkgs.nixlore.dev> <104865.rc530217764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoflow: 2018-08-28 -> 2020-08-28
+Date: Wed, 25 Nov 2020 16:01:33 +0000
+Message-ID: <104900.rc530482347@nixpkgs.nixlore.dev>
+In-Reply-To: <104900.rc530465352@nixpkgs.nixlore.dev>
+References: <104900@nixpkgs.nixlore.dev> <104900.rc530465352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104865#discussion_r530482148
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104900#discussion_r530482347
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-> @@ -45,6 +45,7 @@
->  , swiftSupport       ? false,          swift         ? null
->  , theoraSupport      ? true,           libtheora     ? null
->  , vaapiSupport       ? stdenv.isLinux, libva         ? null
-> +, sixelSupport       ? true,           libsixel      ? null
+> diff --git a/pkgs/applications/graphics/photoflow/default.nix b/pkgs/applications/graphics/photoflow/default.nix
+> @@ -1,42 +1,79 @@
+> [...]
+> +    openexr
+>      pcre
+>      pugixml
+> +    vips
+> +  ];
+> +
+> +  configureFlags = [
+> +    "--${if stdenv.hostPlatform.sse3Support   then "enable" else "disable"}-sse3"
 
-@prusnak Reordered the lines
+Didn't fix it, removed
