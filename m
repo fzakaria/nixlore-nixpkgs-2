@@ -1,40 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: enable sixel support
-Date: Wed, 25 Nov 2020 12:29:09 +0000
-Message-ID: <104865.c733677815@nixpkgs.nixlore.dev>
-In-Reply-To: <104865@nixpkgs.nixlore.dev>
-References: <104865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rgp: 1.8 -> 1.9
+Date: Wed, 25 Nov 2020 12:30:14 +0000
+Message-ID: <104890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104865#issuecomment-733677815
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104890
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104865` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+RGP 1.9 was published: https://github.com/GPUOpen-Tools/radeon_gpu_profiler/releases/tag/v1.9
 
-  1 package failed to build:
+###### Things done
 
-- mpc-qt
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  16 packages built:
+cc @danieldk
 
-- celluloid
-- curseradio
-- jellyfin-mpv-shim
-- jftui
-- minitube
-- mpv
-- mpv-unwrapped
-- mpvScripts.mpris
-- plex-media-player
-- plex-mpv-shim
-- python37Packages.mpv
-- python38Packages.mpv
-- qimgv
-- somafm-cli
-- sublime-music
-- tuijam
-
-mpc-qr is already broken on master. Sending a PR to fix that.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104890
+base-commit: 493562c72dd9060f06bdc47d0d29c95177e02c77
