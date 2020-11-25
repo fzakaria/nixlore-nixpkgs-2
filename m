@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] zookeeper: 3.4.12 -> 3.6.2 & assorted changes
+Subject: Re: [PATCH 0/2] mcomix3: init at 20201123
 Date: Wed, 25 Nov 2020 19:36:02 +0000
-Message-ID: <104889.c733910381@nixpkgs.nixlore.dev>
-In-Reply-To: <104889@nixpkgs.nixlore.dev>
-References: <104889@nixpkgs.nixlore.dev>
+Message-ID: <104908.rc530602839@nixpkgs.nixlore.dev>
+In-Reply-To: <104908.rc530584121@nixpkgs.nixlore.dev>
+References: <104908@nixpkgs.nixlore.dev> <104908.rc530584121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104889#issuecomment-733910381
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104908#discussion_r530602839
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104889` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/graphics/mcomix3/default.nix b/pkgs/applications/graphics/mcomix3/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Comic book reader and image viewer; python3 fork of mcomix";
+> +    longDescription = "User-friendly, customizable image viewer, specifically designed to handle comic books and manga supporting a variety of container formats (including CBR, CBZ, CB7, CBT, LHA and PDF)";
+> +    homepage = "https://github.com/multiSnow/mcomix3";
+> +    changelog = "https://github.com/multiSnow/mcomix3/blob/gtk3/ChangeLog";
+> +    license = licenses.gpl2Plus;
 
-  1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  6 packages built:
-
-- haskellPackages.hzk
-- perl530Packages.NetZooKeeper
-- perl532Packages.NetZooKeeper
-- zkfuse
-- zookeeper
-- zookeeper_mt
+So, can I mark this as resolved? Is there something like "if unfree allowed, then add unrar as build input"?
