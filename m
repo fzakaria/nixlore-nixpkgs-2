@@ -1,42 +1,41 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [20.09] git: 2.28.0 -> 2.29.2
-Date: Wed, 25 Nov 2020 13:18:39 +0000
-Message-ID: <104896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] git: 2.28.0 -> 2.29.0
+Date: Wed, 25 Nov 2020 13:18:40 +0000
+Message-ID: <104896.patch.5355d64def26@nixpkgs.nixlore.dev>
+In-Reply-To: <104896@nixpkgs.nixlore.dev>
+References: <104896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104896/commits/5355d64def26728af72e674faf9810a9fdb27637
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The install step for the darwin specific $out/etc/gitconfig file
-assumed that $out/etc already existed. This assumption is no longer
-true after f5e2ff1ed80dac74bfb0afa92f34641cce098a49 in #103421. This
-change makes make sure the directory exists before adding to it.
-
-(cherry picked from commit d686ded08ce6b38dbb8316c46f505907a2a2a3ad)
-
-###### Motivation for this change
-
-Gitaly service from Gitlab has been updated to a version to fix some CVEs, but requires `git > 2.29`
-
-I cherry picked these commits to have darwin build working also
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 6f2e9937af189854b44ea5d4776a37dae4ef1902)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104896
-base-commit: 3423d0f31ad0a15a8233c7bf5d47681a40dca136
+ .../version-management/git-and-tools/git/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+index b0042b2ee9e9..100a17e762a3 100644
+--- a/pkgs/applications/version-management/git-and-tools/git/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
+@@ -22,7 +22,7 @@ assert sendEmailSupport -> perlSupport;
+ assert svnSupport -> perlSupport;
+ 
+ let
+-  version = "2.28.0";
++  version = "2.29.0";
+   svn = subversionClient.override { perlBindings = perlSupport; };
+ 
+   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
+@@ -34,7 +34,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
+-    sha256 = "17a311vzimqn1glc9d7x82rhb1mb81m5rr4g8xji8idaafid39fz";
++    sha256 = "KEMtmVJXxGJv4PsgkfWI327tmOlXFBnnLIO8Izcua4k=";
+   };
+ 
+   outputs = [ "out" ] ++ stdenv.lib.optional withManual "doc";
