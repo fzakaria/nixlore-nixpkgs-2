@@ -1,15 +1,46 @@
-From: "Fuseteam" <Fuseteam@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc8102: bootstrap with ghc8102BinaryMinimal on aarch32
-Date: Wed, 25 Nov 2020 02:04:33 +0000
-Message-ID: <104683.c733414769@nixpkgs.nixlore.dev>
-In-Reply-To: <104683@nixpkgs.nixlore.dev>
-References: <104683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cassandra_2_2: 2.2.14 -> 2.2.19
+Date: Wed, 25 Nov 2020 02:07:34 +0000
+Message-ID: <104840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104683#issuecomment-733414769
-X-GitHub-Login: Fuseteam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104840
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i have now verified with [github actions](https://github.com/Fuseteam/thefloweringash-armv7/runs/1451132015?check_suite_focus=true) that it no longer runs into the same issue with this change. the job obviously fails due to not actually being set up for cross compilation but that's outside the scope of this issue i think
+###### Motivation for this change
+
+Issue: #99743
+Reason: Fixes CVE-2020-13946 Apache Cassandra RMI Rebind Vulnerability
+
+Description:
+It is possible for a local attacker without access to the Apache Cassandra
+process or configuration files to manipulate the RMI registry to perform a
+man-in-the-middle attack and capture user names and passwords used to access
+the JMX interface. The attacker can then use these credentials to access
+the JMX interface and perform unauthorised operations.
+
+Users should also be aware of CVE-2019-2684, a JRE vulnerability that enables
+this issue to be exploited remotely.
+
+2.2.x users should upgrade to 2.2.18
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104840
+base-commit: 668e7a441a851cc1eb15bcf91b725b3b8ce7dd50
