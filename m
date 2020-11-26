@@ -1,25 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Refactor rabbitvcs
-Date: Thu, 26 Nov 2020 00:34:32 +0000
-Message-ID: <102378.c734007700@nixpkgs.nixlore.dev>
-In-Reply-To: <102378@nixpkgs.nixlore.dev>
-References: <102378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pantalaimon, matrix-nio: update
+Date: Thu, 26 Nov 2020 00:58:21 +0000
+Message-ID: <102278.c734013676@nixpkgs.nixlore.dev>
+In-Reply-To: <102278@nixpkgs.nixlore.dev>
+References: <102278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102378#issuecomment-734007700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102278#issuecomment-734013676
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102378` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- python27Packages.pycxx
-- python27Packages.pysvn
-- python37Packages.pycxx
-- python37Packages.pysvn
-- python38Packages.pycxx
-- python38Packages.pysvn
-- rabbitvcs
+@symphorien still fails to build with the same error on darwin.
