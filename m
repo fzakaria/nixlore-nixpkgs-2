@@ -1,36 +1,27 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] macdylibbundler: Should propagate dependency on otool
-Date: Thu, 26 Nov 2020 07:31:43 +0000
-Message-ID: <103163.rc530820677@nixpkgs.nixlore.dev>
-In-Reply-To: <103163.rc530734511@nixpkgs.nixlore.dev>
-References: <103163@nixpkgs.nixlore.dev> <103163.rc530734511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podcast: init at 0.17.5
+Date: Thu, 26 Nov 2020 09:56:00 +0000
+Message-ID: <103203.rc530905798@nixpkgs.nixlore.dev>
+In-Reply-To: <103203.rc528858611@nixpkgs.nixlore.dev>
+References: <103203@nixpkgs.nixlore.dev> <103203.rc528858611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103163#discussion_r530820677
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103203#discussion_r530905798
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/macdylibbundler/default.nix b/pkgs/development/tools/misc/macdylibbundler/default.nix
-> @@ -11,8 +11,15 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/tools/networking/podcast/default.nix b/pkgs/tools/networking/podcast/default.nix
+> @@ -0,0 +1,27 @@
 > [...]
->  
-> +  buildInputs = [ makeWrapper ];
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "1g1a6yw0zxyc6vjlbycvwnm501b5hz1xkz2lnadscvmlhnld0cc2";
+> +  };
 > +
->    makeFlags = [ "PREFIX=$(out)" ];
->  
-> +  postInstall = ''
-> +    wrapProgram $out/bin/dylibbundler \
-> +      --prefix PATH : "${cctools}/bin"
+> +  cargoSha256 = "0h97j6g988xjm0b2yv2cpzdcwzs1srznpl7h7ibqps8pbblfi5rs";
+> +
+> +  cargoPatches = [ ./cargo-lock.patch ];
 
-Am I accidentially getting involved in an internal style guide battle?
-
-```
-~/build/nixpkgs $ git grep -- --prefix|grep -F ' : '|wc -l
-1178
-~/build/nixpkgs $ git grep -- --prefix|grep -F '":"'|wc -l
-197
-```
-
-:-)
+Does `fetchpatch` work?
