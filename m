@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbmate: 1.10.0 -> 1.11.0
-Date: Thu, 26 Nov 2020 00:20:33 +0000
-Message-ID: <104519.merged.1606350033@nixpkgs.nixlore.dev>
-In-Reply-To: <104519@nixpkgs.nixlore.dev>
-References: <104519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottom: 0.4.7 -> 0.5.1
+Date: Thu, 26 Nov 2020 00:51:04 +0000
+Message-ID: <104444.c734011967@nixpkgs.nixlore.dev>
+In-Reply-To: <104444@nixpkgs.nixlore.dev>
+References: <104444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104519
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104444#issuecomment-734011967
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 109d37dec95c539546eee9938c116eaffcadedac.
+> @SuperSandro2000 do you know why I wasn't automatically pinged as the maintainer?
+
+IIRC you need to be a member of the org to be pinged via githubs reviewer feature through borg.
