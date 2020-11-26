@@ -1,41 +1,34 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mirage: 0.5.2 -> 0.6.4
-Date: Thu, 26 Nov 2020 00:53:30 +0000
-Message-ID: <99121.c734012572@nixpkgs.nixlore.dev>
-In-Reply-To: <99121@nixpkgs.nixlore.dev>
-References: <99121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knightos-scas: 0.4.6 -> 0.5.3, knightos-z80e: 0.5.0 -> 0.5.2
+Date: Thu, 26 Nov 2020 01:39:35 +0000
+Message-ID: <99272.c734023934@nixpkgs.nixlore.dev>
+In-Reply-To: <99272@nixpkgs.nixlore.dev>
+References: <99272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99121#issuecomment-734012572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99272#issuecomment-734023934
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-on darwin:
+Result of `nixpkgs-review pr 99272` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
+  1 package failed to build:
+
+- knightos-z80e
+
+  1 package built:
+
+- knightos-scas
 ```
-clarative-5.12.7/lib/libQt5Qml.dylib /nix/store/qafg270zx0ih7rr18gxfvx0b8jb2dnfw-qtbase-5.12.7/lib/libQt5Network.dylib /nix/store/qafg270zx0ih7rr18gxfvx0b8jb2dnfw-qtbase-5.12.7/lib/libQt5Core.dylib -framework OpenGL -framework AGL
-@nix { "action": "setPhase", "phase": "glibPreInstallPhase" }
-glibPreInstallPhase
-@nix { "action": "setPhase", "phase": "installPhase" }
-installing
-install flags: SHELL=/nix/store/k89nm2jva0qmvd970f84wq2iq1iwm9bs-bash-4.4-p23/bin/bash gsettingsschemadir=/nix/store/dkrwri1an9582pmpbz8c4250qdkzcmgc-mirage-0.5.2/share/gsettings-schemas/mirage-0.5.2/glib-2.0/schemas/ install
-Makefile:835: warning: overriding recipe for target 'install_icons256'
-Makefile:817: warning: ignoring old recipe for target 'install_icons256'
-Makefile:839: warning: overriding recipe for target 'uninstall_icons256'
-Makefile:821: warning: ignoring old recipe for target 'uninstall_icons256'
-/nix/store/gzxz5xbx5bcvy5lvh8g9wv0871ipi9na-qtbase-5.12.7-dev/bin/qmake -install qinstall /private/tmp/nix-build-mirage-0.5.2.drv-0/source/extra/linux/mirage.png /nix/store/dkrwri1an9582pmpbz8c4250qdkzcmgc-mirage-0.5.2/share/icons/hicolor/256x256/apps/mirage.png
-/nix/store/gzxz5xbx5bcvy5lvh8g9wv0871ipi9na-qtbase-5.12.7-dev/bin/qmake -install qinstall /private/tmp/nix-build-mirage-0.5.2.drv-0/source/extra/linux/mirage.desktop /nix/store/dkrwri1an9582pmpbz8c4250qdkzcmgc-mirage-0.5.2/share/applications/mirage.desktop
-
-Builder called die: Cannot wrap '/nix/store/dkrwri1an9582pmpbz8c4250qdkzcmgc-mirage-0.5.2/bin/mirage' because it is not an executable file
-Backtrace:
-7 assertExecutable /nix/store/g5nqhchcnq9c9ym8ihqj8v5mbbibsa3x-hook/nix-support/setup-hook
-136 wrapProgram /nix/store/g5nqhchcnq9c9ym8ihqj8v5mbbibsa3x-hook/nix-support/setup-hook
-90 _callImplicitHook /nix/store/m40i7gdarksan1ax23vvwrq17p3pxjb3-stdenv-darwin/setup
-106 _eval /nix/store/m40i7gdarksan1ax23vvwrq17p3pxjb3-stdenv-darwin/setup
-49 runHook /nix/store/m40i7gdarksan1ax23vvwrq17p3pxjb3-stdenv-darwin/setup
-1118 installPhase /nix/store/m40i7gdarksan1ax23vvwrq17p3pxjb3-stdenv-darwin/setup
-1309 genericBuild /nix/store/m40i7gdarksan1ax23vvwrq17p3pxjb3-stdenv-darwin/setup
-2 main /nix/store/9krlzvny65gdc8s7kpb6lkx8cd02c25b-default-builder.sh
+[ 93%] Linking C executable bin/z80e-sdl
+/nix/store/p3kn26g5nhmx6spn37ar3mn0xjbzks3g-binutils-2.31.1/bin/ld: /nix/store/jy7x1m9rjkprnx04kph10i8y4a2s0drx-scas-0.5.0/lib/libscas.so: undefined reference to `scas_log'
+/nix/store/p3kn26g5nhmx6spn37ar3mn0xjbzks3g-binutils-2.31.1/bin/ld: /nix/store/jy7x1m9rjkprnx04kph10i8y4a2s0drx-scas-0.5.0/lib/libscas.so: undefined reference to `scas_log_indent'
+/nix/store/p3kn26g5nhmx6spn37ar3mn0xjbzks3g-binutils-2.31.1/bin/ld: /nix/store/jy7x1m9rjkprnx04kph10i8y4a2s0drx-scas-0.5.0/lib/libscas.so: undefined reference to `scas_log_deindent'
+/nix/store/p3kn26g5nhmx6spn37ar3mn0xjbzks3g-binutils-2.31.1/bin/ld: /nix/store/jy7x1m9rjkprnx04kph10i8y4a2s0drx-scas-0.5.0/lib/libscas.so: undefined reference to `scas_abort'
+collect2: error: ld returned 1 exit status
+make[2]: *** [frontends/sdl/CMakeFiles/z80e-sdl.dir/build.make:195: frontends/sdl/bin/z80e-sdl] Error 1
+make[1]: *** [CMakeFiles/Makefile2:257: frontends/sdl/CMakeFiles/z80e-sdl.dir/all] Error 2
+make: *** [Makefile:149: all] Error 2
 ```
