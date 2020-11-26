@@ -1,15 +1,19 @@
-From: "evrim" <evrim@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotcut: fix melt path
-Date: Thu, 26 Nov 2020 13:56:05 +0000
-Message-ID: <104677.c734312083@nixpkgs.nixlore.dev>
-In-Reply-To: <104677@nixpkgs.nixlore.dev>
-References: <104677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doctl: 1.52.0 -> 1.53.0
+Date: Thu, 26 Nov 2020 13:57:06 +0000
+Message-ID: <104954.c734312617@nixpkgs.nixlore.dev>
+In-Reply-To: <104954@nixpkgs.nixlore.dev>
+References: <104954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104677#issuecomment-734312083
-X-GitHub-Login: evrim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104954#issuecomment-734312617
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Im afraid this is still a problem on unstable.
+Result of `nixpkgs-review pr 104954` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- doctl
