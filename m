@@ -1,19 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcb2gcode: init at 2.1.0
-Date: Thu, 26 Nov 2020 01:42:28 +0000
-Message-ID: <101976.c734024827@nixpkgs.nixlore.dev>
-In-Reply-To: <101976@nixpkgs.nixlore.dev>
-References: <101976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] img-cat: init at 1.2.0
+Date: Thu, 26 Nov 2020 02:04:32 +0000
+Message-ID: <101937.rc530732252@nixpkgs.nixlore.dev>
+In-Reply-To: <101937.patch.ff7f34e7bf59@nixpkgs.nixlore.dev>
+References: <101937@nixpkgs.nixlore.dev> <101937.patch.ff7f34e7bf59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101976#issuecomment-734024827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101937#discussion_r530732252
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 101976` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21862,6 +21862,8 @@ in
+>  
+>    imgcat = callPackage ../applications/graphics/imgcat { };
+>  
+> +  img-cat = callPackage ../applications/graphics/img-cat { };
 
-  1 package built:
-
-- pcb2gcode
+I don't like that they are named the same. This could cause confusion. Maybe someone else can say something about this?
