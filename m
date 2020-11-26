@@ -1,33 +1,42 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] homeassistant: 0.118.3 -> 0.118.4
-Date: Thu, 26 Nov 2020 18:25:45 +0000
-Message-ID: <105058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.zigpy-zigate: 0.7.2 -> 0.7.3
+Date: Thu, 26 Nov 2020 18:25:46 +0000
+Message-ID: <105058.patch.126a8f6b9530@nixpkgs.nixlore.dev>
+In-Reply-To: <105058@nixpkgs.nixlore.dev>
+References: <105058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105058/commits/126a8f6b9530f8889a4c4f72fc9075ac9bf5d67a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/home-assistant/core/releases/tag/0.118.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105058
-base-commit: aed05677379b8fd76de398faecd97694f6115cd2
+ pkgs/development/python-modules/zigpy-zigate/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zigpy-zigate/default.nix b/pkgs/development/python-modules/zigpy-zigate/default.nix
+index 81512f755d63..018017c89a4c 100644
+--- a/pkgs/development/python-modules/zigpy-zigate/default.nix
++++ b/pkgs/development/python-modules/zigpy-zigate/default.nix
+@@ -12,7 +12,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "zigpy-zigate";
+-  version = "0.7.2";
++  version = "0.7.3";
+   # https://github.com/Martiusweb/asynctest/issues/152
+   # broken by upstream python bug with asynctest and
+   # is used exclusively by home-assistant with python 3.8
+@@ -21,8 +21,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "zigpy";
+     repo = "zigpy-zigate";
+-    rev = "v${version}";
+-    sha256 = "0ycrsmp3n3awiyj0gbq6xnaa2s9mpc5l7mlmfc00rfnx7rr2z4ha";
++    rev = version;
++    sha256 = "068v8n8yimmpnwqcdz5m9g35z1x0dir478cbc1s1nyhw1xn50vg1";
+   };
+ 
+   propagatedBuildInputs = [
