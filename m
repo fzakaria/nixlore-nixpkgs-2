@@ -1,17 +1,28 @@
-From: "bqv" <bqv@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security.gnupg: provisioning GnuPG-protected secrets through the Nix store
-Date: Wed, 25 Nov 2020 20:21:43 +0000
-Message-ID: <93659.r538822935@nixpkgs.nixlore.dev>
-In-Reply-To: <93659@nixpkgs.nixlore.dev>
-References: <93659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openzone: init at 1.2.9
+Date: Thu, 26 Nov 2020 01:08:52 +0000
+Message-ID: <93917.rc530717365@nixpkgs.nixlore.dev>
+In-Reply-To: <93917.patch.50e0de123279@nixpkgs.nixlore.dev>
+References: <93917@nixpkgs.nixlore.dev> <93917.patch.50e0de123279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93659#pullrequestreview-538822935
-X-GitHub-Login: bqv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93917#discussion_r530717365
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/X11/icon-slicer/default.nix b/pkgs/tools/X11/icon-slicer/default.nix
+> @@ -0,0 +1,30 @@
+> +{ stdenv, fetchurl, pkg-config, gdk-pixbuf, popt }:
+> +stdenv.mkDerivation rec {
+> +  pname = "icon-slicer";
+> +  version = "0.3";
+> +
+> +  src = fetchurl {
+> +    url =
+> +      "https://freedesktop.org/software/icon-slicer/releases/icon-slicer-${version}.tar.gz";
 
-Reviewed-by: bqv <bqv@users.noreply.github.com>
+```suggestion
+    url = "https://freedesktop.org/software/icon-slicer/releases/icon-slicer-${version}.tar.gz";
+```
