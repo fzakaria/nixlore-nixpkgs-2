@@ -1,38 +1,56 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] symengine: 0.5.0 -> 0.6.0
-Date: Thu, 26 Nov 2020 21:49:41 +0000
-Message-ID: <105083.patch.07dfadc89c47@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.symengine: 0.4.0 -> 0.6.1, mark unbroken
+Date: Thu, 26 Nov 2020 21:49:42 +0000
+Message-ID: <105083.patch.34730e064071@nixpkgs.nixlore.dev>
 In-Reply-To: <105083@nixpkgs.nixlore.dev>
 References: <105083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105083/commits/07dfadc89c47b6de05f8cd8d9a659b47f635f571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105083/commits/34730e0640710636b15338f20836165f29b3df86
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/symengine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/symengine/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/symengine/default.nix b/pkgs/development/libraries/symengine/default.nix
-index 6ab463bea1dc..cc3abd80d6f6 100644
---- a/pkgs/development/libraries/symengine/default.nix
-+++ b/pkgs/development/libraries/symengine/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/symengine/default.nix b/pkgs/development/python-modules/symengine/default.nix
+index 9b1117a94a17..f225dd431e58 100644
+--- a/pkgs/development/python-modules/symengine/default.nix
++++ b/pkgs/development/python-modules/symengine/default.nix
+@@ -11,13 +11,13 @@
  
- stdenv.mkDerivation rec {
+ buildPythonPackage rec {
    pname = "symengine";
--  version = "0.5.0";
-+  version = "0.6.0";
+-  version = "0.4.0";
++  version = "0.6.1";
  
    src = fetchFromGitHub {
      owner = "symengine";
-     repo = "symengine";
+     repo = "symengine.py";
      rev = "v${version}";
--    sha256 = "1zgfhqv43qcfkfdyf1p82bcfv05n6iix6yw6qx1y5bnb7dv74irw";
-+    sha256 = "129iv9maabmb42ylfdv0l0g94mcbf3y4q3np175008rcqdr8z6h1";
+-    sha256 = "07i9rwxphi4zgwc7y6f6qvq73iym2cx4k1bpd7rmd3wkpgrrfxqx";
++    sha256 = "13fy25qxn4xwzlr2w35v6jhlpd70lv9r6srv4dizc4brj63hnw50";
    };
  
-   nativeBuildInputs = [ cmake ];
+   postConfigure = ''
+@@ -28,7 +28,9 @@ buildPythonPackage rec {
+       --replace "SET(CYTHON_BIN cython" "SET(CYTHON_BIN ${cython}/bin/cython"
+   '';
+ 
+-  buildInputs = [ cython cmake ];
++  nativeBuildUnputs = [ cmake ];
++
++  buildInputs = [ cython ];
+ 
+   checkInputs = [ pytest sympy ];
+ 
+@@ -48,6 +50,5 @@ buildPythonPackage rec {
+     homepage = "https://github.com/symengine/symengine.py";
+     license = licenses.mit;
+     maintainers = [ maintainers.costrouc ];
+-    broken = true;
+   };
+ }
