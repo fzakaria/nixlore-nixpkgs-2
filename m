@@ -1,36 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clightning: 0.9.1 -> 0.9.2
-Date: Thu, 26 Nov 2020 00:25:40 +0000
-Message-ID: <104949.patch.b0be68407d59@nixpkgs.nixlore.dev>
-In-Reply-To: <104949@nixpkgs.nixlore.dev>
-References: <104949@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_tor-browser-bundle-bin:_10.0.4_=E2=86=92_10.0.5?=
+Date: Thu, 26 Nov 2020 00:26:57 +0000
+Message-ID: <104950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104949/commits/b0be68407d59f10d31f28c009a0af7f4b24f04a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104950
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/clightning.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest tor-browser-bundle-bin before the current version's src is removed & it fails to build (tor-browser-bundle-bin's src doesn't get cached in tarballs.nixos.org).
 
-diff --git a/pkgs/applications/blockchains/clightning.nix b/pkgs/applications/blockchains/clightning.nix
-index 2467d3099220..b17876325d5e 100644
---- a/pkgs/applications/blockchains/clightning.nix
-+++ b/pkgs/applications/blockchains/clightning.nix
-@@ -4,11 +4,11 @@
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   pname = "clightning";
--  version = "0.9.1";
-+  version = "0.9.2";
- 
-   src = fetchurl {
-     url = "https://github.com/ElementsProject/lightning/releases/download/v${version}/clightning-v${version}.zip";
--    sha256 = "4923e2fa001cfc2403d1bed368710499d5def322e6384b8eea2bd39d3351a417";
-+    sha256 = "022fw6rbn0chg0432h9q05w8qnys0hd9hf1qm2qlnnmamxw4dyfy";
-   };
- 
-   enableParallelBuilding = true;
+Also, this release includes fixes for these security vulnerabilities:
+
+- CVE-2020-26951: Parsing mismatches could confuse and bypass security sanitizer for chrome privileged code
+- CVE-2020-16012: Variable time processing of cross-origin images during drawImage calls
+- CVE-2020-26953: Fullscreen could be enabled without displaying the security UI
+- CVE-2020-26956: XSS through paste (manual and clipboard API)
+- CVE-2020-26958: Requests intercepted through ServiceWorkers lacked MIME type restrictions
+- CVE-2020-26959: Use-after-free in WebRequestService
+- CVE-2020-26960: Potential use-after-free in uses of nsTArray
+- CVE-2020-15999: Heap buffer overflow in freetype
+- CVE-2020-26961: DoH did not filter IPv4 mapped IP Addresses
+- CVE-2020-26965: Software keyboards may have remembered typed passwords
+- CVE-2020-26966: Single-word search queries were also broadcast to local network
+- CVE-2020-26968: Memory safety bugs fixed in Firefox 83 and Firefox ESR 78.5
+
+Release notes: https://blog.torproject.org/new-release-tor-browser-1005
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+    838,565,624 → 838,588,592
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+FYI maintainers: @joachifm @doublec @hax404 @KarlJoad @matejc @offlinehacker @scaredmushroom @thoughtpolice
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/104950
+base-commit: fa8cba5c62caefd15e2c0528d557c87c08e8764a
