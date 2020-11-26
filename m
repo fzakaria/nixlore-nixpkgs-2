@@ -1,21 +1,18 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gtk3: Use tracker3 for search
-Date: Thu, 26 Nov 2020 21:47:59 +0000
-Message-ID: <101537.c734488259@nixpkgs.nixlore.dev>
-In-Reply-To: <101537@nixpkgs.nixlore.dev>
-References: <101537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] sage: 8.9 -> 9.2
+Date: Thu, 26 Nov 2020 22:48:51 +0000
+Message-ID: <101447.c734500390@nixpkgs.nixlore.dev>
+In-Reply-To: <101447@nixpkgs.nixlore.dev>
+References: <101447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101537#issuecomment-734488259
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101447#issuecomment-734500390
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running gedit linked against this GTK on Ubuntu, the file chooser seems to work and even search does seem to show some recursive results. Though it does not seem to be complete and complains in the logs:
+@timokau Indeed.
+@collares Thank you for your investigation! I overlooked that ticket. I hope I will be able to check this or next week end.
 
-```
-(gedit:82407): Tracker-CRITICAL **: 22:29:36.021: tracker_sparql_connection_close: assertion 'TRACKER_IS_SPARQL_CONNECTION (connection)' failed
-
-(gedit:82407): Gtk-CRITICAL **: 22:29:36.021: Could not init tracker3 search engine: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.Tracker3.Miner.Files was not provided by any .service files
-```
+(Unlike European culture, December in Japan does not mean holiday but *"work on last-minute tasks of the year, by the near-end of the year"* thing...)
