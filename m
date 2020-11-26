@@ -1,15 +1,15 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] postfix: fix "cant find <mysql.h>" when building with "withMySQL = true"
-Date: Thu, 26 Nov 2020 13:48:43 +0000
-Message-ID: <105034.c734308481@nixpkgs.nixlore.dev>
-In-Reply-To: <105034@nixpkgs.nixlore.dev>
-References: <105034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release.nix: remove aarch64 as blocker, fixes #104550
+Date: Thu, 26 Nov 2020 13:49:33 +0000
+Message-ID: <104679.c734308916@nixpkgs.nixlore.dev>
+In-Reply-To: <104679@nixpkgs.nixlore.dev>
+References: <104679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105034#issuecomment-734308481
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104679#issuecomment-734308916
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pinging @mweinelt as he merged the PR into master.
+I wonder if we can close this now?
