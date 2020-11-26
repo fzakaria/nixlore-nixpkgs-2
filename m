@@ -1,36 +1,72 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.akvcam: init at 1.1.1
-Date: Thu, 26 Nov 2020 12:10:56 +0000
-Message-ID: <105030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.akvcam: init at 1.1.1
+Date: Thu, 26 Nov 2020 12:10:57 +0000
+Message-ID: <105030.patch.bab529c9fffa@nixpkgs.nixlore.dev>
+In-Reply-To: <105030@nixpkgs.nixlore.dev>
+References: <105030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105030/commits/bab529c9fffabc4abd21181f05a6be057219fc3b
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add this driver to let webcamoid support more applications as an output.
-In order to work, it needs a [configuration file](https://github.com/webcamoid/akvcam/wiki/Configure-the-cameras).
-
-Currently, I use a hardcoded file, it would require work to produce a flexible module.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105030
-base-commit: e26dba26ef88af05eb9ddec451290666b4ed1b28
+ pkgs/os-specific/linux/akvcam/default.nix | 31 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  4 +++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/akvcam/default.nix
+
+diff --git a/pkgs/os-specific/linux/akvcam/default.nix b/pkgs/os-specific/linux/akvcam/default.nix
+new file mode 100644
+index 000000000000..9e7450775147
+--- /dev/null
++++ b/pkgs/os-specific/linux/akvcam/default.nix
+@@ -0,0 +1,31 @@
++{ lib, stdenv, fetchFromGitHub, kernel, qmake }:
++
++stdenv.mkDerivation rec {
++  pname = "akvcam";
++  version = "1.1.1";
++
++  src = fetchFromGitHub {
++    owner = "webcamoid";
++    repo = "akvcam";
++    rev = version;
++    sha256 = "ULEhfF+uC/NcVUGAtmP1+BnrcgRgftNS97nLp81avQ8=";
++  };
++
++  nativeBuildInputs = [ qmake ];
++
++  qmakeFlags = [
++    "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++  ];
++
++  installPhase = ''
++    install -m644 -b -D src/akvcam.ko $out/lib/modules/${kernel.modDirVersion}/akvcam.ko
++  '';
++
++  meta = with lib; {
++    description = "Virtual camera driver for Linux";
++    homepage = "https://github.com/webcamoid/akvcam";
++    maintainers = with maintainers; [ freezeboy ];
++    platforms = platforms.linux;
++    license = licenses.gpl2;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d2aba74388a8..e471d42352e4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18266,6 +18266,10 @@ in
+ 
+     acpi_call = callPackage ../os-specific/linux/acpi-call {};
+ 
++    akvcam = callPackage ../os-specific/linux/akvcam {
++      inherit (qt5) qmake;
++    };
++
+     amdgpu-pro = callPackage ../os-specific/linux/amdgpu-pro { };
+ 
+     anbox = callPackage ../os-specific/linux/anbox/kmod.nix { };
