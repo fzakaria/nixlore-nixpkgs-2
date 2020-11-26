@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/go: convert to markdown
-Date: Thu, 26 Nov 2020 13:08:42 +0000
-Message-ID: <105025.rc531017719@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2020 13:15:05 +0000
+Message-ID: <105025.rc531021321@nixpkgs.nixlore.dev>
 In-Reply-To: <105025.rc531013243@nixpkgs.nixlore.dev>
 References: <105025@nixpkgs.nixlore.dev> <105025.rc531013243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105025#discussion_r531017719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105025#discussion_r531021321
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +   to update this field on dependency changes, run `go mod vendor` in your
 > +   source repo and set `vendorSha256 = null;`
 
-IIRC prettier allows formatting markdown, but it also does hard-wrapping by default :nauseated_face:
+Try `nix shell -f channel:nixos-unstable nodePackages.prettier -c prettier --prose-wrap never --write doc/languages-frameworks/go.section.md`
