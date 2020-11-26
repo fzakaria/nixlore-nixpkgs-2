@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyqtgraph: convert to pyqt5
-Date: Thu, 26 Nov 2020 01:11:12 +0000
-Message-ID: <104728.c734017077@nixpkgs.nixlore.dev>
-In-Reply-To: <104728@nixpkgs.nixlore.dev>
-References: <104728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-nuke: 0.1.23 -> 0.1.24
+Date: Thu, 26 Nov 2020 01:11:36 +0000
+Message-ID: <104951.merged.1606353096@nixpkgs.nixlore.dev>
+In-Reply-To: <104951@nixpkgs.nixlore.dev>
+References: <104951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104728#issuecomment-734017077
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104951
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would only backport it to nixos-20.09.
+Merged into master as ab7bd92b81252ab6805b0e5e92b41e154ba7fe85.
