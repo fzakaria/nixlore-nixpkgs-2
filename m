@@ -1,26 +1,15 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lc3tools: init at 0.12
-Date: Thu, 26 Nov 2020 04:34:03 +0000
-Message-ID: <104450.rc530768532@nixpkgs.nixlore.dev>
-In-Reply-To: <104450.rc528527606@nixpkgs.nixlore.dev>
-References: <104450@nixpkgs.nixlore.dev> <104450.rc528527606@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/13]_ocamlPackages.cstruct:_4.0.0_=E2=86=92_5.0.0?=
+Date: Thu, 26 Nov 2020 05:55:13 +0000
+Message-ID: <104245.merged.1606370113@nixpkgs.nixlore.dev>
+In-Reply-To: <104245@nixpkgs.nixlore.dev>
+References: <104245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104450#discussion_r530768532
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104245
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/lc3tools/default.nix b/pkgs/development/tools/lc3tools/default.nix
-> @@ -0,0 +1,34 @@
-> +{ stdenv, fetchurl, unzip, flex, tk, ncurses, readline }:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "lc3tools";
-> +  version = "0.12";
-> +
-> +  src = fetchurl {
-> +    url = "https://highered.mheducation.com/sites/dl/free/0072467509/104652/lc3tools_v12.zip";
-
-If it still builds, why not?
+Merged into master as 4a1ff5b3ce9acdcb2e1ea65e975a2fa757e1f58b.
