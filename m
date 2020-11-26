@@ -1,33 +1,31 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "Matt Votava" <mvnetbiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.zigpy-zigate: propagate build inputs
-Date: Thu, 26 Nov 2020 14:25:25 +0000
-Message-ID: <105039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.zigpy-zigate: propagate build inputs
+Date: Thu, 26 Nov 2020 14:25:26 +0000
+Message-ID: <105039.patch.0e2730ba72d9@nixpkgs.nixlore.dev>
+In-Reply-To: <105039@nixpkgs.nixlore.dev>
+References: <105039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105039/commits/0e2730ba72d97123719de40598d16bcc664a72ab
 X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I didn't notice zigpy-zigate didn't have propagatedBuildInputs before. It's other dependencies previously happened to be resolved by its fellow zigpy-* modules, but recent update added a unique dependency on pyusb, causing my home-assistant to fail at loading the component.
-
-###### Things done
-Changed zigpy-zigate to propagate build inputs.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105039
-base-commit: 9c6a75e379b8f2e11c1b00e49a8c392a083df9c6
+ pkgs/development/python-modules/zigpy-zigate/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/zigpy-zigate/default.nix b/pkgs/development/python-modules/zigpy-zigate/default.nix
+index e07451c26334..81512f755d63 100644
+--- a/pkgs/development/python-modules/zigpy-zigate/default.nix
++++ b/pkgs/development/python-modules/zigpy-zigate/default.nix
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     sha256 = "0ycrsmp3n3awiyj0gbq6xnaa2s9mpc5l7mlmfc00rfnx7rr2z4ha";
+   };
+ 
+-  buildInputs = [
++  propagatedBuildInputs = [
+     pyserial
+     pyserial-asyncio
+     pyusb
