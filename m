@@ -1,20 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openzone: init at 1.2.9
-Date: Thu, 26 Nov 2020 01:12:34 +0000
-Message-ID: <93917.c734017425@nixpkgs.nixlore.dev>
-In-Reply-To: <93917@nixpkgs.nixlore.dev>
-References: <93917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/security.gnupg: provisioning GnuPG-protected secrets through the Nix store
+Date: Thu, 26 Nov 2020 05:43:59 +0000
+Message-ID: <93659.c734087670@nixpkgs.nixlore.dev>
+In-Reply-To: <93659@nixpkgs.nixlore.dev>
+References: <93659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93917#issuecomment-734017425
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93659#issuecomment-734087670
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 93917` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- icon-slicer
-- openzone-cursors
+Added `restartIfChanged = false` to keep `gpg-agent` alive to preserve its cache, which avoids `switch-to-configuration switch` to wait for passwords to be given again.
