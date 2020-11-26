@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchzip: remove write permissions for unpacked files
-Date: Thu, 26 Nov 2020 20:55:42 +0000
-Message-ID: <102114.c734474866@nixpkgs.nixlore.dev>
-In-Reply-To: <102114@nixpkgs.nixlore.dev>
-References: <102114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 246.6 -> 247
+Date: Thu, 26 Nov 2020 21:19:23 +0000
+Message-ID: <102355.c734481154@nixpkgs.nixlore.dev>
+In-Reply-To: <102355@nixpkgs.nixlore.dev>
+References: <102355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102114#issuecomment-734474866
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102355#issuecomment-734481154
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102114` [1](https://github.com/Mic92/nixpkgs-review)
+247 was released, I updated this PR to drop https://github.com/systemd/systemd/pull/17608 included in the final release, and reflowed the patches once more.
