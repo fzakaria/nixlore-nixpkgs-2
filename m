@@ -1,15 +1,19 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] envchain: init at 1.0.1
-Date: Wed, 25 Nov 2020 15:47:39 +0000
-Message-ID: <99978.c733787829@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2020 00:49:02 +0000
+Message-ID: <99978.c734011517@nixpkgs.nixlore.dev>
 In-Reply-To: <99978@nixpkgs.nixlore.dev>
 References: <99978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99978#issuecomment-733787829
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99978#issuecomment-734011517
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done. Thanks @SuperSandro2000
+Result of `nixpkgs-review pr 99978` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- envchain
