@@ -1,44 +1,32 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/71] libxml2: cap MACOSX_DEPLOYMENT_TARGET at 10.16
-Date: Thu, 26 Nov 2020 11:43:38 +0000
-Message-ID: <105026.patch.3e4774765769@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/71] darwin.shell_cmds: add missing dependency on launchd
+Date: Thu, 26 Nov 2020 11:43:39 +0000
+Message-ID: <105026.patch.577bcf38f8a7@nixpkgs.nixlore.dev>
 In-Reply-To: <105026@nixpkgs.nixlore.dev>
 References: <105026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026/commits/3e4774765769f9e07b9e7249bfc48bb56733967c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026/commits/577bcf38f8a7172cab86f3c2dfc5d35268345bb6
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libxml2 is used in bootstrapping, so the alternates solution of
-running libtoolize is tricky here.
 ---
- pkgs/development/libraries/libxml2/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ .../darwin/apple-source-releases/shell_cmds/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index f436528e13cb..ca3cbc4a1884 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -3,7 +3,7 @@
- , pythonSupport ? enableShared && stdenv.buildPlatform == stdenv.hostPlatform
- , icuSupport ? false, icu ? null
- , enableShared ? stdenv.hostPlatform.libc != "msvcrt"
--, enableStatic ? !enableShared,
-+, enableStatic ? !enableShared
- }:
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/shell_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/shell_cmds/default.nix
+index e2e13a168f04..a8352285c78e 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/shell_cmds/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/shell_cmds/default.nix
+@@ -1,7 +1,7 @@
+-{ lib, appleDerivation, xcbuildHook }:
++{ lib, appleDerivation, xcbuildHook, launchd }:
  
- stdenv.mkDerivation rec {
-@@ -53,6 +53,10 @@ stdenv.mkDerivation rec {
-     (lib.withFeatureAs pythonSupport "python" python)
-   ];
+ appleDerivation {
+-  nativeBuildInputs = [ xcbuildHook ];
++  nativeBuildInputs = [ xcbuildHook launchd ];
  
-+  preConfigure = lib.optionalString (lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11") ''
-+    MACOSX_DEPLOYMENT_TARGET=10.16
-+  '';
-+
-   enableParallelBuilding = true;
- 
-   # disable test that's problematic with newer pythons: see
+   patchPhase = ''
+     # NOTE: these hashes must be recalculated for each version change
