@@ -1,33 +1,42 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/sshguard: only do ipv6 setup if enabled
-Date: Thu, 26 Nov 2020 07:18:27 +0000
-Message-ID: <104987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sshguard: do not do IPv6 setup/teardown unconditionally
+Date: Thu, 26 Nov 2020 07:18:28 +0000
+Message-ID: <104987.patch.03810791dc09@nixpkgs.nixlore.dev>
+In-Reply-To: <104987@nixpkgs.nixlore.dev>
+References: <104987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104987/commits/03810791dc09a193e02d17b6b1e29c5c4cb5c227
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-If ipv6 is not enabled, the firewall setup will fail when running iptables6.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104987
-base-commit: d47eb666b1eb9d43d2bb261d3d9cd2b5a3e147a2
+ nixos/modules/services/security/sshguard.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/security/sshguard.nix b/nixos/modules/services/security/sshguard.nix
+index e7a9cefdef30..72de11a9254c 100644
+--- a/nixos/modules/services/security/sshguard.nix
++++ b/nixos/modules/services/security/sshguard.nix
+@@ -119,15 +119,17 @@ in {
+       # firewall rules before sshguard starts.
+       preStart = optionalString config.networking.firewall.enable ''
+         ${pkgs.ipset}/bin/ipset -quiet create -exist sshguard4 hash:net family inet
+-        ${pkgs.ipset}/bin/ipset -quiet create -exist sshguard6 hash:net family inet6
+         ${pkgs.iptables}/bin/iptables  -I INPUT -m set --match-set sshguard4 src -j DROP
++      '' + optionalString (config.networking.firewall.enable && config.networking.enableIPv6) ''
++        ${pkgs.ipset}/bin/ipset -quiet create -exist sshguard6 hash:net family inet6
+         ${pkgs.iptables}/bin/ip6tables -I INPUT -m set --match-set sshguard6 src -j DROP
+       '';
+ 
+       postStop = optionalString config.networking.firewall.enable ''
+         ${pkgs.iptables}/bin/iptables  -D INPUT -m set --match-set sshguard4 src -j DROP
+-        ${pkgs.iptables}/bin/ip6tables -D INPUT -m set --match-set sshguard6 src -j DROP
+         ${pkgs.ipset}/bin/ipset -quiet destroy sshguard4
++      '' + optionalString (config.networking.firewall.enable && config.networking.enableIPv6) ''
++        ${pkgs.iptables}/bin/ip6tables -D INPUT -m set --match-set sshguard6 src -j DROP
+         ${pkgs.ipset}/bin/ipset -quiet destroy sshguard6
+       '';
+ 
