@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sickgear: 0.23.0 -> 0.23.2
-Date: Thu, 26 Nov 2020 22:03:42 +0000
-Message-ID: <105068.merged.1606428222@nixpkgs.nixlore.dev>
-In-Reply-To: <105068@nixpkgs.nixlore.dev>
-References: <105068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pijul: 1.0.0-alpha.5 -> 1.0.0-alpha.8
+Date: Thu, 26 Nov 2020 22:04:14 +0000
+Message-ID: <105073.merged.1606428254@nixpkgs.nixlore.dev>
+In-Reply-To: <105073@nixpkgs.nixlore.dev>
+References: <105073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105068
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105073
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as befd36409391b3736fb33ac3c7b0c9551ef94b6f.
+Merged into master as 5868266543e3eebdad9d9299bc124832bc1eba49.
