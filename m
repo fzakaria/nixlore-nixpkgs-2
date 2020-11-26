@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "wiltaylor" <wiltaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: convert beam docs to commonmark (see #104962)
-Date: Thu, 26 Nov 2020 10:12:53 +0000
-Message-ID: <105007.r539169248@nixpkgs.nixlore.dev>
-In-Reply-To: <105007@nixpkgs.nixlore.dev>
-References: <105007@nixpkgs.nixlore.dev>
+Subject: Re: Convert Bower from Docbook to CommonMark
+Date: Thu, 26 Nov 2020 10:13:23 +0000
+Message-ID: <104963.c734206631@nixpkgs.nixlore.dev>
+In-Reply-To: <104963@nixpkgs.nixlore.dev>
+References: <104963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105007#pullrequestreview-539169248
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104963#issuecomment-734206631
+X-GitHub-Login: wiltaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I will have a look at this one.
