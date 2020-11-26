@@ -1,33 +1,39 @@
-From: "brhoades" <brhoades@users.noreply.github.com>
+From: "Billy J Rhoades II" <me@brod.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ytt: init at 0.30.0
-Date: Thu, 26 Nov 2020 20:21:22 +0000
-Message-ID: <105071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add brodes
+Date: Thu, 26 Nov 2020 20:21:23 +0000
+Message-ID: <105071.patch.a40d653c7b63@nixpkgs.nixlore.dev>
+In-Reply-To: <105071@nixpkgs.nixlore.dev>
+References: <105071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105071/commits/a40d653c7b633c09e87160453893ebf02c42729a
 X-GitHub-Login: brhoades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vmware-tanzu/carvel-ytt
-
-###### Motivation for this change
-ytt is not already available in nixpkgs. Tests ran by checkPhase fail due to YAML marshaling issues but failures are unrelated to the result binary.
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- N/A  Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105071
-base-commit: 571b17de5ea4561a7662fb8c36ea76148bd7ce47
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index afcd55a0befa..504e2c389d7d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1252,6 +1252,16 @@
+     githubId = 3043718;
+     name = "Brett Lyons";
+   };
++  brodes = {
++    email = "me@brod.es";
++    github = "brhoades";
++    githubId = 4763746;
++    name = "Billy Rhoades";
++    keys = [{
++      longkeyid = "rsa4096/0x8AE74787A4B7C07E";
++      fingerprint = "BF4FCB85C69989B4ED95BF938AE74787A4B7C07E";
++    }];
++  };
+   bryanasdev000 = {
+     email = "bryanasdev000@gmail.com";
+     github = "bryanasdev000";
