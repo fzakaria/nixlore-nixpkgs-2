@@ -1,27 +1,17 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uudeview: don't hardeningDisable format
-Date: Thu, 26 Nov 2020 09:12:56 +0000
-Message-ID: <99403.rc530877013@nixpkgs.nixlore.dev>
-In-Reply-To: <99403.rc530680692@nixpkgs.nixlore.dev>
-References: <99403@nixpkgs.nixlore.dev> <99403.rc530680692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pt2-clone,ft2-clone: only build on little-endian systems
+Date: Thu, 26 Nov 2020 09:52:03 +0000
+Message-ID: <99381.c734195244@nixpkgs.nixlore.dev>
+In-Reply-To: <99381@nixpkgs.nixlore.dev>
+References: <99381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99403#discussion_r530877013
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99381#issuecomment-734195244
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/uudeview/default.nix b/pkgs/tools/misc/uudeview/default.nix
-> @@ -1,18 +1,35 @@
-> [...]
-> +
->    configureFlags = [ "--enable-tk=${tk.dev}" "--enable-tcl=${tcl}" ];
->  
-> -  # https://wiki.tcl.tk/3577
-> -  patches = [ ./matherr.patch ];
-> +  patches = [
-> +    # https://wiki.tcl.tk/3577
-> +    ./matherr.patch
+**Reminder: Please review!**
 
-that patch was introduced in 14fc982e0c03e3ef220a95a0f724b02d4c916a8f by @Infinisil and I do not touch it. I only modify the patch header to be compatible to patchFlags = [ "-p0" ] which I must set for the newly added patch
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
