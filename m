@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] knightos-scas: 0.4.6 -> 0.5.3, knightos-z80e: 0.5.0 -> 0.5.2
-Date: Thu, 26 Nov 2020 12:34:44 +0000
-Message-ID: <99272.c734273348@nixpkgs.nixlore.dev>
-In-Reply-To: <99272@nixpkgs.nixlore.dev>
-References: <99272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pt2-clone,ft2-clone: only build on little-endian systems
+Date: Thu, 26 Nov 2020 16:52:33 +0000
+Message-ID: <99381.merged.1606409553@nixpkgs.nixlore.dev>
+In-Reply-To: <99381@nixpkgs.nixlore.dev>
+References: <99381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99272#issuecomment-734273348
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99381
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 99272` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- knightos-scas
-- knightos-z80e
-```
-Undefined symbols for architecture x86_64:                                                                                                                                                    "_scas_abort", referenced from:                                                                                                                                                                 _scas_read in io.c.o                                                                                                                                                                        _freadobj in objects.c.o                                                                                                                                                                "_scas_log", referenced from:                                                                                                                                                                   _add_error in errors.c.o                                                                                                                                                                    _add_warning in errors.c.o                                                                                                                                                                  _add_error_from_map in errors.c.o                                                                                                                                                           _mark_precious in functions.c.o                                                                                                                                                             _mark_dependencies_precious in functions.c.o                                                                                                                                                _remove_unused_functions in functions.c.o                                                                                                                                                   _decode_function_metadata in functions.c.o                                                                                                                                                  ...                                                                                                                                                                                     "_scas_log_deindent", referenced from:                                                                                                                                                          _try_match_instruction in assembler.c.o                                                                                                                                                     _try_handle_directive in directives.c.o                                                                                                                                                     _resolve_immediate_values in linker.c.o                                                                                                                                                 "_scas_log_indent", referenced from:                                                                                                                                                            _try_match_instruction in assembler.c.o                                                                                                                                                     _try_handle_directive in directives.c.o                                                                                                                                                     _resolve_immediate_values in linker.c.o                                                                                                                                               ld: symbol(s) not found for architecture x86_64                                                                                                                                             clang-7: error: linker command failed with exit code 1 (use -v to see invocation)                                                                                                           make[2]: *** [CMakeFiles/libscas.dir/build.make:456: libscas.dylib] Error 1                                                                                                                 make[1]: *** [CMakeFiles/Makefile2:157: CMakeFiles/libscas.dir/all] Error 2                                                                                                                 make[1]: *** Waiting for unfinished jobs.... 
-```
-![image](https://user-images.githubusercontent.com/7258858/100351826-5896d780-2fec-11eb-99ac-db676e44ea28.png)
+Merged into master as b8bc039a13e103b4518d88e3606dade63206308d.
