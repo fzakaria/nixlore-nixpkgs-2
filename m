@@ -1,45 +1,44 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/29] ocamlPackages.macaddr-{cstruct,sexp}: use Dune 2
-Date: Thu, 26 Nov 2020 05:34:15 +0000
-Message-ID: <104976.patch.dc017b12e2ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/29] ocamlPackages.conduit: use Dune 2
+Date: Thu, 26 Nov 2020 05:34:16 +0000
+Message-ID: <104976.patch.6458ea1b69b6@nixpkgs.nixlore.dev>
 In-Reply-To: <104976@nixpkgs.nixlore.dev>
 References: <104976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104976/commits/dc017b12e2eaf1e6b470f97896c8763f3d54ad20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104976/commits/6458ea1b69b697d6f8cff4366a6c138e019711ec
 X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/macaddr/cstruct.nix | 2 ++
- pkgs/development/ocaml-modules/macaddr/sexp.nix    | 2 ++
- 2 files changed, 4 insertions(+)
+ pkgs/development/ocaml-modules/conduit/default.nix | 1 +
+ pkgs/development/ocaml-modules/conduit/lwt.nix     | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/macaddr/cstruct.nix b/pkgs/development/ocaml-modules/macaddr/cstruct.nix
-index 991a77a6ba21..143230408920 100644
---- a/pkgs/development/ocaml-modules/macaddr/cstruct.nix
-+++ b/pkgs/development/ocaml-modules/macaddr/cstruct.nix
-@@ -7,6 +7,8 @@ buildDunePackage {
- 
-   inherit (macaddr) version src minimumOCamlVersion;
- 
+diff --git a/pkgs/development/ocaml-modules/conduit/default.nix b/pkgs/development/ocaml-modules/conduit/default.nix
+index 27b2a329b26e..b800d6b7ba4a 100644
+--- a/pkgs/development/ocaml-modules/conduit/default.nix
++++ b/pkgs/development/ocaml-modules/conduit/default.nix
+@@ -6,6 +6,7 @@
+ buildDunePackage rec {
+   pname = "conduit";
+   version = "2.2.2";
 +  useDune2 = true;
-+
-   propagatedBuildInputs = [ macaddr cstruct ];
  
-   doCheck = true;
-diff --git a/pkgs/development/ocaml-modules/macaddr/sexp.nix b/pkgs/development/ocaml-modules/macaddr/sexp.nix
-index 3d0305c4be38..35cc7c6b4401 100644
---- a/pkgs/development/ocaml-modules/macaddr/sexp.nix
-+++ b/pkgs/development/ocaml-modules/macaddr/sexp.nix
-@@ -7,6 +7,8 @@ buildDunePackage {
+   minimumOCamlVersion = "4.07";
  
-   inherit (macaddr) version src minimumOCamlVersion;
+diff --git a/pkgs/development/ocaml-modules/conduit/lwt.nix b/pkgs/development/ocaml-modules/conduit/lwt.nix
+index 9bcd98e06a49..6514586f9d93 100644
+--- a/pkgs/development/ocaml-modules/conduit/lwt.nix
++++ b/pkgs/development/ocaml-modules/conduit/lwt.nix
+@@ -2,7 +2,7 @@
  
-+  useDune2 = true;
-+
-   propagatedBuildInputs = [ ppx_sexp_conv ];
+ buildDunePackage {
+ 	pname = "conduit-lwt";
+-	inherit (conduit) version src minimumOCamlVersion;
++	inherit (conduit) version src useDune2 minimumOCamlVersion;
  
-   checkInputs = [ macaddr-cstruct ounit ];
+ 	buildInputs = [ ppx_sexp_conv ];
+ 
