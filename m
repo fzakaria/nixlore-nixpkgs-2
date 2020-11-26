@@ -1,20 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kstars: 3.4.3 -> 3.5.0
-Date: Thu, 26 Nov 2020 01:37:10 +0000
-Message-ID: <104848.c734023410@nixpkgs.nixlore.dev>
-In-Reply-To: <104848@nixpkgs.nixlore.dev>
-References: <104848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon-bot: 1.10.0 -> 1.10.2
+Date: Thu, 26 Nov 2020 01:40:47 +0000
+Message-ID: <104911.merged.1606354847@nixpkgs.nixlore.dev>
+In-Reply-To: <104911@nixpkgs.nixlore.dev>
+References: <104911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104848#issuecomment-734023410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104911
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104848` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- kstars
-- stellarsolver
+Merged into master as 0c6b33d333e2f5795beb66d6df49b4dd0e144e73.
