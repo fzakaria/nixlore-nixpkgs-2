@@ -1,39 +1,44 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "Nicolas Berbiche" <nicolas@normie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bottom: 0.5.1 -> 0.5.3
-Date: Thu, 26 Nov 2020 21:34:30 +0000
-Message-ID: <105081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bottom: 0.5.1 -> 0.5.3
+Date: Thu, 26 Nov 2020 21:34:31 +0000
+Message-ID: <105081.patch.f0dfa241905e@nixpkgs.nixlore.dev>
+In-Reply-To: <105081@nixpkgs.nixlore.dev>
+References: <105081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105081/commits/f0dfa241905e18bf5d0bb64c911e65777606b771
 X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/ClementTsang/bottom/releases/tag/0.5.2
-
->#327: Fixes hide_avg_cpu being inverted in config files.
-
-https://github.com/ClementTsang/bottom/releases/tag/0.5.3
-
-> #331: Fixes custom battery colour levels being inverted.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105081
-base-commit: 81fb32ae0b430c649fba140729e0bebd1b7ec97a
+ pkgs/tools/system/bottom/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/bottom/default.nix b/pkgs/tools/system/bottom/default.nix
+index ac03bd4119fd..12367949e9e8 100644
+--- a/pkgs/tools/system/bottom/default.nix
++++ b/pkgs/tools/system/bottom/default.nix
+@@ -2,18 +2,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "bottom";
+-  version = "0.5.1";
++  version = "0.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "ClementTsang";
+     repo = pname;
+     rev = version;
+-    sha256 = "0bw83l3s7yraxiwbwcm0nfqqhv2dkd208qz7nm89whzdjzf340gj";
++    sha256 = "sha256-Gc2bL7KqDqab0hCCOi2rtEw+5r0bSETzTipLLdX/ipk=";
+   };
+ 
+   buildInputs = stdenv.lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.IOKit;
+ 
+-  cargoSha256 = "11ywms0vgrm4ildsgl99agjimk5f3l56hlr5aa70kagxam4k6vmn";
++  cargoSha256 = "sha256-Bdkq3cTuziTQ7/BkvuBHbfuxRIXnz4h2OadoAGNTBc0=";
+ 
+   doCheck = false;
+ 
