@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [20.03] Nautilus unable to open GVFS paths
-Date: Thu, 26 Nov 2020 02:20:06 +0000
-Message-ID: <89542.c734034264@nixpkgs.nixlore.dev>
-In-Reply-To: <89542@nixpkgs.nixlore.dev>
-References: <89542@nixpkgs.nixlore.dev>
+Subject: Re: Update libclc
+Date: Thu, 26 Nov 2020 03:22:04 +0000
+Message-ID: <89187.c734050539@nixpkgs.nixlore.dev>
+In-Reply-To: <89187@nixpkgs.nixlore.dev>
+References: <89187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89542#issuecomment-734034264
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89187#issuecomment-734050539
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/set-your-environment-variables-kids/10018/6
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
