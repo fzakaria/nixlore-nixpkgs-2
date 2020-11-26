@@ -1,21 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] selenium-server-standalone: 3.6.0 -> 3.141.59
-Date: Thu, 26 Nov 2020 00:42:34 +0000
-Message-ID: <104948.c734010058@nixpkgs.nixlore.dev>
-In-Reply-To: <104948@nixpkgs.nixlore.dev>
-References: <104948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clightning: 0.9.1 -> 0.9.2
+Date: Thu, 26 Nov 2020 00:43:05 +0000
+Message-ID: <104949.merged.1606351385@nixpkgs.nixlore.dev>
+In-Reply-To: <104949@nixpkgs.nixlore.dev>
+References: <104949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104948#issuecomment-734010058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104949
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104948` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- chromedriver
-- selendroid
-- selenium-server-standalone
+Merged into master as c232a995ab9a9cf7d2b3ffbbc7312262b8f3f38f.
