@@ -1,15 +1,27 @@
-From: "mudrii" <mudrii@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] maintainers: add mudrii
-Date: Thu, 26 Nov 2020 10:18:45 +0000
-Message-ID: <104976.closed.1606385925@nixpkgs.nixlore.dev>
-In-Reply-To: <104976@nixpkgs.nixlore.dev>
-References: <104976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Migrated QT doc section to commonmark
+Date: Thu, 26 Nov 2020 10:19:00 +0000
+Message-ID: <105004.rc530920788@nixpkgs.nixlore.dev>
+In-Reply-To: <105004.patch.6dc33f863421@nixpkgs.nixlore.dev>
+References: <105004@nixpkgs.nixlore.dev> <105004.patch.6dc33f863421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104976
-X-GitHub-Login: mudrii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105004#discussion_r530920788
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+> @@ -0,0 +1,113 @@
+> [...]
+> +
+> +There are primarily two problems which the Qt infrastructure is designed to address: ensuring consistent versioning of all dependencies and finding dependencies at runtime.
+> +
+> +**Nix expression for a Qt package (default.nix)**
+> +
+> +```nix
+> +{ mkDerivation, lib, qtbase }: #1
+> +mkDerivation { #2
+
+Hmm, we will need to figure out the callouts still. Unfortunately, the RFC was more of a declaration so we have to come up with a solution ourselves.
