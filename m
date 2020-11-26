@@ -1,32 +1,42 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/29] chromium/doc: mention chromedriver when updating
-Date: Thu, 26 Nov 2020 05:34:32 +0000
-Message-ID: <104976.patch.4e78d38248af@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/29] helmsman: 3.5.1 -> 3.6.2
+Date: Thu, 26 Nov 2020 05:34:33 +0000
+Message-ID: <104976.patch.cfe9be8ece64@nixpkgs.nixlore.dev>
 In-Reply-To: <104976@nixpkgs.nixlore.dev>
 References: <104976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104976/commits/4e78d38248af7c46ebf5c2612e8e05e1e3e9b826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104976/commits/cfe9be8ece64906c4a0498ce31997d618e37f32a
 X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/chromium/README.md | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/networking/cluster/helmsman/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/README.md b/pkgs/applications/networking/browsers/chromium/README.md
-index 5b7c9fe55040..8e4eae75f960 100644
---- a/pkgs/applications/networking/browsers/chromium/README.md
-+++ b/pkgs/applications/networking/browsers/chromium/README.md
-@@ -36,6 +36,9 @@ update `upstream-info.json`. After updates it is important to test at least
- `nixosTests.chromium` (or basic manual testing) and `google-chrome` (which
- reuses `upstream-info.json`).
+diff --git a/pkgs/applications/networking/cluster/helmsman/default.nix b/pkgs/applications/networking/cluster/helmsman/default.nix
+index d044840637eb..21a9608db2c2 100644
+--- a/pkgs/applications/networking/cluster/helmsman/default.nix
++++ b/pkgs/applications/networking/cluster/helmsman/default.nix
+@@ -2,16 +2,16 @@
  
-+After updating, please also update pkgs/development/tools/selenium/chromedriver/default.nix
-+to a matching version.
-+
- ## Backports
+ buildGoModule rec {
+   pname = "helmsman";
+-  version = "3.5.1";
++  version = "3.6.2";
  
- All updates are considered security critical and should be ported to the stable
+   src = fetchFromGitHub {
+     owner = "Praqma";
+     repo = "helmsman";
+     rev = "v${version}";
+-    sha256 = "0vng0ra8bjxmfq6xvdxn72f5bcjrv8i72dams80lf0mq3l7wjl7c";
++    sha256 = "0a9f6745f17sws7fyhz0d8wnriv69d6nrci9j5nhysnzg97ky1np";
+   };
+ 
+-  vendorSha256 = "05vnysr5r3hbayss1pyifgp989kjw81h95iack8ady62k6ys5njl";
++  vendorSha256 = "04csmw5zpansb30amr3i6vlwxc3z38q4g69cklh44cr37glm04sm";
+ 
+   doCheck = false;
+ 
