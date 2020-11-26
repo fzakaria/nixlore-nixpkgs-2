@@ -1,17 +1,26 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lib/make-disk-image.nix: support content mode and ownership
-Date: Thu, 26 Nov 2020 03:51:56 +0000
-Message-ID: <104292.c734058007@nixpkgs.nixlore.dev>
-In-Reply-To: <104292@nixpkgs.nixlore.dev>
-References: <104292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lc3tools: init at 0.12
+Date: Thu, 26 Nov 2020 04:34:03 +0000
+Message-ID: <104450.rc530768532@nixpkgs.nixlore.dev>
+In-Reply-To: <104450.rc528527606@nixpkgs.nixlore.dev>
+References: <104450@nixpkgs.nixlore.dev> <104450.rc528527606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104292#issuecomment-734058007
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104450#discussion_r530768532
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/pkgs/development/tools/lc3tools/default.nix b/pkgs/development/tools/lc3tools/default.nix
+> @@ -0,0 +1,34 @@
+> +{ stdenv, fetchurl, unzip, flex, tk, ncurses, readline }:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "lc3tools";
+> +  version = "0.12";
+> +
+> +  src = fetchurl {
+> +    url = "https://highered.mheducation.com/sites/dl/free/0072467509/104652/lc3tools_v12.zip";
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR will be put back in the `needs_reviewer` queue in one day.
+If it still builds, why not?
