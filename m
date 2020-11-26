@@ -1,38 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] light: 1.2.1 -> 1.2.2
-Date: Thu, 26 Nov 2020 10:22:13 +0000
-Message-ID: <105011.patch.0722158dba9c@nixpkgs.nixlore.dev>
-In-Reply-To: <105011@nixpkgs.nixlore.dev>
-References: <105011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igraph: 0.8.3 -> 0.8.4
+Date: Thu, 26 Nov 2020 10:23:43 +0000
+Message-ID: <104990.c734211968@nixpkgs.nixlore.dev>
+In-Reply-To: <104990@nixpkgs.nixlore.dev>
+References: <104990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105011/commits/0722158dba9c401354a53bb618e6e2b1903c7ea7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104990#issuecomment-734211968
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/light/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 104990` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/light/default.nix b/pkgs/os-specific/linux/light/default.nix
-index 45af4e7ae8e4..b465b2243e1b 100644
---- a/pkgs/os-specific/linux/light/default.nix
-+++ b/pkgs/os-specific/linux/light/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchFromGitHub, autoreconfHook, coreutils }:
- 
- stdenv.mkDerivation rec {
--  version = "1.2.1";
-+  version = "1.2.2";
-   pname = "light";
-   src = fetchFromGitHub {
-     owner = "haikarainen";
-     repo = "light";
-     rev = "v${version}";
--    sha256 = "0zrjipd392bzjvxx0rjrb0cgi0ix1d83fwgw1mcy8kc4d16cgyjg";
-+    sha256 = "1a70zcf88ifsnwll486aicjnh48zisdf8f7vi34ihw61kdadsq9s";
-   };
- 
-   configureFlags = [ "--with-udev" ];
+  10 packages built:
+
+- hal-hardware-analyzer
+- igraph
+- python37Packages.cozy
+- python37Packages.kmapper
+- python37Packages.python-igraph
+- python37Packages.scikit-tda
+- python38Packages.cozy
+- python38Packages.kmapper
+- python38Packages.python-igraph
+- python38Packages.scikit-tda
