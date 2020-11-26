@@ -1,32 +1,35 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Convert Texlive from Docbook to Commonmark
-Date: Thu, 26 Nov 2020 04:37:28 +0000
-Message-ID: <104973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.CommandRunner: init at 0.103
+Date: Thu, 26 Nov 2020 05:11:23 +0000
+Message-ID: <104974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104973
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104974
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue tracks the conversion of `/doc/languages-frameworks/texlive.xml` from Docbook to Commonmark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
+###### Motivation for this change
 
-If you intend to work on this conversion, please comment below!
+https://metacpan.org/release/Command-Runner
 
-# Instructions for performing this conversion
+Dependency for `App::cpm`
 
-1. Post in this issue that you intend to work on it. (Please also post if you stop working on it)
-2. Checkout a new branch of nixpkgs master.
-3. Edit `doc/languages-frameworks/index.xml`: change `texlive.xml` to `texlive.section.xml`.
-4. Move `doc/languages-frameworks/texlive.xml` to `doc/languages-frameworks/texlive.section.md`.
-5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Follow [conversion best practices](https://github.com/NixOS/nixpkgs/issues/105243). Use existing `.md` sections for inspiration.
-6. Use `nix-build` from the `doc/` folder to build the manual.
-7. Preview the manual on your computer at `http://0.0.0.0:8000/manual.html` after running from `doc/` folder:
-  ```
-  nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixpkgs'
-  ```
-8. When it looks good, submit a PR and reference this issue.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/104973
+GitHub: https://github.com/NixOS/nixpkgs/pull/104974
+base-commit: fbd0d920781f091e50c1e41dc092aa5d72e4bee6
