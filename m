@@ -1,70 +1,68 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] python3Packages.markdown-it-py: init at 0.5.6
-Date: Thu, 26 Nov 2020 14:06:15 +0000
-Message-ID: <105036.patch.ee342b428541@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] python3Packages.pydata-sphinx-theme: init at 0.4.1
+Date: Thu, 26 Nov 2020 14:06:16 +0000
+Message-ID: <105036.patch.ee448ea9c390@nixpkgs.nixlore.dev>
 In-Reply-To: <105036@nixpkgs.nixlore.dev>
 References: <105036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105036/commits/ee342b42854152e29065db3cbe0c2dc6499b25bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105036/commits/ee448ea9c3906a76510017b50944aeb09380c915
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/markdown-it-py/default.nix | 30 +++++++++++++++++++
+ .../pydata-sphinx-theme/default.nix           | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/markdown-it-py/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pydata-sphinx-theme/default.nix
 
-diff --git a/pkgs/development/python-modules/markdown-it-py/default.nix b/pkgs/development/python-modules/markdown-it-py/default.nix
+diff --git a/pkgs/development/python-modules/pydata-sphinx-theme/default.nix b/pkgs/development/python-modules/pydata-sphinx-theme/default.nix
 new file mode 100644
-index 000000000000..af14f12e5f45
+index 000000000000..7836846f885a
 --- /dev/null
-+++ b/pkgs/development/python-modules/markdown-it-py/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/pydata-sphinx-theme/default.nix
+@@ -0,0 +1,28 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, attrs
++, sphinx
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "markdown-it-py";
-+  version = "0.5.6";
++  pname = "pydata-sphinx-theme";
++  version = "0.4.1";
 +
-+  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.5";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "6143d11221495edbf71beb7e455821ae6c8f0156710a1b11812662ed6dbd165b";
++    sha256 = "4e95d0dca0a64ba9471a89cdb6197cf8bb81b31f75ad0b7b6f0e85196fb7fe39";
 +  };
 +
 +  propagatedBuildInputs = [
-+    attrs
++    sphinx
 +  ];
 +
-+  doCheck = false;
-+
 +  meta = with lib; {
-+    description = "Python port of markdown-it. Markdown parsing, done right";
-+    homepage = https://github.com/executablebooks/markdown-it-py;
-+    license = licenses.mit;
++    description = "Bootstrap-based Sphinx theme from the PyData community";
++    homepage = https://github.com/pandas-dev/pydata-sphinx-theme;
++    license = licenses.bsd3;
 +  };
 +}
 \ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6044d88d9f9c..4fe84588971b 100644
+index 4fe84588971b..2a0238533860 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3680,6 +3680,8 @@ in {
-   else
-     callPackage ../development/python-modules/markdown/3_1.nix { };
+@@ -4621,6 +4621,8 @@ in {
  
-+  markdown-it-py = callPackage ../development/python-modules/markdown-it-py { };
+   pkuseg = callPackage ../development/python-modules/pkuseg { };
+ 
++  pydata-sphinx-theme = callPackage ../development/python-modules/pydata-sphinx-theme { };
 +
-   markdown-macros = callPackage ../development/python-modules/markdown-macros { };
+   python-csxcad = callPackage ../development/python-modules/python-csxcad { };
  
-   markdownsuperscript = callPackage ../development/python-modules/markdownsuperscript { };
+   python-openems = callPackage ../development/python-modules/python-openems { };
