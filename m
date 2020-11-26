@@ -1,27 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clamav: enable unit tests, add libjson-c, disable rar explicitly
-Date: Thu, 26 Nov 2020 21:51:54 +0000
-Message-ID: <105074.rc531234184@nixpkgs.nixlore.dev>
-In-Reply-To: <105074.patch.47134948c812@nixpkgs.nixlore.dev>
-References: <105074@nixpkgs.nixlore.dev> <105074.patch.47134948c812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gollum: update dependencies
+Date: Thu, 26 Nov 2020 21:52:21 +0000
+Message-ID: <105084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105074#discussion_r531234184
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105084
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/clamav/default.nix b/pkgs/tools/security/clamav/default.nix
-> @@ -31,8 +32,11 @@ stdenv.mkDerivation rec {
->      "--with-xml=${libxml2.dev}"
->      "--with-openssl=${openssl.dev}"
->      "--with-libcurl=${curl.dev}"
-> +    "--with-libjson=${json_c.dev}"
->      "--with-system-libmspack"
->      "--enable-milter"
-> +    "--disable-unrar" # disable unrar because it's non-free and because it requires some extra patching to work properly
+###### Motivation for this change
 
-```suggestion
-    "--disable-unrar" # disable unrar because it's non-free and requires some extra patching to work properly
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105084
+base-commit: ff9a9bd25be91f94a201d00be57bdca38ad10b71
