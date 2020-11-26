@@ -1,19 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] check_systemd: init at 2.2.1
-Date: Thu, 26 Nov 2020 01:55:59 +0000
-Message-ID: <102271.c734028145@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2020 01:56:14 +0000
+Message-ID: <102271.merged.1606355774@nixpkgs.nixlore.dev>
 In-Reply-To: <102271@nixpkgs.nixlore.dev>
 References: <102271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102271#issuecomment-734028145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102271
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 102271` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- check_systemd
+Merged into master as 0677e4efbfa23973c1e1ca97623f74cb38f92e97.
