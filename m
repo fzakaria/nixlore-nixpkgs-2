@@ -1,67 +1,45 @@
-From: "Samir Hafez" <me@samirhafez.com>
+From: "Dehumanizer77" <Dehumanizer77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plex: Add aarch64 platform
-Date: Thu, 26 Nov 2020 08:57:08 +0000
-Message-ID: <105000.patch.d92396d06a25@nixpkgs.nixlore.dev>
-In-Reply-To: <105000@nixpkgs.nixlore.dev>
-References: <105000@nixpkgs.nixlore.dev>
+Subject: dash-to-panel Gnome extension broken in 20.09
+Date: Thu, 26 Nov 2020 09:00:40 +0000
+Message-ID: <105001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105000/commits/d92396d06a25dc3f88a6cab64b9f9a9f68c9f61c
-X-GitHub-Login: SamirHafez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105001
+X-GitHub-Login: Dehumanizer77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/plex/raw.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+**Describe the bug**
+In NixOS 20.09, the dash-to-panel Gnome extension stopped working and produces unexpected behaviour
 
-diff --git a/pkgs/servers/plex/raw.nix b/pkgs/servers/plex/raw.nix
-index 925c22091356..7ed3bf8bfecb 100644
---- a/pkgs/servers/plex/raw.nix
-+++ b/pkgs/servers/plex/raw.nix
-@@ -1,6 +1,6 @@
- { stdenv
- , fetchurl
--, rpmextract
-+, dpkg
- }:
- 
- # The raw package that fetches and extracts the Plex RPM. Override the source
-@@ -12,19 +12,22 @@ stdenv.mkDerivation rec {
-   pname = "plexmediaserver";
- 
-   # Fetch the source
--  src = fetchurl {
--    url = "https://downloads.plex.tv/plex-media-server-new/${version}/redhat/plexmediaserver-${version}.x86_64.rpm";
--    sha256 = "0vqsmmgqcvvhxiqaw87qz9fdisyf9smp6ab069dz3nq39x7n9na0";
-+  src = if stdenv.hostPlatform.system == "aarch64-linux" then fetchurl {
-+    url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_arm64.deb";
-+    sha256 = "18zj4baa085gbgc0y5gx7gnwzl131xyk34m5xcipfvfb434y98cp";
-+  } else fetchurl {
-+    url = "https://downloads.plex.tv/plex-media-server-new/${version}/debian/plexmediaserver_${version}_amd64.deb";
-+    sha256 = "01rq2q6avjsvnns7jsd2a9vnmd4584fwdkp833gjgrrrqkf6h45y";
-   };
- 
-   outputs = [ "out" "basedb" ];
- 
--  nativeBuildInputs = [ rpmextract ];
-+  nativeBuildInputs = [ dpkg ];
- 
-   phases = [ "unpackPhase" "installPhase" "fixupPhase" "distPhase" ];
- 
-   unpackPhase = ''
--    rpmextract $src
-+    dpkg-deb -R $src .
-   '';
- 
-   installPhase = ''
-@@ -52,7 +55,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     homepage = "https://plex.tv/";
-     license = licenses.unfree;
--    platforms = platforms.linux;
-+    platforms = [ "x86_64-linux" "aarch64-linux" ];
-     maintainers = with maintainers; [
-       badmutex
-       colemickens
+**To Reproduce**
+Steps to reproduce the behavior:
+1. install gnomeExtensions.dash-to-panel package along with gnome3 desktop manager
+2. log in 
+3. run any application
+
+**Expected behavior**
+The application works normally.
+
+**Screenshots**
+![gnome](https://user-images.githubusercontent.com/1876451/100329566-1fe80580-2fce-11eb-912c-7a365d4d8d95.png)
+
+**Additional context**
+When an application is launched, it can't be interacted with, clicking anywhere within the application doesn't do anything, the window is in the foreground and focus is on the small X in the blue circle with the application name (see screenshot), which, if clicked, closes the application.
+
+**Notify maintainers**
+@Mounium 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.78, NixOS, 20.09.2016.19db3e5ea27 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.9`
+ - channels(root): `"nixos-20.09.2016.19db3e5ea27"`
+ - channels(johny): `"nixos-20.09.2016.19db3e5ea27, unstable-21.03pre253635.2247d824fe0"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/105001
