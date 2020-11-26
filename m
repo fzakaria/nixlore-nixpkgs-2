@@ -1,19 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-nuke: 0.1.23 -> 0.1.24
-Date: Thu, 26 Nov 2020 12:36:24 +0000
-Message-ID: <104951.c734274058@nixpkgs.nixlore.dev>
-In-Reply-To: <104951@nixpkgs.nixlore.dev>
-References: <104951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Doc: Converted Bower docs from xml to md
+Date: Thu, 26 Nov 2020 12:36:53 +0000
+Message-ID: <105021.rc531000322@nixpkgs.nixlore.dev>
+In-Reply-To: <105021.patch.2eb20aa8ce72@nixpkgs.nixlore.dev>
+References: <105021@nixpkgs.nixlore.dev> <105021.patch.2eb20aa8ce72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104951#issuecomment-734274058
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105021#discussion_r531000322
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104951` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/doc/languages-frameworks/bower.section.md b/doc/languages-frameworks/bower.section.md
+> @@ -0,0 +1,119 @@
+> [...]
+> +bowerComponents = buildBowerComponents {
+> +  name = "my-web-app";
+> +  generated = ./bower-packages.nix; <co xml:id="ex-buildBowerComponents-1" />
+> +  src = myWebApp; <co xml:id="ex-buildBowerComponents-2" />
+> +};
+> +```
+> +
+> +In [Example 15.2, "buildBowerComponents"](#ex-buildBowerComponents) the following arguments are of special significance to the function:
 
-  1 package built:
+Since we no longer have semantically marked examples, there is no counter.
 
-- cloud-nuke
+We should probably either change the link label to `"buildBowerComponents" example`, or use a cross-reference `<xref linkend="ex-buildBowerComponents"/>` as before.
