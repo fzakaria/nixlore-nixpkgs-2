@@ -1,15 +1,15 @@
-From: "wayofthepie" <wayofthepie@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: convert beam docs to commonmark (see #104962)
-Date: Thu, 26 Nov 2020 10:39:13 +0000
-Message-ID: <105007.c734219967@nixpkgs.nixlore.dev>
-In-Reply-To: <105007@nixpkgs.nixlore.dev>
-References: <105007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igraph: 0.8.3 -> 0.8.4
+Date: Thu, 26 Nov 2020 10:48:26 +0000
+Message-ID: <104990.merged.1606387706@nixpkgs.nixlore.dev>
+In-Reply-To: <104990@nixpkgs.nixlore.dev>
+References: <104990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105007#issuecomment-734219967
-X-GitHub-Login: wayofthepie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104990
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar thanks! Updates added from your comments.
+Merged into master as fbd0d920781f091e50c1e41dc092aa5d72e4bee6.
