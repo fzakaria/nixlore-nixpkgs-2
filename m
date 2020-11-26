@@ -1,50 +1,30 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxml2: fix CVE-2020-24977
-Date: Thu, 26 Nov 2020 22:22:58 +0000
-Message-ID: <105088.patch.84d79a90b1fb@nixpkgs.nixlore.dev>
-In-Reply-To: <105088@nixpkgs.nixlore.dev>
-References: <105088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srb2: init at 2.2.8
+Date: Thu, 26 Nov 2020 22:24:50 +0000
+Message-ID: <105087.rc531240937@nixpkgs.nixlore.dev>
+In-Reply-To: <105087.patch.9254c6811ec5@nixpkgs.nixlore.dev>
+References: <105087@nixpkgs.nixlore.dev> <105087.patch.9254c6811ec5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105088/commits/84d79a90b1fb95e3ed29f465b529d690f6be66d1
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105087#discussion_r531240937
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes an out-of-bounds read when using xmllint with the --htmlout
-parameter.
+> diff --git a/pkgs/games/srb2/default.nix b/pkgs/games/srb2/default.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +    openmpt123
+> +    SDL2
+> +    SDL2_mixer
+> +    zlib
+> +  ];
+> +
+> +  enableParallelBuilding = true;
+> +
 
-Fixes: CVE-2020-24977
----
- pkgs/development/libraries/libxml2/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+```suggestion
+```
 
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index 5e290b25832d..4a73d851bd9e 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -27,15 +27,20 @@ stdenv.mkDerivation rec {
-     #   https://github.com/NixOS/nixpkgs/pull/63174
-     #   https://github.com/NixOS/nixpkgs/pull/72342
-     ./utf8-xmlErrorFuncHandler.patch
-+    (fetchpatch {
-+      name = "CVE-2019-20388.patch";
-+      url = "https://gitlab.gnome.org/GNOME/libxml2/commit/6088a74bcf7d0c42e24cff4594d804e1d3c9fbca.patch";
-+      sha256 = "070s7al2r2k92320h9cdfc2097jy4kk04d0disc98ddc165r80jl";
-+    })
-     (fetchpatch {
-       name = "CVE-2020-7595.patch";
-       url = "https://gitlab.gnome.org/GNOME/libxml2/commit/0e1a49c8907645d2e155f0d89d4d9895ac5112b5.patch";
-       sha256 = "0klvaxkzakkpyq0m44l9xrpn5kwaii194sqsivfm6zhnb9hhl15l";
-     })
-     (fetchpatch {
--      name = "CVE-2019-20388.patch";
--      url = "https://gitlab.gnome.org/GNOME/libxml2/commit/6088a74bcf7d0c42e24cff4594d804e1d3c9fbca.patch";
--      sha256 = "070s7al2r2k92320h9cdfc2097jy4kk04d0disc98ddc165r80jl";
-+      name = "CVE-2020-24977.patch";
-+      url = "https://gitlab.gnome.org/GNOME/libxml2/commit/50f06b3efb638efb0abd95dc62dca05ae67882c2.patch";
-+      sha256 = "093f1ic5qfiq8nk9mc6b8p1qcs8m9hir3ardr6r5il4zi2dnjrj4";
-     })
-   ];
- 
+Automatically done with cmake.
