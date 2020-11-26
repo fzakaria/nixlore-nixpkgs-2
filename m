@@ -1,31 +1,34 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] php: 7.3.24 -> 7.3.25, 7.4.12 -> 7.4.13
-Date: Thu, 26 Nov 2020 14:32:16 +0000
-Message-ID: <105040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] php73: 7.3.24 -> 7.3.25
+Date: Thu, 26 Nov 2020 14:32:17 +0000
+Message-ID: <105040.patch.eec6063cc498@nixpkgs.nixlore.dev>
+In-Reply-To: <105040@nixpkgs.nixlore.dev>
+References: <105040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105040/commits/eec6063cc49819bf4b7f5549c78acd2af8eedecf
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://www.php.net/ChangeLog-7.php#7.3.25
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105040
-base-commit: bb7b1b59c860a23010473b0408f56c91f7d0c810
+ pkgs/development/interpreters/php/7.3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/7.3.nix b/pkgs/development/interpreters/php/7.3.nix
+index 832a8323d58b..30e26bf87a1b 100644
+--- a/pkgs/development/interpreters/php/7.3.nix
++++ b/pkgs/development/interpreters/php/7.3.nix
+@@ -4,8 +4,8 @@ let
+   generic = (import ./generic.nix) _args;
+ 
+   base = callPackage generic (_args // {
+-    version = "7.3.24";
+-    sha256 = "1655rj4w63n5fkvdj3kz9f5jfyjgvzw8a6j8zkzgic1p42xszdsm";
++    version = "7.3.25";
++    sha256 = "1yq2fwpg9jgcafcrq4ffqm52r0f80pi6zy7fj1yb1qwim96mlcb9";
+ 
+     # https://bugs.php.net/bug.php?id=76826
+     extraPatches = lib.optional stdenv.isDarwin ./php73-darwin-isfinite.patch;
