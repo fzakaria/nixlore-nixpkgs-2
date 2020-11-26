@@ -1,20 +1,39 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shotcut: use qt-5.15, rework
-Date: Thu, 26 Nov 2020 21:25:50 +0000
-Message-ID: <105077.c734483040@nixpkgs.nixlore.dev>
-In-Reply-To: <105077@nixpkgs.nixlore.dev>
-References: <105077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bottom: 0.5.1 -> 0.5.3
+Date: Thu, 26 Nov 2020 21:34:30 +0000
+Message-ID: <105081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105077#issuecomment-734483040
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105081
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-x86_64:
-1 package marked as broken and skipped:
-synfigstudio
+###### Motivation for this change
 
-7 packages built:
-kdenlive mlt-qt5 libsForQt512.kdenlive libsForQt512.mlt libsForQt514.kdenlive libsForQt514.mlt shotcut
+https://github.com/ClementTsang/bottom/releases/tag/0.5.2
+
+>#327: Fixes hide_avg_cpu being inverted in config files.
+
+https://github.com/ClementTsang/bottom/releases/tag/0.5.3
+
+> #331: Fixes custom battery colour levels being inverted.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105081
+base-commit: 81fb32ae0b430c649fba140729e0bebd1b7ec97a
