@@ -1,17 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nlopt: 2.6.1 -> 2.7.0
-Date: Thu, 26 Nov 2020 20:28:33 +0000
-Message-ID: <105035.c734468524@nixpkgs.nixlore.dev>
-In-Reply-To: <105035@nixpkgs.nixlore.dev>
-References: <105035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cmake: 3.18.4 -> 3.19.0
+Date: Thu, 26 Nov 2020 20:28:38 +0000
+Message-ID: <104637.c734468536@nixpkgs.nixlore.dev>
+In-Reply-To: <104637@nixpkgs.nixlore.dev>
+References: <104637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105035#issuecomment-734468524
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104637#issuecomment-734468536
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally we'd also have a way to "OR ping" instead of "AND ping" to reduce noise and avoid diluting responsibility.
+ofborg passed with exception of the darwin build.
 
-Back to topic: I haven't heard of this package before and its not included in sage's own build system. So its probably not relevant for sage. No objections from my side.
+running it locally, I don't see any other outstanding errors from this bump
