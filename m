@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yubioath-desktop: tries to do git clone on mac
-Date: Thu, 26 Nov 2020 01:32:33 +0000
-Message-ID: <104826.c734022317@nixpkgs.nixlore.dev>
-In-Reply-To: <104826@nixpkgs.nixlore.dev>
-References: <104826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfaketime: fix build with clang
+Date: Thu, 26 Nov 2020 01:33:54 +0000
+Message-ID: <104925.c734022664@nixpkgs.nixlore.dev>
+In-Reply-To: <104925@nixpkgs.nixlore.dev>
+References: <104925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104826#issuecomment-734022317
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104925#issuecomment-734022664
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if the exact same issue exists on 20.09.
+Could you put a link to the upstream issue/PR/mailing list thread etc in a comment so we know to remove the patch once it lands?
