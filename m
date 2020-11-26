@@ -1,28 +1,28 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] python3Packages.sphinx-copybutton: init at 0.3.1
-Date: Thu, 26 Nov 2020 14:06:08 +0000
-Message-ID: <105036.patch.8557dee62b96@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] python3Packages.sphinx-comments: init at 0.0.3
+Date: Thu, 26 Nov 2020 14:06:09 +0000
+Message-ID: <105036.patch.bb5db1cc0cbd@nixpkgs.nixlore.dev>
 In-Reply-To: <105036@nixpkgs.nixlore.dev>
 References: <105036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105036/commits/8557dee62b96f2e7d5dcec5bb2d1466e793448e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105036/commits/bb5db1cc0cbd451488cb3b9d0300c9ddac0f3bb9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sphinx-copybutton/default.nix             | 25 +++++++++++++++++++
+ .../sphinx-comments/default.nix               | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinx-copybutton/default.nix
+ create mode 100644 pkgs/development/python-modules/sphinx-comments/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinx-copybutton/default.nix b/pkgs/development/python-modules/sphinx-copybutton/default.nix
+diff --git a/pkgs/development/python-modules/sphinx-comments/default.nix b/pkgs/development/python-modules/sphinx-comments/default.nix
 new file mode 100644
-index 000000000000..0286adfeeb93
+index 000000000000..d6ab5d2ef21c
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-copybutton/default.nix
++++ b/pkgs/development/python-modules/sphinx-comments/default.nix
 @@ -0,0 +1,25 @@
 +{ lib
 +, buildPythonPackage
@@ -31,12 +31,12 @@ index 000000000000..0286adfeeb93
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sphinx-copybutton";
-+  version = "0.3.1";
++  pname = "sphinx-comments";
++  version = "0.0.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0e0461df394515284e3907e3f418a0c60ef6ab6c9a27a800c8552772d0a402a2";
++    sha256 = "00170afff27019fad08e421da1ae49c681831fb2759786f07c826e89ac94cf21";
 +  };
 +
 +  propagatedBuildInputs = [
@@ -44,22 +44,22 @@ index 000000000000..0286adfeeb93
 +  ];
 +
 +  meta = with lib; {
-+    description = "Add a copy button to each of your code cells";
-+    homepage = https://github.com/ExecutableBookProject/sphinx-copybutton;
++    description = "Add comments and annotation to your documentation";
++    homepage = https://github.com/executablebooks/sphinx-comments;
 +    license = licenses.mit;
 +  };
 +}
 \ No newline at end of file
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 08d1b3e698a0..234334526fe9 100644
+index 234334526fe9..00a4b8ccec19 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -6850,6 +6850,8 @@ in {
  
    sphfile = callPackage ../development/python-modules/sphfile { };
  
-+  sphinx-copybutton = callPackage ../development/python-modules/sphinx-copybutton { };
++  sphinx-comments = callPackage ../development/python-modules/sphinx-comments { };
 +
-   sphinx-panels = callPackage ../development/python-modules/sphinx-panels { };
+   sphinx-copybutton = callPackage ../development/python-modules/sphinx-copybutton { };
  
-   sphinx-thebe = callPackage ../development/python-modules/sphinx-thebe { };
+   sphinx-panels = callPackage ../development/python-modules/sphinx-panels { };
