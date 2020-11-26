@@ -1,68 +1,33 @@
-From: "umeat" <umeat@users.noreply.github.com>
+From: "mudrii" <mudrii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: AWS CLI 2 not building from unstable
-Date: Thu, 26 Nov 2020 07:44:34 +0000
-Message-ID: <104991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Pulumi 2.10.2 > 2.14.0
+Date: Thu, 26 Nov 2020 07:47:07 +0000
+Message-ID: <104992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104991
-X-GitHub-Login: umeat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104992
+X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Can't install awscli2 from unstable.
+###### Motivation for this change
+Update pulumi to lates version and update plugins verion too
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. nix-env -iA nixos.awscli2
+###### Things done
+Update script with new pulumi version and plugins. add new plugins to pulumi Kafka, TLS etc.
 
-**Expected behavior**
-awscli2 is installed.
-
-**Screenshots**
-I get this:
-```
-...
-adding 'awscli-2.0.54.data/scripts/aws_zsh_completer.sh'
-adding 'awscli-2.0.54.dist-info/LICENSE.txt'
-adding 'awscli-2.0.54.dist-info/METADATA'
-adding 'awscli-2.0.54.dist-info/WHEEL'
-adding 'awscli-2.0.54.dist-info/top_level.txt'
-adding 'awscli-2.0.54.dist-info/RECORD'
-removing build/bdist.linux-x86_64/wheel
-Finished executing setuptoolsBuildPhase
-installing
-Executing pipInstallPhase
-/tmp/nix-build-awscli2-2.0.54.drv-0/source/dist /tmp/nix-build-awscli2-2.0.54.drv-0/source
-DEPRECATION: The -b/--build/--build-dir/--build-directory option is deprecated. pip 20.3 will remove support for this functionality. A possible replacement is use the TMPDIR/TEMP/TMP environment variable, possibly combined with --no-clean. You can find discussion regarding this at https://github.com/pypa/pip/issues/8333.
-Processing ./awscli-2.0.54-py2.py3-none-any.whl
-ERROR: Could not find a version that satisfies the requirement colorama<0.4.4,>=0.2.5 (from awscli==2.0.54) (from versions: none)
-ERROR: No matching distribution found for colorama<0.4.4,>=0.2.5 (from awscli==2.0.54)
-builder for '/nix/store/zl21rmh2nramj1wwxab1qj31rjmmh5y8-awscli2-2.0.54.drv' failed with exit code 1
-error: build of '/nix/store/zl21rmh2nramj1wwxab1qj31rjmmh5y8-awscli2-2.0.54.drv' failed
-
-```
-**Notify maintainers**
-
-@bhipple @davegallant
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
-these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
-  /nix/store/fp7y3g7nwsy3hp0xlgmbh2rigz1ksjss-bash-interactive-4.4-p23-dev
-copying path '/nix/store/fp7y3g7nwsy3hp0xlgmbh2rigz1ksjss-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.77, NixOS, 21.03pre253635.2247d824fe0 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.3.9`
- - channels(root): `"nixos-21.03pre253635.2247d824fe0"`
- - channels(brandon): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [X] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/104991
+GitHub: https://github.com/NixOS/nixpkgs/pull/104992
+base-commit: 33e714ee77c2e2aa04c5e6f98daa8c0efe5683a1
