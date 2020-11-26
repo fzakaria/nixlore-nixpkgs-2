@@ -1,22 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] FormEncode: 1.3.1 -> 2.0.0
-Date: Thu, 26 Nov 2020 02:55:26 +0000
-Message-ID: <100194.rc530745339@nixpkgs.nixlore.dev>
-In-Reply-To: <100194.patch.d6d6dd1a68c5@nixpkgs.nixlore.dev>
-References: <100194@nixpkgs.nixlore.dev> <100194.patch.d6d6dd1a68c5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.libsass: init at 0.20.1
+Date: Thu, 26 Nov 2020 13:35:38 +0000
+Message-ID: <100521.c734302209@nixpkgs.nixlore.dev>
+In-Reply-To: <100521@nixpkgs.nixlore.dev>
+References: <100521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100194#discussion_r530745339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100521#issuecomment-734302209
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/FormEncode/default.nix b/pkgs/development/python-modules/FormEncode/default.nix
-> @@ -1,24 +1,26 @@
-> -{ stdenv, buildPythonPackage, fetchPypi, dnspython, pycountry, nose }:
-> +{ stdenv, buildPythonPackage, fetchPypi, dnspython, pycountry, nose, setuptools_scm, six }:
+Result of `nixpkgs-review pr 100521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-{ stdenv, buildPythonPackage, fetchPypi, dnspython, pycountry, nose, setuptools_scm, six, isPy27 }:
-```
+  3 packages built:
+
+- python27Packages.libsass
+- python37Packages.libsass
+- python38Packages.libsass
