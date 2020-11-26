@@ -1,12 +1,12 @@
 From: "ztzg" <ztzg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] zookeeper: 3.4.12 -> 3.6.2 & assorted changes
-Date: Thu, 26 Nov 2020 09:58:14 +0000
-Message-ID: <104889.rc530907309@nixpkgs.nixlore.dev>
-In-Reply-To: <104889.rc530599339@nixpkgs.nixlore.dev>
-References: <104889@nixpkgs.nixlore.dev> <104889.rc530599339@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2020 09:58:22 +0000
+Message-ID: <104889.rc530907382@nixpkgs.nixlore.dev>
+In-Reply-To: <104889.rc530599413@nixpkgs.nixlore.dev>
+References: <104889@nixpkgs.nixlore.dev> <104889.rc530599413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104889#discussion_r530907309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104889#discussion_r530907382
 X-GitHub-Login: ztzg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/zookeeper_mt/default.nix b/pkgs/development/libraries/zookeeper_mt/default.nix
 > @@ -1,21 +1,64 @@
 > [...]
-> +    jre
-> +    libtool
-> +  ];
->  
-> -  setSourceRoot = "export sourceRoot=${zookeeper.name}/src/c";
-> +  buildInputs = [
-> +    openssl
-> +    pkgconfig
+> +, autoreconfHook
+> +, autoconf
+> +, automake
+> +, gettext
+> +, jre
+> +, libtool
+> +, openssl
+> +, pkgconfig
 
 Done.
