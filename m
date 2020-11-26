@@ -1,29 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] php80: init at 8.0.0
-Date: Thu, 26 Nov 2020 13:06:57 +0000
-Message-ID: <104159.rc531016728@nixpkgs.nixlore.dev>
-In-Reply-To: <104159.rc531011341@nixpkgs.nixlore.dev>
-References: <104159@nixpkgs.nixlore.dev> <104159.rc531011341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qt5: 5.15.0 -> 5.15.2
+Date: Thu, 26 Nov 2020 13:55:44 +0000
+Message-ID: <104448.c734311932@nixpkgs.nixlore.dev>
+In-Reply-To: <104448@nixpkgs.nixlore.dev>
+References: <104448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104159#discussion_r531016728
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104448#issuecomment-734311932
+X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-> @@ -388,11 +390,95 @@ in
-> [...]
-> +   fi
-> + 
-> +-  if test "$enable_zts" = "yes"; then
-> ++  if test "$PHP_THREAD_SAFETY" = "yes"; then
-> +     dnl The mm library is not thread-safe, and mod_mm.c refuses to compile.
-> +     AC_MSG_ERROR(--with-mm cannot be combined with --enable-zts)
-> +   fi
-> +'')] ++lib.optional (lib.versionOlder php.version "7.4") [
-
-Nothing really, it can be it's own file :)
-
-That's way easier as well. We should be better at doing that.
+I have regular crashes in some programs because auf 5.15.0 regressions.
