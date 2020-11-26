@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] robotframework: Add unit tests and optional dependencies
-Date: Thu, 26 Nov 2020 18:47:59 +0000
-Message-ID: <96873.rc531187971@nixpkgs.nixlore.dev>
-In-Reply-To: <96873.patch.b7bf2d51bef6@nixpkgs.nixlore.dev>
-References: <96873@nixpkgs.nixlore.dev> <96873.patch.b7bf2d51bef6@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2020 18:48:43 +0000
+Message-ID: <96873.rc531188160@nixpkgs.nixlore.dev>
+In-Reply-To: <96873.rc531187971@nixpkgs.nixlore.dev>
+References: <96873@nixpkgs.nixlore.dev> <96873.rc531187971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96873#discussion_r531187971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96873#discussion_r531188160
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  patches = [./unit-testing.patch];
 
-```suggestion
-  patches = [ ./unit-testing.patch ];
-```
+Can we use rm here? A patch which removes everything is not that great.
