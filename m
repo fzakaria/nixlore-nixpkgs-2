@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] php80: init at 8.0.0
-Date: Thu, 26 Nov 2020 14:36:18 +0000
-Message-ID: <104159.c734332585@nixpkgs.nixlore.dev>
-In-Reply-To: <104159@nixpkgs.nixlore.dev>
-References: <104159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qt5: 5.15.0 -> 5.15.2
+Date: Thu, 26 Nov 2020 15:09:17 +0000
+Message-ID: <104448.c734349941@nixpkgs.nixlore.dev>
+In-Reply-To: <104448@nixpkgs.nixlore.dev>
+References: <104448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104159#issuecomment-734332585
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104448#issuecomment-734349941
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the `perl` package handles a situation somewhat similar. Without taking the time to think it through what would happen if we set `json = null;` for versions `8.0` and above?
+Maybe it is safer to close this one
