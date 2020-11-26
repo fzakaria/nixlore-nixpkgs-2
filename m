@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mcomix3: init at 20201123
-Date: Thu, 26 Nov 2020 18:19:49 +0000
-Message-ID: <104908.c734433787@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2020 18:29:40 +0000
+Message-ID: <104908.c734436436@nixpkgs.nixlore.dev>
 In-Reply-To: <104908@nixpkgs.nixlore.dev>
 References: <104908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104908#issuecomment-734433787
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104908#issuecomment-734436436
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes it looks okay to me now. Thanks.
+Okay, commits are squashed, what needs to happen now to get this thing merged?
