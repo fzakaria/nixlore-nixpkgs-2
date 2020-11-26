@@ -1,15 +1,27 @@
-From: "cirno-999" <cirno-999@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groff: fix PDF manpage building with -Tpdf/gropdf
-Date: Thu, 26 Nov 2020 18:54:23 +0000
-Message-ID: <101866.c734442986@nixpkgs.nixlore.dev>
-In-Reply-To: <101866@nixpkgs.nixlore.dev>
-References: <101866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] FusionInventory: 2.3.21 -> 2.6
+Date: Thu, 26 Nov 2020 19:02:27 +0000
+Message-ID: <102034.rc531192228@nixpkgs.nixlore.dev>
+In-Reply-To: <102034.rc530673419@nixpkgs.nixlore.dev>
+References: <102034@nixpkgs.nixlore.dev> <102034.rc530673419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101866#issuecomment-734442986
-X-GitHub-Login: cirno-999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102034#discussion_r531192228
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've had this issue; I've tried to build groff with this patch locally to fix it, but it seems like there's no www.tmac in the tarball? (`substitute(): ERROR: file 'tmac/www.tmac' does not exist`) Changed it to www.tmac.in, seems to build.
+> diff --git a/pkgs/servers/monitoring/fusion-inventory/default.nix b/pkgs/servers/monitoring/fusion-inventory/default.nix
+> @@ -4,29 +4,15 @@
+> [...]
+> -    sha256 = "034clffcn0agx85macjgml4lyhvvck7idn94pqd2c77pk6crvw2y";
+> +    sha256 = "12grxf56kha71p9rd4p6kfp247c91skv5l82ckjyis7lz3m2dsqc";
+>    };
+>  
+> -  patches = [
+> -    ./remove_software_test.patch
+> -    # support for os-release file
+> -    (fetchurl {
+
+I mean the the fetchurl in line 1.
