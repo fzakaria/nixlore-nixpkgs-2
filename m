@@ -1,58 +1,63 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/71] darwin cross: include CoreFoundation in stdenv
-Date: Thu, 26 Nov 2020 11:43:14 +0000
-Message-ID: <105026.patch.a7bcb6b93683@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/71] darwin.sigtool: init
+Date: Thu, 26 Nov 2020 11:43:15 +0000
+Message-ID: <105026.patch.4c890ce9aa55@nixpkgs.nixlore.dev>
 In-Reply-To: <105026@nixpkgs.nixlore.dev>
 References: <105026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026/commits/a7bcb6b93683dd9e2bbaabd8f06d56a2301f3410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026/commits/4c890ce9aa557cbae67fb571687d74af8cc9e73a
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/cross/default.nix   |  4 +++-
- pkgs/top-level/all-packages.nix | 13 ++++++++++++-
- 2 files changed, 15 insertions(+), 2 deletions(-)
+ pkgs/os-specific/darwin/sigtool/default.nix | 24 +++++++++++++++++++++
+ pkgs/top-level/darwin-packages.nix          |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/sigtool/default.nix
 
-diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
-index a9fd21534ff4..18a6e2a47372 100644
---- a/pkgs/stdenv/cross/default.nix
-+++ b/pkgs/stdenv/cross/default.nix
-@@ -48,7 +48,9 @@ in lib.init bootStages ++ [
-       # Prior overrides are surely not valid as packages built with this run on
-       # a different platform, and so are disabled.
-       overrides = _: _: {};
--      extraBuildInputs = [ ]; # Old ones run on wrong platform
-+      extraBuildInputs = [ ] # Old ones run on wrong platform
-+         ++ lib.optionals hostPlatform.isDarwin [ buildPackages.targetPackages.darwin.apple_sdk.frameworks.CoreFoundation ]
-+         ;
-       allowedRequisites = null;
- 
-       hasCC = !targetPlatform.isGhcjs;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 99169c488027..a9da6ce07074 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30,7 +30,18 @@ in
-   # just the plain stdenv.
-   stdenv_32bit = lowPrio (if stdenv.hostPlatform.is32bit then stdenv else multiStdenv);
- 
--  stdenvNoCC = stdenv.override { cc = null; hasCC = false; };
-+  stdenvNoCC = stdenv.override (
-+    { cc = null; hasCC = false; }
+diff --git a/pkgs/os-specific/darwin/sigtool/default.nix b/pkgs/os-specific/darwin/sigtool/default.nix
+new file mode 100644
+index 000000000000..933ef784879f
+--- /dev/null
++++ b/pkgs/os-specific/darwin/sigtool/default.nix
+@@ -0,0 +1,24 @@
++{ lib, stdenv, fetchFromGitHub, pkg-config, cmake, makeWrapper, openssl }:
 +
-+    // lib.optionalAttrs (stdenv.hostPlatform.isDarwin && (stdenv.hostPlatform != stdenv.buildPlatform)) {
-+      # TODO: This is a hack to use stdenvNoCC to produce a CF when cross
-+      # compiling. It's not very sound. The cross stdenv has:
-+      #   extraBuildInputs = [ targetPackages.darwin.apple_sdks.frameworks.CoreFoundation ]
-+      # and uses stdenvNoCC. In order to make this not infinitely recursive, we need to exclude
-+      # this extraBuildInput.
-+      extraBuildInputs = [];
-+    }
-+  );
++stdenv.mkDerivation {
++  name = "sigtool";
++
++  src = fetchFromGitHub {
++    owner = "thefloweringash";
++    repo = "sigtool";
++    rev = "4a3719b42dc91c3f513df94048851cc98e7c7fcf";
++    sha256 = "04ra1cx7k1sdbkj5yrvl0s3l333vpir8rnm8k1dh2zy1w0a6hpqa";
++  };
++
++  nativeBuildInputs = [ pkg-config makeWrapper ];
++  buildInputs = [ openssl ];
++
++  installFlags = [ "PREFIX=$(out)" ];
++
++  # Upstream (me) asserts the driver script is optional.
++  postInstall = ''
++    substitute $NIX_BUILD_TOP/$sourceRoot/codesign.sh $out/bin/codesign \
++      --replace sigtool "$out/bin/sigtool"
++    chmod a+x $out/bin/codesign
++  '';
++}
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index b63fd9c13d0c..9f6ea8136635 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -102,6 +102,8 @@ impure-cmds // appleSourcePackages // chooseLibs // {
+     deps = [ pkgs.darwin.print-reexports ];
+   } ../os-specific/darwin/print-reexports/setup-hook.sh;
  
-   mkStdenvNoLibs = stdenv: let
-     bintools = stdenv.cc.bintools.override {
++  sigtool = callPackage ../os-specific/darwin/sigtool { };
++
+   maloader = callPackage ../os-specific/darwin/maloader {
+   };
+ 
