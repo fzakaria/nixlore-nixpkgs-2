@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluent-bit: 1.6.4 -> 1.6.5
-Date: Thu, 26 Nov 2020 03:51:49 +0000
-Message-ID: <104961.patch.2e10bd8ee544@nixpkgs.nixlore.dev>
-In-Reply-To: <104961@nixpkgs.nixlore.dev>
-References: <104961@nixpkgs.nixlore.dev>
+Subject: Convert Beam from Docbook to CommonMark
+Date: Thu, 26 Nov 2020 04:00:26 +0000
+Message-ID: <104962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104961/commits/2e10bd8ee544731086135e6f8964396c4cf6b35d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104962
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fluent-bit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This issue tracks the conversion of `/doc/languages-frameworks/beam.xml` from Docbook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
 
-diff --git a/pkgs/tools/misc/fluent-bit/default.nix b/pkgs/tools/misc/fluent-bit/default.nix
-index f787ab1ef0ba..486bdfdaa89d 100644
---- a/pkgs/tools/misc/fluent-bit/default.nix
-+++ b/pkgs/tools/misc/fluent-bit/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fluent-bit";
--  version = "1.6.4";
-+  version = "1.6.5";
- 
-   src = fetchFromGitHub {
-     owner = "fluent";
-     repo = "fluent-bit";
-     rev = "v${version}";
--    sha256 = "1hfkix5pjcrm68bm4k71dlkkdlnwffzlw4kxhiq9pmg09z8s6kq3";
-+    sha256 = "0318fw04fman20hjdjsgix6fg4fp85mrsm3bb629kxn30xi6wsh3";
-   };
- 
-   nativeBuildInputs = [ cmake flex bison ];
+If you intend to work on this conversion, please comment below!
+
+# Instructions for performing this conversion
+
+1. Post in this issue that you intend to work on it. (Please also post if you stop working on it)
+2. Checkout a new branch of nixpkgs master.
+3. Edit `doc/languages-frameworks/index.xml`: change `beam.xml` to `beam.section.xml`.
+4. Move `doc/languages-frameworks/beam.xml` to `doc/languages-frameworks/beam.section.md`.
+5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Use existing `.md` sections for inspiration.
+6. Use `nix-build` from the `doc/` folder to build the manual.
+7. Preview the manual on your computer at `http://0.0.0.0:8000/manual.html` after running from `doc/` folder:
+  ```
+  nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixpkgs'
+  ```
+8. When it looks good, submit a PR and reference this issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/104962
