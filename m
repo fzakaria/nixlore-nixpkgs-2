@@ -1,40 +1,55 @@
 From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/71] darwin.file_cmds: add missing Libinfo dependency
-Date: Thu, 26 Nov 2020 11:43:40 +0000
-Message-ID: <105026.patch.d0eff87f6873@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/71] darwin.apple_sdk.frameworks: add missing dependencies
+Date: Thu, 26 Nov 2020 11:43:41 +0000
+Message-ID: <105026.patch.68733c16f52c@nixpkgs.nixlore.dev>
 In-Reply-To: <105026@nixpkgs.nixlore.dev>
 References: <105026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026/commits/d0eff87f6873ed244a294a8d6c81ec7a724d4f19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026/commits/68733c16f52cfc30ee1550fa362f5fb126f0e0a7
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixing:
+```
+/nix/store/5mgn511gbldf7xl5kjm27z9lj10xcycl-apple-framework-CoreData-11.0.0/Library/Frameworks/CoreData.framework/Headers/NSPersistentCloudKitContainerOptions.h:10:9: fatal error: 'CloudKit/CKDatabase.h' file not found
+        ^~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+```
 
 ```
-/private/tmp/nix-build-file_cmds-264.1.1-osx-10.11.6.drv-0/file_cmds-264.1.1/ls/print.c:56:10: fatal error: 'membershipPriv.h' file not found
-         ^~~~~~~~~~~~~~~~~~
+/nix/store/a7k7kqj08602785vsrss0xa85b08hik4-apple-framework-CloudKit-11.0.0/Library/Frameworks/CloudKit.framework/Headers/CKRecord.h:9:9: fatal error: 'CoreLocation/CLLocation.h' file not found
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~
 1 error generated.
 ```
 ---
- .../darwin/apple-source-releases/file_cmds/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/file_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/file_cmds/default.nix
-index 53f98e2b457e..981e1370437d 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/file_cmds/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/file_cmds/default.nix
-@@ -1,8 +1,8 @@
--{ lib, appleDerivation, xcbuildHook, zlib, bzip2, xz, ncurses, libutil }:
-+{ lib, appleDerivation, xcbuildHook, zlib, bzip2, xz, ncurses, libutil, Libinfo }:
- 
- appleDerivation {
-   nativeBuildInputs = [ xcbuildHook ];
--  buildInputs = [ zlib bzip2 xz ncurses libutil ];
-+  buildInputs = [ zlib bzip2 xz ncurses libutil Libinfo ];
- 
-   # some commands not working:
-   # mtree: _simple.h not found
+diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
+index 0a605c198a19..c8f8ccc4a081 100644
+--- a/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
++++ b/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
+@@ -26,18 +26,18 @@
+   CallKit                          = {};
+   Carbon                           = { inherit ApplicationServices CoreServices Foundation IOKit QuartzCore Security libobjc; };
+   ClassKit                         = {};
+-  CloudKit                         = {};
++  CloudKit                         = { inherit CoreLocation; };
+   Cocoa                            = { inherit AppKit CoreData; };
+   Collaboration                    = {};
+   ColorSync                        = {};
+   Combine                          = {};
+   Contacts                         = {};
+   ContactsUI                       = {};
+-  CoreAudio                        = { inherit IOKit; };
++  CoreAudio                        = { inherit IOKit CoreAudioTypes; };
+   CoreAudioKit                     = { inherit AudioUnit; };
+   CoreAudioTypes                   = {};
+   CoreBluetooth                    = {};
+-  CoreData                         = {};
++  CoreData                         = { inherit CloudKit; };
+   CoreDisplay                      = {};
+   CoreFoundation                   = { inherit libobjc; };
+   CoreGraphics                     = { inherit Accelerate IOKit IOSurface SystemConfiguration; };
