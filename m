@@ -1,25 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inboxer: 1.2.1 -> 1.3.2
-Date: Thu, 26 Nov 2020 08:02:42 +0000
-Message-ID: <104183.c734139616@nixpkgs.nixlore.dev>
-In-Reply-To: <104183@nixpkgs.nixlore.dev>
-References: <104183@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_julia-mono:_0.022_=E2=86=92_0.027?=
+Date: Thu, 26 Nov 2020 08:37:10 +0000
+Message-ID: <104477.c734155460@nixpkgs.nixlore.dev>
+In-Reply-To: <104477@nixpkgs.nixlore.dev>
+References: <104477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104183#issuecomment-734139616
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104477#issuecomment-734155460
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This project is not maintained anymore. This project doesn't implement Inbox desktop experience, it just used to use Inbox web version packaged as a desktop app. Since Inbox is closed this project has to be closed as well. It just cannot operate normally without Inbox.
+```
+$ nix-prefetch-url "https://github.com/cormullion/juliamono/releases/download/v0.027/JuliaMono.zip"
+[6.0 MiB DL]
+path is '/nix/store/31k5x92hcgd9sfm85nfr0prq6hqyfi6s-JuliaMono.zip'
+1ds7blvmf09rvkf7chfirjbnmcfq63av4dzv62kyynwd3km9cszb
+```
 
-See https://github.com/denysdovhan/inboxer/issues/101
-
-> What is the benefit of that? 
-
-It keeps nixpkgs clean of packages which definitely are not going to work cause they are broken.
-
-> The program itself warns the user that it now uses gmail instead of inbox and the package will not have further maintenance effort, right?
-
-The project was about using Inbox as a desktop program which it can't do anymore. It would only make sense to remove it.
+Does this not work?
