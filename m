@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nim: 1.2.6 -> 1.4.0
-Date: Thu, 26 Nov 2020 19:06:21 +0000
-Message-ID: <100826.merged.1606417581@nixpkgs.nixlore.dev>
-In-Reply-To: <100826@nixpkgs.nixlore.dev>
-References: <100826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.cassandra-driver: fix build by packaging new dependencies
+Date: Thu, 26 Nov 2020 23:15:53 +0000
+Message-ID: <100989.c734504693@nixpkgs.nixlore.dev>
+In-Reply-To: <100989@nixpkgs.nixlore.dev>
+References: <100989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100826
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100989#issuecomment-734504693
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb7b1b59c860a23010473b0408f56c91f7d0c810.
+@risicle please solve the merge conflict.
