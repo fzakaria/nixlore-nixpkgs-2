@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surf: 2.0 -> unstable-2019-02-08
-Date: Thu, 26 Nov 2020 23:36:26 +0000
-Message-ID: <101430.merged.1606433786@nixpkgs.nixlore.dev>
-In-Reply-To: <101430@nixpkgs.nixlore.dev>
-References: <101430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix 32 bit mysql mariadb test using MyRocks
+Date: Thu, 26 Nov 2020 23:41:12 +0000
+Message-ID: <101504.c734508458@nixpkgs.nixlore.dev>
+In-Reply-To: <101504@nixpkgs.nixlore.dev>
+References: <101504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101504#issuecomment-734508458
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1180d547dafb294633d2cec3df1cf2c9b99eb0b4.
+Can you fix the ofborg error? Maybe a rebase helps.
