@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tautulli: 2.2.4 -> 2.6.1
-Date: Thu, 26 Nov 2020 17:55:45 +0000
-Message-ID: <104496.c734426276@nixpkgs.nixlore.dev>
-In-Reply-To: <104496@nixpkgs.nixlore.dev>
-References: <104496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qt5: 5.15.0 -> 5.15.2
+Date: Thu, 26 Nov 2020 18:05:37 +0000
+Message-ID: <104448.c734429548@nixpkgs.nixlore.dev>
+In-Reply-To: <104448@nixpkgs.nixlore.dev>
+References: <104448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104496#issuecomment-734426276
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104448#issuecomment-734429548
+X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, with that small nit.
+It does not make sense to go to 5.15.1 when 5.15.2 is already available.
