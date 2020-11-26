@@ -1,20 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.CommandRunner: init at 0.103
-Date: Thu, 26 Nov 2020 12:07:07 +0000
-Message-ID: <104974.c734261092@nixpkgs.nixlore.dev>
-In-Reply-To: <104974@nixpkgs.nixlore.dev>
-References: <104974@nixpkgs.nixlore.dev>
+Subject: Re: broken iagno package
+Date: Thu, 26 Nov 2020 12:09:12 +0000
+Message-ID: <105028.c734261985@nixpkgs.nixlore.dev>
+In-Reply-To: <105028@nixpkgs.nixlore.dev>
+References: <105028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104974#issuecomment-734261092
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105028#issuecomment-734261985
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104974` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+`excludePackages` should work for games too:
 
-  2 packages built:
-
-- perl530Packages.CommandRunner
-- perl532Packages.CommandRunner
+https://github.com/NixOS/nixpkgs/blob/7401ac641a17ad29da495108b609c4b225444a73/nixos/modules/services/x11/desktop-managers/gnome3.nix#L454-L460
