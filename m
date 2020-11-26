@@ -1,22 +1,29 @@
-From: "bb2020" <bb2020@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: add override qemu_full
-Date: Thu, 26 Nov 2020 13:19:58 +0000
-Message-ID: <94370.rc531024029@nixpkgs.nixlore.dev>
-In-Reply-To: <94370.rc531002549@nixpkgs.nixlore.dev>
-References: <94370@nixpkgs.nixlore.dev> <94370.rc531002549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dual-function-keys: init at 1.1.0
+Date: Thu, 26 Nov 2020 20:03:44 +0000
+Message-ID: <94097.rc531208961@nixpkgs.nixlore.dev>
+In-Reply-To: <94097.patch.ea7e4b3486be@nixpkgs.nixlore.dev>
+References: <94097@nixpkgs.nixlore.dev> <94097.patch.ea7e4b3486be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94370#discussion_r531024029
-X-GitHub-Login: bb2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94097#discussion_r531208961
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18870,6 +18870,7 @@ in
->    prototool = callPackage ../development/tools/prototool { };
->  
->    qemu_kvm = lowPrio (qemu.override { hostCpuOnly = true; });
-> +  qemu_full = lowPrio (qemu.override { smbdSupport = true; cephSupport = true; });
+> diff --git a/pkgs/tools/inputmethods/interception-tools/dual-function-keys.nix b/pkgs/tools/inputmethods/interception-tools/dual-function-keys.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  src = fetchFromGitLab {
+> +    owner = "interception/linux/plugins";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "07hksca4g7v4zsvhmhc9j725j3n63fzrkx9sb4a0wrd7rwgr25rz";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkgconfig ];
 
-Isn't this how it is supposed to be? I've seen similar packages like `wine`.
+```suggestion
+  nativeBuildInputs = [ pkg-config ];
+```
