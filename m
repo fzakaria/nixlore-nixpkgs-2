@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] selenium-server-standalone: 3.6.0 -> 3.141.59
-Date: Thu, 26 Nov 2020 08:19:01 +0000
-Message-ID: <104948.c734146903@nixpkgs.nixlore.dev>
-In-Reply-To: <104948@nixpkgs.nixlore.dev>
-References: <104948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pulumi 2.10.2 > 2.14.0
+Date: Thu, 26 Nov 2020 08:24:38 +0000
+Message-ID: <104992.c734149563@nixpkgs.nixlore.dev>
+In-Reply-To: <104992@nixpkgs.nixlore.dev>
+References: <104992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104948#issuecomment-734146903
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104992#issuecomment-734149563
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-https://github.com/NixOS/nixpkgs/pull/104948
-3 packages built:
-chromedriver selendroid selenium-server-standalone
-```
+If you would like to receive maintainer notifications, you should also update `meta.maintainers` in `pulumi/default.nix`
