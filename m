@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/go: convert to markdown
-Date: Thu, 26 Nov 2020 13:00:33 +0000
-Message-ID: <105025.rc531013243@nixpkgs.nixlore.dev>
-In-Reply-To: <105025.patch.80b395015b78@nixpkgs.nixlore.dev>
-References: <105025@nixpkgs.nixlore.dev> <105025.patch.80b395015b78@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2020 13:05:52 +0000
+Message-ID: <105025.rc531016120@nixpkgs.nixlore.dev>
+In-Reply-To: <105025.rc531013243@nixpkgs.nixlore.dev>
+References: <105025@nixpkgs.nixlore.dev> <105025.rc531013243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105025#discussion_r531013243
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105025#discussion_r531016120
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +   to update this field on dependency changes, run `go mod vendor` in your
 > +   source repo and set `vendorSha256 = null;`
 
-It would be nice not to hard-wrap the lines. All modern editors (even stuff like nano) have soft-wrapping but tools like `git diff` cannot handle hard-wrapping.
+Is there some tool for auto-formatting markdown?
