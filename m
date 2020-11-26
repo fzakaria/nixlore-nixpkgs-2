@@ -1,15 +1,19 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inboxer: 1.2.1 -> 1.2.3
-Date: Thu, 26 Nov 2020 07:52:55 +0000
-Message-ID: <104994.closed.1606377175@nixpkgs.nixlore.dev>
-In-Reply-To: <104994@nixpkgs.nixlore.dev>
-References: <104994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autojump: py2 -> py3
+Date: Thu, 26 Nov 2020 07:54:48 +0000
+Message-ID: <104989.c734136249@nixpkgs.nixlore.dev>
+In-Reply-To: <104989@nixpkgs.nixlore.dev>
+References: <104989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104994
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104989#issuecomment-734136249
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 104989` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- autojump
