@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zeratax" <zeratax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tpm2-tss: 3.0.2 -> 3.0.3
-Date: Thu, 26 Nov 2020 23:29:24 +0000
-Message-ID: <105096.patch.c97d0d50e1b0@nixpkgs.nixlore.dev>
-In-Reply-To: <105096@nixpkgs.nixlore.dev>
-References: <105096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srb2: init at 2.2.8
+Date: Thu, 26 Nov 2020 23:36:47 +0000
+Message-ID: <105087.rc531253854@nixpkgs.nixlore.dev>
+In-Reply-To: <105087.rc531248374@nixpkgs.nixlore.dev>
+References: <105087@nixpkgs.nixlore.dev> <105087.rc531248374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105096/commits/c97d0d50e1b0b94df872610ea340c66f331e07a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105087#discussion_r531253854
+X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/tpm2-tss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/srb2/default.nix b/pkgs/games/srb2/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +  pname = "srb2";
+> +  version = "2.28";
+> +  assets_version = "2.2.5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "STJr";
+> +    repo = "SRB2";
+> +    rev = "SRB2_release_${version}";
 
-diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
-index 6b83b5c051d6..fa506733c16e 100644
---- a/pkgs/development/libraries/tpm2-tss/default.nix
-+++ b/pkgs/development/libraries/tpm2-tss/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tpm2-tss";
--  version = "3.0.2";
-+  version = "3.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "tpm2-software";
-     repo = pname;
-     rev = version;
--    sha256 = "07yz459xnj7cs99mfhnq8wr9cvkrnbd479scqyxz55nlimrg8dc9";
-+    sha256 = "106yhsjwjadxsl9dqxywg287mdwsksman02hdalhav18vcnvnlpj";
-   };
- 
-   nativeBuildInputs = [
+uhm I somehow must have changed the version number just before I commited, sorry about that...
