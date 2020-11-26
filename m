@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] odafileconverter: 21.7.0.0 -> 21.11.0.0
-Date: Thu, 26 Nov 2020 23:02:33 +0000
-Message-ID: <101848.r539573509@nixpkgs.nixlore.dev>
-In-Reply-To: <101848@nixpkgs.nixlore.dev>
-References: <101848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latte-dock: build with libsForQt514
+Date: Thu, 26 Nov 2020 23:07:53 +0000
+Message-ID: <101857.c734503423@nixpkgs.nixlore.dev>
+In-Reply-To: <101857@nixpkgs.nixlore.dev>
+References: <101857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101848#pullrequestreview-539573509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101857#issuecomment-734503423
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 101857` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- latte-dock
