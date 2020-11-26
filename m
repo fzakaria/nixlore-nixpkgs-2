@@ -1,15 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] consul: 1.8.5 -> 1.8.6
-Date: Thu, 26 Nov 2020 00:54:18 +0000
-Message-ID: <104916.c734012784@nixpkgs.nixlore.dev>
-In-Reply-To: <104916@nixpkgs.nixlore.dev>
-References: <104916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kdevelop-unwrapped: 5.5.2 -> 5.6.0
+Date: Thu, 26 Nov 2020 00:54:24 +0000
+Message-ID: <104929.c734012799@nixpkgs.nixlore.dev>
+In-Reply-To: <104929@nixpkgs.nixlore.dev>
+References: <104929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104916#issuecomment-734012784
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104929#issuecomment-734012799
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1:
+> Thanks @SuperSandro2000! I have been meaning to get around to this, but hadn't found the time yet. Have you run this at all?
+
+Nope. I am not using it and only the auto update PR which failed.
