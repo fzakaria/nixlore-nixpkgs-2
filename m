@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phd2: init at 2.6.9dev1
-Date: Thu, 26 Nov 2020 01:28:07 +0000
-Message-ID: <102200.merged.1606354087@nixpkgs.nixlore.dev>
-In-Reply-To: <102200@nixpkgs.nixlore.dev>
-References: <102200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julius: 1.4.1 -> 1.5.1
+Date: Thu, 26 Nov 2020 01:33:16 +0000
+Message-ID: <102263.c734022489@nixpkgs.nixlore.dev>
+In-Reply-To: <102263@nixpkgs.nixlore.dev>
+References: <102263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102263#issuecomment-734022489
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 605ecee7de9bad6cbe5b8778179bd7d26607e206.
+Result of `nixpkgs-review pr 102263` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- julius
