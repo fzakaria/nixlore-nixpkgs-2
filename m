@@ -1,15 +1,29 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unicon-lang: unbreak adding libnsl
-Date: Thu, 26 Nov 2020 16:44:33 +0000
-Message-ID: <104208.merged.1606409073@nixpkgs.nixlore.dev>
-In-Reply-To: <104208@nixpkgs.nixlore.dev>
-References: <104208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tautulli: 2.2.4 -> 2.6.1
+Date: Thu, 26 Nov 2020 17:54:12 +0000
+Message-ID: <104496.rc531171344@nixpkgs.nixlore.dev>
+In-Reply-To: <104496.patch.fdad84f0922f@nixpkgs.nixlore.dev>
+References: <104496@nixpkgs.nixlore.dev> <104496.patch.fdad84f0922f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104208
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104496#discussion_r531171344
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73ec4085c9730256a213183ecfc5094d956253ee.
+> diff --git a/pkgs/servers/tautulli/default.nix b/pkgs/servers/tautulli/default.nix
+> @@ -1,54 +1,48 @@
+> [...]
+> +    makeWrapper $out/libexec/tautulli/Tautulli.py $out/bin/tautulli
+> +    wrapPythonProgramsIn "$out/libexec/tautulli" "$pythonPath"
+>  
+>      # Creat backwards compatibility symlink to bin/plexpy
+>      ln -s $out/bin/tautulli $out/bin/plexpy
+> +  '';
+> +
+> +  checkPase = ''
+
+```suggestion
+  checkPhase = ''
+```
