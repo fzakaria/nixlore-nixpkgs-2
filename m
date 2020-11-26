@@ -1,19 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zalgo: init at unstable-2020-08-26
-Date: Thu, 26 Nov 2020 23:01:54 +0000
-Message-ID: <101428.c734502433@nixpkgs.nixlore.dev>
-In-Reply-To: <101428@nixpkgs.nixlore.dev>
-References: <101428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtss: init at 0.6.1
+Date: Thu, 26 Nov 2020 23:07:43 +0000
+Message-ID: <101431.rc531248970@nixpkgs.nixlore.dev>
+In-Reply-To: <101431.patch.4004ed98f500@nixpkgs.nixlore.dev>
+References: <101431@nixpkgs.nixlore.dev> <101431.patch.4004ed98f500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101428#issuecomment-734502433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101431#discussion_r531248970
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 101428` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/misc/rtss/default.nix b/pkgs/development/tools/misc/rtss/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Freaky";
+> +    repo = pname;
+> +    rev = "dfbf8d060c82b4c55f5366a3654ae4ca398ede7c";
+> +    sha256 = "1ij10kb4162q9rfwrflp3h9g2ldnxyd1qvjl5zdf1yagwijd1363";
+> +  };
+> +
+> +  doCheck = false;
 
-  1 package built:
-
-- zalgo
+Can you comment why you added this?
