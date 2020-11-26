@@ -1,56 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.symengine: 0.4.0 -> 0.6.1, mark unbroken
-Date: Thu, 26 Nov 2020 21:49:42 +0000
-Message-ID: <105083.patch.34730e064071@nixpkgs.nixlore.dev>
-In-Reply-To: <105083@nixpkgs.nixlore.dev>
-References: <105083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clamav: enable unit tests, add libjson-c, disable rar explicitly
+Date: Thu, 26 Nov 2020 21:51:54 +0000
+Message-ID: <105074.rc531234184@nixpkgs.nixlore.dev>
+In-Reply-To: <105074.patch.47134948c812@nixpkgs.nixlore.dev>
+References: <105074@nixpkgs.nixlore.dev> <105074.patch.47134948c812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105083/commits/34730e0640710636b15338f20836165f29b3df86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105074#discussion_r531234184
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/symengine/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/tools/security/clamav/default.nix b/pkgs/tools/security/clamav/default.nix
+> @@ -31,8 +32,11 @@ stdenv.mkDerivation rec {
+>      "--with-xml=${libxml2.dev}"
+>      "--with-openssl=${openssl.dev}"
+>      "--with-libcurl=${curl.dev}"
+> +    "--with-libjson=${json_c.dev}"
+>      "--with-system-libmspack"
+>      "--enable-milter"
+> +    "--disable-unrar" # disable unrar because it's non-free and because it requires some extra patching to work properly
 
-diff --git a/pkgs/development/python-modules/symengine/default.nix b/pkgs/development/python-modules/symengine/default.nix
-index 9b1117a94a17..f225dd431e58 100644
---- a/pkgs/development/python-modules/symengine/default.nix
-+++ b/pkgs/development/python-modules/symengine/default.nix
-@@ -11,13 +11,13 @@
- 
- buildPythonPackage rec {
-   pname = "symengine";
--  version = "0.4.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "symengine";
-     repo = "symengine.py";
-     rev = "v${version}";
--    sha256 = "07i9rwxphi4zgwc7y6f6qvq73iym2cx4k1bpd7rmd3wkpgrrfxqx";
-+    sha256 = "13fy25qxn4xwzlr2w35v6jhlpd70lv9r6srv4dizc4brj63hnw50";
-   };
- 
-   postConfigure = ''
-@@ -28,7 +28,9 @@ buildPythonPackage rec {
-       --replace "SET(CYTHON_BIN cython" "SET(CYTHON_BIN ${cython}/bin/cython"
-   '';
- 
--  buildInputs = [ cython cmake ];
-+  nativeBuildUnputs = [ cmake ];
-+
-+  buildInputs = [ cython ];
- 
-   checkInputs = [ pytest sympy ];
- 
-@@ -48,6 +50,5 @@ buildPythonPackage rec {
-     homepage = "https://github.com/symengine/symengine.py";
-     license = licenses.mit;
-     maintainers = [ maintainers.costrouc ];
--    broken = true;
-   };
- }
+```suggestion
+    "--disable-unrar" # disable unrar because it's non-free and requires some extra patching to work properly
+```
