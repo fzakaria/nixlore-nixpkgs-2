@@ -1,39 +1,67 @@
 From: "Billy J Rhoades II" <me@brod.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add brodes
-Date: Thu, 26 Nov 2020 20:21:23 +0000
-Message-ID: <105071.patch.a40d653c7b63@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ytt: init at 0.30.0
+Date: Thu, 26 Nov 2020 20:21:24 +0000
+Message-ID: <105071.patch.608665f526b7@nixpkgs.nixlore.dev>
 In-Reply-To: <105071@nixpkgs.nixlore.dev>
 References: <105071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105071/commits/a40d653c7b633c09e87160453893ebf02c42729a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105071/commits/608665f526b7e1c31b9c36d6ca1b43406453f044
 X-GitHub-Login: brhoades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Added carvel ytt 0.30.0 which is currently absent. Tests ran by
+checkPhase currently fail due to YAML marshalling problems, but the tool
+itself appears fine.
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/tools/ytt/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/tools/ytt/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index afcd55a0befa..504e2c389d7d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1252,6 +1252,16 @@
-     githubId = 3043718;
-     name = "Brett Lyons";
-   };
-+  brodes = {
-+    email = "me@brod.es";
-+    github = "brhoades";
-+    githubId = 4763746;
-+    name = "Billy Rhoades";
-+    keys = [{
-+      longkeyid = "rsa4096/0x8AE74787A4B7C07E";
-+      fingerprint = "BF4FCB85C69989B4ED95BF938AE74787A4B7C07E";
-+    }];
+diff --git a/pkgs/development/tools/ytt/default.nix b/pkgs/development/tools/ytt/default.nix
+new file mode 100644
+index 000000000000..05410bbaec52
+--- /dev/null
++++ b/pkgs/development/tools/ytt/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++buildGoModule rec {
++  pname = "ytt";
++  version = "0.30.0";
++
++  src = fetchFromGitHub {
++    owner = "vmware-tanzu";
++    repo = "carvel-ytt";
++    rev = "v${version}";
++    sha256 = "0v9wp15aj4r7wif8i897zwj3c6bg41b95kk7vi3a3bzin814qn6l";
 +  };
-   bryanasdev000 = {
-     email = "bryanasdev000@gmail.com";
-     github = "bryanasdev000";
++
++  goPackagePath = "github.com/vmware-tanzu/carvel-ytt";
++
++  vendorSha256 = null;
++
++  subPackages = [ "cmd/ytt" ];
++
++  meta = with lib; {
++    description = "YAML templating tool that allows configuration of complex software via reusable templates with user-provided values";
++    homepage = "https://get-ytt.io";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ brodes ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 55ebbab69b0b..2e4556d86366 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12156,6 +12156,8 @@ in
+ 
+   yq-go = callPackage ../development/tools/yq-go { };
+ 
++  ytt = callPackage ../development/tools/ytt {};
++
+   winpdb = callPackage ../development/tools/winpdb { };
+ 
+   grabserial = callPackage ../development/tools/grabserial { };
