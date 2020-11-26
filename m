@@ -1,147 +1,214 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/71] darwin.signingUtils: init
-Date: Thu, 26 Nov 2020 11:43:17 +0000
-Message-ID: <105026.patch.7eb1e3695dfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/71] darwin: wrap strip and install_name_tool to codesign modified files
+Date: Thu, 26 Nov 2020 11:43:18 +0000
+Message-ID: <105026.patch.772b66531ac7@nixpkgs.nixlore.dev>
 In-Reply-To: <105026@nixpkgs.nixlore.dev>
 References: <105026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026/commits/7eb1e3695dfae415700b46725e5fda51df05bc3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026/commits/772b66531ac723b9fd6f171370ab643a2350eed9
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Helper scripts for code signing on darwin.
+Co-authored-by: Moritz Angermann <moritz.angermann@gmail.com>
 ---
- .../darwin/signing-utils/auto-sign-hook.sh    | 20 +++++++++
- .../darwin/signing-utils/default.nix          | 24 +++++++++++
- .../os-specific/darwin/signing-utils/utils.sh | 43 +++++++++++++++++++
- pkgs/top-level/darwin-packages.nix            |  6 +++
- 4 files changed, 93 insertions(+)
- create mode 100644 pkgs/os-specific/darwin/signing-utils/auto-sign-hook.sh
- create mode 100644 pkgs/os-specific/darwin/signing-utils/default.nix
- create mode 100644 pkgs/os-specific/darwin/signing-utils/utils.sh
+ .../darwin-install_name_tool-wrapper.sh       | 49 ++++++++++++
+ .../bintools-wrapper/darwin-strip-wrapper.sh  | 78 +++++++++++++++++++
+ .../bintools-wrapper/default.nix              | 21 +++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 4 files changed, 149 insertions(+)
+ create mode 100755 pkgs/build-support/bintools-wrapper/darwin-install_name_tool-wrapper.sh
+ create mode 100755 pkgs/build-support/bintools-wrapper/darwin-strip-wrapper.sh
 
-diff --git a/pkgs/os-specific/darwin/signing-utils/auto-sign-hook.sh b/pkgs/os-specific/darwin/signing-utils/auto-sign-hook.sh
-new file mode 100644
-index 000000000000..430aba8cdc7e
+diff --git a/pkgs/build-support/bintools-wrapper/darwin-install_name_tool-wrapper.sh b/pkgs/build-support/bintools-wrapper/darwin-install_name_tool-wrapper.sh
+new file mode 100755
+index 000000000000..376a7abfe41c
 --- /dev/null
-+++ b/pkgs/os-specific/darwin/signing-utils/auto-sign-hook.sh
-@@ -0,0 +1,20 @@
-+fixupOutputHooks+=('signDarwinBinariesIn $prefix')
++++ b/pkgs/build-support/bintools-wrapper/darwin-install_name_tool-wrapper.sh
+@@ -0,0 +1,49 @@
++#! @shell@
++# shellcheck shell=bash
 +
-+# Uses signingUtils, see definition of autoSignDarwinBinariesHook in
-+# darwin-packages.nix
++set -eu -o pipefail +o posix
++shopt -s nullglob
 +
-+signDarwinBinariesIn() {
-+  local dir="$1"
++if (( "${NIX_DEBUG:-0}" >= 7 )); then
++    set -x
++fi
 +
-+  if [ ! -d "$dir" ]; then
-+    return 0
-+  fi
++source @signingUtils@
 +
-+  if [ "${darwinDontCodeSign:-}" ]; then
-+    return 0
-+  fi
++extraAfter=()
++extraBefore=()
++params=("$@")
 +
-+  while IFS= read -r -d $'\0' f; do
-+    signIfRequired "$f"
-+  done < <(find "$dir" -type f -print0)
-+}
-diff --git a/pkgs/os-specific/darwin/signing-utils/default.nix b/pkgs/os-specific/darwin/signing-utils/default.nix
-new file mode 100644
-index 000000000000..035ac59b725a
++input=
++
++pprev=
++prev=
++for p in \
++    ${extraBefore+"${extraBefore[@]}"} \
++    ${params+"${params[@]}"} \
++    ${extraAfter+"${extraAfter[@]}"}
++do
++    if [ "$pprev" != "-change" ] && [[ "$prev" != -* ]] && [[ "$p" != -* ]]; then
++        input="$p"
++    fi
++    pprev="$prev"
++    prev="$p"
++done
++
++# Optionally print debug info.
++if (( "${NIX_DEBUG:-0}" >= 1 )); then
++    # Old bash workaround, see above.
++    echo "extra flags before to @prog@:" >&2
++    printf "  %q\n" ${extraBefore+"${extraBefore[@]}"}  >&2
++    echo "original flags to @prog@:" >&2
++    printf "  %q\n" ${params+"${params[@]}"} >&2
++    echo "extra flags after to @prog@:" >&2
++    printf "  %q\n" ${extraAfter+"${extraAfter[@]}"} >&2
++fi
++
++@prog@ \
++    ${extraBefore+"${extraBefore[@]}"} \
++    ${params+"${params[@]}"} \
++    ${extraAfter+"${extraAfter[@]}"}
++
++sign "$input"
+diff --git a/pkgs/build-support/bintools-wrapper/darwin-strip-wrapper.sh b/pkgs/build-support/bintools-wrapper/darwin-strip-wrapper.sh
+new file mode 100755
+index 000000000000..a67699547a6f
 --- /dev/null
-+++ b/pkgs/os-specific/darwin/signing-utils/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenvNoCC
-+, sigtool
-+, cctools
-+}:
++++ b/pkgs/build-support/bintools-wrapper/darwin-strip-wrapper.sh
+@@ -0,0 +1,78 @@
++#! @shell@
++# shellcheck shell=bash
 +
-+let
-+  stdenv = stdenvNoCC;
-+in
++set -eu -o pipefail +o posix
++shopt -s nullglob
 +
-+stdenv.mkDerivation {
-+  name = "signing-utils";
++if (( "${NIX_DEBUG:-0}" >= 7 )); then
++    set -x
++fi
 +
-+  dontUnpack = true;
-+  dontConfigure = true;
-+  dontBuild = true;
++source @signingUtils@
 +
-+  installPhase = ''
-+    substituteAll ${./utils.sh} $out
-+  '';
++extraAfter=()
++extraBefore=()
++params=("$@")
 +
-+  # Substituted variables
-+  inherit sigtool;
-+  codesignAllocate = "${cctools}/bin/${cctools.targetPrefix}codesign_allocate";
-+}
-diff --git a/pkgs/os-specific/darwin/signing-utils/utils.sh b/pkgs/os-specific/darwin/signing-utils/utils.sh
-new file mode 100644
-index 000000000000..6d23a461fc99
---- /dev/null
-+++ b/pkgs/os-specific/darwin/signing-utils/utils.sh
-@@ -0,0 +1,43 @@
-+# Work around for some odd behaviour where we can't codesign a file
-+# in-place if it has been called before. This happens for example if
-+# you try to fix-up a binary using strip/install_name_tool, after it
-+# had been used previous.  The solution is to copy the binary (with
-+# the corrupted signature from strip/install_name_tool) to some
-+# location, sign it there and move it back into place.
-+#
-+# This does not appear to happen with the codesign tool that ships
-+# with recent macOS BigSur installs on M1 arm64 machines.  However it
-+# had also been happening with the tools that shipped with the DTKs.
-+sign() {
-+    local tmpdir
-+    tmpdir=$(mktemp -d)
++output=
++inputs=()
 +
-+    # $1 is the file
++restAreFiles=
++prev=
++for p in \
++    ${extraBefore+"${extraBefore[@]}"} \
++    ${params+"${params[@]}"} \
++    ${extraAfter+"${extraAfter[@]}"}
++do
++    if [ "$restAreFiles" ]; then
++        inputs+=("$p")
++    else
++        case "$prev" in
++            -s|-R|-d|-arch)
++                # Unrelated arguments with values
++                ;;
++            -o)
++                # Explicit output
++                output="$p"
++                ;;
++            *)
++                # Any other orgument either takes no value, or is a file.
++                if [[ "$p" != -* ]]; then
++                    inputs+=("$p")
++                fi
++                ;;
++        esac
 +
-+    cp "$1" "$tmpdir"
-+    CODESIGN_ALLOCATE=@codesignAllocate@ \
-+        @sigtool@/bin/codesign -f -s - "$tmpdir/$(basename "$1")"
-+    mv "$tmpdir/$(basename "$1")" "$1"
-+    rmdir "$tmpdir"
-+}
-+
-+checkRequiresSignature() {
-+    local file=$1
-+    local rc=0
-+
-+    @sigtool@/bin/sigtool --file "$file" check-requires-signature || rc=$?
-+
-+    if [ "$rc" -eq 0 ] || [ "$rc" -eq 1 ]; then
-+        return "$rc"
++        if [ "$p" == - ]; then
++            restAreFiles=1
++        fi
 +    fi
 +
-+    echo "Unexpected exit status from sigtool: $rc"
-+    exit 1
-+}
++    prev="$p"
++done
 +
-+signIfRequired() {
-+    local file=$1
-+    if checkRequiresSignature "$file"; then
-+        sign "$file"
-+    fi
-+}
-diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index 0921557c90ca..5c49aecd2a59 100644
---- a/pkgs/top-level/darwin-packages.nix
-+++ b/pkgs/top-level/darwin-packages.nix
-@@ -120,6 +120,12 @@ impure-cmds // appleSourcePackages // chooseLibs // {
-     '';
-   };
++# Optionally print debug info.
++if (( "${NIX_DEBUG:-0}" >= 1 )); then
++    # Old bash workaround, see above.
++    echo "extra flags before to @prog@:" >&2
++    printf "  %q\n" ${extraBefore+"${extraBefore[@]}"}  >&2
++    echo "original flags to @prog@:" >&2
++    printf "  %q\n" ${params+"${params[@]}"} >&2
++    echo "extra flags after to @prog@:" >&2
++    printf "  %q\n" ${extraAfter+"${extraAfter[@]}"} >&2
++fi
++
++@prog@ \
++    ${extraBefore+"${extraBefore[@]}"} \
++    ${params+"${params[@]}"} \
++    ${extraAfter+"${extraAfter[@]}"}
++
++if [ "$output" ]; then
++    # Single explicit output
++    signIfRequired "$output"
++else
++    # Multiple inputs, rewritten in place
++    for input in "${inputs[@]}"; do
++      signIfRequired "$input"
++    done
++fi
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index 859e37905949..b2b47901981d 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -14,6 +14,9 @@
+ , extraPackages ? [], extraBuildCommands ? ""
+ , buildPackages ? {}
+ , useMacosReexportHack ? false
++
++# Darwin code signing support utilities
++, postLinkSignHook ? null, signingUtils ? null
+ }:
  
-+  signingUtils = callPackage ../os-specific/darwin/signing-utils { };
-+
-+  autoSignDarwinBinariesHook = pkgs.makeSetupHook {
-+    deps = [ self.signingUtils ];
-+  } ../os-specific/darwin/signing-utils/auto-sign-hook.sh;
-+
-   maloader = callPackage ../os-specific/darwin/maloader {
-   };
+ with lib;
+@@ -339,6 +342,24 @@ stdenv.mkDerivation {
+       ''
+     )
  
++    ##
++    ## Code signing on Apple Silicon
++    ##
++    + optionalString (targetPlatform.isDarwin && targetPlatform.isAarch64) ''
++      echo 'source ${postLinkSignHook}' >> $out/nix-support/post-link-hook
++
++      export signingUtils=${signingUtils}
++
++      wrap \
++        ${targetPrefix}install_name_tool \
++        ${./darwin-install_name_tool-wrapper.sh} \
++        "${bintools_bin}/bin/${targetPrefix}install_name_tool"
++
++      wrap \
++        ${targetPrefix}strip ${./darwin-strip-wrapper.sh} \
++        "${bintools_bin}/bin/${targetPrefix}strip"
++    ''
++
+     ##
+     ## Extra custom steps
+     ##
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a9da6ce07074..ba9f9f8d94a3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11857,6 +11857,7 @@ in
+     noLibc = (self.libc == null);
+ 
+     inherit bintools libc;
++    inherit (darwin) postLinkSignHook signingUtils;
+   } // extraArgs; in self);
+ 
+   yaml-language-server = nodePackages.yaml-language-server;
