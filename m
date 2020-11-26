@@ -1,15 +1,15 @@
 From: "mudrii" <mudrii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pulumi 2.10.2 > 2.14.0
-Date: Thu, 26 Nov 2020 09:44:56 +0000
-Message-ID: <104992.closed.1606383896@nixpkgs.nixlore.dev>
-In-Reply-To: <104992@nixpkgs.nixlore.dev>
-References: <104992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] maintainers: add mudrii
+Date: Thu, 26 Nov 2020 09:45:52 +0000
+Message-ID: <104976.c734191831@nixpkgs.nixlore.dev>
+In-Reply-To: <104976@nixpkgs.nixlore.dev>
+References: <104976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104976#issuecomment-734191831
 X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I will close this pull request and will reinitiate new one with all fixes included
