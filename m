@@ -1,34 +1,31 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "Yannick Markus" <ym@ymarkus.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postfix: fix "cant find <mysql.h>" when building with "withMySQL = true"
-Date: Thu, 26 Nov 2020 09:59:42 +0000
-Message-ID: <105006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postfix: fix "cant find <mysql.h>"
+Date: Thu, 26 Nov 2020 09:59:43 +0000
+Message-ID: <105006.patch.0e87647421a5@nixpkgs.nixlore.dev>
+In-Reply-To: <105006@nixpkgs.nixlore.dev>
+References: <105006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105006/commits/0e87647421a5f98ab08cd924b039faed7f932953
 X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Building postfix failed when using argument `withMySQL = true` with following error message: `cant find <mysql.h>`. This PR fixes that.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Thanks to @mizukota (in the NixOS matrix channel) for helping me figure this out.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105006
-base-commit: e95cc8519b0c778f40ad9722d8d7a4c543c81686
+ pkgs/servers/mail/postfix/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
+index 694d7044b8a2..0b6ed49737d2 100644
+--- a/pkgs/servers/mail/postfix/default.nix
++++ b/pkgs/servers/mail/postfix/default.nix
+@@ -12,7 +12,7 @@ let
+     "-DUSE_TLS" "-DUSE_SASL_AUTH" "-DUSE_CYRUS_SASL" "-I${cyrus_sasl.dev}/include/sasl"
+     "-DHAS_DB_BYPASS_MAKEDEFS_CHECK"
+    ] ++ lib.optional withPgSQL "-DHAS_PGSQL"
+-     ++ lib.optionals withMySQL [ "-DHAS_MYSQL" "-I${libmysqlclient}/include/mysql" "-L${libmysqlclient}/lib/mysql" ]
++     ++ lib.optionals withMySQL [ "-DHAS_MYSQL" "-I${libmysqlclient.dev}/include/mysql" "-L${libmysqlclient}/lib/mysql" ]
+      ++ lib.optional withSQLite "-DHAS_SQLITE"
+      ++ lib.optionals withLDAP ["-DHAS_LDAP" "-DUSE_LDAP_SASL"]);
+    auxlibs = lib.concatStringsSep " " ([
