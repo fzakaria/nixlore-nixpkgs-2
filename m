@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 246.6 -> 247
-Date: Thu, 26 Nov 2020 21:19:23 +0000
-Message-ID: <102355.c734481154@nixpkgs.nixlore.dev>
-In-Reply-To: <102355@nixpkgs.nixlore.dev>
-References: <102355@nixpkgs.nixlore.dev>
+Subject: Re: PipeWire status tracking issue
+Date: Thu, 26 Nov 2020 22:51:54 +0000
+Message-ID: <102547.c734500860@nixpkgs.nixlore.dev>
+In-Reply-To: <102547@nixpkgs.nixlore.dev>
+References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102355#issuecomment-734481154
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-734500860
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-247 was released, I updated this PR to drop https://github.com/systemd/systemd/pull/17608 included in the final release, and reflowed the patches once more.
+0.3.16 has been merged, this adds pulse-bridge which fixes most pulseaudio applications including steam and its games. (channels haven't updated yet at the time of writing though)
