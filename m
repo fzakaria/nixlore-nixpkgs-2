@@ -1,47 +1,50 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/71] fixDarwinDylibNames: set name of install_name_tool
-Date: Thu, 26 Nov 2020 11:43:12 +0000
-Message-ID: <105026.patch.c696fcdacb04@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/71] bash: provide a working binutils
+Date: Thu, 26 Nov 2020 11:43:13 +0000
+Message-ID: <105026.patch.9e0527694904@nixpkgs.nixlore.dev>
 In-Reply-To: <105026@nixpkgs.nixlore.dev>
 References: <105026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026/commits/c696fcdacb04d382ae95f0581d293bd40540d871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026/commits/9e05276949045b8620a0ebd7de3aa75bb6af21cc
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh | 2 +-
- pkgs/top-level/all-packages.nix                          | 4 +++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+Why does bash need binutils at all? What's wrong with stdenv?
 
-diff --git a/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh b/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh
-index af2ff0cc9662..55e196e654df 100644
---- a/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh
-+++ b/pkgs/build-support/setup-hooks/fix-darwin-dylib-names.sh
-@@ -23,7 +23,7 @@ fixDarwinDylibNames() {
-     for fn in "$@"; do
-         if [ -L "$fn" ]; then continue; fi
-         echo "$fn: fixing dylib"
--        int_out=$(install_name_tool -id "$fn" "${flags[@]}" "$fn" 2>&1)
-+        int_out=$(@targetPrefix@install_name_tool -id "$fn" "${flags[@]}" "$fn" 2>&1)
-         result=$?
-         if [ "$result" -ne 0 ] &&
-             ! grep "shared library stub file and can't be changed" <<< "$out"
+This avoids a broken ld wrapper, since binutils is binutils wrapped
+for linux, even though it's only required on darwin.
+---
+ pkgs/top-level/all-packages.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 08f94a54a587..07aba73d0fcf 100644
+index 07aba73d0fcf..99169c488027 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -641,7 +641,9 @@ in
+@@ -9988,15 +9988,21 @@ in
  
-   setJavaClassPath = makeSetupHook { } ../build-support/setup-hooks/set-java-classpath.sh;
+   any-nix-shell = callPackage ../shells/any-nix-shell { };
  
--  fixDarwinDylibNames = makeSetupHook { } ../build-support/setup-hooks/fix-darwin-dylib-names.sh;
-+  fixDarwinDylibNames = makeSetupHook {
-+    substitutions = { inherit (binutils) targetPrefix; };
-+  } ../build-support/setup-hooks/fix-darwin-dylib-names.sh;
+-  bash = lowPrio (callPackage ../shells/bash/4.4.nix { });
+-  bash_5 = lowPrio (callPackage ../shells/bash/5.1.nix { });
++  bash = lowPrio (callPackage ../shells/bash/4.4.nix {
++    binutils = stdenv.cc.bintools;
++  });
++  bash_5 = lowPrio (callPackage ../shells/bash/5.1.nix {
++    binutils = stdenv.cc.bintools;
++  });
+   bashInteractive_5 = lowPrio (callPackage ../shells/bash/5.1.nix {
++    binutils = stdenv.cc.bintools;
+     interactive = true;
+     withDocs = true;
+   });
  
-   keepBuildTree = makeSetupHook { } ../build-support/setup-hooks/keep-build-tree.sh;
- 
+   # WARNING: this attribute is used by nix-shell so it shouldn't be removed/renamed
+   bashInteractive = callPackage ../shells/bash/4.4.nix {
++    binutils = stdenv.cc.bintools;
+     interactive = true;
+     withDocs = true;
+   };
