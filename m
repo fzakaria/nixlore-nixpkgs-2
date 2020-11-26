@@ -1,27 +1,27 @@
-From: "poita66" <poita66@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] cura: 4.7.1 -> 4.8.0
-Date: Thu, 26 Nov 2020 06:56:20 +0000
-Message-ID: <103941.rc530807039@nixpkgs.nixlore.dev>
-In-Reply-To: <103941.rc524682850@nixpkgs.nixlore.dev>
-References: <103941@nixpkgs.nixlore.dev> <103941.rc524682850@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2020 06:59:17 +0000
+Message-ID: <103941.rc530808136@nixpkgs.nixlore.dev>
+In-Reply-To: <103941.patch.7769e4629b54@nixpkgs.nixlore.dev>
+References: <103941@nixpkgs.nixlore.dev> <103941.patch.7769e4629b54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103941#discussion_r530807039
-X-GitHub-Login: poita66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103941#discussion_r530808136
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/cura/default.nix b/pkgs/applications/misc/cura/default.nix
-> @@ -1,26 +1,27 @@
+> diff --git a/pkgs/development/python-modules/pynest2d/default.nix b/pkgs/development/python-modules/pynest2d/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +    rev = "4.8";
-> +    sha256 = "060fqzspipm93ks0inrj7yrj5wmvkdfv8xaxrv22590yb9f95s9m";
->    };
->  
->    materials = fetchFromGitHub {
->      owner = "Ultimaker";
->      repo = "fdm_materials";
-> -    rev = version;
+> +    repo = "pynest2d";
+> +    rev = version;
+> +    sha256 = "18dn92vgr4gvf9scfh93yg9bwrhdjvq62di08rpi7pqjrrvq2nvp";
+> +  };
+> +
+> +  disabled = pythonOlder "3.5.0";
+> +
+> +  buildInputs = [ python3 ];
 
-Revisions have been updated to use the version variable
+not needed
