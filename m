@@ -1,37 +1,27 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autojump: py2 -> py3
-Date: Thu, 26 Nov 2020 07:21:46 +0000
-Message-ID: <104989.patch.ccf93484163e@nixpkgs.nixlore.dev>
-In-Reply-To: <104989@nixpkgs.nixlore.dev>
-References: <104989@nixpkgs.nixlore.dev>
+Subject: Re: yubioath-desktop 5.0.4: error finding yubikey
+Date: Thu, 26 Nov 2020 07:28:41 +0000
+Message-ID: <104940.c734125603@nixpkgs.nixlore.dev>
+In-Reply-To: <104940@nixpkgs.nixlore.dev>
+References: <104940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104989/commits/ccf93484163ef5636824529f5bc594e1f2d9b563
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104940#issuecomment-734125603
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/autojump/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Can you give us the full store path of your executable i.e.:
 
-diff --git a/pkgs/tools/misc/autojump/default.nix b/pkgs/tools/misc/autojump/default.nix
-index 85e500388341..c1a55256b35a 100644
---- a/pkgs/tools/misc/autojump/default.nix
-+++ b/pkgs/tools/misc/autojump/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, python, bash }:
-+{ stdenv, fetchFromGitHub, python3, bash }:
- 
- stdenv.mkDerivation rec {
-   pname = "autojump";
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1rgpsh70manr2dydna9da4x7p8ahii7dgdgwir5fka340n1wrcws";
-   };
- 
--  buildInputs = [ python bash ];
-+  buildInputs = [ python3 bash ];
-   dontBuild = true;
- 
-   installPhase = ''
+```console
+$ which yubioath-desktop
+/nix/store/1qd8rh2pln0kq0v7c64rs3zxk2x63naq-yubioath-desktop-5.0.4/bin/yubioath-desktop
+```
+
+Does the error happen in a pure nix-shell:
+
+```console
+$ nix-shell --pure -p yubioath-desktop
+[nix-shell:~/git/nixpkgs-review]$ yubioath-desktop
+```
