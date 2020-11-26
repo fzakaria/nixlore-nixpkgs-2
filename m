@@ -1,28 +1,19 @@
-From: "humaidq" <humaidq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging request: sfeed
-Date: Thu, 26 Nov 2020 22:35:19 +0000
-Message-ID: <105090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-cli: 0.6.11 -> 0.6.12
+Date: Thu, 26 Nov 2020 22:36:24 +0000
+Message-ID: <105070.c734498358@nixpkgs.nixlore.dev>
+In-Reply-To: <105070@nixpkgs.nixlore.dev>
+References: <105070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105090
-X-GitHub-Login: humaidq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105070#issuecomment-734498358
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 105070` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-From their website:
-> Sfeed is a RSS and Atom parser (and some format programs).
->
-> It converts RSS or Atom feeds from XML to a TAB-separated file. There are formatting programs included to convert this TAB-separated format to various other formats. There are also some programs and scripts included to import and export OPML and to fetch, filter, merge and order feed items.
+  1 package built:
 
-**Metadata**
-
-* homepage URL: https://codemadness.org/sfeed-simple-feed-parser.html
-* source URL: https://codemadness.org/git/sfeed/log.html and `git://git.codemadness.org/sfeed`
-* license: ISC
-* platforms: any unix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/105090
+- signal-cli
