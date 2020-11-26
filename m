@@ -1,66 +1,53 @@
 From: "Matej Urbas" <matej.urbas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.py-air-control: init at 2.1.0
-Date: Thu, 26 Nov 2020 21:05:54 +0000
-Message-ID: <105078.patch.6c86b393aec3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.coapthon3: disabled tests
+Date: Thu, 26 Nov 2020 21:05:55 +0000
+Message-ID: <105078.patch.2535a09289f1@nixpkgs.nixlore.dev>
 In-Reply-To: <105078@nixpkgs.nixlore.dev>
 References: <105078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105078/commits/6c86b393aec3dcd30d594dc8e9f07241b30e07f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105078/commits/2535a09289f1176ba69a821f67bbf97cfbf15c9e
 X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/py-air-control/default.nix | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/py-air-control/default.nix
+ .../python-modules/coapthon3/default.nix         | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-air-control/default.nix b/pkgs/development/python-modules/py-air-control/default.nix
-new file mode 100644
-index 000000000000..77b61123d9e0
---- /dev/null
-+++ b/pkgs/development/python-modules/py-air-control/default.nix
-@@ -0,0 +1,27 @@
-+{ buildPythonPackage, coapthon3, fetchFromGitHub, isPy27, lib, pycryptodomex }:
-+
-+buildPythonPackage rec {
-+  pname = "py-air-control";
-+  version = "2.1.0";
-+  disabled = isPy27;
-+
+diff --git a/pkgs/development/python-modules/coapthon3/default.nix b/pkgs/development/python-modules/coapthon3/default.nix
+index fbca43e4e715..1e519f074c2c 100644
+--- a/pkgs/development/python-modules/coapthon3/default.nix
++++ b/pkgs/development/python-modules/coapthon3/default.nix
+@@ -1,19 +1,25 @@
+-{ buildPythonPackage, cachetools, fetchPypi, lib }:
++{ buildPythonPackage, cachetools, fetchFromGitHub, lib }:
+ 
+ buildPythonPackage rec {
+   pname = "CoAPthon3";
+   version = "1.0.1";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1w6bwwd3qjp4b4fscagqg9wqxpdgvf4sxgzbk2d2rjqwlkyr1lnx";
 +  src = fetchFromGitHub {
-+    owner = "rgerganov";
++    owner = "Tanganelli";
 +    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0mkggl5hwmj90djxbbz4svim6iv7xl8k324cb4rlc75p5rgcdwmh";
-+  };
-+
-+  propagatedBuildInputs = [ pycryptodomex coapthon3 ];
-+
-+  # tests sometimes hang forever on tear-down
++    rev = version;
++    sha256 = "1im35i5i72y1p9qj8ixkwq7q6ksbrmi42giqiyfgjp1ym38snl69";
+   };
+ 
+   propagatedBuildInputs = [ cachetools ];
+ 
++  # tests take in the order of 10 minutes to execute and sometimes hang forever on tear-down
 +  doCheck = false;
-+  pythonImportsCheck = [ "pyairctrl" ];
++  pythonImportsCheck = [ "coapthon" ];
 +
-+  meta = with lib; {
+   meta = with lib; {
 +    inherit (src.meta) homepage;
-+    description = "Command Line App for Controlling Philips Air Purifiers.";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ urbas ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7ee90734ecb8..5f65fc9d18b4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4837,6 +4837,8 @@ in {
- 
-   pxml = callPackage ../development/python-modules/pxml { };
- 
-+  py-air-control = callPackage ../development/python-modules/py-air-control { };
-+
-   py2bit = callPackage ../development/python-modules/py2bit { };
- 
-   py3buddy = toPythonModule (callPackage ../development/python-modules/py3buddy { });
+     description = "Python3 library to the CoAP protocol compliant with the RFC.";
+-    homepage = "https://github.com/Tanganelli/${pname}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ urbas ];
+   };
