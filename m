@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper: 0.8.0 -> 0.9.1
-Date: Thu, 26 Nov 2020 18:45:12 +0000
-Message-ID: <102143.merged.1606416312@nixpkgs.nixlore.dev>
-In-Reply-To: <102143@nixpkgs.nixlore.dev>
-References: <102143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogs: 0.11.91 -> 0.12.3
+Date: Thu, 26 Nov 2020 18:56:00 +0000
+Message-ID: <102061.c734443403@nixpkgs.nixlore.dev>
+In-Reply-To: <102061@nixpkgs.nixlore.dev>
+References: <102061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102061#issuecomment-734443403
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f21a35dfcd428e4206d701ac0ba101e8fd1083c3.
+Please squash the commits together.
