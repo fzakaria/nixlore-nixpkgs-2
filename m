@@ -1,38 +1,36 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/29] exoscale-cli: 1.20.2 -> 1.21.0
-Date: Thu, 26 Nov 2020 05:34:24 +0000
-Message-ID: <104976.patch.ebe169309dfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/29] hyper: 2.1.2 -> 3.0.2
+Date: Thu, 26 Nov 2020 05:34:25 +0000
+Message-ID: <104976.patch.7a066500f2b2@nixpkgs.nixlore.dev>
 In-Reply-To: <104976@nixpkgs.nixlore.dev>
 References: <104976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104976/commits/ebe169309dfc06b8c7704e3645e6a91431d26d7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104976/commits/7a066500f2b20ae11de34b1d37743f943dcae91c
 X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/exoscale-cli/default.nix | 4 ++--
+ pkgs/applications/terminal-emulators/hyper/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
-index 9fbedcdbf4ad..36a1cf97a146 100644
---- a/pkgs/tools/admin/exoscale-cli/default.nix
-+++ b/pkgs/tools/admin/exoscale-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "exoscale-cli";
--  version = "1.20.2";
-+  version = "1.21.0";
- 
-   src = fetchFromGitHub {
-     owner  = "exoscale";
-     repo   = "cli";
-     rev    = "v${version}";
--    sha256 = "1vawc3ba7p35gil57wz9s1mlp1x99imvwcxfzlkfhgizfa56vfrx";
-+    sha256 = "12z5mbw7yzhyhzl6499xlhzpgysarjql4qlrpmwfpb8ij1hk8q6i";
+diff --git a/pkgs/applications/terminal-emulators/hyper/default.nix b/pkgs/applications/terminal-emulators/hyper/default.nix
+index 1535b1a2568e..e5ea0a67f93a 100644
+--- a/pkgs/applications/terminal-emulators/hyper/default.nix
++++ b/pkgs/applications/terminal-emulators/hyper/default.nix
+@@ -11,11 +11,11 @@ let
+   ];
+ in
+ stdenv.mkDerivation rec {
+-  version = "2.1.2";
++  version = "3.0.2";
+   pname = "hyper";
+   src = fetchurl {
+     url = "https://github.com/zeit/hyper/releases/download/${version}/hyper_${version}_amd64.deb";
+-    sha256 = "1n4qlbk7q9zkhhg72mdks95g15xgyrc6ixf882ghvrqghd4zxplm";
++    sha256 = "0fv4wv5f8nc739bna83qxmgrvvbyq4w9ch764q2f12wjygrz336p";
    };
- 
-   goPackagePath = "github.com/exoscale/cli";
+   buildInputs = [ dpkg ];
+   unpackPhase = ''
