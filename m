@@ -1,31 +1,40 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] blender: fix on darwin
-Date: Thu, 26 Nov 2020 19:52:56 +0000
-Message-ID: <105066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] blender: use ffmpeg instead of ffmpeg_3
+Date: Thu, 26 Nov 2020 19:52:57 +0000
+Message-ID: <105066.patch.d9d8c8a7fc5c@nixpkgs.nixlore.dev>
+In-Reply-To: <105066@nixpkgs.nixlore.dev>
+References: <105066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105066/commits/d9d8c8a7fc5c46aff67d500297e3c5a53e055d73
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+build_files/cmake/Modules/FindFFmpeg.cmake currently searches for
+libavcodec/ac3_parser.h which is not present in ffmpeg_3 (at least on
+darwin).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105066
-base-commit: 4d15dd3a08d95d4bdacfb0aa7967b46bb000765a
+ pkgs/applications/misc/blender/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 718765e6efe9..882139794c94 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -1,4 +1,4 @@
+-{ config, stdenv, lib, fetchurl, boost, cmake, ffmpeg_3, gettext, glew
++{ config, stdenv, lib, fetchurl, boost, cmake, ffmpeg, gettext, glew
+ , ilmbase, libXi, libX11, libXext, libXrender
+ , libjpeg, libpng, libsamplerate, libsndfile
+ , libtiff, libGLU, libGL, openal, opencolorio, openexr, openimagedenoise, openimageio2, openjpeg, python3Packages
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ] ++ optional cudaSupport addOpenGLRunpath;
+   buildInputs =
+-    [ boost ffmpeg_3 gettext glew ilmbase
++    [ boost ffmpeg gettext glew ilmbase
+       freetype libjpeg libpng libsamplerate libsndfile libtiff
+       opencolorio openexr openimagedenoise openimageio2 openjpeg python zlib fftw jemalloc
+       alembic
