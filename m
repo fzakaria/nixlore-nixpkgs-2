@@ -1,35 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simplenote: 2.0.0 -> 2.1.0
-Date: Thu, 26 Nov 2020 20:23:49 +0000
-Message-ID: <105072.patch.a0da20e22d8f@nixpkgs.nixlore.dev>
-In-Reply-To: <105072@nixpkgs.nixlore.dev>
-References: <105072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pijul: 1.0.0-alpha.5 -> 1.0.0-alpha.8
+Date: Thu, 26 Nov 2020 20:25:14 +0000
+Message-ID: <105073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105072/commits/a0da20e22d8f0e4c14166037c24bd2fa6a809074
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105073
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/simplenote/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/simplenote/default.nix b/pkgs/applications/misc/simplenote/default.nix
-index 455c08fb295c..9aaeca14a209 100644
---- a/pkgs/applications/misc/simplenote/default.nix
-+++ b/pkgs/applications/misc/simplenote/default.nix
-@@ -17,10 +17,10 @@ let
- 
-   pname = "simplenote";
- 
--  version = "2.0.0";
-+  version = "2.1.0";
- 
-   sha256 = {
--    x86_64-linux = "18alzsl1y9pvd5rs6gfnzv0py8ha0im33ylg7h6dicil5vii4l05";
-+    x86_64-linux = "0lg48nq493anpnm20vw72y242nxa1g903bxzp4pngzxyi986jddz";
-   }.${system} or throwSystem;
- 
-   meta = with stdenv.lib; {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105073
+base-commit: ea84f9d409d0a2216b592591a14608d2148067dc
