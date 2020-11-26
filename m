@@ -1,30 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nlopt: 2.6.1 -> 2.7.0
-Date: Thu, 26 Nov 2020 14:28:57 +0000
-Message-ID: <105035.c734328660@nixpkgs.nixlore.dev>
-In-Reply-To: <105035@nixpkgs.nixlore.dev>
-References: <105035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zigpy-zigate: propagate build inputs
+Date: Thu, 26 Nov 2020 14:30:12 +0000
+Message-ID: <105039.r539362283@nixpkgs.nixlore.dev>
+In-Reply-To: <105039@nixpkgs.nixlore.dev>
+References: <105039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105035#issuecomment-734328660
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105039#pullrequestreview-539362283
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105035` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages failed to build:
-
-- pagmo2
-- python27Packages.rpy2
-- python37Packages.pygmo
-- python37Packages.rpy2
-- python38Packages.pygmo
-- python38Packages.rpy2
-
-  1 package built:
-
-- nlopt
-
-Build failures because r-hexbin fails to build on darwin.
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
