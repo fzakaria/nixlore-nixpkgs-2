@@ -1,44 +1,45 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/29] ocamlPackages.io-page: use Dune 2
-Date: Thu, 26 Nov 2020 05:34:14 +0000
-Message-ID: <104976.patch.2d446423ae56@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/29] ocamlPackages.macaddr-{cstruct,sexp}: use Dune 2
+Date: Thu, 26 Nov 2020 05:34:15 +0000
+Message-ID: <104976.patch.dc017b12e2ea@nixpkgs.nixlore.dev>
 In-Reply-To: <104976@nixpkgs.nixlore.dev>
 References: <104976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104976/commits/2d446423ae5673eb9f47b00dfb651bce6b459a59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104976/commits/dc017b12e2eaf1e6b470f97896c8763f3d54ad20
 X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/io-page/default.nix | 1 +
- pkgs/development/ocaml-modules/io-page/unix.nix    | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/ocaml-modules/macaddr/cstruct.nix | 2 ++
+ pkgs/development/ocaml-modules/macaddr/sexp.nix    | 2 ++
+ 2 files changed, 4 insertions(+)
 
-diff --git a/pkgs/development/ocaml-modules/io-page/default.nix b/pkgs/development/ocaml-modules/io-page/default.nix
-index 31ae0cfc19ed..46908369e571 100644
---- a/pkgs/development/ocaml-modules/io-page/default.nix
-+++ b/pkgs/development/ocaml-modules/io-page/default.nix
-@@ -4,6 +4,7 @@ buildDunePackage rec {
-   pname = "io-page";
-   version = "2.3.0";
+diff --git a/pkgs/development/ocaml-modules/macaddr/cstruct.nix b/pkgs/development/ocaml-modules/macaddr/cstruct.nix
+index 991a77a6ba21..143230408920 100644
+--- a/pkgs/development/ocaml-modules/macaddr/cstruct.nix
++++ b/pkgs/development/ocaml-modules/macaddr/cstruct.nix
+@@ -7,6 +7,8 @@ buildDunePackage {
+ 
+   inherit (macaddr) version src minimumOCamlVersion;
  
 +  useDune2 = true;
-   minimumOCamlVersion = "4.02.3";
++
+   propagatedBuildInputs = [ macaddr cstruct ];
  
-   src = fetchurl {
-diff --git a/pkgs/development/ocaml-modules/io-page/unix.nix b/pkgs/development/ocaml-modules/io-page/unix.nix
-index b3f7f878b276..843451b30866 100644
---- a/pkgs/development/ocaml-modules/io-page/unix.nix
-+++ b/pkgs/development/ocaml-modules/io-page/unix.nix
-@@ -3,7 +3,7 @@
- buildDunePackage {
-   pname = "io-page-unix";
+   doCheck = true;
+diff --git a/pkgs/development/ocaml-modules/macaddr/sexp.nix b/pkgs/development/ocaml-modules/macaddr/sexp.nix
+index 3d0305c4be38..35cc7c6b4401 100644
+--- a/pkgs/development/ocaml-modules/macaddr/sexp.nix
++++ b/pkgs/development/ocaml-modules/macaddr/sexp.nix
+@@ -7,6 +7,8 @@ buildDunePackage {
  
--  inherit (io-page) version src minimumOCamlVersion;
-+  inherit (io-page) version src useDune2 minimumOCamlVersion;
+   inherit (macaddr) version src minimumOCamlVersion;
  
-   propagatedBuildInputs = [ cstruct io-page ];
-   checkInputs = [ ounit ];
++  useDune2 = true;
++
+   propagatedBuildInputs = [ ppx_sexp_conv ];
+ 
+   checkInputs = [ macaddr-cstruct ounit ];
