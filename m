@@ -1,19 +1,15 @@
-From: "EuAndreh" <EuAndreh@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add md4c, pymd4c and mdpo packages
-Date: Thu, 26 Nov 2020 15:00:15 +0000
-Message-ID: <102668.c734345068@nixpkgs.nixlore.dev>
-In-Reply-To: <102668@nixpkgs.nixlore.dev>
-References: <102668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 1.2.3-1 -> 1.5.0
+Date: Thu, 26 Nov 2020 18:23:09 +0000
+Message-ID: <103037.c734434721@nixpkgs.nixlore.dev>
+In-Reply-To: <103037@nixpkgs.nixlore.dev>
+References: <103037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102668#issuecomment-734345068
-X-GitHub-Login: EuAndreh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103037#issuecomment-734434721
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sandro <notifications@github.com> writes:
-
-> Please add a comment why they are disabled and add a pythonImportsCheck.
-
-Both added and rebased with master.
+Thank you @afontaine @SuperSandro2000  and happy Thanksgiving!
