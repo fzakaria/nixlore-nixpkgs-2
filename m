@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] page: 2.3.4 -> 2.3.5
-Date: Thu, 26 Nov 2020 18:05:15 +0000
-Message-ID: <105045.merged.1606413915@nixpkgs.nixlore.dev>
-In-Reply-To: <105045@nixpkgs.nixlore.dev>
-References: <105045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.16.2152 -> 0.16.2236
+Date: Thu, 26 Nov 2020 18:06:56 +0000
+Message-ID: <104996.c734429945@nixpkgs.nixlore.dev>
+In-Reply-To: <104996@nixpkgs.nixlore.dev>
+References: <104996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104996#issuecomment-734429945
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b48335fd9a87f5aca019adff7670da5213fb2313.
+Result of `nixpkgs-review pr 104996` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- jackett
