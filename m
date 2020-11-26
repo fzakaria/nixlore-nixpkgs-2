@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable Microsoft python language server on Darwin
-Date: Thu, 26 Nov 2020 08:52:47 +0000
-Message-ID: <89139.c734163323@nixpkgs.nixlore.dev>
-In-Reply-To: <89139@nixpkgs.nixlore.dev>
-References: <89139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] merge-request-notifier: init at 1.7.0
+Date: Thu, 26 Nov 2020 19:54:39 +0000
+Message-ID: <89203.c734459358@nixpkgs.nixlore.dev>
+In-Reply-To: <89203@nixpkgs.nixlore.dev>
+References: <89203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89139#issuecomment-734163323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89203#issuecomment-734459358
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
