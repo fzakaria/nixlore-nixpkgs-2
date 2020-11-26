@@ -1,33 +1,45 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 67/71] darwin.ICU: avoid platform.darwinMinVersion references on non-darwin
-Date: Thu, 26 Nov 2020 11:43:53 +0000
-Message-ID: <105026.patch.e592d342daf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 68/71] darwin-packages: avoid exporting attributes that don't exist
+Date: Thu, 26 Nov 2020 11:43:54 +0000
+Message-ID: <105026.patch.48519562e3e2@nixpkgs.nixlore.dev>
 In-Reply-To: <105026@nixpkgs.nixlore.dev>
 References: <105026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026/commits/e592d342daf2d1d77abe392b10ef16be5e46ceea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026/commits/48519562e3e2107c4aa312939f7d4791f912c693
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package isn't expected to work outside of darwin, but must still
-evaluate cleanly.
 ---
- pkgs/os-specific/darwin/apple-source-releases/ICU/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/darwin-packages.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/ICU/default.nix b/pkgs/os-specific/darwin/apple-source-releases/ICU/default.nix
-index f2dd63cf2de5..cdebfe6d2f72 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/ICU/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/ICU/default.nix
-@@ -59,7 +59,7 @@ appleDerivation {
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index a43cdc80a9db..a7f29d672611 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -48,13 +48,18 @@ lib.makeScopeWithSplicing splicePackages newScope otherSplices (_: {}) (spliced:
+   # SDK.
+   useAppleSDKLibs = stdenv.hostPlatform.isAarch64;
  
-     "DATA_INSTALL_DIR=/share/icu/"
-     "DATA_LOOKUP_DIR=$(DSTROOT)$(DATA_INSTALL_DIR)"
+-  chooseLibs = {
+-    inherit (
++  selectAttrs = attrs: names:
++    lib.listToAttrs (lib.concatMap (n: if attrs ? "${n}" then [(lib.nameValuePair n attrs."${n}")] else []) names);
++
++  chooseLibs = (
++    # There are differences in which libraries are exported. Avoid evaluation
++    # errors when a package is not provided.
++    selectAttrs (
+       if useAppleSDKLibs
+         then apple_sdk
+         else appleSourcePackages
+-    ) Libsystem LibsystemCross libcharset libunwind objc4 configd IOKit;
 -
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ # darwin* platform properties are only defined on darwin
-     # hack to use our lower macos version
-     "MAC_OS_X_VERSION_MIN_REQUIRED=${formatVersionNumeric stdenv.hostPlatform.darwinMinVersion}"
-     "ICU_TARGET_VERSION=-m${stdenv.hostPlatform.darwinPlatform}-version-min=${stdenv.hostPlatform.darwinMinVersion}"
++    ) ["Libsystem" "LibsystemCross" "libcharset" "libunwind" "objc4" "configd" "IOKit"]
++  ) // {
+     inherit (
+       if useAppleSDKLibs
+         then apple_sdk.frameworks
