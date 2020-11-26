@@ -1,19 +1,31 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-review: 2.4.2 -> 2.5.0
-Date: Thu, 26 Nov 2020 11:03:10 +0000
-Message-ID: <105018.c734232057@nixpkgs.nixlore.dev>
-In-Reply-To: <105018@nixpkgs.nixlore.dev>
-References: <105018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: convert beam docs to commonmark (see #104962)
+Date: Thu, 26 Nov 2020 11:06:29 +0000
+Message-ID: <105007.rc530950460@nixpkgs.nixlore.dev>
+In-Reply-To: <105007.patch.2bb9e7c18a6b@nixpkgs.nixlore.dev>
+References: <105007@nixpkgs.nixlore.dev> <105007.patch.2bb9e7c18a6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105018#issuecomment-734232057
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105007#discussion_r530950460
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105018` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
+> @@ -0,0 +1,84 @@
+> [...]
+> +
+> +  ERL_INCLUDE_PATH="${erlang}/lib/erlang/usr/include";
+> +}
+> +```
+> +
+> +#### Building in a Shell (for Mix Projects) {building-in-a-shell}
+> +
+> +Using a `shell.nix` as described (see [Creating a Shell](#creating-a-shell)) should just work.
 
-  1 package built:
-
-- nix-review (nixpkgs-review)
+I guess until we have guidance on xrefs, we should just use the tags as before:
+```suggestion
+Using a `shell.nix` as described (see  <xref linkend="creating-a-shell"/>) should just work.
+```
+Once it is decided on a specific Markdown implementation, we can amend it.
