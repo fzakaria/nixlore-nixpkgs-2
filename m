@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlkit: 4.5.1 -> 4.5.2
-Date: Thu, 26 Nov 2020 13:42:13 +0000
-Message-ID: <105029.merged.1606398133@nixpkgs.nixlore.dev>
-In-Reply-To: <105029@nixpkgs.nixlore.dev>
-References: <105029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] firefox-beta-bin: 81.0b4 -> 84.0b4, firefox-devedition-bin: 80.0b8 -> 84.0b4
+Date: Thu, 26 Nov 2020 13:44:21 +0000
+Message-ID: <104905.c734306343@nixpkgs.nixlore.dev>
+In-Reply-To: <104905@nixpkgs.nixlore.dev>
+References: <104905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105029
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104905#issuecomment-734306343
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd49a29dbda05dcedb04f3e59bdd4ba566d597de.
+Tested OK
+
+Result of `nixpkgs-review pr 104905` [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- firefox-beta-bin-unwrapped
+- firefox-devedition-bin-unwrapped
