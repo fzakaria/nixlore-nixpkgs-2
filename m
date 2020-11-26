@@ -1,33 +1,31 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/71] flex: fix cross compilation
-Date: Thu, 26 Nov 2020 11:42:50 +0000
-Message-ID: <105026.patch.9ad03b1ed906@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/71] pbzx: fix cross compilation
+Date: Thu, 26 Nov 2020 11:42:51 +0000
+Message-ID: <105026.patch.2931a2e1d519@nixpkgs.nixlore.dev>
 In-Reply-To: <105026@nixpkgs.nixlore.dev>
 References: <105026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026/commits/9ad03b1ed9064e8e7a9a94ba00ce7c67473aba12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026/commits/2931a2e1d519a0ab433854589d3de86573bcd015
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/parsing/flex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/compression/pbzx/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/parsing/flex/default.nix b/pkgs/development/tools/parsing/flex/default.nix
-index 42b007300a95..0bc26db57504 100644
---- a/pkgs/development/tools/parsing/flex/default.nix
-+++ b/pkgs/development/tools/parsing/flex/default.nix
-@@ -34,8 +34,8 @@ stdenv.mkDerivation rec {
-   propagatedBuildInputs = [ m4 ];
- 
-   preConfigure = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--    "ac_cv_func_malloc_0_nonnull=yes"
--    "ac_cv_func_realloc_0_nonnull=yes"
-+    "export ac_cv_func_malloc_0_nonnull=yes"
-+    "export ac_cv_func_realloc_0_nonnull=yes"
-   ];
- 
-   postConfigure = lib.optionalString (stdenv.isDarwin || stdenv.isCygwin) ''
+diff --git a/pkgs/tools/compression/pbzx/default.nix b/pkgs/tools/compression/pbzx/default.nix
+index 8a57d483ab28..03b984bb6435 100644
+--- a/pkgs/tools/compression/pbzx/default.nix
++++ b/pkgs/tools/compression/pbzx/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+   };
+   buildInputs = [ xz xar ];
+   buildPhase = ''
+-    cc pbzx.c -llzma -lxar -o pbzx
++    ${stdenv.cc.targetPrefix}cc pbzx.c -llzma -lxar -o pbzx
+   '';
+   installPhase = ''
+     mkdir -p $out/bin
