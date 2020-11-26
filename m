@@ -1,15 +1,15 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: fix "cant find <mysql.h>" when building with "withMySQL = true"
-Date: Thu, 26 Nov 2020 13:37:43 +0000
-Message-ID: <105006.c734303189@nixpkgs.nixlore.dev>
-In-Reply-To: <105006@nixpkgs.nixlore.dev>
-References: <105006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlkit: 4.5.1 -> 4.5.2
+Date: Thu, 26 Nov 2020 13:42:13 +0000
+Message-ID: <105029.merged.1606398133@nixpkgs.nixlore.dev>
+In-Reply-To: <105029@nixpkgs.nixlore.dev>
+References: <105029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105006#issuecomment-734303189
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105029
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thanks @mweinelt ! I'll submit a backporting PR.
+Merged into master as bd49a29dbda05dcedb04f3e59bdd4ba566d597de.
