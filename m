@@ -1,43 +1,72 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] clamav: enable unit tests, add libjson-c, disable rar explicitly
-Date: Thu, 26 Nov 2020 20:28:32 +0000
-Message-ID: <105074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] clamav: enable unit tests, add libjson-c, disable rar explicitly
+Date: Thu, 26 Nov 2020 20:28:33 +0000
+Message-ID: <105074.patch.b7bdab77eb96@nixpkgs.nixlore.dev>
+In-Reply-To: <105074@nixpkgs.nixlore.dev>
+References: <105074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105074/commits/b7bdab77eb96fa0548ca23817bf4df44b7318e84
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 - Add libjson-c dependency for --gen-json functionality.
 - Disable rar functionality
   - Because it uses non-free software
   - Because it doesn't work properly without extra patches
   - This didn't work before either, but a warning was added about
-    failing to load the rar library (checked by enabling unit tests for the 0.102.x version).
+    failing to load the rar library
 - Enable unit tests and add check dependency for that
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-  - [x] Tested execution of clamscan
-  - [ ] Tested execution of other binaries
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @SuperSandro2000 which has just merged the automated update in #101391
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105074
-base-commit: 773c8c753d433ff367dc3618478831bfec5f1348
+ pkgs/tools/security/clamav/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/clamav/default.nix b/pkgs/tools/security/clamav/default.nix
+index 3c09951f24f8..d0c9003f1ba2 100644
+--- a/pkgs/tools/security/clamav/default.nix
++++ b/pkgs/tools/security/clamav/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, pkgconfig
+ , zlib, bzip2, libiconv, libxml2, openssl, ncurses, curl, libmilter, pcre2
+-, libmspack, systemd, Foundation
++, libmspack, systemd, Foundation, json_c, check
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -17,9 +17,10 @@ stdenv.mkDerivation rec {
+     substituteInPlace Makefile.in --replace ' etc ' ' '
+   '';
+ 
++  enableParallelBuilding = true;
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [
+-    zlib bzip2 libxml2 openssl ncurses curl libiconv libmilter pcre2 libmspack
++    zlib bzip2 libxml2 openssl ncurses curl libiconv libmilter pcre2 libmspack json_c check
+   ] ++ stdenv.lib.optional stdenv.isLinux systemd
+     ++ stdenv.lib.optional stdenv.isDarwin Foundation;
+ 
+@@ -31,8 +32,11 @@ stdenv.mkDerivation rec {
+     "--with-xml=${libxml2.dev}"
+     "--with-openssl=${openssl.dev}"
+     "--with-libcurl=${curl.dev}"
++    "--with-libjson=${json_c.dev}"
+     "--with-system-libmspack"
+     "--enable-milter"
++    "--disable-unrar" # disable unrar because it's non-free and requires some extra patching to work properly
++    "--enable-check"
+   ] ++ stdenv.lib.optional stdenv.isLinux
+     "--with-systemdsystemunitdir=$(out)/lib/systemd";
+ 
+@@ -41,6 +45,10 @@ stdenv.mkDerivation rec {
+     cp etc/*.sample $out/etc
+   '';
+ 
++  # Only required for the unit tests
++  hardeningDisable = [ "format" ];
++  doCheck = true;
++
+   meta = with stdenv.lib; {
+     homepage = "https://www.clamav.net";
+     description = "Antivirus engine designed for detecting Trojans, viruses, malware and other malicious threats";
