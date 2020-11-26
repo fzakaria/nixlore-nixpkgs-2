@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcomix3: init at 20201123
-Date: Thu, 26 Nov 2020 18:35:52 +0000
-Message-ID: <104908.c734438058@nixpkgs.nixlore.dev>
-In-Reply-To: <104908@nixpkgs.nixlore.dev>
-References: <104908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make logstash packages run pre/postInstall hooks
+Date: Thu, 26 Nov 2020 18:43:29 +0000
+Message-ID: <105048.merged.1606416209@nixpkgs.nixlore.dev>
+In-Reply-To: <105048@nixpkgs.nixlore.dev>
+References: <105048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104908#issuecomment-734438058
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105048
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can merge this once CI finishes. Thanks.
+Merged into master as 979e2c252ac5a8b57bc3608dde475a011b4d2d24.
