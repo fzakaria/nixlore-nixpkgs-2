@@ -1,36 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/29] hyper: 2.1.2 -> 3.0.2
-Date: Thu, 26 Nov 2020 05:34:25 +0000
-Message-ID: <104976.patch.7a066500f2b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/29] go-jsonnet: 0.16.0 -> 0.17.0
+Date: Thu, 26 Nov 2020 05:34:26 +0000
+Message-ID: <104976.patch.10cfd993b160@nixpkgs.nixlore.dev>
 In-Reply-To: <104976@nixpkgs.nixlore.dev>
 References: <104976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104976/commits/7a066500f2b20ae11de34b1d37743f943dcae91c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104976/commits/10cfd993b160330890d03cd1045c7226c57cd9a4
 X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/terminal-emulators/hyper/default.nix | 4 ++--
+ pkgs/development/compilers/go-jsonnet/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/terminal-emulators/hyper/default.nix b/pkgs/applications/terminal-emulators/hyper/default.nix
-index 1535b1a2568e..e5ea0a67f93a 100644
---- a/pkgs/applications/terminal-emulators/hyper/default.nix
-+++ b/pkgs/applications/terminal-emulators/hyper/default.nix
-@@ -11,11 +11,11 @@ let
-   ];
- in
- stdenv.mkDerivation rec {
--  version = "2.1.2";
-+  version = "3.0.2";
-   pname = "hyper";
-   src = fetchurl {
-     url = "https://github.com/zeit/hyper/releases/download/${version}/hyper_${version}_amd64.deb";
--    sha256 = "1n4qlbk7q9zkhhg72mdks95g15xgyrc6ixf882ghvrqghd4zxplm";
-+    sha256 = "0fv4wv5f8nc739bna83qxmgrvvbyq4w9ch764q2f12wjygrz336p";
+diff --git a/pkgs/development/compilers/go-jsonnet/default.nix b/pkgs/development/compilers/go-jsonnet/default.nix
+index 04af8e912517..1d8b912a978b 100644
+--- a/pkgs/development/compilers/go-jsonnet/default.nix
++++ b/pkgs/development/compilers/go-jsonnet/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "go-jsonnet";
+-  version = "0.16.0";
++  version = "0.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "go-jsonnet";
+     rev = "v${version}";
+-    sha256 = "17606gc75wnkm64am4hmlv7m3fy2hi8rnzadp6nrgpcd6rl26m83";
++    sha256 = "1rprs8l15nbrx4dw4pdg81c5l22zhj80pl4zwqgsm4113wyyvc98";
    };
-   buildInputs = [ dpkg ];
-   unpackPhase = ''
+ 
+   vendorSha256 = "0nsm4gsbbn8myz4yfi6m7qc3iizhdambsr18iks0clkdn3mi2jn1";
