@@ -1,33 +1,105 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] qtox: Fix compilation on darwin
-Date: Thu, 26 Nov 2020 19:24:03 +0000
-Message-ID: <105065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] qtox: Fix compilation on darwin, remove parallelBuilds, cleanups
+Date: Thu, 26 Nov 2020 19:24:04 +0000
+Message-ID: <105065.patch.b224b4db27f8@nixpkgs.nixlore.dev>
+In-Reply-To: <105065@nixpkgs.nixlore.dev>
+References: <105065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105065/commits/b224b4db27f88deb08216e8b59e004ad210a2515
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#105059
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105065
-base-commit: 2959bb702852f707e6eacc16c9c5bbc919cc58ea
+ .../instant-messengers/qtox/default.nix       | 38 ++++++++-----------
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 2 files changed, 19 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/qtox/default.nix b/pkgs/applications/networking/instant-messengers/qtox/default.nix
+index 952182def26d..2605d6dc0818 100644
+--- a/pkgs/applications/networking/instant-messengers/qtox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/qtox/default.nix
+@@ -1,24 +1,19 @@
+-{ stdenv, mkDerivation, lib, fetchFromGitHub, cmake, pkgconfig
+-, libtoxcore
+-, libpthreadstubs, libXdmcp, libXScrnSaver
++{ stdenv, mkDerivation, fetchFromGitHub, cmake, pkg-config, perl
++, libtoxcore, libpthreadstubs, libXdmcp, libXScrnSaver
+ , qtbase, qtsvg, qttools, qttranslations
+ , ffmpeg_3, filter-audio, libexif, libsodium, libopus
+ , libvpx, openal, pcre, qrencode, sqlcipher
+-, AVFoundation ? null }:
++, AVFoundation }:
+ 
+-let
+-  version = "1.17.3";
+-  rev = "v${version}";
+-
+-in mkDerivation {
++mkDerivation rec {
+   pname = "qtox";
+-  inherit version;
++  version = "1.17.3";
+ 
+   src = fetchFromGitHub {
+-    owner  = "qTox";
+-    repo   = "qTox";
++    owner = "qTox";
++    repo = "qTox";
++    rev = "v${version}";
+     sha256 = "19xgw9bqirxbgvj5cdh20qxh61pkwk838lq1l78n6py1qrs7z5wp";
+-    inherit rev;
+   };
+ 
+   buildInputs = [
+@@ -27,25 +22,24 @@ in mkDerivation {
+     qtbase qtsvg qttranslations
+     ffmpeg_3 filter-audio libexif libopus libsodium
+     libvpx openal pcre qrencode sqlcipher
+-  ] ++ lib.optionals stdenv.isDarwin [ AVFoundation] ;
+-
+-  nativeBuildInputs = [ cmake pkgconfig qttools ];
++  ] ++ stdenv.lib.optionals stdenv.isDarwin [ AVFoundation] ;
+ 
+-  enableParallelBuilding = true;
++  nativeBuildInputs = [ cmake pkg-config qttools ]
++    ++ stdenv.lib.optionals stdenv.isDarwin [ perl ];
+ 
+   cmakeFlags = [
+-    "-DGIT_DESCRIBE=${rev}"
++    "-DGIT_DESCRIBE=v${version}"
+     "-DENABLE_STATUSNOTIFIER=False"
+     "-DENABLE_GTK_SYSTRAY=False"
+     "-DENABLE_APPINDICATOR=False"
+     "-DTIMESTAMP=1"
+   ];
+ 
+-  meta = with lib; {
++  meta = with stdenv.lib; {
+     description = "Qt Tox client";
+-    homepage    = "https://tox.chat";
+-    license     = licenses.gpl3;
++    homepage = "https://tox.chat";
++    license = licenses.gpl3;
+     maintainers = with maintainers; [ akaWolf peterhoeg ];
+-    platforms   = platforms.all;
++    platforms = platforms.all;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8d4fab92a523..bc2451be96bb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23605,7 +23605,9 @@ in
+ 
+   qtemu = libsForQt5.callPackage ../applications/virtualization/qtemu { };
+ 
+-  qtox = libsForQt5.callPackage ../applications/networking/instant-messengers/qtox { };
++  qtox = libsForQt5.callPackage ../applications/networking/instant-messengers/qtox {
++    inherit (darwin.apple_sdk.frameworks) AVFoundation;
++  };
+ 
+   qtpass = libsForQt5.callPackage ../applications/misc/qtpass { };
+ 
