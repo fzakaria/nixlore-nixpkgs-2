@@ -1,27 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] FusionInventory: 2.3.21 -> 2.6
-Date: Thu, 26 Nov 2020 19:02:27 +0000
-Message-ID: <102034.rc531192228@nixpkgs.nixlore.dev>
-In-Reply-To: <102034.rc530673419@nixpkgs.nixlore.dev>
-References: <102034@nixpkgs.nixlore.dev> <102034.rc530673419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snow: init at 20130616
+Date: Thu, 26 Nov 2020 20:13:33 +0000
+Message-ID: <101831.c734464475@nixpkgs.nixlore.dev>
+In-Reply-To: <101831@nixpkgs.nixlore.dev>
+References: <101831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102034#discussion_r531192228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101831#issuecomment-734464475
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/fusion-inventory/default.nix b/pkgs/servers/monitoring/fusion-inventory/default.nix
-> @@ -4,29 +4,15 @@
-> [...]
-> -    sha256 = "034clffcn0agx85macjgml4lyhvvck7idn94pqd2c77pk6crvw2y";
-> +    sha256 = "12grxf56kha71p9rd4p6kfp247c91skv5l82ckjyis7lz3m2dsqc";
->    };
->  
-> -  patches = [
-> -    ./remove_software_test.patch
-> -    # support for os-release file
-> -    (fetchurl {
+Result of `nixpkgs-review pr 101831` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I mean the the fetchurl in line 1.
+  1 package built:
+
+- snow
