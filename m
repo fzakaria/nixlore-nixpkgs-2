@@ -1,45 +1,63 @@
-From: "Jonathan del Strother" <jdelStrother@gmail.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/71] imagemagick: support aarch64-darwin
-Date: Thu, 26 Nov 2020 11:43:49 +0000
-Message-ID: <105026.patch.c022642fec40@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/71] darwin.DarwinTools: remove reference to CFPriv.h
+Date: Thu, 26 Nov 2020 11:43:50 +0000
+Message-ID: <105026.patch.3706fe567ba0@nixpkgs.nixlore.dev>
 In-Reply-To: <105026@nixpkgs.nixlore.dev>
 References: <105026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026/commits/c022642fec40e38948a1efcd306852f2783c7b15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026/commits/3706fe567ba0eaf9af899e6949fb298d4d222c07
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes build on aarch64-darwin.
 ---
- pkgs/applications/graphics/ImageMagick/6.x.nix | 2 +-
- pkgs/applications/graphics/ImageMagick/7.0.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .../darwin/DarwinTools/default.nix            |  6 +++++-
+ .../darwin/DarwinTools/sw_vers-CFPriv.patch   | 19 +++++++++++++++++++
+ 2 files changed, 24 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/darwin/DarwinTools/sw_vers-CFPriv.patch
 
-diff --git a/pkgs/applications/graphics/ImageMagick/6.x.nix b/pkgs/applications/graphics/ImageMagick/6.x.nix
-index d6e97c5d682f..eb86e74adcf3 100644
---- a/pkgs/applications/graphics/ImageMagick/6.x.nix
-+++ b/pkgs/applications/graphics/ImageMagick/6.x.nix
-@@ -9,7 +9,7 @@ let
-     if stdenv.hostPlatform.system == "i686-linux" then "i686"
-     else if stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "x86_64-darwin" then "x86-64"
-     else if stdenv.hostPlatform.system == "armv7l-linux" then "armv7l"
--    else if stdenv.hostPlatform.system == "aarch64-linux" then "aarch64"
-+    else if stdenv.hostPlatform.system == "aarch64-linux"  || stdenv.hostPlatform.system == "aarch64-darwin" then "aarch64"
-     else if stdenv.hostPlatform.system == "powerpc64le-linux" then "ppc64le"
-     else throw "ImageMagick is not supported on this platform.";
- in
-diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index c4e1f3406f6d..ed1e580cb167 100644
---- a/pkgs/applications/graphics/ImageMagick/7.0.nix
-+++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
-@@ -11,7 +11,7 @@ let
-     if stdenv.hostPlatform.system == "i686-linux" then "i686"
-     else if stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "x86_64-darwin" then "x86-64"
-     else if stdenv.hostPlatform.system == "armv7l-linux" then "armv7l"
--    else if stdenv.hostPlatform.system == "aarch64-linux" then "aarch64"
-+    else if stdenv.hostPlatform.system == "aarch64-linux"  || stdenv.hostPlatform.system == "aarch64-darwin" then "aarch64"
-     else if stdenv.hostPlatform.system == "powerpc64le-linux" then "ppc64le"
-     else throw "ImageMagick is not supported on this platform.";
- in
+diff --git a/pkgs/os-specific/darwin/DarwinTools/default.nix b/pkgs/os-specific/darwin/DarwinTools/default.nix
+index 5badf2434d64..588769c7bfc6 100644
+--- a/pkgs/os-specific/darwin/DarwinTools/default.nix
++++ b/pkgs/os-specific/darwin/DarwinTools/default.nix
+@@ -8,7 +8,11 @@ stdenv.mkDerivation rec {
+     sha256 = "0hh4jl590jv3v830p77r3jcrnpndy7p2b8ajai3ldpnx2913jfhp";
+   };
+ 
+-  patchPhase = ''
++  patches = [
++    ./sw_vers-CFPriv.patch
++  ];
++
++  postPatch = ''
+     substituteInPlace Makefile \
+       --replace gcc cc
+   '';
+diff --git a/pkgs/os-specific/darwin/DarwinTools/sw_vers-CFPriv.patch b/pkgs/os-specific/darwin/DarwinTools/sw_vers-CFPriv.patch
+new file mode 100644
+index 000000000000..6faeaa75025e
+--- /dev/null
++++ b/pkgs/os-specific/darwin/DarwinTools/sw_vers-CFPriv.patch
+@@ -0,0 +1,19 @@
++--- a/sw_vers.c	2021-04-19 13:06:50.131346864 +0900
+++++ b/sw_vers.c	2021-04-19 13:07:32.481967474 +0900
++@@ -28,7 +28,15 @@
++  */
++ 
++ #include <CoreFoundation/CoreFoundation.h>
++-#include <CoreFoundation/CFPriv.h>
+++
+++// Avoid dependency on CoreFoundation/CFPriv, which no longer appears to be
+++// part of the upstream sdk.
+++
+++CFDictionaryRef _CFCopyServerVersionDictionary(void);
+++CFDictionaryRef _CFCopySystemVersionDictionary(void);
+++extern CFStringRef _kCFSystemVersionProductNameKey;
+++extern CFStringRef _kCFSystemVersionProductVersionKey;
+++extern CFStringRef _kCFSystemVersionBuildVersionKey;
++ 
++ void usage(char *progname) {
++ 	fprintf(stderr, "Usage: %s [-productName|-productVersion|-buildVersion]\n", progname);
