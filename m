@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] merge-request-notifier: init at 1.7.0
-Date: Thu, 26 Nov 2020 19:54:39 +0000
-Message-ID: <89203.c734459358@nixpkgs.nixlore.dev>
-In-Reply-To: <89203@nixpkgs.nixlore.dev>
-References: <89203@nixpkgs.nixlore.dev>
+Subject: Re: mesa-demos is packaged "twice"
+Date: Thu, 26 Nov 2020 19:54:43 +0000
+Message-ID: <89109.c734459379@nixpkgs.nixlore.dev>
+In-Reply-To: <89109@nixpkgs.nixlore.dev>
+References: <89109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89203#issuecomment-734459358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89109#issuecomment-734459379
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
