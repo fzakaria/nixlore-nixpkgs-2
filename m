@@ -1,15 +1,29 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pantalaimon, matrix-nio: update
-Date: Thu, 26 Nov 2020 07:03:29 +0000
-Message-ID: <102278.c734115360@nixpkgs.nixlore.dev>
-In-Reply-To: <102278@nixpkgs.nixlore.dev>
-References: <102278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] xmlsec: fix build in darwin sandbox, make tests (more) reproducible
+Date: Thu, 26 Nov 2020 07:47:45 +0000
+Message-ID: <102188.c734133331@nixpkgs.nixlore.dev>
+In-Reply-To: <102188@nixpkgs.nixlore.dev>
+References: <102188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102278#issuecomment-734115360
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102188#issuecomment-734133331
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I can tell mirage-im has never built on darwin https://hydra.nixos.org/job/nixpkgs/trunk/mirage-im.x86_64-darwin/all
+Result of `nixpkgs-review pr 102188` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- bareos
+- krunner-pass
+
+  6 packages built:
+
+- matrix-synapse
+- oathToolkit
+- passExtensions.pass-otp
+- python37Packages.pysaml2
+- python38Packages.pysaml2
+- xmlsec
