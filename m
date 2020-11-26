@@ -1,27 +1,26 @@
-From: "wayofthepie" <wayofthepie@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: convert beam docs to commonmark (see #104962)
-Date: Thu, 26 Nov 2020 11:08:59 +0000
-Message-ID: <105007.rc530951908@nixpkgs.nixlore.dev>
-In-Reply-To: <105007.rc530950460@nixpkgs.nixlore.dev>
-References: <105007@nixpkgs.nixlore.dev> <105007.rc530950460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Migrated QT doc section to commonmark
+Date: Thu, 26 Nov 2020 11:10:25 +0000
+Message-ID: <105004.rc530952769@nixpkgs.nixlore.dev>
+In-Reply-To: <105004.rc530919148@nixpkgs.nixlore.dev>
+References: <105004@nixpkgs.nixlore.dev> <105004.rc530919148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105007#discussion_r530951908
-X-GitHub-Login: wayofthepie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105004#discussion_r530952769
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
-> @@ -0,0 +1,84 @@
-> [...]
+> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+> @@ -0,0 +1,113 @@
 > +
-> +  ERL_INCLUDE_PATH="${erlang}/lib/erlang/usr/include";
-> +}
-> +```
+> +Qt
+> +=
+> +This section describes the differences between Nix expressions for Qt libraries and applications and Nix expressions for other C++ software. Some knowledge of the latter is assumed.
 > +
-> +#### Building in a Shell (for Mix Projects) {building-in-a-shell}
+> +There are primarily two problems which the Qt infrastructure is designed to address: ensuring consistent versioning of all dependencies and finding dependencies at runtime.
 > +
-> +Using a `shell.nix` as described (see [Creating a Shell](#creating-a-shell)) should just work.
+> +**Nix expression for a Qt package (default.nix)**
 
-Ah ok, will update thanks!
+It is a [pandoc’s markdown extension](https://pandoc.org/MANUAL.html#pandocs-markdown) but I think it makes sense to preserve as much of semantics as possible until actual markdown implementation is selected.
