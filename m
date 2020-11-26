@@ -1,17 +1,30 @@
-From: "EuAndreh" <EuAndreh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sphinx-intl: init at 2.0.1
-Date: Wed, 25 Nov 2020 10:34:43 +0000
-Message-ID: <99544.c733621620@nixpkgs.nixlore.dev>
-In-Reply-To: <99544@nixpkgs.nixlore.dev>
-References: <99544@nixpkgs.nixlore.dev>
+Date: Thu, 26 Nov 2020 01:27:04 +0000
+Message-ID: <99544.rc530722171@nixpkgs.nixlore.dev>
+In-Reply-To: <99544.rc530044208@nixpkgs.nixlore.dev>
+References: <99544@nixpkgs.nixlore.dev> <99544.rc530044208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99544#issuecomment-733621620
-X-GitHub-Login: EuAndreh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99544#discussion_r530722171
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've disabled for older Python versions and rebased with master.
+> diff --git a/pkgs/development/python-modules/sphinx-intl/default.nix b/pkgs/development/python-modules/sphinx-intl/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  version = "2.0.1";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1d1q0sanjp4nkfvhsxi75zf3xjyyi8nzxvl3v7l0jy9ld70nwnmj";
+> +  };
+> +
+> +  propagatedBuildInputs = [ Babel click sphinx ];
 
-`nixpkgs-review pr 99544` runs successfully for me now.
+```
+# package does not contain any tests
+doChecks = false;
+```
