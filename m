@@ -1,23 +1,27 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/71] Native support for Apple Silicon
-Date: Thu, 26 Nov 2020 11:47:47 +0000
-Message-ID: <105026.rc530973746@nixpkgs.nixlore.dev>
-In-Reply-To: <105026@nixpkgs.nixlore.dev>
-References: <105026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: convert beam docs to commonmark (see #104962)
+Date: Thu, 26 Nov 2020 11:48:01 +0000
+Message-ID: <105007.rc530973857@nixpkgs.nixlore.dev>
+In-Reply-To: <105007.rc530963933@nixpkgs.nixlore.dev>
+References: <105007@nixpkgs.nixlore.dev> <105007.rc530963933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#discussion_r530973746
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105007#discussion_r530973857
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/10/clang/default.nix b/pkgs/development/compilers/llvm/10/clang/default.nix
-> @@ -18,7 +19,7 @@ let
->        mv clang-tools-extra-* $sourceRoot/tools/extra
->      '';
->  
-> -    nativeBuildInputs = [ cmake python3 lld ]
-> +    nativeBuildInputs = [ cmake python3 buildPackages.llvmPackages_10.lld ]
+> diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
+> @@ -0,0 +1,84 @@
+> [...]
+> +
+> +  ERL_INCLUDE_PATH="${erlang}/lib/erlang/usr/include";
+> +}
+> +```
+> +
+> +#### Building in a Shell (for Mix Projects) {building-in-a-shell}
+> +
+> +Using a `shell.nix` as described (see <xref linkend="creating-a-shell"/>) should just work.
 
-I pulled the cross compilation changes for clang out as https://github.com/NixOS/nixpkgs/pull/100574. This PR is now the motivation for that one.
+Sure, we are just converting Markdown back to DocBook at the moment and Markdown preserves tags.
