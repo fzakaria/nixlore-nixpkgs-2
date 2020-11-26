@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] archivy: init at 0.8.5
-Date: Thu, 26 Nov 2020 16:01:29 +0000
-Message-ID: <103815.c734377846@nixpkgs.nixlore.dev>
-In-Reply-To: <103815@nixpkgs.nixlore.dev>
-References: <103815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fix some dead meta.homepage entries
+Date: Thu, 26 Nov 2020 16:35:39 +0000
+Message-ID: <103682.merged.1606408539@nixpkgs.nixlore.dev>
+In-Reply-To: <103682@nixpkgs.nixlore.dev>
+References: <103682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103815#issuecomment-734377846
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103682
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like pypandoc tests failing would be fixed by #104625
+Merged into master as b431a2bf0c8c1dc01a81c0e33375d4d32af3c5c4.
