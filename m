@@ -1,37 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "brhoades" <brhoades@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-cli: 0.6.11 -> 0.6.12
-Date: Thu, 26 Nov 2020 20:17:59 +0000
-Message-ID: <105070.patch.8c08d2cc137a@nixpkgs.nixlore.dev>
-In-Reply-To: <105070@nixpkgs.nixlore.dev>
-References: <105070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ytt: init at 0.30.0
+Date: Thu, 26 Nov 2020 20:21:22 +0000
+Message-ID: <105071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105070/commits/8c08d2cc137ae69729b0c3392dfcf14136500e90
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105071
+X-GitHub-Login: brhoades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/signal-cli/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/vmware-tanzu/carvel-ytt
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-cli/default.nix b/pkgs/applications/networking/instant-messengers/signal-cli/default.nix
-index 995c050d90ca..93ab78c439a6 100644
---- a/pkgs/applications/networking/instant-messengers/signal-cli/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-cli/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "signal-cli";
--  version = "0.6.11";
-+  version = "0.6.12";
- 
-   # Building from source would be preferred, but is much more involved.
-   src = fetchurl {
-     url = "https://github.com/AsamK/signal-cli/releases/download/v${version}/signal-cli-${version}.tar.gz";
--    sha256 = "0gkaxhx87yn8gmkqjdn78m1axfnfkw07sw9qsn7821966fd5l5ax";
-+    sha256 = "0i1y2p5qi2bwhkm8sv0wkb0lfi2vm26qalnpg6kn0ikcxkqkq5bc";
-   };
- 
-   buildInputs = lib.optionals stdenv.isLinux [ libmatthew_java dbus dbus_java ];
+###### Motivation for this change
+ytt is not already available in nixpkgs. Tests ran by checkPhase fail due to YAML marshaling issues but failures are unrelated to the result binary.
+
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- N/A  Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105071
+base-commit: 571b17de5ea4561a7662fb8c36ea76148bd7ce47
