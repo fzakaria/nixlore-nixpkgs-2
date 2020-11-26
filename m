@@ -1,50 +1,43 @@
 From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/71] apple-source-releases: make it compile on aarch64
-Date: Thu, 26 Nov 2020 11:43:32 +0000
-Message-ID: <105026.patch.da3ae0231aa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/71] python3Packages.cryptography: ignore test_openssl_memleak.py on aarch64-darwin
+Date: Thu, 26 Nov 2020 11:43:33 +0000
+Message-ID: <105026.patch.6815776cb0b6@nixpkgs.nixlore.dev>
 In-Reply-To: <105026@nixpkgs.nixlore.dev>
 References: <105026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026/commits/da3ae0231aa2433f6f3711e57020456dc27e26e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026/commits/6815776cb0b623c3ded838abc00b923838bba55c
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The test fails due to dependency on W+X memory, which is forbidden as of 11.2.
 ---
- .../darwin/apple-source-releases/system_cmds/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../python-modules/cryptography/default.nix          | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/system_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/system_cmds/default.nix
-index 34d093b7cc00..d42d142ef6ee 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/system_cmds/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/system_cmds/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, appleDerivation, lib
--, Librpcsvc, apple_sdk, pam, CF, openbsm }:
-+, libutil, Librpcsvc, apple_sdk, pam, CF, openbsm }:
+diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+index 1bf3602a7b10..fd6cbfc512e7 100644
+--- a/pkgs/development/python-modules/cryptography/default.nix
++++ b/pkgs/development/python-modules/cryptography/default.nix
+@@ -66,8 +66,18 @@ buildPythonPackage rec {
+     pytz
+   ];
  
- appleDerivation {
-   # xcbuild fails with:
-@@ -7,7 +7,7 @@ appleDerivation {
-   # see issue facebook/xcbuild#188
-   # buildInputs = [ xcbuild ];
- 
--  buildInputs = [ Librpcsvc apple_sdk.frameworks.OpenDirectory pam CF
-+  buildInputs = [ libutil Librpcsvc apple_sdk.frameworks.OpenDirectory pam CF
-                   apple_sdk.frameworks.IOKit openbsm ];
-   # NIX_CFLAGS_COMPILE = lib.optionalString hostPlatform.isi686 "-D__i386__"
-   #                    + lib.optionalString hostPlatform.isx86_64 "-D__x86_64__"
-@@ -35,6 +35,11 @@ appleDerivation {
-       --replace bsm/audit_session.h bsm/audit.h
-     substituteInPlace login.tproj/login_audit.c \
-       --replace bsm/audit_session.h bsm/audit.h
-+  '' + lib.optionalString stdenv.isAarch64 ''
-+    substituteInPlace sysctl.tproj/sysctl.c \
-+      --replace "GPROF_STATE" "0"
-+    substituteInPlace login.tproj/login.c \
-+      --replace "defined(__arm__)" "defined(__arm__) || defined(__arm64__)"
++  pytestFlags = lib.concatStringsSep " " ([
++    "--disable-pytest-warnings"
++  ] ++
++    lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
++      # aarch64-darwin forbids W+X memory, but this tests depends on it:
++      # * https://cffi.readthedocs.io/en/latest/using.html#callbacks
++      "--ignore=tests/hazmat/backends/test_openssl_memleak.py"
++    ]
++  );
++
+   checkPhase = ''
+-    py.test --disable-pytest-warnings tests
++    py.test ${pytestFlags} tests
    '';
  
-   buildPhase = ''
+   # IOKit's dependencies are inconsistent between OSX versions, so this is the best we
