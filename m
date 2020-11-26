@@ -1,31 +1,40 @@
-From: "kamushadenes" <kamushadenes@users.noreply.github.com>
+From: "Kamus Hadenes" <kamus@hadenes.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Rambox Pro 1.3.2 > 1.4.1
-Date: Thu, 26 Nov 2020 08:12:40 +0000
-Message-ID: <104997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Rambox Pro 1.3.2 > 1.4.1
+Date: Thu, 26 Nov 2020 08:12:41 +0000
+Message-ID: <104997.patch.7335ebfb703e@nixpkgs.nixlore.dev>
+In-Reply-To: <104997@nixpkgs.nixlore.dev>
+References: <104997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104997/commits/7335ebfb703e8b9bce6bbe029bdfa5e86f316c3b
 X-GitHub-Login: kamushadenes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/104997
-base-commit: ab867cfbaec501479bd3754bb5717436cd53efa9
+ .../applications/networking/instant-messengers/rambox/pro.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/rambox/pro.nix b/pkgs/applications/networking/instant-messengers/rambox/pro.nix
+index d39091d4618e..56f3da185d0d 100644
+--- a/pkgs/applications/networking/instant-messengers/rambox/pro.nix
++++ b/pkgs/applications/networking/instant-messengers/rambox/pro.nix
+@@ -5,7 +5,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "rambox-pro";
+-  version = "1.3.2";
++  version = "1.4.1";
+ 
+   dontBuild = true;
+   dontStrip = true;
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/ramboxapp/download/releases/download/v${version}/RamboxPro-${version}-linux-x64.tar.gz";
+-    sha256 = "010v5i8lxfz77cb5cn9va5cbnfa28nzdymk5k2fcpi65jldw1pxx";
++    sha256 = "1bd4fba3ac8c20fa557ebfb110f6503d36e6c3dba0401d1073529dcae2c2ec1e";
+   };
+ 
+   installPhase = ''
