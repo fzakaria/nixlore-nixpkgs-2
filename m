@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa-demos is packaged "twice"
-Date: Thu, 26 Nov 2020 19:54:43 +0000
-Message-ID: <89109.c734459379@nixpkgs.nixlore.dev>
-In-Reply-To: <89109@nixpkgs.nixlore.dev>
-References: <89109@nixpkgs.nixlore.dev>
+Subject: Re: clang python bindings
+Date: Fri, 27 Nov 2020 00:53:22 +0000
+Message-ID: <89214.c734520312@nixpkgs.nixlore.dev>
+In-Reply-To: <89214@nixpkgs.nixlore.dev>
+References: <89214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89109#issuecomment-734459379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89214#issuecomment-734520312
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
