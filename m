@@ -1,30 +1,32 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "reedrw" <reedrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
-Date: Fri, 27 Nov 2020 23:15:37 +0000
-Message-ID: <105153.rc531805354@nixpkgs.nixlore.dev>
-In-Reply-To: <105153.patch.318f9290475f@nixpkgs.nixlore.dev>
-References: <105153@nixpkgs.nixlore.dev> <105153.patch.318f9290475f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] papermc: 1.16.2r141 -> 1.16.4r296
+Date: Fri, 27 Nov 2020 23:18:15 +0000
+Message-ID: <105184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#discussion_r531805354
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105184
+X-GitHub-Login: reedrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/merge-staging.yml b/.github/workflows/merge-staging.yml
-> @@ -0,0 +1,30 @@
-> [...]
-> +    - cron:  '* */6 * * *'
-> +
-> +jobs:
-> +  sync-branch:
-> +    if: github.repository == 'NixOS/nixpkgs'
-> +    runs-on: ubuntu-latest
-> +    steps:
-> +      - uses: actions/checkout@master
+Just a simple version bump
+###### Motivation for this change
 
-```suggestion
-      - uses: actions/checkout@v2
-```
-Upstream seems to recommend pinning this in their examples. https://github.com/actions/checkout
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105184
+base-commit: fcf65032d2626c463d61144232d8f1583b59b76f
