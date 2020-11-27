@@ -1,24 +1,26 @@
-From: "ranfdev" <ranfdev@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onlykey-cli: init 1.2.2
-Date: Fri, 27 Nov 2020 17:05:35 +0000
-Message-ID: <102674.rc531702210@nixpkgs.nixlore.dev>
-In-Reply-To: <102674.rc517035708@nixpkgs.nixlore.dev>
-References: <102674@nixpkgs.nixlore.dev> <102674.rc517035708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdr-plus: init at 2020-10-29
+Date: Fri, 27 Nov 2020 17:56:44 +0000
+Message-ID: <102922.rc531718240@nixpkgs.nixlore.dev>
+In-Reply-To: <102922.rc531478735@nixpkgs.nixlore.dev>
+References: <102922@nixpkgs.nixlore.dev> <102922.rc531478735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102674#discussion_r531702210
-X-GitHub-Login: ranfdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102922#discussion_r531718240
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -7107,6 +7107,10 @@
->      githubId = 14829269;
->      name = "Ram Kromberg";
->    };
-> +  ranfdev = {
-> +    email = "ranfdev@gmail.com";
-> +    name = "Lorenzo Miglietta";
+> diff --git a/pkgs/applications/graphics/hdr-plus/default.nix b/pkgs/applications/graphics/hdr-plus/default.nix
+> @@ -0,0 +1,38 @@
+> +{ stdenv, fetchFromGitHub
+> +, cmake, halide
+> +, libpng, libjpeg, libtiff, libraw
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "hdr-plus-unstable";
+> +  version = "2020-10-29";
 
-I've renamed the commit as requested
+See the comment earlier that [told me to do it this way](https://github.com/NixOS/nixpkgs/pull/102922#discussion_r525618850)?
