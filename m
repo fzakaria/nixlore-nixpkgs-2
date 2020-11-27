@@ -1,65 +1,40 @@
-From: "Scott Dier" <scott@dier.name>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] igmpproxy: init at version 0.2.1
-Date: Fri, 27 Nov 2020 00:19:48 +0000
-Message-ID: <105100.patch.cf035545f950@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] bctoolbox: 4.4.0 -> 4.4.6
+Date: Fri, 27 Nov 2020 00:19:49 +0000
+Message-ID: <105100.patch.7de8390f07ec@nixpkgs.nixlore.dev>
 In-Reply-To: <105100@nixpkgs.nixlore.dev>
 References: <105100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105100/commits/cf035545f950448f2aebc485c0aed15be59a52b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105100/commits/7de8390f07ec00a9f504d5d226f595b4e733630d
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/igmpproxy/default.nix | 26 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/tools/networking/igmpproxy/default.nix
+ pkgs/development/libraries/bctoolbox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/igmpproxy/default.nix b/pkgs/tools/networking/igmpproxy/default.nix
-new file mode 100644
-index 000000000000..83b35c098669
---- /dev/null
-+++ b/pkgs/tools/networking/igmpproxy/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "igmpproxy";
-+  version = "0.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "pali";
-+    repo = "igmpproxy";
-+    rev = version;
-+    sha256 = "13zn4q24drbhpqmcmqh1jg7ind5iqn11wj3xvczlc8w35vyqssyf";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A daemon that routes multicast using IGMP forwarding";
-+    homepage = "https://github.com/pali/igmpproxy/";
-+    changelog = "https://github.com/pali/igmpproxy/releases/tag/${version}";
-+    license = licenses.gpl2Plus;
-+    maintainers = [ maintainers.sdier ];
-+    # The maintainer is using this on linux, but if you test it on other platforms
-+    # please add them here!
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 049bf413f434..b4ac51ac422d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4743,6 +4743,8 @@ in
-       irods
-       irods-icommands;
+diff --git a/pkgs/development/libraries/bctoolbox/default.nix b/pkgs/development/libraries/bctoolbox/default.nix
+index d99ee57ef9e0..e9b561e16860 100644
+--- a/pkgs/development/libraries/bctoolbox/default.nix
++++ b/pkgs/development/libraries/bctoolbox/default.nix
+@@ -7,7 +7,7 @@
  
-+  igmpproxy = callPackage ../tools/networking/igmpproxy { };
-+
-   ihaskell = callPackage ../development/tools/haskell/ihaskell/wrapper.nix {
-     inherit (haskellPackages) ghcWithPackages;
+ stdenv.mkDerivation rec {
+   pname = "bctoolbox";
+-  version = "4.4.0";
++  version = "4.4.6";
  
+   nativeBuildInputs = [ cmake bcunit ];
+   buildInputs = [ mbedtls ];
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+     group = "BC";
+     repo = pname;
+     rev = version;
+-    sha256 = "1r3ymwk10ry6mz4zd08q7l5msq7h15931l7f0clw2siqs8r81x7c";
++    sha256 = "1vlvnpkks5mm6ppdmp88mdn39f3ynig6qas83nkjn7x47z2zr6x0";
+   };
+ 
+   # Do not build static libraries
