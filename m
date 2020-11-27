@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctrlr: init at 6.0.36
-Date: Fri, 27 Nov 2020 05:48:10 +0000
-Message-ID: <105047.rc531394300@nixpkgs.nixlore.dev>
-In-Reply-To: <105047.rc531171131@nixpkgs.nixlore.dev>
-References: <105047@nixpkgs.nixlore.dev> <105047.rc531171131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.glab: init at 1.11.1
+Date: Fri, 27 Nov 2020 06:09:38 +0000
+Message-ID: <105044.rc531399514@nixpkgs.nixlore.dev>
+In-Reply-To: <105044.rc531323627@nixpkgs.nixlore.dev>
+References: <105044@nixpkgs.nixlore.dev> <105044.rc531323627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105047#discussion_r531394300
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105044#discussion_r531399514
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ctrlr/default.nix b/pkgs/applications/audio/ctrlr/default.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/applications/version-management/git-and-tools/glab/default.nix b/pkgs/applications/version-management/git-and-tools/glab/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +    fetchSubmodules = true;
-> +  };
+> +  subPackages = [ "cmd/glab" ];
 > +
-> +  enableParallelBuilding = true;
-> +
-> +  nativeBuildInputs = [ pkgconfig ];
-> +  buildInputs = [
-> +    alsaLib curl freetype libX11 libXext libXinerama gtk3 webkitgtk
+> +  meta = with lib; {
+> +    description = "An open-source GitLab command line tool";
+> +    license = licenses.mit;
+> +    homepage = "https://glab.readthedocs.io/";
+> +    maintainers = with maintainers; [ freezeboy ];
+> +    platforms = with platforms; unix;
 
-@SuperSandro2000 It links with libcurl
+Oh didn't notice that default value, should I inherit it or is the buildGo* injecting automatically ?
