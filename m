@@ -1,40 +1,23 @@
-From: "Michal Sojka" <michal.sojka@cvut.cz>
+From: "victorb" <victorb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autorandr: Install manpage
-Date: Fri, 27 Nov 2020 13:34:44 +0000
-Message-ID: <105142.patch.7837ec629644@nixpkgs.nixlore.dev>
-In-Reply-To: <105142@nixpkgs.nixlore.dev>
-References: <105142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Change initialHashedPassword to initialPassword
+Date: Fri, 27 Nov 2020 13:36:26 +0000
+Message-ID: <105143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105142/commits/7837ec629644270a5c1f838ff4e091ddb167f2c8
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105143
+X-GitHub-Login: victorb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/autorandr/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/autorandr/default.nix b/pkgs/tools/misc/autorandr/default.nix
-index 5a2387358d55..376b66181669 100644
---- a/pkgs/tools/misc/autorandr/default.nix
-+++ b/pkgs/tools/misc/autorandr/default.nix
-@@ -21,6 +21,8 @@ in
-         --replace '["xrandr"]' '["${xrandr}/bin/xrandr"]'
-     '';
- 
-+    outputs = [ "out" "man" ];
-+
-     installPhase = ''
-       runHook preInstall
-       make install TARGETS='autorandr' PREFIX=$out
-@@ -29,6 +31,8 @@ in
- 
-       make install TARGETS='autostart_config' PREFIX=$out DESTDIR=$out
- 
-+      make install TARGETS='manpage' PREFIX=$man
-+
-       ${if systemd != null then ''
-         make install TARGETS='systemd udev' PREFIX=$out DESTDIR=$out \
-           SYSTEMD_UNIT_DIR=/lib/systemd/system \
+Fixing incorrect documentation. As the value is clear text, not hashed, it should use initialPassword instead, otherwise login won't work with the provided password.
+
+###### Things done
+
+- [X] Tested locally on nixos via `nixos-rebuild build-vm` on release 20.09
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105143
+base-commit: 43ca7fb8ec1b92cd5cb20d7532f9d6b289d7e7e0
