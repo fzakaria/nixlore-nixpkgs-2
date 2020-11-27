@@ -1,15 +1,22 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
-Date: Fri, 27 Nov 2020 14:55:55 +0000
-Message-ID: <105153.c734873095@nixpkgs.nixlore.dev>
-In-Reply-To: <105153@nixpkgs.nixlore.dev>
-References: <105153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autorandr: Install manpage
+Date: Fri, 27 Nov 2020 14:57:34 +0000
+Message-ID: <105142.rc531647369@nixpkgs.nixlore.dev>
+In-Reply-To: <105142.rc531615207@nixpkgs.nixlore.dev>
+References: <105142@nixpkgs.nixlore.dev> <105142.rc531615207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-734873095
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105142#discussion_r531647369
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You probably want to restrict this to run on the main NixOS/nixpkgs repo (e.g. `if: github.repository == ‘NixOS/nixpkgs’`)
+> diff --git a/pkgs/tools/misc/autorandr/default.nix b/pkgs/tools/misc/autorandr/default.nix
+> @@ -29,6 +29,8 @@ in
+>  
+>        make install TARGETS='autostart_config' PREFIX=$out DESTDIR=$out
+>  
+> +      make install TARGETS='manpage' PREFIX=$out
+
+It's not necessary, because the upstream Makefile places it already to the correct location. If, for example, upstream adds another man page later, this `make install` will install it automatically. If we used `installManPage`, we would have to modify the derivation to install the new page.
