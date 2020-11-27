@@ -1,29 +1,27 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: Add 'how to request merging rights'
-Date: Fri, 27 Nov 2020 03:25:40 +0000
-Message-ID: <101806.rc531364388@nixpkgs.nixlore.dev>
-In-Reply-To: <101806.patch.5c931c7299df@nixpkgs.nixlore.dev>
-References: <101806@nixpkgs.nixlore.dev> <101806.patch.5c931c7299df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] FusionInventory: 2.3.21 -> 2.6
+Date: Fri, 27 Nov 2020 08:22:55 +0000
+Message-ID: <102034.rc531445538@nixpkgs.nixlore.dev>
+In-Reply-To: <102034.rc530673419@nixpkgs.nixlore.dev>
+References: <102034@nixpkgs.nixlore.dev> <102034.rc530673419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101806#discussion_r531364388
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102034#discussion_r531445538
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/reviewing-contributions.xml b/doc/contributing/reviewing-contributions.xml
-> @@ -515,19 +515,19 @@
+> diff --git a/pkgs/servers/monitoring/fusion-inventory/default.nix b/pkgs/servers/monitoring/fusion-inventory/default.nix
+> @@ -4,29 +4,15 @@
 > [...]
->  <!--
-> -The following paragraph about how to deal with unactive contributors is just a
-> +The following paragraphs about how to deal with unactive contributors is just a
->  proposition and should be modified to what the community agrees to be the right
->  policy.
-> 
->  <para>Please note that contributors with commit rights unactive for more than
->    three months will have their commit rights revoked.</para>
+> -    sha256 = "034clffcn0agx85macjgml4lyhvvck7idn94pqd2c77pk6crvw2y";
+> +    sha256 = "12grxf56kha71p9rd4p6kfp247c91skv5l82ckjyis7lz3m2dsqc";
+>    };
+>  
+> -  patches = [
+> -    ./remove_software_test.patch
+> -    # support for os-release file
+> -    (fetchurl {
 
-While you're here, it might be worth mentioning https://github.com/NixOS/rfcs/blob/master/rfcs/0055-retired-committers.md - so the policy would be something along the lines of "Please note that per <link xlink:href="https://github.com/NixOS/rfcs/blob/master/rfcs/0055-retired-committers.md">RFC #55</link>, contributors with commit rights to nixpkgs who are inactive for more than a year will become retired contributors."
-
-...but that's also possibly worth a separate CL.
+Done.
