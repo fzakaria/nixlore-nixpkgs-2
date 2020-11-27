@@ -1,10 +1,12 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] GH Action: merge staging(-next) periodically
-Date: Fri, 27 Nov 2020 14:49:16 +0000
-Message-ID: <105153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] GH Action: merge staging(-next) periodically
+Date: Fri, 27 Nov 2020 14:49:17 +0000
+Message-ID: <105153.patch.24884e5aac7c@nixpkgs.nixlore.dev>
+In-Reply-To: <105153@nixpkgs.nixlore.dev>
+References: <105153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153/commits/24884e5aac7c095ec2c8a895f8825a3f675088ec
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,25 +22,57 @@ When considered sufficiently stable, `staging-next` is merged into
 As changes arrive on these branches, it is important that they're all
 updated regularly with eachothers changes. This commit automates that
 part.
-
-https://github.com/NixOS/nixpkgs/issues/104594
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105153
-base-commit: da817c1a98cf4cc3654dbeff88254e7bc5219f2d
+ .github/CODEOWNERS                  |  1 +
+ .github/workflows/merge-staging.yml | 30 +++++++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 .github/workflows/merge-staging.yml
+
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 20668760d2d4..9835b7654612 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -12,6 +12,7 @@
+ 
+ # GitHub actions
+ /.github/workflows @Mic92 @zowoq
++/.github/workflows/merge-staging @FRidh
+ 
+ # EditorConfig
+ /.editorconfig @Mic92 @zowoq
+diff --git a/.github/workflows/merge-staging.yml b/.github/workflows/merge-staging.yml
+new file mode 100644
+index 000000000000..a3dd1911370f
+--- /dev/null
++++ b/.github/workflows/merge-staging.yml
+@@ -0,0 +1,30 @@
++name: "merge staging(-next)"
++
++on:
++  schedule:
++    # * is a special character in YAML so you have to quote this string
++    # Merge every 6 hours
++    - cron:  '* */6 * * *'
++
++jobs:
++  sync-branch:
++    if: github.repository == 'NixOS/nixpkgs'
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v2
++
++      - name: Merge master into staging-next
++        uses: devmasx/merge-branch@v1.3.1
++        with:
++          type: now
++          from_branch: master
++          target_branch: staging-next
++          github_token: ${{ secrets.GITHUB_TOKEN }}
++
++      - name: Merge staging-next into staging
++        uses: devmasx/merge-branch@v1.3.1
++        with:
++          type: now
++          from_branch: staging-next
++          target_branch: staging
++          github_token: ${{ secrets.GITHUB_TOKEN }}
