@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qrcp: renamed from qr-filetransfer, unstable-2018-10-22 -> 0.6.4
-Date: Thu, 26 Nov 2020 09:58:18 +0000
-Message-ID: <98494.c734198515@nixpkgs.nixlore.dev>
-In-Reply-To: <98494@nixpkgs.nixlore.dev>
-References: <98494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: use gold linker to speedup build
+Date: Fri, 27 Nov 2020 00:10:12 +0000
+Message-ID: <98331.c734512699@nixpkgs.nixlore.dev>
+In-Reply-To: <98331@nixpkgs.nixlore.dev>
+References: <98331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98494#issuecomment-734198515
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98331#issuecomment-734512699
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/status awaiting_changes
+@andir @avnik ping
