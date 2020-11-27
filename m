@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skaffold: 1.16.0 -> 1.17.0
-Date: Fri, 27 Nov 2020 00:06:05 +0000
-Message-ID: <105076.merged.1606435565@nixpkgs.nixlore.dev>
-In-Reply-To: <105076@nixpkgs.nixlore.dev>
-References: <105076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiny: 0.5.1 -> 0.7.0
+Date: Fri, 27 Nov 2020 00:15:49 +0000
+Message-ID: <105093.merged.1606436149@nixpkgs.nixlore.dev>
+In-Reply-To: <105093@nixpkgs.nixlore.dev>
+References: <105093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105076
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105093
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1121b2259b7d66e8c7c5131d1588a48c80ef9e58.
+Merged into master as e0ff535c4c7c65885bb62615a9fee723e9dd4811.
