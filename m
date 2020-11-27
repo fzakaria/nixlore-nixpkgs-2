@@ -1,15 +1,19 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: pyxdg: 0.26 -> 0.27
-Date: Fri, 27 Nov 2020 21:15:01 +0000
-Message-ID: <101045.c734991256@nixpkgs.nixlore.dev>
-In-Reply-To: <101045@nixpkgs.nixlore.dev>
-References: <101045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-migrate: 4.12.2 -> 4.13.0
+Date: Fri, 27 Nov 2020 21:50:56 +0000
+Message-ID: <100949.c734997235@nixpkgs.nixlore.dev>
+In-Reply-To: <100949@nixpkgs.nixlore.dev>
+References: <100949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101045#issuecomment-734991256
-X-GitHub-Login: mjlbach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100949#issuecomment-734997235
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 @mweinelt Unless we want to try to figure out why the tests are failing, I think this is ready to merge.
+Result of `nixpkgs-review pr 100949` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- go-migrate
