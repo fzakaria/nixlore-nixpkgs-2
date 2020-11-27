@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i3-resurrect: init at 1.4.3
-Date: Fri, 27 Nov 2020 20:50:50 +0000
-Message-ID: <97480.c734986889@nixpkgs.nixlore.dev>
-In-Reply-To: <97480@nixpkgs.nixlore.dev>
-References: <97480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainloop: allow multiple instances to use the same package
+Date: Fri, 27 Nov 2020 23:15:54 +0000
+Message-ID: <97271.merged.1606518954@nixpkgs.nixlore.dev>
+In-Reply-To: <97271@nixpkgs.nixlore.dev>
+References: <97271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97480#issuecomment-734986889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97271
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 97480` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Merged into master as fcf65032d2626c463d61144232d8f1583b59b76f.
