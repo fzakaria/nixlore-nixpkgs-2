@@ -1,30 +1,20 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proverif: install emacs mode
-Date: Fri, 27 Nov 2020 08:02:36 +0000
-Message-ID: <105118.patch.8198461e1ed6@nixpkgs.nixlore.dev>
-In-Reply-To: <105118@nixpkgs.nixlore.dev>
-References: <105118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ammonite: 2.2.0 -> 2.3.8
+Date: Fri, 27 Nov 2020 08:04:37 +0000
+Message-ID: <105115.c734701686@nixpkgs.nixlore.dev>
+In-Reply-To: <105115@nixpkgs.nixlore.dev>
+References: <105115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105118/commits/8198461e1ed69d027aa2321d3fa5e9bf30e49755
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105115#issuecomment-734701686
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/proverif/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 105115` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/logic/proverif/default.nix b/pkgs/applications/science/logic/proverif/default.nix
-index 6acae2bcb766..4242bb0599e9 100644
---- a/pkgs/applications/science/logic/proverif/default.nix
-+++ b/pkgs/applications/science/logic/proverif/default.nix
-@@ -16,6 +16,7 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/bin
-     cp ./proverif      $out/bin
-     cp ./proveriftotex $out/bin
-+    install -D -t $out/share/emacs/site-lisp/ emacs/proverif.el
-   '';
- 
-   meta = {
+  2 packages built:
+
+- ammonite (ammonite_2_13)
+- ammonite_2_12
