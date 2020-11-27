@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-calendar: 5.1.0 -> 5.1.1
-Date: Fri, 27 Nov 2020 00:10:57 +0000
-Message-ID: <101556.merged.1606435857@nixpkgs.nixlore.dev>
-In-Reply-To: <101556@nixpkgs.nixlore.dev>
-References: <101556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tvm: init at 0.7.0
+Date: Fri, 27 Nov 2020 00:47:12 +0000
+Message-ID: <101728.c734519334@nixpkgs.nixlore.dev>
+In-Reply-To: <101728@nixpkgs.nixlore.dev>
+References: <101728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101728#issuecomment-734519334
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ed66d049c10c87fd6b73189fa811a65e47a3042.
+@adelbertc please squash the commit. After that it can be merged.
