@@ -1,15 +1,19 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] Merge branch 'master' into pam
-Date: Thu, 26 Nov 2020 23:53:30 +0000
-Message-ID: <105098.patch.fb71185b5140@nixpkgs.nixlore.dev>
-In-Reply-To: <105098@nixpkgs.nixlore.dev>
-References: <105098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clamav: enable unit tests, add libjson-c, disable rar explicitly
+Date: Fri, 27 Nov 2020 00:01:38 +0000
+Message-ID: <105074.c734511338@nixpkgs.nixlore.dev>
+In-Reply-To: <105074@nixpkgs.nixlore.dev>
+References: <105074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105098/commits/fb71185b5140a08a26c78c102eb9014aa57edce1
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105074#issuecomment-734511338
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit fb71185b5140a08a26c78c102eb9014aa57edce1 is a merge and has no patch of its own.]
+Result of `nixpkgs-review pr 105074` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- clamav
