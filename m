@@ -1,15 +1,23 @@
-From: "enderger" <enderger@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kotlin-language-server: init at 0.7.0
-Date: Fri, 27 Nov 2020 19:34:11 +0000
-Message-ID: <105110.c734962460@nixpkgs.nixlore.dev>
-In-Reply-To: <105110@nixpkgs.nixlore.dev>
-References: <105110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilt: 0.17.11 -> 0.17.12
+Date: Fri, 27 Nov 2020 19:34:45 +0000
+Message-ID: <105092.r540150358@nixpkgs.nixlore.dev>
+In-Reply-To: <105092@nixpkgs.nixlore.dev>
+References: <105092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105110#issuecomment-734962460
-X-GitHub-Login: enderger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105092#pullrequestreview-540150358
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've fixed the indentation and the wrapping issue, however I was unable to get Gradle (I tried the included wrapper and the Nix package) to build the package.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 105092 [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- tilt
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
