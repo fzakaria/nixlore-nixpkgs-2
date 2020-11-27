@@ -1,37 +1,46 @@
-From: "meithecatte" <meithecatte@users.noreply.github.com>
+From: =?utf-8?q?Jakub_K=C4=85dzio=C5=82ka?= <kuba@kadziolka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] racket: Update source hashes
-Date: Fri, 27 Nov 2020 14:01:15 +0000
-Message-ID: <105147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] racket: Update source hashes
+Date: Fri, 27 Nov 2020 14:01:16 +0000
+Message-ID: <105147.patch.9c012584650f@nixpkgs.nixlore.dev>
+In-Reply-To: <105147@nixpkgs.nixlore.dev>
+References: <105147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105147/commits/9c012584650fa17434617cdc082362ba60700e7e
 X-GitHub-Login: meithecatte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Upstream has replaced the tarballs in place to fix racket/racket#3499.
-
-I have verified that the new binaries can install packages properly, unlike
-the old ones.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-  - `nixpkgs-review` uses too much RAM, built `racket` and `racket-minimal` manually.
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105147
-base-commit: be36f6f0a0ffbeef228a021f5a343f5ce7a183de
+ pkgs/development/interpreters/racket/default.nix | 2 +-
+ pkgs/development/interpreters/racket/minimal.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
+index 6de4ab6da31c..2c51c691a8b8 100644
+--- a/pkgs/development/interpreters/racket/default.nix
++++ b/pkgs/development/interpreters/racket/default.nix
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+     }
+   )) {
+     name = "${pname}-${version}";
+-    sha256 = "18pz6gjzqy6a62xkcmjanhr7kgxpvpmc0blrk4igz8ldcybz44if";
++    sha256 = "0gmp2ahmfd97nn9bwpfx9lznjmjkd042slnrrbdmyh59cqh98y2m";
+   };
+ 
+   FONTCONFIG_FILE = fontsConf;
+diff --git a/pkgs/development/interpreters/racket/minimal.nix b/pkgs/development/interpreters/racket/minimal.nix
+index 656546dcb630..9fd220e5b98f 100644
+--- a/pkgs/development/interpreters/racket/minimal.nix
++++ b/pkgs/development/interpreters/racket/minimal.nix
+@@ -5,7 +5,7 @@ racket.overrideAttrs (oldAttrs: rec {
+   name = "racket-minimal-${oldAttrs.version}";
+   src = oldAttrs.src.override {
+     inherit name;
+-    sha256 = "0xvnd7afx058sg7j51bmbikqgn4sl0246nkhr8zlqcrbr3nqi6p4";
++    sha256 = "0yc5zkpq1bavj64h67pllw6mfjhmdp65fgdpyqcaan3syy6b5cia";
+   };
+ 
+   meta = oldAttrs.meta // {
