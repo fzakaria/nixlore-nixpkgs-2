@@ -1,24 +1,19 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nmap licensing has changed
-Date: Fri, 27 Nov 2020 10:14:28 +0000
-Message-ID: <105119.c734758263@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2020 10:18:47 +0000
+Message-ID: <105119.c734760180@nixpkgs.nixlore.dev>
 In-Reply-To: <105119@nixpkgs.nixlore.dev>
 References: <105119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105119#issuecomment-734758263
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105119#issuecomment-734760180
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just read the release annoncement for 7.90: https://seclists.org/nmap-announce/2020/1
+First of all I just realized that I merged the original PR, so I really have to apologize for missing that license thing back then!
 
-Just to see if the license change was mentioned there. Which it is:
-> We also did some long-needed license cleanup and gave the
-> license a name (Nmap Public Source License) to avoid the previous confusion
-> of Nmap being under "GPLv2 with various clarifications and exceptions".
-> The NPSL is still based on the GPLv2, but brings in terms from some other
-> popular open source licenses. See https://nmap.org/npsl
+cc @armijnhemel in case you currently have time and energy for that, would you mind taking a look at the issue? I'm pretty sure that you have way more knowledge and insights about that kind of licensing issue than we have :).
 
-Do I read this right they weren't really GPLv2 to begin with and just clarified that? That's like a major thing...
+Is there any kind of statement from OSI or FSF yet? Also, I'm wondering if other distros that are even more focused on free software than we are (such as Guix) have e.g. started a new fork that we may want to use as well.
