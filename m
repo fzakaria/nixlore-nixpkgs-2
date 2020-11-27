@@ -1,17 +1,19 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "adsr" <adsr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] python38Packages.importlib-metadata: return null
-Date: Fri, 27 Nov 2020 02:24:39 +0000
-Message-ID: <100017.c734549157@nixpkgs.nixlore.dev>
-In-Reply-To: <100017@nixpkgs.nixlore.dev>
-References: <100017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termbox: 1.1.2 -> 1.1.3
+Date: Fri, 27 Nov 2020 06:18:04 +0000
+Message-ID: <99581.c734665492@nixpkgs.nixlore.dev>
+In-Reply-To: <99581@nixpkgs.nixlore.dev>
+References: <99581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100017#issuecomment-734549157
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99581#issuecomment-734665492
+X-GitHub-Login: adsr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package is old, should we update it as well?
+Hello, can someone try building with this patch?
 
-pypi: [url](https://pypi.org/project/importlib-metadata/)
+https://github.com/termbox/termbox/commit/4235e57bb447b7df053cc07354577f406476c646
+
+I don't have a mac to test with. If it looks ok I can tag as 1.1.4 or add a patch here.
