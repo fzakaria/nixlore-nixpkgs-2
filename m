@@ -1,15 +1,19 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "mudrii" <mudrii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] haskellPackages.*: unbreak glirc/matterhorn/QuickCheck/etc
-Date: Fri, 27 Nov 2020 01:31:02 +0000
-Message-ID: <104770.merged.1606440662@nixpkgs.nixlore.dev>
-In-Reply-To: <104770@nixpkgs.nixlore.dev>
-References: <104770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pulumi: 2.10.2 -> 2.16.2
+Date: Fri, 27 Nov 2020 01:43:26 +0000
+Message-ID: <105010.c734529853@nixpkgs.nixlore.dev>
+In-Reply-To: <105010@nixpkgs.nixlore.dev>
+References: <105010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104770
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105010#issuecomment-734529853
+X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as d13b61be8ca6032c4200aa252600215f4d64c786.
+> #105008 has been merged.
+> 
+> Please drop the latter commit and keep only the first one.
+
+commit reset to previouse change
