@@ -1,49 +1,50 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cadvisor loggs error: "zfs": executable file not found in $PATH
-Date: Fri, 27 Nov 2020 12:48:35 +0000
-Message-ID: <105139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [haskell-updates] fix hercules-ci-agent (after hackage2nix update to agent 0.7.5)
+Date: Fri, 27 Nov 2020 12:51:09 +0000
+Message-ID: <105140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105139
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105140
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Cadvisor does not find the zfs binary. In journald I see the following line over and over:
-`... cadvisor-start[...]: ... encountered error refreshing zfs watcher: exec: "zfs": executable file not found in $PATH: "zfs fs list -Hp -o name,origin,used,available,mountpoint,compression,type,volsize,quota,referenced,written,logicalused,usedbydataset zroot/safe/docker" =>`
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Set up docker service with zfs storage.
-2. Set up cadvisor service
+Fix hercules-ci-agent build on nixos-unstable. (after running hackage2nix, which I'm not supposed to do here)
 
-**Expected behavior**
-The cadvisor (binary or service) should be able to find the zfs binary, in case zfs filesystems are enabled in the configuration.
+Broken by in https://github.com/NixOS/nixpkgs/pull/103740
 
-**Notify maintainers**
-- @offlinehacker
+This took a while to fix, because
+ - cachix was broken. That's what I started on, proposing a different fix, but my effort was duplicated
+ - GHC 8.10 / Cabal 3.2.0.0 combination was broken wrt cxx-sources and inline-c-cpp
+ - cachix forced an update of protolude but the updates also broke my tooling, making the migration needlessly time consuming
+ - the update required a new release and my release tooling also broke with the update
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 5.8.18, NixOS, 20.09.2016.19db3e5ea27 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.9`
- - channels(root): `"nixos-20.09.2016.19db3e5ea27"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+Please, please, please _announce_ default GHC upgrades and allow some time for maintainers to actually fix packages before breaking master.
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
- - cadvisor
-# a list of nixos modules affected by the problem
-module:
- - cadvisor
-```
+Some (many?) users regard nixos-unstable as a rolling release, so we should at least make *some* effort to allow fixes.
+
+That said, I do immensely appreciate @peti's and other maintainers' efforts.
+
+I just hope that with the next upgrade you could give us some time to fix things. IIRC something like that was mentioned in the live stream.
+This upgrade really took the better part of a week to make work. I don't know where I'd have been if I had to do this before the Cabal 3.2.1.0 update...
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS (out of tree, cabal2nix)
+   - [x] macOS (out of tree, cabal2nix)
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/105139
+GitHub: https://github.com/NixOS/nixpkgs/pull/105140
+base-commit: c20f7f897204f1fe98cf0532e49361d3847a3deb
