@@ -1,15 +1,38 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nmap: 7.80 -> 7.90"
-Date: Fri, 27 Nov 2020 10:36:22 +0000
-Message-ID: <105129.merged.1606473382@nixpkgs.nixlore.dev>
-In-Reply-To: <105129@nixpkgs.nixlore.dev>
-References: <105129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Gromacs: fix SIMD flags, and OpenMP
+Date: Fri, 27 Nov 2020 10:39:02 +0000
+Message-ID: <105133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105129
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105133
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 144a972ae90b72f38dc502339931e027e51a7107.
+###### Motivation for this change
+* make CPU acceleration selectable.
+* update cmake flag for acceleration CPU_ACCELERATION -> SIMD
+  GMX_CPU_ACCELERATION is outdated and has been ignored.
+* add hwloc to inputs
+* always build with OpenMP
+
+EDIT: so far the derivation was not reproducible and the level of SIMD acceleration did depend on the builder.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105133
+base-commit: 05d408e639f03be0c5db6e5c0d6621081f7106f2
