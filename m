@@ -1,23 +1,27 @@
-From: "virusdave" <virusdave@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison-ucm 1.0.M1l-alpha -> 1.0.M1m-alpha
-Date: Fri, 27 Nov 2020 05:00:45 +0000
-Message-ID: <104809.rc531383345@nixpkgs.nixlore.dev>
-In-Reply-To: <104809.rc529899415@nixpkgs.nixlore.dev>
-References: <104809@nixpkgs.nixlore.dev> <104809.rc529899415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctrlr: init at 6.0.36
+Date: Fri, 27 Nov 2020 05:48:10 +0000
+Message-ID: <105047.rc531394300@nixpkgs.nixlore.dev>
+In-Reply-To: <105047.rc531171131@nixpkgs.nixlore.dev>
+References: <105047@nixpkgs.nixlore.dev> <105047.rc531171131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104809#discussion_r531383345
-X-GitHub-Login: virusdave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105047#discussion_r531394300
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
-> @@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
->    dontConfigure = true;
->  
->    nativeBuildInputs = stdenv.lib.optional (!stdenv.isDarwin) autoPatchelfHook;
-> -  buildInputs = stdenv.lib.optionals (!stdenv.isDarwin) [ ncurses5 zlib gmp ];
-> +  buildInputs = [ less ] ++ (stdenv.lib.optionals (!stdenv.isDarwin) [ ncurses5 zlib gmp ]);
+> diff --git a/pkgs/applications/audio/ctrlr/default.nix b/pkgs/applications/audio/ctrlr/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  nativeBuildInputs = [ pkgconfig ];
+> +  buildInputs = [
+> +    alsaLib curl freetype libX11 libXext libXinerama gtk3 webkitgtk
 
-Ah great, thanks!  Updated and tested that it works correctly in a pure shell.
+@SuperSandro2000 It links with libcurl
