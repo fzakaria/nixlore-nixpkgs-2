@@ -1,44 +1,31 @@
-From: "JesusMtnez" <jesusmartinez93@gmail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ammonite: 2.2.0 -> 2.3.8
-Date: Fri, 27 Nov 2020 05:41:02 +0000
-Message-ID: <105115.patch.8f46b51e8661@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ammonite: Fix arguments
+Date: Fri, 27 Nov 2020 05:41:03 +0000
+Message-ID: <105115.patch.34d2819831d3@nixpkgs.nixlore.dev>
 In-Reply-To: <105115@nixpkgs.nixlore.dev>
 References: <105115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105115/commits/8f46b51e86610892f642ccd51f97a72733d25f54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105115/commits/34d2819831d356eb4353658fc7e290d2b0c26eec
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ammonite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/ammonite/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/ammonite/default.nix b/pkgs/development/tools/ammonite/default.nix
-index c3a578f18b8c..87a7afde5ebc 100644
+index 87a7afde5ebc..20b26437e75f 100644
 --- a/pkgs/development/tools/ammonite/default.nix
 +++ b/pkgs/development/tools/ammonite/default.nix
-@@ -9,7 +9,7 @@ let
-   common = { scalaVersion, sha256 }:
-     stdenv.mkDerivation rec {
-       pname = "ammonite";
--      version = "2.2.0";
-+      version = "2.3.8";
+@@ -23,7 +23,7 @@ let
+         install -Dm755 $src $out/bin/amm
+         sed -i '0,/java/{s|java|${jre}/bin/java|}' $out/bin/amm
+       '' + optionalString (disableRemoteLogging) ''
+-        sed -i '0,/ammonite.Main/{s|ammonite.Main|ammonite.Main --no-remote-logging|}' $out/bin/amm
++        sed -i "0,/ammonite.Main/{s|ammonite.Main'|ammonite.Main' --no-remote-logging|}" $out/bin/amm
+         sed -i '1i #!/bin/sh' $out/bin/amm
+       '';
  
-       src = fetchurl {
-         url =
-@@ -75,10 +75,10 @@ let
- in {
-   ammonite_2_12 = common {
-     scalaVersion = "2.12";
--    sha256 = "9xe4GT5YpVCtDPaZvi9PZwFW/wcNhg+QCdbJ4Tl2lFk=";
-+    sha256 = "1kzk0437h2wd9jhwkvjkiaj6mscz4bh85iv266x9zz4zssb355hs";
-   };
-   ammonite_2_13 = common {
-     scalaVersion = "2.13";
--    sha256 = "KRwh2YOcHpXLA9BlBKzkc9oswdOQbcm3WVqgYaGyi4A=";
-+    sha256 = "0js84m6yqjd7d77md38z6nk3qzlm1ms8brzczaw05zq2c90pdbz7";
-   };
- }
