@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slade-git 3.1.2 -> 3.2.0
-Date: Fri, 27 Nov 2020 21:25:58 +0000
-Message-ID: <100339.r540194816@nixpkgs.nixlore.dev>
-In-Reply-To: <100339@nixpkgs.nixlore.dev>
-References: <100339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Fix broken desktop files and mark packages as broken
+Date: Fri, 27 Nov 2020 21:28:00 +0000
+Message-ID: <100532.merged.1606512480@nixpkgs.nixlore.dev>
+In-Reply-To: <100532@nixpkgs.nixlore.dev>
+References: <100532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100339#pullrequestreview-540194816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100532
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please fix the eval issue.
+Merged into master as ec421ca248c4465a0336c3577d2cec7b614a39f7.
