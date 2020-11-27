@@ -1,15 +1,15 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.licenses: add Parity-7.0.0 license
-Date: Fri, 27 Nov 2020 12:26:53 +0000
-Message-ID: <104118.c734811795@nixpkgs.nixlore.dev>
-In-Reply-To: <104118@nixpkgs.nixlore.dev>
-References: <104118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] runLaTeX: fixed empty table of contents + refactor
+Date: Fri, 27 Nov 2020 17:32:30 +0000
+Message-ID: <104185.merged.1606498350@nixpkgs.nixlore.dev>
+In-Reply-To: <104185@nixpkgs.nixlore.dev>
+References: <104185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104118#issuecomment-734811795
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104185
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it's a "free for open source or personal use" license as it seems to me. If you share your work, you can do anything. If GPL is free with conditions (provide source code if you distribute or build upon), then this should probably be a free license too.
+Merged into master as eb7d36720048f6df6f830ab61f143f823b43e073.
