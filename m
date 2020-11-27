@@ -1,12 +1,12 @@
 From: "cireu" <cireu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] Add fcitx5
-Date: Fri, 27 Nov 2020 18:29:20 +0000
-Message-ID: <104658.rc531726563@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2020 18:32:19 +0000
+Message-ID: <104658.rc531727327@nixpkgs.nixlore.dev>
 In-Reply-To: <104658.rc529537456@nixpkgs.nixlore.dev>
 References: <104658@nixpkgs.nixlore.dev> <104658.rc529537456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104658#discussion_r531726563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104658#discussion_r531727327
 X-GitHub-Login: cireu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  preInstall = ''
 > +    sed -i "s#${fcitx5}#$out#g" src/addonloader/cmake_install.cmake
 
-How do you add these flags?
+The flags is defined here https://github.com/fcitx/fcitx5/blob/e24005720db378534fb92129e7f168d3186fe3fc/src/lib/fcitx-utils/Fcitx5Macros.cmake#L59
 
-I think you should use property 
-
-```
-cmakeFlags = [ "-DFEM_INCLUDE_INSTALL_DIR=${out}/include" "-DFEM_LIB_INSTALL_DIR=${out}/lib" ]
-```
-
-for the argument of mkDerivation.
+used by all fcitx5 plugin(if they use cmake and macro `fcitx5_export_module`)
