@@ -1,15 +1,15 @@
-From: "adelbertc" <adelbertc@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tvm: init at 0.7.0
-Date: Fri, 27 Nov 2020 05:53:59 +0000
-Message-ID: <101728.c734658388@nixpkgs.nixlore.dev>
-In-Reply-To: <101728@nixpkgs.nixlore.dev>
-References: <101728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] metasploit: update to 6.0.12, add updateScript
+Date: Fri, 27 Nov 2020 09:38:16 +0000
+Message-ID: <101687.c734742095@nixpkgs.nixlore.dev>
+In-Reply-To: <101687@nixpkgs.nixlore.dev>
+References: <101687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101728#issuecomment-734658388
-X-GitHub-Login: adelbertc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101687#issuecomment-734742095
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 done!
+thanks!
