@@ -1,19 +1,15 @@
-From: "adsr" <adsr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termbox: 1.1.2 -> 1.1.3
-Date: Fri, 27 Nov 2020 06:18:04 +0000
-Message-ID: <99581.c734665492@nixpkgs.nixlore.dev>
-In-Reply-To: <99581@nixpkgs.nixlore.dev>
-References: <99581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.cdktf-cli: init at 0.0.19
+Date: Fri, 27 Nov 2020 09:08:25 +0000
+Message-ID: <99602.c734728269@nixpkgs.nixlore.dev>
+In-Reply-To: <99602@nixpkgs.nixlore.dev>
+References: <99602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99581#issuecomment-734665492
-X-GitHub-Login: adsr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99602#issuecomment-734728269
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, can someone try building with this patch?
-
-https://github.com/termbox/termbox/commit/4235e57bb447b7df053cc07354577f406476c646
-
-I don't have a mac to test with. If it looks ok I can tag as 1.1.4 or add a patch here.
+@ndarwincorn If you rebase the PR I can review it and merge it.
