@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Gromacs: fix SIMD flags, and OpenMP
-Date: Fri, 27 Nov 2020 10:47:48 +0000
-Message-ID: <105133.rc531525421@nixpkgs.nixlore.dev>
-In-Reply-To: <105133.patch.58e1666a58af@nixpkgs.nixlore.dev>
-References: <105133@nixpkgs.nixlore.dev> <105133.patch.58e1666a58af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/pam: use structured settings for PAM configuration
+Date: Fri, 27 Nov 2020 10:51:05 +0000
+Message-ID: <105098.c734773975@nixpkgs.nixlore.dev>
+In-Reply-To: <105098@nixpkgs.nixlore.dev>
+References: <105098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105133#discussion_r531525421
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105098#issuecomment-734773975
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
-> @@ -1,11 +1,13 @@
-> [...]
-> -, mpiEnabled ? false
-> +, hwloc
->  , fftw
->  , openmpi
->  , perl
-> +, singlePrec ? true
-> +, mpiEnabled ? false
-> +, cpuAcceleration ? "SSE4.1"
-
-Do you know which possibilities this string can have? If only one is possible maybe it should be a bool.
+@rissson your suggestions are good :+1: The `nginx` module does the exact same thing, as you are aware, so your proposed changes fit in well with nixpkgs and provide the highest level of flexibility. Especially if combined with a small section in the manual on how to make customizations using this module, with some examples, this would be amazing.
