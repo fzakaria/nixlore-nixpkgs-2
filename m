@@ -1,32 +1,36 @@
-From: "reedrw" <reedrw@users.noreply.github.com>
+From: "Reed" <mrnitsuj1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] papermc: 1.16.2r141 -> 1.16.4r296
-Date: Fri, 27 Nov 2020 23:18:15 +0000
-Message-ID: <105184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] papermc: 1.16.2r141 -> 1.16.4r296
+Date: Fri, 27 Nov 2020 23:18:16 +0000
+Message-ID: <105184.patch.d595620c3867@nixpkgs.nixlore.dev>
+In-Reply-To: <105184@nixpkgs.nixlore.dev>
+References: <105184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105184/commits/d595620c386706376d7ec9dcf8c983e3f83fe6a8
 X-GitHub-Login: reedrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a simple version bump
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105184
-base-commit: fcf65032d2626c463d61144232d8f1583b59b76f
+ pkgs/games/papermc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/papermc/default.nix b/pkgs/games/papermc/default.nix
+index c5f7dc379259..15b05b56d843 100644
+--- a/pkgs/games/papermc/default.nix
++++ b/pkgs/games/papermc/default.nix
+@@ -1,10 +1,10 @@
+ { stdenv, fetchurl, bash, jre }:
+ let
+-  mcVersion = "1.16.2";
+-  buildNum = "141";
++  mcVersion = "1.16.4";
++  buildNum = "296";
+   jar = fetchurl {
+     url = "https://papermc.io/api/v1/paper/${mcVersion}/${buildNum}/download";
+-    sha256 = "1qhhnaysw9r73fpvj9qcmjah722a6a4s6g4cblna56n1hpz4lw1s";
++    sha256 = "0885417w7qahk2fwlzvggbwrhvwgpd7xas8lzzb7ar469vyvd9dz";
+   };
+ in stdenv.mkDerivation {
+   pname = "papermc";
