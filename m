@@ -1,35 +1,62 @@
-From: "zeratax" <zeratax@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] vscode-extensions.b4dm4n.nixpkgs-fmt: init at 0.0.1
-Date: Fri, 27 Nov 2020 00:19:38 +0000
-Message-ID: <105100@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] ncrack: init at 0.7
+Date: Fri, 27 Nov 2020 00:19:39 +0000
+Message-ID: <105100.patch.d6f0ea95fb51@nixpkgs.nixlore.dev>
+In-Reply-To: <105100@nixpkgs.nixlore.dev>
+References: <105100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105100/commits/d6f0ea95fb51cc9aa4086c57e7869c4834f796a1
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-supersedes #95227
-
-###### Motivation for this change
-
-add vscode extensions
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105100
-base-commit: 81fb32ae0b430c649fba140729e0bebd1b7ec97a
+ pkgs/tools/security/ncrack/default.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/tools/security/ncrack/default.nix
+
+diff --git a/pkgs/tools/security/ncrack/default.nix b/pkgs/tools/security/ncrack/default.nix
+new file mode 100644
+index 000000000000..e377d9748645
+--- /dev/null
++++ b/pkgs/tools/security/ncrack/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchFromGitHub, openssl, zlib }:
++
++stdenv.mkDerivation rec {
++  pname = "ncrack";
++  version = "0.7";
++
++  src = fetchFromGitHub {
++    owner = "nmap";
++    repo = "ncrack";
++    rev = version;
++    sha256 = "1gnv5xdd7n04glcpy7q1mkb6f8gdhdrhlrh8z6k4g2pjdhxlz26g";
++  };
++
++  buildInputs = [ openssl zlib ];
++
++  meta = with stdenv.lib; {
++    description = "Network authentication tool";
++    homepage = "https://nmap.org/ncrack/";
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ siraben ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1f54f396e7c8..049bf413f434 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5252,6 +5252,8 @@ in
+ 
+   nbench = callPackage ../tools/misc/nbench { };
+ 
++  ncrack = callPackage ../tools/security/ncrack { };
++
+   netdata = callPackage ../tools/system/netdata {
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation IOKit;
+   };
