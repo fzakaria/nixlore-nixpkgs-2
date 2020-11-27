@@ -1,41 +1,21 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qemu: fix CVE-2020-29129, CVE-2020-29130 in vendored libslirp
-Date: Fri, 27 Nov 2020 15:48:23 +0000
-Message-ID: <105157.patch.bd3ce4671903@nixpkgs.nixlore.dev>
-In-Reply-To: <105157@nixpkgs.nixlore.dev>
-References: <105157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ledger-live-desktop: 2.16.0 -> 2.17.1
+Date: Fri, 27 Nov 2020 15:51:03 +0000
+Message-ID: <105130.c734894089@nixpkgs.nixlore.dev>
+In-Reply-To: <105130@nixpkgs.nixlore.dev>
+References: <105130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105157/commits/bd3ce46719031d84d9f01fc4e023c90dabf3edd9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105130#issuecomment-734894089
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes out-of-bounds access in libslirp while processing ARP/NCSI packets.
+Could you please squash the formatting and update commits into a single one, and split adding yourself to the maintainer list into a separate commit so that we can safely revert the update without kicking you off the list if necessary?
 
-Fixes: CVE-2020-29129, CVE-2020-29130
----
- pkgs/applications/virtualization/qemu/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Not that I believe we'll need to revert, just a safety practice
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 2bace4f258d7..163a87d7072f 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -100,6 +100,15 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  # Remove CVE-2020-{29129,29130} for QEMU >5.1.0
-+  postPatch = ''
-+    (cd slirp && patch -p1 < ${fetchpatch {
-+      name = "CVE-2020-29129_CVE-2020-29130.patch";
-+      url = "https://gitlab.freedesktop.org/slirp/libslirp/-/commit/2e1dcbc0c2af64fcb17009eaf2ceedd81be2b27f.patch";
-+      sha256 = "01vbjqgnc0kp881l5p6b31cyyirhwhavm6x36hlgkymswvl3wh9w";
-+    }})
-+  '';
-+
-   hardeningDisable = [ "stackprotector" ];
- 
-   preConfigure = ''
+LGTM apart from that
+
+Agreed that there is some security value in having ledger-live as a maintained package - the r-ryan or one of us usually picks it up within a few hours of a new release, but I could set up some automation for it if we start slipping.
