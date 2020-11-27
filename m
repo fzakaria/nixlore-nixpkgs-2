@@ -1,56 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] maintainers/scripts: remove sed script file, normalize name
-Date: Fri, 27 Nov 2020 00:19:43 +0000
-Message-ID: <105100.patch.86747842aeff@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] symengine: 0.5.0 -> 0.6.0
+Date: Fri, 27 Nov 2020 00:19:44 +0000
+Message-ID: <105100.patch.6fe6f681437d@nixpkgs.nixlore.dev>
 In-Reply-To: <105100@nixpkgs.nixlore.dev>
 References: <105100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105100/commits/86747842aeff40ff031a6b27c71c37c97c1ea605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105100/commits/6fe6f681437d95b012c422e58e178ba4da9f5b28
 X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/scripts/update-redirected-urls.sh | 12 ++++++++++++
- maintainers/scripts/update_redirected_urls.sh | 11 -----------
- 2 files changed, 12 insertions(+), 11 deletions(-)
- create mode 100755 maintainers/scripts/update-redirected-urls.sh
- delete mode 100755 maintainers/scripts/update_redirected_urls.sh
+ pkgs/development/libraries/symengine/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/scripts/update-redirected-urls.sh b/maintainers/scripts/update-redirected-urls.sh
-new file mode 100755
-index 000000000000..5ffa9aca5f68
---- /dev/null
-+++ b/maintainers/scripts/update-redirected-urls.sh
-@@ -0,0 +1,12 @@
-+#! /usr/bin/env nix-shell
-+#! nix-shell -p bash curl ripgrep jq -i bash
-+
-+set -euxo pipefail
-+
-+# Possibly also add non-https redirect, but there were non of those when I first
-+# made this script to test that. Feel free to add it when it is relevant.
-+curl https://repology.org/api/v1/repository/nix_unstable/problems \
-+   | jq -r '.[] | select(.type == "homepage_permanent_https_redirect") | .data | "s@\(.url)@\(.target)@"' \
-+   | sort | uniq | tee script.sed
-+find -name '*.nix' | xargs -P4 -- sed -f script.sed -i
-+rm script.sed
-diff --git a/maintainers/scripts/update_redirected_urls.sh b/maintainers/scripts/update_redirected_urls.sh
-deleted file mode 100755
-index b80275655946..000000000000
---- a/maintainers/scripts/update_redirected_urls.sh
-+++ /dev/null
-@@ -1,11 +0,0 @@
--#! /usr/bin/env nix-shell
--#! nix-shell -p bash curl ripgrep jq -i bash
--
--set -euxo pipefail
--
--# Possibly also add non-https redirect, but there were non of those when I first
--# made this script to test that. Feel free to add it when it is relevant.
--curl https://repology.org/api/v1/repository/nix_unstable/problems \
--   | jq -r '.[] | select(.type == "homepage_permanent_https_redirect") | .data | "s@\(.url)@\(.target)@"' \
--   | sort | uniq | tee script.sed
--find -name '*.nix' | xargs -P4 -- sed -f script.sed -i
+diff --git a/pkgs/development/libraries/symengine/default.nix b/pkgs/development/libraries/symengine/default.nix
+index 6ab463bea1dc..cc3abd80d6f6 100644
+--- a/pkgs/development/libraries/symengine/default.nix
++++ b/pkgs/development/libraries/symengine/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "symengine";
+-  version = "0.5.0";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "symengine";
+     repo = "symengine";
+     rev = "v${version}";
+-    sha256 = "1zgfhqv43qcfkfdyf1p82bcfv05n6iix6yw6qx1y5bnb7dv74irw";
++    sha256 = "129iv9maabmb42ylfdv0l0g94mcbf3y4q3np175008rcqdr8z6h1";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
