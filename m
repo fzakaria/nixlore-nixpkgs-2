@@ -1,27 +1,15 @@
-From: "wiltaylor" <wiltaylor@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Doc: Converted Bower docs from xml to md
-Date: Fri, 27 Nov 2020 10:17:59 +0000
-Message-ID: <105021.rc531507707@nixpkgs.nixlore.dev>
-In-Reply-To: <105021.rc531000322@nixpkgs.nixlore.dev>
-References: <105021@nixpkgs.nixlore.dev> <105021.rc531000322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRubyGem: fix to support bundler install --redownload
+Date: Fri, 27 Nov 2020 10:21:51 +0000
+Message-ID: <104977.c734761454@nixpkgs.nixlore.dev>
+In-Reply-To: <104977@nixpkgs.nixlore.dev>
+References: <104977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105021#discussion_r531507707
-X-GitHub-Login: wiltaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104977#issuecomment-734761454
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/bower.section.md b/doc/languages-frameworks/bower.section.md
-> @@ -0,0 +1,119 @@
-> [...]
-> +bowerComponents = buildBowerComponents {
-> +  name = "my-web-app";
-> +  generated = ./bower-packages.nix; <co xml:id="ex-buildBowerComponents-1" />
-> +  src = myWebApp; <co xml:id="ex-buildBowerComponents-2" />
-> +};
-> +```
-> +
-> +In [Example 15.2, "buildBowerComponents"](#ex-buildBowerComponents) the following arguments are of special significance to the function:
-
-Removed the counter.
+I had a quick look and it makes sense. The main downside is that it will increase all the program's closure sizes, even those that are not being used for development. Can this be enabled with a flag instead?
