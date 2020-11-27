@@ -1,15 +1,15 @@
-From: "jappeace" <jappeace@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacs packages: 2020-09-27
-Date: Thu, 26 Nov 2020 08:53:24 +0000
-Message-ID: <98944.closed.1606380804@nixpkgs.nixlore.dev>
-In-Reply-To: <98944@nixpkgs.nixlore.dev>
-References: <98944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Brave: enable Darwin build
+Date: Fri, 27 Nov 2020 00:18:15 +0000
+Message-ID: <98853.c734514155@nixpkgs.nixlore.dev>
+In-Reply-To: <98853@nixpkgs.nixlore.dev>
+References: <98853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98944
-X-GitHub-Login: jappeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98853#issuecomment-734514155
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please fix the merge conflict and squash the commits together.
