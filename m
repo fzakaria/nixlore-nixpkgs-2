@@ -1,15 +1,25 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd_3_4: 3.4.13 -> 3.4.14
-Date: Fri, 27 Nov 2020 21:45:57 +0000
-Message-ID: <105148.merged.1606513557@nixpkgs.nixlore.dev>
-In-Reply-To: <105148@nixpkgs.nixlore.dev>
-References: <105148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libslirp: fix CVE-2020-29129
+Date: Fri, 27 Nov 2020 21:48:04 +0000
+Message-ID: <105157.rc531792994@nixpkgs.nixlore.dev>
+In-Reply-To: <105157.rc531792406@nixpkgs.nixlore.dev>
+References: <105157@nixpkgs.nixlore.dev> <105157.rc531792406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105148
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105157#discussion_r531792994
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4c44e6314fe429853f32ec259abf3e71467e42c.
+> diff --git a/pkgs/development/libraries/libslirp/default.nix b/pkgs/development/libraries/libslirp/default.nix
+> @@ -18,6 +18,12 @@ stdenv.mkDerivation rec {
+>      sha256 = "0pzgjj2x2vrjshrzrl2x39xp5lgwg4b4y9vs8xvadh1ycl10v3fv";
+>    };
+>  
+> +  patches = [
+> +    # https://lists.freedesktop.org/archives/slirp/2020-November/000115.html
+> +    # remove >4.3.1
+> +    ./CVE-2020-29129.patch
+
+Done.
