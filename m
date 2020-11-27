@@ -1,33 +1,105 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fricklerhandwerk" <valentin@fricklerhandwerk.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.wxPython_4_0: build on darwin
-Date: Fri, 27 Nov 2020 16:36:25 +0000
-Message-ID: <105159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.wxPython_4_0: Fix build on darwin
+Date: Fri, 27 Nov 2020 16:36:26 +0000
+Message-ID: <105159.patch.de97d97627d6@nixpkgs.nixlore.dev>
+In-Reply-To: <105159@nixpkgs.nixlore.dev>
+References: <105159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105159/commits/de97d97627d64ef0331905bf5a2fa8c701b40f01
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/97101
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105159
-base-commit: 3e96635e902cd1deee7d74e213436155e3649742
+ .../python-modules/wxPython/4.0.nix           | 41 ++++++++-----------
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 18 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/development/python-modules/wxPython/4.0.nix b/pkgs/development/python-modules/wxPython/4.0.nix
+index 406493362c46..933b2e8aeeea 100644
+--- a/pkgs/development/python-modules/wxPython/4.0.nix
++++ b/pkgs/development/python-modules/wxPython/4.0.nix
+@@ -1,18 +1,6 @@
+-{ lib
+-, stdenv
+-, buildPythonPackage
+-, fetchPypi
+-, pkgconfig
+-, which
+-, cairo
+-, pango
+-, python
+-, doxygen
+-, ncurses
+-, wxGTK
+-, numpy
+-, pillow
+-, six
++{ stdenv, buildPythonPackage, fetchPypi, pkgconfig, which, cairo, pango
++, python, doxygen, ncurses, wxGTK, wxmac, libintl, numpy, pillow, six
++, Carbon, Cocoa, WebKit
+ }:
+ 
+ buildPythonPackage rec {
+@@ -26,12 +14,18 @@ buildPythonPackage rec {
+ 
+   doCheck = false;
+ 
+-  nativeBuildInputs = [ pkgconfig which doxygen wxGTK ];
+-  buildInputs = [ ncurses wxGTK.gtk ];
++  nativeBuildInputs = [ pkgconfig which doxygen ]
++    ++ (if stdenv.isDarwin then [ wxmac ] else [ wxGTK ]);
++
++  buildInputs = [ ncurses libintl ]
++    ++ (if stdenv.isDarwin then
++      [ Carbon Cocoa WebKit ]
++    else
++      [ wxGTK.gtk ]);
+ 
+   DOXYGEN = "${doxygen}/bin/doxygen";
+ 
+-  preConfigure = lib.optionalString (!stdenv.isDarwin) ''
++  preConfigure = stdenv.lib.optionalString (!stdenv.isDarwin) ''
+     substituteInPlace wx/lib/wxcairo/wx_pycairo.py \
+       --replace 'cairoLib = None' 'cairoLib = ctypes.CDLL("${cairo}/lib/libcairo.so")'
+     substituteInPlace wx/lib/wxcairo/wx_pycairo.py \
+@@ -43,20 +37,19 @@ buildPythonPackage rec {
+   '';
+ 
+   buildPhase = ''
+-    ${python.interpreter} build.py -v --use_syswx dox etg --nodoc sip build_py
++    ${python.interpreter} build.py -v -j$NIX_BUILD_CORES --use_syswx dox etg --nodoc sip build_py
+   '';
+ 
+   installPhase = ''
+     ${python.interpreter} setup.py install --skip-build --prefix=$out
+   '';
+ 
+-  passthru = { inherit wxGTK; };
+-
++  passthru = { wxWidgets = if stdenv.isDarwin then wxmac else wxGTK; };
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Cross platform GUI toolkit for Python, Phoenix version";
+     homepage = "http://wxpython.org/";
+-    license = lib.licenses.wxWindows;
++    license = licenses.wxWindows;
++    maintainers = with maintainers; [ SuperSandro2000 ];
+   };
+-
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 447bbcbbdbec..7f10f8323761 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7865,6 +7865,7 @@ in {
+   };
+ 
+   wxPython_4_0 = callPackage ../development/python-modules/wxPython/4.0.nix {
++    inherit (pkgs.darwin.apple_sdk.frameworks) Carbon Cocoa WebKit;
+     inherit (pkgs) pkgconfig;
+     wxGTK = pkgs.wxGTK30.override {
+       withGtk2 = false;
