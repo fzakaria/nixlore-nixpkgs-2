@@ -1,19 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Th0rgal" <Th0rgal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nmap licensing has changed
-Date: Fri, 27 Nov 2020 10:18:47 +0000
-Message-ID: <105119.c734760180@nixpkgs.nixlore.dev>
-In-Reply-To: <105119@nixpkgs.nixlore.dev>
-References: <105119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ledger-live-desktop: 2.16.0 -> 2.17.1
+Date: Fri, 27 Nov 2020 10:20:59 +0000
+Message-ID: <105130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105119#issuecomment-734760180
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105130
+X-GitHub-Login: Th0rgal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First of all I just realized that I merged the original PR, so I really have to apologize for missing that license thing back then!
+###### Motivation for this change
+The application displayed a message suggesting to update the software. I also added myself as a maintainer to receive notifications about further updates and help if I can.
 
-cc @armijnhemel in case you currently have time and energy for that, would you mind taking a look at the issue? I'm pretty sure that you have way more knowledge and insights about that kind of licensing issue than we have :).
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Is there any kind of statement from OSI or FSF yet? Also, I'm wondering if other distros that are even more focused on free software than we are (such as Guix) have e.g. started a new fork that we may want to use as well.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105130
+base-commit: 4844ca43d864f1e166ee2d900840a2cb3249ac48
