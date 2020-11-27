@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.browsermob-proxy:_drop_insecure_?= =?utf-8?q?python-cryptography_tr=E2=80=A6?=
-Date: Fri, 27 Nov 2020 19:13:07 +0000
-Message-ID: <105141.c734957512@nixpkgs.nixlore.dev>
-In-Reply-To: <105141@nixpkgs.nixlore.dev>
-References: <105141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] libxml2: fix CVE-2020-24977
+Date: Fri, 27 Nov 2020 19:14:36 +0000
+Message-ID: <105088.r540145478@nixpkgs.nixlore.dev>
+In-Reply-To: <105088@nixpkgs.nixlore.dev>
+References: <105088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105141#issuecomment-734957512
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105088#pullrequestreview-540145478
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe, but for any non-Marionette use I would recommend to use browsermob-proxy2, not browsermob-proxy0 anyway.
+Approved.
+
+Reviewed-by: chkno <chkno@users.noreply.github.com>
