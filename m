@@ -1,15 +1,17 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] metasploit: update to 6.0.12, add updateScript
-Date: Fri, 27 Nov 2020 09:38:16 +0000
-Message-ID: <101687.c734742095@nixpkgs.nixlore.dev>
-In-Reply-To: <101687@nixpkgs.nixlore.dev>
-References: <101687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainer scripts: init check-hydra-by-maintainer.nix
+Date: Fri, 27 Nov 2020 10:32:42 +0000
+Message-ID: <101741.c734766079@nixpkgs.nixlore.dev>
+In-Reply-To: <101741@nixpkgs.nixlore.dev>
+References: <101741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101687#issuecomment-734742095
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101741#issuecomment-734766079
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks!
+> LGTM. Tried it on myself, it was a bit slow probably due to hydra rate limiting requests. Looks like the `packagesWith` function is copied from `maintainers/scripts/build.nix`, perhaps eventually we could have some standard library for querying package metadata.
+
+I think hydra got a bit faster lately.
