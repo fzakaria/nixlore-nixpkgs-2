@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sc68: init at unstable-2020-05-18
-Date: Fri, 27 Nov 2020 19:58:35 +0000
-Message-ID: <98006.rc531749353@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2020 19:58:51 +0000
+Message-ID: <98006.rc531749606@nixpkgs.nixlore.dev>
 In-Reply-To: <98006.patch.a35e790c96c6@nixpkgs.nixlore.dev>
 References: <98006@nixpkgs.nixlore.dev> <98006.patch.a35e790c96c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98006#discussion_r531749353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98006#discussion_r531749606
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,28 @@
 > [...]
 > +
-> +  preConfigure = "tools/svn-bootstrap.sh";
+> +stdenv.mkDerivation rec {
+> +  pname   = "sc68";
+> +  version = "unstable-2020-05-18";
 > +
-> +  nativeBuildInputs = [ pkg-config which autoconf automake libtool hexdump ];
-> +
-> +  buildInputs = [ libao zlib curl ];
-> +
-> +  meta = with lib; {
+> +  src = fetchsvn {
+> +    url = "svn://svn.code.sf.net/p/sc68/code/";
+> +    rev = "693";
 
-```suggestion
-  meta = with stdenv.lib; {
-```
+Can we use this as a version?
