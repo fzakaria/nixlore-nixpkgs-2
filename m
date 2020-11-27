@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fluffychat: init at v0.20.0 [major wip]
-Date: Fri, 27 Nov 2020 01:09:15 +0000
-Message-ID: <101514.rc531289647@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2020 01:09:21 +0000
+Message-ID: <101514.rc531289754@nixpkgs.nixlore.dev>
 In-Reply-To: <101514.patch.820162cc810e@nixpkgs.nixlore.dev>
 References: <101514@nixpkgs.nixlore.dev> <101514.patch.820162cc810e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101514#discussion_r531289647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101514#discussion_r531289754
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +20,7 @@ Content-Transfer-Encoding: 8bit
 > +, utillinux
 > +, ninja
 > +, pkgconfig
-> +, gtk3
-> +, flutter, dart, android-studio
 
 ```suggestion
-, flutter
-, dart
-, android-studio
+, pkg-config
 ```
