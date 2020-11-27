@@ -1,19 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: microcodeIntel update makes ASUS UX305CA unbootable
-Date: Fri, 27 Nov 2020 20:02:10 +0000
-Message-ID: <105172.c734969443@nixpkgs.nixlore.dev>
-In-Reply-To: <105172@nixpkgs.nixlore.dev>
-References: <105172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metals: 0.9.6 -> 0.9.7
+Date: Fri, 27 Nov 2020 20:05:37 +0000
+Message-ID: <105173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105172#issuecomment-734969443
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105173
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was a regression, which should be fixed with microcodeIntel 20201118. I forgot to backport them to 20.03 and 20.09, I did that just now. https://github.com/NixOS/nixpkgs/pull/104303#issuecomment-734969279
+###### Motivation for this change
+Update metals to 0.9.7
 
-> Buy ASUS UX305CA laptop
+###### Things done
 
-:smile:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105173
+base-commit: 1f5bd20d75273dbc0656f279ee3a23a1cddeff30
