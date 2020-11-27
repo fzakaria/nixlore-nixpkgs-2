@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vultr-cli: 1.0.0 -> 2.0.0
-Date: Fri, 27 Nov 2020 01:19:55 +0000
-Message-ID: <105107.patch.c4a33bd9189b@nixpkgs.nixlore.dev>
-In-Reply-To: <105107@nixpkgs.nixlore.dev>
-References: <105107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/pam: use structured settings for PAM configuration
+Date: Fri, 27 Nov 2020 01:26:51 +0000
+Message-ID: <105098.c734526696@nixpkgs.nixlore.dev>
+In-Reply-To: <105098@nixpkgs.nixlore.dev>
+References: <105098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105107/commits/c4a33bd9189b224e70310faf5c441a2aed91b8ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105098#issuecomment-734526696
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/vultr-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/vultr-cli/default.nix b/pkgs/development/tools/vultr-cli/default.nix
-index ef98d5603d0a..b3b3bd1b9f53 100644
---- a/pkgs/development/tools/vultr-cli/default.nix
-+++ b/pkgs/development/tools/vultr-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "vultr-cli";
--  version = "1.0.0";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "vultr";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1604l36y6pggk72x4avdijq7c90w0as7xamh634a68ymjnd10jv4";
-+    sha256 = "05qxbqq9mlq2jmyj5m9vmgw6s6a3wj06hmxj74g9lgqg8xyfglnh";
-   };
- 
-   vendorSha256 = null;
+Also, you said that your current changes keep the external interface, but we shouldn't feel blocked by this. It isn't used widely in nixpkgs, and people tweaking it in their config would either be happy with an improvement of the pam situation, or they're already overriding the whole module like I do. Either way, it'll probably end up in the release notes anyway.
