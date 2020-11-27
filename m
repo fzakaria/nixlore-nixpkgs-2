@@ -1,31 +1,34 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tmuxPlugins.dracula: init at unstable-2020-12-2
-Date: Fri, 27 Nov 2020 11:01:31 +0000
-Message-ID: <104652.rc531532534@nixpkgs.nixlore.dev>
-In-Reply-To: <104652.patch.4a636081ec9a@nixpkgs.nixlore.dev>
-References: <104652@nixpkgs.nixlore.dev> <104652.patch.4a636081ec9a@nixpkgs.nixlore.dev>
+Subject: Re: RFC fixing build-mix
+Date: Fri, 27 Nov 2020 11:02:44 +0000
+Message-ID: <105002.c734778875@nixpkgs.nixlore.dev>
+In-Reply-To: <105002@nixpkgs.nixlore.dev>
+References: <105002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104652#discussion_r531532534
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105002#issuecomment-734778875
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -127,6 +127,17 @@ in rec {
-> [...]
-> +    pluginName = "dracula";
-> +    version = "1.0.1";
-> +    src = fetchFromGitHub {
-> +      owner = "dracula";
-> +      repo = "tmux";
-> +      rev = "cb1d420a6267c600a8ef0e7a3c00e2474b30ae99";
-> +      sha256 = "1hz2grgq6h9lb0n33rl12qjslnky6zs4r494fcb9h08vym9z9sj0";
-> +    };
+@NobbZ Thanks for joining the RFC!
+I've prepared a phx.new repo with some nix basics
+https://github.com/happysalada/nix_demo
+It includes a shell.nix (start the server with  `iex -S mix phx.server`)
+I included 3 scripts to test the various tools (nix-elixir, mix-to-nix, build_mix)
+All the relevant instructions to test are in the readme.
+I tried using nixpkgs-unstable to test the water. All 3 tools fail the build.
+As far as I know, the nix-elixir failure seems to be due to an old rebar3 package, so it should be a matter of just waiting for the next update of the channel (the rebar3 version update has been merged recently).
 
-:books: Would it be possible to add the meta attributes, you can look at [resurrect](https://github.com/NixOS/nixpkgs/blob/440c5808a18980909ca2eb349d4819d266967e49/pkgs/misc/tmux-plugins/default.nix#L294-L319) as an example (omit `longDescription` if unavailable).
+@DianaOlympos Thank you for your comment.
+Have you checked the https://github.com/hauleth/nix-elixir. tool? It seems to me the closest to getting something that would work. 
+To relate to the discussion you posted, nix-elixir is not trying to be a Fixed Output Derivation tool, that makes it simpler, that's why I think it's a simpler task to integrate it into nixpkgs I think.
+That discussion made me discover this repo https://github.com/cw789/elixir_nix_seed
+It looks quite complete, I'm going to add a deeper look.
+(Thanks also for posting that discussion, I'll read it in more details. I'm definitely game to help in the maintenance of the ecosystem).
 
-You will also need to add yourself as a maintainer of this package. Add yourself to the maintainer list which you can find [here](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix). It should be updated in its own commit with the message `maintainers: add <username>`.
+To summarize my point.
+- I think there are many things that can be done, however integrating something like what nix-elixir is doing seems to be the easiest step forward. (it definitely leaves some problems to be addressed.)
 
-You can find your `githubId` with `curl -s https://api.github.com/users/kyleondy | jq '.id'`
+Last, personally, I would really like a helper or an example to build a Phoenix project. I think it could remove a tremendous hurdle for the Elixir community to join the Nix ecosystem.
