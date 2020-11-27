@@ -1,20 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Doc: what's the correct info string for a shell session?
-Date: Fri, 27 Nov 2020 23:40:42 +0000
-Message-ID: <105186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 1.0.5 -> 1.0.6
+Date: Fri, 27 Nov 2020 23:41:16 +0000
+Message-ID: <105145.c735012041@nixpkgs.nixlore.dev>
+In-Reply-To: <105145@nixpkgs.nixlore.dev>
+References: <105145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105186
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105145#issuecomment-735012041
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar requested using ShellSession in https://github.com/NixOS/nixpkgs/pull/105007#discussion_r530916783
+Result of `nixpkgs-review pr 105145` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I see various references to using `console` for sh-session files.
+  1 package built:
 
-Is there some canonical documentation we can find to favor one over the other?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/105186
+- broot
