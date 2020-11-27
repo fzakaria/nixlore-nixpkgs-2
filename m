@@ -1,25 +1,19 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sm64ex: unstable-2020-06-19 -> unstable-2020-10-09
-Date: Fri, 27 Nov 2020 01:56:41 +0000
-Message-ID: <97657.rc531331456@nixpkgs.nixlore.dev>
-In-Reply-To: <97657.rc531308895@nixpkgs.nixlore.dev>
-References: <97657@nixpkgs.nixlore.dev> <97657.rc531308895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uqm: fix build
+Date: Fri, 27 Nov 2020 13:33:54 +0000
+Message-ID: <97919.c734837431@nixpkgs.nixlore.dev>
+In-Reply-To: <97919@nixpkgs.nixlore.dev>
+References: <97919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97657#discussion_r531331456
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97919#issuecomment-734837431
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/sm64ex/default.nix b/pkgs/games/sm64ex/default.nix
-> @@ -25,14 +25,14 @@
->  }:
->  
->  stdenv.mkDerivation rec {
-> -  pname = "sm64ex";
-> -  version = "unstable-2020-06-19";
-> +  pname = "sm64ex-unstable";
-> +  version = "2020-10-09";
+> > uqm uses SDL_image to load the images and apparently SDL_image [locates the appropriate libraries dynamically](https://www.libsdl.org/projects/SDL_image/release-1.2.html). uqm build never refers to libpng directly.
+> 
+> So if that's the case, then we ideally should fix `SDL_image` instead (Cc: @lovek323 who's the maintainer).
 
-See https://github.com/NixOS/nixpkgs/issues/68518, it's supposed to be like that
+@aszlig Can you do that instead of adding the missing dependency to here?
