@@ -1,29 +1,22 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Elasticsearch 7.8.1
-Date: Thu, 26 Nov 2020 02:23:37 +0000
-Message-ID: <96533.c734035274@nixpkgs.nixlore.dev>
-In-Reply-To: <96533@nixpkgs.nixlore.dev>
-References: <96533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GVST: init at 0.0.1-beta
+Date: Fri, 27 Nov 2020 01:28:27 +0000
+Message-ID: <96190.rc531306421@nixpkgs.nixlore.dev>
+In-Reply-To: <96190.patch.5d98a93dbce6@nixpkgs.nixlore.dev>
+References: <96190@nixpkgs.nixlore.dev> <96190.patch.5d98a93dbce6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96533#issuecomment-734035274
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96190#discussion_r531306421
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 96533` [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/audio/GVST/default.nix b/pkgs/applications/audio/GVST/default.nix
+> @@ -0,0 +1,77 @@
+> +{ stdenv
+> +, lib
 
-  11 packages built:
-
-- elasticsearch7
-- elasticsearch7-oss
-- filebeat7
-- heartbeat7
-- journalbeat7
-- kibana7
-- kibana7-oss
-- logstash7
-- logstash7-oss
-- metricbeat7
-- packetbeat7
+```suggestion
+{ stdenv
+```
