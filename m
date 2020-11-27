@@ -1,15 +1,15 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/71] Native support for Apple Silicon
-Date: Fri, 27 Nov 2020 22:25:34 +0000
-Message-ID: <105026.c735002432@nixpkgs.nixlore.dev>
-In-Reply-To: <105026@nixpkgs.nixlore.dev>
-References: <105026@nixpkgs.nixlore.dev>
+Subject: Re: Convert Ruby from Docbook to Commonmark
+Date: Fri, 27 Nov 2020 23:05:43 +0000
+Message-ID: <104972.c735007896@nixpkgs.nixlore.dev>
+In-Reply-To: <104972@nixpkgs.nixlore.dev>
+References: <104972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-735002432
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104972#issuecomment-735007896
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kisik21 Right, that makes sense. Thanks!
+I'll tackle this one.
