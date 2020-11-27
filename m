@@ -1,15 +1,15 @@
-From: "StefanSchroeder" <StefanSchroeder@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] #104970: Update and rename perl.xml to perl.md
-Date: Fri, 27 Nov 2020 20:20:41 +0000
-Message-ID: <105175.c734974677@nixpkgs.nixlore.dev>
-In-Reply-To: <105175@nixpkgs.nixlore.dev>
-References: <105175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-20.09] libxml2: fix CVE-2020-24977
+Date: Fri, 27 Nov 2020 20:37:31 +0000
+Message-ID: <105171.merged.1606509451@nixpkgs.nixlore.dev>
+In-Reply-To: <105171@nixpkgs.nixlore.dev>
+References: <105171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105175#issuecomment-734974677
-X-GitHub-Login: StefanSchroeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105171
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have deliberately not updated the index.xml, because I expect that the PR will be rejected. But I am interested in the review comments to improve it before actually merging it.
+Merged into staging-20.09 as 311d91b4e0436e0d7f5fd1e3de0ce11644914a31.
