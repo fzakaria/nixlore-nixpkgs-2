@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waifu2x-converter-cpp: 5.2.4 -> 5.3.3, add OpenCL support
-Date: Fri, 27 Nov 2020 11:08:13 +0000
-Message-ID: <100860.merged.1606475293@nixpkgs.nixlore.dev>
-In-Reply-To: <100860@nixpkgs.nixlore.dev>
-References: <100860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-lib: Create flipped version of haskell-lib
+Date: Fri, 27 Nov 2020 11:49:14 +0000
+Message-ID: <100732.c734797242@nixpkgs.nixlore.dev>
+In-Reply-To: <100732@nixpkgs.nixlore.dev>
+References: <100732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100860
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100732#issuecomment-734797242
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33b99efb96d4df3bfdc680e9b5a6d13bcbb2a91a.
+> One potential way forward would be to deprecate the use of the current haskell.lib in nixpkgs, and switch over to the flipped set.
+
+Yes, that would be possible. Personally, I don't think the benefits are worth the effort, though. If someone else wants to pick up that torch and run with it, I would not object. I'm just not going to do it myself.
