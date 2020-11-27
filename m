@@ -1,22 +1,34 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "StefanSchroeder" <StefanSchroeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vimPlugins: fix coc-markdownlint and coc-vimlsp
-Date: Fri, 27 Nov 2020 20:19:07 +0000
-Message-ID: <105174.c734974177@nixpkgs.nixlore.dev>
-In-Reply-To: <105174@nixpkgs.nixlore.dev>
-References: <105174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] #104970: Update and rename perl.xml to perl.md
+Date: Fri, 27 Nov 2020 20:19:08 +0000
+Message-ID: <105175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105174#issuecomment-734974177
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105175
+X-GitHub-Login: StefanSchroeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's worth noting that there are other `coc.nvim` plugins that might also suffer from the same issue, that I didn't "fix" with this PR since I don't personally use them. They are:
+###### Motivation for this change
+Addresses #104970, conversion of Docbook language-support for Perl to CommonMark.
 
-* `coc-clap`
-* `coc-denite`
-* `coc-explorer`
-* `coc-fzf`
-* `coc-neco`
-* `coc-spell-checker`
+@ryantm
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105175
+base-commit: 83cbad92d73216bb0d9187c56cce0b91f9121d5a
