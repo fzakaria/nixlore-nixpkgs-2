@@ -1,15 +1,15 @@
-From: "StefanSchroeder" <StefanSchroeder@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Convert Perl from Docbook to CommonMark
-Date: Fri, 27 Nov 2020 20:16:55 +0000
-Message-ID: <104970.c734973584@nixpkgs.nixlore.dev>
-In-Reply-To: <104970@nixpkgs.nixlore.dev>
-References: <104970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/71] Native support for Apple Silicon
+Date: Fri, 27 Nov 2020 22:11:02 +0000
+Message-ID: <105026.c735000324@nixpkgs.nixlore.dev>
+In-Reply-To: <105026@nixpkgs.nixlore.dev>
+References: <105026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104970#issuecomment-734973584
-X-GitHub-Login: StefanSchroeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105026#issuecomment-735000324
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done. Works on my machine. Will send PR. Roast me.
+@dhess you could mix and match two Nixpkgs evaluations for x86_64 and aarch64 in one environment, though it needs to be done manually. Something like `nixpkgs.buildEnv { buildInputs = [ nixpkgs-x86_64.python nixpkgs.hello ]; }`?
