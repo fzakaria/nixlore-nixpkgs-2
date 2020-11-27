@@ -1,37 +1,44 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "JesusMtnez" <jesusmartinez93@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ammonite: 2.2.0 -> 2.3.8
-Date: Fri, 27 Nov 2020 05:41:01 +0000
-Message-ID: <105115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ammonite: 2.2.0 -> 2.3.8
+Date: Fri, 27 Nov 2020 05:41:02 +0000
+Message-ID: <105115.patch.8f46b51e8661@nixpkgs.nixlore.dev>
+In-Reply-To: <105115@nixpkgs.nixlore.dev>
+References: <105115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105115/commits/8f46b51e86610892f642ccd51f97a72733d25f54
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump ammonite to latest release `2.3.8`.
-
-Updated using:
-```shell 
-nix-shell maintainers/scripts/update.nix --argstr package ammonite_2_12
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105115
-base-commit: 215337d484db4d981bd88ecf241fae2a263eacf2
+ pkgs/development/tools/ammonite/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/ammonite/default.nix b/pkgs/development/tools/ammonite/default.nix
+index c3a578f18b8c..87a7afde5ebc 100644
+--- a/pkgs/development/tools/ammonite/default.nix
++++ b/pkgs/development/tools/ammonite/default.nix
+@@ -9,7 +9,7 @@ let
+   common = { scalaVersion, sha256 }:
+     stdenv.mkDerivation rec {
+       pname = "ammonite";
+-      version = "2.2.0";
++      version = "2.3.8";
+ 
+       src = fetchurl {
+         url =
+@@ -75,10 +75,10 @@ let
+ in {
+   ammonite_2_12 = common {
+     scalaVersion = "2.12";
+-    sha256 = "9xe4GT5YpVCtDPaZvi9PZwFW/wcNhg+QCdbJ4Tl2lFk=";
++    sha256 = "1kzk0437h2wd9jhwkvjkiaj6mscz4bh85iv266x9zz4zssb355hs";
+   };
+   ammonite_2_13 = common {
+     scalaVersion = "2.13";
+-    sha256 = "KRwh2YOcHpXLA9BlBKzkc9oswdOQbcm3WVqgYaGyi4A=";
++    sha256 = "0js84m6yqjd7d77md38z6nk3qzlm1ms8brzczaw05zq2c90pdbz7";
+   };
+ }
