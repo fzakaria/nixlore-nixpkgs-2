@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: Propagate packageOverrides to pythonForBuild
-Date: Fri, 27 Nov 2020 15:15:29 +0000
-Message-ID: <105113.c734880857@nixpkgs.nixlore.dev>
-In-Reply-To: <105113@nixpkgs.nixlore.dev>
-References: <105113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ammonite: 2.2.0 -> 2.3.8
+Date: Fri, 27 Nov 2020 15:15:30 +0000
+Message-ID: <105115.r540049408@nixpkgs.nixlore.dev>
+In-Reply-To: <105115@nixpkgs.nixlore.dev>
+References: <105115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105113#issuecomment-734880857
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105115#pullrequestreview-540049408
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As follow-up of https://github.com/NixOS/nixpkgs/pull/104201 I think it would be good if we get rid of passing around `pythonForBuild` explicitly but instead have `pythonPackagesBuildHost`, for uniformity. As far as I can see that would solve this issue.
+Approved.
+
+Reviewed-by: NeQuissimus <NeQuissimus@users.noreply.github.com>
