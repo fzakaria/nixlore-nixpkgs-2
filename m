@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clamav: enable unit tests, add libjson-c, disable rar explicitly
-Date: Fri, 27 Nov 2020 18:24:11 +0000
-Message-ID: <105074.c734945526@nixpkgs.nixlore.dev>
-In-Reply-To: <105074@nixpkgs.nixlore.dev>
-References: <105074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-canary: 0.0.115 -> 0.0.116
+Date: Fri, 27 Nov 2020 18:33:19 +0000
+Message-ID: <105164.c734947706@nixpkgs.nixlore.dev>
+In-Reply-To: <105164@nixpkgs.nixlore.dev>
+References: <105164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105074#issuecomment-734945526
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105164#issuecomment-734947706
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated with improved wording as suggested.
+#105163 is PTB, this is Canary
