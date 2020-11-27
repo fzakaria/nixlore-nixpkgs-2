@@ -1,33 +1,75 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] make-desktopitem: desktop-file-utils is a nativeBuildInput
-Date: Fri, 27 Nov 2020 00:18:06 +0000
-Message-ID: <105099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] make-desktopitem: desktop-file-utils is a nativeBuildInput
+Date: Fri, 27 Nov 2020 00:18:07 +0000
+Message-ID: <105099.patch.ae5764621df9@nixpkgs.nixlore.dev>
+In-Reply-To: <105099@nixpkgs.nixlore.dev>
+References: <105099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105099/commits/ae5764621df9499a28db96499b9dc8ddbda7f57c
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This fixes cross-compilation of a NixOS with the manual enabled.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105099
-base-commit: bd1de18f6ce345596c87e305c1976180b6784537
+ .../make-desktopitem/default.nix              | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/build-support/make-desktopitem/default.nix b/pkgs/build-support/make-desktopitem/default.nix
+index 8e51dc1b8480..329286bd3628 100644
+--- a/pkgs/build-support/make-desktopitem/default.nix
++++ b/pkgs/build-support/make-desktopitem/default.nix
+@@ -12,16 +12,16 @@
+ , mimeType ? null
+ , categories ? null
+ , startupNotify ? null
+-, extraDesktopEntries ? {} # Extra key-value pairs to add to the [Desktop Entry] section. This may override other values
++, extraDesktopEntries ? { } # Extra key-value pairs to add to the [Desktop Entry] section. This may override other values
+ , extraEntries ? "" # Extra configuration. Will be appended to the end of the file and may thus contain extra sections
+ , fileValidation ? true # whether to validate resulting desktop file.
+ }:
+-
+ let
+   # like builtins.toString, but null -> null instead of null -> ""
+-  nullableToString = value: if value == null then null
+-        else if builtins.isBool value then lib.boolToString value
+-        else builtins.toString value;
++  nullableToString = value:
++    if value == null then null
++    else if builtins.isBool value then lib.boolToString value
++    else builtins.toString value;
+ 
+   # The [Desktop entry] section of the desktop file, as attribute set.
+   mainSection = {
+@@ -39,16 +39,19 @@ let
+ 
+   # Map all entries to a list of lines
+   desktopFileStrings =
+-    ["[Desktop Entry]"]
++    [ "[Desktop Entry]" ]
+     ++ builtins.filter
+       (v: v != null)
+       (lib.mapAttrsToList
+         (name: value: if value != null then "${name}=${value}" else null)
+         mainSection
+       )
+-    ++ (if extraEntries == "" then [] else ["${extraEntries}"]);
++    ++ (if extraEntries == "" then [ ] else [ "${extraEntries}" ]);
+ in
+-runCommandLocal "${name}.desktop" {}
++runCommandLocal "${name}.desktop"
++{
++  nativeBuildInputs = [ desktop-file-utils ];
++}
+   (''
+     mkdir -p "$out/share/applications"
+     cat > "$out/share/applications/${name}.desktop" <<EOF
+@@ -56,5 +59,5 @@ runCommandLocal "${name}.desktop" {}
+     EOF
+   '' + lib.optionalString fileValidation ''
+     echo "Running desktop-file validation"
+-    ${desktop-file-utils}/bin/desktop-file-validate "$out/share/applications/${name}.desktop"
++    desktop-file-validate "$out/share/applications/${name}.desktop"
+   '')
