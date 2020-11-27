@@ -1,19 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-lib: Create flipped version of haskell-lib
-Date: Fri, 27 Nov 2020 10:26:06 +0000
-Message-ID: <100732.c734763158@nixpkgs.nixlore.dev>
-In-Reply-To: <100732@nixpkgs.nixlore.dev>
-References: <100732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: pyxdg: 0.26 -> 0.27
+Date: Fri, 27 Nov 2020 10:38:42 +0000
+Message-ID: <101045.rc531520541@nixpkgs.nixlore.dev>
+In-Reply-To: <101045.rc531470646@nixpkgs.nixlore.dev>
+References: <101045@nixpkgs.nixlore.dev> <101045.rc531470646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100732#issuecomment-734763158
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101045#discussion_r531520541
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the following problem. I agree that the flipped style gives nicer code, but IMHO the opportunity to change the functions in Nixpkgs has passed. It's too late. We have tons of code that use the current argument order and we cannot chance our functions without causing a major annoyance to our users. Now, adding a second set of functions that do the same thing but with their arguments reversed feels like a really bad idea. The last thing I want is to have code within Nixpkgs use two different sets of functions that share the same name but have their arguments reversed. That is not going to improve the readability of that code, which kinda defeats the purpose of this whole endeavor. 
+> diff --git a/pkgs/development/python-modules/pyxdg/default.nix b/pkgs/development/python-modules/pyxdg/default.nix
+> @@ -1,30 +1,33 @@
+> [...]
+> -  patches = [
+> -    # see: https://gitlab.freedesktop.org/xdg/pyxdg/-/merge_requests/5
+> -    (fetchpatch {
+> -      url = "https://gitlab.freedesktop.org/xdg/pyxdg/-/commit/78405aaa34463db2c6f33ca28ae2293dd3bb1e91.patch";
+> -      sha256 = "17cjax546rkqv5kvwczjqjdd6vmlvcxjanz0296dlfq23j2wbx63";
+> -    })
+> -  ];
+> +  #Currently these tests fail (4 errors, 4 warnings)
 
-So, basically, I think that these new functions give nicer code and I am all for people using them, but I am against people using them in Nixpkgs. Which begs the question of whether these functions should be a part of Nixpkgs ... and I tend to think: no, they should not.
-
-Can you see my point?
+Done, the tests are still failing and I've removed references to the tests.
