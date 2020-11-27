@@ -1,19 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terminal-typeracer: init at 2.0.2
-Date: Fri, 27 Nov 2020 09:23:01 +0000
-Message-ID: <93697.c734735070@nixpkgs.nixlore.dev>
-In-Reply-To: <93697@nixpkgs.nixlore.dev>
-References: <93697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/croc: init
+Date: Fri, 27 Nov 2020 10:35:26 +0000
+Message-ID: <93629.r539874035@nixpkgs.nixlore.dev>
+In-Reply-To: <93629@nixpkgs.nixlore.dev>
+References: <93629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93697#issuecomment-734735070
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93629#pullrequestreview-539874035
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 93697` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Full bonus points awarded for having upstream add the ability to specify a password file 🎉 
 
-- terminal-typeracer
+I'm happy to merge this PR now. Thanks for your hard work. Call it a stretch goal... but if you were to submit a PR upstream to get your relevant changes into the [upstream unit](https://github.com/schollz/croc/blob/d1c2777906aab0fd54ea938a71afa79c17eda672/croc.service) I'm sure it would be greatly appreciated. Then we could open a PR in nixpkgs to stop providing our own `systemd` unit and just include+customize the upstream unit via `systemd.packages`, significantly reducing the lines of code in this module.
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
