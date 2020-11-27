@@ -1,23 +1,29 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remarkable2-toolchain: init at 2.5.2
-Date: Fri, 27 Nov 2020 03:39:38 +0000
-Message-ID: <103030.r539691546@nixpkgs.nixlore.dev>
-In-Reply-To: <103030@nixpkgs.nixlore.dev>
-References: <103030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdr-plus: init at 2020-10-29
+Date: Fri, 27 Nov 2020 09:26:18 +0000
+Message-ID: <102922.rc531478735@nixpkgs.nixlore.dev>
+In-Reply-To: <102922.patch.9d95646336ca@nixpkgs.nixlore.dev>
+References: <102922@nixpkgs.nixlore.dev> <102922.patch.9d95646336ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103030#pullrequestreview-539691546
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102922#discussion_r531478735
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/hdr-plus/default.nix b/pkgs/applications/graphics/hdr-plus/default.nix
+> @@ -0,0 +1,38 @@
+> +{ stdenv, fetchFromGitHub
+> +, cmake, halide
+> +, libpng, libjpeg, libtiff, libraw
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "hdr-plus-unstable";
+> +  version = "2020-10-29";
 
-LGTM: This... installed *something*.
-
-I suspect, however, you probably want to fix the fixup phase, because I'm concerned it's doing weird things to the target sysroot.
-
-But... this is the same as what the remarkable 1 toolchain does, so LGTM.
-
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+```suggestion
+  pname = "hdr-plus";
+  version = "unstable-2020-10-29";
+```
