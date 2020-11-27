@@ -1,16 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uwc: Init at 1.0.4
-Date: Fri, 27 Nov 2020 16:37:10 +0000
-Message-ID: <105144.c734914060@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2020 16:42:04 +0000
+Message-ID: <105144.c734915693@nixpkgs.nixlore.dev>
 In-Reply-To: <105144@nixpkgs.nixlore.dev>
 References: <105144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105144#issuecomment-734914060
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105144#issuecomment-734915693
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Hi! I'm an experimental bot. My goal is to guide this PR through its stages, hopefully ending with a merge. You can read up on the usage [here](https://github.com/timokau/marvin-mk2/blob/deployed/USAGE.md).
+/status needs_merger
