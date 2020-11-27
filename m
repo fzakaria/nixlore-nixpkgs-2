@@ -1,21 +1,28 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ammonite: 2.2.0 -> 2.3.8
-Date: Fri, 27 Nov 2020 12:56:18 +0000
-Message-ID: <105115.c734822699@nixpkgs.nixlore.dev>
-In-Reply-To: <105115@nixpkgs.nixlore.dev>
-References: <105115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Appcpm: init at 0.994
+Date: Fri, 27 Nov 2020 13:09:13 +0000
+Message-ID: <105137.r539967900@nixpkgs.nixlore.dev>
+In-Reply-To: <105137@nixpkgs.nixlore.dev>
+References: <105137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105115#issuecomment-734822699
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105137#pullrequestreview-539967900
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both packages (2.12 and 2.13) build but won't execute. Might be a shell quoting problem?
-```result/bin/amm
-Error: Could not find or load main class ammonite.Main --no-remote-logging
-Caused by: java.lang.ClassNotFoundException: ammonite.Main --no-remote-logging
-```
+Approved.
 
-Edit: probably to do with line 26
+Looks good to me
+
+Tested OK on `linux x86` and `darwin x86`
+
+Result of `nixpkgs-review pr 105137` [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- perl530Packages.Appcpm
+- perl532Packages.Appcpm
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
