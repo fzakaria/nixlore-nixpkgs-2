@@ -1,37 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frostwire-bin: 6.8.7 -> 6.8.8
-Date: Fri, 27 Nov 2020 19:07:50 +0000
-Message-ID: <105167.patch.d0f04c7c82e3@nixpkgs.nixlore.dev>
-In-Reply-To: <105167@nixpkgs.nixlore.dev>
-References: <105167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.py-air-control: init at 2.1.0
+Date: Fri, 27 Nov 2020 19:09:28 +0000
+Message-ID: <105078.rc531736377@nixpkgs.nixlore.dev>
+In-Reply-To: <105078.patch.6c86b393aec3@nixpkgs.nixlore.dev>
+References: <105078@nixpkgs.nixlore.dev> <105078.patch.6c86b393aec3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105167/commits/d0f04c7c82e3757bfe32940e284ab91bb00cc5b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105078#discussion_r531736377
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/py-air-control/default.nix b/pkgs/development/python-modules/py-air-control/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "0g9qkaygjyyxkhgx51m8hhj9inlzmynzw6l4vp7g1cflrn8g3i92";
+> +  };
+> +
+> +  propagatedBuildInputs = [ pycryptodomex coapthon3 ];
+> +
+> +  # Disabling tests because they are not included in the package.
+> +  doCheck = false;
 
-diff --git a/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix b/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix
-index b9ee526bbe50..364aeac550e6 100644
---- a/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix
-+++ b/pkgs/applications/networking/p2p/frostwire/frostwire-bin.nix
-@@ -3,12 +3,12 @@
- with stdenv.lib;
- 
- stdenv.mkDerivation rec {
--  version = "6.8.7";
-+  version = "6.8.8";
-   pname = "frostwire";
- 
-   src = fetchurl {
-     url = "https://dl.frostwire.com/frostwire/${version}/frostwire-${version}.amd64.tar.gz";
--    sha256 = "1m9v4abm8jbyz46hin63vi6irs32n1xzg85bdyb48vpdxh6iwv04";
-+    sha256 = "0zxk0nv7m1k4n8n82h1rkh239a58s7j643lgqbw3qx45bdy4sf4k";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Please see if the github repo has tests
+
+There are no tests included. Please try to checkout from source and check if they have unit tests, and try to run them. Unit tests give a good indication that they package has a high degree of validity and correctness given the python package set.
+
+If tests are not available, then please use `pythonImportsCheck` to import the most important modules. This isn't as good as unit tests, but will usually give a good indication of run-time errors. Please see [pythonImportsCheck documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck) for more information.
