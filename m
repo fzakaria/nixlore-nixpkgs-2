@@ -1,28 +1,33 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Changing the maintainer for google-chrome
-Date: Fri, 27 Nov 2020 13:23:59 +0000
-Message-ID: <105085.c734833385@nixpkgs.nixlore.dev>
-In-Reply-To: <105085@nixpkgs.nixlore.dev>
-References: <105085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] autorandr: Install manpage
+Date: Fri, 27 Nov 2020 13:34:43 +0000
+Message-ID: <105142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105085#issuecomment-734833385
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105142
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@msteen thanks for this issue and feel free to remove yourself as Chrome maintainer (I can merge the PR if you ping me).
+###### Motivation for this change
 
-> @primeos You maybe?
+Manpage present in the source, but not not installed
 
-I can maintain it in the meantime. Or as noted in `google-chrome/default.nix`:
-```
-# Note from primeos: By updating Chromium I also update Google Chrome and
-# will try to merge PRs and respond to issues but I'm not actually using
-# Google Chrome.
-```
+###### Things done
 
-I can help with / handle any issues/PRs. However, as I'm not using Google Chrome I might miss some run-time issues (I only perform very basic testing for each major release). For that reason I'd like to leave this issue open (at least for some time) in case anyone would like to fill that role (testing and keeping up with changes) and respond to / handle issues/PRs. I'd mainly like to avoid the testing part as I don't have a good setup for that.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-So if someone(s) would like to help me maintain Chrome (mainly testing PRs, creating PRs to fix (GitHub) issues, and handling GitHub issues) that'd be very helpful :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105142
+base-commit: 1f5bd20d75273dbc0656f279ee3a23a1cddeff30
