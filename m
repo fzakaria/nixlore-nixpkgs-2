@@ -1,17 +1,30 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.66.2 -> 2.66.3
-Date: Fri, 27 Nov 2020 22:58:51 +0000
-Message-ID: <105181.r540207612@nixpkgs.nixlore.dev>
-In-Reply-To: <105181@nixpkgs.nixlore.dev>
-References: <105181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] #104970: Update and rename perl.xml to perl.md
+Date: Fri, 27 Nov 2020 22:59:36 +0000
+Message-ID: <105175.rc531803297@nixpkgs.nixlore.dev>
+In-Reply-To: <105175.r540207694@nixpkgs.nixlore.dev>
+References: <105175@nixpkgs.nixlore.dev> <105175.r540207694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105181#pullrequestreview-540207612
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105175#discussion_r531803297
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/languages-frameworks/perl.md b/doc/languages-frameworks/perl.md
+> @@ -0,0 +1,181 @@
+> [...]
+> +You can fix the script by changing the first line to:
+> +
+> +```
+> +#!/usr/bin/env perl
+> +```
+> +to take the Perl installation from the `PATH` environment variable, or invoke Perl directly with:
+> +
+> +```
 
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+```suggestion
+```ShellSession
+```
+Please use ShellSession for these ones.
