@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdr-plus: init at 2020-10-29
-Date: Fri, 27 Nov 2020 18:13:06 +0000
-Message-ID: <102922.c734942927@nixpkgs.nixlore.dev>
-In-Reply-To: <102922@nixpkgs.nixlore.dev>
-References: <102922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.03] ant: 1.10.2 -> 1.10.9 [20.03]
+Date: Fri, 27 Nov 2020 19:42:56 +0000
+Message-ID: <102838.c734964386@nixpkgs.nixlore.dev>
+In-Reply-To: <102838@nixpkgs.nixlore.dev>
+References: <102838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102922#issuecomment-734942927
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102838#issuecomment-734964386
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I figured it'd be more stable to include the patch here instead of referring to my PR commit (that I may-or-may-not force-push over again at some point) but sure, will do.
+Thank you for your contribution. Unfortunately it is not in a state to be merged as-is, and NixOS 20.03 is EOL as of today.
+
+Closing.
