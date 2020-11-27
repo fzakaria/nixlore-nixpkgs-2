@@ -1,15 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "alexanderkranga" <alexanderkranga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRubyGem: fix to support bundler install --redownload
-Date: Fri, 27 Nov 2020 10:21:51 +0000
-Message-ID: <104977.c734761454@nixpkgs.nixlore.dev>
-In-Reply-To: <104977@nixpkgs.nixlore.dev>
-References: <104977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromedriver: Switch to Chromium's upstream-info.json
+Date: Fri, 27 Nov 2020 10:24:12 +0000
+Message-ID: <105054.r539866248@nixpkgs.nixlore.dev>
+In-Reply-To: <105054@nixpkgs.nixlore.dev>
+References: <105054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104977#issuecomment-734761454
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105054#pullrequestreview-539866248
+X-GitHub-Login: alexanderkranga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a quick look and it makes sense. The main downside is that it will increase all the program's closure sizes, even those that are not being used for development. Can this be enabled with a flag instead?
+Approved.
+
+https://github.com/NixOS/nixpkgs/issues/85629#issuecomment-734753118
+
+Reviewed-by: alexanderkranga <alexanderkranga@users.noreply.github.com>
