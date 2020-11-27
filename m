@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cirno-999" <cirno-999@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.flask-babel: 1.0.0 -> 2.0.0
-Date: Fri, 27 Nov 2020 14:45:23 +0000
-Message-ID: <100619.reopened.1606488323@nixpkgs.nixlore.dev>
-In-Reply-To: <100619@nixpkgs.nixlore.dev>
-References: <100619@nixpkgs.nixlore.dev>
+Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
+Date: Fri, 27 Nov 2020 15:45:20 +0000
+Message-ID: <100655.c734892017@nixpkgs.nixlore.dev>
+In-Reply-To: <100655@nixpkgs.nixlore.dev>
+References: <100655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100619
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-734892017
+X-GitHub-Login: cirno-999
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Things are moving in container runtime
+https://gitlab.steamos.cloud/steamrt/steamrt/-/wikis/Soldier-release-notes#container-runtime
+`Preparatory work towards being runnable on NixOS`
