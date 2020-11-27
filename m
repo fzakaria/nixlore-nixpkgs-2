@@ -1,33 +1,33 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] copyDesktopItems: add new setup-hook
-Date: Fri, 27 Nov 2020 15:20:40 +0000
-Message-ID: <105151.rc531658434@nixpkgs.nixlore.dev>
-In-Reply-To: <105151.rc531649188@nixpkgs.nixlore.dev>
-References: <105151@nixpkgs.nixlore.dev> <105151.rc531649188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Python: rename internal parameters related to splicing and fix splicing
+Date: Fri, 27 Nov 2020 15:25:10 +0000
+Message-ID: <105155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105151#discussion_r531658434
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105155
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/copy-desktop-items.sh b/pkgs/build-support/setup-hooks/copy-desktop-items.sh
-> @@ -0,0 +1,42 @@
-> [...]
-> +# This hook will copy files which are either given by full path
-> +# or all '*.desktop' files placed inside the 'share/applications'
-> +# folder of each `desktopItems` argument.
-> +
-> +postInstallHooks+=(copyDesktopItems)
-> +
-> +copyDesktopItems() {
-> +    if [ "${dontCopyDesktopItems-}" = 1 ]; then return; fi
+Follow-up to #104201, related to #105113.
 
-I took this syntax directly from another hook. There are many which use the same style, so I copied it:
+###### Motivation for this change
 
-https://github.com/NixOS/nixpkgs/blob/05d408e639f03be0c5db6e5c0d6621081f7106f2/pkgs/build-support/setup-hooks/move-lib64.sh#L11
-https://github.com/NixOS/nixpkgs/blob/05d408e639f03be0c5db6e5c0d6621081f7106f2/pkgs/build-support/setup-hooks/move-sbin.sh#L8
-https://github.com/NixOS/nixpkgs/blob/05d408e639f03be0c5db6e5c0d6621081f7106f2/pkgs/build-support/setup-hooks/update-autotools-gnu-config-scripts.sh#L4
+###### Things done
 
-I'm currently unaware if there is any policy about the hook sh/bash syntax, so I tried to stick with the existing hook style.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105155
+base-commit: e4286f376c26a9ff0afb1a2b4568ed37db3ba14f
