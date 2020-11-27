@@ -1,19 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pfsshell: init at 1.1.1
-Date: Fri, 27 Nov 2020 01:53:07 +0000
-Message-ID: <101248.c734531923@nixpkgs.nixlore.dev>
-In-Reply-To: <101248@nixpkgs.nixlore.dev>
-References: <101248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opera: 68.0.3618.63 -> 71.0.3770.271
+Date: Fri, 27 Nov 2020 01:57:13 +0000
+Message-ID: <101220.c734532707@nixpkgs.nixlore.dev>
+In-Reply-To: <101220@nixpkgs.nixlore.dev>
+References: <101220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101248#issuecomment-734531923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101220#issuecomment-734532707
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 101248` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- pfsshell
+@srid Is this still the latest version of opera?
