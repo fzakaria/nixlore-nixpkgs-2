@@ -1,29 +1,38 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "Aptrug" <Aptrug@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: Add 'how to request merging rights'
-Date: Fri, 27 Nov 2020 10:55:37 +0000
-Message-ID: <101806.rc531529484@nixpkgs.nixlore.dev>
-In-Reply-To: <101806.rc531364388@nixpkgs.nixlore.dev>
-References: <101806@nixpkgs.nixlore.dev> <101806.rc531364388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.vim-easyclip: init at 2019-02-18
+Date: Fri, 27 Nov 2020 12:48:14 +0000
+Message-ID: <101998.c734819584@nixpkgs.nixlore.dev>
+In-Reply-To: <101998@nixpkgs.nixlore.dev>
+References: <101998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101806#discussion_r531529484
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101998#issuecomment-734819584
+X-GitHub-Login: Aptrug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/reviewing-contributions.xml b/doc/contributing/reviewing-contributions.xml
-> @@ -515,19 +515,19 @@
-> [...]
->  <!--
-> -The following paragraph about how to deal with unactive contributors is just a
-> +The following paragraphs about how to deal with unactive contributors is just a
->  proposition and should be modified to what the community agrees to be the right
->  policy.
-> 
->  <para>Please note that contributors with commit rights unactive for more than
->    three months will have their commit rights revoked.</para>
+The thing is, I cannot merge conflicts since I deleted nixpkgs repository fork after I discovered that I can just install missing Vim plugins with home-manager using something like this:
 
-Happy to integrate that in here since we didn't quite reach a conclusion.
-Also, as you mentioned RFC, I'm wondering if we should morph the current discussion into one.
-Any comments on this from the more active members following this discussion?
+```
+  neovim = {
+    plugins = let customPlugins = {
+      vim-easyclip = pkgs.vimUtils.buildVimPlugin {
+        pname = "vim-easyclip";
+        version = "2019-02-18";
+        src = pkgs.fetchFromGitHub {
+          owner = "svermeulen";
+          repo = "vim-easyclip";
+          rev = "f1a3b95463402b30dd1e22dae7d0b6ea858db2df";
+          sha256 = "1y308y4czdzj9ppb0pnc8mkdd393wpwpncvki88aphicjzvw4498";
+        };
+        meta.homepage = "https://github.com/svermeulen/vim-easyclip/";
+      };
+    }; in
+      with pkgs.vimPlugins // customPlugins; [
+        vim-easyclip
+      ];
+  };
+```
+
+So I'm closing this. Sorry for the noise.
