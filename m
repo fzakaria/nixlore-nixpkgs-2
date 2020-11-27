@@ -1,26 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbc: 2.10.3 -> 2.10.5
-Date: Fri, 27 Nov 2020 00:50:09 +0000
-Message-ID: <95310.c734519781@nixpkgs.nixlore.dev>
-In-Reply-To: <95310@nixpkgs.nixlore.dev>
-References: <95310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mangohud: init at 0.4.1
+Date: Fri, 27 Nov 2020 04:52:20 +0000
+Message-ID: <95225.c734643180@nixpkgs.nixlore.dev>
+In-Reply-To: <95225@nixpkgs.nixlore.dev>
+References: <95225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95310#issuecomment-734519781
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95225#issuecomment-734643180
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 95310` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+You should rebase on top of master or unstable and then squash the remaining two commits.
 
-  4 packages failed to build:
+I'd be in favour of merging this as-is and not trying to perfect it by packaging the newest version.  
+Fixing the bug in our ld.so that prevents the upgrade is _way_ outside this PR's scope I think and will probably require a core maintainer to have a look at. Given how busy they are with more important things than an obscure feature of a core library which 2/70000 packages would need, I wouldn't count on that happening anytime soon.  
+Same goes for @MetaDark's #92401.
 
-- or-tools
-- python27Packages.ortools
-- python37Packages.ortools
-- python38Packages.ortools
-
-  1 package built:
-
-- cbc
+We could try would be to patch the new Mangohud to use the v4 loader again that we did manage to get working here but I think that should happen in a separate PR.
