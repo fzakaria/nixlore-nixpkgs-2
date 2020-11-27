@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nmap: 7.80 -> 7.90"
-Date: Fri, 27 Nov 2020 10:30:57 +0000
-Message-ID: <105129.c734765277@nixpkgs.nixlore.dev>
-In-Reply-To: <105129@nixpkgs.nixlore.dev>
-References: <105129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ledger-live-desktop: 2.16.0 -> 2.17.1
+Date: Fri, 27 Nov 2020 10:31:36 +0000
+Message-ID: <105130.rc531515117@nixpkgs.nixlore.dev>
+In-Reply-To: <105130.patch.79c8fa4ac8c5@nixpkgs.nixlore.dev>
+References: <105130@nixpkgs.nixlore.dev> <105130.patch.79c8fa4ac8c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105129#issuecomment-734765277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105130#discussion_r531515117
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/105119#issuecomment-734764303.
+> diff --git a/pkgs/applications/blockchains/ledger-live-desktop/default.nix b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
+> @@ -30,8 +30,7 @@ in appimageTools.wrapType2 rec {
+> [...]
+>      license = licenses.mit;
+> -    maintainers = with maintainers; [ thedavidmeister nyanloutre RaghavSood ];
+> +    maintainers = with maintainers; [ thedavidmeister nyanloutre RaghavSood th0rgal ];
+>      platforms = [ "x86_64-linux" ];
+>    };
+> -}
+> -
+> +}
 
-I would prefer if we add the new license and mark it unfree until this is clarified. If people want a free variant we could add nmap 7.80 as a separate package.
+Please add the missing final new line back.
