@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] todoist-electron: 1.23.0 -> 1.24.0, update license, use desktop icon
-Date: Fri, 27 Nov 2020 09:05:28 +0000
-Message-ID: <101216.merged.1606467928@nixpkgs.nixlore.dev>
-In-Reply-To: <101216@nixpkgs.nixlore.dev>
-References: <101216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update upstream git repository for safe-rm
+Date: Fri, 27 Nov 2020 09:44:23 +0000
+Message-ID: <101386.c734744739@nixpkgs.nixlore.dev>
+In-Reply-To: <101386@nixpkgs.nixlore.dev>
+References: <101386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101216
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101386#issuecomment-734744739
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b56224dfd6b98c0409fbddfc9e7818cb2b250ce.
+@SuperSandro2000 please avoid changing the base branch to avoid spamming tens of maintainers. Thank you :)
