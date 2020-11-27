@@ -1,23 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: malloc_trim memory after history is cleaned
-Date: Fri, 27 Nov 2020 01:21:22 +0000
-Message-ID: <99633.c734525454@nixpkgs.nixlore.dev>
-In-Reply-To: <99633@nixpkgs.nixlore.dev>
-References: <99633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nzbhydra2: init at 3.8.0
+Date: Fri, 27 Nov 2020 01:34:25 +0000
+Message-ID: <99559.rc531311695@nixpkgs.nixlore.dev>
+In-Reply-To: <99559.patch.6876b8b8d7d4@nixpkgs.nixlore.dev>
+References: <99559@nixpkgs.nixlore.dev> <99559.patch.6876b8b8d7d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99633#issuecomment-734525454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99559#discussion_r531311695
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> not sure how to use fetchpatch though
+> diff --git a/pkgs/servers/nzbhydra2/default.nix b/pkgs/servers/nzbhydra2/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "nzbhydra2";
+> +  version = "2.29.1";
+> +
+> +  src = fetchzip {
+> +    url =
+> +      "https://github.com/theotherp/${pname}/releases/download/v${version}/${pname}-${version}-linux.zip";
 
-it normalizes the patch compared to fetchurl to better apply.
-
-> esp that the master version is slightly different than 3.1b - the patch needs some slight adjustments (to not be rejected), which has been done in this one
-> 
-> ofc we can also wait until a new stable version is released, then this patch is going to be irrelevant :)
-
-breaking tmux with bugs will hit a lot of people. Just being careful when fetching pre release patches.
+```suggestion
+    url = "https://github.com/theotherp/${pname}/releases/download/v${version}/${pname}-${version}-linux.zip";
+```
