@@ -1,17 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [coursier] Provided Java environment is not being picked up
-Date: Fri, 27 Nov 2020 15:15:00 +0000
-Message-ID: <105126.c734880650@nixpkgs.nixlore.dev>
-In-Reply-To: <105126@nixpkgs.nixlore.dev>
-References: <105126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: Propagate packageOverrides to pythonForBuild
+Date: Fri, 27 Nov 2020 15:15:29 +0000
+Message-ID: <105113.c734880857@nixpkgs.nixlore.dev>
+In-Reply-To: <105113@nixpkgs.nixlore.dev>
+References: <105113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105126#issuecomment-734880650
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105113#issuecomment-734880857
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JesusMtnez Note that coursier picks up `$JAVA_HOME`, which you can use to override which Java is being used.
-Which actually means that our derivation needs some sort of `unset JAVA_HOME` to be properly clean.
-I am in the process of adding tests to a bunch of packages I personally use, so I'll put a note into my TODO list :)
+As follow-up of https://github.com/NixOS/nixpkgs/pull/104201 I think it would be good if we get rid of passing around `pythonForBuild` explicitly but instead have `pythonPackagesBuildHost`, for uniformity. As far as I can see that would solve this issue.
