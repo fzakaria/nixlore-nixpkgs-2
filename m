@@ -1,19 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "StefanSchroeder" <StefanSchroeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-lib: Don't use tryEval for packagePlatforms
-Date: Fri, 27 Nov 2020 18:59:02 +0000
-Message-ID: <105042.r540141687@nixpkgs.nixlore.dev>
-In-Reply-To: <105042@nixpkgs.nixlore.dev>
-References: <105042@nixpkgs.nixlore.dev>
+Subject: Re: Convert Perl from Docbook to CommonMark
+Date: Fri, 27 Nov 2020 20:16:55 +0000
+Message-ID: <104970.c734973584@nixpkgs.nixlore.dev>
+In-Reply-To: <104970@nixpkgs.nixlore.dev>
+References: <104970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105042#pullrequestreview-540141687
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104970#issuecomment-734973584
+X-GitHub-Login: StefanSchroeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, but I think the hydra stake holders should still have a look
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Done. Works on my machine. Will send PR. Roast me.
