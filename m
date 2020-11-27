@@ -1,22 +1,22 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autorandr: Install manpage
-Date: Fri, 27 Nov 2020 20:14:34 +0000
-Message-ID: <105142.rc531765980@nixpkgs.nixlore.dev>
-In-Reply-To: <105142.rc531615207@nixpkgs.nixlore.dev>
-References: <105142@nixpkgs.nixlore.dev> <105142.rc531615207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins: fix coc-markdownlint and coc-vimlsp
+Date: Fri, 27 Nov 2020 20:19:07 +0000
+Message-ID: <105174.c734974177@nixpkgs.nixlore.dev>
+In-Reply-To: <105174@nixpkgs.nixlore.dev>
+References: <105174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105142#discussion_r531765980
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105174#issuecomment-734974177
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/autorandr/default.nix b/pkgs/tools/misc/autorandr/default.nix
-> @@ -29,6 +29,8 @@ in
->  
->        make install TARGETS='autostart_config' PREFIX=$out DESTDIR=$out
->  
-> +      make install TARGETS='manpage' PREFIX=$out
+It's worth noting that there are other `coc.nvim` plugins that might also suffer from the same issue, that I didn't "fix" with this PR since I don't personally use them. They are:
 
-I added the `man` output.
+* `coc-clap`
+* `coc-denite`
+* `coc-explorer`
+* `coc-fzf`
+* `coc-neco`
+* `coc-spell-checker`
