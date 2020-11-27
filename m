@@ -1,114 +1,56 @@
 From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] thunderbird: use copyDesktopItems hook
-Date: Fri, 27 Nov 2020 14:29:16 +0000
-Message-ID: <105151.patch.c3598cc7d33b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] softmaker-office: use copyDesktopItems hook
+Date: Fri, 27 Nov 2020 14:29:17 +0000
+Message-ID: <105151.patch.ab345bed75d1@nixpkgs.nixlore.dev>
 In-Reply-To: <105151@nixpkgs.nixlore.dev>
 References: <105151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105151/commits/c3598cc7d33b9d4eb2643d28f266a971aac39cb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105151/commits/ab345bed75d14f48443f18992d4439c5a7359f0b
 X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/mailreaders/thunderbird/68.nix      | 13 +++++++------
- .../networking/mailreaders/thunderbird/default.nix | 14 ++++++++------
- 2 files changed, 15 insertions(+), 12 deletions(-)
+ pkgs/applications/office/softmaker/generic.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/68.nix b/pkgs/applications/networking/mailreaders/thunderbird/68.nix
-index ee5b7c5e17b0..60dc12054841 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/68.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/68.nix
-@@ -4,6 +4,7 @@
- , bzip2
- , cargo
- , common-updater-scripts
-+, copyDesktopItems
- , coreutils
- , curl
- , dbus
-@@ -83,6 +84,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/office/softmaker/generic.nix b/pkgs/applications/office/softmaker/generic.nix
+index 29ca574a4174..fbde26058e1b 100644
+--- a/pkgs/applications/office/softmaker/generic.nix
++++ b/pkgs/applications/office/softmaker/generic.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, autoPatchelfHook, makeDesktopItem, makeWrapper
++{ stdenv, fetchurl, autoPatchelfHook, makeDesktopItem, makeWrapper, copyDesktopItems
+ 
+   # Dynamic Libraries
+ , curl, libGL, libX11, libXext, libXmu, libXrandr, libXrender
+@@ -27,6 +27,7 @@ in stdenv.mkDerivation {
+ 
    nativeBuildInputs = [
-     autoconf213
-     cargo
+     autoPatchelfHook
 +    copyDesktopItems
-     gnused
-     llvmPackages.llvm
-     m4
-@@ -262,8 +264,8 @@ stdenv.mkDerivation rec {
+     makeWrapper
+   ];
  
-   doCheck = false;
+@@ -110,17 +111,14 @@ in stdenv.mkDerivation {
+     # remove broken symbolic links
+     find $out -xtype l -ls -exec rm {} \;
  
--  postInstall = let
--    desktopItem = makeDesktopItem {
-+  desktopItems = [
-+    (makeDesktopItem {
-       categories = lib.concatStringsSep ";" [ "Application" "Network" ];
-       desktopName = "Thunderbird";
-       genericName = "Mail Reader";
-@@ -283,12 +285,11 @@ stdenv.mkDerivation rec {
-         "x-scheme-handler/snews"
-         "x-scheme-handler/nntp"
-       ];
--    };
--  in ''
-+    })
-+  ];
-+  postInstall = ''
-     # TODO: Move to a dev output?
-     rm -rf $out/include $out/lib/thunderbird-devel-* $out/share/idl
+-    # Add desktop items
+-    ${desktopItems.planmaker.buildCommand}
+-    ${desktopItems.presentations.buildCommand}
+-    ${desktopItems.textmaker.buildCommand}
 -
--    ${desktopItem.buildCommand}
+     # Add mime types
+     install -D -t $out/share/mime/packages ${pname}/mime/softmaker-*office*${shortEdition}.xml
+ 
+     runHook postInstall
    '';
  
-   preFixup = ''
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index 8295e8dbc871..8f4c96bbbcfb 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -2,6 +2,7 @@
- , bzip2
- , cargo
- , common-updater-scripts
-+, copyDesktopItems
- , coreutils
- , curl
- , dbus
-@@ -82,6 +83,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     autoconf213
-     cargo
-+    copyDesktopItems
-     gnused
-     llvmPackages.llvm
-     m4
-@@ -257,8 +259,8 @@ stdenv.mkDerivation rec {
- 
-   doCheck = false;
- 
--  postInstall = let
--    desktopItem = makeDesktopItem {
-+  desktopItems = [
-+    (makeDesktopItem {
-       categories = lib.concatStringsSep ";" [ "Application" "Network" ];
-       desktopName = "Thunderbird";
-       genericName = "Mail Reader";
-@@ -278,12 +280,12 @@ stdenv.mkDerivation rec {
-         "x-scheme-handler/snews"
-         "x-scheme-handler/nntp"
-       ];
--    };
--  in ''
-+    })
-+  ];
++  desktopItems = builtins.attrValues desktopItems;
 +
-+  postInstall = ''
-     # TODO: Move to a dev output?
-     rm -rf $out/include $out/lib/thunderbird-devel-* $out/share/idl
--
--    ${desktopItem.buildCommand}
-   '';
- 
-   preFixup = ''
+   meta = with stdenv.lib; {
+     description = "An office suite with a word processor, spreadsheet and presentation program";
+     homepage = "https://www.softmaker.com/";
