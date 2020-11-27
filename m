@@ -1,17 +1,26 @@
-From: "cirno-999" <cirno-999@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: Proton 5.13 does not launch because of steam runtime
-Date: Fri, 27 Nov 2020 15:45:20 +0000
-Message-ID: <100655.c734892017@nixpkgs.nixlore.dev>
-In-Reply-To: <100655@nixpkgs.nixlore.dev>
-References: <100655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.kubernetes: 11.0.0 -> 12.0.0
+Date: Fri, 27 Nov 2020 17:00:59 +0000
+Message-ID: <100724.c734922043@nixpkgs.nixlore.dev>
+In-Reply-To: <100724@nixpkgs.nixlore.dev>
+References: <100724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100655#issuecomment-734892017
-X-GitHub-Login: cirno-999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100724#issuecomment-734922043
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Things are moving in container runtime
-https://gitlab.steamos.cloud/steamrt/steamrt/-/wikis/Soldier-release-notes#container-runtime
-`Preparatory work towards being runnable on NixOS`
+Result of `nixpkgs-review pr 100724` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python27Packages.kubernetes
+- python37Packages.rl-coach
+
+  3 packages built:
+
+- patroni
+- python37Packages.kubernetes
+- python38Packages.kubernetes
