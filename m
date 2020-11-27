@@ -1,51 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxml2: fix CVE-2020-24977
-Date: Fri, 27 Nov 2020 19:45:22 +0000
-Message-ID: <105171.patch.94b18a57c1cc@nixpkgs.nixlore.dev>
-In-Reply-To: <105171@nixpkgs.nixlore.dev>
-References: <105171@nixpkgs.nixlore.dev>
+Subject: microcodeIntel update makes ASUS UX305CA unbootable
+Date: Fri, 27 Nov 2020 19:55:22 +0000
+Message-ID: <105172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105171/commits/94b18a57c1cc73659dc804562614ecdf853f7aa7
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105172
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes an out-of-bounds read when using xmllint with the --htmlout
-parameter.
+**Describe the bug**
+Computer shows GRUB boot menu, upon selection of NixOS entry, the screen stays blank indefinitely.
 
-Fixes: CVE-2020-24977
-(cherry picked from commit ab61f1622b617fc4b418341dbfffd143c9dd8605)
+**To Reproduce**
+1. Buy ASUS UX305CA laptop
+2. Update to NixOS 20.09 (any commit since c89ffdc56d3f8147305ad628745f7c0ef2356c20) *OR* NixOS unstable (any commit since a79902f23e9c84a0b6c389f75a91f103e1ef0e5e)
+3. Reboot
+
+**Expected behavior**
+The OS should be able to boot
+
+**Additional context**
+I spent a bit of time reducing this to a single commit. I have this issue on `master` and `release-20.09`.
+The Intel microcode updates in the above commits seem to cause the issue.
+
+**Notify maintainers**
+@mweinelt 
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+  - microcodeIntel
+# a list of nixos modules affected by the problem
+module:
+```
+
 ---
- pkgs/development/libraries/libxml2/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index 5e290b25832d..4a73d851bd9e 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -27,15 +27,20 @@ stdenv.mkDerivation rec {
-     #   https://github.com/NixOS/nixpkgs/pull/63174
-     #   https://github.com/NixOS/nixpkgs/pull/72342
-     ./utf8-xmlErrorFuncHandler.patch
-+    (fetchpatch {
-+      name = "CVE-2019-20388.patch";
-+      url = "https://gitlab.gnome.org/GNOME/libxml2/commit/6088a74bcf7d0c42e24cff4594d804e1d3c9fbca.patch";
-+      sha256 = "070s7al2r2k92320h9cdfc2097jy4kk04d0disc98ddc165r80jl";
-+    })
-     (fetchpatch {
-       name = "CVE-2020-7595.patch";
-       url = "https://gitlab.gnome.org/GNOME/libxml2/commit/0e1a49c8907645d2e155f0d89d4d9895ac5112b5.patch";
-       sha256 = "0klvaxkzakkpyq0m44l9xrpn5kwaii194sqsivfm6zhnb9hhl15l";
-     })
-     (fetchpatch {
--      name = "CVE-2019-20388.patch";
--      url = "https://gitlab.gnome.org/GNOME/libxml2/commit/6088a74bcf7d0c42e24cff4594d804e1d3c9fbca.patch";
--      sha256 = "070s7al2r2k92320h9cdfc2097jy4kk04d0disc98ddc165r80jl";
-+      name = "CVE-2020-24977.patch";
-+      url = "https://gitlab.gnome.org/GNOME/libxml2/commit/50f06b3efb638efb0abd95dc62dca05ae67882c2.patch";
-+      sha256 = "093f1ic5qfiq8nk9mc6b8p1qcs8m9hir3ardr6r5il4zi2dnjrj4";
-     })
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/105172
