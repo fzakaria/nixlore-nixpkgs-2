@@ -1,23 +1,33 @@
-From: "wayofthepie" <wayofthepie@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: convert coq to commonmark
-Date: Fri, 27 Nov 2020 09:17:02 +0000
-Message-ID: <105120.rc531473640@nixpkgs.nixlore.dev>
-In-Reply-To: <105120.rc531459270@nixpkgs.nixlore.dev>
-References: <105120@nixpkgs.nixlore.dev> <105120.rc531459270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goreleaser: 0.145.0 -> 0.147.2
+Date: Fri, 27 Nov 2020 09:17:33 +0000
+Message-ID: <105124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105120#discussion_r531473640
-X-GitHub-Login: wayofthepie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105124
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/index.xml b/doc/languages-frameworks/index.xml
-> @@ -9,7 +9,7 @@
->   <xi:include href="android.section.xml" />
->   <xi:include href="beam.section.xml" />
->   <xi:include href="bower.xml" />
-> - <xi:include href="coq.xml" />
-> + <xi:include href="coq.section.xml" />
+###### Motivation for this change
 
-Currently the markdown gets converted back into docbook first and that is what gets rendered to html. This reads that markdown -> docbook converted output.
+update!
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105124
+base-commit: 19908dd99da03196ffbe9d30e7ee01c7e7cc614d
