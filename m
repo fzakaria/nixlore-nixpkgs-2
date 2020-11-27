@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.ocaml-protoc:_1.2.0_=E2=86=92_2.0?= =?utf-8?q?.2?=
-Date: Fri, 27 Nov 2020 07:30:25 +0000
-Message-ID: <104356.merged.1606462225@nixpkgs.nixlore.dev>
-In-Reply-To: <104356@nixpkgs.nixlore.dev>
-References: <104356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] directx-shader-compiler: init at 1.5.2010
+Date: Fri, 27 Nov 2020 08:10:13 +0000
+Message-ID: <104377.rc531439570@nixpkgs.nixlore.dev>
+In-Reply-To: <104377.rc527671928@nixpkgs.nixlore.dev>
+References: <104377@nixpkgs.nixlore.dev> <104377.rc527671928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104356
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104377#discussion_r531439570
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18370bce2f70681111462eed5479a659c031cb9f.
+> diff --git a/pkgs/tools/graphics/directx-shader-compiler/default.nix b/pkgs/tools/graphics/directx-shader-compiler/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  #
+> +  # Upstream issue: https://github.com/microsoft/DirectXShaderCompiler/issues/3276
+> +  #
+> +  # The following is based on the CI script:
+> +  # https://github.com/microsoft/DirectXShaderCompiler/blob/master/appveyor.yml#L63-L66
+> +  installPhase = ''
+> +    mkdir -p "$out/bin"
+> +    mv bin/dxc* "$out/bin/"
+
+There is one binary and one symlink to it, but I don't want to write the names in the nix expression as it makes it all more brittle (especially since the binary includes the version number).
