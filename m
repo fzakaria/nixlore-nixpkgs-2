@@ -1,57 +1,51 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.wxPython_4_0: build on darwin
-Date: Fri, 27 Nov 2020 14:35:25 +0000
-Message-ID: <97101.c734863686@nixpkgs.nixlore.dev>
+Date: Fri, 27 Nov 2020 15:03:09 +0000
+Message-ID: <97101.c734876019@nixpkgs.nixlore.dev>
 In-Reply-To: <97101@nixpkgs.nixlore.dev>
 References: <97101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97101#issuecomment-734863686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97101#issuecomment-734876019
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For mavproxy to build:
+For plover.stable to build we need to patch the following:
+
+hidapi:
 
 ```patch
-diff --git a/pkgs/applications/science/robotics/mavproxy/default.nix b/pkgs/applications/science/robotics/mavproxy/default.nix
-index c354dad80428..170c7fea2d8a 100644
---- a/pkgs/applications/science/robotics/mavproxy/default.nix
-+++ b/pkgs/applications/science/robotics/mavproxy/default.nix
-@@ -1,5 +1,5 @@
--{ lib, buildPythonApplication, fetchPypi, matplotlib, numpy, pymavlink, pyserial
--, setuptools, wxPython_4_0 }:
-+{ stdenv, buildPythonApplication, fetchPypi, matplotlib, numpy, pymavlink, pyserial
-+, setuptools, wxPython_4_0, billiard, gnureadline }:
- 
- buildPythonApplication rec {
-   pname = "MAVProxy";
-@@ -10,6 +10,11 @@ buildPythonApplication rec {
-     sha256 = "1rbq2nm01212rp5xbl8p8kjl2mpgfppkwjsq3lnfw1v6g0m4359h";
+diff --git a/pkgs/development/python-modules/hidapi/default.nix b/pkgs/development/python-modules/hidapi/default.nix
+index b1c21b106b56..5ffb198b6905 100644
+--- a/pkgs/development/python-modules/hidapi/default.nix
++++ b/pkgs/development/python-modules/hidapi/default.nix
+@@ -9,18 +9,21 @@ buildPythonPackage rec {
+     sha256 = "5a2442928f17ba742d9c53073f48b152051c5747d758d2fefd937543da5ab2e5";
    };
- 
-+  postPatch = ''
+
+-  propagatedBuildInputs =
+-    stdenv.lib.optionals stdenv.isLinux [ libusb1 udev ] ++
+-    stdenv.lib.optionals stdenv.isDarwin [ darwin.IOKit darwin.apple_sdk.frameworks.CoreFoundation ] ++
+-    [ cython ];
+-
+   # Fix the USB backend library lookup
+   postPatch = stdenv.lib.optionalString stdenv.isLinux ''
+     libusb=${libusb1.dev}/include/libusb-1.0
+     test -d $libusb || { echo "ERROR: $libusb doesn't exist, please update/fix this build expression."; exit 1; }
+     sed -i -e "s|/usr/include/libusb-1.0|$libusb|" setup.py
++  '' + stdenv.lib.optionalString stdenv.isDarwin ''
 +    substituteInPlace setup.py \
-+      --replace "opencv-python" ""
-+  '';
++      --replace "subprocess.check_output(['xcrun', '--show-sdk-path']).decode().strip()" '"${darwin.apple_sdk.sdk.version}"'
+   '';
+
++  propagatedBuildInputs =
++    stdenv.lib.optionals stdenv.isLinux [ libusb1 udev ] ++
++    stdenv.lib.optionals stdenv.isDarwin [ darwin.IOKit darwin.apple_sdk.frameworks.CoreFoundation ] ++
++    [ cython ];
 +
-   propagatedBuildInputs = [
-     matplotlib
-     numpy
-@@ -17,12 +22,12 @@ buildPythonApplication rec {
-     pyserial
-     setuptools
-     wxPython_4_0
--  ];
-+  ] ++ stdenv.lib.optionals stdenv.isDarwin [ billiard gnureadline ];
- 
-   # No tests
-   doCheck = false;
- 
--  meta = with lib; {
-+  meta = with stdenv.lib; {
-     description = "MAVLink proxy and command line ground station";
-     homepage = "https://github.com/ArduPilot/MAVProxy";
-     license = licenses.gpl3;
+   meta = with stdenv.lib; {
+     description = "A Cython interface to the hidapi from https://github.com/signal11/hidapi";
+     homepage = "https://github.com/trezor/cython-hidapi";
 ```
