@@ -1,17 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainer scripts: init check-hydra-by-maintainer.nix
-Date: Fri, 27 Nov 2020 10:32:42 +0000
-Message-ID: <101741.c734766079@nixpkgs.nixlore.dev>
-In-Reply-To: <101741@nixpkgs.nixlore.dev>
-References: <101741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qemu: use shared libslirp instead of vendored
+Date: Fri, 27 Nov 2020 15:41:10 +0000
+Message-ID: <101608.c734890490@nixpkgs.nixlore.dev>
+In-Reply-To: <101608@nixpkgs.nixlore.dev>
+References: <101608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101741#issuecomment-734766079
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101608#issuecomment-734890490
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM. Tried it on myself, it was a bit slow probably due to hydra rate limiting requests. Looks like the `packagesWith` function is copied from `maintainers/scripts/build.nix`, perhaps eventually we could have some standard library for querying package metadata.
+<s>Can we pick this up, please? If we had merged this we'd not be affected by CVE-2020-29129.</s>
 
-I think hydra got a bit faster lately.
+My bad, libslirp is affected, not QEMU itself. But I still believe *this* is a good idea.
