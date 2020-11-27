@@ -1,39 +1,51 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-20.09] libxml2: fix CVE-2020-24977
-Date: Fri, 27 Nov 2020 19:45:21 +0000
-Message-ID: <105171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxml2: fix CVE-2020-24977
+Date: Fri, 27 Nov 2020 19:45:22 +0000
+Message-ID: <105171.patch.94b18a57c1cc@nixpkgs.nixlore.dev>
+In-Reply-To: <105171@nixpkgs.nixlore.dev>
+References: <105171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105171/commits/94b18a57c1cc73659dc804562614ecdf853f7aa7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Fixes an out-of-bounds read when using xmllint with the --htmlout
 parameter.
 
 Fixes: CVE-2020-24977
 (cherry picked from commit ab61f1622b617fc4b418341dbfffd143c9dd8605)
-
-Backport #105088
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105171
-base-commit: 3423d0f31ad0a15a8233c7bf5d47681a40dca136
+ pkgs/development/libraries/libxml2/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index 5e290b25832d..4a73d851bd9e 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -27,15 +27,20 @@ stdenv.mkDerivation rec {
+     #   https://github.com/NixOS/nixpkgs/pull/63174
+     #   https://github.com/NixOS/nixpkgs/pull/72342
+     ./utf8-xmlErrorFuncHandler.patch
++    (fetchpatch {
++      name = "CVE-2019-20388.patch";
++      url = "https://gitlab.gnome.org/GNOME/libxml2/commit/6088a74bcf7d0c42e24cff4594d804e1d3c9fbca.patch";
++      sha256 = "070s7al2r2k92320h9cdfc2097jy4kk04d0disc98ddc165r80jl";
++    })
+     (fetchpatch {
+       name = "CVE-2020-7595.patch";
+       url = "https://gitlab.gnome.org/GNOME/libxml2/commit/0e1a49c8907645d2e155f0d89d4d9895ac5112b5.patch";
+       sha256 = "0klvaxkzakkpyq0m44l9xrpn5kwaii194sqsivfm6zhnb9hhl15l";
+     })
+     (fetchpatch {
+-      name = "CVE-2019-20388.patch";
+-      url = "https://gitlab.gnome.org/GNOME/libxml2/commit/6088a74bcf7d0c42e24cff4594d804e1d3c9fbca.patch";
+-      sha256 = "070s7al2r2k92320h9cdfc2097jy4kk04d0disc98ddc165r80jl";
++      name = "CVE-2020-24977.patch";
++      url = "https://gitlab.gnome.org/GNOME/libxml2/commit/50f06b3efb638efb0abd95dc62dca05ae67882c2.patch";
++      sha256 = "093f1ic5qfiq8nk9mc6b8p1qcs8m9hir3ardr6r5il4zi2dnjrj4";
+     })
+   ];
+ 
