@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "wiltaylor" <wiltaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Doc: Converted Bower docs from xml to md
-Date: Sat, 28 Nov 2020 03:29:26 +0000
-Message-ID: <105021.rc531828642@nixpkgs.nixlore.dev>
-In-Reply-To: <105021.patch.2eb20aa8ce72@nixpkgs.nixlore.dev>
-References: <105021@nixpkgs.nixlore.dev> <105021.patch.2eb20aa8ce72@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2020 03:44:03 +0000
+Message-ID: <105021.rc531829828@nixpkgs.nixlore.dev>
+In-Reply-To: <105021.rc531828642@nixpkgs.nixlore.dev>
+References: <105021@nixpkgs.nixlore.dev> <105021.rc531828642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105021#discussion_r531828642
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105021#discussion_r531829828
+X-GitHub-Login: wiltaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +[Bower](https://bower.io) is a package manager for web site front-end components. Bower packages (comprising of build artefacts and sometimes sources) are stored in `git` repositories, typically on Github. The package registry is run by the Bower team with package metadata coming from the *bower.json* file within each package.
 
-There are still some emphasized filenames.
+Sorry. Have updated it.
