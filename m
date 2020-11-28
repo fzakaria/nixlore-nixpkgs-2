@@ -1,15 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/vector: add module
-Date: Sat, 28 Nov 2020 01:48:14 +0000
-Message-ID: <103393.c735026185@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2020 01:49:37 +0000
+Message-ID: <103393.c735026296@nixpkgs.nixlore.dev>
 In-Reply-To: <103393@nixpkgs.nixlore.dev>
 References: <103393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103393#issuecomment-735026185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103393#issuecomment-735026296
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg  eval
+@GrahamcOfBorg eval-nixpkgs-tarball
