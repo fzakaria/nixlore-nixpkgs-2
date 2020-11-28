@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawiki: update 1.34.0 -> 1.34.4 [20.03]
-Date: Fri, 27 Nov 2020 19:49:26 +0000
-Message-ID: <102708.closed.1606506566@nixpkgs.nixlore.dev>
-In-Reply-To: <102708@nixpkgs.nixlore.dev>
-References: <102708@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 96: sympa-6.2.56: 1 advisory [7.8]
+Date: Sat, 28 Nov 2020 10:56:21 +0000
+Message-ID: <102900.c735216691@nixpkgs.nixlore.dev>
+In-Reply-To: <102900@nixpkgs.nixlore.dev>
+References: <102900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102708
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102900#issuecomment-735216691
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Double checked that this is the case and I agree that this doesn't affect us.
