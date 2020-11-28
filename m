@@ -1,19 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haproxy: 2.3.0 -> 2.3.1
-Date: Sat, 28 Nov 2020 17:07:05 +0000
-Message-ID: <105201.c735257047@nixpkgs.nixlore.dev>
-In-Reply-To: <105201@nixpkgs.nixlore.dev>
-References: <105201@nixpkgs.nixlore.dev>
+Subject: Convert Emacs from Docbook to CommonMark
+Date: Sat, 28 Nov 2020 17:07:24 +0000
+Message-ID: <105254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105201#issuecomment-735257047
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105254
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105201` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This issue tracks the conversion of `/doc/builders/packages/emacs.xml` from Docbook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
 
-  1 package built:
+If you intend to work on this conversion, please comment below!
 
-- haproxy
+# Conversion instructions
+
+1. Comment here that you intend to work on it. (Please also post if you stop working on it.)
+2. Checkout a new branch of nixpkgs master.
+3. Edit `doc/builders/packages/index.xml`: change `emacs.xml` to `emacs.section.xml`.
+4. Rename `doc/builders/packages/emacs.xml` to `emacs.section.md`.
+5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Follow [conversion best practices](https://github.com/NixOS/nixpkgs/issues/105243). Use existing `.md` sections for inspiration.
+6. Use `nix-build` from the `doc/` folder to build the manual.
+7. Preview the manual on your computer at `http://0.0.0.0:8000/manual.html` after running from `doc/` folder:
+  ```
+  nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixpkgs'
+  ```
+8. When it looks good, submit a PR and reference this issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/105254
