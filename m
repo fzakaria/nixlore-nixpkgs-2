@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.integers: 0.3.0 -> 0.4.0
-Date: Sat, 28 Nov 2020 21:40:24 +0000
-Message-ID: <105291.patch.1698c57609cd@nixpkgs.nixlore.dev>
-In-Reply-To: <105291@nixpkgs.nixlore.dev>
-References: <105291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] munkres: fix tests on 32-bit systems
+Date: Sat, 28 Nov 2020 21:47:03 +0000
+Message-ID: <105292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105291/commits/1698c57609cda34b6054a2058bf841ad6aba58f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105292
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/integers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tested on i686 and x86_64.
 
-diff --git a/pkgs/development/ocaml-modules/integers/default.nix b/pkgs/development/ocaml-modules/integers/default.nix
-index a949b339c729..ca14c3ca8739 100644
---- a/pkgs/development/ocaml-modules/integers/default.nix
-+++ b/pkgs/development/ocaml-modules/integers/default.nix
-@@ -2,11 +2,11 @@
- 
- buildDunePackage rec {
- 	pname = "integers";
--	version = "0.3.0";
-+	version = "0.4.0";
- 
- 	src = fetchzip {
- 		url = "https://github.com/ocamllabs/ocaml-integers/archive/${version}.tar.gz";
--		sha256 = "1yhif5zh4srh63mhimfx3p5ljpb3lixjdd3i9pjnbj2qgpzlqj8p";
-+		sha256 = "0yp3ab0ph7mp5741g7333x4nx8djjvxzpnv3zvsndyzcycspn9dd";
- 	};
- 
- 	meta = {
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105292
+base-commit: 12b60ed4b7677eb895d771251053045d4c1dbb05
