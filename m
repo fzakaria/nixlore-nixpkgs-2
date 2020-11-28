@@ -1,106 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smpeg2: 412 -> unstable-2017-10-18
-Date: Sat, 28 Nov 2020 21:10:34 +0000
-Message-ID: <105216.c735290917@nixpkgs.nixlore.dev>
-In-Reply-To: <105216@nixpkgs.nixlore.dev>
-References: <105216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.LaTeXML: patch shebangs to use full path to perl on darwin
+Date: Sat, 28 Nov 2020 21:10:50 +0000
+Message-ID: <105271.r540417941@nixpkgs.nixlore.dev>
+In-Reply-To: <105271@nixpkgs.nixlore.dev>
+References: <105271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105216#issuecomment-735290917
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105271#pullrequestreview-540417941
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105216` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  1 package marked as broken and skipped:
+Woops, premature approval.
 
-- frogatto
+`bin/latex*` executables fails on linux x64
 
-  3 packages failed to build:
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-105271]$ results/perl532Packages.LaTeXML/bin/latexml
+/nix/store/93mr9awnj0sb0ca48n1z4ixyyqqrfbbb-coreutils-8.32/bin/env: ‘perl -I/nix/store/03vh3lc5fymqjyck3v3rckbvs36qa74g-perl-5.32.0/lib/perl5/site_perl -I/nix/store/w1kyfhm416v8p8alw5fkd3hxj8d717fv-perl5.32.0-Archive-Zip-1.68/lib/perl5/site_perl -I/nix/st’: No such file or directory
+/nix/store/93mr9awnj0sb0ca48n1z4ixyyqqrfbbb-coreutils-8.32/bin/env: use -[v]S to pass options in shebang lines
 
-- devilutionx
-- hedgewars
-- worldofgoo
-
-  76 packages built:
-
-- SDL2_mixer
-- Sylk
-- _1oom
-- abbaye-des-morts
-- appimage-run
-- augustus
-- cataclysm-dda
-- cataclysm-dda-git
-- chocolateDoom
-- commandergenius
-- crawlTiles
-- crispyDoom
-- deltachat-electron
-- devdocs-desktop
-- easyrpg-player
-- eduke32
-- electronplayer
-- flare
-- gemrb
-- guile-sdl2
-- haskellPackages.Raincat
-- haskellPackages.nyx-game
-- haskellPackages.piyo
-- haskellPackages.sdl2-mixer
-- instead
-- instead-launcher
-- irccloud
-- ivan
-- joplin-desktop
-- julius
-- keeweb
-- ledger-live-desktop
-- liberal-crime-squad
-- lightspark
-- lunar-client
-- marktext
-- minetime
-- molotov
-- mycrypto
-- notable
-- np2kai
-- nuclear
-- nxengine-evo
-- opendune
-- p3x-onenote
-- pingus
-- plexamp
-- python27Packages.pygame_sdl2
-- python27Packages.pysdl2
-- python27Packages.pytmx
-- python37Packages.pygame_sdl2
-- python37Packages.pysdl2
-- python37Packages.pytmx
-- python38Packages.pygame_sdl2
-- python38Packages.pysdl2
-- python38Packages.pytmx
-- renpy
-- retrofe
-- rocksndiamonds
-- runwayml
-- sfrotz
-- smpeg2
-- ssb-patchwork
-- standardnotes
-- station
-- steam-run-native
-- taisei
-- timeular
-- trackballs
-- tusk
-- ultrastardx
-- unityhub
-- wesnoth (wesnoth-dev)
-- wootility
-- zettlr
-- zulip
-
-Failed builds require source to be downloaded separately.
+```
