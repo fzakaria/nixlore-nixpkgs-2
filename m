@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jamulus: 3.6.0 -> 3.6.1
-Date: Sat, 28 Nov 2020 05:57:03 +0000
-Message-ID: <105210.merged.1606543023@nixpkgs.nixlore.dev>
-In-Reply-To: <105210@nixpkgs.nixlore.dev>
-References: <105210@nixpkgs.nixlore.dev>
+Subject: Re: fetchhg just started failed with SSL errors?
+Date: Sat, 28 Nov 2020 06:01:07 +0000
+Message-ID: <105202.c735044635@nixpkgs.nixlore.dev>
+In-Reply-To: <105202@nixpkgs.nixlore.dev>
+References: <105202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105210
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105202#issuecomment-735044635
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b59acd396b84c37b006366ddb48afd0c18cac69.
+cc: @rprije who mentioned something similar happening with `fetchdarcs` in IRC https://logs.nix.samueldr.com/nixos/2020-11-28#1606523410-1606523426 (h/t to @cole-h for the log sleuthing)
