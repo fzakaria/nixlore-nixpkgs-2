@@ -1,15 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-color-manager: 3.32.0 -> 3.36.0
-Date: Sat, 28 Nov 2020 02:46:40 +0000
-Message-ID: <105199.c735031080@nixpkgs.nixlore.dev>
-In-Reply-To: <105199@nixpkgs.nixlore.dev>
-References: <105199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eddie-ui: init at 2.20.0
+Date: Sat, 28 Nov 2020 02:50:46 +0000
+Message-ID: <105195.rc531825567@nixpkgs.nixlore.dev>
+In-Reply-To: <105195.patch.cce47ea218bf@nixpkgs.nixlore.dev>
+References: <105195@nixpkgs.nixlore.dev> <105195.patch.cce47ea218bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105199#issuecomment-735031080
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105195#discussion_r531825567
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/84734
+> diff --git a/pkgs/applications/networking/eddie-ui/default.nix b/pkgs/applications/networking/eddie-ui/default.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +  libsepol,
+> +  fribidi,
+> +  libthai,
+> +  libdatrie,
+> +  xorg,
+> +  openvpn,
+> +  stunnel
+> +  }:
+
+```suggestion
+{ stdenv
+, fetchFromGitHub,
+,  clang
+,  cmake
+....
+}:
+```
+
+I am lazy now but the formatting should be like the above example.
