@@ -1,33 +1,40 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librealsense: 2.38.0 -> 2.40.0
-Date: Sat, 28 Nov 2020 23:12:32 +0000
-Message-ID: <105297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librealsense: 2.38.0 -> 2.40.0
+Date: Sat, 28 Nov 2020 23:12:33 +0000
+Message-ID: <105297.patch.6bed744f52d3@nixpkgs.nixlore.dev>
+In-Reply-To: <105297@nixpkgs.nixlore.dev>
+References: <105297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105297/commits/6bed744f52d36ed51e9115b02e36566e24436180
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105297
-base-commit: 11b75530a1fff2ef44c2d6dab55c9fdbfb1263fc
+ pkgs/development/libraries/librealsense/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
+index 55171cd3de4e..2ceb2125dbc9 100644
+--- a/pkgs/development/libraries/librealsense/default.nix
++++ b/pkgs/development/libraries/librealsense/default.nix
+@@ -7,7 +7,7 @@ assert enablePython -> pythonPackages != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "librealsense";
+-  version = "2.38.0";
++  version = "2.40.0";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+     owner = "IntelRealSense";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "12rs0gklgzn8bplqjmaxixk04pr870i333mmcp9i5bhkn8x86zbx";
++    sha256 = "KZNriNDxRKR14KFJrAbzZLfSQ3iiZ8PKC80fVh0AQls=";
+   };
+ 
+   buildInputs = [
