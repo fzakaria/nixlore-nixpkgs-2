@@ -1,36 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metabase: 0.37.1 -> 0.37.2
-Date: Sat, 28 Nov 2020 15:23:37 +0000
-Message-ID: <105237.patch.2e72a7b6c655@nixpkgs.nixlore.dev>
-In-Reply-To: <105237@nixpkgs.nixlore.dev>
-References: <105237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Python: rename internal parameters related to splicing and fix splicing
+Date: Sat, 28 Nov 2020 15:28:23 +0000
+Message-ID: <105155.rc532051742@nixpkgs.nixlore.dev>
+In-Reply-To: <105155.patch.6cf25f9dbdef@nixpkgs.nixlore.dev>
+References: <105155@nixpkgs.nixlore.dev> <105155.patch.6cf25f9dbdef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105237/commits/2e72a7b6c6554cdf1bcc3b5eba44c28990fa7573
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105155#discussion_r532051742
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/metabase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+> @@ -38,6 +38,7 @@ assert x11Support -> tcl != null
+>  with stdenv.lib;
+>  
+>  let
+> +  buildPackages = pkgsBuildHost;
+>  
+>    pythonAttr = "python${sourceVersion.major}${sourceVersion.minor}";
+>    pythonForBuild = buildPackages.${pythonAttr};
 
-diff --git a/pkgs/servers/metabase/default.nix b/pkgs/servers/metabase/default.nix
-index fb86600eaa6a..fe16eae04c82 100644
---- a/pkgs/servers/metabase/default.nix
-+++ b/pkgs/servers/metabase/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "metabase";
--  version = "0.37.1";
-+  version = "0.37.2";
- 
-   src = fetchurl {
-     url = "http://downloads.metabase.com/v${version}/metabase.jar";
--    sha256 = "1mqkaagd452kygch47jsqzcjcsian4pp5xcvr3nnm3p3mah79wyi";
-+    sha256 = "0rhwnma8p3lgdld9nslmnii2v83g8gac6ybgk58af9gpypivwpvr";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+like below
+```suggestion
+  inherit (passthru) pythonForBuild;
+```
