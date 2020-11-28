@@ -1,19 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottom: 0.5.1 -> 0.5.3
-Date: Sat, 28 Nov 2020 04:24:06 +0000
-Message-ID: <105081.c735038093@nixpkgs.nixlore.dev>
-In-Reply-To: <105081@nixpkgs.nixlore.dev>
-References: <105081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-initial-setup: 3.38.1 -> 3.38.2
+Date: Sat, 28 Nov 2020 04:41:01 +0000
+Message-ID: <105203.r540342511@nixpkgs.nixlore.dev>
+In-Reply-To: <105203@nixpkgs.nixlore.dev>
+References: <105203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105081#issuecomment-735038093
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105203#pullrequestreview-540342511
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105081` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+[Changes](https://ftp.gnome.org/pub/GNOME/sources/gnome-initial-setup/3.38/gnome-initial-setup-3.38.2.news) look okay:
 
-- bottom
+> 3.38.2
+> ------
+> 
+> * Bugs fixed:
+>  - [#114](https://gitlab.gnome.org/GNOME/gnome-initial-setup/issues/114) Error when not building with Cheese
+> 
+> * Translation updates:
+>  - Portuguese
+>
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
