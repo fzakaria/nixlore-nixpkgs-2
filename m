@@ -1,27 +1,15 @@
-From: "flyfloh" <flyfloh@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lexicon: 3.4.3 -> 3.4.4
-Date: Sat, 28 Nov 2020 20:19:20 +0000
-Message-ID: <102223.rc532102195@nixpkgs.nixlore.dev>
-In-Reply-To: <102223.rc530674253@nixpkgs.nixlore.dev>
-References: <102223@nixpkgs.nixlore.dev> <102223.rc530674253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pantalaimon, matrix-nio: update
+Date: Sat, 28 Nov 2020 20:28:22 +0000
+Message-ID: <102278.merged.1606595302@nixpkgs.nixlore.dev>
+In-Reply-To: <102278@nixpkgs.nixlore.dev>
+References: <102278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102223#discussion_r532102195
-X-GitHub-Login: flyfloh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102278
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/lexicon/default.nix b/pkgs/tools/admin/lexicon/default.nix
-> @@ -1,44 +1,20 @@
-> [...]
-> -      localzone = super.localzone.overridePythonAttrs(oldAttrs: rec {
-> -        meta = oldAttrs.meta // { broken = false; };
-> -      });
-> -    };
-> -  };
-> -in
-> -  with py.pkgs;
-> +with python3Packages;
-
-Fixed
+Merged into master as 747f3a1acf1e45ba2bb7823fa2adbfd821446b6a.
