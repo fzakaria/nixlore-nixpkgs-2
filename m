@@ -1,27 +1,27 @@
-From: "wiltaylor" <wiltaylor@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Migrated QT doc section to commonmark
-Date: Sat, 28 Nov 2020 03:06:11 +0000
-Message-ID: <105004.rc531826818@nixpkgs.nixlore.dev>
-In-Reply-To: <105004.rc530920788@nixpkgs.nixlore.dev>
-References: <105004@nixpkgs.nixlore.dev> <105004.rc530920788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/go: convert to markdown
+Date: Sat, 28 Nov 2020 03:07:40 +0000
+Message-ID: <105025.rc531826936@nixpkgs.nixlore.dev>
+In-Reply-To: <105025.rc531013243@nixpkgs.nixlore.dev>
+References: <105025@nixpkgs.nixlore.dev> <105025.rc531013243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105004#discussion_r531826818
-X-GitHub-Login: wiltaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105025#discussion_r531826936
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
-> @@ -0,0 +1,113 @@
+> diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
+> @@ -0,0 +1,156 @@
 > [...]
+> +arguments are of special significance to the function:
 > +
-> +There are primarily two problems which the Qt infrastructure is designed to address: ensuring consistent versioning of all dependencies and finding dependencies at runtime.
-> +
-> +**Nix expression for a Qt package (default.nix)**
-> +
-> +```nix
-> +{ mkDerivation, lib, qtbase }: #1
-> +mkDerivation { #2
+> +- `vendorSha256`: is the hash of the output of the intermediate fetcher
+> +   derivation. `vendorSha256` can also take `null` as an input. When `null` is
+> +   used as a value, rather than fetching the dependencies and vendoring them, we
+> +   use the vendoring included within the source repo. If you'd like to not have
+> +   to update this field on dependency changes, run `go mod vendor` in your
+> +   source repo and set `vendorSha256 = null;`
 
-Added the docbook callouts back in again.
+That formatter seemed to work for me for the Ruby docs in #105200
