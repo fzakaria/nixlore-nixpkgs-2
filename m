@@ -1,27 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] n8n: init 0.96.0
 Date: Sat, 28 Nov 2020 18:49:49 +0000
-Message-ID: <98234.rc532093535@nixpkgs.nixlore.dev>
-In-Reply-To: <98234.patch.903b2aa9a628@nixpkgs.nixlore.dev>
-References: <98234@nixpkgs.nixlore.dev> <98234.patch.903b2aa9a628@nixpkgs.nixlore.dev>
+Message-ID: <98234.rc532093537@nixpkgs.nixlore.dev>
+In-Reply-To: <98234.rc532086679@nixpkgs.nixlore.dev>
+References: <98234@nixpkgs.nixlore.dev> <98234.rc532086679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98234#discussion_r532093535
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98234#discussion_r532093537
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/misc/n8n.nix b/nixos/modules/services/misc/n8n.nix
-> @@ -0,0 +1,432 @@
+> @@ -0,0 +1,433 @@
 > [...]
+> +  };
 > +
-> +    group = mkOption {
-> +      type = types.str;
-> +      default = "n8n";
-> +      description = "Group under which n8n runs.";
-> +    };
-> +
-> +    config = {
+> +  config = mkIf cfg.enable {
+> +    systemd.services.n8n = {
+> +      description = "N8N service";
+> +      after = [ "target.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
 
-Have you looked at [RFC42](https://github.com/NixOS/rfcs/pull/42) yet?
+Thank you
