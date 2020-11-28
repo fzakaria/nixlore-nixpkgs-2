@@ -1,32 +1,21 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Convert Kakoune from Docbook to CommonMark
-Date: Sat, 28 Nov 2020 17:09:38 +0000
-Message-ID: <105256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsecret: 0.20.3 -> 0.20.4
+Date: Sat, 28 Nov 2020 17:10:01 +0000
+Message-ID: <105226.r540404750@nixpkgs.nixlore.dev>
+In-Reply-To: <105226@nixpkgs.nixlore.dev>
+References: <105226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105256
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105226#pullrequestreview-540404750
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue tracks the conversion of `/doc/builders/packages/kakoune.xml` from Docbook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
+Approved.
 
-If you intend to work on this conversion, please comment below!
+https://gitlab.gnome.org/GNOME/libsecret/-/tags/0.20.4
 
-# Conversion instructions
+Changelog looks pretty innocent. Change LGTM.
 
-1. Comment here that you intend to work on it. (Please also post if you stop working on it.)
-2. Checkout a new branch of nixpkgs master.
-3. Edit `doc/builders/packages/index.xml`: change `kakoune.xml` to `kakoune.section.xml`.
-4. Rename `doc/builders/packages/kakoune.xml` to `kakoune.section.md`.
-5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Follow [conversion best practices](https://github.com/NixOS/nixpkgs/issues/105243). Use existing `.md` sections for inspiration.
-6. Use `nix-build` from the `doc/` folder to build the manual.
-7. Preview the manual on your computer at `http://0.0.0.0:8000/manual.html` after running from `doc/` folder:
-  ```
-  nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixpkgs'
-  ```
-8. When it looks good, submit a PR and reference this issue.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/105256
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
