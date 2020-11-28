@@ -1,15 +1,21 @@
-From: "ursi" <ursi@users.noreply.github.com>
+From: "djanatyn" <djanatyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages: add node packages
-Date: Sat, 28 Nov 2020 21:27:02 +0000
-Message-ID: <101484.c735292535@nixpkgs.nixlore.dev>
-In-Reply-To: <101484@nixpkgs.nixlore.dev>
-References: <101484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zalgo: init at unstable-2020-08-26
+Date: Sat, 28 Nov 2020 23:05:44 +0000
+Message-ID: <101428.c735302143@nixpkgs.nixlore.dev>
+In-Reply-To: <101428@nixpkgs.nixlore.dev>
+References: <101428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101484#issuecomment-735292535
-X-GitHub-Login: ursi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101428#issuecomment-735302143
+X-GitHub-Login: djanatyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ehmry I'd like to not have this sit here so long that I have to do this again. Is there anything I can do to up the chances of getting it merged?
+> Can you please change the PR title and the commit message to:
+> 
+> ```
+> zalgo: init at unstable-2020-08-26
+> ```
+
+Done, pushed 383bd9f.
