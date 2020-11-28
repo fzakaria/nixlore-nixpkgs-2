@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utf8proc: 2.5.0 -> 2.6.0
-Date: Sat, 28 Nov 2020 21:07:32 +0000
-Message-ID: <105104.merged.1606597652@nixpkgs.nixlore.dev>
-In-Reply-To: <105104@nixpkgs.nixlore.dev>
-References: <105104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/pam: use structured settings for PAM configuration
+Date: Sat, 28 Nov 2020 21:07:59 +0000
+Message-ID: <105098.rc532106895@nixpkgs.nixlore.dev>
+In-Reply-To: <105098.patch.4ad359662c4e@nixpkgs.nixlore.dev>
+References: <105098@nixpkgs.nixlore.dev> <105098.patch.4ad359662c4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105104
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105098#discussion_r532106895
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1ec7f3e2a1244c2c010b474c8612abd34c1afb2.
+> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+> @@ -369,233 +409,272 @@ let
+> [...]
+> +    text = concatStringsSep "\n" (flatten (mapAttrsToList (type: map (entryToString type)) service.entries));
+> +  };
+> +in {
+>  
+> -  imports = [
+> -    (mkRenamedOptionModule [ "security" "pam" "enableU2F" ] [ "security" "pam" "u2f" "enable" ])
+> -  ];
+> +  imports = [(mkRenamedOptionModule [ "security" "pam" "enableU2F" ] [ "security" "pam" "u2f" "enable" ])];
+
+I think we can remove this for 21.03 (or 21.05!), people have had long enough to change it, and if we're changing the whole external interface, it isn't that relevant anymore
