@@ -1,23 +1,17 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "StefanSchroeder" <StefanSchroeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] enyo-doom: update license
-Date: Sat, 28 Nov 2020 19:38:23 +0000
-Message-ID: <101410.rc532098197@nixpkgs.nixlore.dev>
-In-Reply-To: <101410.rc531300578@nixpkgs.nixlore.dev>
-References: <101410@nixpkgs.nixlore.dev> <101410.rc531300578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add new meta-attributes to stdenv to permit URLs for screenshots
+Date: Sat, 28 Nov 2020 20:17:23 +0000
+Message-ID: <101417.c735285570@nixpkgs.nixlore.dev>
+In-Reply-To: <101417@nixpkgs.nixlore.dev>
+References: <101417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101410#discussion_r532098197
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101417#issuecomment-735285570
+X-GitHub-Login: StefanSchroeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/enyo-doom/default.nix b/pkgs/games/enyo-doom/default.nix
-> @@ -20,7 +20,7 @@ mkDerivation rec {
->    meta = {
->      homepage = "https://gitlab.com/sdcofer70/enyo-doom";
->      description = "Frontend for Doom engines";
-> -    license = stdenv.lib.licenses.gpl2;
-> +    license = stdenv.lib.licenses.gpl3;
-
-Ah, looks like it's gpl3plus judging by the source headers. I'll update this.
+I can't take it from here. The other (#15932) issue is quite complex, involves many aspects. I cannot even identify all the different parts that are involved.
+Only one thing is for sure: information in the stdenv and the associated appstream data (if available) must be synchronized. 
+Ideally, one should "rule" over the other to have one authoritative source of truth.
