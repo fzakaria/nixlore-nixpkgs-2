@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.gnome-tweaks: use buildPythonApplication
-Date: Sat, 28 Nov 2020 19:04:03 +0000
-Message-ID: <105245.c735277482@nixpkgs.nixlore.dev>
-In-Reply-To: <105245@nixpkgs.nixlore.dev>
-References: <105245@nixpkgs.nixlore.dev>
+Subject: Re: fetchhg just started failed with SSL errors?
+Date: Sat, 28 Nov 2020 19:10:15 +0000
+Message-ID: <105202.c735278209@nixpkgs.nixlore.dev>
+In-Reply-To: <105202@nixpkgs.nixlore.dev>
+References: <105202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105245#issuecomment-735277482
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105202#issuecomment-735278209
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105245` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gnome3.gnome-tweaks (gnome3.gnome-tweak-tool)
+The CLI failure was in a pure nix-shell, but again, that was working fine a couple of weeks ago. Also, the failure I'm getting locally doesn't involve a `nix-shell`. (I even blocked direnv to make sure)
