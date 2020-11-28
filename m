@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] EXPERIMENTAL: replace bash with oil
-Date: Sat, 28 Nov 2020 22:19:33 +0000
-Message-ID: <105233.c735297852@nixpkgs.nixlore.dev>
-In-Reply-To: <105233@nixpkgs.nixlore.dev>
-References: <105233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] theme-jade1: 1.9 -> 1.10
+Date: Sat, 28 Nov 2020 22:23:42 +0000
+Message-ID: <105289.merged.1606602222@nixpkgs.nixlore.dev>
+In-Reply-To: <105289@nixpkgs.nixlore.dev>
+References: <105289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105233#issuecomment-735297852
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105289
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-currently stuck on the `local -i` compatibility: https://github.com/oilshell/oil/issues/864
+Merged into master as e327eaac16fba76ed75ae1c7d64f8c04747a4368.
