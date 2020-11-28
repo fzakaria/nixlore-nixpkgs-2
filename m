@@ -1,27 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Migrate py37 programs to py3
-Date: Sat, 28 Nov 2020 06:59:26 +0000
-Message-ID: <103742.r540347884@nixpkgs.nixlore.dev>
-In-Reply-To: <103742@nixpkgs.nixlore.dev>
-References: <103742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coreutils, findutils, gnutls: fix build on 32-bit ARM
+Date: Sat, 28 Nov 2020 09:05:56 +0000
+Message-ID: <103925.r540353587@nixpkgs.nixlore.dev>
+In-Reply-To: <103925@nixpkgs.nixlore.dev>
+References: <103925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103742#pullrequestreview-540347884
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103925#pullrequestreview-540353587
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+LGTM. Thank you for this!
 
-Result of nixpkgs-review pr 103742 [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
-
-- azure-cli
-- html5validator
-- manim
-- precice
-- syncplay
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Reviewed-by: sorki <sorki@users.noreply.github.com>
