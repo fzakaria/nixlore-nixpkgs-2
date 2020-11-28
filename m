@@ -1,20 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cimg: 2.9.3 -> 2.9.4
-Date: Sat, 28 Nov 2020 02:46:25 +0000
-Message-ID: <105138.c735031059@nixpkgs.nixlore.dev>
-In-Reply-To: <105138@nixpkgs.nixlore.dev>
-References: <105138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-color-manager: 3.32.0 -> 3.36.0
+Date: Sat, 28 Nov 2020 02:46:40 +0000
+Message-ID: <105199.c735031080@nixpkgs.nixlore.dev>
+In-Reply-To: <105199@nixpkgs.nixlore.dev>
+References: <105199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105138#issuecomment-735031059
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105199#issuecomment-735031080
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105138` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- cimg
-- phash
+Duplicate of https://github.com/NixOS/nixpkgs/pull/84734
