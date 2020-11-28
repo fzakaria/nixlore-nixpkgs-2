@@ -1,15 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Convert Texlive from Docbook to Commonmark
-Date: Sat, 28 Nov 2020 17:56:24 +0000
-Message-ID: <104973.c735269643@nixpkgs.nixlore.dev>
-In-Reply-To: <104973@nixpkgs.nixlore.dev>
-References: <104973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blis: 0.7.0 -> 0.8.0
+Date: Sat, 28 Nov 2020 18:47:57 +0000
+Message-ID: <104632.r540410309@nixpkgs.nixlore.dev>
+In-Reply-To: <104632@nixpkgs.nixlore.dev>
+References: <104632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104973#issuecomment-735269643
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104632#pullrequestreview-540410309
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am just editing in codespaces. After editing I push to my branch, download the branch tarball that is very small compared with the whole repo then build locally. Also codespaces have markdown extensions because its Visual Studio Code xD
+Approved.
+
+Reviewed-by: danieldk <danieldk@users.noreply.github.com>
