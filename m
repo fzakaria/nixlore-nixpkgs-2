@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mas: init at 1.8.1
-Date: Sat, 28 Nov 2020 02:38:54 +0000
-Message-ID: <99608.c735030448@nixpkgs.nixlore.dev>
-In-Reply-To: <99608@nixpkgs.nixlore.dev>
-References: <99608@nixpkgs.nixlore.dev>
+Subject: Re: GitHub Actions to replace grahamofborg-eval
+Date: Sat, 28 Nov 2020 07:06:28 +0000
+Message-ID: <99722.c735049144@nixpkgs.nixlore.dev>
+In-Reply-To: <99722@nixpkgs.nixlore.dev>
+References: <99722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99608#issuecomment-735030448
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99722#issuecomment-735049144
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 99608` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mas
+I've described more actions that we could use/need in https://github.com/NixOS/nixpkgs/issues/104594.
