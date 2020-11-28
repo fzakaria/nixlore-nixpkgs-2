@@ -1,15 +1,15 @@
-From: "mudrii" <mudrii@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pulumi: 2.10.2 -> 2.16.2
-Date: Sat, 28 Nov 2020 11:57:30 +0000
-Message-ID: <105010.c735222260@nixpkgs.nixlore.dev>
-In-Reply-To: <105010@nixpkgs.nixlore.dev>
-References: <105010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/go: convert to markdown
+Date: Sat, 28 Nov 2020 14:03:51 +0000
+Message-ID: <105025.merged.1606572231@nixpkgs.nixlore.dev>
+In-Reply-To: <105025@nixpkgs.nixlore.dev>
+References: <105025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105010#issuecomment-735222260
-X-GitHub-Login: mudrii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105025
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jlesquembre  @ghuntley @peterromfeldhk Please can you review PR
+Merged into master as bc9313d088c0f698ef6d993e86c67403c59631e2.
