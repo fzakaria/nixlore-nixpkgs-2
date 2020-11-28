@@ -1,29 +1,32 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nyanotech" <nyanotech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] QMPlay2: init at 20.07.04
-Date: Sat, 28 Nov 2020 14:35:16 +0000
-Message-ID: <105189.rc532046788@nixpkgs.nixlore.dev>
-In-Reply-To: <105189.rc531820753@nixpkgs.nixlore.dev>
-References: <105189@nixpkgs.nixlore.dev> <105189.rc531820753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio-experimental, factorio-headless-experimental: 1.1.1 -> 1.1.2
+Date: Sat, 28 Nov 2020 14:37:01 +0000
+Message-ID: <105231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105189#discussion_r532046788
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105231
+X-GitHub-Login: nyanotech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/qmplay2/default.nix b/pkgs/applications/video/qmplay2/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +, wrapQtAppsHook
-> +}:
-> +
-> +let
-> +  pname = "qmplay2";
-> +  version = "20.07.04";
-> +in stdenv.mkDerivation {
-> +  inherit pname version;
+###### Motivation for this change
 
-Why? As the people said, it reduces the scope. No need for using `rec` here.
+https://forums.factorio.com/viewtopic.php?f=3&t=92158
+###### Things done
 
-https://nix.dev/anti-patterns/index.html
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105231
+base-commit: 037d1121a4d600424c213720b691e5a9e442c0a3
