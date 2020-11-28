@@ -1,15 +1,32 @@
-From: "darkleaf" <darkleaf@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [ruby] bundlerEnv does not respect propagatedBuildInputs
-Date: Sat, 28 Nov 2020 18:50:15 +0000
-Message-ID: <105079.c735275791@nixpkgs.nixlore.dev>
-In-Reply-To: <105079@nixpkgs.nixlore.dev>
-References: <105079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cask: Enable on more platforms than Linux
+Date: Sat, 28 Nov 2020 18:50:35 +0000
+Message-ID: <105274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105079#issuecomment-735275791
-X-GitHub-Login: darkleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105274
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! Great examples! I've understood you now.
+###### Motivation for this change
+It seems to work fine on macOS. So it would be nice to have it there.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105274
+base-commit: af0b2ddd822b0dfef7968b92de14d78358e9e686
