@@ -1,35 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.stdlib-shims: 0.1.0 -> 0.2.0
-Date: Sat, 28 Nov 2020 22:17:53 +0000
-Message-ID: <105293.patch.79c61fbfcb1f@nixpkgs.nixlore.dev>
-In-Reply-To: <105293@nixpkgs.nixlore.dev>
-References: <105293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] EXPERIMENTAL: replace bash with oil
+Date: Sat, 28 Nov 2020 22:19:33 +0000
+Message-ID: <105233.c735297852@nixpkgs.nixlore.dev>
+In-Reply-To: <105233@nixpkgs.nixlore.dev>
+References: <105233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105293/commits/79c61fbfcb1f5122ffc18381d4d2dd37d0534014
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105233#issuecomment-735297852
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/stdlib-shims/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/stdlib-shims/default.nix b/pkgs/development/ocaml-modules/stdlib-shims/default.nix
-index d76ec29e63aa..4079cb625d11 100644
---- a/pkgs/development/ocaml-modules/stdlib-shims/default.nix
-+++ b/pkgs/development/ocaml-modules/stdlib-shims/default.nix
-@@ -2,10 +2,10 @@
- 
- buildDunePackage rec {
-   pname = "stdlib-shims";
--  version = "0.1.0";
-+  version = "0.2.0";
-   src = fetchurl {
-     url = "https://github.com/ocaml/${pname}/releases/download/${version}/${pname}-${version}.tbz";
--    sha256 = "1jv6yb47f66239m7hsz7zzw3i48mjpbvfgpszws48apqx63wjwsk";
-+    sha256 = "0nb5flrczpqla1jy2pcsxm06w4jhc7lgbpik11amwhfzdriz0n9c";
-   };
-   minimumOCamlVersion = "4.02";
-   doCheck = true;
+currently stuck on the `local -i` compatibility: https://github.com/oilshell/oil/issues/864
