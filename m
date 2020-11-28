@@ -1,36 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/21] python3Packages.msal: 1.5.1 -> 1.6.0
-Date: Sat, 28 Nov 2020 17:26:34 +0000
-Message-ID: <105267.patch.2de25f1f3eac@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/21] python37Packages.msal-extensions: 0.2.2 -> 0.3.0
+Date: Sat, 28 Nov 2020 17:26:35 +0000
+Message-ID: <105267.patch.832a8519f7a2@nixpkgs.nixlore.dev>
 In-Reply-To: <105267@nixpkgs.nixlore.dev>
 References: <105267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105267/commits/2de25f1f3eac99385ad0e13cce053aab2278597c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105267/commits/832a8519f7a260667b941b63455b3728db895822
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/msal/default.nix | 4 ++--
+ pkgs/development/python-modules/msal-extensions/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/msal/default.nix b/pkgs/development/python-modules/msal/default.nix
-index e67868912f21..6bbdc6f5e5f9 100644
---- a/pkgs/development/python-modules/msal/default.nix
-+++ b/pkgs/development/python-modules/msal/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/msal-extensions/default.nix b/pkgs/development/python-modules/msal-extensions/default.nix
+index 91f7ecf96676..82ef6fc77f03 100644
+--- a/pkgs/development/python-modules/msal-extensions/default.nix
++++ b/pkgs/development/python-modules/msal-extensions/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "msal";
--  version = "1.5.1";
-+  version = "1.6.0";
+   pname = "msal-extensions";
+-  version = "0.2.2";
++  version = "0.3.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "7efb0256c96a7b2eadab49ce29ecdb91352a91440c12a40bed44303724b62fda";
-+    sha256 = "15mx1fakz9c5qrrspsckd3yr3l5lac0pbjq8v65r26n3203xx5f9";
+-    sha256 = "31414753c484679bb3b6c6401623eb4c3ccab630af215f2f78c1d5c4f8e1d1a9";
++    sha256 = "0qbq5qn46053aclpwyzac5zs2xgqirn4hwrf1plrg0m8bnhxy8sm";
    };
  
    propagatedBuildInputs = [
