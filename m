@@ -1,21 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kstars,qolibri: migrate to Qt5.15
-Date: Sat, 28 Nov 2020 16:06:27 +0000
-Message-ID: <104438.c735249591@nixpkgs.nixlore.dev>
-In-Reply-To: <104438@nixpkgs.nixlore.dev>
-References: <104438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tubeup: unbreak
+Date: Sat, 28 Nov 2020 16:07:30 +0000
+Message-ID: <104222.rc532055787@nixpkgs.nixlore.dev>
+In-Reply-To: <104222.rc526628492@nixpkgs.nixlore.dev>
+References: <104222@nixpkgs.nixlore.dev> <104222.rc526628492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104438#issuecomment-735249591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104222#discussion_r532055787
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for working on this @freezeboy . As I see it, there are different changes here mixed together.
+> diff --git a/pkgs/development/python-modules/youtube-dlc/default.nix b/pkgs/development/python-modules/youtube-dlc/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  version = "2020.11.11.post3";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "WqoKpfvVPZrN+pW6s8JoApJusn5CXyPcg9VcsY8R0FM=";
+> +  };
+> +
+> +  outputs = [ "out" "dev" ];
 
-1. Migration to QT5.15
-2. Adding optional deps.
-3. Using `mkDerivation` instead of adding `wrapQtAppsHook`.
-
-I think all 3 changes should be separated to 3x2 commits (to each package).
+That's solved.
