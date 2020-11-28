@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minidlna: 1.2.1 -> 1.3.0
-Date: Sat, 28 Nov 2020 20:17:02 +0000
-Message-ID: <105281.merged.1606594622@nixpkgs.nixlore.dev>
-In-Reply-To: <105281@nixpkgs.nixlore.dev>
-References: <105281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memcached: 1.6.8 -> 1.6.9
+Date: Sat, 28 Nov 2020 20:17:16 +0000
+Message-ID: <105276.c735285559@nixpkgs.nixlore.dev>
+In-Reply-To: <105276@nixpkgs.nixlore.dev>
+References: <105276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105276#issuecomment-735285559
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 520b66de949e74ceafc6d649707911dbd7bb2b0d.
+Result of `nixpkgs-review pr 105276` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- memcached
