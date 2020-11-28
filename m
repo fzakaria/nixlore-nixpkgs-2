@@ -1,27 +1,33 @@
-From: "urbas" <urbas@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.py-air-control: init at 2.1.0
-Date: Sat, 28 Nov 2020 22:28:15 +0000
-Message-ID: <105078.c735298727@nixpkgs.nixlore.dev>
-In-Reply-To: <105078@nixpkgs.nixlore.dev>
-References: <105078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Platform config improvements
+Date: Sat, 28 Nov 2020 22:30:12 +0000
+Message-ID: <105294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105078#issuecomment-735298727
-X-GitHub-Login: urbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105294
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On darwin it gets stuck at
-> 
-> ```
-> [1/0/5 built, 0.0 MiB DL] building python3.7-CoAPthon3-1.0.1 (pytestCheckPhase): ======================= 38 failed, 2 deselected in 2.36s =======================
-> ```
+###### Motivation for this change
 
-I have seen this happen on x86 before I disabled the two failing tests. I think there's something wrong with the tear-down logic when tests fail.
+The first commit is about making the selection of a "platform" less haphazard. The rest are about trying to clean up exactly what's there so it's a bit less ad-hoc. (I hope to do more on that front later.)
 
-Tests create some servers, which in turn create a bunch of threads. Maybe the failed tests leave behind some lingering [non-daemon threads](https://github.com/Tanganelli/CoAPthon3/blob/89d51737a9f95a0dbd113a27f4ba88fe6230859f/coapthon/server/coap.py#L50-L51) which prevent pytest to shut down properly.
+###### Things done
 
-In any case, since all these tests fail on darwin and they take more than 10 minutes I will just disable them.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I will try to contribute some fast and robust unit tests to both `coapthon3` and `py-air-control` projects. We can then invoke only the unit tests rather than these slow and brittle integration tests.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105294
+base-commit: b83e5dbc3cd164481cb556e6a5d1c0451d8bd950
