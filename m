@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_obelisk:_0.4.0_=E2=86=92_0.5.2?=
-Date: Sat, 28 Nov 2020 05:26:06 +0000
-Message-ID: <104983.c735042131@nixpkgs.nixlore.dev>
-In-Reply-To: <104983@nixpkgs.nixlore.dev>
-References: <104983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/go: convert to markdown
+Date: Sat, 28 Nov 2020 06:28:38 +0000
+Message-ID: <105025.rc531938949@nixpkgs.nixlore.dev>
+In-Reply-To: <105025.rc531013243@nixpkgs.nixlore.dev>
+References: <105025@nixpkgs.nixlore.dev> <105025.rc531013243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104983#issuecomment-735042131
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105025#discussion_r531938949
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 104983` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
+> @@ -0,0 +1,156 @@
+> [...]
+> +arguments are of special significance to the function:
+> +
+> +- `vendorSha256`: is the hash of the output of the intermediate fetcher
+> +   derivation. `vendorSha256` can also take `null` as an input. When `null` is
+> +   used as a value, rather than fetching the dependencies and vendoring them, we
+> +   use the vendoring included within the source repo. If you'd like to not have
+> +   to update this field on dependency changes, run `go mod vendor` in your
+> +   source repo and set `vendorSha256 = null;`
 
-  1 package built:
-
-- obelisk
+done.
