@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Fuseteam" <Fuseteam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.akvcam: init at 1.1.1
-Date: Sat, 28 Nov 2020 16:18:04 +0000
-Message-ID: <105030.c735251128@nixpkgs.nixlore.dev>
-In-Reply-To: <105030@nixpkgs.nixlore.dev>
-References: <105030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc8102: bootstrap with ghc8102BinaryMinimal on aarch32
+Date: Sat, 28 Nov 2020 16:46:28 +0000
+Message-ID: <104683.c735254552@nixpkgs.nixlore.dev>
+In-Reply-To: <104683@nixpkgs.nixlore.dev>
+References: <104683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105030#issuecomment-735251128
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104683#issuecomment-735254552
+X-GitHub-Login: Fuseteam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @freezeboy for the contribution.
+awesome
