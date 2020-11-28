@@ -1,53 +1,50 @@
-From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] haskellPackages.hail: relax cabal dependencies to unbreak
-Date: Sat, 28 Nov 2020 11:53:13 +0000
-Message-ID: <105225.patch.2d69dccb204f@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] documize-community: 3.8.0 -> 3.8.1
+Date: Sat, 28 Nov 2020 11:53:14 +0000
+Message-ID: <105225.patch.91da64440c0a@nixpkgs.nixlore.dev>
 In-Reply-To: <105225@nixpkgs.nixlore.dev>
 References: <105225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105225/commits/2d69dccb204f419334149034b47d70e5038bb33d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105225/commits/91da64440c0aa56ca909b6580ecf47023356d955
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream version still contains very strict dependency
-constraints. I've updated the patches to a version that relax these.
-This unbreaks hail for me.
+It seems as it was forgotten to add a git tag (I already reported that)
+and the relevant changelogs, however the website and my self-hosted
+instance notified about the new release.
 
-(cherry picked from commit cd11c0c817300e151de334b86844d034e77951bb)
+It makes sense though to update now since this release fixes the
+integration of `drawio` into the wiki.
+
+For the sake of completeness, all changes made since `v3.8.0`
+can be viewed in https://github.com/documize/community/compare/v3.8.0...30d12ba756101a3d360e874cc8fad2a53ec558ed
+
+(cherry picked from commit 654e49be539310987af8b84d34d45b8b653d2ebf)
 ---
- pkgs/development/haskell-modules/configuration-common.nix   | 6 +++---
- .../haskell-modules/configuration-hackage2nix.yaml          | 1 -
- 2 files changed, 3 insertions(+), 4 deletions(-)
+ pkgs/servers/documize-community/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 3d2dbdace960..12b75157b065 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1090,9 +1090,9 @@ self: super: {
-       })
-       (pkgs.fetchpatch {
-         # Relax dependency constraints,
--        # upstream PR: https://github.com/james-preston/hail/pull/15
--        url = "https://patch-diff.githubusercontent.com/raw/james-preston/hail/pull/15.patch";
--        sha256 = "03kdvr8hxi6isb8yxp5rgcmz855n19m1yacn3d56a4i58j2mldjw";
-+        # upstream PR: https://github.com/james-preston/hail/pull/16
-+        url = "https://patch-diff.githubusercontent.com/raw/james-preston/hail/pull/16.patch";
-+        sha256 = "0dpagpn654zjrlklihsg911lmxjj8msylbm3c68xa5aad1s9gcf7";
-       })
-     ];
-   });
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-index f4166db18a15..c6710ba0dd00 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix.yaml
-@@ -5656,7 +5656,6 @@ broken-packages:
-   - Haggressive
-   - hahp
-   - haiji
--  - hail
-   - hailgun-send
-   - hairy
-   - hakaru
+diff --git a/pkgs/servers/documize-community/default.nix b/pkgs/servers/documize-community/default.nix
+index 09c511b4d6f2..29ad2ef9174d 100644
+--- a/pkgs/servers/documize-community/default.nix
++++ b/pkgs/servers/documize-community/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "documize-community";
+-  version = "3.8.0";
++  version = "3.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "documize";
+     repo = "community";
+-    rev = "v${version}";
+-    sha256 = "0jrqab0c2nnw8632g1f6zll3dycn7xyk01ycmn969i5qxx70am50";
++    rev = "30d12ba756101a3d360e874cc8fad2a53ec558ed";
++    sha256 = "sha256-URQtOXwMavPD9/9n2YO1Z9Rg/i26gYb53OC8WEpbelk=";
+   };
+ 
+   vendorSha256 = null;
