@@ -1,25 +1,25 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/21] python3Packages.azure-mgmt-cosmosdb: 1.0.0 -> 6.0.0
-Date: Sat, 28 Nov 2020 17:26:44 +0000
-Message-ID: <105267.patch.744c1dd07f57@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/21] python3Packages.azure-mgmt-redis: 6.0.0 -> 12.0.0
+Date: Sat, 28 Nov 2020 17:26:45 +0000
+Message-ID: <105267.patch.7037d7665029@nixpkgs.nixlore.dev>
 In-Reply-To: <105267@nixpkgs.nixlore.dev>
 References: <105267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105267/commits/744c1dd07f57687f498e206164258b277ba20eee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105267/commits/7037d766502916b4c8aaa718a8204954123d833a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-cosmosdb/default.nix          | 6 ++++--
+ .../development/python-modules/azure-mgmt-redis/default.nix | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix b/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix
-index b91a9ea398c9..3814770b2e57 100644
---- a/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-cosmosdb/default.nix
+diff --git a/pkgs/development/python-modules/azure-mgmt-redis/default.nix b/pkgs/development/python-modules/azure-mgmt-redis/default.nix
+index 81b886bed226..fb43f130ba3a 100644
+--- a/pkgs/development/python-modules/azure-mgmt-redis/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-redis/default.nix
 @@ -4,24 +4,26 @@
  , msrest
  , msrestazure
@@ -30,15 +30,15 @@ index b91a9ea398c9..3814770b2e57 100644
  }:
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-cosmosdb";
--  version = "1.0.0";
-+  version = "6.0.0";
+   pname = "azure-mgmt-redis";
+-  version = "6.0.0";
++  version = "12.0.0";
  
    src = fetchPypi {
      inherit pname version;
      extension = "zip";
--    sha256 = "e08b37aea8e6b62596f55f9beb924e1759b2dc424c180ab2e752153a2b01b723";
-+    sha256 = "15e4140870f2756fbd43965ccceca55361a634a0504bbdb033a1909eff14dfb1";
+-    sha256 = "db999e104edeee3a13a8ceb1881e15196fe03a02635e0e20855eb52c1e2ecca1";
++    sha256 = "8ae563e3df82a2f206d0483ae6f05d93d0d1835111c0bbca7236932521eed356";
    };
  
    propagatedBuildInputs = [
