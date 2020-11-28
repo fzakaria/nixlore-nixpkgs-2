@@ -1,18 +1,15 @@
-From: "priegger" <priegger@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cadvisor loggs error: "zfs": executable file not found in $PATH
-Date: Sat, 28 Nov 2020 21:07:03 +0000
-Message-ID: <105139.c735290570@nixpkgs.nixlore.dev>
-In-Reply-To: <105139@nixpkgs.nixlore.dev>
-References: <105139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utf8proc: 2.5.0 -> 2.6.0
+Date: Sat, 28 Nov 2020 21:07:32 +0000
+Message-ID: <105104.merged.1606597652@nixpkgs.nixlore.dev>
+In-Reply-To: <105104@nixpkgs.nixlore.dev>
+References: <105104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105139#issuecomment-735290570
-X-GitHub-Login: priegger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105104
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed it in my configuration by adding zfs to the service path:
-`systemd.services.cadvisor.path = [ pkgs.zfs ];`
-
-In case this should be fixed in nixpkgs, I can provide a patch for either the service or the package, depending on which is the correct/best solution.
+Merged into master as e1ec7f3e2a1244c2c010b474c8612abd34c1afb2.
