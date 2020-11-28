@@ -1,19 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vsh: init at 0.7.2
-Date: Sat, 28 Nov 2020 00:14:03 +0000
-Message-ID: <99565.c735015881@nixpkgs.nixlore.dev>
-In-Reply-To: <99565@nixpkgs.nixlore.dev>
-References: <99565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pineapple: init at 1174
+Date: Sat, 28 Nov 2020 00:21:42 +0000
+Message-ID: <99656.c735016765@nixpkgs.nixlore.dev>
+In-Reply-To: <99656@nixpkgs.nixlore.dev>
+References: <99656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99565#issuecomment-735015881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99656#issuecomment-735016765
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 99565` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- vsh
+@IvarWithoutBones please resolve the merge conflict.
