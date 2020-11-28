@@ -1,121 +1,33 @@
-From: "Matt Votava" <mvnetbiz@gmail.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome3.gnome-tweaks: use buildPythonApplication
-Date: Sat, 28 Nov 2020 16:45:59 +0000
-Message-ID: <105245.patch.51b3765689af@nixpkgs.nixlore.dev>
-In-Reply-To: <105245@nixpkgs.nixlore.dev>
-References: <105245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] ceph: 15.2.5 -> 15.2.6
+Date: Sat, 28 Nov 2020 16:47:49 +0000
+Message-ID: <105246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105245/commits/51b3765689af36f2b1502e9b1ddc53a52872cb4b
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105246
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gnome-3/misc/gnome-tweaks/default.nix     | 69 +++++++++++++------
- 1 file changed, 48 insertions(+), 21 deletions(-)
+Backport of #105244
 
-diff --git a/pkgs/desktops/gnome-3/misc/gnome-tweaks/default.nix b/pkgs/desktops/gnome-3/misc/gnome-tweaks/default.nix
-index a51eb854e73f..a042ce134a94 100644
---- a/pkgs/desktops/gnome-3/misc/gnome-tweaks/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/gnome-tweaks/default.nix
-@@ -1,42 +1,69 @@
--{ stdenv, meson, ninja, gettext, fetchurl
--, pkgconfig, gtk3, glib, libsoup, gsettings-desktop-schemas
--, itstool, libxml2, python3Packages, libhandy_0
--, gnome3, gdk-pixbuf, libnotify, gobject-introspection, wrapGAppsHook }:
-+{ lib
-+, meson
-+, ninja
-+, fetchurl
-+, gdk-pixbuf
-+, gettext
-+, glib
-+, gnome3
-+, gobject-introspection
-+, gsettings-desktop-schemas
-+, gtk3
-+, itstool
-+, libhandy_0
-+, libnotify
-+, libsoup
-+, libxml2
-+, pkg-config
-+, python3Packages
-+, wrapGAppsHook }:
- 
--let
-+python3Packages.buildPythonApplication rec {
-   pname = "gnome-tweaks";
-   version = "3.34.0";
--in stdenv.mkDerivation rec {
--  name = "${pname}-${version}";
-+  format = "other";
-+  strictDeps = false; # https://github.com/NixOS/nixpkgs/issues/56943
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
-+    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-     sha256 = "0l2j42ba7v866iknygamnkiq7igh0fjvq92r93cslvvfnkx2ccq0";
-   };
- 
-   nativeBuildInputs = [
--    meson ninja pkgconfig gettext itstool libxml2 wrapGAppsHook python3Packages.python
-+    gettext
-+    gobject-introspection
-+    itstool
-+    libxml2
-+    meson
-+    ninja
-+    pkg-config
-+    wrapGAppsHook
-   ];
-+
-   buildInputs = [
--    gtk3 glib gsettings-desktop-schemas
--    gdk-pixbuf gnome3.adwaita-icon-theme
--    libnotify gnome3.gnome-shell python3Packages.pygobject3
--    libsoup gnome3.gnome-settings-daemon gnome3.nautilus
--    gnome3.mutter gnome3.gnome-desktop gobject-introspection
--    gnome3.nautilus libhandy_0
-+    gdk-pixbuf
-+    glib
-+    gnome3.gnome-desktop
-+    gnome3.gnome-settings-daemon
-+    gnome3.gnome-shell
-     # Makes it possible to select user themes through the `user-theme` extension
-     gnome3.gnome-shell-extensions
-+    gnome3.mutter
-+    gsettings-desktop-schemas
-+    gtk3
-+    libhandy_0
-+    libnotify
-+    libsoup
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    pygobject3
-   ];
- 
-   postPatch = ''
-     patchShebangs meson-postinstall.py
-   '';
- 
--  preFixup = ''
--    gappsWrapperArgs+=(
--      --prefix PYTHONPATH : "$out/${python3Packages.python.sitePackages}:$PYTHONPATH")
--  '';
--
-   passthru = {
-     updateScript = gnome3.updateScript {
-       packageName = pname;
-@@ -44,7 +71,7 @@ in stdenv.mkDerivation rec {
-     };
-   };
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     homepage = "https://wiki.gnome.org/action/show/Apps/GnomeTweakTool";
-     description = "A tool to customize advanced GNOME 3 options";
-     maintainers = teams.gnome.members;
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105246
+base-commit: 2fbcd0b9df95306199407e36a038d2cc3aa24786
