@@ -1,17 +1,15 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duplicity: add missing deps for S3
-Date: Sat, 28 Nov 2020 13:54:59 +0000
-Message-ID: <104089.r540376912@nixpkgs.nixlore.dev>
-In-Reply-To: <104089@nixpkgs.nixlore.dev>
-References: <104089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] highlight: 3.57 -> 3.59
+Date: Sat, 28 Nov 2020 14:04:42 +0000
+Message-ID: <104153.c735234983@nixpkgs.nixlore.dev>
+In-Reply-To: <104153@nixpkgs.nixlore.dev>
+References: <104153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104089#pullrequestreview-540376912
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104153#issuecomment-735234983
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vikanezrimaya <vikanezrimaya@users.noreply.github.com>
+closes #101342
