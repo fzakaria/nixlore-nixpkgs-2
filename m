@@ -1,43 +1,37 @@
-From: "JesusMtnez" <jesusmartinez93@gmail.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] vscode: 1.51.0 -> 1.51.1
-Date: Sat, 28 Nov 2020 11:52:45 +0000
-Message-ID: <105225.patch.7f5d9eca0b8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] go_1_14: 1.14.9 -> 1.14.10
+Date: Sat, 28 Nov 2020 11:52:46 +0000
+Message-ID: <105225.patch.9330680b7487@nixpkgs.nixlore.dev>
 In-Reply-To: <105225@nixpkgs.nixlore.dev>
 References: <105225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105225/commits/7f5d9eca0b8afbbb7e179951501bda39e9f0ce1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105225/commits/9330680b74873d5f09f10c614457f4827bc5cd96
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aa9a29c4ce2c53d9f287bb552834c9c242cabf11)
+(cherry picked from commit 4f282b19bdfbc110ccd3613731b58b834e96caf4)
 ---
- pkgs/applications/editors/vscode/vscode.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/go/1.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index ce6122bddc41..70f621177105 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -11,8 +11,8 @@ let
-   archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
+diff --git a/pkgs/development/compilers/go/1.14.nix b/pkgs/development/compilers/go/1.14.nix
+index b467c998c3ed..e8541de7170e 100644
+--- a/pkgs/development/compilers/go/1.14.nix
++++ b/pkgs/development/compilers/go/1.14.nix
+@@ -31,11 +31,11 @@ in
  
-   sha256 = {
--    x86_64-linux = "18fx2nsgn09l2gzgr1abi0cp4g8z2v9177sdl2rqr0yvmwk5i3p0";
--    x86_64-darwin = "14qdfz8q1dz0skkcgpamksgdvgsid2mcm9h09cvkh4z3v458100r";
-+    x86_64-linux = "0yv6584y4idkl9vvmpxj5ix5brshm1vadiwf7ima84snm0fipb0n";
-+    x86_64-darwin = "0igndxkwkxyjc9rkf9hbj8903hvfv7ab41q0s3gw8w5qh4b8s48x";
-   }.${system};
- in
-   callPackage ./generic.nix rec {
-@@ -21,7 +21,7 @@ in
+ stdenv.mkDerivation rec {
+   pname = "go";
+-  version = "1.14.9";
++  version = "1.14.10";
  
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.51.0";
-+    version = "1.51.1";
-     pname = "vscode";
+   src = fetchurl {
+     url = "https://dl.google.com/go/go${version}.src.tar.gz";
+-    sha256 = "0m2581pi1iid39dd0k81r6zypasr8byc6d75nprapg09ri4ci1y6";
++    sha256 = "0rfnjl582cm5klv8c2qyyvn26807zn89m5mk282gkc7awfkrjxmk";
+   };
  
-     executableName = "code" + lib.optionalString isInsiders "-insiders";
+   # perl is used for testing go vet
