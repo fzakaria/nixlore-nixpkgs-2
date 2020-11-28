@@ -1,15 +1,33 @@
-From: "StefanSchroeder" <StefanSchroeder@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] #104970: Update and rename perl.xml to perl.md
-Date: Sat, 28 Nov 2020 18:14:15 +0000
-Message-ID: <105175.c735271702@nixpkgs.nixlore.dev>
-In-Reply-To: <105175@nixpkgs.nixlore.dev>
-References: <105175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] perlPackages.LaTeXML: patch shebangs to use full path to perl on darwin
+Date: Sat, 28 Nov 2020 18:22:24 +0000
+Message-ID: <105271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105175#issuecomment-735271702
-X-GitHub-Login: StefanSchroeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105271
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hadn't seen the "Commit suggestion" button before. That's so much quicker!
+###### Motivation for this change
+
+Fixes: #105249
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105271
+base-commit: d95f32b49586ba61b98556885d708fcc95d22a73
