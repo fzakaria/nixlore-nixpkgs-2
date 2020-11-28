@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libimagequant: 2.13.0 -> 2.13.1
-Date: Sat, 28 Nov 2020 20:53:48 +0000
-Message-ID: <105219.merged.1606596828@nixpkgs.nixlore.dev>
-In-Reply-To: <105219@nixpkgs.nixlore.dev>
-References: <105219@nixpkgs.nixlore.dev>
+Subject: Re: Cadvisor loggs error: "zfs": executable file not found in $PATH
+Date: Sat, 28 Nov 2020 20:54:08 +0000
+Message-ID: <105139.c735289316@nixpkgs.nixlore.dev>
+In-Reply-To: <105139@nixpkgs.nixlore.dev>
+References: <105139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105219
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105139#issuecomment-735289316
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 12b60ed4b7677eb895d771251053045d4c1dbb05.
+I see 2 ways of fixing this:
+- Making cadvisor depend on zfs and add it to the PATH using wrapProgram.
+- Adding zfs to the systemd service PATH.
