@@ -1,36 +1,47 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] x11vnc: fix CVE-2020-29074
-Date: Sat, 28 Nov 2020 15:02:29 +0000
-Message-ID: <105235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x11vnc: fix CVE-2020-29074
+Date: Sat, 28 Nov 2020 15:02:30 +0000
+Message-ID: <105235.patch.1c414c565bae@nixpkgs.nixlore.dev>
+In-Reply-To: <105235@nixpkgs.nixlore.dev>
+References: <105235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105235/commits/1c414c565baeac77a81d781a51e1f3b34de5fc04
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 scan.c in x11vnc 0.9.16 uses IPC_CREAT|0777 in shmget calls, which allows
 access by actors other than the current user.
 
 Fixes: CVE-2020-29074
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105235
-base-commit: 037d1121a4d600424c213720b691e5a9e442c0a3
+ pkgs/tools/X11/x11vnc/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/X11/x11vnc/default.nix b/pkgs/tools/X11/x11vnc/default.nix
+index 2f7b0d7697e5..5ed827b5a546 100644
+--- a/pkgs/tools/X11/x11vnc/default.nix
++++ b/pkgs/tools/X11/x11vnc/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub,
++{ stdenv, fetchFromGitHub, fetchpatch,
+   openssl, zlib, libjpeg, xorg, coreutils, libvncserver,
+   autoreconfHook, pkgconfig }:
+ 
+@@ -13,6 +13,14 @@ stdenv.mkDerivation rec {
+     sha256 = "1g652mmi79pfq4p5p7spaswa164rpzjhc5rn2phy5pm71lm0vib1";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2020-29074.patch";
++      url = "https://github.com/LibVNC/x11vnc/commit/69eeb9f7baa14ca03b16c9de821f9876def7a36a.patch";
++      sha256 = "0hdhp32g2i5m0ihmaxkxhsn3d5f2qasadvwpgxify4xnzabmyb2d";
++    })
++  ];
++
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+ 
+   buildInputs =
