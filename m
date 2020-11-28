@@ -1,19 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.py-air-control: init at 2.1.0
-Date: Sat, 28 Nov 2020 17:10:49 +0000
-Message-ID: <105078.c735257505@nixpkgs.nixlore.dev>
-In-Reply-To: <105078@nixpkgs.nixlore.dev>
-References: <105078@nixpkgs.nixlore.dev>
+Subject: Convert Linux from Docbook to CommonMark
+Date: Sat, 28 Nov 2020 17:13:30 +0000
+Message-ID: <105257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105078#issuecomment-735257505
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105257
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On darwin it gets stuck at 
+This issue tracks the conversion of `/doc/builders/packages/linux.xml` from Docbook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
 
-```
-[1/0/5 built, 0.0 MiB DL] building python3.7-CoAPthon3-1.0.1 (pytestCheckPhase): ======================= 38 failed, 2 deselected in 2.36s =======================
-```
+If you intend to work on this conversion, please comment below!
+
+# Conversion instructions
+
+1. Comment here that you intend to work on it. (Please also post if you stop working on it.)
+2. Checkout a new branch of nixpkgs master.
+3. Edit `doc/builders/packages/index.xml`: change `linux.xml` to `linux.section.xml`.
+4. Rename `doc/builders/packages/linux.xml` to `linux.section.md`.
+5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Follow [conversion best practices](https://github.com/NixOS/nixpkgs/issues/105243). Use existing `.md` sections for inspiration.
+6. Use `nix-build` from the `doc/` folder to build the manual.
+7. Preview the manual on your computer at `http://0.0.0.0:8000/manual.html` after running from `doc/` folder:
+  ```
+  nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixpkgs'
+  ```
+8. When it looks good, submit a PR and reference this issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/105257
