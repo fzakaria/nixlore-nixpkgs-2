@@ -1,36 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libburn: 1.5.2 -> 1.5.2.pl01
-Date: Sat, 28 Nov 2020 08:10:58 +0000
-Message-ID: <105215.patch.b5ebc0cfb2d5@nixpkgs.nixlore.dev>
-In-Reply-To: <105215@nixpkgs.nixlore.dev>
-References: <105215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 7.36 -> 7.37
+Date: Sat, 28 Nov 2020 08:15:29 +0000
+Message-ID: <105206.r540351280@nixpkgs.nixlore.dev>
+In-Reply-To: <105206@nixpkgs.nixlore.dev>
+References: <105206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105215/commits/b5ebc0cfb2d5f75a02ac0274cdee0c09be1b775a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105206#pullrequestreview-540351280
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libburn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/libburn/default.nix b/pkgs/development/libraries/libburn/default.nix
-index f436f947d0a9..42c680835f14 100644
---- a/pkgs/development/libraries/libburn/default.nix
-+++ b/pkgs/development/libraries/libburn/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libburn";
--  version = "1.5.2";
-+  version = "1.5.2.pl01";
- 
-   src = fetchurl {
-     url = "http://files.libburnia-project.org/releases/${pname}-${version}.tar.gz";
--    sha256 = "09sjrvq8xsj1gnl2wwyv4lbmicyzzl6x1ac2rrn53xnp34bxnckv";
-+    sha256 = "1xrp9c2sppbds0agqzmdym7rvdwpjrq6v6q2c3718cwvbjmh66c8";
-   };
- 
-   meta = with stdenv.lib; {
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
