@@ -1,35 +1,55 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "schneefux" <schneefux+commit@schneefux.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clickhouse: 20.5.2.7 -> 20.11.4.13
-Date: Sat, 28 Nov 2020 10:51:43 +0000
-Message-ID: <105224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clickhouse: 20.5.2.7 -> 20.11.4.13
+Date: Sat, 28 Nov 2020 10:51:44 +0000
+Message-ID: <105224.patch.c2fa0a1d4960@nixpkgs.nixlore.dev>
+In-Reply-To: <105224@nixpkgs.nixlore.dev>
+References: <105224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105224/commits/c2fa0a1d49604687e342e29390ae48c802d6e0d6
 X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updated clickhouse to the latest version.
-
-Building clickhouse takes multiple hours, my machine is not powerful enough so I could not test this change ☹️
-Can someone help here?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105224
-base-commit: 26cc536edf28ad68d4f6a8cea9c385b22a1f73ba
+ pkgs/servers/clickhouse/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
+index 4fd5b6c4751e..4aba529552a3 100644
+--- a/pkgs/servers/clickhouse/default.nix
++++ b/pkgs/servers/clickhouse/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, cmake, libtool, lldClang, ninja
++{ stdenv, fetchFromGitHub, fetchpatch, cmake, libtool, lldClang, ninja
+ , boost, brotli, capnproto, cctz, clang-unwrapped, double-conversion
+ , icu, jemalloc, libcpuid, libxml2, lld, llvm, lz4, libmysqlclient, openssl, perl
+ , poco, protobuf, python3, rapidjson, re2, rdkafka, readline, sparsehash, unixODBC
+@@ -7,16 +7,24 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "clickhouse";
+-  version = "20.5.2.7";
++  version = "20.11.4.13";
+ 
+   src = fetchFromGitHub {
+     owner  = "ClickHouse";
+     repo   = "ClickHouse";
+     rev    = "v${version}-stable";
+     fetchSubmodules = true;
+-    sha256 = "15b499czsv727wwdb1i1ja5wfsk6ii3pqpk6dlqic9cdmkh8c8ic";
++    sha256 = "0c87k0xqwj9sc3xy2f3ngfszgjiz4rzd787bdg6fxp94w1adjhny";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # Fix build error with unused return values (https://github.com/ClickHouse/ClickHouse/pull/16859)
++      url = "https://github.com/ClickHouse/ClickHouse/commit/e31753b4db7aa0a72a85757dc11fc403962e30db.patch";
++      sha256 = "12ax02dh9y9k8smkj6v50yfr46iprscbrvd4bb9vfbx8xqgw7grb";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake libtool lldClang.bintools ninja ];
+   buildInputs = [
+     boost brotli capnproto cctz clang-unwrapped double-conversion
