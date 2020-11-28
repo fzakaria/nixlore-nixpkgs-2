@@ -1,27 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] n8n: init 0.96.0
-Date: Sat, 28 Nov 2020 18:39:32 +0000
-Message-ID: <98234.rc532092620@nixpkgs.nixlore.dev>
-In-Reply-To: <98234.rc532087243@nixpkgs.nixlore.dev>
-References: <98234@nixpkgs.nixlore.dev> <98234.rc532087243@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2020 18:39:49 +0000
+Message-ID: <98234.rc532092649@nixpkgs.nixlore.dev>
+In-Reply-To: <98234.rc532086621@nixpkgs.nixlore.dev>
+References: <98234@nixpkgs.nixlore.dev> <98234.rc532086621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98234#discussion_r532092620
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98234#discussion_r532092649
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/n8n.nix b/nixos/modules/services/misc/n8n.nix
-> @@ -0,0 +1,433 @@
+> diff --git a/nixos/tests/n8n.nix b/nixos/tests/n8n.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +
-> +    openFirewall = mkOption {
-> +      type = types.bool;
-> +      default = false;
-> +      description = "Open ports in the firewall for the n8n web interface.";
+> +    { pkgs, ... }:
+> +    {
+> +      services.n8n = {
+> +        enable = true;
+> +      };
 > +    };
 > +
-> +    package = mkOption {
+> +  testScript = ''
 
-This is what overrides are for.
+currently lacking inpiration
