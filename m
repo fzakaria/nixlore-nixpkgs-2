@@ -1,46 +1,29 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] munkres: fix tests on 32-bit systems
-Date: Sat, 28 Nov 2020 21:47:04 +0000
-Message-ID: <105292.patch.2f76fb55fd81@nixpkgs.nixlore.dev>
-In-Reply-To: <105292@nixpkgs.nixlore.dev>
-References: <105292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] EXPERIMENTAL: replace bash with oil
+Date: Sat, 28 Nov 2020 21:48:16 +0000
+Message-ID: <105233.c735294604@nixpkgs.nixlore.dev>
+In-Reply-To: <105233@nixpkgs.nixlore.dev>
+References: <105233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105292/commits/2f76fb55fd81d08a631794e08c75142a1d05f09d
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105233#issuecomment-735294604
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/munkres/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/development/python-modules/munkres/default.nix b/pkgs/development/python-modules/munkres/default.nix
-index 0df36385c0cd..3df0e2b01f3b 100644
---- a/pkgs/development/python-modules/munkres/default.nix
-+++ b/pkgs/development/python-modules/munkres/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , buildPythonPackage
- , fetchPypi
-+, fetchpatch
- , isPy3k
- , pytestCheckHook
- }:
-@@ -16,6 +17,15 @@ buildPythonPackage rec {
-     sha256 = "fc44bf3c3979dada4b6b633ddeeb8ffbe8388ee9409e4d4e8310c2da1792db03";
-   };
- 
-+  patches = [
-+    # Fixes test on 32-bit systems.
-+    # Remove if https://github.com/bmc/munkres/pull/41 is merged.
-+    (fetchpatch {
-+      url = "https://github.com/bmc/munkres/commit/380a0d593a0569a761c4a035edaa4414c3b4b31d.patch";
-+      sha256 = "0ga63k68r2080blzi04ajdl1m6xd87mmlqa8hxn9hyixrg1682vb";
-+    })
-+  ];
-+
-   checkInputs = [ pytestCheckHook ];
- 
-   meta = with stdenv.lib; {
+```
+$ nix-build -A perl
+these 2 derivations will be built:
+  /nix/store/wmfabvifpi3ckzm0r125c1j22wpdd1dk-stdenv-linux.drv
+  /nix/store/s6s8rz8fwbxjnpgnwjxchg8s112rs0pk-perl-5.32.0.drv
+warning: unknown setting 'extra-sandbox-paths'
+building '/nix/store/wmfabvifpi3ckzm0r125c1j22wpdd1dk-stdenv-linux.drv'...
+error: --- Error --- nix-daemon
+output '/nix/store/mn1zxrxvk2m2fmpq5sq0snpizjqsjlr8-stdenv-linux' is not allowed to refer to the following paths:
+  /nix/store/6a1vdcysqv997m920i793iigwnrpmhrn-oil-0.8.4
+  /nix/store/8dpaz0i0cz6p4cnjfmvdvh959zqrc0jq-readline-6.3p08
+  /nix/store/ddak93ycd54x6m5d6mp5sl6m4x0rgc39-ncurses-6.2
+error: --- Error ------------------------------------------------------------------- nix-build
+1 dependencies of derivation '/nix/store/s6s8rz8fwbxjnpgnwjxchg8s112rs0pk-perl-5.32.0.drv' failed to build
+```
