@@ -1,32 +1,21 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Convert Weechat from Docbook to CommonMark
-Date: Sat, 28 Nov 2020 17:20:27 +0000
-Message-ID: <105264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwinfo: 21.70 -> 21.71
+Date: Sat, 28 Nov 2020 17:21:16 +0000
+Message-ID: <105185.c735258808@nixpkgs.nixlore.dev>
+In-Reply-To: <105185@nixpkgs.nixlore.dev>
+References: <105185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105264
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105185#issuecomment-735258808
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue tracks the conversion of `/doc/builders/packages/weechat.xml` from Docbook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
+> rework network device detection on aarch64 (bsc#1177600, bsc#1177261)
 
-If you intend to work on this conversion, please comment below!
+https://github.com/openSUSE/hwinfo/releases/tag/21.71
 
-# Conversion instructions
+which boils down to this change
 
-1. Comment here that you intend to work on it. (Please also post if you stop working on it.)
-2. Checkout a new branch of nixpkgs master.
-3. Edit `doc/builders/packages/index.xml`: change `weechat.xml` to `weechat.section.xml`.
-4. Rename `doc/builders/packages/weechat.xml` to `weechat.section.md`.
-5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Follow [conversion best practices](https://github.com/NixOS/nixpkgs/issues/105243). Use existing `.md` sections for inspiration.
-6. Use `nix-build` from the `doc/` folder to build the manual.
-7. Preview the manual on your computer at `http://0.0.0.0:8000/manual.html` after running from `doc/` folder:
-  ```
-  nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixpkgs'
-  ```
-8. When it looks good, submit a PR and reference this issue.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/105264
+https://github.com/openSUSE/hwinfo/commit/ca4c96783fdb89cd496b67e6339e0e05255c28ab
