@@ -1,52 +1,38 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Tristan Helmich" <fadenb@utzutzutz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] chromiumDev: Mark as broken for now
-Date: Sat, 28 Nov 2020 11:53:34 +0000
-Message-ID: <105225.patch.80666202999a@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] matrix-synapse: 1.22.1 -> 1.23.0
+Date: Sat, 28 Nov 2020 11:53:35 +0000
+Message-ID: <105225.patch.506f9cbcd199@nixpkgs.nixlore.dev>
 In-Reply-To: <105225@nixpkgs.nixlore.dev>
 References: <105225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105225/commits/80666202999a39585bd73adb2286c134d07499f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105225/commits/506f9cbcd1998a1fde8223e675f39c37edd821ce
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7c76eafdb7c1c76bb4ce7fb4b4a7a817479b2bdb)
+(cherry picked from commit 8061cdaf6492a5adc5994858c67901b0c5a1aa89)
+https://github.com/matrix-org/synapse/releases/tag/v1.23.0
 ---
- .../networking/browsers/chromium/README.md             | 10 ++++++++++
- .../networking/browsers/chromium/browser.nix           |  1 +
- 2 files changed, 11 insertions(+)
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/README.md b/pkgs/applications/networking/browsers/chromium/README.md
-index e7b7df7cd087..5b7c9fe55040 100644
---- a/pkgs/applications/networking/browsers/chromium/README.md
-+++ b/pkgs/applications/networking/browsers/chromium/README.md
-@@ -19,6 +19,16 @@
-   - `ungoogled-chromium`: Based on `chromium` (the expressions are regularly
-     copied over and patched accordingly)
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index fbdce3a2220e..e6266268a935 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -10,11 +10,11 @@ let
+ in
+ buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.22.1";
++  version = "1.23.0";
  
-+# Upstream links
-+
-+- Source code: https://source.chromium.org/chromium/chromium/src
-+- Bugs: https://bugs.chromium.org/p/chromium/issues/list
-+- Release updates: https://chromereleases.googleblog.com/
-+  - Available as Atom or RSS feed (filter for
-+    "Stable Channel Update for Desktop")
-+  - Channel overview: https://omahaproxy.appspot.com/
-+  - Release schedule: https://chromiumdash.appspot.com/schedule
-+
- # Updating Chromium
- 
- Simply run `./pkgs/applications/networking/browsers/chromium/update.py` to
-diff --git a/pkgs/applications/networking/browsers/chromium/browser.nix b/pkgs/applications/networking/browsers/chromium/browser.nix
-index d3953da71d28..c44968a41264 100644
---- a/pkgs/applications/networking/browsers/chromium/browser.nix
-+++ b/pkgs/applications/networking/browsers/chromium/browser.nix
-@@ -82,5 +82,6 @@ mkChromiumDerivation (base: rec {
-     platforms = platforms.linux;
-     hydraPlatforms = if channel == "stable" then ["aarch64-linux" "x86_64-linux"] else [];
-     timeout = 172800; # 48 hours (increased from the Hydra default of 10h)
-+    broken = channel == "dev"; # Blocked on https://bugs.chromium.org/p/chromium/issues/detail?id=1141896
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1pbxdqpfa7wzdz61p6x58x7841vng1g65qayxgcw73bn1shl50jb";
++    sha256 = "18an6nvxq2g21rq5ph3xlnkl75dmilcrz4ykdydz37hs09z6q1al";
    };
- })
+ 
+   patches = [
