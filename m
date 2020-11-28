@@ -1,39 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "vanbeast" <vanbeast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jmol: 14.31.17 -> 14.31.18
-Date: Sat, 28 Nov 2020 06:53:21 +0000
-Message-ID: <105212.patch.e5f757954a26@nixpkgs.nixlore.dev>
-In-Reply-To: <105212@nixpkgs.nixlore.dev>
-References: <105212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eddie-ui: init at 2.20.0
+Date: Sat, 28 Nov 2020 07:14:09 +0000
+Message-ID: <105195.rc531973523@nixpkgs.nixlore.dev>
+In-Reply-To: <105195.rc531825730@nixpkgs.nixlore.dev>
+References: <105195@nixpkgs.nixlore.dev> <105195.rc531825730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105212/commits/e5f757954a2602cd145c6fc158eeae46718187bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105195#discussion_r531973523
+X-GitHub-Login: vanbeast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/jmol/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/eddie-ui/default.nix b/pkgs/applications/networking/eddie-ui/default.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +    else "x64";
+> +  src = fetchFromGitHub {
+> +    owner = "AirVPN";
+> +    repo = "Eddie";
+> +    rev = "2.18.9";
+> +    sha256 = "1nvnvy6lskydfrlsrbyk065hl6zxdyivhrynydny1kirz3qmrw61";
+> +  };
+> +  sourceRoot= "/build/source/src/UI.GTK.Linux.Tray";
 
-diff --git a/pkgs/applications/science/chemistry/jmol/default.nix b/pkgs/applications/science/chemistry/jmol/default.nix
-index 9adb8e3674b8..e09abccad121 100644
---- a/pkgs/applications/science/chemistry/jmol/default.nix
-+++ b/pkgs/applications/science/chemistry/jmol/default.nix
-@@ -17,14 +17,14 @@ let
-   };
- in
- stdenv.mkDerivation rec {
--  version = "14.31.17";
-+  version = "14.31.18";
-   pname = "jmol";
- 
-   src = let
-     baseVersion = "${lib.versions.major version}.${lib.versions.minor version}";
-   in fetchurl {
-     url = "mirror://sourceforge/jmol/Jmol/Version%20${baseVersion}/Jmol%20${version}/Jmol-${version}-binary.tar.gz";
--    sha256 = "1cg3a56bbvlq5wfjgwclg9vsj61kmj6fnqvgf7fdvklhdvnijla2";
-+    sha256 = "0hkc7c08azbw3k91ygwz6r5y4yw6k8l7h4gcq5p71knd5k1fa5jd";
-   };
- 
-   patchPhase = ''
+If I remove this line, I need to add
+`dontUseCmakeConfigure=true;`
+Otherwise I get the error:
+`CMake Error: The source directory "/build/source" does not appear to contain CMakeLists.txt.`
+Also, when I skip configure phase with the option above I have an error while building:
+```
+/build/source/src/UI.GTK.Linux.Tray/src/main.cpp:22:10: fatal error: libappindicator/app-indicator.h: No such file or directory
+   22 | #include <libappindicator/app-indicator.h>
+```
+Looks like in this case I need to provide some cmake flags manually.
