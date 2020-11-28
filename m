@@ -1,51 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/21] python3Packages.azure-mgmt-redis: 6.0.0 -> 12.0.0
-Date: Sat, 28 Nov 2020 17:26:45 +0000
-Message-ID: <105267.patch.7037d7665029@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/21] python3Packages.azure-mgmt-security: 0.5.0 -> 0.6.0
+Date: Sat, 28 Nov 2020 17:26:46 +0000
+Message-ID: <105267.patch.d3af88b03633@nixpkgs.nixlore.dev>
 In-Reply-To: <105267@nixpkgs.nixlore.dev>
 References: <105267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105267/commits/7037d766502916b4c8aaa718a8204954123d833a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105267/commits/d3af88b036336cfda3928d4bd2fbdd55b65dccdd
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/azure-mgmt-redis/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/azure-mgmt-security/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-redis/default.nix b/pkgs/development/python-modules/azure-mgmt-redis/default.nix
-index 81b886bed226..fb43f130ba3a 100644
---- a/pkgs/development/python-modules/azure-mgmt-redis/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-redis/default.nix
-@@ -4,24 +4,26 @@
- , msrest
- , msrestazure
- , azure-common
-+, azure-mgmt-core
- , azure-mgmt-nspkg
- , isPy3k
+diff --git a/pkgs/development/python-modules/azure-mgmt-security/default.nix b/pkgs/development/python-modules/azure-mgmt-security/default.nix
+index 5c437e472dd8..9de17636b234 100644
+--- a/pkgs/development/python-modules/azure-mgmt-security/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-security/default.nix
+@@ -5,13 +5,13 @@
  }:
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-redis";
--  version = "6.0.0";
-+  version = "12.0.0";
+-  version = "0.5.0";
++  version = "0.6.0";
+   pname = "azure-mgmt-security";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
+-    sha256 = "c0d232cdb5ad74f4590db2e44df74c0872fcb9fded7f03c7b57188a63b54ecfa";
++    sha256 = "9f37d0151d730801222af111f0830905634795dbfd59ad1b89c35197421e74d3";
      extension = "zip";
--    sha256 = "db999e104edeee3a13a8ceb1881e15196fe03a02635e0e20855eb52c1e2ecca1";
-+    sha256 = "8ae563e3df82a2f206d0483ae6f05d93d0d1835111c0bbca7236932521eed356";
    };
  
-   propagatedBuildInputs = [
-     msrest
-     msrestazure
-     azure-common
-+    azure-mgmt-core
-   ] ++ lib.optionals (!isPy3k) [
-     azure-mgmt-nspkg
-   ];
