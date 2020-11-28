@@ -1,45 +1,52 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Raghav Sood" <r@raghavsood.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_037/100]_coq=5F8=5F12:_8.12.0_=E2=86=92_8.12.1?=
-Date: Sat, 28 Nov 2020 11:52:59 +0000
-Message-ID: <105225.patch.9be6b03fe152@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] go-ethereum: 1.9.20 -> 1.9.21
+Date: Sat, 28 Nov 2020 11:53:00 +0000
+Message-ID: <105225.patch.3bbf8a8a61e6@nixpkgs.nixlore.dev>
 In-Reply-To: <105225@nixpkgs.nixlore.dev>
 References: <105225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105225/commits/9be6b03fe1524db55a5277f87751cded5313b64b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105225/commits/3bbf8a8a61e6b59381f57f97b5372ff6110ca126
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2806eb27431abf2ffcff7404783198c4b767e6de)
+(cherry picked from commit 3d75e5d5eccad7fd37b167fefcb4d60e95fd164e)
 ---
- pkgs/applications/science/logic/coq/default.nix | 1 +
- pkgs/top-level/coq-packages.nix                 | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/blockchains/go-ethereum.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-index 946cba41b143..dc9e40912d53 100644
---- a/pkgs/applications/science/logic/coq/default.nix
-+++ b/pkgs/applications/science/logic/coq/default.nix
-@@ -35,6 +35,7 @@ let
-    "8.11.1" = "0qriy9dy36dajsv5qmli8gd6v55mah02ya334nw49ky19v7518m0";
-    "8.11.2" = "0f77ccyxdgbf1nrj5fa8qvrk1cyfy06fv8gj9kzfvlcgn0cf48sa";
-    "8.12.0" = "18dc7k0piv6v064zgdadpw6mkkxk7j663hb3svgj5236fihjr0cz";
-+   "8.12.1" = "1rkcyjjrzcqw9xk93hsq0vvji4f8r5iq0f739mghk60bghkpnb7q";
-   }.${version};
-   coq-version = stdenv.lib.versions.majorMinor version;
-   versionAtLeast = stdenv.lib.versionAtLeast coq-version;
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index c6c75cd7ffd1..208e6075e6c5 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -118,7 +118,7 @@ in rec {
-     version = "8.11.2";
-   };
-   coq_8_12 = callPackage ../applications/science/logic/coq {
--    version = "8.12.0";
-+    version = "8.12.1";
+diff --git a/pkgs/applications/blockchains/go-ethereum.nix b/pkgs/applications/blockchains/go-ethereum.nix
+index 5c3f22076434..6952d469adbd 100644
+--- a/pkgs/applications/blockchains/go-ethereum.nix
++++ b/pkgs/applications/blockchains/go-ethereum.nix
+@@ -2,17 +2,17 @@
+ 
+ buildGoModule rec {
+   pname = "go-ethereum";
+-  version = "1.9.20";
++  version = "1.9.21";
+ 
+   src = fetchFromGitHub {
+     owner = "ethereum";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "031cbl8yqw5g5yrm5h1x8s5ckdw2xkym46009l579zvafn2vcnj7";
++    sha256 = "0mr5pw08jka11lzgl28555nb90cqxx9vlqd1plfmyic6rb5z11df";
    };
  
-   coqPackages_8_5 = mkCoqPackages coq_8_5;
+   runVend = true;
+-  vendorSha256 = "1744df059bjksvih4653nnvb4kb1xvzdhypd0nnz36m1wrihqssv";
++  vendorSha256 = "155hmny3543h02ryn1nnlpmvs0qvhd0lb66vmkhw5351m6gkbx7x";
+ 
+   doCheck = false;
+ 
+@@ -31,7 +31,6 @@ buildGoModule rec {
+     "cmd/puppeth"
+     "cmd/rlpdump"
+     "cmd/utils"
+-    "cmd/wnode"
+   ];
+ 
+   # Fix for usb-related segmentation faults on darwin
