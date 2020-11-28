@@ -1,33 +1,38 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sarah@qtr.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.bpftrace: 0.11.0 -> 0.11.4
-Date: Sat, 28 Nov 2020 12:51:21 +0000
-Message-ID: <105229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.bpftrace: 0.11.0 -> 0.11.4
+Date: Sat, 28 Nov 2020 12:51:22 +0000
+Message-ID: <105229.patch.6b882ee0eb78@nixpkgs.nixlore.dev>
+In-Reply-To: <105229@nixpkgs.nixlore.dev>
+References: <105229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105229/commits/6b882ee0eb78db08ea82f57e91bd17fea2c45da3
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the build when bpf_attach_uprobe() takes seven args
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105229
-base-commit: 2d50a1f09ea140965aa41716f50cc1d4cb8d1fe1
+ pkgs/os-specific/linux/bpftrace/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/bpftrace/default.nix b/pkgs/os-specific/linux/bpftrace/default.nix
+index fc7c8ecba2da..9fbeda708e05 100644
+--- a/pkgs/os-specific/linux/bpftrace/default.nix
++++ b/pkgs/os-specific/linux/bpftrace/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bpftrace";
+-  version = "0.11.0";
++  version = "0.11.4";
+ 
+   src = fetchFromGitHub {
+     owner  = "iovisor";
+     repo   = "bpftrace";
+     rev    = "refs/tags/v${version}";
+-    sha256 = "02f2r731yj3fdc8341id1ksk4dma9rwm2765n2xgx2ldrrz5823y";
++    sha256 = "0y4qgm2cpccrsm20rnh92hqplddqsc5q5zhw9nqn2igm3h9i0z7h";
+   };
+ 
+   enableParallelBuilding = true;
