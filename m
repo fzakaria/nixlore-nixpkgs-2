@@ -1,32 +1,27 @@
-From: "arcz" <arcz@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] haskellPackages.hevm: unbreak
-Date: Sat, 28 Nov 2020 23:12:39 +0000
-Message-ID: <105298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Platform config improvements
+Date: Sat, 28 Nov 2020 23:14:24 +0000
+Message-ID: <105294.rc532117656@nixpkgs.nixlore.dev>
+In-Reply-To: <105294.patch.9918ba2dbaf2@nixpkgs.nixlore.dev>
+References: <105294@nixpkgs.nixlore.dev> <105294.patch.9918ba2dbaf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105298
-X-GitHub-Login: arcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105294#discussion_r532117656
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This PR unbreaks hevm package. It tried to find libff under ff attribute. Some dependencies are specified to tightly and most of the tests depend on a specific version of solc.
+> diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+> @@ -469,17 +468,27 @@ rec {
+> [...]
+> +  # Deprecated 2020-11
+> +  selectBySystem = system:
+> +    lib.warn "`selectBySystem` is deprecated use `lib.systems.platforms.select`"
+> +    select (lib.systems.elaborate { inherit system; });
+> +
+> +  select = platform:
+> +    # x86
+> +    /**/ if platform.isx86_32 then pc32
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/105298
-base-commit: 32bd2c4e6604b098bbbeaede4e79146b8cbdfefd
+these should verify we are still looking at linux systems
