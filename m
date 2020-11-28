@@ -1,38 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libjpeg: 2.0.5 -> 2.0.6
-Date: Sat, 28 Nov 2020 10:48:56 +0000
-Message-ID: <105223.patch.8a1d8b8d12cb@nixpkgs.nixlore.dev>
-In-Reply-To: <105223@nixpkgs.nixlore.dev>
-References: <105223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clickhouse: 20.5.2.7 -> 20.11.4.13
+Date: Sat, 28 Nov 2020 10:51:43 +0000
+Message-ID: <105224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105223/commits/8a1d8b8d12cbd3f81a9e39a24cbc505b2cbd2ba5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105224
+X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libjpeg-turbo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Updated clickhouse to the latest version.
 
-diff --git a/pkgs/development/libraries/libjpeg-turbo/default.nix b/pkgs/development/libraries/libjpeg-turbo/default.nix
-index 2a25a565a8fc..6aa4e049e4c3 100644
---- a/pkgs/development/libraries/libjpeg-turbo/default.nix
-+++ b/pkgs/development/libraries/libjpeg-turbo/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
- 
-   pname = "libjpeg-turbo";
--  version = "2.0.5";
-+  version = "2.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "libjpeg-turbo";
-     repo = "libjpeg-turbo";
-     rev = version;
--    sha256 = "0p32yivybxdicm01qa9h1vj91apygzxpvnklrjmbx8z9z2l3qxc9";
-+    sha256 = "0njdxfmyk8smj8bbd6fs3lxjaq3lybivwgg16gpnbiyl984dpi9b";
-   };
- 
-   patches =
+Building clickhouse takes multiple hours, my machine is not powerful enough so I could not test this change ☹️
+Can someone help here?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105224
+base-commit: 26cc536edf28ad68d4f6a8cea9c385b22a1f73ba
