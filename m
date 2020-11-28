@@ -1,31 +1,37 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cask: Enable on more platforms than Linux
-Date: Sat, 28 Nov 2020 18:50:36 +0000
-Message-ID: <105274.patch.22ecaa2d4169@nixpkgs.nixlore.dev>
-In-Reply-To: <105274@nixpkgs.nixlore.dev>
-References: <105274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pulseaudio: 13.0 -> 14.0
+Date: Sat, 28 Nov 2020 18:50:49 +0000
+Message-ID: <105275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105274/commits/22ecaa2d416964a263c43801f584fb884b559511
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105275
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/cask/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/cask/default.nix b/pkgs/development/tools/cask/default.nix
-index 710503560691..925d10b23b44 100644
---- a/pkgs/development/tools/cask/default.nix
-+++ b/pkgs/development/tools/cask/default.nix
-@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
- 
-     homepage = "https://cask.readthedocs.io/en/latest/index.html";
-     license = licenses.gpl3Plus;
--    platforms = platforms.linux;
-+    platforms = platforms.all;
-     maintainers = [ maintainers.flexw ];
-   };
- }
+https://www.freedesktop.org/wiki/Software/PulseAudio/Notes/14.0/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+    - enlightenment
+    - mpd
+    - plasma5
+    - xfce
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105275
+base-commit: 05d1c49209d8977c8b366c25edefd2d9a2ec5004
