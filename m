@@ -1,34 +1,34 @@
-From: "Vincenzo Mantova" <xworld21@users.sf.net>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] perlPackages.LaTeXML: reenable tests except for epub
-Date: Sat, 28 Nov 2020 18:22:26 +0000
-Message-ID: <105271.patch.1211f2b78ef7@nixpkgs.nixlore.dev>
-In-Reply-To: <105271@nixpkgs.nixlore.dev>
-References: <105271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.gsconnect: fix installed tests
+Date: Sat, 28 Nov 2020 18:27:20 +0000
+Message-ID: <105272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105271/commits/1211f2b78ef7b018116585116545bad006289b2d
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105272
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Stig P <stig@stig.io>
----
- pkgs/top-level/perl-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+###### Motivation for this change
+"try to fix LAN test in gsconnect's installed tests"
+https://github.com/NixOS/nixpkgs/projects/30#card-47310308
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8e20d0223723..21e5c64b4bb5 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -10711,7 +10711,9 @@ let
-       sha256 = "92599b45fb587ac14b2ba9cc84b85d9ddc2deaf1cbdc2e89e7a6559e1fbb34cc";
-     };
-     propagatedBuildInputs = [ ArchiveZip DBFile FileWhich IOString ImageSize JSONXS LWP ParseRecDescent PodParser TextUnidecode XMLLibXSLT ];
--    doCheck = false;  # epub test fails
-+    preCheck = ''
-+      rm t/931_epub.t # epub test fails
-+    '';
-     nativeBuildInputs = stdenv.lib.optional stdenv.isDarwin shortenPerlShebang;
-     # shebangs need to be patched before executables are copied to $out
-     preBuild = ''
+###### Things done
+add glib-networking to GIO_EXTRA_MODULES of minijasmine of gsconnect test.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105272
+base-commit: 258bc1beb04dce63a5c54569497d4b4df11d1b6e
