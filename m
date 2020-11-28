@@ -1,34 +1,27 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/pam: use structured settings for PAM configuration
-Date: Sat, 28 Nov 2020 23:31:13 +0000
-Message-ID: <105098.c735304696@nixpkgs.nixlore.dev>
-In-Reply-To: <105098@nixpkgs.nixlore.dev>
-References: <105098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Platform config improvements
+Date: Sat, 28 Nov 2020 23:31:35 +0000
+Message-ID: <105294.rc532118995@nixpkgs.nixlore.dev>
+In-Reply-To: <105294.rc532117965@nixpkgs.nixlore.dev>
+References: <105294@nixpkgs.nixlore.dev> <105294.rc532117965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105098#issuecomment-735304696
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105294#discussion_r532118995
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just so you know @kwohlfahrt, I started building something with orderOf on top of your PR. Will probably take another day before I have something to show.
+> diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+> @@ -469,17 +468,27 @@ rec {
+> [...]
+> -      armv7l-linux = armv7l-hf-multiplatform;
+> -      aarch64-linux = aarch64-multiplatform;
+> -      mipsel-linux = fuloong2f_n32;
+> -      powerpc64le-linux = powernv;
+> -    }.${system} or pcBase;
+> +  # Deprecated 2020-11
+> +  selectBySystem = system:
+> +    lib.warn "`selectBySystem` is deprecated use `lib.systems.platforms.select`"
 
-Oops, sorry for the merge conflicts :P
-
-I'm interested to see what you come up with, the downside to using `orderOf` is that it makes it difficult to refer to existing rules (so I can't add an argument to an existing rule added by say the LDAP module). Having named rule-sets with priorities would allow this, so perhaps that's a better approach? Like this:
-
-```
-services.pam.foo.entries = {
-  # This attr-name is semantically meaningful, it sets the module type
-  auth = {
-    # This attr-name is ignored
-    ldapRules = {
-      entry = { ...; }; # Can use include/substack for multiple rules in a block
-      priority = 100;
-    };
-  };
-};
-```
-
-I think combined with the include/substack support I just added, this could be promising?
+That's fine with me. I doubt it's used either.
