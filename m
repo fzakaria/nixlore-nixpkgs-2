@@ -1,92 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: Add prabirshrestha/async.vim to vim-plugin-names
-Date: Sat, 28 Nov 2020 17:15:53 +0000
-Message-ID: <105253.c735258128@nixpkgs.nixlore.dev>
-In-Reply-To: <105253@nixpkgs.nixlore.dev>
-References: <105253@nixpkgs.nixlore.dev>
+Subject: Convert OpenGL from Docbook to CommonMark
+Date: Sat, 28 Nov 2020 17:16:04 +0000
+Message-ID: <105260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105253#issuecomment-735258128
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105260
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105253` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This issue tracks the conversion of `/doc/builders/packages/opengl.xml` from Docbook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
 
-  74 packages built:
+If you intend to work on this conversion, please comment below!
 
-- vimPlugins.Coqtail
-- vimPlugins.Tagbar (vimPlugins.tagbar)
-- vimPlugins.nerdcommenter (vimPlugins.The_NERD_Commenter)
-- vimPlugins.UltiSnips (vimPlugins.ultisnips)
-- vimPlugins.YouCompleteMe
-- vimPlugins.agda-vim
-- vimPlugins.airline (vimPlugins.vim-airline)
-- vimPlugins.ale
-- vimPlugins.async-vim
-- vimPlugins.asyncomplete-vim
-- vimPlugins.barbar-nvim
-- vimPlugins.calendar (vimPlugins.calendar-vim)
-- vimPlugins.ci_dark
-- vimPlugins.coc-denite
-- vimPlugins.coc-explorer
-- vimPlugins.coc-fzf
-- vimPlugins.coc-nvim
-- vimPlugins.completion-nvim
-- vimPlugins.completion-tabnine
-- vimPlugins.defx-nvim
-- vimPlugins.denite-git
-- vimPlugins.deoplete-fish
-- vimPlugins.deoplete-khard
-- vimPlugins.deoplete-nvim
-- vimPlugins.direnv-vim
-- vimPlugins.fugitive (vimPlugins.vim-fugitive)
-- vimPlugins.fzf-vim
-- vimPlugins.ghcid
-- vimPlugins.gitgutter (vimPlugins.vim-gitgutter)
-- vimPlugins.idris2-vim
-- vimPlugins.indentLine
-- vimPlugins.lf-vim
-- vimPlugins.lh-brackets
-- vimPlugins.lh-vim-lib
-- vimPlugins.lightline-bufferline
-- vimPlugins.lightline-vim
-- vimPlugins.ncm2-ultisnips
-- vimPlugins.neuron-vim
-- vimPlugins.nvcode-color-schemes-vim
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-highlite
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-lsputils
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-context
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.oceanic-next
-- vimPlugins.playground
-- vimPlugins.polyglot (vimPlugins.vim-polyglot)
-- vimPlugins.popfix
-- vimPlugins.telescope-nvim
-- vimPlugins.unicode-vim
-- vimPlugins.vim-airline-themes
-- vimPlugins.vim-clap
-- vimPlugins.vim-elixir
-- vimPlugins.vim-floaterm
-- vimPlugins.vim-go
-- vimPlugins.vim-jsx-typescript
-- vimPlugins.vim-ledger
-- vimPlugins.vim-lsp
-- vimPlugins.vim-matchup
-- vimPlugins.vim-ps1
-- vimPlugins.vim-smoothie
-- vimPlugins.vim-snippets
-- vimPlugins.vim-sourcetrail
-- vimPlugins.vim-spirv
-- vimPlugins.vim-themis
-- vimPlugins.vim-visual-multi
-- vimPlugins.vim-vsnip
-- vimPlugins.vimspector
-- vimPlugins.vimtex
-- vimPlugins.vista-vim
-- vimPlugins.yats-vim
+# Conversion instructions
+
+1. Comment here that you intend to work on it. (Please also post if you stop working on it.)
+2. Checkout a new branch of nixpkgs master.
+3. Edit `doc/builders/packages/index.xml`: change `opengl.xml` to `opengl.section.xml`.
+4. Rename `doc/builders/packages/opengl.xml` to `opengl.section.md`.
+5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Follow [conversion best practices](https://github.com/NixOS/nixpkgs/issues/105243). Use existing `.md` sections for inspiration.
+6. Use `nix-build` from the `doc/` folder to build the manual.
+7. Preview the manual on your computer at `http://0.0.0.0:8000/manual.html` after running from `doc/` folder:
+  ```
+  nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixpkgs'
+  ```
+8. When it looks good, submit a PR and reference this issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/105260
