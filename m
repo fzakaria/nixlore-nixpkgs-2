@@ -1,32 +1,34 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Convert Elm from Docbook to CommonMark
-Date: Sat, 28 Nov 2020 17:04:39 +0000
-Message-ID: <105252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins: Add prabirshrestha/async.vim to vim-plugin-names
+Date: Sat, 28 Nov 2020 17:06:52 +0000
+Message-ID: <105253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105252
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105253
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue tracks the conversion of `/doc/builders/packages/elm.xml` from Docbook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
+Missed that in review :)
 
-If you intend to work on this conversion, please comment below!
+###### Motivation for this change
 
-# Conversion instructions
+https://github.com/NixOS/nixpkgs/pull/89312#issuecomment-735253544
+###### Things done
 
-1. Comment here that you intend to work on it. (Please also post if you stop working on it.)
-2. Checkout a new branch of nixpkgs master.
-3. Edit `doc/builders/packages/index.xml`: change `elm.xml` to `elm.section.xml`.
-4. Rename `doc/builders/packages/elm.xml` to `elm.section.md`.
-5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Follow [conversion best practices](https://github.com/NixOS/nixpkgs/issues/105243). Use existing `.md` sections for inspiration.
-6. Use `nix-build` from the `doc/` folder to build the manual.
-7. Preview the manual on your computer at `http://0.0.0.0:8000/manual.html` after running from `doc/` folder:
-  ```
-  nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixpkgs'
-  ```
-8. When it looks good, submit a PR and reference this issue.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/105252
+GitHub: https://github.com/NixOS/nixpkgs/pull/105253
+base-commit: 2622548c138fbf151fd3f130fe41864590520121
