@@ -1,30 +1,15 @@
-From: "Benjamin Andresen" <b@lambda.icu>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] clj-kondo: remove meta.broken flag
-Date: Sat, 28 Nov 2020 11:52:31 +0000
-Message-ID: <105225.patch.6e8a00d4fd50@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_010/100]_Merge_pull_request_#103598_from_bennyandresen/b?= =?utf-8?q?ackport=5F=5Fgralvm=5Fbabash=E2=80=A6?=
+Date: Sat, 28 Nov 2020 11:52:32 +0000
+Message-ID: <105225.patch.4b81fc83e1ec@nixpkgs.nixlore.dev>
 In-Reply-To: <105225@nixpkgs.nixlore.dev>
 References: <105225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105225/commits/6e8a00d4fd5017550d0832a47a8890b7b2420664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105225/commits/4b81fc83e1ecf5fbfbf400456e2f73bd021620b0
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/clj-kondo/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/development/tools/clj-kondo/default.nix b/pkgs/development/tools/clj-kondo/default.nix
-index 3cac4bf6f80a..91e260eec4ed 100644
---- a/pkgs/development/tools/clj-kondo/default.nix
-+++ b/pkgs/development/tools/clj-kondo/default.nix
-@@ -42,7 +42,6 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    broken = true;
-     description = "A linter for Clojure code that sparks joy.";
-     homepage = "https://github.com/borkdude/clj-kondo";
-     license = licenses.epl10;
+[nixlore: commit 4b81fc83e1ecf5fbfbf400456e2f73bd021620b0 is a merge and has no patch of its own.]
