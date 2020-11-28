@@ -1,30 +1,33 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "roosemberth" <roosemberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] something is wrong with the stdenv
-Date: Sat, 28 Nov 2020 14:47:06 +0000
-Message-ID: <105233.patch.773e80f4232f@nixpkgs.nixlore.dev>
-In-Reply-To: <105233@nixpkgs.nixlore.dev>
-References: <105233@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] firejail: fix -overlay and -build functionality on NixOS
+Date: Sat, 28 Nov 2020 14:48:50 +0000
+Message-ID: <105234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105233/commits/773e80f4232fb2f38c84b56d2dddfc5df0907f65
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105234
+X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/generic/setup.sh | 1 +
- 1 file changed, 1 insertion(+)
+Backporting https://github.com/NixOS/nixpkgs/pull/105182.
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 8b8e2d834d6e..0f9a236b04c8 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -1097,6 +1097,7 @@ installPhase() {
-     runHook postInstall
- }
- 
-+declare -a fixupOutputHooks=()
- 
- # The fixup phase performs generic, package-independent stuff, like
- # stripping binaries, running patchelf and setting
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105234
+base-commit: 7d71d3dc80c3f42600d3ff21ba0029ad0c217067
