@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Refactor rabbitvcs
-Date: Sat, 28 Nov 2020 16:19:28 +0000
-Message-ID: <102378.rc532056977@nixpkgs.nixlore.dev>
-In-Reply-To: <102378.rc532056110@nixpkgs.nixlore.dev>
-References: <102378@nixpkgs.nixlore.dev> <102378.rc532056110@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2020 16:55:19 +0000
+Message-ID: <102378.rc532060752@nixpkgs.nixlore.dev>
+In-Reply-To: <102378.rc532056297@nixpkgs.nixlore.dev>
+References: <102378@nixpkgs.nixlore.dev> <102378.rc532056297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102378#discussion_r532056977
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102378#discussion_r532060752
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/pysvn/default.nix b/pkgs/development/python-modules/pysvn/default.nix
 > @@ -1,59 +1,85 @@
 > [...]
-> +      --pycxx-dir=${pycxx.dev}/include \
-> +      --svn-inc-dir=${subversion.dev}/include/subversion-1 \
-> +      --pycxx-src-dir=${pycxx.dev}/src \
-> +      --apr-lib-dir=${apr.out}/lib \
-> +      --svn-lib-dir=${subversion.out}/lib \
-> +      --svn-bin-dir=${subversion.out}/bin
->    '' + (if !stdenv.isDarwin then "" else ''
->      sed -i -e 's|libpython2.7.dylib|lib/libpython2.7.dylib|' Makefile
+> +  buildInputs = [ bash subversion apr aprutil expat neon openssl ]
+> +    ++ lib.optionals stdenv.isLinux [ e2fsprogs ];
+>  
+>    # There seems to be no way to pass that path to configure.
+> -  NIX_CFLAGS_COMPILE="-I${pkgs.aprutil.dev}/include/apr-1";
+> +  NIX_CFLAGS_COMPILE="-I${aprutil.dev}/include/apr-1";
+> +
+> +  prePatch = ''
 
-Also, the condition should be replaced with `lib.optionalString`.
+Not needed anymore in fact, I remove this line
