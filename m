@@ -1,28 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libmicrohttpd dependents: fix build
-Date: Sat, 28 Nov 2020 16:58:12 +0000
-Message-ID: <105242.rc532061164@nixpkgs.nixlore.dev>
-In-Reply-To: <105242.patch.55da29694ceb@nixpkgs.nixlore.dev>
-References: <105242@nixpkgs.nixlore.dev> <105242.patch.55da29694ceb@nixpkgs.nixlore.dev>
+Subject: Convert Citrix from Docbook to CommonMark
+Date: Sat, 28 Nov 2020 17:00:12 +0000
+Message-ID: <105248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105242#discussion_r532061164
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105248
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14289,7 +14289,9 @@ in
->  
->    libmemcached = callPackage ../development/libraries/libmemcached { };
->  
-> -  libmicrohttpd = callPackage ../development/libraries/libmicrohttpd { };
-> +  libmicrohttpd_0_9_70 = callPackage ../development/libraries/libmicrohttpd/0.9.70.nix { };
-> +  libmicrohttpd_0_9_71 = callPackage ../development/libraries/libmicrohttpd/0.9.71.nix { };
+This issue tracks the conversion of `/doc/builders/packages/citrix.xml` from Docbook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
 
-```suggestion
-  libmicrohttpd_0_9_71 = callPackage ../development/libraries/libmicrohttpd/default.nix { };
-```
+If you intend to work on this conversion, please comment below!
 
-And maybe we shouldn't use the generic file if they diverge in the future.
+# Conversion instructions
+
+1. Comment here that you intend to work on it. (Please also post if you stop working on it.)
+2. Checkout a new branch of nixpkgs master.
+3. Edit `doc/builders/packages/index.xml`: change `citrix.xml` to `citrix.section.xml`.
+4. Rename `doc/builders/packages/citrix.xml` to `citrix.section.md`.
+5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Follow [conversion best practices](https://github.com/NixOS/nixpkgs/issues/105243). Use existing `.md` sections for inspiration.
+6. Use `nix-build` from the `doc/` folder to build the manual.
+7. Preview the manual on your computer at `http://0.0.0.0:8000/manual.html` after running from `doc/` folder:
+  ```
+  nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixpkgs'
+  ```
+8. When it looks good, submit a PR and reference this issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/105248
