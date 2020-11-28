@@ -1,27 +1,31 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/pam: use structured settings for PAM configuration
-Date: Sat, 28 Nov 2020 23:15:59 +0000
-Message-ID: <105098.rc532117820@nixpkgs.nixlore.dev>
-In-Reply-To: <105098.rc532106923@nixpkgs.nixlore.dev>
-References: <105098@nixpkgs.nixlore.dev> <105098.rc532106923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Platform config improvements
+Date: Sat, 28 Nov 2020 23:16:47 +0000
+Message-ID: <105294.rc532117875@nixpkgs.nixlore.dev>
+In-Reply-To: <105294.patch.9918ba2dbaf2@nixpkgs.nixlore.dev>
+References: <105294@nixpkgs.nixlore.dev> <105294.patch.9918ba2dbaf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105098#discussion_r532117820
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105294#discussion_r532117875
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -867,34 +944,25 @@ in
+> diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+> @@ -469,17 +468,27 @@ rec {
 > [...]
-> -
-> +    security.pam.services = {
-> +      other.entries = let
-> +        rules = [{ control = "required"; path = "pam_warn.so"; }
-> +                 { control = "required"; path = "pam_deny.so"; }];
-> +      in listToAttrs (map (t: nameValuePair t rules) [ "auth" "account" "password" "session" ]);
+> +  select = platform:
+> +    # x86
+> +    /**/ if platform.isx86_32 then pc32
+> +    else if platform.isx86_64 then pc64
 > +
-> +      # Most of these should be moved to specific modules.
+> +    # ARM
+> +    else if platform.isAarch32 then let
+> +      inherit ({ version = ""; } // platform.parsed.cpu) version;
 
-I think the original intent was that the kerberos rules would live in their respective packages (e.g. kerberos, LDAP, etc).
+```suggestion
+      version = platform.parsed.cpu.version or "";
+```
+
+is more standard
