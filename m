@@ -1,15 +1,34 @@
-From: "roedhaj" <roedhaj@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] zfs 0.8.5
-Date: Sat, 28 Nov 2020 16:15:47 +0000
-Message-ID: <105238.c735250848@nixpkgs.nixlore.dev>
-In-Reply-To: <105238@nixpkgs.nixlore.dev>
-References: <105238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Electron updates
+Date: Sat, 28 Nov 2020 16:24:28 +0000
+Message-ID: <105241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105238#issuecomment-735250848
-X-GitHub-Login: roedhaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105241
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested. Seems to work. My system boots, zfs reports no errors, all pools found and working.
+###### Motivation for this change
+
+* version updates for Electron 9 and 11
+* apply headers changes from https://github.com/NixOS/nixpkgs/pull/86122
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105241
+base-commit: 7d75a77954aaa61fa0b2931b354b61cc0aa4a60a
