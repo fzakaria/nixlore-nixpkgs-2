@@ -1,51 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] librdf_raptor2: add patch for CVE-2017-18926
-Date: Sat, 28 Nov 2020 11:52:27 +0000
-Message-ID: <105225.patch.a62679c2476d@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] microcodeIntel: 20200616 -> 20201110
+Date: Sat, 28 Nov 2020 11:52:28 +0000
+Message-ID: <105225.patch.c89ffdc56d3f@nixpkgs.nixlore.dev>
 In-Reply-To: <105225@nixpkgs.nixlore.dev>
 References: <105225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105225/commits/a62679c2476d0cb2cd7ec5f2b20caea12f53437c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105225/commits/c89ffdc56d3f8147305ad628745f7c0ef2356c20
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes two heap overflows in the raptor2 rdf parsing library.
+Release notes:
+https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/releases/tag/microcode-20201110
 
-https://www.openwall.com/lists/oss-security/2017/06/07/1
-(cherry picked from commit 22140b27f2d38dc9c52ffd7d0a7e8da932f0d67c)
+Security advisories:
+https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00381.html
+https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00389.html
+
+Fixes: CVE-2020-8694, CVE-2020-8695, CVE-2020-8696, CVE-2020-8698
+(cherry picked from commit a79902f23e9c84a0b6c389f75a91f103e1ef0e5e)
 ---
- pkgs/development/libraries/librdf/raptor2.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/microcode/intel.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/librdf/raptor2.nix b/pkgs/development/libraries/librdf/raptor2.nix
-index b4141d4ff079..4645b5ea0d83 100644
---- a/pkgs/development/libraries/librdf/raptor2.nix
-+++ b/pkgs/development/libraries/librdf/raptor2.nix
-@@ -1,13 +1,22 @@
- { stdenv, fetchurl, libxml2, libxslt }:
+diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
+index 475288a0b6f6..8a975b4fb3d2 100644
+--- a/pkgs/os-specific/linux/microcode/intel.nix
++++ b/pkgs/os-specific/linux/microcode/intel.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
--  name = "raptor2-2.0.15";
-+  pname = "raptor2";
-+  version = "2.0.15";
+   pname = "microcode-intel";
+-  version = "20200616";
++  version = "20201110";
  
-   src = fetchurl {
--    url = "http://download.librdf.org/source/${name}.tar.gz";
-+    url = "http://download.librdf.org/source/${pname}-${version}.tar.gz";
-     sha256 = "ada7f0ba54787b33485d090d3d2680533520cd4426d2f7fb4782dd4a6a1480ed";
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "Intel-Linux-Processor-Microcode-Data-Files";
+     rev = "microcode-${version}";
+-    sha256 = "13jrs8hwh7dhjjb9kncb8lk199afaxglkh1cfisl6zca1h36g563";
++    sha256 = "03a89mh5f8zwwg750pahr25qagkjh2rw27bm28vp0586hrd36ll6";
    };
  
-+  patches = [
-+    (fetchurl {
-+      name = "CVE-2017-18926.patch";
-+      url = "https://github.com/dajobe/raptor/commit/590681e546cd9aa18d57dc2ea1858cb734a3863f.patch";
-+      sha256 = "1qlpb5rm3j2yi0x6zgdi5apymg5zlvwq3g1zl417gkjrlvxmndgp";
-+    })
-+  ];
-+
-   buildInputs = [ libxml2 libxslt ];
- 
-   postInstall = "rm -rvf $out/share/gtk-doc";
+   nativeBuildInputs = [ iucode-tool libarchive ];
