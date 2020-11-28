@@ -1,74 +1,309 @@
-From: "Matt Votava" <mvnetbiz@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.gsconnect: fix installed tests
-Date: Sat, 28 Nov 2020 18:27:21 +0000
-Message-ID: <105272.patch.b421c61891a6@nixpkgs.nixlore.dev>
-In-Reply-To: <105272@nixpkgs.nixlore.dev>
-References: <105272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] bump azure packages
+Date: Sat, 28 Nov 2020 18:31:44 +0000
+Message-ID: <105267.c735273719@nixpkgs.nixlore.dev>
+In-Reply-To: <105267@nixpkgs.nixlore.dev>
+References: <105267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105272/commits/b421c61891a6ae387d22e1a3b33ae7af3f006595
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105267#issuecomment-735273719
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gnome-3/extensions/gsconnect/default.nix  | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+Result of `nixpkgs-review pr 105267` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix b/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix
-index 3d969f5c0bfd..d85efd0a4da4 100644
---- a/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix
-+++ b/pkgs/desktops/gnome-3/extensions/gsconnect/default.nix
-@@ -9,15 +9,12 @@
- , gobject-introspection
- , wrapGAppsHook
- , glib
-+, glib-networking
- , gtk3
- , openssh
- , gnome3
- , gjs
- , nixosTests
--, atk
--, harfbuzz
--, pango
--, gdk-pixbuf
- , gsettings-desktop-schemas
- }:
- 
-@@ -55,6 +52,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     glib # libgobject
-+    glib-networking
-     gtk3
-     gsound
-     gjs # for running daemon
-@@ -87,20 +85,18 @@ stdenv.mkDerivation rec {
-     done
-   '';
- 
--  postFixup = let
--    testDeps = [
--      gtk3 harfbuzz atk pango.out gdk-pixbuf
--    ];
--  in ''
-+  postFixup = ''
-     # Let’s wrap the daemons
-     for file in $out/share/gnome-shell/extensions/gsconnect@andyholmes.github.io/service/{daemon,nativeMessagingHost}.js; do
-       echo "Wrapping program $file"
-       wrapGApp "$file"
-     done
- 
--    wrapProgram "$installedTests/libexec/installed-tests/gsconnect/minijasmine" \
--      --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}" \
--      --prefix GI_TYPELIB_PATH : "${stdenv.lib.makeSearchPath "lib/girepository-1.0" testDeps}"
-+    # Wrap jasmine runner for tests
-+    for file in $installedTests/libexec/installed-tests/gsconnect/minijasmine; do
-+      echo "Wrapping program $file"
-+      wrapGApp "$file"
-+    done
-   '';
- 
-   uuid = "gsconnect@andyholmes.github.io";
+  68 packages marked as broken and skipped:
+
+- nixops_1_6_1
+- python27Packages.azure-applicationinsights
+- python27Packages.azure-batch
+- python27Packages.azure-cosmosdb-table
+- python27Packages.azure-datalake-store
+- python27Packages.azure-eventgrid
+- python27Packages.azure-graphrbac
+- python27Packages.azure-loganalytics
+- python27Packages.azure-mgmt-advisor
+- python27Packages.azure-mgmt-applicationinsights
+- python27Packages.azure-mgmt-authorization
+- python27Packages.azure-mgmt-batch
+- python27Packages.azure-mgmt-batchai
+- python27Packages.azure-mgmt-billing
+- python27Packages.azure-mgmt-cdn
+- python27Packages.azure-mgmt-cognitiveservices
+- python27Packages.azure-mgmt-commerce
+- python27Packages.azure-mgmt-common
+- python27Packages.azure-mgmt-consumption
+- python27Packages.azure-mgmt-containerinstance
+- python27Packages.azure-mgmt-containerservice
+- python27Packages.azure-mgmt-cosmosdb
+- python27Packages.azure-mgmt-datafactory
+- python27Packages.azure-mgmt-datalake-analytics
+- python27Packages.azure-mgmt-datalake-store
+- python27Packages.azure-mgmt-datamigration
+- python27Packages.azure-mgmt-devspaces
+- python27Packages.azure-mgmt-devtestlabs
+- python27Packages.azure-mgmt-dns
+- python27Packages.azure-mgmt-eventgrid
+- python27Packages.azure-mgmt-hanaonazure
+- python27Packages.azure-mgmt-iotcentral
+- python27Packages.azure-mgmt-iothub
+- python27Packages.azure-mgmt-iothubprovisioningservices
+- python27Packages.azure-mgmt-loganalytics
+- python27Packages.azure-mgmt-logic
+- python27Packages.azure-mgmt-machinelearningcompute
+- python27Packages.azure-mgmt-managementgroups
+- python27Packages.azure-mgmt-managementpartner
+- python27Packages.azure-mgmt-maps
+- python27Packages.azure-mgmt-marketplaceordering
+- python27Packages.azure-mgmt-media
+- python27Packages.azure-mgmt-msi
+- python27Packages.azure-mgmt-notificationhubs
+- python27Packages.azure-mgmt-policyinsights
+- python27Packages.azure-mgmt-powerbiembedded
+- python27Packages.azure-mgmt-rdbms
+- python27Packages.azure-mgmt-recoveryservices
+- python27Packages.azure-mgmt-recoveryservicesbackup
+- python27Packages.azure-mgmt-redis
+- python27Packages.azure-mgmt-relay
+- python27Packages.azure-mgmt-reservations
+- python27Packages.azure-mgmt-scheduler
+- python27Packages.azure-mgmt-search
+- python27Packages.azure-mgmt-servicebus
+- python27Packages.azure-mgmt-servicefabric
+- python27Packages.azure-mgmt-signalr
+- python27Packages.azure-mgmt-sql
+- python27Packages.azure-mgmt-subscription
+- python27Packages.azure-mgmt-trafficmanager
+- python27Packages.azure-mgmt-web
+- python27Packages.azure-servicebus
+- python27Packages.azure-servicefabric
+- python27Packages.azure-servicemanagement-legacy
+- python27Packages.azure-storage
+- python27Packages.azure-storage-common
+- python27Packages.azure-storage-file
+- python27Packages.azure-storage-queue
+
+  19 packages failed to build:
+
+- python37Packages.azure-identity
+- python37Packages.azure-mgmt-authorization
+- python37Packages.azure-mgmt-containerinstance
+- python37Packages.azure-mgmt-containerservice
+- python37Packages.azure-mgmt-cosmosdb
+- python37Packages.azure-mgmt-redis
+- python37Packages.azure-mgmt-servicebus
+- python37Packages.azure-mgmt-sql
+- python37Packages.azure-mgmt-web
+- python37Packages.azure-servicebus
+- python38Packages.azure-mgmt-authorization
+- python38Packages.azure-mgmt-containerinstance
+- python38Packages.azure-mgmt-containerservice
+- python38Packages.azure-mgmt-cosmosdb
+- python38Packages.azure-mgmt-redis
+- python38Packages.azure-mgmt-servicebus
+- python38Packages.azure-mgmt-sql
+- python38Packages.azure-mgmt-web
+- python38Packages.azure-servicebus
+
+  198 packages built:
+
+- appdaemon
+- azure-cli
+- dvc-with-remotes
+- python27Packages.azure-common
+- python37Packages.azure-appconfiguration
+- python37Packages.azure-applicationinsights
+- python37Packages.azure-batch
+- python37Packages.azure-common
+- python37Packages.azure-core
+- python37Packages.azure-cosmosdb-table
+- python37Packages.azure-datalake-store
+- python37Packages.azure-eventgrid
+- python37Packages.azure-graphrbac
+- python37Packages.azure-keyvault
+- python37Packages.azure-keyvault-administration
+- python37Packages.azure-keyvault-certificates
+- python37Packages.azure-keyvault-keys
+- python37Packages.azure-keyvault-secrets
+- python37Packages.azure-loganalytics
+- python37Packages.azure-mgmt-advisor
+- python37Packages.azure-mgmt-apimanagement
+- python37Packages.azure-mgmt-appconfiguration
+- python37Packages.azure-mgmt-applicationinsights
+- python37Packages.azure-mgmt-batch
+- python37Packages.azure-mgmt-batchai
+- python37Packages.azure-mgmt-billing
+- python37Packages.azure-mgmt-botservice
+- python37Packages.azure-mgmt-cdn
+- python37Packages.azure-mgmt-cognitiveservices
+- python37Packages.azure-mgmt-commerce
+- python37Packages.azure-mgmt-common
+- python37Packages.azure-mgmt-compute
+- python37Packages.azure-mgmt-consumption
+- python37Packages.azure-mgmt-containerregistry
+- python37Packages.azure-mgmt-core
+- python37Packages.azure-mgmt-datafactory
+- python37Packages.azure-mgmt-datalake-analytics
+- python37Packages.azure-mgmt-datalake-store
+- python37Packages.azure-mgmt-datamigration
+- python37Packages.azure-mgmt-deploymentmanager
+- python37Packages.azure-mgmt-devspaces
+- python37Packages.azure-mgmt-devtestlabs
+- python37Packages.azure-mgmt-dns
+- python37Packages.azure-mgmt-eventgrid
+- python37Packages.azure-mgmt-eventhub
+- python37Packages.azure-mgmt-hanaonazure
+- python37Packages.azure-mgmt-hdinsight
+- python37Packages.azure-mgmt-imagebuilder
+- python37Packages.azure-mgmt-iotcentral
+- python37Packages.azure-mgmt-iothub
+- python37Packages.azure-mgmt-iothubprovisioningservices
+- python37Packages.azure-mgmt-keyvault
+- python37Packages.azure-mgmt-kusto
+- python37Packages.azure-mgmt-loganalytics
+- python37Packages.azure-mgmt-logic
+- python37Packages.azure-mgmt-machinelearningcompute
+- python37Packages.azure-mgmt-managedservices
+- python37Packages.azure-mgmt-managementgroups
+- python37Packages.azure-mgmt-managementpartner
+- python37Packages.azure-mgmt-maps
+- python37Packages.azure-mgmt-marketplaceordering
+- python37Packages.azure-mgmt-media
+- python37Packages.azure-mgmt-monitor
+- python37Packages.azure-mgmt-msi
+- python37Packages.azure-mgmt-netapp
+- python37Packages.azure-mgmt-network
+- python37Packages.azure-mgmt-notificationhubs
+- python37Packages.azure-mgmt-policyinsights
+- python37Packages.azure-mgmt-powerbiembedded
+- python37Packages.azure-mgmt-privatedns
+- python37Packages.azure-mgmt-rdbms
+- python37Packages.azure-mgmt-recoveryservices
+- python37Packages.azure-mgmt-recoveryservicesbackup
+- python37Packages.azure-mgmt-redhatopenshift
+- python37Packages.azure-mgmt-relay
+- python37Packages.azure-mgmt-reservations
+- python37Packages.azure-mgmt-resource
+- python37Packages.azure-mgmt-scheduler
+- python37Packages.azure-mgmt-search
+- python37Packages.azure-mgmt-security
+- python37Packages.azure-mgmt-servicefabric
+- python37Packages.azure-mgmt-signalr
+- python37Packages.azure-mgmt-sqlvirtualmachine
+- python37Packages.azure-mgmt-storage
+- python37Packages.azure-mgmt-subscription
+- python37Packages.azure-mgmt-synapse
+- python37Packages.azure-mgmt-trafficmanager
+- python37Packages.azure-multiapi-storage
+- python37Packages.azure-servicefabric
+- python37Packages.azure-servicemanagement-legacy
+- python37Packages.azure-storage
+- python37Packages.azure-storage-blob
+- python37Packages.azure-storage-common
+- python37Packages.azure-storage-file
+- python37Packages.azure-storage-file-share
+- python37Packages.azure-storage-queue
+- python37Packages.azure-synapse-accesscontrol
+- python37Packages.azure-synapse-artifacts
+- python37Packages.azure-synapse-spark
+- python37Packages.snowflake-connector-python
+- python37Packages.snowflake-sqlalchemy
+- python38Packages.azure-appconfiguration
+- python38Packages.azure-applicationinsights
+- python38Packages.azure-batch
+- python38Packages.azure-common
+- python38Packages.azure-core
+- python38Packages.azure-cosmosdb-table
+- python38Packages.azure-datalake-store
+- python38Packages.azure-eventgrid
+- python38Packages.azure-graphrbac
+- python38Packages.azure-keyvault
+- python38Packages.azure-keyvault-administration
+- python38Packages.azure-keyvault-certificates
+- python38Packages.azure-keyvault-keys
+- python38Packages.azure-keyvault-secrets
+- python38Packages.azure-loganalytics
+- python38Packages.azure-mgmt-advisor
+- python38Packages.azure-mgmt-apimanagement
+- python38Packages.azure-mgmt-appconfiguration
+- python38Packages.azure-mgmt-applicationinsights
+- python38Packages.azure-mgmt-batch
+- python38Packages.azure-mgmt-batchai
+- python38Packages.azure-mgmt-billing
+- python38Packages.azure-mgmt-botservice
+- python38Packages.azure-mgmt-cdn
+- python38Packages.azure-mgmt-cognitiveservices
+- python38Packages.azure-mgmt-commerce
+- python38Packages.azure-mgmt-common
+- python38Packages.azure-mgmt-compute
+- python38Packages.azure-mgmt-consumption
+- python38Packages.azure-mgmt-containerregistry
+- python38Packages.azure-mgmt-core
+- python38Packages.azure-mgmt-datafactory
+- python38Packages.azure-mgmt-datalake-analytics
+- python38Packages.azure-mgmt-datalake-store
+- python38Packages.azure-mgmt-datamigration
+- python38Packages.azure-mgmt-deploymentmanager
+- python38Packages.azure-mgmt-devspaces
+- python38Packages.azure-mgmt-devtestlabs
+- python38Packages.azure-mgmt-dns
+- python38Packages.azure-mgmt-eventgrid
+- python38Packages.azure-mgmt-eventhub
+- python38Packages.azure-mgmt-hanaonazure
+- python38Packages.azure-mgmt-hdinsight
+- python38Packages.azure-mgmt-imagebuilder
+- python38Packages.azure-mgmt-iotcentral
+- python38Packages.azure-mgmt-iothub
+- python38Packages.azure-mgmt-iothubprovisioningservices
+- python38Packages.azure-mgmt-keyvault
+- python38Packages.azure-mgmt-kusto
+- python38Packages.azure-mgmt-loganalytics
+- python38Packages.azure-mgmt-logic
+- python38Packages.azure-mgmt-machinelearningcompute
+- python38Packages.azure-mgmt-managedservices
+- python38Packages.azure-mgmt-managementgroups
+- python38Packages.azure-mgmt-managementpartner
+- python38Packages.azure-mgmt-maps
+- python38Packages.azure-mgmt-marketplaceordering
+- python38Packages.azure-mgmt-media
+- python38Packages.azure-mgmt-monitor
+- python38Packages.azure-mgmt-msi
+- python38Packages.azure-mgmt-netapp
+- python38Packages.azure-mgmt-network
+- python38Packages.azure-mgmt-notificationhubs
+- python38Packages.azure-mgmt-policyinsights
+- python38Packages.azure-mgmt-powerbiembedded
+- python38Packages.azure-mgmt-privatedns
+- python38Packages.azure-mgmt-rdbms
+- python38Packages.azure-mgmt-recoveryservices
+- python38Packages.azure-mgmt-recoveryservicesbackup
+- python38Packages.azure-mgmt-redhatopenshift
+- python38Packages.azure-mgmt-relay
+- python38Packages.azure-mgmt-reservations
+- python38Packages.azure-mgmt-resource
+- python38Packages.azure-mgmt-scheduler
+- python38Packages.azure-mgmt-search
+- python38Packages.azure-mgmt-security
+- python38Packages.azure-mgmt-servicefabric
+- python38Packages.azure-mgmt-signalr
+- python38Packages.azure-mgmt-sqlvirtualmachine
+- python38Packages.azure-mgmt-storage
+- python38Packages.azure-mgmt-subscription
+- python38Packages.azure-mgmt-synapse
+- python38Packages.azure-mgmt-trafficmanager
+- python38Packages.azure-multiapi-storage
+- python38Packages.azure-servicefabric
+- python38Packages.azure-servicemanagement-legacy
+- python38Packages.azure-storage
+- python38Packages.azure-storage-blob
+- python38Packages.azure-storage-common
+- python38Packages.azure-storage-file
+- python38Packages.azure-storage-file-share
+- python38Packages.azure-storage-queue
+- python38Packages.azure-synapse-accesscontrol
+- python38Packages.azure-synapse-artifacts
+- python38Packages.azure-synapse-spark
+- python38Packages.snowflake-connector-python
+- python38Packages.snowflake-sqlalchemy
