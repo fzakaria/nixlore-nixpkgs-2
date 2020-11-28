@@ -1,32 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Convert Emacs from Docbook to CommonMark
-Date: Sat, 28 Nov 2020 17:07:24 +0000
-Message-ID: <105254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjpeg: 2.0.5 -> 2.0.6
+Date: Sat, 28 Nov 2020 17:07:57 +0000
+Message-ID: <105223.merged.1606583277@nixpkgs.nixlore.dev>
+In-Reply-To: <105223@nixpkgs.nixlore.dev>
+References: <105223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105254
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105223
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue tracks the conversion of `/doc/builders/packages/emacs.xml` from Docbook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
-
-If you intend to work on this conversion, please comment below!
-
-# Conversion instructions
-
-1. Comment here that you intend to work on it. (Please also post if you stop working on it.)
-2. Checkout a new branch of nixpkgs master.
-3. Edit `doc/builders/packages/index.xml`: change `emacs.xml` to `emacs.section.xml`.
-4. Rename `doc/builders/packages/emacs.xml` to `emacs.section.md`.
-5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Follow [conversion best practices](https://github.com/NixOS/nixpkgs/issues/105243). Use existing `.md` sections for inspiration.
-6. Use `nix-build` from the `doc/` folder to build the manual.
-7. Preview the manual on your computer at `http://0.0.0.0:8000/manual.html` after running from `doc/` folder:
-  ```
-  nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixpkgs'
-  ```
-8. When it looks good, submit a PR and reference this issue.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/105254
+Merged into staging as 90f0afc879ba72274ce3f8b032fbf9439555eb64.
