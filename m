@@ -1,12 +1,12 @@
 From: "wiltaylor" <wiltaylor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Migrated QT doc section to commonmark
-Date: Sat, 28 Nov 2020 02:46:06 +0000
-Message-ID: <105004.rc531825232@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2020 03:06:11 +0000
+Message-ID: <105004.rc531826818@nixpkgs.nixlore.dev>
 In-Reply-To: <105004.rc530920788@nixpkgs.nixlore.dev>
 References: <105004@nixpkgs.nixlore.dev> <105004.rc530920788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105004#discussion_r531825232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105004#discussion_r531826818
 X-GitHub-Login: wiltaylor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +{ mkDerivation, lib, qtbase }: #1
 > +mkDerivation { #2
 
-Awesome I figured it out.
-
-If you want to put in line docbook stuff and it is stripping it like above you can do the following to stop it stripping the tags:
-````
-```{=docbook}
-docbook markdown here
-```
-````
+Added the docbook callouts back in again.
