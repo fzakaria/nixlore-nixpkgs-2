@@ -1,32 +1,27 @@
-From: "wirew0rm" <wirew0rm@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vdirsyncer: deprecate vdirsyncerStable
-Date: Sat, 28 Nov 2020 13:56:29 +0000
-Message-ID: <103073.c735234053@nixpkgs.nixlore.dev>
-In-Reply-To: <103073@nixpkgs.nixlore.dev>
-References: <103073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colobot: init at 0.1.12-alpha
+Date: Sat, 28 Nov 2020 15:50:41 +0000
+Message-ID: <103077.rc532054112@nixpkgs.nixlore.dev>
+In-Reply-To: <103077.rc519189355@nixpkgs.nixlore.dev>
+References: <103077@nixpkgs.nixlore.dev> <103077.rc519189355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103073#issuecomment-735234053
-X-GitHub-Login: wirew0rm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103077#discussion_r532054112
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to have broken the hydra build (and it won't build for me locally either)?
+> diff --git a/pkgs/games/colobot/data.nix b/pkgs/games/colobot/data.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  enableParallelBuilding = false;
+> +  # Build procedure requires the data folder
+> +  patchPhase = ''
+> +    cp -r $src localSrc
+> +    find -type d -exec chmod +w {} \;
+> +    for po in localSrc/help/{bots,cbot,object,generic,programs}/po/* localSrc/levels/*{/*/*,}/po/*; do
+> +      rm $po
+> +      touch $po
 
-First evaluation after the merge broke, subsequent evaluations use the cached failure:
-https://hydra.nixos.org/build/130683519#tabs-summary
-
-Looking at the [log](https://hydra.nixos.org/build/130683519/nixlog/1), the error seems to be the same as the one I'm seeing locally and which was also discussed previously in [this nixpkgs PR](https://github.com/NixOS/nixpkgs/pull/91918) and [this upstream Issue](https://github.com/pimutils/vdirsyncer/issues/837).
-
-If I locally disable the flaky test, it works for me locally:
-```diff
---- a/pkgs/development/python-modules/vdirsyncer/default.nix
-+++ b/pkgs/development/python-modules/vdirsyncer/default.nix
-@@ -53,7 +53,10 @@ buildPythonPackage rec {
--  disabledTests = [ "test_verbosity" ];
-+  disabledTests = [
-+    "test_verbosity" # was always disabled
-+    "test_create_collections" # flaky test sometimes exceeds its deadline
-+  ];
-```
+IIRC these are not identical.
