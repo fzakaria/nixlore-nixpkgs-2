@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.swifter: 0.304
-Date: Sat, 28 Nov 2020 05:53:26 +0000
-Message-ID: <90046.rc531913085@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2020 05:53:32 +0000
+Message-ID: <90046.rc531913162@nixpkgs.nixlore.dev>
 In-Reply-To: <90046.patch.8393a259bba2@nixpkgs.nixlore.dev>
 References: <90046@nixpkgs.nixlore.dev> <90046.patch.8393a259bba2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90046#discussion_r531913085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90046#discussion_r531913162
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/swifter/default.nix b/pkgs/development/python-modules/swifter/default.nix
 > @@ -0,0 +1,31 @@
 > [...]
-> +  checkInputs = [ nose ];
-> +  propagatedBuildInputs = [ pandas psutil dask tqdm ipywidgets numba bleach parso distributed ];
-> +
-> +  disabled = pythonOlder "3.7";
-> +
 > +  pythonImportsCheck = [ "swifter" ];
 > +  checkPhase = ''
 > +    nosetests
+> +  '';
+> +
+> +  # Tests require extra dependencies
+> +  doCheck = true;
+> +
 
-Can this use pytestCheckHook?
+```suggestion
+```
