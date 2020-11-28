@@ -1,21 +1,19 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unbound: add settings option, deprecate extraConfig
-Date: Thu, 26 Nov 2020 12:46:54 +0000
-Message-ID: <89572.c734279004@nixpkgs.nixlore.dev>
-In-Reply-To: <89572@nixpkgs.nixlore.dev>
-References: <89572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.investigate-vim: init at 2020-02-29
+Date: Sat, 28 Nov 2020 04:40:06 +0000
+Message-ID: <89750.c735039020@nixpkgs.nixlore.dev>
+In-Reply-To: <89750@nixpkgs.nixlore.dev>
+References: <89750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89572#issuecomment-734279004
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89750#issuecomment-735039020
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > 
-> 
-> I think it does. `server-{cert,key}-file` and `control-{cert,key}-file` options are set by default, and with `localControlSocketPath` set, they are used to create the files in the `preStart`. `unbound-control` then reads the configuration file and uses those files to authenticate itself to unbound.
+Result of `nixpkgs-review pr 89750` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh, only now saw this comment here.
+  1 package built:
 
-We are still enabling socket based auth and TLS auth in the test in that case. It might be using either of them. We should make that explicit.
+- vimPlugins.investigate-vim
