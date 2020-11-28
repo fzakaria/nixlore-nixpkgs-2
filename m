@@ -1,32 +1,26 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Convert Dlib from Docbook to CommonMark
-Date: Sat, 28 Nov 2020 17:02:30 +0000
-Message-ID: <105250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libmicrohttpd dependents: fix build
+Date: Sat, 28 Nov 2020 17:02:53 +0000
+Message-ID: <105242.rc532061779@nixpkgs.nixlore.dev>
+In-Reply-To: <105242.rc532061164@nixpkgs.nixlore.dev>
+References: <105242@nixpkgs.nixlore.dev> <105242.rc532061164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105250
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105242#discussion_r532061779
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue tracks the conversion of `/doc/builders/packages/dlib.xml` from Docbook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14289,7 +14289,9 @@ in
+>  
+>    libmemcached = callPackage ../development/libraries/libmemcached { };
+>  
+> -  libmicrohttpd = callPackage ../development/libraries/libmicrohttpd { };
+> +  libmicrohttpd_0_9_70 = callPackage ../development/libraries/libmicrohttpd/0.9.70.nix { };
+> +  libmicrohttpd_0_9_71 = callPackage ../development/libraries/libmicrohttpd/0.9.71.nix { };
 
-If you intend to work on this conversion, please comment below!
+Personally a little unclear on when to use default.nix vs generic.nix in such scenarios - most libraries where the inputs and build process remains the same seem to use generic, but there are a bunch which use default as well (usually, those have varying build inputs too)
 
-# Conversion instructions
-
-1. Comment here that you intend to work on it. (Please also post if you stop working on it.)
-2. Checkout a new branch of nixpkgs master.
-3. Edit `doc/builders/packages/index.xml`: change `dlib.xml` to `dlib.section.xml`.
-4. Rename `doc/builders/packages/dlib.xml` to `dlib.section.md`.
-5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Follow [conversion best practices](https://github.com/NixOS/nixpkgs/issues/105243). Use existing `.md` sections for inspiration.
-6. Use `nix-build` from the `doc/` folder to build the manual.
-7. Preview the manual on your computer at `http://0.0.0.0:8000/manual.html` after running from `doc/` folder:
-  ```
-  nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixpkgs'
-  ```
-8. When it looks good, submit a PR and reference this issue.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/105250
+I could live with changing it back to default if people agree that's a better fit here
