@@ -1,31 +1,65 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] fixup! try to fix 'oil: Invalid applet name 'bash'.'
-Date: Sat, 28 Nov 2020 14:47:02 +0000
-Message-ID: <105233.patch.d076858c47ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] stdenv: disable allowedRequisites for now
+Date: Sat, 28 Nov 2020 14:47:03 +0000
+Message-ID: <105233.patch.e1849bb1e449@nixpkgs.nixlore.dev>
 In-Reply-To: <105233@nixpkgs.nixlore.dev>
 References: <105233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105233/commits/d076858c47ec5072ee5c1b8021fd06fc7d393731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105233/commits/e1849bb1e449f4259990b584bf82b68bcf73bb2b
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/stdenv/linux/default.nix | 36 +++++++++++++++++------------------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1fb1399ceb69..63a7180045fd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8581,7 +8581,7 @@ in
-     mkdir -p $out/bin
-     cat <<PROG > $out/bin/bash
-     #!${oil}/bin/osh
--    exec ${oil}/bin/osh "$@"
-+    exec ${oil}/bin/osh "\$@"
-     PROG
-     chmod +x "$out/bin/bash"
-     ln -s ${oil}/bin/osh $out/bin/sh
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 6d6bca870bf9..d90a0a1ce993 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -374,24 +374,24 @@ in
+       };
+ 
+       # Mainly avoid reference to bootstrap tools
+-      allowedRequisites = with prevStage; with lib;
+-        # Simple executable tools
+-        concatMap (p: [ (getBin p) (getLib p) ]) [
+-            gzip bzip2 xz bash binutils.bintools coreutils diffutils findutils
+-            gawk gnumake gnused gnutar gnugrep gnupatch patchelf ed
+-          ]
+-        # Library dependencies
+-        ++ map getLib (
+-            [ attr acl zlib pcre libidn2 libunistring ]
+-            ++ lib.optional (gawk.libsigsegv != null) gawk.libsigsegv
+-          )
+-        # More complicated cases
+-        ++ (map (x: getOutput x (getLibc prevStage)) [ "out" "dev" "bin" ] )
+-        ++  [ /*propagated from .dev*/ linuxHeaders
+-            binutils gcc gcc.cc gcc.cc.lib gcc.expand-response-params
+-          ]
+-          ++ lib.optionals (!localSystem.isx86 || localSystem.libc == "musl")
+-            [ prevStage.updateAutotoolsGnuConfigScriptsHook prevStage.gnu-config ];
++      # allowedRequisites = with prevStage; with lib;
++      #   # Simple executable tools
++      #   concatMap (p: [ (getBin p) (getLib p) ]) [
++      #       gzip bzip2 xz bash binutils.bintools coreutils diffutils findutils
++      #       gawk gnumake gnused gnutar gnugrep gnupatch patchelf ed
++      #     ]
++      #   # Library dependencies
++      #   ++ map getLib (
++      #       [ attr acl zlib pcre libidn2 libunistring ]
++      #       ++ lib.optional (gawk.libsigsegv != null) gawk.libsigsegv
++      #     )
++      #   # More complicated cases
++      #   ++ (map (x: getOutput x (getLibc prevStage)) [ "out" "dev" "bin" ] )
++      #   ++  [ /*propagated from .dev*/ linuxHeaders
++      #       binutils gcc gcc.cc gcc.cc.lib gcc.expand-response-params
++      #     ]
++      #     ++ lib.optionals (!localSystem.isx86 || localSystem.libc == "musl")
++      #       [ prevStage.updateAutotoolsGnuConfigScriptsHook prevStage.gnu-config ];
+ 
+       overrides = self: super: {
+         inherit (prevStage)
