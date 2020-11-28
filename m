@@ -1,33 +1,27 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.LaTeXML: patch shebangs to use full path to perl on darwin
-Date: Sat, 28 Nov 2020 21:05:50 +0000
-Message-ID: <105271.r540417713@nixpkgs.nixlore.dev>
-In-Reply-To: <105271@nixpkgs.nixlore.dev>
-References: <105271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/pam: use structured settings for PAM configuration
+Date: Sat, 28 Nov 2020 21:06:27 +0000
+Message-ID: <105098.rc532106763@nixpkgs.nixlore.dev>
+In-Reply-To: <105098.patch.4ad359662c4e@nixpkgs.nixlore.dev>
+References: <105098@nixpkgs.nixlore.dev> <105098.patch.4ad359662c4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105271#pullrequestreview-540417713
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105098#discussion_r532106763
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+> @@ -369,233 +409,272 @@ let
+> [...]
+> -      value.source = pkgs.writeText "${name}.pam" service.text;
+> -    };
+> -
+> -in
+> -
+> -{
+> +  makePAMService = name: service: let
+> +    argumentToString = value: if hasInfix " " value then "[${escape [ "]" ] value}]" else value;
 
-Result of `nixpkgs-review pr 105271` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- perl530Packages.LaTeXML
-- perl532Packages.LaTeXML
-
-Result of `nixpkgs-review pr 105271` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- perl530Packages.LaTeXML
-- perl532Packages.LaTeXML
-
-Tested `bin/latexml*` OK on darwin x64
-
-Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
+Why do we need the escape here?
