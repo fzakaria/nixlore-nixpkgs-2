@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libavif: 0.8.3 -> 0.8.4
-Date: Sat, 28 Nov 2020 10:32:26 +0000
-Message-ID: <105220.patch.757ab4470151@nixpkgs.nixlore.dev>
-In-Reply-To: <105220@nixpkgs.nixlore.dev>
-References: <105220@nixpkgs.nixlore.dev>
+Subject: datadog-agent: Update to v7
+Date: Sat, 28 Nov 2020 10:32:57 +0000
+Message-ID: <105221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105220/commits/757ab447015123013fcbd0422b1317c18e0704bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105221
+X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libavif/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+datadog-agent v7 is available (https://github.com/DataDog/datadog-agent) and uses python3 by default. There are many new integrations (https://github.com/DataDog/integrations-core) which are incompatible with v6.
+The build process seems to have changed, the upgrade steps (https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/networking/dd-agent/README.md) do not work because there is no `Gopkg.lock` in the datadog-agent repository. As someone who does not know Go I do not know how to proceed.
 
-diff --git a/pkgs/development/libraries/libavif/default.nix b/pkgs/development/libraries/libavif/default.nix
-index 09456433c1ac..25422c8b7d90 100644
---- a/pkgs/development/libraries/libavif/default.nix
-+++ b/pkgs/development/libraries/libavif/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libavif";
--  version = "0.8.3";
-+  version = "0.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "AOMediaCodec";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1d6ql4vq338dvz61d5im06dh8m9rqfk37f9i356j3njpq604i1f6";
-+    sha256 = "1qvjd3xi9r89pcblxdgz4c6hqp67ss53b1x9zkg7lrik7g3lwq8d";
-   };
- 
-   # reco: encode libaom slowest but best, decode dav1d fastest
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: datadog-agent
+
+current version: 6.11.2
+desired version: 7.24
+
+###### Notify maintainers
+
+maintainers: @thoughtpolice @domenkozar @rvl
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/105221
