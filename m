@@ -1,26 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome3.nautilus: 3.38.1 -> 3.38.2
-Date: Sat, 28 Nov 2020 16:08:19 +0000
-Message-ID: <105240.r540384512@nixpkgs.nixlore.dev>
-In-Reply-To: <105240@nixpkgs.nixlore.dev>
-References: <105240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ircdHybrid: 8.2.24 -> 8.2.35
+Date: Sat, 28 Nov 2020 16:09:31 +0000
+Message-ID: <105209.c735249993@nixpkgs.nixlore.dev>
+In-Reply-To: <105209@nixpkgs.nixlore.dev>
+References: <105209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105240#pullrequestreview-540384512
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105209#issuecomment-735249993
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 105209` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-[Changes](https://ftp.gnome.org/pub/GNOME/sources/nautilus/3.38/nautilus-3.38.2.news) look okay:
+  1 package built:
 
-> Major changes in 3.38.2
-> * Search for tracker3 in PATH (Antoine Jacoutot)
-> * Fix batch rename dialog crashes (Ondrej Holy)
-> * Fix double-click row check (António Fernandes)
-> * Translation updates
->
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+- ircdHybrid
