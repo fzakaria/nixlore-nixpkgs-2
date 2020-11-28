@@ -1,19 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjpeg: 2.0.5 -> 2.0.6
-Date: Sat, 28 Nov 2020 11:12:28 +0000
-Message-ID: <105223.r540368530@nixpkgs.nixlore.dev>
-In-Reply-To: <105223@nixpkgs.nixlore.dev>
-References: <105223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
+Date: Sat, 28 Nov 2020 11:39:10 +0000
+Message-ID: <105153.c735220481@nixpkgs.nixlore.dev>
+In-Reply-To: <105153@nixpkgs.nixlore.dev>
+References: <105153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105223#pullrequestreview-540368530
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-735220481
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, changelog looks fine as well
-
-Reviewed-by: prusnak <prusnak@users.noreply.github.com>
+Example of a merge conflict https://github.com/FRidh/nixpkgs/runs/1467125543?check_suite_focus=true.
