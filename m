@@ -1,15 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Python: rename internal parameters related to splicing and fix splicing
-Date: Sat, 28 Nov 2020 17:02:21 +0000
-Message-ID: <105155.merged.1606582941@nixpkgs.nixlore.dev>
-In-Reply-To: <105155@nixpkgs.nixlore.dev>
-References: <105155@nixpkgs.nixlore.dev>
+Subject: Convert Dlib from Docbook to CommonMark
+Date: Sat, 28 Nov 2020 17:02:30 +0000
+Message-ID: <105250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105155
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105250
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2622548c138fbf151fd3f130fe41864590520121.
+This issue tracks the conversion of `/doc/builders/packages/dlib.xml` from Docbook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
+
+If you intend to work on this conversion, please comment below!
+
+# Conversion instructions
+
+1. Comment here that you intend to work on it. (Please also post if you stop working on it.)
+2. Checkout a new branch of nixpkgs master.
+3. Edit `doc/builders/packages/index.xml`: change `dlib.xml` to `dlib.section.xml`.
+4. Rename `doc/builders/packages/dlib.xml` to `dlib.section.md`.
+5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Follow [conversion best practices](https://github.com/NixOS/nixpkgs/issues/105243). Use existing `.md` sections for inspiration.
+6. Use `nix-build` from the `doc/` folder to build the manual.
+7. Preview the manual on your computer at `http://0.0.0.0:8000/manual.html` after running from `doc/` folder:
+  ```
+  nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixpkgs'
+  ```
+8. When it looks good, submit a PR and reference this issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/105250
