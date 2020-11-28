@@ -1,46 +1,51 @@
-From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] tor-browser-bundle-bin: 10.0.2 -> 10.0.4
-Date: Sat, 28 Nov 2020 11:52:26 +0000
-Message-ID: <105225.patch.932c65a078e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] librdf_raptor2: add patch for CVE-2017-18926
+Date: Sat, 28 Nov 2020 11:52:27 +0000
+Message-ID: <105225.patch.a62679c2476d@nixpkgs.nixlore.dev>
 In-Reply-To: <105225@nixpkgs.nixlore.dev>
 References: <105225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105225/commits/932c65a078e5695b4ee00bfae05ee4fad14d875c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105225/commits/a62679c2476d0cb2cd7ec5f2b20caea12f53437c
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9e8f4ff79ac066fa0158dca37459be094bd9048a)
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes two heap overflows in the raptor2 rdf parsing library.
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 6ac5d3203c29..b96dbb54935c 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -91,19 +91,19 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
+https://www.openwall.com/lists/oss-security/2017/06/07/1
+(cherry picked from commit 22140b27f2d38dc9c52ffd7d0a7e8da932f0d67c)
+---
+ pkgs/development/libraries/librdf/raptor2.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/librdf/raptor2.nix b/pkgs/development/libraries/librdf/raptor2.nix
+index b4141d4ff079..4645b5ea0d83 100644
+--- a/pkgs/development/libraries/librdf/raptor2.nix
++++ b/pkgs/development/libraries/librdf/raptor2.nix
+@@ -1,13 +1,22 @@
+ { stdenv, fetchurl, libxml2, libxslt }:
  
-   # Upstream source
--  version = "10.0.2";
-+  version = "10.0.4";
+ stdenv.mkDerivation rec {
+-  name = "raptor2-2.0.15";
++  pname = "raptor2";
++  version = "2.0.15";
  
-   lang = "en-US";
- 
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
--      sha256 = "sha256-JBJDMC44VSh1ekXPxsVvFk5nOB8Ro4UGtD32pG1weP8=";
-+      sha256 = "sha256-2Ye1+mhFnkZnAYQXgKZ5YIOiIVaiunTCyCOM+ZExw2I==";
-     };
- 
-     i686-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
--      sha256 = "sha256-EanW2Q8TtCPY5FSp8zfgBXMte9+RfKE24fu8ROtArK0=";
-+      sha256 = "sha256-B0WGkIt8KDtma/WGyenQ04ctKE7AantUtYnwsjAZZb0=";
-     };
+   src = fetchurl {
+-    url = "http://download.librdf.org/source/${name}.tar.gz";
++    url = "http://download.librdf.org/source/${pname}-${version}.tar.gz";
+     sha256 = "ada7f0ba54787b33485d090d3d2680533520cd4426d2f7fb4782dd4a6a1480ed";
    };
- in
+ 
++  patches = [
++    (fetchurl {
++      name = "CVE-2017-18926.patch";
++      url = "https://github.com/dajobe/raptor/commit/590681e546cd9aa18d57dc2ea1858cb734a3863f.patch";
++      sha256 = "1qlpb5rm3j2yi0x6zgdi5apymg5zlvwq3g1zl417gkjrlvxmndgp";
++    })
++  ];
++
+   buildInputs = [ libxml2 libxslt ];
+ 
+   postInstall = "rm -rvf $out/share/gtk-doc";
