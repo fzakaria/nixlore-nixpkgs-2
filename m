@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Refactor rabbitvcs
-Date: Sat, 28 Nov 2020 17:22:56 +0000
-Message-ID: <102378.rc532076510@nixpkgs.nixlore.dev>
-In-Reply-To: <102378.rc532056297@nixpkgs.nixlore.dev>
-References: <102378@nixpkgs.nixlore.dev> <102378.rc532056297@nixpkgs.nixlore.dev>
+Date: Sat, 28 Nov 2020 17:25:11 +0000
+Message-ID: <102378.rc532078309@nixpkgs.nixlore.dev>
+In-Reply-To: <102378.rc532056110@nixpkgs.nixlore.dev>
+References: <102378@nixpkgs.nixlore.dev> <102378.rc532056110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102378#discussion_r532076510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102378#discussion_r532078309
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/pysvn/default.nix b/pkgs/development/python-modules/pysvn/default.nix
 > @@ -1,59 +1,85 @@
 > [...]
-> +  buildInputs = [ bash subversion apr aprutil expat neon openssl ]
-> +    ++ lib.optionals stdenv.isLinux [ e2fsprogs ];
->  
->    # There seems to be no way to pass that path to configure.
-> -  NIX_CFLAGS_COMPILE="-I${pkgs.aprutil.dev}/include/apr-1";
-> +  NIX_CFLAGS_COMPILE="-I${aprutil.dev}/include/apr-1";
-> +
-> +  prePatch = ''
+> +      --pycxx-dir=${pycxx.dev}/include \
+> +      --svn-inc-dir=${subversion.dev}/include/subversion-1 \
+> +      --pycxx-src-dir=${pycxx.dev}/src \
+> +      --apr-lib-dir=${apr.out}/lib \
+> +      --svn-lib-dir=${subversion.out}/lib \
+> +      --svn-bin-dir=${subversion.out}/bin
+>    '' + (if !stdenv.isDarwin then "" else ''
+>      sed -i -e 's|libpython2.7.dylib|lib/libpython2.7.dylib|' Makefile
 
-Then please squash that last commit into the commit that touches this file.
+@freezeboy this comment is also unaddressed.
