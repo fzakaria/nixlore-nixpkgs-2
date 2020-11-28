@@ -1,32 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Convert Xorg from Docbook to CommonMark
-Date: Sat, 28 Nov 2020 17:21:26 +0000
-Message-ID: <105265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamspeak_server: 3.12.1 -> 3.13.2
+Date: Sat, 28 Nov 2020 17:21:55 +0000
+Message-ID: <105227.c735258887@nixpkgs.nixlore.dev>
+In-Reply-To: <105227@nixpkgs.nixlore.dev>
+References: <105227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105265
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105227#issuecomment-735258887
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue tracks the conversion of `/doc/builders/packages/xorg.xml` from Docbook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
+Result of `nixpkgs-review pr 105227` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If you intend to work on this conversion, please comment below!
+  1 package built:
 
-# Conversion instructions
-
-1. Comment here that you intend to work on it. (Please also post if you stop working on it.)
-2. Checkout a new branch of nixpkgs master.
-3. Edit `doc/builders/packages/index.xml`: change `xorg.xml` to `xorg.section.xml`.
-4. Rename `doc/builders/packages/xorg.xml` to `xorg.section.md`.
-5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Follow [conversion best practices](https://github.com/NixOS/nixpkgs/issues/105243). Use existing `.md` sections for inspiration.
-6. Use `nix-build` from the `doc/` folder to build the manual.
-7. Preview the manual on your computer at `http://0.0.0.0:8000/manual.html` after running from `doc/` folder:
-  ```
-  nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixpkgs'
-  ```
-8. When it looks good, submit a PR and reference this issue.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/105265
+- teamspeak_server
