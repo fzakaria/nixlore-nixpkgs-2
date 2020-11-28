@@ -1,34 +1,46 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] munkres: fix tests on 32-bit systems
-Date: Sat, 28 Nov 2020 21:47:03 +0000
-Message-ID: <105292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] munkres: fix tests on 32-bit systems
+Date: Sat, 28 Nov 2020 21:47:04 +0000
+Message-ID: <105292.patch.2f76fb55fd81@nixpkgs.nixlore.dev>
+In-Reply-To: <105292@nixpkgs.nixlore.dev>
+References: <105292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105292/commits/2f76fb55fd81d08a631794e08c75142a1d05f09d
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on i686 and x86_64.
-
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105292
-base-commit: 12b60ed4b7677eb895d771251053045d4c1dbb05
+ pkgs/development/python-modules/munkres/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/python-modules/munkres/default.nix b/pkgs/development/python-modules/munkres/default.nix
+index 0df36385c0cd..3df0e2b01f3b 100644
+--- a/pkgs/development/python-modules/munkres/default.nix
++++ b/pkgs/development/python-modules/munkres/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , isPy3k
+ , pytestCheckHook
+ }:
+@@ -16,6 +17,15 @@ buildPythonPackage rec {
+     sha256 = "fc44bf3c3979dada4b6b633ddeeb8ffbe8388ee9409e4d4e8310c2da1792db03";
+   };
+ 
++  patches = [
++    # Fixes test on 32-bit systems.
++    # Remove if https://github.com/bmc/munkres/pull/41 is merged.
++    (fetchpatch {
++      url = "https://github.com/bmc/munkres/commit/380a0d593a0569a761c4a035edaa4414c3b4b31d.patch";
++      sha256 = "0ga63k68r2080blzi04ajdl1m6xd87mmlqa8hxn9hyixrg1682vb";
++    })
++  ];
++
+   checkInputs = [ pytestCheckHook ];
+ 
+   meta = with stdenv.lib; {
