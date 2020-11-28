@@ -1,16 +1,17 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pulumi: 2.10.2 -> 2.16.2
-Date: Sat, 28 Nov 2020 17:42:10 +0000
-Message-ID: <105010.c735268007@nixpkgs.nixlore.dev>
-In-Reply-To: <105010@nixpkgs.nixlore.dev>
-References: <105010@nixpkgs.nixlore.dev>
+Subject: Re: Convert Texlive from Docbook to Commonmark
+Date: Sat, 28 Nov 2020 17:50:33 +0000
+Message-ID: <104973.c735268940@nixpkgs.nixlore.dev>
+In-Reply-To: <104973@nixpkgs.nixlore.dev>
+References: <104973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105010#issuecomment-735268007
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104973#issuecomment-735268940
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested the executable, looks ok
-@mudrii Can you please remove me from the maintainers list? I switched to terraform, I don't use pulumi any longer
+I am working on it.
+
+Tip: edit in github codespaces if possible. It is faster than clone the whole nixpkgs locally xD
