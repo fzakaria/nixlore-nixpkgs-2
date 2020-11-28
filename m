@@ -1,33 +1,37 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sarah@qtr.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] ceph: 15.2.5 -> 15.2.6
-Date: Sat, 28 Nov 2020 16:47:49 +0000
-Message-ID: <105246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ceph: 15.2.5 -> 15.2.6
+Date: Sat, 28 Nov 2020 16:47:50 +0000
+Message-ID: <105246.patch.a9147739de09@nixpkgs.nixlore.dev>
+In-Reply-To: <105246@nixpkgs.nixlore.dev>
+References: <105246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105246/commits/a9147739de09ea56300677942858f7dd7beefe66
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit a929ebf69c8d04ce8e05e32b207962b59da39da5)
 Backport of #105244
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105246
-base-commit: 2fbcd0b9df95306199407e36a038d2cc3aa24786
+ pkgs/tools/filesystems/ceph/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+index 9b9fe9a5aaf0..2790c5d8a234 100644
+--- a/pkgs/tools/filesystems/ceph/default.nix
++++ b/pkgs/tools/filesystems/ceph/default.nix
+@@ -121,10 +121,10 @@ let
+   ]);
+   sitePackages = ceph-python-env.python.sitePackages;
+ 
+-  version = "15.2.5";
++  version = "15.2.6";
+   src = fetchurl {
+     url = "http://download.ceph.com/tarballs/ceph-${version}.tar.gz";
+-    sha256 = "05p7ssbfypf5x8bry361rrnyaihf89xzbqzhygdyrg7w1rxpna8d";
++    sha256 = "093pphgqrkrbv3484ayl0vac6a6s53zxa01yad0cbvnx0kyj55hh";
+   };
+ in rec {
+   ceph = stdenv.mkDerivation {
