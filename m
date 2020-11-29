@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: improve codec support
-Date: Sun, 29 Nov 2020 12:13:52 +0000
-Message-ID: <104473.merged.1606652032@nixpkgs.nixlore.dev>
-In-Reply-To: <104473@nixpkgs.nixlore.dev>
-References: <104473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lc3tools: init at 0.12
+Date: Sun, 29 Nov 2020 17:38:58 +0000
+Message-ID: <104450.r540500763@nixpkgs.nixlore.dev>
+In-Reply-To: <104450@nixpkgs.nixlore.dev>
+References: <104450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104473
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104450#pullrequestreview-540500763
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da817c1a98cf4cc3654dbeff88254e7bc5219f2d.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
