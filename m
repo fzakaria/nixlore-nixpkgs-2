@@ -1,27 +1,15 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add fcitx5
-Date: Sun, 29 Nov 2020 08:37:42 +0000
-Message-ID: <104658.rc532175427@nixpkgs.nixlore.dev>
-In-Reply-To: <104658.rc528653689@nixpkgs.nixlore.dev>
-References: <104658@nixpkgs.nixlore.dev> <104658.rc528653689@nixpkgs.nixlore.dev>
+Subject: Re: 20.09 channel advances before thunderbird is built
+Date: Sun, 29 Nov 2020 09:51:13 +0000
+Message-ID: <104678.c735368309@nixpkgs.nixlore.dev>
+In-Reply-To: <104678@nixpkgs.nixlore.dev>
+References: <104678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104658#discussion_r532175427
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104678#issuecomment-735368309
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-lua.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-lua.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    cmake
-> +    extra-cmake-modules
-> +  ];
-> +
-> +  buildInputs = [
-> +    fcitx5
-> +    lua5_3
-
-The Lua package to use can be overridden now.
+If I look right, thunderbird isn't a blocking package for `nixos-*` channels.  They still wait for builds to finish so mostly you should be OK, but if such a package fails for some reason...  and that may happen even "randomly" &ndash; cross-ref e.g. https://github.com/NixOS/nixpkgs/issues/103070#issuecomment-735072523
