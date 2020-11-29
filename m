@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "djanatyn" <djanatyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: thunderbird fails to build, blocks unstable
-Date: Sun, 29 Nov 2020 16:51:18 +0000
-Message-ID: <103071.closed.1606668678@nixpkgs.nixlore.dev>
-In-Reply-To: <103071@nixpkgs.nixlore.dev>
-References: <103071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podcast: init at 0.17.5
+Date: Sun, 29 Nov 2020 18:35:01 +0000
+Message-ID: <103203.rc532248235@nixpkgs.nixlore.dev>
+In-Reply-To: <103203.rc528858611@nixpkgs.nixlore.dev>
+References: <103203@nixpkgs.nixlore.dev> <103203.rc528858611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103071
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103203#discussion_r532248235
+X-GitHub-Login: djanatyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/tools/networking/podcast/default.nix b/pkgs/tools/networking/podcast/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "1g1a6yw0zxyc6vjlbycvwnm501b5hz1xkz2lnadscvmlhnld0cc2";
+> +  };
+> +
+> +  cargoSha256 = "0h97j6g988xjm0b2yv2cpzdcwzs1srznpl7h7ibqps8pbblfi5rs";
+> +
+> +  cargoPatches = [ ./cargo-lock.patch ];
+
+Was a bit busy with work - I'm trying rewriting this with `fetchpatch`.
