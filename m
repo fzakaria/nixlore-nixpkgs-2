@@ -1,77 +1,107 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] pipewire: look for configuration in /etc
-Date: Sun, 29 Nov 2020 13:37:26 +0000
-Message-ID: <105362.patch.2c39a011c756@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] nixos/pipewire: generate configuration file
+Date: Sun, 29 Nov 2020 13:37:27 +0000
+Message-ID: <105362.patch.b28f2f73863e@nixpkgs.nixlore.dev>
 In-Reply-To: <105362@nixpkgs.nixlore.dev>
 References: <105362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105362/commits/2c39a011c756c94c019031696dd3032f4977ce28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105362/commits/b28f2f73863ea8c92c8a8a3a97c99968cbfc9d7d
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/pipewire/default.nix            |  3 ++
- .../pipewire/pipewire-config-dir.patch        | 30 +++++++++++++++++++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/libraries/pipewire/pipewire-config-dir.patch
+ nixos/modules/services/desktops/pipewire.nix | 64 ++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
 
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 9347b7674cf0..d07c77f4e2eb 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -66,6 +66,8 @@ stdenv.mkDerivation rec {
-     ./installed-tests-path.patch
-     # Change the path of the pipewire-pulse binary in the service definition.
-     ./pipewire-pulse-path.patch
-+    # Add flag to specify configuration directory (different from the installation directory).
-+    ./pipewire-config-dir.patch
-   ];
+diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
+index 57f37b0e525a..7ba04a36b8d3 100644
+--- a/nixos/modules/services/desktops/pipewire.nix
++++ b/nixos/modules/services/desktops/pipewire.nix
+@@ -46,6 +46,32 @@ in {
+         '';
+       };
  
-   nativeBuildInputs = [
-@@ -106,6 +108,7 @@ stdenv.mkDerivation rec {
-     "-Dbluez5-backend-native=${mesonBool nativeHspSupport}"
-     "-Dbluez5-backend-ofono=${mesonBool ofonoSupport}"
-     "-Dbluez5-backend-hsphfpd=${mesonBool hsphfpdSupport}"
-+    "-Dpipewire_config_dir=/etc/pipewire"
-   ];
++      extraConfig = mkOption {
++        type = types.lines;
++        default = "";
++        description = ''
++          Literal string to append to /etc/pipewire/pipewire.conf.
++        '';
++      };
++
++      sessionManager = mkOption {
++        type = types.nullOr types.string;
++        default = null;
++        example = literalExample ''"''${pipewire}/bin/pipewire-media-session"'';
++        description = ''
++          Path to the pipewire session manager executable.
++        '';
++      };
++
++      sessionManagerArguments = mkOption {
++        type = types.listOf types.string;
++        default = [];
++        example = literalExample ''[ "-p" "bluez5.msbc-support=true" ]'';
++        description = ''
++          Arguments passed to the pipewire session manager.
++        '';
++      };
++
+       alsa = {
+         enable = mkEnableOption "ALSA support";
+         support32Bit = mkEnableOption "32-bit ALSA support on 64-bit systems";
+@@ -75,6 +101,8 @@ in {
+       }
+     ];
  
-   FONTCONFIG_FILE = fontsConf; # Fontconfig error: Cannot load default config file
-diff --git a/pkgs/development/libraries/pipewire/pipewire-config-dir.patch b/pkgs/development/libraries/pipewire/pipewire-config-dir.patch
-new file mode 100644
-index 000000000000..ad1ae93684b1
---- /dev/null
-+++ b/pkgs/development/libraries/pipewire/pipewire-config-dir.patch
-@@ -0,0 +1,30 @@
-+diff --git a/meson.build b/meson.build
-+index 0073eb13..0ffc6863 100644
-+--- a/meson.build
-++++ b/meson.build
-+@@ -34,7 +34,10 @@ pipewire_libexecdir = join_paths(prefix, get_option('libexecdir'))
-+ pipewire_localedir = join_paths(prefix, get_option('localedir'))
-+ pipewire_sysconfdir = join_paths(prefix, get_option('sysconfdir'))
-+ 
-+-pipewire_configdir = join_paths(pipewire_sysconfdir, 'pipewire')
-++pipewire_configdir = get_option('pipewire_config_dir')
-++if pipewire_configdir == ''
-++  pipewire_configdir = join_paths(pipewire_sysconfdir, 'pipewire')
-++endif
-+ modules_install_dir = join_paths(pipewire_libdir, pipewire_name)
-+ 
-+ if host_machine.system() == 'linux'
-+diff --git a/meson_options.txt b/meson_options.txt
-+index 4b9e46b8..8c301459 100644
-+--- a/meson_options.txt
-++++ b/meson_options.txt
-+@@ -56,6 +56,9 @@ option('pipewire-pulseaudio',
-+ option('libpulse-path',
-+        description: 'Where to install the libpulse.so library',
-+        type: 'string')
-++option('pipewire_config_dir',
-++       type : 'string',
-++       description : 'Directory for pipewire configuration (defaults to /etc/pipewire)')
-+ option('spa-plugins',
-+        description: 'Enable spa plugins integration',
-+        type: 'boolean',
++    services.pipewire.sessionManager = mkDefault "${cfg.package}/bin/pipewire-media-session";
++
+     environment.systemPackages = [ cfg.package ]
+                                  ++ lib.optional cfg.jack.enable jack-libs;
+ 
+@@ -110,6 +138,42 @@ in {
+     environment.sessionVariables.LD_LIBRARY_PATH =
+       lib.optional cfg.jack.enable "/run/current-system/sw/lib/pipewire";
+ 
++    environment.etc."pipewire/pipewire.conf" = {
++      # Adapted from src/daemon/pipewire.conf.in
++      text = ''
++        set-prop link.max-buffers 16 # version < 3 clients can't handle more
++
++        add-spa-lib audio.convert* audioconvert/libspa-audioconvert
++        add-spa-lib api.alsa.* alsa/libspa-alsa
++        add-spa-lib api.v4l2.* v4l2/libspa-v4l2
++        add-spa-lib api.libcamera.* libcamera/libspa-libcamera
++        add-spa-lib api.bluez5.* bluez5/libspa-bluez5
++        add-spa-lib api.vulkan.* vulkan/libspa-vulkan
++        add-spa-lib api.jack.* jack/libspa-jack
++        add-spa-lib support.* support/libspa-support
++
++        load-module libpipewire-module-rtkit # rt.prio=20 rt.time.soft=200000 rt.time.hard=200000
++        load-module libpipewire-module-protocol-native
++        load-module libpipewire-module-profiler
++        load-module libpipewire-module-metadata
++        load-module libpipewire-module-spa-device-factory
++        load-module libpipewire-module-spa-node-factory
++        load-module libpipewire-module-client-node
++        load-module libpipewire-module-client-device
++        load-module libpipewire-module-portal
++        load-module libpipewire-module-access
++        load-module libpipewire-module-adapter
++        load-module libpipewire-module-link-factory
++        load-module libpipewire-module-session-manager
++
++        create-object spa-node-factory factory.name=support.node.driver node.name=Dummy priority.driver=8000
++
++        exec ${cfg.sessionManager} ${lib.concatStringsSep " " cfg.sessionManagerArguments}
++
++        ${cfg.extraConfig}
++      '';
++    };
++
+     environment.etc."pipewire/media-session.d/with-alsa" = mkIf cfg.alsa.enable { text = ""; };
+     environment.etc."pipewire/media-session.d/with-pulseaudio" = mkIf cfg.pulse.enable { text = ""; };
+     environment.etc."pipewire/media-session.d/with-jack" = mkIf cfg.jack.enable { text = ""; };
