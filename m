@@ -1,33 +1,44 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tests.buildRustCrate: Fix after hashing method change
-Date: Sun, 29 Nov 2020 16:30:52 +0000
-Message-ID: <105379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildRustCrateTests: Move to tests.buildRustCrate
+Date: Sun, 29 Nov 2020 16:30:53 +0000
+Message-ID: <105379.patch.5d2a20c93aeb@nixpkgs.nixlore.dev>
+In-Reply-To: <105379@nixpkgs.nixlore.dev>
+References: <105379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105379/commits/5d2a20c93aeb45dd6de3cbc522692499ff161c34
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-As @lopsided98 points out in #105305, we're probably better off not asserting exact hashes, but that is a more involved fix.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+I think it is preferable to separate the tests from the "real" packages.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105379
-base-commit: cb312f3d03dbaf2d60e2fd3917ba2e5d41ffe631
+ pkgs/test/default.nix           | 1 +
+ pkgs/top-level/all-packages.nix | 1 -
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index 8746f065b1bf..f45e981cff07 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -39,6 +39,7 @@ with pkgs;
+   cross = callPackage ./cross {};
+ 
+   rustCustomSysroot = callPackage ./rust-sysroot {};
++  buildRustCrate = callPackage ../build-support/rust/build-rust-crate/test { };
+ 
+   nixos-functions = callPackage ./nixos-functions {};
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3937ae566e68..5c464236602d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10071,7 +10071,6 @@ in
+ 
+   buildRustCrate = callPackage ../build-support/rust/build-rust-crate { };
+   buildRustCrateHelpers = callPackage ../build-support/rust/build-rust-crate/helpers.nix { };
+-  buildRustCrateTests = recurseIntoAttrs (callPackage ../build-support/rust/build-rust-crate/test { });
+   cratesIO = callPackage ../build-support/rust/crates-io.nix { };
+ 
+   cargo-web = callPackage ../development/tools/cargo-web {
