@@ -1,27 +1,33 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] r2mod_cli: init at 1.0.5
-Date: Sun, 29 Nov 2020 20:39:03 +0000
-Message-ID: <105391.rc532262982@nixpkgs.nixlore.dev>
-In-Reply-To: <105391.patch.ba5e56f3e6bf@nixpkgs.nixlore.dev>
-References: <105391@nixpkgs.nixlore.dev> <105391.patch.ba5e56f3e6bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ion: fix build on darwin
+Date: Sun, 29 Nov 2020 20:43:54 +0000
+Message-ID: <105395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105391#discussion_r532262982
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105395
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/r2mod_cli/default.nix b/pkgs/games/r2mod_cli/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    mkdir -p "$out/bin"
-> +    mkdir -p "$out/share/bash-completion/completions"
-> +    mkdir -p "$out/share/zsh/site-functions"
-> +    install -m 755 "$src/r2mod" "$out/bin/r2mod"
-> +    install -m 644 "$src/completions/bash/r2mod.sh" "$out/share/bash-completion/completions/r2mod"
-> +    install -m 644 "$src/completions/zsh/_r2mod" "$out/share/zsh/site-functions/_r2mod"
 
-You can combine all of those with `install -D`, which creates the missing directories
+###### Motivation for this change
+Can be backported to 20.09
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105395
+base-commit: 752b6a95db93f03d6901304f760bd452b4b7db41
