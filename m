@@ -1,35 +1,39 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.spacy: 2.3.3 -> 2.3.4
-Date: Sun, 29 Nov 2020 07:17:08 +0000
-Message-ID: <105328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.spacy: 2.3.3 -> 2.3.4
+Date: Sun, 29 Nov 2020 07:17:09 +0000
+Message-ID: <105328.patch.7ca05f66748f@nixpkgs.nixlore.dev>
+In-Reply-To: <105328@nixpkgs.nixlore.dev>
+References: <105328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105328/commits/7ca05f66748fa8639942630313ab2a807670f2c7
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This is a bugfix release:
 
 https://github.com/explosion/spaCy/releases/tag/v2.3.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105328
-base-commit: 5e3ca78ce04c11e0ff45453b52931194c549e8b3
+ pkgs/development/python-modules/spacy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
+index e14af1b21c83..9b4f7cc92716 100644
+--- a/pkgs/development/python-modules/spacy/default.nix
++++ b/pkgs/development/python-modules/spacy/default.nix
+@@ -22,11 +22,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "spacy";
+-  version = "2.3.3";
++  version = "2.3.4";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "799fa5fc172ff0a5bc8eb5dfcd1db200747c114320d2dc40060594a71efa3e53";
++    sha256 = "a5c8805759114aac3a1db1b20f42af1124da5315be903ccb4c472cc8452393fb";
+   };
+ 
+   propagatedBuildInputs = [
