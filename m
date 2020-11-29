@@ -1,17 +1,36 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2020.11.26 -> 2020.11.29
-Date: Sun, 29 Nov 2020 15:05:26 +0000
-Message-ID: <105341.r540488232@nixpkgs.nixlore.dev>
-In-Reply-To: <105341@nixpkgs.nixlore.dev>
-References: <105341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] slurm/nixos: 20.02.5.1 -> 20.11.0.1, fix module
+Date: Sun, 29 Nov 2020 15:06:28 +0000
+Message-ID: <105369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105341#pullrequestreview-540488232
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105369
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Since slurm-20.11.0.1 the dbd server requires slurmdbd.conf to be in mode 600 to protect the database password. This change creates slurmdbd.conf on-the-fly at service startup and thus avoids that the database password ends up in the nix store and improves security.
 
-Reviewed-by: RaghavSood <RaghavSood@users.noreply.github.com>
+###### Things done
+* updated slurm package
+* fixed config options for dbdserver
+* updated release notes
+* update slurm test
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105369
+base-commit: ca2723567e629e9f1542c34bf20ba20f7c6d4dc9
