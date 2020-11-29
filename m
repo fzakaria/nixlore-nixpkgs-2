@@ -1,27 +1,27 @@
 From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] factorio: add update script
-Date: Sun, 29 Nov 2020 02:00:07 +0000
-Message-ID: <105296.rc532130394@nixpkgs.nixlore.dev>
-In-Reply-To: <105296.rc532125439@nixpkgs.nixlore.dev>
-References: <105296@nixpkgs.nixlore.dev> <105296.rc532125439@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2020 02:00:20 +0000
+Message-ID: <105296.rc532130421@nixpkgs.nixlore.dev>
+In-Reply-To: <105296.rc532125278@nixpkgs.nixlore.dev>
+References: <105296@nixpkgs.nixlore.dev> <105296.rc532125278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105296#discussion_r532130394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105296#discussion_r532130421
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
-> @@ -59,72 +61,67 @@ let
+> diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
+> @@ -0,0 +1,58 @@
 > [...]
-> -    };
-> -    i686-linux = let bdist = bdistForArch { inUrl = "linux32"; inTar = "i386"; }; in {
-> +  versions = (importJSON ./versions.json) // {
-> +    i686-linux = {
->        alpha = {
-> -        stable        = bdist { sha256 = "0nnfkxxqnywx1z05xnndgh71gp4izmwdk026nnjih74m2k5j086l"; version = "0.14.23"; withAuth = true; nameMut = asGz; };
-> +        stable = rec {
-> +          name         = "factorio_alpha_i386-${version}.tar.gz";
+> +        "sha256": "0r0lplns8nxna2viv8qyx9mp4cckdvx6k20w2g2fwnj3jjmf3nc1",
+> +        "tarDirectory": "x64",
+> +        "url": "https://factorio.com/get-download/1.0.0/headless/linux64",
+> +        "version": "1.0.0"
+> +      }
+> +    }
+> +  }
+> +}
 
-Done. :'(
+Fixed the script to add a trailing newline.
