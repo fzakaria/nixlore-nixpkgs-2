@@ -1,33 +1,40 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] pipewire: 0.3.16 -> 0.3.17
-Date: Sun, 29 Nov 2020 13:37:20 +0000
-Message-ID: <105362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] pipewire: 0.3.16 -> 0.3.17
+Date: Sun, 29 Nov 2020 13:37:21 +0000
+Message-ID: <105362.patch.efaf703830cb@nixpkgs.nixlore.dev>
+In-Reply-To: <105362@nixpkgs.nixlore.dev>
+References: <105362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105362/commits/efaf703830cb0dbe9ae9f85751d0a7df5f440924
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream release.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105362
-base-commit: 0278e49268735919b3af826ae14f18df35ae55df
+ pkgs/development/libraries/pipewire/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index f03f9ea88f40..35306a926c74 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -39,7 +39,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "pipewire";
+-  version = "0.3.16";
++  version = "0.3.17";
+ 
+   outputs = [
+     "out"
+@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
+     owner = "pipewire";
+     repo = "pipewire";
+     rev = version;
+-    sha256 = "0ivfx3rbg2iwjdh412zjpk9y5mzw7zh6asv4sji8lq0dzhwbz1qc";
++    sha256 = "1gzdahji23fsgjycc08h7zzv8filmzdrkyvpkljc881l4cb5l58n";
+   };
+ 
+   patches = [
