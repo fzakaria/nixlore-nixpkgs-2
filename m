@@ -1,54 +1,33 @@
-From: "jupblb" <mpkielbowicz@gmail.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.glow-nvim: init at 2020-08-31
-Date: Sun, 29 Nov 2020 22:26:04 +0000
-Message-ID: <105404.patch.49528362ebc9@nixpkgs.nixlore.dev>
-In-Reply-To: <105404@nixpkgs.nixlore.dev>
-References: <105404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asciidoc: add minimal variant for Python 3
+Date: Sun, 29 Nov 2020 22:27:02 +0000
+Message-ID: <105405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105404/commits/49528362ebc974dc75ad1fcb4a2afbd90cc17875
-X-GitHub-Login: jupblb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105405
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 5c3e29124a5c..2bbecff57f81 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1473,6 +1473,18 @@ let
-     meta.homepage = "https://github.com/gregsexton/gitv/";
-   };
- 
-+  glow-nvim = buildVimPluginFrom2Nix {
-+    pname = "glow-nvim";
-+    version = "2020-08-31";
-+    src = fetchFromGitHub {
-+      owner = "npxbr";
-+      repo = "glow.nvim";
-+      rev = "21ed617b1a16997a02f54ae05c1a9dc3f3c503bf";
-+      sha256 = "0qkvxly52qdxw77mlrwzrjp8i6smzmsd6k4pd7qqq2w8s8y8rda3";
-+    };
-+    meta.homepage = "https://github.com/npxbr/glow.nvim/";
-+  };
-+
-   golden-ratio = buildVimPluginFrom2Nix {
-     pname = "golden-ratio";
-     version = "2020-04-03";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index dce8d948585b..77f44627acbe 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -377,6 +377,7 @@ nixprime/cpsm
- NLKNguyen/papercolor-theme
- noc7c9/vim-iced-coffee-script
- norcalli/nvim-terminal.lua
-+npxbr/glow.nvim
- ntpeters/vim-better-whitespace
- numirias/semshi
- nvie/vim-flake8
+Trying to remove things from the minimal ISO that still rely on Python 2. #105392
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105405
+base-commit: a2b278f0951a41a9eb781403cf7cf621e5a1bf2e
