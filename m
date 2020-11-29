@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python3Packages.python-dotenv: 0.14.0 -> 0.15.0
-Date: Sun, 29 Nov 2020 15:00:54 +0000
-Message-ID: <105368.patch.ea6e5d59e478@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python3Packages.python-markdown-math: 0.7 -> 0.8
+Date: Sun, 29 Nov 2020 15:00:55 +0000
+Message-ID: <105368.patch.92f50ee3fb4c@nixpkgs.nixlore.dev>
 In-Reply-To: <105368@nixpkgs.nixlore.dev>
 References: <105368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105368/commits/ea6e5d59e478d7c3128dbc26de624b5099b3956e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105368/commits/92f50ee3fb4c1ebd903559845d23025166805a28
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-dotenv/default.nix | 4 ++--
+ .../python-modules/python-markdown-math/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-dotenv/default.nix b/pkgs/development/python-modules/python-dotenv/default.nix
-index dd9191835a44..e654826e0bc2 100644
---- a/pkgs/development/python-modules/python-dotenv/default.nix
-+++ b/pkgs/development/python-modules/python-dotenv/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/python-markdown-math/default.nix b/pkgs/development/python-modules/python-markdown-math/default.nix
+index 6f18a47e13c7..0b6d01746b97 100644
+--- a/pkgs/development/python-modules/python-markdown-math/default.nix
++++ b/pkgs/development/python-modules/python-markdown-math/default.nix
+@@ -7,12 +7,12 @@
  
  buildPythonPackage rec {
-   pname = "python-dotenv";
--  version = "0.14.0";
-+  version = "0.15.0";
+   pname = "python-markdown-math";
+-  version = "0.7";
++  version = "0.8";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0gf3r4xvqk9ai1k3ka8c4dlblqhs7286zbd1b20adn953fdcj44c";
-+    sha256 = "587825ed60b1711daea4832cf37524dfd404325b7db5e25ebe88c495c9f807a0";
+-    sha256 = "17a12175e8b2052a1c3402fca410841c551c678046293b1f7c280ccfe7b302a0";
++    sha256 = "8564212af679fc18d53f38681f16080fcd3d186073f23825c7ce86fadd3e3635";
    };
  
-   propagatedBuildInputs = [ click ] ++ lib.optionals isPy27 [ typing ];
+   checkInputs = [ markdown ];
