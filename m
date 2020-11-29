@@ -1,17 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] thunderbird, firefox, firefox-esr: set big-parallel
-Date: Sun, 29 Nov 2020 09:42:31 +0000
-Message-ID: <105345.c735367520@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2020 09:44:35 +0000
+Message-ID: <105345.c735367711@nixpkgs.nixlore.dev>
 In-Reply-To: <105345@nixpkgs.nixlore.dev>
 References: <105345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105345#issuecomment-735367520
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105345#issuecomment-735367711
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this makes sense, I agree perhaps it should be set for firefox too. cc. @andir 
-
-Go ahead and open a PR. I wanted to try that for a while now.
+I added firefox(-esr) to the same commit.
