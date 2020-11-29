@@ -1,33 +1,55 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ion: fix build on darwin
-Date: Sun, 29 Nov 2020 20:43:54 +0000
-Message-ID: <105395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ion: fix build on darwin
+Date: Sun, 29 Nov 2020 20:43:55 +0000
+Message-ID: <105395.patch.6906e2060556@nixpkgs.nixlore.dev>
+In-Reply-To: <105395@nixpkgs.nixlore.dev>
+References: <105395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105395/commits/6906e20605561b39a711ccc6bc63d42108cdc466
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-Can be backported to 20.09
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105395
-base-commit: 752b6a95db93f03d6901304f760bd452b4b7db41
+ pkgs/shells/ion/default.nix     | 6 +++++-
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/ion/default.nix b/pkgs/shells/ion/default.nix
+index f84f150bc559..c2cc626bd3c9 100644
+--- a/pkgs/shells/ion/default.nix
++++ b/pkgs/shells/ion/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, rustPlatform }:
++{ stdenv, fetchFromGitHub, rustPlatform, Security }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "ion";
+@@ -20,6 +20,10 @@ rustPlatform.buildRustPackage rec {
+     maintainers = with maintainers; [ dywedir ];
+   };
+ 
++  buildInputs = stdenv.lib.optional stdenv.hostPlatform.isDarwin [
++    Security
++  ];
++
+   passthru = {
+     shellPath = "/bin/ion";
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 259a468b6863..8b4b896f862c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8620,7 +8620,9 @@ in
+ 
+   fish-foreign-env = callPackage ../shells/fish/fish-foreign-env { };
+ 
+-  ion = callPackage ../shells/ion { };
++  ion = callPackage ../shells/ion {
++    inherit (darwin) Security;
++  };
+ 
+   jush = callPackage ../shells/jush { };
+ 
