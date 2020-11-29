@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] r2mod_cli: init at 1.0.5
-Date: Sun, 29 Nov 2020 23:40:55 +0000
-Message-ID: <105391.rc532287302@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2020 23:41:05 +0000
+Message-ID: <105391.rc532287320@nixpkgs.nixlore.dev>
 In-Reply-To: <105391.patch.ba5e56f3e6bf@nixpkgs.nixlore.dev>
 References: <105391@nixpkgs.nixlore.dev> <105391.patch.ba5e56f3e6bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105391#discussion_r532287302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105391#discussion_r532287320
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/games/r2mod_cli/default.nix b/pkgs/games/r2mod_cli/default.nix
 > @@ -0,0 +1,41 @@
 > [...]
-> +    rev = "v${version}";
-> +    sha256 = "1g64f8ms7yz4rzm6xb93agc08kh9sbwkhvq35dpfhvi6v59j3n5m";
-> +
+> +    description = "A Risk of Rain 2 Mod Manager in Bash";
+> +    homepage = "https://github.com/foldex/r2mod_cli";
+> +    license = licenses.gpl3;
+> +    maintainers = [ maintainers.reedrw ];
+> +    platforms = platforms.linux;
 > +  };
 > +
-> +  buildInputs = [ makeWrapper ];
-> +
-> +  phases = [ "installPhase" ];
+> +}
 
 ```suggestion
+  };
+}
 ```
-
-Please do not overwrite phases.
