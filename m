@@ -1,15 +1,24 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qv2ray: Init at 2.6.3
-Date: Sun, 29 Nov 2020 02:04:50 +0000
-Message-ID: <89322.merged.1606615490@nixpkgs.nixlore.dev>
-In-Reply-To: <89322@nixpkgs.nixlore.dev>
-References: <89322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rbenv: init at 1.1.2
+Date: Sun, 29 Nov 2020 02:44:30 +0000
+Message-ID: <89433.rc532133704@nixpkgs.nixlore.dev>
+In-Reply-To: <89433.patch.5d1f37f65d85@nixpkgs.nixlore.dev>
+References: <89433@nixpkgs.nixlore.dev> <89433.patch.5d1f37f65d85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89322
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89433#discussion_r532133704
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84a942c3b1c2b871743a58699544fbb2ef576235.
+> diff --git a/pkgs/development/ruby-modules/rbenv/default.nix b/pkgs/development/ruby-modules/rbenv/default.nix
+> @@ -0,0 +1,36 @@
+> +{ stdenv, fetchFromGitHub, bash }:
+> +stdenv.mkDerivation rec {
+
+```suggestion
+{ stdenv, fetchFromGitHub, bash }:
+
+stdenv.mkDerivation rec {
+```
