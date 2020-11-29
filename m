@@ -1,37 +1,32 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "arnarg" <arnarg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/doc: add note about codimd -> hedgedoc to release notes
-Date: Sun, 29 Nov 2020 18:05:43 +0000
-Message-ID: <105385.patch.97e863ad7fd0@nixpkgs.nixlore.dev>
-In-Reply-To: <105385@nixpkgs.nixlore.dev>
-References: <105385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmuxPlugins.jump: init at 2020-06-26
+Date: Sun, 29 Nov 2020 18:06:22 +0000
+Message-ID: <105386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105385/commits/97e863ad7fd0394c53fbba7f4d22ca138b17004c
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105386
+X-GitHub-Login: arnarg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2103.xml | 8 ++++++++
- 1 file changed, 8 insertions(+)
+###### Motivation for this change
+Adding tmux plugin jump. Useful plugin for jumping to text, similar to vimium and easymotion.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
-index 7c6356770a5f..38262b508994 100644
---- a/nixos/doc/manual/release-notes/rl-2103.xml
-+++ b/nixos/doc/manual/release-notes/rl-2103.xml
-@@ -287,6 +287,14 @@
-        This avoids that the password gets exposed in the nix store.
-      </para>
-    </listitem>
-+   <listitem>
-+     <para>
-+       Starting with version 1.7.0, the project formerly named <literal>CodiMD</literal>
-+       is now named <literal>HedgeDoc</literal>.
-+       New installations will no longer use the old name for users, state directories and such, this needs to be considered when moving state to a more recent NixOS installation.
-+       Based on <xref linkend="opt-system.stateVersion" />, existing installations will continue to work.
-+     </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105386
+base-commit: 9d440b2342303d6d4afb25b4de6506a337763a99
