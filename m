@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] factorio: add update script
-Date: Sun, 29 Nov 2020 17:16:17 +0000
-Message-ID: <105296.c735426429@nixpkgs.nixlore.dev>
-In-Reply-To: <105296@nixpkgs.nixlore.dev>
-References: <105296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.15.2 -> 1.15.4
+Date: Sun, 29 Nov 2020 17:16:49 +0000
+Message-ID: <105367.merged.1606670209@nixpkgs.nixlore.dev>
+In-Reply-To: <105367@nixpkgs.nixlore.dev>
+References: <105367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105296#issuecomment-735426429
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105367
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't see it yet.
-
-It's still running the stable 1.0, if you're running 1.1.2, you wont see it.
+Merged into master as a7573a0d7d6f670f673d48a3988b63fdecb29fb6.
