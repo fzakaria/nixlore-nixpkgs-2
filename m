@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python3Packages.networkx: 2.4 -> 2.5
-Date: Sun, 29 Nov 2020 14:59:36 +0000
-Message-ID: <105368.patch.aa4e3b931ceb@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.nibabel: 3.2.0 -> 3.2.1
+Date: Sun, 29 Nov 2020 14:59:37 +0000
+Message-ID: <105368.patch.1109b7c675a5@nixpkgs.nixlore.dev>
 In-Reply-To: <105368@nixpkgs.nixlore.dev>
 References: <105368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105368/commits/aa4e3b931ceb69b2ee57acc4778d188fe7233e9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105368/commits/1109b7c675a5cf876765c3bcd32f2e470671fc84
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/networkx/default.nix | 4 ++--
+ pkgs/development/python-modules/nibabel/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/networkx/default.nix b/pkgs/development/python-modules/networkx/default.nix
-index 6075daf58467..27f6082ac568 100644
---- a/pkgs/development/python-modules/networkx/default.nix
-+++ b/pkgs/development/python-modules/networkx/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/nibabel/default.nix b/pkgs/development/python-modules/nibabel/default.nix
+index dc56bf956b74..e67bdcc31946 100644
+--- a/pkgs/development/python-modules/nibabel/default.nix
++++ b/pkgs/development/python-modules/nibabel/default.nix
+@@ -13,12 +13,12 @@
+ 
  buildPythonPackage rec {
-   pname = "networkx";
-   # upgrade may break sage, please test the sage build or ping @timokau on upgrade
--  version = "2.4";
-+  version = "2.5";
+   pname = "nibabel";
+-  version = "3.2.0";
++  version = "3.2.1";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0r2wr7aqay9fwjrgk35fkjzk8lvvb4i4df7ndaqzkr4ndw5zzx7q";
-+    sha256 = "7978955423fbc9639c10498878be59caf99b44dc304c2286162fd24b458c1602";
+-    sha256 = "5827b644d1b0833603710dac198f5f8cbb9002769f97001a191e863b32f5956c";
++    sha256 = "4d2ff9426b740011a1c916b54fc25da9348282e727eaa2ea163f42e00f1fc29e";
    };
  
-   propagatedBuildInputs = [ decorator setuptools ];
+   propagatedBuildInputs = [ numpy scipy h5py packaging pydicom ];
