@@ -1,40 +1,32 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] pipewire: 0.3.16 -> 0.3.17
-Date: Sun, 29 Nov 2020 13:37:21 +0000
-Message-ID: <105362.patch.efaf703830cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] pipewire: enable hsphfpd support by default
+Date: Sun, 29 Nov 2020 13:37:22 +0000
+Message-ID: <105362.patch.6850681fa2fe@nixpkgs.nixlore.dev>
 In-Reply-To: <105362@nixpkgs.nixlore.dev>
 References: <105362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105362/commits/efaf703830cb0dbe9ae9f85751d0a7df5f440924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105362/commits/6850681fa2fe04edea3476541a8c28c6bf8ebd56
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+hsphfpd is packaged in nixpkgs now.
 ---
- pkgs/development/libraries/pipewire/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/pipewire/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index f03f9ea88f40..35306a926c74 100644
+index 35306a926c74..9347b7674cf0 100644
 --- a/pkgs/development/libraries/pipewire/default.nix
 +++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -39,7 +39,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "pipewire";
--  version = "0.3.16";
-+  version = "0.3.17";
+@@ -27,7 +27,7 @@
+ , bluezSupport ? true, bluez ? null, sbc ? null
+ , nativeHspSupport ? true
+ , ofonoSupport ? true
+-, hsphfpdSupport ? false
++, hsphfpdSupport ? true
+ }:
  
-   outputs = [
-     "out"
-@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
-     owner = "pipewire";
-     repo = "pipewire";
-     rev = version;
--    sha256 = "0ivfx3rbg2iwjdh412zjpk9y5mzw7zh6asv4sji8lq0dzhwbz1qc";
-+    sha256 = "1gzdahji23fsgjycc08h7zzv8filmzdrkyvpkljc881l4cb5l58n";
-   };
- 
-   patches = [
+ let
