@@ -1,36 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.multidict: 4.7.6 -> 5.0.2
-Date: Sun, 29 Nov 2020 14:59:30 +0000
-Message-ID: <105368.patch.436a778ffe9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python3Packages.natsort: 7.0.1 -> 7.1.0
+Date: Sun, 29 Nov 2020 14:59:31 +0000
+Message-ID: <105368.patch.4fcfc741774e@nixpkgs.nixlore.dev>
 In-Reply-To: <105368@nixpkgs.nixlore.dev>
 References: <105368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105368/commits/436a778ffe9a906b5883d1b9823b2a387e9d8221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105368/commits/4fcfc741774e415920d5fd5c823009ba69a28660
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/multidict/default.nix | 4 ++--
+ pkgs/development/python-modules/natsort/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/multidict/default.nix b/pkgs/development/python-modules/multidict/default.nix
-index d818a63cd5d0..43cbbbc6b777 100644
---- a/pkgs/development/python-modules/multidict/default.nix
-+++ b/pkgs/development/python-modules/multidict/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/natsort/default.nix b/pkgs/development/python-modules/natsort/default.nix
+index bfe486e1a54a..e4c42496597e 100644
+--- a/pkgs/development/python-modules/natsort/default.nix
++++ b/pkgs/development/python-modules/natsort/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "multidict";
--  version = "4.7.6";
-+  version = "5.0.2";
+   pname = "natsort";
+-  version = "7.0.1";
++  version = "7.1.0";
+ 
+   checkInputs = [
+     pytest
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "fbb77a75e529021e7c4a8d4e823d88ef4d23674a202be4f5addffc72cbb91430";
-+    sha256 = "e5bf89fe57f702a046c7ec718fe330ed50efd4bcf74722940db2eb0919cddb1c";
+-    sha256 = "a633464dc3a22b305df0f27abcb3e83515898aa1fd0ed2f9726c3571a27258cf";
++    sha256 = "33f3f1003e2af4b4df20908fe62aa029999d136b966463746942efbfc821add3";
    };
  
-   checkInputs = [ pytest pytestrunner pytestcov ];
+   # Does not support Python 2
