@@ -1,15 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jollheef" <jollheef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.19.0 -> 3.19.1
-Date: Sun, 29 Nov 2020 11:46:22 +0000
-Message-ID: <105355.c735380756@nixpkgs.nixlore.dev>
-In-Reply-To: <105355@nixpkgs.nixlore.dev>
-References: <105355@nixpkgs.nixlore.dev>
+Subject: z3: missing Z3Config.cmake
+Date: Sun, 29 Nov 2020 11:50:09 +0000
+Message-ID: <105358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105355#issuecomment-735380756
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105358
+X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing locally.
+**Describe the bug**
+z3 build output missing cmake files.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Try to build with cmake something that depends on z3 (e.g. #105357).
+
+@thoughtpolice @ttuegel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/105358
