@@ -1,15 +1,27 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php73Extensions.xdebug: 2.9.8 -> 3.0.0
-Date: Sun, 29 Nov 2020 12:28:55 +0000
-Message-ID: <105332.merged.1606652935@nixpkgs.nixlore.dev>
-In-Reply-To: <105332@nixpkgs.nixlore.dev>
-References: <105332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.vendor-reset: init at 0.0.18
+Date: Sun, 29 Nov 2020 12:29:18 +0000
+Message-ID: <105280.rc532202861@nixpkgs.nixlore.dev>
+In-Reply-To: <105280.rc532153688@nixpkgs.nixlore.dev>
+References: <105280@nixpkgs.nixlore.dev> <105280.rc532153688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105332
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105280#discussion_r532202861
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a477cf32417b4c81c9fe42fbfb52c40b69fc110.
+> diff --git a/pkgs/os-specific/linux/vendor-reset/default.nix b/pkgs/os-specific/linux/vendor-reset/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = "https://github.com/gnif/vendor-reset";
+> +    description = "Kernel module that is capable of resetting hardware devices";
+> +    maintainers = with maintainers; [ chiiruno ];
+> +    license = licenses.gpl2Plus;
+> +    platforms = platforms.linux;
+
+Done.
