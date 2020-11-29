@@ -1,21 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] copyDesktopItems: add new setup-hook
-Date: Sun, 29 Nov 2020 15:29:02 +0000
-Message-ID: <105151.c735411490@nixpkgs.nixlore.dev>
-In-Reply-To: <105151@nixpkgs.nixlore.dev>
-References: <105151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] url-bot-rs: init at 0.3.1; nixos/url-bot-rs: init
+Date: Sun, 29 Nov 2020 15:37:39 +0000
+Message-ID: <105315.rc532226516@nixpkgs.nixlore.dev>
+In-Reply-To: <105315.rc532206876@nixpkgs.nixlore.dev>
+References: <105315@nixpkgs.nixlore.dev> <105315.rc532206876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105151#issuecomment-735411490
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105315#discussion_r532226516
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is nothing wrong with makeDesktopItem and all packages, besides the ones mentioned above, use it correctly by copying or linking the produced output. It's the usage of the .buildCommand attribute, which is the input of the makeDesktopItem derivation, as a shell input of another derivation (which now lacks the required nativeBuildInputs).
+> diff --git a/nixos/modules/services/networking/url-bot-rs.nix b/nixos/modules/services/networking/url-bot-rs.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +        server = mkDefault cfg.server;
+> +        port = mkDefault cfg.port;
+> +        use_ssl = mkDefault cfg.ssl;
+> +        channels = mkDefault cfg.channels;
+> +      };
+> +    };
+> +
+> +    systemd.services.url-bot-rs = {
 
-I agree with that. But I don't think the fact that `makeDesktopItem` isn't bad is a reason not share code?
-
-> Question to self: Why are the inputs to derivation(...) available on the output?
-
-Nix choose to implement the `builtins.derivation` primop that way, but I agree it is dubious.
+https://github.com/nuxeh/url-bot-rs/pull/359
