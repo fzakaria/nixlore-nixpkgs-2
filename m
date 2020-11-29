@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rainloop: allow multiple instances to use the same package
-Date: Fri, 27 Nov 2020 23:15:54 +0000
-Message-ID: <97271.merged.1606518954@nixpkgs.nixlore.dev>
-In-Reply-To: <97271@nixpkgs.nixlore.dev>
-References: <97271@nixpkgs.nixlore.dev>
+Subject: Re: plasma-workspace: plasmashell not working properly after recent upgrade
+Date: Sun, 29 Nov 2020 17:13:27 +0000
+Message-ID: <97157.c735426024@nixpkgs.nixlore.dev>
+In-Reply-To: <97157@nixpkgs.nixlore.dev>
+References: <97157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97271
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97157#issuecomment-735426024
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcf65032d2626c463d61144232d8f1583b59b76f.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-update-the-boot-menu-after-rolling-back-system-generations/10269/1
