@@ -1,33 +1,40 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] parted: switch to python3
-Date: Sun, 29 Nov 2020 22:28:20 +0000
-Message-ID: <105407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] parted: switch to python3
+Date: Sun, 29 Nov 2020 22:28:21 +0000
+Message-ID: <105407.patch.4fe65c8d6207@nixpkgs.nixlore.dev>
+In-Reply-To: <105407@nixpkgs.nixlore.dev>
+References: <105407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105407/commits/4fe65c8d620781d3e72c11d6ab8a12ba0e575a15
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Trying to remove things from the minimal ISO that still rely on Python 2. #105392
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105407
-base-commit: fb3d81707faabaa60fd928b58dbf2dd818f7560c
+ pkgs/tools/misc/parted/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/parted/default.nix b/pkgs/tools/misc/parted/default.nix
+index 693e99c46452..b00a0836021f 100644
+--- a/pkgs/tools/misc/parted/default.nix
++++ b/pkgs/tools/misc/parted/default.nix
+@@ -8,7 +8,7 @@
+ , dosfstools
+ , e2fsprogs
+ , perl
+-, python2
++, python3
+ , util-linux
+ , check
+ , enableStatic ? false
+@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+   # Tests were previously failing due to Hydra running builds as uid 0.
+   # That should hopefully be fixed now.
+   doCheck = !stdenv.hostPlatform.isMusl; /* translation test */
+-  checkInputs = [ check dosfstools e2fsprogs perl python2 util-linux ];
++  checkInputs = [ check dosfstools e2fsprogs perl python3 util-linux ];
+ 
+   meta = {
+     description = "Create, destroy, resize, check, and copy partitions";
