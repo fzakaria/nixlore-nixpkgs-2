@@ -1,77 +1,43 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] perlPackages.CryptPerl: init at 0.34
-Date: Sun, 29 Nov 2020 13:06:26 +0000
-Message-ID: <105361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] perlPackages.BytesRandomSecureTiny: init at 1.011
+Date: Sun, 29 Nov 2020 13:06:27 +0000
+Message-ID: <105361.patch.19e6993f2f8c@nixpkgs.nixlore.dev>
+In-Reply-To: <105361@nixpkgs.nixlore.dev>
+References: <105361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105361/commits/19e6993f2f8ce0855f499f374da6bc2eea4e4dfc
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds the `Crypt::Perl` Perl module
-
-dependencies:
-perlPackages.SymbolGet: init at 0.10
-perlPackages.MathProvablePrime: init at 0.045
-perlPackages.CryptFormat: init at 0.10
-perlPackages.CallContext: init at 0.03
-perlPackages.BytesRandomSecureTiny: init at 1.011
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built:
-
-- perl530Packages.BytesRandomSecureTiny
-- perl530Packages.CallContext
-- perl530Packages.CryptFormat
-- perl530Packages.CryptPerl
-- perl530Packages.MathProvablePrime
-- perl530Packages.SymbolGet
-- perl532Packages.BytesRandomSecureTiny
-- perl532Packages.CallContext
-- perl532Packages.CryptFormat
-- perl532Packages.CryptPerl
-- perl532Packages.MathProvablePrime
-- perl532Packages.SymbolGet
-
-Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built:
-
-- perl530Packages.BytesRandomSecureTiny
-- perl530Packages.CallContext
-- perl530Packages.CryptFormat
-- perl530Packages.CryptPerl
-- perl530Packages.MathProvablePrime
-- perl530Packages.SymbolGet
-- perl532Packages.BytesRandomSecureTiny
-- perl532Packages.CallContext
-- perl532Packages.CryptFormat
-- perl532Packages.CryptPerl
-- perl532Packages.MathProvablePrime
-- perl532Packages.SymbolGet
-
-Tested OK on `linux x64`:
-- Sign/verify using `Crypt::Perl::Ed25519::*`
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105361
-base-commit: 8ee7c2505f9e7019aa69c8a6313e5f2d32a69f27
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 274c56665ab4..89d6f0186e3e 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -1484,6 +1484,20 @@ let
+     };
+   };
+ 
++  BytesRandomSecureTiny = buildPerlPackage {
++    pname = "Bytes-Random-Secure-Tiny";
++    version = "1.011";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/D/DA/DAVIDO/Bytes-Random-Secure-Tiny-1.011.tar.gz";
++      sha256 = "03d967b5f82846909137d5ab9984ac570ac10a4401e0c602f3d2208c465ac982";
++    };
++    meta = {
++      description = "A tiny Perl extension to generate cryptographically-secure random bytes";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++      maintainers = [ maintainers.sgo ];
++    };
++  };
++
+   CacheCache = buildPerlPackage {
+     pname = "Cache-Cache";
+     version = "1.08";
