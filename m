@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.03] linux-libre.scripts: 17537 -> 17624
-Date: Sun, 29 Nov 2020 04:16:29 +0000
-Message-ID: <98768.closed.1606623389@nixpkgs.nixlore.dev>
-In-Reply-To: <98768@nixpkgs.nixlore.dev>
-References: <98768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpython: fix cross-compiling extension modules
+Date: Sun, 29 Nov 2020 05:27:25 +0000
+Message-ID: <98915.c735346153@nixpkgs.nixlore.dev>
+In-Reply-To: <98915@nixpkgs.nixlore.dev>
+References: <98915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98768
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98915#issuecomment-735346153
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg build python3.tests
