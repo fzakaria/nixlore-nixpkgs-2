@@ -1,15 +1,15 @@
-From: "poelzi" <poelzi@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: acme service fails at step NAMESPACE spawning
-Date: Sun, 29 Nov 2020 12:13:18 +0000
-Message-ID: <103121.c735384308@nixpkgs.nixlore.dev>
-In-Reply-To: <103121@nixpkgs.nixlore.dev>
-References: <103121@nixpkgs.nixlore.dev>
+Subject: Re: thunderbird fails to build, blocks unstable
+Date: Sun, 29 Nov 2020 12:22:10 +0000
+Message-ID: <103071.c735385360@nixpkgs.nixlore.dev>
+In-Reply-To: <103071@nixpkgs.nixlore.dev>
+References: <103071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103121#issuecomment-735384308
-X-GitHub-Login: poelzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103071#issuecomment-735385360
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien `systemd-tmpfiles --create` fixed acme for me. Why is this command not run properly ?
+https://github.com/NixOS/nixpkgs/pull/105151 fixes the build of thunderbird.
