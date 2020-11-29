@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "s-ol" <s-ol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] url-bot-rs: init at 0.3.1; nixos/url-bot-rs: init
-Date: Sun, 29 Nov 2020 15:42:52 +0000
-Message-ID: <105315.rc532227160@nixpkgs.nixlore.dev>
-In-Reply-To: <105315.rc532207280@nixpkgs.nixlore.dev>
-References: <105315@nixpkgs.nixlore.dev> <105315.rc532207280@nixpkgs.nixlore.dev>
+Subject: Re: cadquery: 2.0 -> 2.0.1
+Date: Sun, 29 Nov 2020 15:42:53 +0000
+Message-ID: <105131.c735413334@nixpkgs.nixlore.dev>
+In-Reply-To: <105131@nixpkgs.nixlore.dev>
+References: <105131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105315#discussion_r532227160
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105131#issuecomment-735413334
+X-GitHub-Login: s-ol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/url-bot-rs.nix b/nixos/modules/services/networking/url-bot-rs.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +        List of channels the bot joins on connect.
-> +      '';
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    services.url-bot-rs.settings = {
-> +      connection = mkDefault {
+@marcus7070 It seems you're right, at least it is building so far with the setup described there :)
 
-Yeah, bytes. It also looks alot cleaner. Thanks!
+Should we leave this issue open as a reminder for the deprecation notice in the meantime? I can change the title to reflect that.
