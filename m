@@ -1,25 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.gin-config: 0.3.0 -> 0.4.0
-Date: Sun, 29 Nov 2020 18:19:20 +0000
-Message-ID: <105384.r540504140@nixpkgs.nixlore.dev>
-In-Reply-To: <105384@nixpkgs.nixlore.dev>
-References: <105384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python2Packages.ecpy: unbreak due to invalid code
+Date: Sun, 29 Nov 2020 18:19:33 +0000
+Message-ID: <105387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105384#pullrequestreview-540504140
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105387
+X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+setup.py contains a broken code related to a "reqs" variable to add an optional dependency. This patch remove it.
 
-Result of nixpkgs-review pr 105384 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+I also added an import check as no other tests are active
 
-- python27Packages.gin-config
-- python37Packages.gin-config
-- python38Packages.gin-config
+###### Things done
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105387
+base-commit: 23a5371532aed94099834e46058a7e307c3dda87
