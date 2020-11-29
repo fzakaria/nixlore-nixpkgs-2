@@ -1,29 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: convert weechat docs to commonmark
-Date: Sun, 29 Nov 2020 09:33:51 +0000
-Message-ID: <105322.rc532182136@nixpkgs.nixlore.dev>
-In-Reply-To: <105322.patch.aa7493063a58@nixpkgs.nixlore.dev>
-References: <105322@nixpkgs.nixlore.dev> <105322.patch.aa7493063a58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird, firefox, firefox-esr: set big-parallel
+Date: Sun, 29 Nov 2020 09:36:20 +0000
+Message-ID: <105345.c735366910@nixpkgs.nixlore.dev>
+In-Reply-To: <105345@nixpkgs.nixlore.dev>
+References: <105345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105322#discussion_r532182136
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105345#issuecomment-735366910
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/packages/weechat.section.md b/doc/builders/packages/weechat.section.md
-> @@ -0,0 +1,85 @@
-> [...]
-> +}
-> +```
-> +
-> +If the `configure` function returns an attrset without the `plugins` attribute, `availablePlugins` will be used automatically.
-> +
-> +The plugins currently available are `python`, `perl`, `ruby`, `guile`, `tcl` and `lua`.
-> +
-> +The python and perl plugins allows the addition of extra libraries. For instance, the `inotify.py` script in weechat-scripts requires D-Bus or libnotify, and the `fish.py` script requires pycrypto. To use these scripts, use the plugin's `withPackages` attribute:
+🤔 yes, we might try that.  Though it probably makes most sense to keep this the same also in firefoxPackages.
 
-```suggestion
-The python and perl plugins allows the addition of extra libraries. For instance, the `inotify.py` script in `weechat-scripts` requires D-Bus or libnotify, and the `fish.py` script requires `pycrypto`. To use these scripts, use the plugin's `withPackages` attribute:
-```
+People wanting to build themselves may notice this, as they'd have to explicitly set the feature on (some of) their machines.  I don't see that as a significant down-side, as these builds really are expensive.
