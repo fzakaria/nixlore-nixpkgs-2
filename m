@@ -1,87 +1,77 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] nixos/pipewire: allow overriding the pipewire derivation
-Date: Sun, 29 Nov 2020 13:37:25 +0000
-Message-ID: <105362.patch.015583027548@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] pipewire: look for configuration in /etc
+Date: Sun, 29 Nov 2020 13:37:26 +0000
+Message-ID: <105362.patch.2c39a011c756@nixpkgs.nixlore.dev>
 In-Reply-To: <105362@nixpkgs.nixlore.dev>
 References: <105362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105362/commits/015583027548ef7554d6053f39ec6ef77d9487e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105362/commits/2c39a011c756c94c019031696dd3032f4977ce28
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/desktops/pipewire.nix | 24 ++++++++++++++------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+ .../libraries/pipewire/default.nix            |  3 ++
+ .../pipewire/pipewire-config-dir.patch        | 30 +++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/libraries/pipewire/pipewire-config-dir.patch
 
-diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
-index 7b9ecf038754..57f37b0e525a 100644
---- a/nixos/modules/services/desktops/pipewire.nix
-+++ b/nixos/modules/services/desktops/pipewire.nix
-@@ -15,7 +15,7 @@ let
-   # This doesn't work in general because of missing development information.
-   jack-libs = pkgs.runCommand "jack-libs" {} ''
-     mkdir -p "$out/lib"
--    ln -s "${pkgs.pipewire.jack}/lib" "$out/lib/pipewire"
-+    ln -s "${cfg.package.jack}/lib" "$out/lib/pipewire"
-   '';
- in {
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index 9347b7674cf0..d07c77f4e2eb 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -66,6 +66,8 @@ stdenv.mkDerivation rec {
+     ./installed-tests-path.patch
+     # Change the path of the pipewire-pulse binary in the service definition.
+     ./pipewire-pulse-path.patch
++    # Add flag to specify configuration directory (different from the installation directory).
++    ./pipewire-config-dir.patch
+   ];
  
-@@ -28,6 +28,16 @@ in {
-     services.pipewire = {
-       enable = mkEnableOption "pipewire service";
+   nativeBuildInputs = [
+@@ -106,6 +108,7 @@ stdenv.mkDerivation rec {
+     "-Dbluez5-backend-native=${mesonBool nativeHspSupport}"
+     "-Dbluez5-backend-ofono=${mesonBool ofonoSupport}"
+     "-Dbluez5-backend-hsphfpd=${mesonBool hsphfpdSupport}"
++    "-Dpipewire_config_dir=/etc/pipewire"
+   ];
  
-+      package = mkOption {
-+        type = types.package;
-+        default = pkgs.pipewire;
-+        defaultText = "pkgs.pipewire";
-+        example = literalExample "pkgs.pipewire";
-+        description = ''
-+          The pipewire derivation to use.
-+        '';
-+      };
-+
-       socketActivation = mkOption {
-         default = true;
-         type = types.bool;
-@@ -65,24 +75,24 @@ in {
-       }
-     ];
- 
--    environment.systemPackages = [ pkgs.pipewire ]
-+    environment.systemPackages = [ cfg.package ]
-                                  ++ lib.optional cfg.jack.enable jack-libs;
- 
--    systemd.packages = [ pkgs.pipewire ]
--                       ++ lib.optional cfg.pulse.enable pkgs.pipewire.pulse;
-+    systemd.packages = [ cfg.package ]
-+                       ++ lib.optional cfg.pulse.enable cfg.package.pulse;
- 
-     # PipeWire depends on DBUS but doesn't list it. Without this booting
-     # into a terminal results in the service crashing with an error.
-     systemd.user.sockets.pipewire.wantedBy = lib.mkIf cfg.socketActivation [ "sockets.target" ];
-     systemd.user.sockets.pipewire-pulse.wantedBy = lib.mkIf (cfg.socketActivation && cfg.pulse.enable) ["sockets.target"];
-     systemd.user.services.pipewire.bindsTo = [ "dbus.service" ];
--    services.udev.packages = [ pkgs.pipewire ];
-+    services.udev.packages = [ cfg.package ];
- 
-     # If any paths are updated here they must also be updated in the package test.
-     sound.enable = mkIf cfg.alsa.enable true;
-     sound.extraConfig = mkIf cfg.alsa.enable ''
-       pcm_type.pipewire {
--        libs.native = ${pkgs.pipewire.lib}/lib/alsa-lib/libasound_module_pcm_pipewire.so ;
-+        libs.native = ${cfg.package.lib}/lib/alsa-lib/libasound_module_pcm_pipewire.so ;
-         ${optionalString enable32BitAlsaPlugins
-           "libs.32Bit = ${pkgs.pkgsi686Linux.pipewire.lib}/lib/alsa-lib/libasound_module_pcm_pipewire.so ;"}
-       }
-@@ -95,7 +105,7 @@ in {
-       }
-     '';
-     environment.etc."alsa/conf.d/50-pipewire.conf" = mkIf cfg.alsa.enable {
--      source = "${pkgs.pipewire}/share/alsa/alsa.conf.d/50-pipewire.conf";
-+      source = "${cfg.package}/share/alsa/alsa.conf.d/50-pipewire.conf";
-     };
-     environment.sessionVariables.LD_LIBRARY_PATH =
-       lib.optional cfg.jack.enable "/run/current-system/sw/lib/pipewire";
+   FONTCONFIG_FILE = fontsConf; # Fontconfig error: Cannot load default config file
+diff --git a/pkgs/development/libraries/pipewire/pipewire-config-dir.patch b/pkgs/development/libraries/pipewire/pipewire-config-dir.patch
+new file mode 100644
+index 000000000000..ad1ae93684b1
+--- /dev/null
++++ b/pkgs/development/libraries/pipewire/pipewire-config-dir.patch
+@@ -0,0 +1,30 @@
++diff --git a/meson.build b/meson.build
++index 0073eb13..0ffc6863 100644
++--- a/meson.build
+++++ b/meson.build
++@@ -34,7 +34,10 @@ pipewire_libexecdir = join_paths(prefix, get_option('libexecdir'))
++ pipewire_localedir = join_paths(prefix, get_option('localedir'))
++ pipewire_sysconfdir = join_paths(prefix, get_option('sysconfdir'))
++ 
++-pipewire_configdir = join_paths(pipewire_sysconfdir, 'pipewire')
+++pipewire_configdir = get_option('pipewire_config_dir')
+++if pipewire_configdir == ''
+++  pipewire_configdir = join_paths(pipewire_sysconfdir, 'pipewire')
+++endif
++ modules_install_dir = join_paths(pipewire_libdir, pipewire_name)
++ 
++ if host_machine.system() == 'linux'
++diff --git a/meson_options.txt b/meson_options.txt
++index 4b9e46b8..8c301459 100644
++--- a/meson_options.txt
+++++ b/meson_options.txt
++@@ -56,6 +56,9 @@ option('pipewire-pulseaudio',
++ option('libpulse-path',
++        description: 'Where to install the libpulse.so library',
++        type: 'string')
+++option('pipewire_config_dir',
+++       type : 'string',
+++       description : 'Directory for pipewire configuration (defaults to /etc/pipewire)')
++ option('spa-plugins',
++        description: 'Enable spa plugins integration',
++        type: 'boolean',
