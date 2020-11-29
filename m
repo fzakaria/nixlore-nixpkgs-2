@@ -1,27 +1,33 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/pam: use structured settings for PAM configuration
-Date: Sun, 29 Nov 2020 16:29:47 +0000
-Message-ID: <105098.rc532232952@nixpkgs.nixlore.dev>
-In-Reply-To: <105098.rc532106923@nixpkgs.nixlore.dev>
-References: <105098@nixpkgs.nixlore.dev> <105098.rc532106923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tests.buildRustCrate: Fix after hashing method change
+Date: Sun, 29 Nov 2020 16:30:52 +0000
+Message-ID: <105379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105098#discussion_r532232952
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105379
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -867,34 +944,25 @@ in
-> [...]
-> -
-> +    security.pam.services = {
-> +      other.entries = let
-> +        rules = [{ control = "required"; path = "pam_warn.so"; }
-> +                 { control = "required"; path = "pam_deny.so"; }];
-> +      in listToAttrs (map (t: nameValuePair t rules) [ "auth" "account" "password" "session" ]);
-> +
-> +      # Most of these should be moved to specific modules.
+###### Motivation for this change
 
-Indeed.
+As @lopsided98 points out in #105305, we're probably better off not asserting exact hashes, but that is a more involved fix.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105379
+base-commit: cb312f3d03dbaf2d60e2fd3917ba2e5d41ffe631
