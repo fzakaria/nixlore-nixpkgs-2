@@ -1,19 +1,15 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docbook to CommonMark Best Practices
-Date: Sun, 29 Nov 2020 05:27:56 +0000
-Message-ID: <105243.c735346214@nixpkgs.nixlore.dev>
-In-Reply-To: <105243@nixpkgs.nixlore.dev>
-References: <105243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: allow building for musl targets
+Date: Sun, 29 Nov 2020 05:29:04 +0000
+Message-ID: <105314.c735346323@nixpkgs.nixlore.dev>
+In-Reply-To: <105314@nixpkgs.nixlore.dev>
+References: <105314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105243#issuecomment-735346214
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105314#issuecomment-735346323
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about including how to do a quick pass with **pandoc**
-
-```bash
-nix run nixpkgs.pandoc --command pandoc -s --from docbook doc/builders/packages/weechat.xml --to commonmark -o doc/builders/packages/weechat.section.md
-```
+@ofborg build pkgsCross.armv7l-hf-multiplatform.pkgsStatic.buildPackages.rustc
