@@ -1,15 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nasirhm" <nasirhm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.vendor-reset: init at 0.0.18
-Date: Sun, 29 Nov 2020 00:24:54 +0000
-Message-ID: <105280.c735309525@nixpkgs.nixlore.dev>
-In-Reply-To: <105280@nixpkgs.nixlore.dev>
-References: <105280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Brave-Browser: version updated from 1.16.76 to 1.17.73
+Date: Sun, 29 Nov 2020 00:33:47 +0000
+Message-ID: <105303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105280#issuecomment-735309525
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105303
+X-GitHub-Login: nasirhm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My bad, should work now.
+Version updated for Brave Browser to 1.17.73:
+
+- Added a dependency for libxkbcommon.
+- Updated SHA256 for the version bumped brave browser.
+
+Signed-off-by: nasirhm <nasirhussainm14@gmail.com>
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105303
+base-commit: 96ee7aca87b342fcaf05912d8bb77c0f92cfb7ad
