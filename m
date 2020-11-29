@@ -1,32 +1,54 @@
-From: "hjones2199" <hjones2199@users.noreply.github.com>
+From: "Hunter Jones" <hjones2199@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libnova: 0.12.3 -> 0.16
-Date: Sun, 29 Nov 2020 04:02:09 +0000
-Message-ID: <105317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libnova: 0.12.3 -> 0.16
+Date: Sun, 29 Nov 2020 04:02:10 +0000
+Message-ID: <105317.patch.e40f866379c0@nixpkgs.nixlore.dev>
+In-Reply-To: <105317@nixpkgs.nixlore.dev>
+References: <105317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105317/commits/e40f866379c0480f940bc0bed651541562736626
 X-GitHub-Login: hjones2199
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update libnova to version 0.16 to receive bugfixes and new library features. Switch from x.x.x version numbers to x.x is necessary to move from defunct upstream tarball releases to git tags. Also added myself to the maintainer list since there are no maintainers listed for libnova.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105317
-base-commit: 36ff5e89c95c0023951479c32afaf753bc2b2f82
+ .../development/libraries/libnova/default.nix | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/libnova/default.nix b/pkgs/development/libraries/libnova/default.nix
+index 413e404ce1dd..8cdbdbd747a9 100644
+--- a/pkgs/development/libraries/libnova/default.nix
++++ b/pkgs/development/libraries/libnova/default.nix
+@@ -1,17 +1,25 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchgit, autoreconfHook }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "libnova-0.12.3";
++  pname = "libnova";
++  version = "0.16";
+ 
+-  src = fetchurl {
+-    url = "mirror://sourceforge/libnova/${name}.tar.gz";
+-    sha256 = "18mkx79gyhccp5zqhf6k66sbhv97s7839sg15534ijajirkhw9dc";
++  # pull from git repo because upstream stopped tarball releases after v0.15
++  src = fetchgit {
++    url = "https://git.code.sf.net/p/libnova/${pname}";
++    rev = "v${version}";
++    sha256 = "0icwylwkixihzni0kgl0j8dx3qhqvym6zv2hkw2dy6v9zvysrb1b";
+   };
+ 
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
++
+   meta = with stdenv.lib; {
+     description = "Celestial Mechanics, Astrometry and Astrodynamics Library";
+     homepage = "http://libnova.sf.net";
+-    platforms = platforms.unix;
+     license = licenses.gpl2;
++    maintainers = with maintainers; [ hjones2199 ];
++    platforms = platforms.unix;
+   };
+ }
