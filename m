@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis: disable systemd in musl build
-Date: Sun, 29 Nov 2020 10:22:23 +0000
-Message-ID: <99366.merged.1606645343@nixpkgs.nixlore.dev>
-In-Reply-To: <99366@nixpkgs.nixlore.dev>
-References: <99366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/initrd-ssh: set more defensive pemissions on sshd test key
+Date: Sun, 29 Nov 2020 10:26:48 +0000
+Message-ID: <99173.c735371742@nixpkgs.nixlore.dev>
+In-Reply-To: <99173@nixpkgs.nixlore.dev>
+References: <99173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99366
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99173#issuecomment-735371742
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5b56b6ae8e15e5151e57e524b9f990cafd97e37.
+Seems fine to me too!
