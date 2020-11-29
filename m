@@ -1,15 +1,27 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "hexchen" <hexchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PipeWire status tracking issue
-Date: Sun, 29 Nov 2020 17:14:07 +0000
-Message-ID: <102547.c735426103@nixpkgs.nixlore.dev>
-In-Reply-To: <102547@nixpkgs.nixlore.dev>
-References: <102547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] blackmagic decklink: init pkg and module at 12.2
+Date: Sun, 29 Nov 2020 19:03:41 +0000
+Message-ID: <102512.rc532251595@nixpkgs.nixlore.dev>
+In-Reply-To: <102512.rc516183977@nixpkgs.nixlore.dev>
+References: <102512@nixpkgs.nixlore.dev> <102512.rc516183977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-735426103
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102512#discussion_r532251595
+X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It finds out, qjackctl can be fixed with `--disable-jack-session` option to configure. It should be provided by default, since jack session api is deprecated: https://jackaudio.org/api/group__JackSessionManagerAPI.html
+> diff --git a/nixos/modules/hardware/decklink.nix b/nixos/modules/hardware/decklink.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  options.hardware.decklink.enable = mkEnableOption "Enable hardware support for the Blackmagic Design Decklink audio/video interfaces.";
+> +
+> +  config = mkIf cfg.enable {
+> +    boot.kernelModules = [ "blackmagic" "blackmagic-io" "snd_blackmagic-io" ];
+> +    boot.extraModulePackages = [ kernelPackages.decklink ];
+> +
+> +    # supporting service
+> +    systemd.services."DecklinkVideoHelper" = {
+
+the helper isn't needed at all.
