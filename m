@@ -1,27 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulseaudio: 13.0 -> 14.0
-Date: Sun, 29 Nov 2020 22:34:13 +0000
-Message-ID: <105275.rc532278914@nixpkgs.nixlore.dev>
-In-Reply-To: <105275.rc532168821@nixpkgs.nixlore.dev>
-References: <105275@nixpkgs.nixlore.dev> <105275.rc532168821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemonbar: 1.3 -> 1.4
+Date: Sun, 29 Nov 2020 22:41:40 +0000
+Message-ID: <105214.c735469460@nixpkgs.nixlore.dev>
+In-Reply-To: <105214@nixpkgs.nixlore.dev>
+References: <105214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105275#discussion_r532278914
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105214#issuecomment-735469460
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
-> @@ -344,6 +344,23 @@
-> [...]
-> +    <para>
-> +     GNOME users may wish to delete their <literal>~/.config/pulse</literal> due to the changes to stream routing
-> +     logic. See <link xlink:href="https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/issues/832">PulseAudio bug 832</link>
-> +     for more information.
-> +    </para>
-> +
-> +    <para>
-> +     Flat volumes are now disabled by default. They can be reenabled by adding <literal>flat-volumes = yes</literal>
-
-I'm going to leave it in for the moment to avoid surprises, and keep this a pure package upgrade.
+@SuperSandro2000 Can you please wait a while before merging PRs from the bot with a failed `editorconfig` check? Fixing these errors will sometimes cause rebuilds so it's simpler to do it when the bot bumps them. I usually check the logs and fix them every day or so.
