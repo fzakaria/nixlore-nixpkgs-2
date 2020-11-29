@@ -1,23 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: magic-vlsi false build on macOS
-Date: Sun, 29 Nov 2020 12:06:01 +0000
-Message-ID: <105310.c735383403@nixpkgs.nixlore.dev>
-In-Reply-To: <105310@nixpkgs.nixlore.dev>
-References: <105310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-desktopitem: desktop-file-utils is a nativeBuildInput
+Date: Sun, 29 Nov 2020 12:25:02 +0000
+Message-ID: <105099.c735385678@nixpkgs.nixlore.dev>
+In-Reply-To: <105099@nixpkgs.nixlore.dev>
+References: <105099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105310#issuecomment-735383403
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105099#issuecomment-735385678
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the build log:
-
-```
-grTCairo4.c:14:10: fatal error: 'cairo/cairo-xlib.h' file not found
-```
-
-Which is definitely not the case when building on Linux (which I tested on a recent update.) I have a new Mac on the way but unfortunately it's Apple Silicon, so I'm not sure how easily it will be to diagnose and fix this. I suspect it's probably something we've run into before, and is just a matter of getting the right `buildInput` to work, or whatever. Maybe someone else knows the proper way to use/include Cairo here, because I suspect that's the main issue.
-
-If you can submit a patch, we can use @ofborg in order to test it on `x86_64-darwin`, at least...
+As mentioned in https://github.com/NixOS/nixpkgs/pull/105151 this breaks the build of several packages, including thunderbird which is a channel blocker.
