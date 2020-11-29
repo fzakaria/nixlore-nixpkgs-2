@@ -1,19 +1,42 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twtxt: init at 0.1.0
-Date: Sun, 29 Nov 2020 16:20:04 +0000
-Message-ID: <105378.c735418640@nixpkgs.nixlore.dev>
-In-Reply-To: <105378@nixpkgs.nixlore.dev>
-References: <105378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] criu: Switch to Python 3
+Date: Sun, 29 Nov 2020 16:20:55 +0000
+Message-ID: <105360.c735418754@nixpkgs.nixlore.dev>
+In-Reply-To: <105360@nixpkgs.nixlore.dev>
+References: <105360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105378#issuecomment-735418640
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105360#issuecomment-735418754
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105378` [1](https://github.com/Mic92/nixpkgs-review)
+@FRidh thanks! :) Seems like I've messed my testing up (I somehow couldn't get it to work before but it works now).
 
-  1 package built:
+```console
+$ crit -h
+usage: crit [-h] {decode,encode,info,x,show} ...
 
-- twtxt
+CRiu Image Tool
+
+positional arguments:
+  {decode,encode,info,x,show}
+                        Use crit CMD --help for command-specific help
+    decode              convert criu image from binary type to json
+    encode              convert criu image from json type to binary
+    info                show info about image
+    x                   explore image dir
+    show                convert criu image from binary to human-readable json
+
+optional arguments:
+  -h, --help            show this help message and exit
+
+$ python
+Python 3.8.6 (default, Sep 23 2020, 13:54:27)
+[GCC 9.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import pycriu
+>>> pycriu.images.TTY
+11
+```
