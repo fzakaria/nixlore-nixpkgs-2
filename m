@@ -1,26 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librealsense: 2.38.0 -> 2.40.0
-Date: Sun, 29 Nov 2020 02:38:00 +0000
-Message-ID: <105297.c735320196@nixpkgs.nixlore.dev>
-In-Reply-To: <105297@nixpkgs.nixlore.dev>
-References: <105297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hjson: init at 3.0.2
+Date: Sun, 29 Nov 2020 02:45:59 +0000
+Message-ID: <105309.r540430399@nixpkgs.nixlore.dev>
+In-Reply-To: <105309@nixpkgs.nixlore.dev>
+References: <105309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105297#issuecomment-735320196
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105309#pullrequestreview-540430399
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105297` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  8 packages built:
+The outputs into bin/ need patching, in particular:
 
-- librealsense (librealsenseWithoutCuda)
-- librealsenseWithCuda
-- python27Packages.pyrealsense2 (python27Packages.pyrealsense2WithoutCuda)
-- python27Packages.pyrealsense2WithCuda
-- python37Packages.pyrealsense2 (python37Packages.pyrealsense2WithoutCuda)
-- python37Packages.pyrealsense2WithCuda
-- python38Packages.pyrealsense2 (python38Packages.pyrealsense2WithoutCuda)
-- python38Packages.pyrealsense2WithCuda
+* Delete hjson.cmd, since that's for Windows
+* You'll probably need to `patchShebangs` and maybe `makeWrapper` hjson, but it should run without a `python` on the PATH
