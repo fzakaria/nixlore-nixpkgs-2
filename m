@@ -1,36 +1,52 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] codimd: 1.6.0 -> 1.7.0, rename to hedgedoc
-Date: Sun, 29 Nov 2020 18:05:40 +0000
-Message-ID: <105385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] codimd: 1.6.0 -> 1.7.0, rename to hedgedoc
+Date: Sun, 29 Nov 2020 18:05:41 +0000
+Message-ID: <105385.patch.e19995e43bce@nixpkgs.nixlore.dev>
+In-Reply-To: <105385@nixpkgs.nixlore.dev>
+References: <105385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105385/commits/e19995e43bceff4a2108a59fc8fb51bb371d1a5c
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~This PR is pending on the actual release of 1.7.0. For early reviews/suggestions the first release candidate is currently used.~
-1.7.0 was release about two hours ago.
+CodiMD was renamed to HedgeDoc and is now built with nodejs-14_x.
 
-###### Motivation for this change
-CodiMD is now called HedgeDoc.
 https://github.com/hedgedoc/hedgedoc/releases/tag/1.7.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105385
-base-commit: 583470209f9d51f1c6884e0afb5a9949ac988bcd
+ pkgs/servers/web-apps/codimd/default.nix    |    75 -
+ pkgs/servers/web-apps/codimd/package.json   |   208 -
+ pkgs/servers/web-apps/codimd/yarn.lock      | 10729 ---------------
+ pkgs/servers/web-apps/codimd/yarn.nix       | 11885 ----------------
+ pkgs/servers/web-apps/hedgedoc/default.nix  |    71 +
+ pkgs/servers/web-apps/hedgedoc/package.json |   209 +
+ pkgs/servers/web-apps/hedgedoc/yarn.lock    | 11819 ++++++++++++++++
+ pkgs/servers/web-apps/hedgedoc/yarn.nix     | 12933 ++++++++++++++++++
+ pkgs/top-level/aliases.nix                  |     1 +
+ pkgs/top-level/all-packages.nix             |     4 +-
+ 10 files changed, 25034 insertions(+), 22900 deletions(-)
+ delete mode 100644 pkgs/servers/web-apps/codimd/default.nix
+ delete mode 100644 pkgs/servers/web-apps/codimd/package.json
+ delete mode 100644 pkgs/servers/web-apps/codimd/yarn.lock
+ delete mode 100644 pkgs/servers/web-apps/codimd/yarn.nix
+ create mode 100644 pkgs/servers/web-apps/hedgedoc/default.nix
+ create mode 100644 pkgs/servers/web-apps/hedgedoc/package.json
+ create mode 100644 pkgs/servers/web-apps/hedgedoc/yarn.lock
+ create mode 100644 pkgs/servers/web-apps/hedgedoc/yarn.nix
+
+[nixlore: this patch is 1945079 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/web-apps/codimd/default.nix b/pkgs/servers/web-apps/codimd/default.nix
+diff --git a/pkgs/servers/web-apps/codimd/package.json b/pkgs/servers/web-apps/codimd/package.json
+diff --git a/pkgs/servers/web-apps/codimd/yarn.lock b/pkgs/servers/web-apps/codimd/yarn.lock
+diff --git a/pkgs/servers/web-apps/codimd/yarn.nix b/pkgs/servers/web-apps/codimd/yarn.nix
+diff --git a/pkgs/servers/web-apps/hedgedoc/default.nix b/pkgs/servers/web-apps/hedgedoc/default.nix
+diff --git a/pkgs/servers/web-apps/hedgedoc/package.json b/pkgs/servers/web-apps/hedgedoc/package.json
+diff --git a/pkgs/servers/web-apps/hedgedoc/yarn.lock b/pkgs/servers/web-apps/hedgedoc/yarn.lock
+diff --git a/pkgs/servers/web-apps/hedgedoc/yarn.nix b/pkgs/servers/web-apps/hedgedoc/yarn.nix
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/e19995e43bceff4a2108a59fc8fb51bb371d1a5c.patch
