@@ -1,27 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Platform config improvements
+Subject: [PATCH 0/1] Convert Emacs documentation from XML DocBook to Commonmark
 Date: Sun, 29 Nov 2020 00:04:42 +0000
-Message-ID: <105294.rc532121474@nixpkgs.nixlore.dev>
-In-Reply-To: <105294.rc532117965@nixpkgs.nixlore.dev>
-References: <105294@nixpkgs.nixlore.dev> <105294.rc532117965@nixpkgs.nixlore.dev>
+Message-ID: <105300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105294#discussion_r532121474
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105300
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-> @@ -469,17 +468,27 @@ rec {
-> [...]
-> -      armv7l-linux = armv7l-hf-multiplatform;
-> -      aarch64-linux = aarch64-multiplatform;
-> -      mipsel-linux = fuloong2f_n32;
-> -      powerpc64le-linux = powernv;
-> -    }.${system} or pcBase;
-> +  # Deprecated 2020-11
-> +  selectBySystem = system:
-> +    lib.warn "`selectBySystem` is deprecated use `lib.systems.platforms.select`"
+https://github.com/NixOS/nixpkgs/issues/105254
 
-It's now removed
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105300
+base-commit: 1cd16d50b43cb3fb756037a11d6e14f674656e78
