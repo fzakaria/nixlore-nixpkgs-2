@@ -1,38 +1,33 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sysdig: 0.27.0 -> 0.27.1
-Date: Sun, 29 Nov 2020 09:53:29 +0000
-Message-ID: <105346.patch.82a3c6648d2a@nixpkgs.nixlore.dev>
-In-Reply-To: <105346@nixpkgs.nixlore.dev>
-References: <105346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nginx: add streamConfig option
+Date: Sun, 29 Nov 2020 10:00:15 +0000
+Message-ID: <105347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105346/commits/82a3c6648d2a2fe386e689e27a875a0b437e6ad8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105347
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/sysdig/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
-index bef9231385a0..0433715a5fbc 100644
---- a/pkgs/os-specific/linux/sysdig/default.nix
-+++ b/pkgs/os-specific/linux/sysdig/default.nix
-@@ -5,13 +5,13 @@
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   pname = "sysdig";
--  version = "0.27.0";
-+  version = "0.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "draios";
-     repo = "sysdig";
-     rev = version;
--    sha256 = "0lpp271g0749sx7qgpwl6myi0kgfpsxk1kc4yp3r9k1pynv8bq1b";
-+    sha256 = "sha256-lYjMvxMIReANNwMr62u881Nugrs9piOaN3EmrvGzRns=";
-   };
- 
-   nativeBuildInputs = [ cmake perl ];
+having this option allows to have different stream blocks in different modules being merged properly
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105347
+base-commit: 82cf3b9317af9ef14961f082d624fb94b0226d74
