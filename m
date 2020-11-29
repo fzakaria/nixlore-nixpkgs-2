@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twtxt: init at 0.1.0
-Date: Sun, 29 Nov 2020 22:32:42 +0000
-Message-ID: <105378.rc532278770@nixpkgs.nixlore.dev>
-In-Reply-To: <105378.rc532236845@nixpkgs.nixlore.dev>
-References: <105378@nixpkgs.nixlore.dev> <105378.rc532236845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulseaudio: 13.0 -> 14.0
+Date: Sun, 29 Nov 2020 22:34:13 +0000
+Message-ID: <105275.rc532278914@nixpkgs.nixlore.dev>
+In-Reply-To: <105275.rc532168821@nixpkgs.nixlore.dev>
+References: <105275@nixpkgs.nixlore.dev> <105275.rc532168821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105378#discussion_r532278770
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105275#discussion_r532278914
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/twtxt/default.nix b/pkgs/applications/networking/twtxt/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
+> @@ -344,6 +344,23 @@
 > [...]
-> +  '';
+> +    <para>
+> +     GNOME users may wish to delete their <literal>~/.config/pulse</literal> due to the changes to stream routing
+> +     logic. See <link xlink:href="https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/issues/832">PulseAudio bug 832</link>
+> +     for more information.
+> +    </para>
 > +
-> +  meta = with lib; {
-> +    description = "Self-hosted, Twitter-like decentralised microblogging platform";
-> +    homepage = "https://github.com/jointwt/twtxt";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ siraben ];
-> +    platforms = platforms.unix;
+> +    <para>
+> +     Flat volumes are now disabled by default. They can be reenabled by adding <literal>flat-volumes = yes</literal>
 
-Please remove this.
+I'm going to leave it in for the moment to avoid surprises, and keep this a pure package upgrade.
