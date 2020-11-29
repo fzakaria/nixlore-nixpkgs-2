@@ -1,19 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium via ozone/wayland can not play videos
-Date: Sun, 29 Nov 2020 17:29:52 +0000
-Message-ID: <104885.c735428181@nixpkgs.nixlore.dev>
-In-Reply-To: <104885@nixpkgs.nixlore.dev>
-References: <104885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hidapi: 0.10.0 -> 0.10.1
+Date: Sun, 29 Nov 2020 18:27:00 +0000
+Message-ID: <105023.c735435244@nixpkgs.nixlore.dev>
+In-Reply-To: <105023@nixpkgs.nixlore.dev>
+References: <105023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104885#issuecomment-735428181
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105023#issuecomment-735435244
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@primeos Yep, they're all unsupported:
-
-```
-gfx::BufferFormats supported for allocation and texturing	R_8: not supported, R_16: not supported, RG_88: not supported, BGR_565: not supported, RGBA_4444: not supported, RGBX_8888: not supported, RGBA_8888: not supported, BGRX_8888: not supported, BGRA_1010102: not supported, RGBA_1010102: not supported, BGRA_8888: not supported, RGBA_F16: not supported, YVU_420: not supported, YUV_420_BIPLANAR: not supported, P010: not supported
-```
+It seems that `python3.7-pip` is/was broken in staging and the build failure is indeed not related
