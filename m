@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python3Packages.mlflow: 1.10.0 -> 1.12.1
-Date: Sun, 29 Nov 2020 14:59:28 +0000
-Message-ID: <105368.patch.b0c62a94f05e@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.more-itertools: 8.4.0 -> 8.6.0
+Date: Sun, 29 Nov 2020 14:59:29 +0000
+Message-ID: <105368.patch.93584ee8b249@nixpkgs.nixlore.dev>
 In-Reply-To: <105368@nixpkgs.nixlore.dev>
 References: <105368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105368/commits/b0c62a94f05efbb684413195d2909246590571e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105368/commits/93584ee8b249e79aefe5b6a81d564e2172e0d6aa
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mlflow/default.nix | 4 ++--
+ pkgs/development/python-modules/more-itertools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
-index 1acd8bf56907..e86a27e1657f 100644
---- a/pkgs/development/python-modules/mlflow/default.nix
-+++ b/pkgs/development/python-modules/mlflow/default.nix
-@@ -25,12 +25,12 @@
+diff --git a/pkgs/development/python-modules/more-itertools/default.nix b/pkgs/development/python-modules/more-itertools/default.nix
+index ec6ce4ed3b26..74c214d9231d 100644
+--- a/pkgs/development/python-modules/more-itertools/default.nix
++++ b/pkgs/development/python-modules/more-itertools/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "mlflow";
--  version = "1.10.0";
-+  version = "1.12.1";
-   disabled = isPy27;
+   pname = "more-itertools";
+-  version = "8.4.0";
++  version = "8.6.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "11fe050373f3dbd422aa476c42cb0ed15467268bc1ad07e221e550bc54f94b75";
-+    sha256 = "9b8af18d6e779fbbb094edfeb963691e485bba62eeec39fd62dfbe34bc12afeb";
+-    sha256 = "68c70cc7167bdf5c7c9d8f6954a7837089c6a36bf565383919bb595efb8a17e5";
++    sha256 = "b3a9005928e5bed54076e6e549c792b306fddfe72b2d1d22dd63d42d5d3899cf";
    };
  
-   # run into https://stackoverflow.com/questions/51203641/attributeerror-module-alembic-context-has-no-attribute-config
+   checkInputs = [ nose ];
