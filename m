@@ -1,27 +1,17 @@
-From: "hexchen" <hexchen@users.noreply.github.com>
+From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] blackmagic decklink: init pkg and module at 12.2
-Date: Sun, 29 Nov 2020 19:03:41 +0000
-Message-ID: <102512.rc532251595@nixpkgs.nixlore.dev>
-In-Reply-To: <102512.rc516183977@nixpkgs.nixlore.dev>
-References: <102512@nixpkgs.nixlore.dev> <102512.rc516183977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Refactor rabbitvcs
+Date: Sun, 29 Nov 2020 22:27:28 +0000
+Message-ID: <102378.r540529060@nixpkgs.nixlore.dev>
+In-Reply-To: <102378@nixpkgs.nixlore.dev>
+References: <102378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102512#discussion_r532251595
-X-GitHub-Login: hexchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102378#pullrequestreview-540529060
+X-GitHub-Login: Mathnerd314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/decklink.nix b/nixos/modules/hardware/decklink.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  options.hardware.decklink.enable = mkEnableOption "Enable hardware support for the Blackmagic Design Decklink audio/video interfaces.";
-> +
-> +  config = mkIf cfg.enable {
-> +    boot.kernelModules = [ "blackmagic" "blackmagic-io" "snd_blackmagic-io" ];
-> +    boot.extraModulePackages = [ kernelPackages.decklink ];
-> +
-> +    # supporting service
-> +    systemd.services."DecklinkVideoHelper" = {
+Approved.
 
-the helper isn't needed at all.
+Reviewed-by: Mathnerd314 <Mathnerd314@users.noreply.github.com>
