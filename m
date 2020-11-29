@@ -1,41 +1,19 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "nuxeh" <nuxeh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig: 0.27.0 -> 0.27.1
-Date: Sun, 29 Nov 2020 11:06:11 +0000
-Message-ID: <105346.c735375918@nixpkgs.nixlore.dev>
-In-Reply-To: <105346@nixpkgs.nixlore.dev>
-References: <105346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] url-bot-rs: init at 0.3.1; nixos/url-bot-rs: init
+Date: Sun, 29 Nov 2020 11:32:54 +0000
+Message-ID: <105315.c735378985@nixpkgs.nixlore.dev>
+In-Reply-To: <105315@nixpkgs.nixlore.dev>
+References: <105315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105346#issuecomment-735375918
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105315#issuecomment-735378985
+X-GitHub-Login: nuxeh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105346` [1](https://github.com/Mic92/nixpkgs-review)
+This is awesome, thanks for taking the time to package `url-bot-rs`!
 
-  2 packages marked as broken and skipped:
+@mweinelt, totally agree about testing, this is something I've been thinking about for a long time, but have no personal experience with nix tests, so wasn't sure about the correct way to do it.
 
-- linuxPackages_hardkernel_4_14.sysdig
-- linuxPackages_hardkernel_latest.sysdig
-
-  18 packages built:
-
-- linuxPackages-libre.sysdig
-- linuxPackages.sysdig (linuxPackages_5_4.sysdig)
-- linuxPackages_4_14.sysdig
-- linuxPackages_4_19.sysdig
-- linuxPackages_4_4.sysdig
-- linuxPackages_4_9.sysdig
-- linuxPackages_5_8.sysdig
-- linuxPackages_5_9.sysdig (linuxPackages_latest.sysdig)
-- linuxPackages_hardened.sysdig
-- linuxPackages_latest-libre.sysdig
-- linuxPackages_latest_hardened.sysdig
-- linuxPackages_latest_xen_dom0.sysdig
-- linuxPackages_latest_xen_dom0_hardened.sysdig
-- linuxPackages_testing_bcachefs.sysdig
-- linuxPackages_xen_dom0.sysdig
-- linuxPackages_xen_dom0_hardened.sysdig
-- linuxPackages_zen.sysdig
-- sysdig
+For my own testing I tend to use `inspircd`, since it can simply be run on the command line to give you a working ircd without having to play around with a configuration too much, if at all, and out of all the ircds i tried it seemed by far the easiest in this regard. I had guessed it could be easy enough to run it in a nix-shell for testing, but hadn't thought much further than that. However, it's not in nixpkgs, although I do have a derivation written for it that hasn't been submitted anywhere yet. Maybe this could be a good reason to get `inspircd` submitted too.
