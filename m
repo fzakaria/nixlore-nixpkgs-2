@@ -1,27 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smpeg2: 412 -> unstable-2017-10-18
-Date: Sun, 29 Nov 2020 21:43:44 +0000
-Message-ID: <105216.rc532272862@nixpkgs.nixlore.dev>
-In-Reply-To: <105216.patch.c2429bba12af@nixpkgs.nixlore.dev>
-References: <105216@nixpkgs.nixlore.dev> <105216.patch.c2429bba12af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pipewire: 0.3.16 -> 0.3.17
+Date: Sun, 29 Nov 2020 21:44:24 +0000
+Message-ID: <105362.rc532272934@nixpkgs.nixlore.dev>
+In-Reply-To: <105362.patch.906d68cf134d@nixpkgs.nixlore.dev>
+References: <105362@nixpkgs.nixlore.dev> <105362.patch.906d68cf134d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105216#discussion_r532272862
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105362#discussion_r532272934
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/smpeg2/default.nix b/pkgs/development/libraries/smpeg2/default.nix
-> @@ -1,21 +1,28 @@
+> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
+> @@ -65,38 +92,81 @@ in {
 > [...]
-> -    rev = version;
-> -    sha256 = "1irf2d8f150j8cx8lbb0pz1rijap536crsz0mw871xrh6wd2fd96";
-> +    rev = "413";
-> +    sha256 = "193amdwgxkb1zp7pgr72fvrdhcg3ly72qpixfxxm85rzz8g2kr77";
->    };
->  
->    patches = [
-> -    ./gcc6.patch
+> +        load-module libpipewire-module-access
+> +        load-module libpipewire-module-adapter
+> +        load-module libpipewire-module-link-factory
+> +        load-module libpipewire-module-session-manager
+> +
+> +        create-object spa-node-factory factory.name=support.node.driver node.name=Dummy priority.driver=8000
+> +
+> +        exec ${cfg.package}/bin/pipewire-media-session ${lib.concatStringsSep " " cfg.mediaSessionExtraArguments}
 
-please also delete this one.
+Maybe it would be better to make this whole line configurable?  Wireplumber can replace `pipewire-media-session`: https://pipewire.pages.freedesktop.org/wireplumber/daemon/running.html?gi-language=c
+```suggestion
+        exec wireplumber
+```
