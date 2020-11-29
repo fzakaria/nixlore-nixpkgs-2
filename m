@@ -1,15 +1,24 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tautulli: 2.2.4 -> 2.6.1
-Date: Sun, 29 Nov 2020 14:31:01 +0000
-Message-ID: <100518.closed.1606660261@nixpkgs.nixlore.dev>
-In-Reply-To: <100518@nixpkgs.nixlore.dev>
-References: <100518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] agdarsec: init at 0.4.1
+Date: Sun, 29 Nov 2020 15:31:19 +0000
+Message-ID: <100351.rc532225704@nixpkgs.nixlore.dev>
+In-Reply-To: <100351.rc531736496@nixpkgs.nixlore.dev>
+References: <100351@nixpkgs.nixlore.dev> <100351.rc531736496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100518
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100351#discussion_r532225704
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+> @@ -11,8 +11,8 @@ let
+>    archive_fmt = if system == "x86_64-darwin" then "zip" else "tar.gz";
+>  
+>    sha256 = {
+> -    x86_64-linux = "19y25yfkls53w4qlmipfvjig7zykgwx1010ny58k339fv181vdyq";
+> -    x86_64-darwin = "1ak3pfvwdg51hcv2kyqpnhzkl7k23k5qk197sf6rv02kgwan7pxl";
+> +    x86_64-linux = "0fhwqif9021sg22n8qqn3m2fml7sjb03ydgbakg1021i3y8zl599";
+
+Thanks for spotting.
