@@ -1,58 +1,52 @@
-From: "nasirhm" <nasirhussainm14@gmail.com>
+From: "milibopp" <milibopp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: version updated: 1.16.76 -> 1.17.73
-Date: Sun, 29 Nov 2020 00:33:48 +0000
-Message-ID: <105303.patch.1f6d64de276c@nixpkgs.nixlore.dev>
-In-Reply-To: <105303@nixpkgs.nixlore.dev>
-References: <105303@nixpkgs.nixlore.dev>
+Subject: paprefs: requires dconf at runtime
+Date: Sun, 29 Nov 2020 00:39:31 +0000
+Message-ID: <105304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105303/commits/1f6d64de276c874e48f547f4ecb2760d209f2458
-X-GitHub-Login: nasirhm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105304
+X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version updated for Brave Browser from 1.16.76 to 1.17.73:
+**Describe the bug**
+Using paprefs to change PulseAudio settings does not work. Instead a warning is shown on the command line:
 
-- Added a dependency for libxkbcommon.
-- Updated SHA256 for the version bumped brave browser.
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install `paprefs` without explicitly installing `gnome3.dconf` (probably light-weight window managers only)
+2. Start `paprefs`.
+3. Go to "Simultaneous Output", tick "Add virtual output device for simultaneous output on all local sound cards".
 
-Signed-off-by: nasirhm <nasirhussainm14@gmail.com>
+**Expected behavior**
+The box should be ticked and I get a virtual output device.
+Instead this warning is shown on the command line:
+
+```
+dconf-WARNING **: failed to commit changes to dconf: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name ca.desrt.dconf was not provided by any .service files
+```
+
+**Additional context**
+I am using i3 as my window manager. And I guess this situation should only occur on light-weight window managers like it, particularly not on Gnome 3 or Cinnamon.
+It looks like #11108 is related. As a workaround one can simply install `gnome3.dconf`, which fixes the issue for the end user.
+
+**Notify maintainers**
+@abbradar 
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.42, NixOS, 20.03.1998.93b68c7cc5a (Markhor)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20200521_00b562c`
+ - channels(root): `"nixos-20.03.1998.93b68c7cc5a, nixos-unstable-20.09pre227294.46f975f81e0"`
+ - channels(eduard): `"home-manager-20.03"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/applications/networking/browsers/brave/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index ac924730989e..4a17762e3bdf 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -26,6 +26,7 @@
- , libXext
- , libXfixes
- , libXi
-+, libxkbcommon
- , libXrandr
- , libXrender
- , libXScrnSaver
-@@ -61,6 +62,7 @@ rpath = lib.makeLibraryPath [
-   libdrm
-   libpulseaudio
-   libX11
-+  libxkbcommon
-   libXScrnSaver
-   libXcomposite
-   libXcursor
-@@ -86,11 +88,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.16.76";
-+  version = "1.17.73";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "1nbgiwflmr3ik428yarmnpx10dmqai2m4k910miqd92mwmfb0pib";
-+    sha256 = "18bd6kgzfza5r0y2ggfy82pdpnfr2hzgjcfy9vxqq658z7q3jpqy";
-   };
- 
-   dontConfigure = true;
+GitHub: https://github.com/NixOS/nixpkgs/issues/105304
