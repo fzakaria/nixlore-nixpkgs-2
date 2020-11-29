@@ -1,27 +1,35 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] factorio: add update script
-Date: Sun, 29 Nov 2020 02:00:20 +0000
-Message-ID: <105296.rc532130421@nixpkgs.nixlore.dev>
-In-Reply-To: <105296.rc532125278@nixpkgs.nixlore.dev>
-References: <105296@nixpkgs.nixlore.dev> <105296.rc532125278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] haskellPackages.hevm: unbreak
+Date: Sun, 29 Nov 2020 02:32:05 +0000
+Message-ID: <105298.rc532132788@nixpkgs.nixlore.dev>
+In-Reply-To: <105298.r540429927@nixpkgs.nixlore.dev>
+References: <105298@nixpkgs.nixlore.dev> <105298.r540429927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105296#discussion_r532130421
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105298#discussion_r532132788
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
-> @@ -0,0 +1,58 @@
-> [...]
-> +        "sha256": "0r0lplns8nxna2viv8qyx9mp4cckdvx6k20w2g2fwnj3jjmf3nc1",
-> +        "tarDirectory": "x64",
-> +        "url": "https://factorio.com/get-download/1.0.0/headless/linux64",
-> +        "version": "1.0.0"
-> +      }
-> +    }
-> +  }
-> +}
+> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+> @@ -830,4 +830,8 @@ self: super: builtins.intersectAttrs super {
+>        export HOME=$TMPDIR
+>      '';
+>    });
+> +
+> +  # tests depend on a specific version of solc,
+> +  # original derivation expects libff to be under ff attribute, add libff explicitly
+> +  hevm = dontCheck (doJailbreak (addExtraLibrary super.hevm pkgs.libff));
 
-Fixed the script to add a trailing newline.
+This `addExtraLibrary` shouldn't be here.
+
+The problem here is that `cabal2nix` doesn't know about this `libff` library.
+
+What you need to do is send a PR to `master` adding `libff`, and then a separate PR to https://github.com/NixOS/cabal2nix creating this `ff` to `libff` mapping.  Please feel free to ping me on both PRs.
+
+Here is the function you have to add to:
+
+https://github.com/NixOS/cabal2nix/blob/d19490223d91a2db1708e423eb205884e9a9d558/src/Distribution/Nixpkgs/Haskell/FromCabal/Name.hs#L16-L27
+
+Once both of these are merged in, you can finally send a PR adding `dontCheck` and `doJailbreak` for `hevm`.  (Although keep in mind that if you send a PR adding `doJailbreak` for `hevm`, we'll ask you to send a PR / create an issue upstream reporting that they need to loosen their version bounds, so you might want to do that in advance.)
