@@ -1,33 +1,40 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ucx: 1.8.1 -> 1.9.0
-Date: Sun, 29 Nov 2020 16:01:54 +0000
-Message-ID: <105377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ucx: 1.8.1 -> 1.9.0
+Date: Sun, 29 Nov 2020 16:01:55 +0000
+Message-ID: <105377.patch.d86ab0c441b5@nixpkgs.nixlore.dev>
+In-Reply-To: <105377@nixpkgs.nixlore.dev>
+References: <105377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105377/commits/d86ab0c441b557b4038b655e298baace9331f37e
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Regular upgrade:
-https://github.com/openucx/ucx/blob/master/NEWS
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105377
-base-commit: 77816426b69bb754d3f370f22f2a9b211484d227
+ pkgs/development/libraries/ucx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ucx/default.nix b/pkgs/development/libraries/ucx/default.nix
+index 1961e8aef680..a4120b7ba43b 100644
+--- a/pkgs/development/libraries/ucx/default.nix
++++ b/pkgs/development/libraries/ucx/default.nix
+@@ -3,7 +3,7 @@
+ }:
+ 
+ let
+-  version = "1.8.1";
++  version = "1.9.0";
+ 
+ in stdenv.mkDerivation {
+   name = "ucx-${version}";
+@@ -12,7 +12,7 @@ in stdenv.mkDerivation {
+     owner = "openucx";
+     repo = "ucx";
+     rev = "v${version}";
+-    sha256 = "0yfnx4shgydkp447kipavjzgl6z58jan6l7znhdi8ry4zbgk568a";
++    sha256 = "0i0ji5ivzxjqh3ys1m517ghw3am7cw1hvf40ma7hsq3wznsyx5s1";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook doxygen ];
