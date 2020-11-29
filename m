@@ -1,24 +1,28 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: make services with DynamicUser depend on nscd
-Date: Sun, 29 Nov 2020 22:11:19 +0000
-Message-ID: <105354.c735466011@nixpkgs.nixlore.dev>
-In-Reply-To: <105354@nixpkgs.nixlore.dev>
-References: <105354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pipewire: 0.3.16 -> 0.3.17
+Date: Sun, 29 Nov 2020 22:15:17 +0000
+Message-ID: <105362.rc532276655@nixpkgs.nixlore.dev>
+In-Reply-To: <105362.rc532272934@nixpkgs.nixlore.dev>
+References: <105362@nixpkgs.nixlore.dev> <105362.rc532272934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105354#issuecomment-735466011
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105362#discussion_r532276655
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm? Not sure I understand what you mean is the footgun here :-)
+> diff --git a/nixos/modules/services/desktops/pipewire.nix b/nixos/modules/services/desktops/pipewire.nix
+> @@ -65,38 +92,81 @@ in {
+> [...]
+> +        load-module libpipewire-module-access
+> +        load-module libpipewire-module-adapter
+> +        load-module libpipewire-module-link-factory
+> +        load-module libpipewire-module-session-manager
+> +
+> +        create-object spa-node-factory factory.name=support.node.driver node.name=Dummy priority.driver=8000
+> +
+> +        exec ${cfg.package}/bin/pipewire-media-session ${lib.concatStringsSep " " cfg.mediaSessionExtraArguments}
 
-The fact we need to pipe all non-glibc nss calls via nscd should have been somewhat better documented as part of https://github.com/NixOS/nixpkgs/pull/86940, https://github.com/NixOS/nixpkgs/pull/87016 and https://github.com/NixOS/nixpkgs/pull/86010. I agree it's annoying, but nscd is the somewhat stable interface. Feel free to carry that discussion over here: https://github.com/NixOS/nixpkgs/issues/55276
-
-If this service requires being able to resolve dynamic users on startup, it needs to add `After=nss-user-lookup.target` (maybe add a comment why).
-Of course, it's ugly, but probably needed, as we don't know (and thus can't pass in statically) the user **id** in that iptables invocation (so need the lookup).
-
-I'm against pulling in nscd for all other service that have `DynamicUser` enabled. It's really two different concepts here.
-
-Services might perfectly fine work without being able to resolve their own username, and DynamicUser itself also happily is able to allocate temporary user ids without `nss_systemd` being available in the system at all - it's just resolving these user ids won't work.
+Sounds good, but then the whole compat setup thing should be changed a bit.
+For pipewire.conf I guess `exec ${cfg.sessionManager} ${lib.concatStringsSep " " cfg.sessionManagerArguments}` would do, but I don't know what the best way to handle `/etc/pipewire/media-session.d` would be in that case?
