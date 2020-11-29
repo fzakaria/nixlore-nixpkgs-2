@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] perlPackages.MathProvablePrime: init at 0.045
-Date: Sun, 29 Nov 2020 13:06:30 +0000
-Message-ID: <105361.patch.c8f621fb264c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] perlPackages.SymbolGet: init at 0.10
+Date: Sun, 29 Nov 2020 13:06:31 +0000
+Message-ID: <105361.patch.56d61dda17ff@nixpkgs.nixlore.dev>
 In-Reply-To: <105361@nixpkgs.nixlore.dev>
 References: <105361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105361/commits/c8f621fb264c388defdb0ca89d3b8444b04cc60f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105361/commits/56d61dda17ffa97c6d15aea476aa925b79fc9fad
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,29 +17,29 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index aac27ff6b111..62f1c29027dd 100644
+index 62f1c29027dd..ce3a4fcb896c 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -12277,6 +12277,22 @@ let
-     };
+@@ -18900,6 +18900,22 @@ let
+     doCheck = false;                             # FIXME: 2/293 test failures
    };
  
-+  MathProvablePrime = buildPerlPackage {
-+    pname = "Math-ProvablePrime";
-+    version = "0.045";
++  SymbolGet = buildPerlPackage {
++    pname = "Symbol-Get";
++    version = "0.10";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/F/FE/FELIPE/Math-ProvablePrime-0.045.tar.gz";
-+      sha256 = "32dce42861ce065a875a91ec14c6557e89af07df10cc450d1c4ded13dcbe3dd5";
++      url = "mirror://cpan/authors/id/F/FE/FELIPE/Symbol-Get-0.10.tar.gz";
++      sha256 = "0ee5568c5ae3573ca874e09e4d0524466cfc1ad9a2c24d0bc91d4c7b06f21d9c";
 +    };
-+    buildInputs = [ FileWhich TestClass TestDeep TestException TestNoWarnings ];
-+    propagatedBuildInputs = [ BytesRandomSecureTiny ];
++    buildInputs = [ TestDeep TestException ];
++    propagatedBuildInputs = [ CallContext ];
 +    meta = {
-+      description = "Generate a provable prime number, in pure Perl";
++      description = "Read Perl's symbol table programmatically";
 +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +      maintainers = [ maintainers.sgo ];
 +    };
 +  };
 +
-   MathRandom = buildPerlPackage {
-     pname = "Math-Random";
-     version = "0.72";
+   SymbolGlobalName = buildPerlPackage {
+     pname = "Symbol-Global-Name";
+     version = "0.05";
