@@ -1,27 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.blis: 0.7.2 -> 0.7.3
-Date: Sun, 29 Nov 2020 07:42:57 +0000
-Message-ID: <105327.c735356512@nixpkgs.nixlore.dev>
-In-Reply-To: <105327@nixpkgs.nixlore.dev>
-References: <105327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkl: 2020.3.279 -> 2020.4.304
+Date: Sun, 29 Nov 2020 07:43:58 +0000
+Message-ID: <105330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105327#issuecomment-735356512
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105330
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think openblas likes my 128 cores
+###### Motivation for this change
 
-```
-  Setting up data for gemm. 1000 iters,  nO=384 nI=384 batch_size=2000
-  Blis gemm...
-  Total: 11032014.6484375
-  5.18 seconds
-  Numpy (lapack) gemm...
-  BLAS : Program is Terminated. Because you tried to allocate too many memory regions.
-  BLAS : Program is Terminated. Because you tried to allocate too many memory regions.
-  /nix/store/xpc8bwik5ksb21if0viwmvz13rns3kld-setuptools-check-hook/nix-support/setup-hook: line 4:  9565 Segmentation fault      (core dumped) /nix/store/5aq2ix4vmk8bxs20ddqi48vc4bnk8zr5-python3-3.8.6/bin/python3.8 nix_run_setup test
-cannot build derivation '/nix/store/mvyffba0hc5cdcj11ixq7zc69mcpql66-python3.8-thinc-7.4.3.drv':
-```
+Release notes:
+
+https://software.intel.com/content/www/us/en/develop/articles/intel-math-kernel-library-release-notes-and-new-features.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105330
+base-commit: 5814d60b51ebf906680211edc7737b646e490b7b
