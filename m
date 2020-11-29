@@ -1,19 +1,17 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] r2mod_cli: init at 1.0.5
-Date: Sun, 29 Nov 2020 21:06:39 +0000
-Message-ID: <105391.c735453889@nixpkgs.nixlore.dev>
-In-Reply-To: <105391@nixpkgs.nixlore.dev>
-References: <105391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencc: 1.0.6 -> 1.1.1
+Date: Sun, 29 Nov 2020 21:08:09 +0000
+Message-ID: <105312.c735454081@nixpkgs.nixlore.dev>
+In-Reply-To: <105312@nixpkgs.nixlore.dev>
+References: <105312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105391#issuecomment-735453889
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105312#issuecomment-735454081
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105391` [1](https://github.com/Mic92/nixpkgs-review)
+Looks like this new opencc version introduces API change. We probably want to update librime first.
 
-  1 package built:
-
-- r2mod_cli
+The compilation error was addressed in https://github.com/rime/librime/commit/beae5b1d4e990aeb05eb86db5eefec50fa03750b
