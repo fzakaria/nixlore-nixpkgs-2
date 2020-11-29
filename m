@@ -1,32 +1,49 @@
-From: "arnarg" <arnarg@users.noreply.github.com>
+From: "Arnar Gauti Ingason" <arnarg@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmuxPlugins.jump: init at 2020-06-26
-Date: Sun, 29 Nov 2020 18:06:22 +0000
-Message-ID: <105386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmuxPlugins.jump: init at 2020-06-26
+Date: Sun, 29 Nov 2020 18:06:23 +0000
+Message-ID: <105386.patch.4115b5adb1db@nixpkgs.nixlore.dev>
+In-Reply-To: <105386@nixpkgs.nixlore.dev>
+References: <105386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105386/commits/4115b5adb1db66835208e8c495082afe755750b3
 X-GitHub-Login: arnarg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adding tmux plugin jump. Useful plugin for jumping to text, similar to vimium and easymotion.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105386
-base-commit: 9d440b2342303d6d4afb25b4de6506a337763a99
+ pkgs/misc/tmux-plugins/default.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index f1ad962020f6..d505fa267d36 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -180,6 +180,26 @@ in rec {
+     };
+   };
+ 
++  jump = mkDerivation {
++    pluginName = "jump";
++    version = "2020-06-26";
++    rtpFilePath = "tmux-jump.tmux";
++    src = fetchFromGitHub {
++      owner = "schasse";
++      repo = "tmux-jump";
++      rev = "416f613d3eaadbe1f6f9eda77c49430527ebaffb";
++      sha256 = "1xbzdyhsgaq2in0f8f491gwjmx6cxpkf2c35d2dk0kg4jfs505sz";
++    };
++
++    meta = with stdenv.lib; {
++      homepage = "https://github.com/schasse/tmux-jump";
++      description = "Vimium/Easymotion like navigation for tmux";
++      license = licenses.gpl3;
++      platforms = platforms.unix;
++      maintainers = with maintainers; [ arnarg ];
++    };
++  };
++
+   logging = mkDerivation {
+     pluginName = "logging";
+     version = "unstable-2019-04-19";
