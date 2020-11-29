@@ -1,26 +1,28 @@
 From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gnome on recent master: Bluetooth links lost on boot
-Date: Sun, 29 Nov 2020 14:20:18 +0000
-Message-ID: <105365@nixpkgs.nixlore.dev>
+Subject: XWayland on recent master: HiDPI no longer works well
+Date: Sun, 29 Nov 2020 14:23:05 +0000
+Message-ID: <105366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105366
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Describe the bug**
-Every time I reboot, I need to re-pair my BLE keyboard.
+Since half november, running XWayland apps on my 4k display results in tiny text.
 
 **To Reproduce**
 Steps to reproduce the behavior:
-1. Use Gnome on recent master (started in november I think)
-2. Pair keyboard
-3. Reboot
+1. Run Gnome under Wayland
+2. Configure display to be 200%
+3. Run X app, like Chrome
 
 **Expected behavior**
-4. Keyboard is paired after reboot
+4. Chrome has the same size text and title bar as Gnome native apps
+
+**Notify maintainers**
 
 **Metadata**
  - system: `"x86_64-linux"`
@@ -37,8 +39,8 @@ Maintainer information:
 # a list of nixpkgs attributes affected by the problem
 attribute:
 # a list of nixos modules affected by the problem
-module: 
+module:
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/105365
+GitHub: https://github.com/NixOS/nixpkgs/issues/105366
