@@ -1,30 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librealsense: 2.38.0 -> 2.40.0
-Date: Sun, 29 Nov 2020 08:12:09 +0000
-Message-ID: <105297.r540456667@nixpkgs.nixlore.dev>
-In-Reply-To: <105297@nixpkgs.nixlore.dev>
-References: <105297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.mautrix: 0.5.8 -> 0.8.3, mautrix-telegram: 0.8.2 -> 0.9.0, python3Packages.telethon: 1.14.0 -> 1.17.5
+Date: Sun, 29 Nov 2020 08:15:42 +0000
+Message-ID: <105336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105297#pullrequestreview-540456667
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105336
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+Closes #103319, Closes #92893
 
-Result of nixpkgs-review pr 105297 [1](https://github.com/Mic92/nixpkgs-review)  8 packages built:
+###### Things done
 
-- librealsense (librealsenseWithoutCuda)
-- librealsenseWithCuda
-- python27Packages.pyrealsense2 (python27Packages.pyrealsense2WithoutCuda)
-- python27Packages.pyrealsense2WithCuda
-- python37Packages.pyrealsense2 (python37Packages.pyrealsense2WithoutCuda)
-- python37Packages.pyrealsense2WithCuda
-- python38Packages.pyrealsense2 (python38Packages.pyrealsense2WithoutCuda)
-- python38Packages.pyrealsense2WithCuda
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105336
+base-commit: 72b87b7aad2a78779c7271a0f3f28db272c3cff1
