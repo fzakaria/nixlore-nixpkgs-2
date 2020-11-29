@@ -1,27 +1,19 @@
-From: "reedrw" <reedrw@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] r2mod_cli: init at 1.0.5
-Date: Sun, 29 Nov 2020 21:08:46 +0000
-Message-ID: <105391.rc532266606@nixpkgs.nixlore.dev>
-In-Reply-To: <105391.rc532266255@nixpkgs.nixlore.dev>
-References: <105391@nixpkgs.nixlore.dev> <105391.rc532266255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.jump: init at 2020-06-26
+Date: Sun, 29 Nov 2020 21:09:24 +0000
+Message-ID: <105386.c735454210@nixpkgs.nixlore.dev>
+In-Reply-To: <105386@nixpkgs.nixlore.dev>
+References: <105386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105391#discussion_r532266606
-X-GitHub-Login: reedrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105386#issuecomment-735454210
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/r2mod_cli/default.nix b/pkgs/games/r2mod_cli/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    sha256 = "1g64f8ms7yz4rzm6xb93agc08kh9sbwkhvq35dpfhvi6v59j3n5m";
-> +
-> +  };
-> +
-> +  buildInputs = [
-> +    jq
-> +    makeWrapper
-> +    p7zip
+Result of `nixpkgs-review pr 105386` [1](https://github.com/Mic92/nixpkgs-review)
 
-Sure enough.
+  1 package built:
+
+- tmuxPlugins.jump
