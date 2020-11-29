@@ -1,33 +1,113 @@
 From: "freezeboy" <freezeboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] backblaze: 2.0.2 -> 2.1.0
-Date: Sun, 29 Nov 2020 18:48:40 +0000
-Message-ID: <105390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.phx-class-registry: 2.1.2 -> 3.0.5 (name changed)
+Date: Sun, 29 Nov 2020 18:48:41 +0000
+Message-ID: <105390.patch.b7670b3b0888@nixpkgs.nixlore.dev>
+In-Reply-To: <105390@nixpkgs.nixlore.dev>
+References: <105390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105390/commits/b7670b3b088878709ff7a0ff3f3d69027c40ad9f
 X-GitHub-Login: freezeboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Upstream renamed the package class-registry into phx-class-registry.
 
-Update b2 tool to latest release and some deps
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Support for python2 has been dropped
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105390
-base-commit: 23a5371532aed94099834e46058a7e307c3dda87
+ .../python-modules/class-registry/default.nix | 30 -----------------
+ .../phx-class-registry/default.nix            | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 3 files changed, 34 insertions(+), 31 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/class-registry/default.nix
+ create mode 100644 pkgs/development/python-modules/phx-class-registry/default.nix
+
+diff --git a/pkgs/development/python-modules/class-registry/default.nix b/pkgs/development/python-modules/class-registry/default.nix
+deleted file mode 100644
+index 9a3650bceb8b..000000000000
+--- a/pkgs/development/python-modules/class-registry/default.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{
+-  buildPythonPackage,
+-  fetchPypi,
+-  lib,
+-  nose,
+-  six,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "class-registry";
+-  version = "2.1.2";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0zjf9nczl1ifzj07bgs6mwxsfd5xck9l0lchv2j0fv2n481xp2v7";
+-  };
+-
+-  propagatedBuildInputs = [ six ];
+-  checkInputs = [ nose ];
+-
+-  # Tests currently failing.
+-  doCheck = false;
+-
+-  meta = {
+-    description = "Factory+Registry pattern for Python classes.";
+-    homepage = "https://class-registry.readthedocs.io/en/latest/";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ kevincox ];
+-  };
+-}
+diff --git a/pkgs/development/python-modules/phx-class-registry/default.nix b/pkgs/development/python-modules/phx-class-registry/default.nix
+new file mode 100644
+index 000000000000..fdb2016e33f7
+--- /dev/null
++++ b/pkgs/development/python-modules/phx-class-registry/default.nix
+@@ -0,0 +1,33 @@
++{ buildPythonPackage
++, isPy27
++, fetchPypi
++, lib
++, nose
++, six
++}:
++
++buildPythonPackage rec {
++  pname = "phx-class-registry";
++  version = "3.0.5";
++  disabled = isPy27;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "8RRirEEKjNo4wraoO1GiOQx9lSi671kctbVRsRq6KpI=";
++  };
++
++  propagatedBuildInputs = [ six ];
++  checkInputs = [ nose ];
++
++  # Tests currently failing.
++  doCheck = false;
++
++  pythonImportsCheck = [ "class_registry" ];
++
++  meta = with lib; {
++    description = "Factory+Registry pattern for Python classes.";
++    homepage = "https://class-registry.readthedocs.io/en/latest/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ kevincox ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index be068a6c5073..8d35752743bd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1183,7 +1183,7 @@ in {
+ 
+   ckcc-protocol = callPackage ../development/python-modules/ckcc-protocol { };
+ 
+-  class-registry = callPackage ../development/python-modules/class-registry { };
++  phx-class-registry = callPackage ../development/python-modules/phx-class-registry { };
+ 
+   cld2-cffi = callPackage ../development/python-modules/cld2-cffi { };
+ 
