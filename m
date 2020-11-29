@@ -1,17 +1,17 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: PipeWire status tracking issue
-Date: Sun, 29 Nov 2020 16:25:05 +0000
-Message-ID: <102547.c735419416@nixpkgs.nixlore.dev>
+Date: Sun, 29 Nov 2020 16:46:34 +0000
+Message-ID: <102547.c735422532@nixpkgs.nixlore.dev>
 In-Reply-To: <102547@nixpkgs.nixlore.dev>
 References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-735419416
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-735422532
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the source code, it should be enabled with the pulse file: https://gitlab.freedesktop.org/pipewire/pipewire/-/blob/0.3.17/src/examples/media-session/media-session.c#L2109-2111
+Thanks, fixed the `with-pulseaudio` file name.
 
-And looks like it should be `with-pulseaudio` rather than `with-pulse`: https://gitlab.freedesktop.org/pipewire/pipewire/-/blob/0.3.17/src/examples/media-session/media-session.c#L2128
+Eventually, the nixos module should also generate a `pipewire.conf` file (so that we can modify it).  Right now, it's e.g. impossible to pass extra arguments to `pipewire-media-session`.
