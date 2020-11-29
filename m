@@ -1,43 +1,61 @@
-From: "Justin Bedo" <cu@cua0.org>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bwa: expand supported platforms
-Date: Sun, 29 Nov 2020 22:57:25 +0000
-Message-ID: <105409.patch.5fc625804351@nixpkgs.nixlore.dev>
-In-Reply-To: <105409@nixpkgs.nixlore.dev>
-References: <105409@nixpkgs.nixlore.dev>
+Subject: Dolphin KIO Fish doesn't work anymore
+Date: Sun, 29 Nov 2020 23:00:45 +0000
+Message-ID: <105410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105409/commits/5fc62580435181ccb1ca2653bffbd825f957b74b
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105410
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/bwa/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+**Describe the bug**
+KIO Fish (SSH througth KDE's file navigator) doesn't work anymore in Dolphin
 
-diff --git a/pkgs/applications/science/biology/bwa/default.nix b/pkgs/applications/science/biology/bwa/default.nix
-index 7212b42198c4..10859d9e8c13 100644
---- a/pkgs/applications/science/biology/bwa/default.nix
-+++ b/pkgs/applications/science/biology/bwa/default.nix
-@@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ zlib ];
- 
-+  # Avoid hardcoding gcc to allow environments with a different
-+  # C compiler to build
-+  preConfigure = ''
-+    sed -i '/^CC/d' Makefile
-+  '';
-+
-   # it's unclear which headers are intended to be part of the public interface
-   # so we may find ourselves having to add more here over time
-   installPhase = ''
-@@ -27,6 +33,6 @@ stdenv.mkDerivation rec {
-     license     = licenses.gpl3;
-     homepage    = "http://bio-bwa.sourceforge.net/";
-     maintainers = with maintainers; [ luispedro ];
--    platforms = [ "x86_64-linux" ];
-+    platforms = platforms.x86_64;
-   };
- }
+**To Reproduce**
+Steps to reproduce the behavior:
+1. start `dolphin` (in `xterm` if you want to see logs [do not use `konsole`, Dolphin seems broken when starting from it])
+    it will display this error in logs but doesn't seems to have any impact
+    > kf.kio.core: We got some errors while running testparm "ERROR: lock directory /var/lock/samba does not exist\n\nERROR: state directory /var/lib/samba does not exist\n\nERROR: cache directory /var/cache/samba does not exist\n\nERROR: pid directory /var/run/samba does not exist"
+1. connect to an SSH server by typing in the path / address bar `fish://user@hostname-or-ip-address`
+    logs will display this error
+    > kf.kio.core: couldn't create slave: "klauncher a indiqué : Impossible de trouver le module externe kf5/kio/fish.\n"
+    > kf.kio.core: couldn't create slave: "klauncher a indiqué : Impossible de trouver le module externe kf5/kio/fish.\n"
+
+**Expected behavior**
+KIO Fish should work like before
+
+**Screenshots**
+![image](https://user-images.githubusercontent.com/6325757/100555729-cc134000-329d-11eb-9d7d-ed45b66184a1.png)
+
+**Additional context**
+I'm using KDE in french, the error will be a bit different
+
+**Notify maintainers**
+
+it should be @ttuegel according to this
+
+https://github.com/NixOS/nixpkgs/blob/e23f098b6946c3eae45e66d16746a65903fc3d74/pkgs/applications/kde/dolphin.nix#L15
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.80, NixOS, 20.09.1500.edb26126d98 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(pinage404): `"home-manager-20.09, nixos-20.09.2101.2335e7354f8, nixos-unstable-21.03pre254279.6f0c00907bb"`
+ - channels(root): `"nixos-20.09.1500.edb26126d98"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+I don't know how i should fill this last section
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/105410
