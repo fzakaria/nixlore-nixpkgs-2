@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scikit-fuzzy: init at unstable-2020-10-03
-Date: Sat, 28 Nov 2020 03:18:28 +0000
-Message-ID: <100090.merged.1606533508@nixpkgs.nixlore.dev>
-In-Reply-To: <100090@nixpkgs.nixlore.dev>
-References: <100090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tautulli: 2.2.4 -> 2.6.1
+Date: Sun, 29 Nov 2020 14:31:01 +0000
+Message-ID: <100518.c735403576@nixpkgs.nixlore.dev>
+In-Reply-To: <100518@nixpkgs.nixlore.dev>
+References: <100518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100090
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100518#issuecomment-735403576
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46cd14b4723becafcf28a4e9e2c14abdc6462d70.
+Closing because https://github.com/NixOS/nixpkgs/pull/104496 was merged.
