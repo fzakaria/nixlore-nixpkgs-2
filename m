@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hjson: init at 3.0.2
-Date: Sun, 29 Nov 2020 02:53:34 +0000
-Message-ID: <105309.c735321166@nixpkgs.nixlore.dev>
-In-Reply-To: <105309@nixpkgs.nixlore.dev>
-References: <105309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] copyDesktopItems: add new setup-hook
+Date: Sun, 29 Nov 2020 03:02:45 +0000
+Message-ID: <105151.rc532141221@nixpkgs.nixlore.dev>
+In-Reply-To: <105151.rc531649188@nixpkgs.nixlore.dev>
+References: <105151@nixpkgs.nixlore.dev> <105151.rc531649188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105309#issuecomment-735321166
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105151#discussion_r532141221
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lukegb sorry I was faster than you.
+> diff --git a/pkgs/build-support/setup-hooks/copy-desktop-items.sh b/pkgs/build-support/setup-hooks/copy-desktop-items.sh
+> @@ -0,0 +1,42 @@
+> [...]
+> +# This hook will copy files which are either given by full path
+> +# or all '*.desktop' files placed inside the 'share/applications'
+> +# folder of each `desktopItems` argument.
+> +
+> +postInstallHooks+=(copyDesktopItems)
+> +
+> +copyDesktopItems() {
+> +    if [ "${dontCopyDesktopItems-}" = 1 ]; then return; fi
 
-@bhipple can you please address this in a timely fashion and ping me in the PR?
+I'm pretty sure both are valid bash. Isn't bash a superset of sh anyways?
