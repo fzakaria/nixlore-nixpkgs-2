@@ -1,21 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] criu: Switch to Python 3
-Date: Sun, 29 Nov 2020 17:06:59 +0000
-Message-ID: <105360.rc532237758@nixpkgs.nixlore.dev>
-In-Reply-To: <105360.rc532234860@nixpkgs.nixlore.dev>
-References: <105360@nixpkgs.nixlore.dev> <105360.rc532234860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-dl: 2020.11.26 -> 2020.11.29
+Date: Sun, 29 Nov 2020 17:07:04 +0000
+Message-ID: <105341.c735425128@nixpkgs.nixlore.dev>
+In-Reply-To: <105341@nixpkgs.nixlore.dev>
+References: <105341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105360#discussion_r532237758
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105341#issuecomment-735425128
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/criu/default.nix b/pkgs/os-specific/linux/criu/default.nix
-> @@ -39,6 +40,7 @@ stdenv.mkDerivation rec {
->    postFixup = ''
->      wrapProgram $out/bin/criu \
->        --prefix PATH : ${lib.makeBinPath [ iptables ]}
-
-hmm, odd, I thought it would wrap twice now.
+Thanks! Ported to stable as ae47c79479a086e96e2977c61e538881913c0c08.
