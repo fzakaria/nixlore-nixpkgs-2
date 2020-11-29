@@ -1,33 +1,23 @@
-From: "jupblb" <mpkielbowicz@gmail.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.nvim-lsputils: override with popfix dependency
-Date: Sun, 29 Nov 2020 12:02:29 +0000
-Message-ID: <105359.patch.45f876aa7c7e@nixpkgs.nixlore.dev>
-In-Reply-To: <105359@nixpkgs.nixlore.dev>
-References: <105359@nixpkgs.nixlore.dev>
+Subject: Re: magic-vlsi false build on macOS
+Date: Sun, 29 Nov 2020 12:06:01 +0000
+Message-ID: <105310.c735383403@nixpkgs.nixlore.dev>
+In-Reply-To: <105310@nixpkgs.nixlore.dev>
+References: <105310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105359/commits/45f876aa7c7ed650fa631a33e51371f4a32ea1b8
-X-GitHub-Login: jupblb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105310#issuecomment-735383403
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/overrides.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+From the build log:
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index a5a40d5eeae9..379b0babae8e 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -273,6 +273,10 @@ self: super: {
-     dependencies = with super; [ ultisnips ];
-   });
- 
-+  nvim-lsputils = super.nvim-lsputils.overrideAttrs(old: {
-+    dependencies = with super; [ popfix ];
-+  });
-+
-   fzf-vim = super.fzf-vim.overrideAttrs(old: {
-     dependencies = [ self.fzfWrapper ];
-   });
+```
+grTCairo4.c:14:10: fatal error: 'cairo/cairo-xlib.h' file not found
+```
+
+Which is definitely not the case when building on Linux (which I tested on a recent update.) I have a new Mac on the way but unfortunately it's Apple Silicon, so I'm not sure how easily it will be to diagnose and fix this. I suspect it's probably something we've run into before, and is just a matter of getting the right `buildInput` to work, or whatever. Maybe someone else knows the proper way to use/include Cairo here, because I suspect that's the main issue.
+
+If you can submit a patch, we can use @ofborg in order to test it on `x86_64-darwin`, at least...
