@@ -1,15 +1,15 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow: 1.15.2 -> 1.15.3
-Date: Thu, 26 Nov 2020 19:25:33 +0000
-Message-ID: <93177.closed.1606418733@nixpkgs.nixlore.dev>
-In-Reply-To: <93177@nixpkgs.nixlore.dev>
-References: <93177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacevim: init at v1.5.0
+Date: Sun, 29 Nov 2020 02:45:22 +0000
+Message-ID: <93365.c735320676@nixpkgs.nixlore.dev>
+In-Reply-To: <93365@nixpkgs.nixlore.dev>
+References: <93365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93177
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93365#issuecomment-735320676
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg eval
