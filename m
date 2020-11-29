@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsmasq: fix cross-compilation
-Date: Sun, 29 Nov 2020 09:35:08 +0000
-Message-ID: <91422.c735366777@nixpkgs.nixlore.dev>
-In-Reply-To: <91422@nixpkgs.nixlore.dev>
-References: <91422@nixpkgs.nixlore.dev>
+Subject: Re: initrd-ssh: permissions for key are too open
+Date: Sun, 29 Nov 2020 10:27:04 +0000
+Message-ID: <91486.closed.1606645624@nixpkgs.nixlore.dev>
+In-Reply-To: <91486@nixpkgs.nixlore.dev>
+References: <91486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91422#issuecomment-735366777
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91486
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Based on the upstream's disapproval of the patch (they don't want to be limited to GNU Make, that's understandable), it's probably better to use `makeFlags` than a patch.
-
-agreed.
+Closed.
