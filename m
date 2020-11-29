@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.gin-config: 0.3.0 -> 0.4.0
-Date: Sun, 29 Nov 2020 18:04:42 +0000
-Message-ID: <105384.patch.3292aa044bae@nixpkgs.nixlore.dev>
-In-Reply-To: <105384@nixpkgs.nixlore.dev>
-References: <105384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] codimd: 1.6.0 -> 1.7.0, rename to hedgedoc
+Date: Sun, 29 Nov 2020 18:05:40 +0000
+Message-ID: <105385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105384/commits/3292aa044bae140d5fa8058af9b18b41807e17bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105385
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gin-config/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+~This PR is pending on the actual release of 1.7.0. For early reviews/suggestions the first release candidate is currently used.~
+1.7.0 was release about two hours ago.
 
-diff --git a/pkgs/development/python-modules/gin-config/default.nix b/pkgs/development/python-modules/gin-config/default.nix
-index 412b0c159498..14842541d6ce 100644
---- a/pkgs/development/python-modules/gin-config/default.nix
-+++ b/pkgs/development/python-modules/gin-config/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "gin-config";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "6a83b7639ae76c276c0380d71d583f151b327a7c37978add314180ec1280a6cc";
-+    sha256 = "9499c060e1faa340959fc4ada7fe53f643d6f8996a80262b28a082c1ef6849de";
- 
-   };
- 
+###### Motivation for this change
+CodiMD is now called HedgeDoc.
+https://github.com/hedgedoc/hedgedoc/releases/tag/1.7.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105385
+base-commit: 583470209f9d51f1c6884e0afb5a9949ac988bcd
