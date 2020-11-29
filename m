@@ -1,27 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gojsontoyaml: init at unstable-2020-06-02
-Date: Sun, 29 Nov 2020 00:04:47 +0000
-Message-ID: <102129.rc532121486@nixpkgs.nixlore.dev>
-In-Reply-To: <102129.rc532103739@nixpkgs.nixlore.dev>
-References: <102129@nixpkgs.nixlore.dev> <102129.rc532103739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchzip: remove write permissions for unpacked files
+Date: Sun, 29 Nov 2020 00:18:12 +0000
+Message-ID: <102114.c735308988@nixpkgs.nixlore.dev>
+In-Reply-To: <102114@nixpkgs.nixlore.dev>
+References: <102114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102129#discussion_r532121486
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102114#issuecomment-735308988
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gojsontoyaml/default.nix b/pkgs/development/tools/gojsontoyaml/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  pname = "gojsontoyaml";
-> +  version = "unstable-2020-06-02";
-> +
-> +  src = fetchFromGitHub {
-> +    rev = "${version}";
-> +    owner = "brancz";
-> +    repo = "gojsontoyaml";
-> +    sha256 = "07sisadpfnzbylzirs5ski8wl9fl18dm7xhbv8imw6ksxq4v467a";
-
-Done. Sorry for the mistake.
+Result of `nixpkgs-review pr 102114` [1](https://github.com/Mic92/nixpkgs-review)
