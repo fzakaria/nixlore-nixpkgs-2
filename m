@@ -1,27 +1,28 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add fcitx5
-Date: Sun, 29 Nov 2020 10:06:03 +0000
-Message-ID: <104658.rc532185981@nixpkgs.nixlore.dev>
-In-Reply-To: <104658.rc532011216@nixpkgs.nixlore.dev>
-References: <104658@nixpkgs.nixlore.dev> <104658.rc532011216@nixpkgs.nixlore.dev>
+Subject: Re: RFC fixing build-mix
+Date: Sun, 29 Nov 2020 10:45:23 +0000
+Message-ID: <105002.c735373688@nixpkgs.nixlore.dev>
+In-Reply-To: <105002@nixpkgs.nixlore.dev>
+References: <105002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104658#discussion_r532185981
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105002#issuecomment-735373688
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/i18n/input-method/fcitx5.nix b/nixos/modules/i18n/input-method/fcitx5.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +          '';
-> +        };
-> +      };
-> +    };
-> +
-> +    config = mkIf (im.enabled == "fcitx5") {
-> +      i18n.inputMethod.package = fcitx5Package;
-> +
+Also coming late to the discussion (sorry), but I spent some time yesterday trying to package [Mobilizon](https://framagit.org/framasoft/mobilizon/), and have managed to build the Elixir part. It needed some changes in the buildMix and I did it without knowing @hauleth's project, which is much better than my small modifications!
 
-It seems that is indeed [enough](https://github.com/fcitx/fcitx5/blob/5db1e2fb749e8f9123c6d5ec1fa3537ec9f1e7a5/src/lib/fcitx-utils/standardpath.cpp#L83-L95)
+Some thoughts, though:
+
+I have tried to use [mixnix](https://gitlab.com/manveru/mixnix/) to avoid the fixed output derivation, but I had two problems:
+
+- The `mix.lock` file is to my knowledge neither stable (as said @happysalada) nor documented, so I had to modify mixnix so that it could take in the new format
+- mixnix tries to compile the dependencies, but Elixir can execute arbitrary code at build time, so it makes fixing "sneakiness" very difficult without modifying the generated `mix.nix` file. This also means that having an Elixir overlay with compiled dependencies might be very difficult...
+
+In the case of Mobilizon, some dependencies depend on git, cmake, and other things. We also have the dependency [`ex_cldr`](https://github.com/elixir-cldr/cldr) which downloads some locale files at build time. With the `mixSha256` method, it is very easy to fix, we specify the buildInputs in the package derivation, and we can download the locale files in advance, and place them in the right directory of the dependency.
+
+But like the rust nixpkgs ecosystem, we could have both the fixed-output derivation method and the generator method (`carnix` for Rust). I'm not sure whether this is a good idea to split the packaging method, though.
+
+I'm exited to have a build-mix with dependencies, with that I just need to make the yarn2nix work, and we could have a nice event organization software :smiley:
