@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update manual to reflect newer ruby documentation
-Date: Sat, 28 Nov 2020 15:34:46 +0000
-Message-ID: <95025.closed.1606577686@nixpkgs.nixlore.dev>
-In-Reply-To: <95025@nixpkgs.nixlore.dev>
-References: <95025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.03] libvirtd: polkit integration, security fixes (#87576)
+Date: Sun, 29 Nov 2020 04:16:06 +0000
+Message-ID: <94861.c735340665@nixpkgs.nixlore.dev>
+In-Reply-To: <94861@nixpkgs.nixlore.dev>
+References: <94861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95025
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94861#issuecomment-735340665
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Due to the number of PRs nixpkgs gets every month we didn't review and merge this on in time before 20.03 hit EOL. If you think this PR is still relevant please rebase it on master or 20.09 and leave a comment.
