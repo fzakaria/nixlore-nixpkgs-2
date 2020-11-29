@@ -1,12 +1,12 @@
 From: "Marc 'risson' Schmitt" <marc.schmitt@risson.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/23] security.pam: add description to options missing it
-Date: Sun, 29 Nov 2020 05:05:54 +0000
-Message-ID: <105319.patch.4eb103147eb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/23] security.pam: fix some typos and clarify some descriptions
+Date: Sun, 29 Nov 2020 05:05:55 +0000
+Message-ID: <105319.patch.95f1bc1cd6d6@nixpkgs.nixlore.dev>
 In-Reply-To: <105319@nixpkgs.nixlore.dev>
 References: <105319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105319/commits/4eb103147eb7dbd50cebab588b0f49bede87ec89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105319/commits/95f1bc1cd6d617960dc94532276d3c498cef6c8f
 X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,78 +14,53 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Marc 'risson' Schmitt <marc.schmitt@risson.space>
 ---
- nixos/modules/security/pam/default.nix        |  4 +++
- nixos/modules/security/pam/modules/limits.nix | 36 +++++++++++++++++++
- 2 files changed, 40 insertions(+)
+ nixos/modules/security/pam/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/nixos/modules/security/pam/default.nix b/nixos/modules/security/pam/default.nix
-index 0332e2d40348..369b48451ba6 100644
+index 369b48451ba6..940d2385e0cb 100644
 --- a/nixos/modules/security/pam/default.nix
 +++ b/nixos/modules/security/pam/default.nix
-@@ -14,6 +14,10 @@ let
-       entryType = mkOption {
-         type = types.enum [ "account" "auth" "password" "session" ];
+@@ -16,14 +16,14 @@ let
          default = entryType;
-+        internal = true;
-+        description = ''
-+          The PAM type for this module. This should not be set manually.
-+        '';
+         internal = true;
+         description = ''
+-          The PAM type for this module. This should not be set manually.
++          The PAM type for this entry. This should not be set manually.
+         '';
        };
  
        control = mkOption {
-diff --git a/nixos/modules/security/pam/modules/limits.nix b/nixos/modules/security/pam/modules/limits.nix
-index 7ab08b3f7e8b..1a77904100a8 100644
---- a/nixos/modules/security/pam/modules/limits.nix
-+++ b/nixos/modules/security/pam/modules/limits.nix
-@@ -10,15 +10,51 @@ let
-     options = {
-       domain = mkOption {
+         type = pamLib.controlType;
+         description = ''
+-          The PAM control for this module. It can be either on of the
++          The PAM control for this entry. It can be either on of the
+           historical basic control keywords, of a set of result-actions pairs.
+         '';
+         apply = value: if isString value then value else
+@@ -32,13 +32,13 @@ let
+ 
+       path = mkOption {
          type = types.str;
-+        description = ''
-+          domain field of the limit.
-+          See
-+          <citerefentry>
-+          <refentrytitle>limits.conf</refentrytitle>
-+          <manvolnum>5</manvolnum>
-+          </citerefentry>
-+          for more information.
-+        '';
+-        description = "The path to this module shared library";
++        description = "The path to this entry shared library";
        };
-       type = mkOption {
-         type = types.str;
-+        description = ''
-+          type field of the limit.
-+          See
-+          <citerefentry>
-+          <refentrytitle>limits.conf</refentrytitle>
-+          <manvolnum>5</manvolnum>
-+          </citerefentry>
-+          for more information.
-+        '';
+ 
+       args = mkOption {
+         default = [];
+         type = types.listOf types.str;
+-        description = "Arbitrary string arguments passed to this modules.";
++        description = "Arbitrary string arguments passed to this entry.";
+         apply = value: concatStringsSep " " (map toString value);
        };
-       item = mkOption {
-         type = types.str;
-+        description = ''
-+          item field of the limit.
-+          See
-+          <citerefentry>
-+          <refentrytitle>limits.conf</refentrytitle>
-+          <manvolnum>5</manvolnum>
-+          </citerefentry>
-+          for more information.
-+        '';
+ 
+@@ -46,7 +46,8 @@ let
+         type = types.int;
+         description = ''
+           The order in which this module appears in the PAM service.
+-          Lower means firster.
++          The lower this values, the higher the entry will appear in the
++          resulting PAM file.
+         '';
        };
-       value = mkOption {
-         type = with types; oneOf [ str int ];
-+        description = ''
-+          value field of the limit.
-+          See
-+          <citerefentry>
-+          <refentrytitle>limits.conf</refentrytitle>
-+          <manvolnum>5</manvolnum>
-+          </citerefentry>
-+          for more information.
-+        '';
-       };
-     };
-   };
+ 
