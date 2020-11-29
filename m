@@ -1,29 +1,54 @@
-From: "RonanMacF" <RonanMacF@users.noreply.github.com>
+From: "RonanMacF" <macfhlar@tcd.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nvim-ts-rainbow: init at 2020-11-25
-Date: Sun, 29 Nov 2020 22:31:25 +0000
-Message-ID: <105408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nvim-ts-rainbow: init at 2020-11-25
+Date: Sun, 29 Nov 2020 22:31:26 +0000
+Message-ID: <105408.patch.2724d807c916@nixpkgs.nixlore.dev>
+In-Reply-To: <105408@nixpkgs.nixlore.dev>
+References: <105408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105408/commits/2724d807c916fda2f896de7a2e128e3b5c73b016
 X-GitHub-Login: RonanMacF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105408
-base-commit: e23f098b6946c3eae45e66d16746a65903fc3d74
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 51bf6876aaf1..d8619fdc9a92 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -2794,6 +2794,18 @@ let
+     meta.homepage = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects/";
+   };
+ 
++  nvim-ts-rainbow = buildVimPluginFrom2Nix {
++    pname = "nvim-ts-rainbow";
++    version = "2020-11-25";
++    src = fetchFromGitHub {
++      owner = "p00f";
++      repo = "nvim-ts-rainbow";
++      rev = "f8d1c895dfadb16f6ac61d5272098f2cd989e8aa";
++      sha256 = "1gdblzlh5f8cnjwkszxsvv72ryqwywbb4i1hanv879l3ji857iqi";
++    };
++    meta.homepage = "https://github.com/p00f/nvim-ts-rainbow/";
++  };
++
+   nvim-web-devicons = buildVimPluginFrom2Nix {
+     pname = "nvim-web-devicons";
+     version = "2020-11-08";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 06f50910643b..d693b14c7b9b 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -401,6 +401,7 @@ osyo-manga/vim-over
+ osyo-manga/vim-textobj-multiblock
+ osyo-manga/vim-watchdogs
+ overcache/NeoSolarized
++p00f/nvim-ts-rainbow
+ pangloss/vim-javascript
+ parsonsmatt/intero-neovim
+ pearofducks/ansible-vim
