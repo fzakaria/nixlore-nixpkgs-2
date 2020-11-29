@@ -1,19 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] azuredatastudio: 1.17.1 -> 1.20.0
-Date: Sun, 29 Nov 2020 02:52:11 +0000
-Message-ID: <93292.c735321073@nixpkgs.nixlore.dev>
-In-Reply-To: <93292@nixpkgs.nixlore.dev>
-References: <93292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pupnp: Open enableReuseAddr configure option
+Date: Sun, 29 Nov 2020 02:57:59 +0000
+Message-ID: <93099.rc532137331@nixpkgs.nixlore.dev>
+In-Reply-To: <93099.patch.8326dc9cff10@nixpkgs.nixlore.dev>
+References: <93099@nixpkgs.nixlore.dev> <93099.patch.8326dc9cff10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93292#issuecomment-735321073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93099#discussion_r532137331
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 93292` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/pupnp/default.nix b/pkgs/development/libraries/pupnp/default.nix
+> @@ -1,6 +1,8 @@
+> -{ fetchFromGitHub, stdenv, autoreconfHook, pkg-config }:
+> +{ fetchFromGitHub, stdenv, autoreconfHook, pkg-config
+> +, enableReuseAddr ? false }:
+>  
+> -stdenv.mkDerivation rec {
+> +with stdenv;
 
-  1 package built:
-
-- azuredatastudio
+Please revert this change.
