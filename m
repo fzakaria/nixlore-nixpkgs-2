@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] credstash: fix nativeBuildInputs
-Date: Tue, 03 Nov 2020 18:53:48 +0000
-Message-ID: <92561.r522788164@nixpkgs.nixlore.dev>
-In-Reply-To: <92561@nixpkgs.nixlore.dev>
-References: <92561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xarchiver: 0.5.4.14 -> 0.5.4.15
+Date: Sun, 29 Nov 2020 03:17:22 +0000
+Message-ID: <92630.c735331653@nixpkgs.nixlore.dev>
+In-Reply-To: <92630@nixpkgs.nixlore.dev>
+References: <92630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92561#pullrequestreview-522788164
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92630#issuecomment-735331653
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 92561 [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- credstash (python38Packages.credstash)
-- python27Packages.credstash
-- python37Packages.credstash
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@romildo can you retest this?
