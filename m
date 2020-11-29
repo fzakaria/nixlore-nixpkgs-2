@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pitivi: 2020.09.1 -> 2020.09.2
-Date: Sun, 29 Nov 2020 08:06:01 +0000
-Message-ID: <105334.patch.cc8f3e9eacc6@nixpkgs.nixlore.dev>
-In-Reply-To: <105334@nixpkgs.nixlore.dev>
-References: <105334@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_zombietrackergps:_1.01_=E2=86=92_1.03?=
+Date: Sun, 29 Nov 2020 08:06:08 +0000
+Message-ID: <105335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105334/commits/cc8f3e9eacc6cbff5105eadf415425995c38e31d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105335
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/pitivi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+* update to 1.0.3 ([changelog](https://www.zombietrackergps.net/ztgps/history.html))
+* use latest qt version instead of 5.14 #104474
+* fix homepage
 
-diff --git a/pkgs/applications/video/pitivi/default.nix b/pkgs/applications/video/pitivi/default.nix
-index 535913c6f2b2..7aef0bfd0353 100644
---- a/pkgs/applications/video/pitivi/default.nix
-+++ b/pkgs/applications/video/pitivi/default.nix
-@@ -22,13 +22,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pitivi";
--  version = "2020.09.1";
-+  version = "2020.09.2";
- 
-   format = "other";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/pitivi/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "1by52b56s9c3h23n40iccygkazwlhii2gb28zhnj2xz5805j05y2";
-+    sha256 = "0hzvv4wia4rk0kvq16y27imq2qd4q5lg3vx99hdcjdb1x3zqqfg0";
-   };
- 
-   patches = [
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105335
+base-commit: 0d66acb5d75fe70c70754df50b9f49228907cdf4
