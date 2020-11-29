@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: convert weechat docs to commonmark
-Date: Sun, 29 Nov 2020 07:45:15 +0000
-Message-ID: <105322.c735356707@nixpkgs.nixlore.dev>
-In-Reply-To: <105322@nixpkgs.nixlore.dev>
-References: <105322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.blis: 0.7.2 -> 0.7.3
+Date: Sun, 29 Nov 2020 07:46:00 +0000
+Message-ID: <105327.c735356768@nixpkgs.nixlore.dev>
+In-Reply-To: <105327@nixpkgs.nixlore.dev>
+References: <105327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105322#issuecomment-735356707
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105327#issuecomment-735356768
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i'm curious why the CSS layout of what I generate looks so different than the nixos.org styles
+> aarch failure i in dependent package
 
-nixos.org uses it's own style sheets
+It currently does not make sense to build BLIS on anything else than x86_64. I'll update platforms.
