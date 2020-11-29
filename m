@@ -1,27 +1,44 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pulseaudio: 13.0 -> 14.0
-Date: Sun, 29 Nov 2020 14:08:15 +0000
-Message-ID: <105275.rc532214767@nixpkgs.nixlore.dev>
-In-Reply-To: <105275.rc532168821@nixpkgs.nixlore.dev>
-References: <105275@nixpkgs.nixlore.dev> <105275.rc532168821@nixpkgs.nixlore.dev>
+Subject: Gnome on recent master: Bluetooth links lost on boot
+Date: Sun, 29 Nov 2020 14:20:18 +0000
+Message-ID: <105365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105275#discussion_r532214767
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105365
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2103.xml b/nixos/doc/manual/release-notes/rl-2103.xml
-> @@ -344,6 +344,23 @@
-> [...]
-> +    <para>
-> +     GNOME users may wish to delete their <literal>~/.config/pulse</literal> due to the changes to stream routing
-> +     logic. See <link xlink:href="https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/issues/832">PulseAudio bug 832</link>
-> +     for more information.
-> +    </para>
-> +
-> +    <para>
-> +     Flat volumes are now disabled by default. They can be reenabled by adding <literal>flat-volumes = yes</literal>
+**Describe the bug**
+Every time I reboot, I need to re-pair my BLE keyboard.
 
-but the corresponding line in the nixos module can be dropped, I think
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Use Gnome on recent master (started in november I think)
+2. Pair keyboard
+3. Reboot
+
+**Expected behavior**
+4. Keyboard is paired after reboot
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.9.11, NixOS, 21.03pre254279.6f0c00907bb (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20201118_79aa7d9`
+ - channels(wmertens): `"home-manager, nixpkgs-21.03pre254870.1121b2259b7"`
+ - channels(root): `"nixos-21.03pre254279.6f0c00907bb, nixos-hardware"`
+ - nixpkgs: `/home/wmertens/.nix-defexpr/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: 
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/105365
