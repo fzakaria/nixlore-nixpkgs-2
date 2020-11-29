@@ -1,29 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "novafacing" <novafacing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hp2p: init at 3.3
-Date: Sat, 28 Nov 2020 23:42:12 +0000
-Message-ID: <96998.rc532119840@nixpkgs.nixlore.dev>
-In-Reply-To: <96998.patch.a4127fa9430d@nixpkgs.nixlore.dev>
-References: <96998@nixpkgs.nixlore.dev> <96998.patch.a4127fa9430d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smartgit: 19.1.1 -> 20.1.4
+Date: Sun, 29 Nov 2020 19:07:07 +0000
+Message-ID: <96980.c735439977@nixpkgs.nixlore.dev>
+In-Reply-To: <96980@nixpkgs.nixlore.dev>
+References: <96980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96998#discussion_r532119840
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96980#issuecomment-735439977
+X-GitHub-Login: novafacing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/hp2p/default.nix b/pkgs/tools/networking/hp2p/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  '';
-> +
-> +  postInstall = ''
-> +    wrapPythonPrograms
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "an MPI based benchmark for network diagnostics";
-
-```suggestion
-    description = "A MPI based benchmark for network diagnostics";
-```
+@SuperSandro2000 I don't have time right this moment (end of semester) but I'll have a fix in in about a week hopefully.
