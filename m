@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.blis: 0.7.2 -> 0.7.3
-Date: Sun, 29 Nov 2020 08:44:57 +0000
-Message-ID: <105327.c735362070@nixpkgs.nixlore.dev>
-In-Reply-To: <105327@nixpkgs.nixlore.dev>
-References: <105327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.blockdiagcontrib-cisco: Remove default.nix file
+Date: Sun, 29 Nov 2020 08:48:31 +0000
+Message-ID: <105331.merged.1606639711@nixpkgs.nixlore.dev>
+In-Reply-To: <105331@nixpkgs.nixlore.dev>
+References: <105331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105327#issuecomment-735362070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105331
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 105327` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  9 packages built:
-
-- python27Packages.blis
-- python37Packages.blis
-- python37Packages.spacy
-- python37Packages.textacy
-- python37Packages.thinc
-- python38Packages.blis
-- python38Packages.spacy
-- python38Packages.textacy
-- python38Packages.thinc
+Merged into master as 947d01f12165d0207ad3fa769f7ff4a9e353012e.
