@@ -1,33 +1,57 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: add streamConfig option
-Date: Sun, 29 Nov 2020 10:00:15 +0000
-Message-ID: <105347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: add streamConfig option
+Date: Sun, 29 Nov 2020 10:00:16 +0000
+Message-ID: <105347.patch.6f330ccedf5f@nixpkgs.nixlore.dev>
+In-Reply-To: <105347@nixpkgs.nixlore.dev>
+References: <105347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105347/commits/6f330ccedf5fab7c1390b3926ad9dd4e86669d60
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-having this option allows to have different stream blocks in different modules being merged properly
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/105347
-base-commit: 82cf3b9317af9ef14961f082d624fb94b0226d74
+ .../services/web-servers/nginx/default.nix    | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index e9630d379f36..1a87d94ed97f 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -179,6 +179,12 @@ let
+       ${cfg.httpConfig}
+     }''}
+ 
++    ${optionalString (cfg.streamConfig != "") ''
++    stream {
++      ${cfg.streamConfig}
++    }
++    ''}
++
+     ${cfg.appendConfig}
+   '';
+ 
+@@ -441,6 +447,21 @@ in
+         ";
+       };
+ 
++      streamConfig = mkOption {
++        type = types.lines;
++        default = "";
++        example = ''
++          server {
++            listen 127.0.0.1:53 udp reuseport;
++            proxy_timeout 20s;
++            proxy_pass 192.168.0.1:53535;
++          }
++        '';
++        description = "
++          Configuration lines to be set inside the stream block.
++        ";
++      };
++
+       eventsConfig = mkOption {
+         type = types.lines;
+         default = "";
