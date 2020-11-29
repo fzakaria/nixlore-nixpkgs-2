@@ -1,15 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mautrix: 0.5.8 -> 0.8.3, mautrix-telegram: 0.8.2 -> 0.9.0, python3Packages.telethon: 1.14.0 -> 1.17.5
-Date: Sun, 29 Nov 2020 20:29:49 +0000
-Message-ID: <105336.c735449355@nixpkgs.nixlore.dev>
-In-Reply-To: <105336@nixpkgs.nixlore.dev>
-References: <105336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_11: 11.0.0 -> 11.0.1
+Date: Sun, 29 Nov 2020 20:36:56 +0000
+Message-ID: <105394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105336#issuecomment-735449355
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105394
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Limvot fixed in 878e80c5962b42b7b10a20a98f98319a72cb5031, 752b6a95db93f03d6901304f760bd452b4b7db41.
+###### Motivation for this change
+
+https://lists.llvm.org/pipermail/release-testers/2021-January/001436.html
+http://lists.llvm.org/pipermail/release-testers/2020-December/001422.html
+http://lists.llvm.org/pipermail/llvm-dev/2020-November/146911.html
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105394
+base-commit: ada4111334d77e1d8fc8ab4d63c4d42cc7a09ab3
