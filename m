@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: Fix CVE-2020-25660
-Date: Sun, 29 Nov 2020 01:05:21 +0000
-Message-ID: <104082.c735312858@nixpkgs.nixlore.dev>
-In-Reply-To: <104082@nixpkgs.nixlore.dev>
-References: <104082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pytest-html: 2.1.1 -> 3.0.0
+Date: Sun, 29 Nov 2020 01:43:27 +0000
+Message-ID: <104468.merged.1606614207@nixpkgs.nixlore.dev>
+In-Reply-To: <104468@nixpkgs.nixlore.dev>
+References: <104468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104082#issuecomment-735312858
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104468
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-staging-next seems to be waiting for aarch and darwin to "bake" some more, if you're fine waiting a few days, I would do that.
+Merged into master as 8e249789c2f54e3dd563e0c1457f7d0dfc9cc7a1.
