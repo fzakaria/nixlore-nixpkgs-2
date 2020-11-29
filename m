@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jupblb" <jupblb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27Packages.ijson: 3.1.2.post0 -> 3.1.3
-Date: Sun, 29 Nov 2020 22:25:41 +0000
-Message-ID: <105403.patch.e15ce6b6fa0f@nixpkgs.nixlore.dev>
-In-Reply-To: <105403@nixpkgs.nixlore.dev>
-References: <105403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.glow-nvim: init at 2020-08-31
+Date: Sun, 29 Nov 2020 22:26:02 +0000
+Message-ID: <105404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105403/commits/e15ce6b6fa0fbd6369b11fab16fb93966bb42046
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105404
+X-GitHub-Login: jupblb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ijson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/npxbr/glow.nvim
 
-diff --git a/pkgs/development/python-modules/ijson/default.nix b/pkgs/development/python-modules/ijson/default.nix
-index a09fb7b1eff0..8dc22d20e69a 100644
---- a/pkgs/development/python-modules/ijson/default.nix
-+++ b/pkgs/development/python-modules/ijson/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "ijson";
--  version = "3.1.2.post0";
-+  version = "3.1.3";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "04fd8ebb8edb39db81f49b75b101d1e2a4d0728460e253fd9c98e3e17f9caa16";
-+    sha256 = "d29977f7235b5bf83c372825c6abd8640ba0e3a8e031d3ffc3b63deaf6ae1487";
-   };
- 
-   doCheck = false; # something about yajl
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/105404
+base-commit: 438679e1fb8d651a65bfaf4ff0de968bd3585cad
