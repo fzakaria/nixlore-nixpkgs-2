@@ -1,27 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Adding Darwin support for barcode package
-Date: Sun, 29 Nov 2020 13:17:56 +0000
-Message-ID: <105060.rc532208690@nixpkgs.nixlore.dev>
-In-Reply-To: <105060.rc531188619@nixpkgs.nixlore.dev>
-References: <105060@nixpkgs.nixlore.dev> <105060.rc531188619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] copyDesktopItems: add new setup-hook
+Date: Sun, 29 Nov 2020 13:23:00 +0000
+Message-ID: <105151.c735393519@nixpkgs.nixlore.dev>
+In-Reply-To: <105151@nixpkgs.nixlore.dev>
+References: <105151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105060#discussion_r532208690
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105151#issuecomment-735393519
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/barcode/default.nix b/pkgs/tools/graphics/barcode/default.nix
-> @@ -13,10 +13,12 @@ stdenv.mkDerivation rec {
-> [...]
-> +    platforms = platforms.unix; # Maybe other non-darwin Unix
->      downloadPage = "https://ftp.gnu.org/gnu/barcode/";
->      updateWalker = true;
->      homepage = "https://www.gnu.org/software/barcode/";
->      license = licenses.gpl3;
->    };
-> +  configureFlags = stdenv.lib.optional stdenv.isDarwin "ac_cv_func_calloc_0_nonnull=yes" ;
-> +  patches = stdenv.lib.optional stdenv.isDarwin [ ./patches/darwin.patch ];
+> I rebased with these three changes:
+> 
+> * fixed conflict with latest master (minecraft package was changed in master)
+> * minecraft was missing a `desktopItems = [ desktopItem ];`
+> * jd-gui was missing a `desktopItems = [ desktopItem ];`
 
-The patch should be sent upstream
+@petabyteboy  Thanks for fixing this.
+
+> Besides the comment above, can you perhaps find a way to share some code with the old `makeDesktopItem`? (Or explain why do that is no good?)
+
+There is nothing wrong with `makeDesktopItem` and all packages, besides the ones mentioned above, use it correctly by copying or linking the produced output. It's the usage of the `.buildCommand` attribute, which is the input of the `makeDesktopItem` derivation, as a shell input of another derivation (which now lacks the required `nativeBuildInputs`).
+
+This should have never been allowed in the first place. (Question to self: Why are the inputs to `derivation(...)` available on the output?)
+
+As (hopefully) all the bad uses of `makeDesktopItem` are now removed from nixpkgs, I don't see a reason to document exactly this usage, since all other examples in nixpkgs that people can use yield a correct result.
+
+Documenting the hook in general might be a good idea.
