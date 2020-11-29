@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdl-dump: init at 2020-07-28
-Date: Sun, 29 Nov 2020 00:37:33 +0000
-Message-ID: <101243.rc532124066@nixpkgs.nixlore.dev>
-In-Reply-To: <101243.patch.8c162af0ae58@nixpkgs.nixlore.dev>
-References: <101243@nixpkgs.nixlore.dev> <101243.patch.8c162af0ae58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] apparmor: try again to fix and improve
+Date: Sun, 29 Nov 2020 07:11:25 +0000
+Message-ID: <101071.c735353972@nixpkgs.nixlore.dev>
+In-Reply-To: <101071@nixpkgs.nixlore.dev>
+References: <101071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101243#discussion_r532124066
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101071#issuecomment-735353972
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/hdl-dump/default.nix b/pkgs/tools/misc/hdl-dump/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  version = "0.9.2.20202807";
-> +  pname = "hdl_dump";
-> +
-> +  # playstation2/hdl-dump is outdated
-> +  src = fetchFromGitHub {
-> +    owner = "AKuHAK";
-> +    repo = "hdl-dump";
-> +    rev = "be37e112a44772a1341c867dc3dfee7381ce9e59";
+> Also, is there any chance you'll be able to resolve the hydra issue soon?
 
-```suggestion
-    rev = version;
-```
+Good news everyone! Turns out @samueldr has been tackling this `hydra-eval-jobs` issue in https://github.com/NixOS/hydra/pull/825. I've updated the intro with all the details.
